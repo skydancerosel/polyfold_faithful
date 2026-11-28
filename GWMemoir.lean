@@ -89,6 +89,9 @@ import GWMemoir.GlueFilledK
 import GWMemoir.GlueFilled
 import GWMemoir.GlueEquationsLeibniz
 import GWMemoir.GlueEquations
+import GWMemoir.GlueProp423Lin
+import GWMemoir.GlueProp423Comp
+import GWMemoir.GlueProp423
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
