@@ -87,6 +87,8 @@ import GWMemoir.GlueFilledReflect
 import GWMemoir.GlueFilledOps
 import GWMemoir.GlueFilledK
 import GWMemoir.GlueFilled
+import GWMemoir.GlueEquationsLeibniz
+import GWMemoir.GlueEquations
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
