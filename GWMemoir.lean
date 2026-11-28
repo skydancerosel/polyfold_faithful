@@ -100,6 +100,8 @@ import GWMemoir.ScSmoothHatOne
 import GWMemoir.GlueCompactZeroAbs
 import GWMemoir.GlueCompactZero
 import GWMemoir.GlueCompactZeroConv
+import GWMemoir.LocalAdditionDiffeo
+import GWMemoir.ComplexTransport
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
