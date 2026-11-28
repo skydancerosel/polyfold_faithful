@@ -92,6 +92,7 @@ import GWMemoir.GlueEquations
 import GWMemoir.GlueProp423Lin
 import GWMemoir.GlueProp423Comp
 import GWMemoir.GlueProp423
+import GWMemoir.GlueThetaReduction
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
