@@ -100,6 +100,13 @@ import GWMemoir.ScSmoothHatOne
 import GWMemoir.ScSmoothHatTwoShift
 import GWMemoir.ScSmoothHatTwoDeriv
 import GWMemoir.ScSmoothHatTwo
+import GWMemoir.ScSmoothHatAllFam
+import GWMemoir.ScSmoothHatAllCoef
+import GWMemoir.ScSmoothHatAllTerm
+import GWMemoir.ScSmoothHatAllTermD
+import GWMemoir.ScSmoothHatAllBase
+import GWMemoir.ScSmoothHatAll
+import GWMemoir.GlueThetaSmooth
 import GWMemoir.GlueCompactZeroAbs
 import GWMemoir.GlueCompactZero
 import GWMemoir.GlueCompactZeroConv
