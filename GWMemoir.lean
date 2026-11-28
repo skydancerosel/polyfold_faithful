@@ -102,6 +102,10 @@ import GWMemoir.GlueCompactZero
 import GWMemoir.GlueCompactZeroConv
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
+import GWMemoir.SobolevAlgebra
+import GWMemoir.SobolevAlgebraH
+import GWMemoir.SobolevAlgebraComp
+import GWMemoir.SobolevAlgebraCompH
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
