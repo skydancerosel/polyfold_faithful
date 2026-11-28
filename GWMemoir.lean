@@ -97,6 +97,9 @@ import GWMemoir.ScSmoothHatShift
 import GWMemoir.ScSmoothHat
 import GWMemoir.ScSmoothHatDecay
 import GWMemoir.ScSmoothHatOne
+import GWMemoir.ScSmoothHatTwoShift
+import GWMemoir.ScSmoothHatTwoDeriv
+import GWMemoir.ScSmoothHatTwo
 import GWMemoir.GlueCompactZeroAbs
 import GWMemoir.GlueCompactZero
 import GWMemoir.GlueCompactZeroConv
