@@ -368,6 +368,9 @@ import GWMemoir.S2FrIndex
 import GWMemoir.S2LinBlk
 import GWMemoir.S2LinCoef
 import GWMemoir.S2LinDeriv
+import GWMemoir.S2IdxChart
+import GWMemoir.S2IdxRed
+import GWMemoir.S2IdxRep
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
