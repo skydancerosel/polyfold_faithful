@@ -171,6 +171,7 @@ import GWMemoir.Glue257Collar
 import GWMemoir.Glue257Half
 import GWMemoir.Glue257Pipe
 import GWMemoir.Glue257Germ
+import GWMemoir.Glue257HFam
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
