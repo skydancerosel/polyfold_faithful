@@ -118,6 +118,8 @@ import GWMemoir.SobolevAlgebraComp
 import GWMemoir.SobolevAlgebraCompH
 import GWMemoir.VarCoeffCR
 import GWMemoir.VarCoeffCRFredholm
+import GWMemoir.NonconstSection
+import GWMemoir.NonconstProps
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
