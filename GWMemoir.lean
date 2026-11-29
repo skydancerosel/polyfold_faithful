@@ -326,6 +326,8 @@ import GWMemoir.IndexNegSub
 import GWMemoir.IndexNegLine
 import GWMemoir.IndexNegSum
 import GWMemoir.IndexLinkLocal
+import GWMemoir.IndexAtLocal
+import GWMemoir.IndexAtNcJ
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
