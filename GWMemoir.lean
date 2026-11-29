@@ -233,6 +233,9 @@ import GWMemoir.NcNodeDerProps
 import GWMemoir.NcNodeDerCompact
 import GWMemoir.NcNodeDerMain
 import GWMemoir.NcNodeDerWitness
+import GWMemoir.NcNodeRegFrozen
+import GWMemoir.NcNodeRegLocal
+import GWMemoir.NcNodeRegMain
 import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
