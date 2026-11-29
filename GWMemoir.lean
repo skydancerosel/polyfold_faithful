@@ -237,6 +237,13 @@ import GWMemoir.AreaExact
 import GWMemoir.AreaSecFamily
 import GWMemoir.AreaSecUnif
 import GWMemoir.AreaSecWitness
+import GWMemoir.AreaHEuclid
+import GWMemoir.AreaHStokes
+import GWMemoir.AreaPoinc
+import GWMemoir.AreaHReg
+import GWMemoir.AreaHSecFamily
+import GWMemoir.AreaHSecUnif
+import GWMemoir.AreaHSecWitness
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
