@@ -29,7 +29,8 @@ indicates the cut-off `β'`.  For `a = 0` the memoir uses `⊕_0 = id`, `⊖_0 =
   (`Fp`) and `-R(a) < s' < 0` (`Fm`), with `R(0) = ∞`.
 * `h`: we take the embeddings defined on all of `Z_a` (that is `h = 0`), so that `E` is the space
   of the memoir on `D_x ∪ D_y`.  For data given only on `Z_a(-h)`, `h > 0`, the memoir's `E`
-  consists of maps on `D_x(-h) ∪ D_y(-h)`; this case is not treated here.
+  consists of maps on `D_x(-h) ∪ D_y(-h)`; that case is reduced to this one by a shift in
+  `GWMemoir.H257Thm` (`memoir_theorem_2_57_h_of_shift`).
 * `b(a, v) ≠ 0` for `a ≠ 0`: for `b = 0`, `Z'_0(-H) = D_x'(-H) ∪ D_y'(-H)` has two components and
   cannot lie in the connected image `φ(Z_a(-h))`, so (3) gives this; we list it as a field.
 * `E = E'` is the space `scPair` of `GWMemoir.HalfCylinders` (real-valued; the `ℝ²ⁿ` case is
