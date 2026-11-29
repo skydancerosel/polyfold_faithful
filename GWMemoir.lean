@@ -110,6 +110,12 @@ import GWMemoir.GlueThetaSmooth
 import GWMemoir.GlueCompactZeroAbs
 import GWMemoir.GlueCompactZero
 import GWMemoir.GlueCompactZeroConv
+import GWMemoir.GlueKEstimateAbs
+import GWMemoir.GlueKEstimateCut
+import GWMemoir.GlueKEstimateAnti
+import GWMemoir.GlueKEstimateAntiW
+import GWMemoir.GlueKEstimateAntiLvl
+import GWMemoir.GlueKEstimate
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
@@ -120,6 +126,9 @@ import GWMemoir.VarCoeffCR
 import GWMemoir.VarCoeffCRFredholm
 import GWMemoir.NonconstSection
 import GWMemoir.NonconstProps
+import GWMemoir.SobolevCompC1
+import GWMemoir.SobolevCompC1Sc
+import GWMemoir.SobolevCompC1Witness
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
