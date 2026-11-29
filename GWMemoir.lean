@@ -130,6 +130,13 @@ import GWMemoir.GlueKScSmoothModel
 import GWMemoir.GlueKScSmoothSum
 import GWMemoir.GlueKScSmoothB
 import GWMemoir.GlueKScSmoothMain
+import GWMemoir.GlueKGluedT
+import GWMemoir.GlueKGluedAlg
+import GWMemoir.GlueKGluedV
+import GWMemoir.GlueKGluedBlk
+import GWMemoir.GlueKGluedEq
+import GWMemoir.GlueKGlued
+import GWMemoir.GlueNodalProps
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
