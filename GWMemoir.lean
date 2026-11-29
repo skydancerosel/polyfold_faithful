@@ -230,6 +230,13 @@ import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
 import GWMemoir.SobInvWitness
+import GWMemoir.AreaLinAlg
+import GWMemoir.AreaChart
+import GWMemoir.AreaStokes
+import GWMemoir.AreaExact
+import GWMemoir.AreaSecFamily
+import GWMemoir.AreaSecUnif
+import GWMemoir.AreaSecWitness
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
