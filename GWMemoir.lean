@@ -162,6 +162,8 @@ import GWMemoir.NonconstFullSmooth
 import GWMemoir.NonconstFullProps
 import GWMemoir.NonconstFullCond
 import GWMemoir.NonconstFullWitness
+import GWMemoir.NcSmoothPtsChart
+import GWMemoir.NcSmoothPts
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi

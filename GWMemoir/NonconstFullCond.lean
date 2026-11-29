@@ -16,7 +16,8 @@ points is the named condition
   `NcFullSmoothPts`: every point of `H^{3,δ₀}_c(S², u*TQ)` lying on every level is the tuple of
   blocks `v_η` of a smooth section `η`
 
-(Sobolev embedding on `ℝ × S¹` in each disc chart; not formalized here).  From it:
+(Sobolev embedding on `ℝ × S¹` in each disc chart; proved in `GWMemoir.NcSmoothPts` as
+`ncFull_smoothPts`).  From it:
 
 * `ncFull_DLn_level`: on level `m`, at a point over `v_η`, `DF_m = (D₃f(η))_m`
   (`ncFull_toBase_DLn`: the level derivatives agree along the inclusions);
