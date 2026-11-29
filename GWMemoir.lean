@@ -160,6 +160,12 @@ import GWMemoir.Wide257Pull
 import GWMemoir.Wide257Norm
 import GWMemoir.Wide257Wit
 import GWMemoir.Wide257Small
+import GWMemoir.Germ257Restrict
+import GWMemoir.Germ257Mid
+import GWMemoir.Germ257Thm
+import GWMemoir.Germ257Decay
+import GWMemoir.Germ257Wit
+import GWMemoir.Germ257DecayWit
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
