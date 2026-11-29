@@ -117,6 +117,9 @@ import GWMemoir.Reparam255Core
 import GWMemoir.Reparam255Lift
 import GWMemoir.Reparam255Deriv
 import GWMemoir.Reparam255
+import GWMemoir.Reparam255DiscSpace
+import GWMemoir.Reparam255Disc
+import GWMemoir.Reparam255DiscCor
 import GWMemoir.Trans257Shift
 import GWMemoir.Trans257Data
 import GWMemoir.Trans257
