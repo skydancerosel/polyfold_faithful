@@ -371,6 +371,9 @@ import GWMemoir.S2LinDeriv
 import GWMemoir.S2IdxChart
 import GWMemoir.S2IdxRed
 import GWMemoir.S2IdxRep
+import GWMemoir.S2LevOp
+import GWMemoir.S2LevRep
+import GWMemoir.S2LevIdx
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
