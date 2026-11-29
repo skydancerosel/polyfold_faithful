@@ -177,6 +177,10 @@ import GWMemoir.NcRegular
 import GWMemoir.NcRegularSmooth
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
+import GWMemoir.ZaNormPiece
+import GWMemoir.ZaNormRefl
+import GWMemoir.ZaNormExt
+import GWMemoir.ZaNormProps
 import GWMemoir.GluingUniformPi
 import GWMemoir.GluingUniformConst
 import GWMemoir.NeckModelsSolve
