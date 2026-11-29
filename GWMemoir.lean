@@ -117,6 +117,9 @@ import GWMemoir.Reparam255Core
 import GWMemoir.Reparam255Lift
 import GWMemoir.Reparam255Deriv
 import GWMemoir.Reparam255
+import GWMemoir.Trans257Shift
+import GWMemoir.Trans257Data
+import GWMemoir.Trans257
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
