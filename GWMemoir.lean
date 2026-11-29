@@ -206,6 +206,10 @@ import GWMemoir.NodeSecReg
 import GWMemoir.NodeSecFamily
 import GWMemoir.NodeSecUnif
 import GWMemoir.NodeSecWitness
+import GWMemoir.SobInvChart
+import GWMemoir.SobInvManifold
+import GWMemoir.SobInvGlued
+import GWMemoir.SobInvWitness
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
