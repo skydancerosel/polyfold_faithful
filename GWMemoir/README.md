@@ -149,7 +149,7 @@ The analysis is done at constant maps from the three-pointed sphere and from two
 node, and near the latter for a gluing parameter a ≠ 0 (rows above). Not yet formalized:
 
 - **Gluing.** Thm 2.57 beyond translations and rotations (and `tr257_CutoffChange`); Thm 2.55 on the disc itself (it is proved on a cylinder chart); near the nodal constant map, the uniformizer with a.
-- **Nonconstant maps.** The nonlinear ∂̄_J and the section spaces at nonconstant u beyond that model (local additions, the complex transport,
+- **Nonconstant maps.** The nonlinear ∂̄_J and the section spaces at nonconstant u beyond the model on ℝ⁴ (rows above) (local additions, the complex transport,
   the Sobolev algebra, variable-coefficient Cauchy–Riemann operators and the linearizations at a
   nonconstant J are in place); Lemma 5.20 beyond a single chart, Defs
   5.25 and 5.27–5.32.
