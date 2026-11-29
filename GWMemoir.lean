@@ -167,6 +167,10 @@ import GWMemoir.Germ257Decay
 import GWMemoir.Germ257Wit
 import GWMemoir.Germ257DecayWit
 import GWMemoir.Glue257Lift
+import GWMemoir.Glue257Collar
+import GWMemoir.Glue257Half
+import GWMemoir.Glue257Pipe
+import GWMemoir.Glue257Germ
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
