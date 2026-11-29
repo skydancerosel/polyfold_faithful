@@ -265,6 +265,16 @@ import GWMemoir.NcAnyProps
 import GWMemoir.NcAnyWitness
 import GWMemoir.NcAnyReg
 import GWMemoir.NcAnyRegProps
+import GWMemoir.NcAnyLocBase
+import GWMemoir.NcAnyLocCons
+import GWMemoir.NcAnyLocEmbed
+import GWMemoir.NcAnyLocMap
+import GWMemoir.NcAnyLocLin
+import GWMemoir.NcAnyLocReg
+import GWMemoir.NcAnyLocRegProps
+import GWMemoir.NcAnyLocProps
+import GWMemoir.NcAnyLocMain
+import GWMemoir.NcAnyLocWitness
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
