@@ -4,6 +4,8 @@ import GWMemoir.PolyfoldStructures
 import GWMemoir.FredholmSections
 import GWMemoir.Orientation
 import GWMemoir.OrientationHomotopy
+import GWMemoir.App520
+import GWMemoir.Def525
 import GWMemoir.Skeleton
 import GWMemoir.Groupoid
 import GWMemoir.Witnesses

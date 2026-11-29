@@ -17,6 +17,7 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `PolyfoldStructures.lean` | Defs 2.28–2.38 | polyfold and strong polyfold bundle structures against Defs 16.1.1 and 16.3.1 of the book |
 | `FredholmSections.lean` | Ch. 4 | Defs 4.1–4.4, the abstract part of Thm 4.6, Props 4.22, 4.24, 4.26 |
 | `Orientation.lean`, `OrientationHomotopy.lean` | App. 5.10 | orientations of sc-Fredholm sections in the memoir's Hilbert-space form: Defs 5.8–5.10, Lemmas 5.11–5.15, Thm 5.16, 5.17–5.26 for X without boundary |
+| `App520.lean`, `Def525.lean` | App. 5.10, Lemma 5.20, Defs 5.25, 5.27, 5.31, 5.32, Lemmas 5.28, 5.30, Remark 5.29 | Lemma 5.20 for any sc-smooth path, glued from single-chart pieces by a partition of unity in t (`App520.memoir_lemma_5_20`); Def 5.25 as propagation along paths, equivalent to the book's section orientations (`isMemoirSectionOrientation_iff`); the push-forwards of Def 5.27 with Lemmas 5.28, 5.30 and Remark 5.29 on orientation sets; Defs 5.31 and 5.32, equivalent to the book's Def 12.5.4 and orientability of Def 18.5.4 (`isMemoirEpOrientation_iff`, `isMemoirOrientable_iff`). Witnesses: the reflection bundle ℤ/2 ⋉ (ℝ × ℝ) (`memoir_def_5_31_witness`, `memoir_def_5_32_witness`) |
 | `Skeleton.lean` | Ch. 1, 3 | the target (Q, ω, J), nodal surfaces and stability (Defs 1.2, 1.3), stable maps (Def 1.4), the sc-scale of the model spaces; Thms 3.13 and 3.22 as named statements; Thm 3.22 gives a metrizable orbit space |
 | `Groupoid.lean` | §3.1 | the groupoid of stable maps and their isomorphisms, as the groupoidal category of Definition 19.1.1 of the book |
 | `Witnesses.lean` | Defs 1.1–1.4 | the sphere with its standard complex structure and holomorphic stereographic charts; the sphere with three marked points and the sphere with one node; constant stable maps into any target |
@@ -156,8 +157,7 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). Not yet f
   compact support and its noded version (p. 57); near the nodal constant map, the uniformizer with a.
 - **Nonconstant maps.** The nonlinear ∂̄_J and the section spaces at nonconstant u beyond the model on ℝ⁴ (rows above) (local additions, the complex transport,
   the Sobolev algebra, variable-coefficient Cauchy–Riemann operators and the linearizations at a
-  nonconstant J are in place); Lemma 5.20 beyond a single chart, Defs
-  5.25 and 5.27–5.32.
+  nonconstant J are in place).
 - **Classical inputs**, stated as named propositions: Deligne–Mumford spaces and good uniformizing
   families (Thms 1.6, 3.13, Prop 3.10), Gromov compactness (Thm 3.22), the index theorem at general u
   (Thm 4.6), orientations (Appendices 5.10, 5.11 after Lemma 5.37), and the results resting on them
