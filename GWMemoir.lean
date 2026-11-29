@@ -116,6 +116,16 @@ import GWMemoir.GlueKEstimateAnti
 import GWMemoir.GlueKEstimateAntiW
 import GWMemoir.GlueKEstimateAntiLvl
 import GWMemoir.GlueKEstimate
+import GWMemoir.GlueKScSmoothTerm
+import GWMemoir.GlueKScSmoothTermD
+import GWMemoir.GlueKScSmoothZero
+import GWMemoir.GlueKScSmoothLoc
+import GWMemoir.GlueKScSmoothConj
+import GWMemoir.GlueKScSmoothTerms
+import GWMemoir.GlueKScSmoothModel
+import GWMemoir.GlueKScSmoothSum
+import GWMemoir.GlueKScSmoothB
+import GWMemoir.GlueKScSmoothMain
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
