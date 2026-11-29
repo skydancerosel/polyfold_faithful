@@ -218,6 +218,11 @@ import GWMemoir.NodeSecReg
 import GWMemoir.NodeSecFamily
 import GWMemoir.NodeSecUnif
 import GWMemoir.NodeSecWitness
+import GWMemoir.NcNodeBase
+import GWMemoir.NcNodeRec
+import GWMemoir.NcNodeMap
+import GWMemoir.NcNodeFilled
+import GWMemoir.NcNodeWitness
 import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
