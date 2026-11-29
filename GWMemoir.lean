@@ -195,6 +195,11 @@ import GWMemoir.NcFrozenRegMul2
 import GWMemoir.NcFrozenRegCore
 import GWMemoir.NcFrozenRegBlock
 import GWMemoir.NcFrozenReg
+import GWMemoir.NcMapShift
+import GWMemoir.NcMap
+import GWMemoir.NcMapProps
+import GWMemoir.NcMapDbar
+import GWMemoir.NcMapGeneral
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
