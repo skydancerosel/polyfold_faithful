@@ -351,6 +351,9 @@ import GWMemoir.S2FrPsiSmooth
 import GWMemoir.S2FrSecIso
 import GWMemoir.S2FrFibIso
 import GWMemoir.S2FrIndex
+import GWMemoir.S2LinBlk
+import GWMemoir.S2LinCoef
+import GWMemoir.S2LinDeriv
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
