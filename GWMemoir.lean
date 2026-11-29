@@ -237,6 +237,11 @@ import GWMemoir.NcNodeDerWitness
 import GWMemoir.NcNodeRegFrozen
 import GWMemoir.NcNodeRegLocal
 import GWMemoir.NcNodeRegMain
+import GWMemoir.NcNeckMul
+import GWMemoir.NcNeckZer
+import GWMemoir.NcNeckFred
+import GWMemoir.NcNeckWitness
+import GWMemoir.NcNeckLin
 import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
