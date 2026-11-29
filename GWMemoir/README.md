@@ -176,7 +176,7 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 The analysis is done at constant maps from the three-pointed sphere and from two spheres joined at a
 node, and near the latter for a gluing parameter a ≠ 0 (rows above). Not yet formalized:
 
-- **Gluing.** for h = 0, the Lipschitz bound on the remainders over the whole plane in the germ hypothesis of Thm 2.57, and the memoir's family over all h built from one h = 0 family as a single object; the noded version of the corollary of Thm 2.55 near the nodes (p. 57),
+- **Gluing.** For h = 0, the Lipschitz bound on the remainders over the whole plane in the germ hypothesis of Thm 2.57, and the memoir's family over all h built from one h = 0 family as a single object; the noded version of the corollary of Thm 2.55 near the nodes (p. 57),
   which is Thm 2.57; near the nodal constant map, S_a as a manifold in its own right, the first two conditions of Def 2.12, other disk structures, the G-invariance, the good uniformizing family on the full set O with sections of class H^{3,δ₀} (the area bound for general maps needs Stokes' theorem for ∫u*ω), a general target Q, and Thm 3.13 for non-trivial transitions.
 - **Nonconstant maps.** The nonlinear ∂̄_J and the section spaces at nonconstant u on noded domains, and for a target manifold Q not covered by a single chart (this needs the index on non-trivial bundles, the comparison of local additions, and that the section commutes with the change of atlas; density and atlas independence are in place without nodes; the open subsets of E are covered; local additions, the complex transport,
   the Sobolev algebra, variable-coefficient Cauchy–Riemann operators and the linearizations at a
