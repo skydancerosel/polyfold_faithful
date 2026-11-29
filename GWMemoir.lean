@@ -287,6 +287,7 @@ import GWMemoir.NcQSec
 import GWMemoir.NcQSmall
 import GWMemoir.NcQMain
 import GWMemoir.NcQWitness
+import GWMemoir.NcMSphere
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
