@@ -317,6 +317,13 @@ import GWMemoir.S2SecDeriv
 import GWMemoir.S2MapChart
 import GWMemoir.S2MapForm
 import GWMemoir.S2MapDisc
+import GWMemoir.S2BlkCoef
+import GWMemoir.S2BlkMap
+import GWMemoir.S2BlkRep
+import GWMemoir.S2BlkSup
+import GWMemoir.S2BlkProj
+import GWMemoir.S2BlkSc
+import GWMemoir.S2BlkTransfer
 import GWMemoir.IndexOkProj
 import GWMemoir.IndexOkLine
 import GWMemoir.IndexOkSphere
