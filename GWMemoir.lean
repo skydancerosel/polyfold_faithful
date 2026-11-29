@@ -134,6 +134,14 @@ import GWMemoir.Embed257Loc
 import GWMemoir.Cor255Base
 import GWMemoir.Cor255Emb
 import GWMemoir.Cor255Node
+import GWMemoir.Comp51Base
+import GWMemoir.Comp51Op
+import GWMemoir.Comp51Bdd
+import GWMemoir.Comp51Fam
+import GWMemoir.Comp51Deriv
+import GWMemoir.Comp51NF
+import GWMemoir.Comp51
+import GWMemoir.Comp51Wit
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
