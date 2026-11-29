@@ -175,6 +175,12 @@ import GWMemoir.NcSmoothPtsChart
 import GWMemoir.NcSmoothPts
 import GWMemoir.NcRegular
 import GWMemoir.NcRegularSmooth
+import GWMemoir.NcFrozenRegShift
+import GWMemoir.NcFrozenRegMul
+import GWMemoir.NcFrozenRegMul2
+import GWMemoir.NcFrozenRegCore
+import GWMemoir.NcFrozenRegBlock
+import GWMemoir.NcFrozenReg
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
