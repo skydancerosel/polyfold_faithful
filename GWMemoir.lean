@@ -389,6 +389,10 @@ import GWMemoir.S2EtaOp
 import GWMemoir.S2EtaRep
 import GWMemoir.S2EtaIdx
 import GWMemoir.S2EtaProps
+import GWMemoir.S2RegConf
+import GWMemoir.S2RegCoef
+import GWMemoir.S2RegEq
+import GWMemoir.S2RegMain
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
