@@ -377,6 +377,12 @@ import GWMemoir.S2IdxRep
 import GWMemoir.S2LevOp
 import GWMemoir.S2LevRep
 import GWMemoir.S2LevIdx
+import GWMemoir.S2EtaBlk
+import GWMemoir.S2EtaMul
+import GWMemoir.S2EtaOp
+import GWMemoir.S2EtaRep
+import GWMemoir.S2EtaIdx
+import GWMemoir.S2EtaProps
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
