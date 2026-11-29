@@ -196,6 +196,9 @@ import GWMemoir.ZaNormPiece
 import GWMemoir.ZaNormRefl
 import GWMemoir.ZaNormExt
 import GWMemoir.ZaNormProps
+import GWMemoir.HalfNormExt
+import GWMemoir.HalfNormEquiv
+import GWMemoir.HalfNormProps
 import GWMemoir.GluingUniformPi
 import GWMemoir.GluingUniformConst
 import GWMemoir.NeckModelsSolve
