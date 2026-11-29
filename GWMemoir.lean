@@ -193,6 +193,11 @@ import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
 import GWMemoir.NodeFibFunctor
 import GWMemoir.NodeFibInstance
+import GWMemoir.NodeSecSmooth
+import GWMemoir.NodeSecReg
+import GWMemoir.NodeSecFamily
+import GWMemoir.NodeSecUnif
+import GWMemoir.NodeSecWitness
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
