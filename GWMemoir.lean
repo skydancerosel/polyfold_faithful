@@ -322,6 +322,10 @@ import GWMemoir.IndexOkLine
 import GWMemoir.IndexOkSphere
 import GWMemoir.IndexOkSum
 import GWMemoir.IndexOkPert
+import GWMemoir.IndexNegSub
+import GWMemoir.IndexNegLine
+import GWMemoir.IndexNegSum
+import GWMemoir.IndexLinkLocal
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
