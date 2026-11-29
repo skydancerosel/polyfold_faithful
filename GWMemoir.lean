@@ -253,6 +253,8 @@ import GWMemoir.NcAnyMap
 import GWMemoir.NcAnyLin
 import GWMemoir.NcAnyProps
 import GWMemoir.NcAnyWitness
+import GWMemoir.NcAnyReg
+import GWMemoir.NcAnyRegProps
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
