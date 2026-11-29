@@ -131,6 +131,9 @@ import GWMemoir.Embed257Witness
 import GWMemoir.Embed257Class
 import GWMemoir.Embed257Reduce
 import GWMemoir.Embed257Loc
+import GWMemoir.Cor255Base
+import GWMemoir.Cor255Emb
+import GWMemoir.Cor255Node
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
