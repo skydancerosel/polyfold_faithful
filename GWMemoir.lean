@@ -154,6 +154,12 @@ import GWMemoir.Lift257Shift
 import GWMemoir.H257Param
 import GWMemoir.H257Data
 import GWMemoir.H257Thm
+import GWMemoir.Wide257Mult
+import GWMemoir.Wide257Loc
+import GWMemoir.Wide257Pull
+import GWMemoir.Wide257Norm
+import GWMemoir.Wide257Wit
+import GWMemoir.Wide257Small
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
