@@ -304,6 +304,8 @@ import GWMemoir.AtlasIndBase
 import GWMemoir.AtlasIndSec
 import GWMemoir.AtlasIndForm
 import GWMemoir.AtlasIndSphere
+import GWMemoir.AtlasSecTransfer
+import GWMemoir.AtlasSecGW
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
