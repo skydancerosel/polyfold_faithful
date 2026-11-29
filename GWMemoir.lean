@@ -226,6 +226,13 @@ import GWMemoir.NcNodeWitness
 import GWMemoir.NcNodeFrMul
 import GWMemoir.NcNodeFrFred
 import GWMemoir.NcNodeFrWitness
+import GWMemoir.NcNodeDerSmooth
+import GWMemoir.NcNodeDerCoef
+import GWMemoir.NcNodeDerSlope
+import GWMemoir.NcNodeDerProps
+import GWMemoir.NcNodeDerCompact
+import GWMemoir.NcNodeDerMain
+import GWMemoir.NcNodeDerWitness
 import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
