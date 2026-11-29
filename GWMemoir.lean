@@ -167,6 +167,10 @@ import GWMemoir.GlueKGluedBlk
 import GWMemoir.GlueKGluedEq
 import GWMemoir.GlueKGlued
 import GWMemoir.GlueNodalProps
+import GWMemoir.NodeUnifAut
+import GWMemoir.NodeUnifDisks
+import GWMemoir.NodeUnif
+import GWMemoir.NodeUnifSc
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
