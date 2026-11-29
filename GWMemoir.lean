@@ -294,6 +294,10 @@ import GWMemoir.NcQSmall
 import GWMemoir.NcQMain
 import GWMemoir.NcQWitness
 import GWMemoir.NcMSphere
+import GWMemoir.AtlasIndBase
+import GWMemoir.AtlasIndSec
+import GWMemoir.AtlasIndForm
+import GWMemoir.AtlasIndSphere
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
