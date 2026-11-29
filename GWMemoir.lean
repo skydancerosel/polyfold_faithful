@@ -184,6 +184,8 @@ import GWMemoir.NodeUnif
 import GWMemoir.NodeUnifSc
 import GWMemoir.NodeSaSphere
 import GWMemoir.NodeSaProp312
+import GWMemoir.NodeGoodFamily
+import GWMemoir.NodeGoodInstance
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
