@@ -120,6 +120,8 @@ import GWMemoir.Reparam255
 import GWMemoir.Trans257Shift
 import GWMemoir.Trans257Data
 import GWMemoir.Trans257
+import GWMemoir.CutoffChange257Ops
+import GWMemoir.CutoffChange257
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
