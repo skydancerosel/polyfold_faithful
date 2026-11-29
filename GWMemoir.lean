@@ -208,6 +208,11 @@ import GWMemoir.NcMap
 import GWMemoir.NcMapProps
 import GWMemoir.NcMapDbar
 import GWMemoir.NcMapGeneral
+import GWMemoir.NcGenFibre
+import GWMemoir.NcGenMap
+import GWMemoir.NcGenLin
+import GWMemoir.NcGenReg
+import GWMemoir.NcGenProps
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
