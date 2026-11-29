@@ -182,6 +182,8 @@ import GWMemoir.NodeUnifAut
 import GWMemoir.NodeUnifDisks
 import GWMemoir.NodeUnif
 import GWMemoir.NodeUnifSc
+import GWMemoir.NodeSaSphere
+import GWMemoir.NodeSaProp312
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
