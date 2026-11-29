@@ -107,6 +107,10 @@ import GWMemoir.ScSmoothHatAllTermD
 import GWMemoir.ScSmoothHatAllBase
 import GWMemoir.ScSmoothHatAll
 import GWMemoir.GlueThetaSmooth
+import GWMemoir.ScSmoothGlue249Trace
+import GWMemoir.ScSmoothGlue249Rank
+import GWMemoir.ScSmoothGlue249Base
+import GWMemoir.ScSmoothGlue249
 import GWMemoir.GlueCompactZeroAbs
 import GWMemoir.GlueCompactZero
 import GWMemoir.GlueCompactZeroConv
