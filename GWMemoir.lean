@@ -223,6 +223,9 @@ import GWMemoir.NcNodeRec
 import GWMemoir.NcNodeMap
 import GWMemoir.NcNodeFilled
 import GWMemoir.NcNodeWitness
+import GWMemoir.NcNodeFrMul
+import GWMemoir.NcNodeFrFred
+import GWMemoir.NcNodeFrWitness
 import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
