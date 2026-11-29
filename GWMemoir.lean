@@ -345,6 +345,12 @@ import GWMemoir.IndexNegSum
 import GWMemoir.IndexLinkLocal
 import GWMemoir.IndexAtLocal
 import GWMemoir.IndexAtNcJ
+import GWMemoir.S2FrTransfer
+import GWMemoir.S2FrPsi
+import GWMemoir.S2FrPsiSmooth
+import GWMemoir.S2FrSecIso
+import GWMemoir.S2FrFibIso
+import GWMemoir.S2FrIndex
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
