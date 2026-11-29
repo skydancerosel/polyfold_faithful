@@ -309,6 +309,9 @@ import GWMemoir.AtlasSecGW
 import GWMemoir.S2SecForm
 import GWMemoir.S2SecRec
 import GWMemoir.S2SecDeriv
+import GWMemoir.S2MapChart
+import GWMemoir.S2MapForm
+import GWMemoir.S2MapDisc
 import GWMemoir.IndexOkProj
 import GWMemoir.IndexOkLine
 import GWMemoir.IndexOkSphere
