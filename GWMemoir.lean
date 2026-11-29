@@ -111,6 +111,12 @@ import GWMemoir.ScSmoothGlue249Trace
 import GWMemoir.ScSmoothGlue249Rank
 import GWMemoir.ScSmoothGlue249Base
 import GWMemoir.ScSmoothGlue249
+import GWMemoir.Reparam255Base
+import GWMemoir.Reparam255Param
+import GWMemoir.Reparam255Core
+import GWMemoir.Reparam255Lift
+import GWMemoir.Reparam255Deriv
+import GWMemoir.Reparam255
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
