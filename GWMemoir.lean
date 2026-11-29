@@ -309,6 +309,11 @@ import GWMemoir.AtlasSecGW
 import GWMemoir.S2SecForm
 import GWMemoir.S2SecRec
 import GWMemoir.S2SecDeriv
+import GWMemoir.IndexOkProj
+import GWMemoir.IndexOkLine
+import GWMemoir.IndexOkSphere
+import GWMemoir.IndexOkSum
+import GWMemoir.IndexOkPert
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
