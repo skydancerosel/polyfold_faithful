@@ -40,10 +40,11 @@ block representative `ncBlock_F`.
 The memoir's Proposition 4.23 (1) and (3) speak of all smooth points; the statements here are at
 the smooth points over the blocks of smooth sections.  The step from one to the other is that a
 point of `H^{3,δ₀}_c` lying on every level `H^{3+m,δ_m}` is the tuple of blocks of a smooth
-section (Sobolev embedding on `ℝ × S¹` in each disc chart); it is not formalized.  The
+section (Sobolev embedding on `ℝ × S¹` in each disc chart); this is `ncFull_smoothPts` in
+`GWMemoir.NcSmoothPts`, which gives the full forms (`memoir_proposition_4_23_nonconst_full`).  The
 regularizing clause of Proposition 4.7 for `f` itself (if `f(η)` is of class `(3+m, δ_{m+1})`
 then `η` is of class `(4+m, δ_{m+1})`) is elliptic regularity for the quasilinear `f`, with
-coefficients of class `(3+m, δ_m)`; it is not formalized either.
+coefficients of class `(3+m, δ_m)`; it is not formalized.
 -/
 
 set_option maxSynthPendingDepth 3

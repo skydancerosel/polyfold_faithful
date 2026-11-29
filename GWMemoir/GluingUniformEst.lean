@@ -19,12 +19,6 @@ with weight `guZ`, which on `[0, R]` is the weight of (4.7) (`guZSq`, `memoirNor
 (`guGSq`).
 
 **Readings** (p. 108).
-* The memoir prints `e^{δ_m R}` in front of the `Z_a` term only.  The estimates are proved with the
-  factor in front of both terms, as in the use of the estimates on p. 172, (5.51):
-  `e^{δ_m R_k/2} ‖⊖_{a_k}(y_k)‖_{m+2,δ_m} ≤ |Φ_{a_k}(y_k)|_{G^{a_k}_m}`.  With the factor on the first
-  term only, the upper bounds still hold (the printed norm is smaller); the lower bounds do not
-  hold as we read it: for `ξ⁺` supported in `R ≤ s ≤ R + 1` and `ξ⁻ = 0`, `|ξ|_F ≈ e^{δR} ‖ξ⁺(· + R)‖`
-  while the printed norm of `Φ̂_a ξ` is `≈ e^{δR/2} ‖ξ⁺(· + R)‖`.
 * The `G^a_m` norm carries the index `m + 2`; the level is `H^{3+m}`, and it is read as `m + 3`.
 
 **Statements.**  `memoir_proposition_4_13` (with `ℓ`; `ℓ = 2` is the memoir's), and

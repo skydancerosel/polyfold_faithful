@@ -103,7 +103,8 @@ def Prop_4_25 : Prop :=
 
 /-- **Memoir Proposition 4.8, p. 104** (in the coordinates): `f` is sc-smooth and, with the
 constant `s = f(0)`, the germ `f − s` is conjugated near `0` to a basic germ (the memoir's
-sc⁰-contraction germ, the book's Definition 3.1.7). -/
+sc⁰-contraction germ, the book's Definition 3.1.7).  The memoir's statement also says that `f`
+is a filled version of the section; that part is not included here. -/
 def Prop_4_8 : Prop :=
   IsScSmooth U f ∧ ∃ V : Set (E 0), IsOpen V ∧ (0 : E 0) ∈ V ∧
     IsConjugateToBasicGerm (U ∩ V) fun u => f u - f 0

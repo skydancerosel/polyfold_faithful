@@ -24,7 +24,7 @@ design reads `filledOp` at `a = 0`; `GWMemoir.GlueFilled` defines it for `a ≠ 
   shifted fibre `F¹` (`K_a` is sc⁺, continuously in `a ≠ 0`).
 * `GlueThetaScSmooth`: `(a, ξ) ↦ (1 - π̂_a) ξ` on the node pair (`hatScale a ξ - ξ`) is
   sc-smooth on `{|a| < a₀} ⊂ ℂ ⊕ F`.  It is the form of `MemoirTheorem250Two` (Theorem 2.50(2))
-  on the fibre of the section; `GWMemoir.GlueProp423Link` relates the two.
+  on the fibre of the section; `glueTheta_of_memoirTheorem250Two` (`GWMemoir.GlueThetaReduction`) relates the two.
 * `GlueCompactZero`: bullet (3) of Proposition 4.23 at the nodal parameter `a₀ = 0`, in the form
   of the family: along `a_j → 0`, `filledOp a_j h_j = y_j + z_j` with `h_j` bounded in `E_m`,
   `y_j → 0` in `F_m`, `z_j` bounded in `F_{m+1}` gives a convergent subsequence of `h_j`.  The

@@ -31,8 +31,8 @@ from two spheres joined at a node (`twoSpheres`), with weights `0 < δ₀ < δ�
 
 **What (4.18) adds.**  `filledOp_glue` and `filledOp_antiGlue` read
 `⊕̂_a(ξ) = ⊕̂_a(D h) + ½ β_a'(r⁺ - τr⁻)` and `⊖̂_a(ξ) = 2 ⊖̂_a(D h) + β_a'(r⁺ + τr⁻ - 2c')`.
-They become (4.18), `⊕̂_a ξ = ½ ∂̄₀ ⊕_a(h)` and `⊖̂_a ξ = ∂̄₀ ⊖_a(h)`, given two statements not
-formalized here: `D = ½(∂_s + J₀∂_t)` on the node pair for `s ≥ σ` (the chart-change terms of
+They become (4.18), `⊕̂_a ξ = ½ ∂̄₀ ⊕_a(h)` and `⊖̂_a ξ = ∂̄₀ ⊖_a(h)`, given two statements proved in
+`GWMemoir.GlueEquationsLeibniz` and `GWMemoir.GlueEquations` (`memoir_equation_4_18_glue`): `D = ½(∂_s + J₀∂_t)` on the node pair for `s ≥ σ` (the chart-change terms of
 `neckRowN` live near `s₀`), and the Leibniz rule
 `∂̄₀(β_a r⁺ + (1 - β_a)τr⁻) = ⊕̂_a(∂̄₀ r) + β_a'(r⁺ - τr⁻)` on `H^{3,δ₀}(ℝ × S¹)`.
 -/
