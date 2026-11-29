@@ -146,6 +146,11 @@ import GWMemoir.Pull257Neg
 import GWMemoir.Pull257Loc
 import GWMemoir.Pull257Pull
 import GWMemoir.Pull257Wit
+import GWMemoir.Lift257Ext
+import GWMemoir.Lift257Mid
+import GWMemoir.Lift257Wit
+import GWMemoir.Lift257Cut
+import GWMemoir.Lift257Shift
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
