@@ -216,6 +216,15 @@ import GWMemoir.NcGenMap
 import GWMemoir.NcGenLin
 import GWMemoir.NcGenReg
 import GWMemoir.NcGenProps
+import GWMemoir.NcJBase
+import GWMemoir.NcJBlock
+import GWMemoir.NcJReg
+import GWMemoir.NcJAtlas
+import GWMemoir.NcJGenMap
+import GWMemoir.NcJGenLin
+import GWMemoir.NcJGenReg
+import GWMemoir.NcJProps
+import GWMemoir.NcJWitness
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
