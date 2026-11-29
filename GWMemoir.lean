@@ -129,6 +129,9 @@ import GWMemoir.NonconstProps
 import GWMemoir.SobolevCompC1
 import GWMemoir.SobolevCompC1Sc
 import GWMemoir.SobolevCompC1Witness
+import GWMemoir.NonconstBlockRec
+import GWMemoir.NonconstBlock
+import GWMemoir.NonconstBlockSc1
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.GluingUniformPi
