@@ -186,6 +186,9 @@ import GWMemoir.NodeSaSphere
 import GWMemoir.NodeSaProp312
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
+import GWMemoir.NodeFibInj
+import GWMemoir.NodeFibFunctor
+import GWMemoir.NodeFibInstance
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
@@ -237,6 +240,15 @@ import GWMemoir.NcJGenLin
 import GWMemoir.NcJGenReg
 import GWMemoir.NcJProps
 import GWMemoir.NcJWitness
+import GWMemoir.NcAnyComp
+import GWMemoir.NcAnyCompH
+import GWMemoir.NcAnyCompC1
+import GWMemoir.NcAnyBlock
+import GWMemoir.NcAnyBase
+import GWMemoir.NcAnyMap
+import GWMemoir.NcAnyLin
+import GWMemoir.NcAnyProps
+import GWMemoir.NcAnyWitness
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
