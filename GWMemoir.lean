@@ -517,6 +517,10 @@ import GWMemoir.NodeQReg
 import GWMemoir.NodeQFamily
 import GWMemoir.NodeQUnif
 import GWMemoir.NodeQSphere
+import GWMemoir.SaUnifAtlas
+import GWMemoir.SaUnifPair
+import GWMemoir.SaUnifInj
+import GWMemoir.SaUnifFam
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
