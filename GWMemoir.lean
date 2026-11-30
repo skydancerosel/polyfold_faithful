@@ -274,6 +274,7 @@ import GWMemoir.NodeBelFFam
 import GWMemoir.NodeBelQSmooth
 import GWMemoir.NodeBelJDeriv
 import GWMemoir.NodeBelJCJoint
+import GWMemoir.NodeBelIJoint
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
