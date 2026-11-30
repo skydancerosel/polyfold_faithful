@@ -732,6 +732,8 @@ import GWMemoir.SaQFredJVAProd
 import GWMemoir.SaQFredJVBBlk
 import GWMemoir.SaQFredJVBMul
 import GWMemoir.SaQFredJVBJoint
+import GWMemoir.SaQFredJVCZero
+import GWMemoir.SaQFredJVCSec
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
