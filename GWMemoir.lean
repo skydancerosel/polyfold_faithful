@@ -176,6 +176,10 @@ import GWMemoir.Glue257WFlat
 import GWMemoir.Glue257WData
 import GWMemoir.Glue257WNF
 import GWMemoir.Cor255NNode
+import GWMemoir.Lem314Disks
+import GWMemoir.Lem314Iso
+import GWMemoir.Lem314Sec
+import GWMemoir.Lem314Smooth
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
