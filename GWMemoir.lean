@@ -764,6 +764,7 @@ import GWMemoir.SaQFredJVIFull
 import GWMemoir.SaQFredJVISec
 import GWMemoir.SaQFredJVIUniq
 import GWMemoir.SaQFredJVIFar
+import GWMemoir.SaQFredJVIWit
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
