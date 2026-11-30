@@ -65,6 +65,9 @@ import GWMemoir.GwIsoLenRedStruct
 import GWMemoir.GwIsoOffDom
 import GWMemoir.GwIsoOffUnif
 import GWMemoir.GwIsoOffTrans
+import GWMemoir.GwIsoBunGen
+import GWMemoir.GwIsoBunTriv
+import GWMemoir.GwIsoBunThm
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
