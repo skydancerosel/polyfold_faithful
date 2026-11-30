@@ -49,8 +49,7 @@ On the `x` half `(1, R/2 + 1) × S¹` the memoir writes `ξ⁺ = A(g(a, u)) f(a,
 ## What this file leaves open
 
 The second half of (2), sc-smoothness of `(a, u, û, η) ↦ DL_a(u) û · η` jointly in the gluing
-parameter and with all higher derivatives, needs the several-variable composition in `C^k` for
-every `k` and the dependence of the cut-off gluing on `a`; neither is formalized.  The gluing
+parameter, is in `SaQFredJVBJoint.lean` (`saQJVA_prop412_two_joint`), for `a ≠ 0`.  The gluing
 parameters here are `R ≥ 0` (`R ≥ 4` for the readings), every `ϑ`; the memoir's `a = 0` is the
 unglued case and is not part of these statements.
 -/
@@ -545,7 +544,8 @@ theorem saQJV_norm_dP_le (ρ : ℝ) : ∃ C, 0 ≤ C ∧
 /-- **Prop 4.12 (2) for `P`, the `C¹` part, on both halves**: for a fixed gluing parameter and
 level `m`, `L_a` is `C¹` on the level-`m` blocks with derivative `DL_a(v) = DM(T_a v) ∘ T_a`,
 and `η ↦ P(⊕_a η)` is `C¹` with derivative `saQJV_dP`.  The memoir's (2) also asserts that
-`(a, u, û, η) ↦ DL_a(u) û · η` is sc-smooth; that part is not formalized here. -/
+`(a, u, û, η) ↦ DL_a(u) û · η` is sc-smooth; that part is
+`saQJVA_prop412_two_joint` in `SaQFredJVBJoint.lean`. -/
 theorem saQJV_prop412_two_partial
     (A : SectionAtlas (E := E) twoSpheres (fun _ => (0 : E))) (R ϑ : ℝ) :
     (ContDiff ℝ 1 (saQJV_L J q δ h0 hmono m k (saQJV_cutX δ h0 hmono m A R ϑ)) ∧
