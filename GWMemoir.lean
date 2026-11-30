@@ -68,6 +68,9 @@ import GWMemoir.GwIsoOffTrans
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
+import GWMemoir.GwIsoFibSwap
+import GWMemoir.GwIsoFibBun
+import GWMemoir.GwIsoFibThm
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders

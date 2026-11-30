@@ -67,6 +67,9 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoBunGen.lean` | Defs 17.7.1–17.7.4 (2021), §3.6, Prop 3.39 | for a GCT with one local uniformizer Ψ (Ψ ∈ F(α) for all α, every object Ψ(q), Ψ̂ continuous) and bundle data: a strong bundle p : K → O, G acting by strong bundle maps, fibres K_q ≅ L(q) ⊂ F equivariantly (`GwIsoBunData`). Builds the vector bundle GCT W with W_{Ψ(q)} = L(q) (`gwIsoBun_V`), the strong bundle uniformizer Ψ̄ (`gwIsoBun_unif`) and F̄(α) = {Ψ̄} (`gwIsoBun_Fb`). t̄(a, k) = g ∗ k on M(Ψ̄, Ψ̄) (`gwIsoBun_transT_eq`); Proposition 3.39 (1) (`gwIsoBun_proposition_3_39`); every object carries Ψ̄ (`gwIsoBun_hasBundleUniformizers`) |
 | `GwIsoBunTriv.lean` | Prop 2.6.8 (2021) | for every uniformizer, the trivial line bundle O × ℝ (pull-back of ℝ × ℝ → ℝ along a constant map, G acting on the base) satisfies the hypotheses of `GwIsoBunGen.lean` (`gwIsoBunTriv_data`). It shows the hypotheses can be met; it is not the bundle W of the memoir |
 | `GwIsoBunThm.lean` | Thm 1.10, §3.6 | for the self-node family at the length of Ψ and on the full core, for E ≠ 0 and bundle data D over Ψ: Proposition 3.39 on the transition set and bundle uniformizers on every class (`gwIsoBunL_proposition_3_39`, `gwIsoBunL_hasBundleUniformizersOnClasses`). The strong polyfold bundle structure on \|P\| : \|W\| → Z over the polyfold structure of Z, independent of the covering family (`memoir_theorem_1_10_gwIsoLen_partial`, `memoir_theorem_1_10_gwIso_partial`). Witness with the trivial line bundle (`memoir_theorem_1_10_gwIsoLen_partial_triv`). The fibre of (0,1)-forms along Ψ(a, v) is a hypothesis here |
+| `GwIsoFibSwap.lean` | §2.4, Thm 2.50, Def 3.11 | the pull-back along R on the node pairs F̂ of the forms, T(ξ⁺, ξ⁻) = (−ξ⁻(−s, −t), −ξ⁺(−s′, −t′)), an involutive sc-operator (`gwIsoFib_swap`, `gwIsoFib_swapOp`); ⊕̂_a(Tξ) = −⊕̂_a(ξ)(R − s, ϑ − t) and ⊖̂_a(Tξ) = ⊖̂_a(ξ)(R − s, ϑ − t) (`gwIsoFib_phiHat_swap`); π̂_a commutes with T for every a (`gwIsoFib_piHatT_swap`) |
+| `GwIsoFibBun.lean` | Thm 2.50(2), §3.6, Defs 2.6.1–2.6.8 (2021) | F = ∏_{k < dim E} F̂; (a, ξ) ↦ π̂_{ρ(a)} ξ is sc-smooth on {\|a\| < 1/2} ⊂ ℂ ⊕ F and on ℂ ⊕ F¹ (`gwIsoFib_rho_isScSmooth`, `gwIsoFib_rho_isScSmooth_one`); R(a, ξ) = (a, π̂_{ρ(a)} ξ) is a strong bundle retraction (`gwIsoFib_R_isStrongBundleRetraction`); the strong bundle K_D → D = {\|a\| < 1/2} with fibre π̂_{ρ(a)}(F) (`gwIsoFib_bundleD`), ℤ/2 acting by strong bundle maps (`gwIsoFib_isStrongBundleMap_act`); its pull-back K → O along q ↦ a (`gwIsoFib_B`), ℤ/2 acting by strong bundle maps over the action on O (`gwIsoFib_isStrongBundleMap_smul`) |
+| `GwIsoFibThm.lean` | Thm 1.10, §3.6 | bundle data over Ψ with L(q) = π̂_{ρ(a)}(F) = ker ⊖̂_{ρ(a)} for q = (a, v) and ℤ/2 acting by the pull-back along R (`gwIsoFib_data`); L(q) = F for a = 0 (`gwIsoFib_rep_L_zero`); the strong polyfold bundle structure of Theorem 1.10 for this bundle, independent of the covering family (`memoir_theorem_1_10_gwIsoLen_partial_fib`). The bundle is the node pair of the forms; the forms away from the node are not included |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -494,10 +497,15 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   space. The vector bundle W with fibre L(q) over Ψ(q) then carries a strong polyfold bundle
   structure over the polyfold structure of Z. Proposition 3.39 holds on the transition set
   (`GwIsoBunGen.lean`, `GwIsoBunThm.lean`). The trivial line bundle shows that the conditions
-  can be met (`GwIsoBunTriv.lean`). The bundle of the memoir is not built here. Its fibre over
-  Ψ(a, v) is the space of H^{2,δ₀} (0,1)-forms along the map, on the nodal sphere for a = 0 and
-  on S_a for a ≠ 0, carried by the hat gluing ⊕̂_a, with ℤ/2 acting by pull-back along R and
-  R_a.
+  can be met (`GwIsoBunTriv.lean`). The fibre of the memoir over Ψ(a, v) is the space of
+  H^{2,δ₀} (0,1)-forms along the map, on the nodal sphere for a = 0 and on S_a for a ≠ 0,
+  carried by the hat gluing ⊕̂_a, with ℤ/2 acting by pull-back along R and R_a. Its node pair is
+  built here: the forms on the two half-cylinders at the node, one copy for each real coordinate
+  of E, with fibre π̂_{ρ(a)}(F) = ker ⊖̂_{ρ(a)} over Ψ(a, v) (all of F for a = 0). It is a strong
+  bundle by Theorem 2.50(2), and ℤ/2 acts on it by the pull-back along R, which commutes with
+  every π̂_a. Theorem 1.10 holds for this bundle (`GwIsoFibSwap.lean`, `GwIsoFibBun.lean`,
+  `GwIsoFibThm.lean`). The forms away from the node, on which ℤ/2 acts by the chart change of the
+  discs, are not included.
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,
