@@ -420,6 +420,9 @@ import GWMemoir.S2GenIso
 import GWMemoir.S2GenProps
 import GWMemoir.S2MobMap
 import GWMemoir.S2MobPull
+import GWMemoir.LocAddCmpPt
+import GWMemoir.LocAddCmpTransfer
+import GWMemoir.LocAddCmpS2
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
