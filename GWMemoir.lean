@@ -285,6 +285,12 @@ import GWMemoir.AreaHReg
 import GWMemoir.AreaHSecFamily
 import GWMemoir.AreaHSecUnif
 import GWMemoir.AreaHSecWitness
+import GWMemoir.AreaPDecay
+import GWMemoir.AreaPChart
+import GWMemoir.AreaPStokes
+import GWMemoir.AreaPSobolev
+import GWMemoir.AreaPGlued
+import GWMemoir.AreaPWitness
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
