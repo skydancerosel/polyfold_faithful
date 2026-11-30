@@ -264,6 +264,9 @@ import GWMemoir.NodeBelReg
 import GWMemoir.NodeBelInf
 import GWMemoir.NodeBelAcs
 import GWMemoir.NodeBelKS
+import GWMemoir.NodeBelSmooth
+import GWMemoir.NodeBelS2
+import GWMemoir.NodeBelMob
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
