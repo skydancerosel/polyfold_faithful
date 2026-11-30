@@ -692,6 +692,13 @@ import GWMemoir.SaDiskLowSec
 import GWMemoir.SaDiskLowInv
 import GWMemoir.SaDiskLowCore
 import GWMemoir.SaDiskLowTwo
+import GWMemoir.SaDiskLowHPair
+import GWMemoir.SaDiskLowHInv
+import GWMemoir.SaDiskLowHCore
+import GWMemoir.SaDiskLowHTwo
+import GWMemoir.SaDiskLowHQBound
+import GWMemoir.SaDiskLowHQ
+import GWMemoir.SaDiskLowHQTwo
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
