@@ -65,6 +65,11 @@ import GWMemoir.GwIsoLenRedStruct
 import GWMemoir.GwIsoOffDom
 import GWMemoir.GwIsoOffUnif
 import GWMemoir.GwIsoOffTrans
+import GWMemoir.GwIsoIsoLoc
+import GWMemoir.GwIsoIsoSec
+import GWMemoir.GwIsoIsoRep
+import GWMemoir.GwIsoIsoCore
+import GWMemoir.GwIsoIsoUnif
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
