@@ -175,6 +175,7 @@ import GWMemoir.Glue257HFam
 import GWMemoir.Glue257WFlat
 import GWMemoir.Glue257WData
 import GWMemoir.Glue257WNF
+import GWMemoir.Cor255NNode
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
