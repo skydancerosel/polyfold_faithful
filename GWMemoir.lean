@@ -404,6 +404,10 @@ import GWMemoir.S2RegConf
 import GWMemoir.S2RegCoef
 import GWMemoir.S2RegEq
 import GWMemoir.S2RegMain
+import GWMemoir.S2GenRot
+import GWMemoir.S2GenMat
+import GWMemoir.S2GenIso
+import GWMemoir.S2GenProps
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
