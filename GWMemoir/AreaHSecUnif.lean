@@ -463,7 +463,7 @@ theorem memoir_theorem_1_10_areaHSec {V : (areaHSecGCT om k hk d).VectorBundle}
       W.polyfold = (areaHSecPC om k hk d).polyfoldClass hZ ∧
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ (isEffective_toPolyfoldConstruction _ areaHSecU_locallyFaithful) _ c :=
-  memoir_theorem_1_10 areaHSecU_tangentFaithful areaHSecU_locallyFaithful Fb h339 hF
+  memoir_theorem_1_10 areaHSecU_tangentFaithful areaHSecU_locallyFaithful Fb h339 hF.onClasses
 
 end Bundle
 

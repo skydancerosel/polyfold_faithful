@@ -294,7 +294,8 @@ theorem memoir_theorem_1_10_sdgQCU_gen
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ
           (isEffective_toPolyfoldConstruction _ (sdgQCU_locallyFaithful hx1 hy1)) _ c :=
-  memoir_theorem_1_10 (sdgQCU_tangentFaithful hx1 hy1) (sdgQCU_locallyFaithful hx1 hy1) Fb h339 hF
+  memoir_theorem_1_10 (sdgQCU_tangentFaithful hx1 hy1) (sdgQCU_locallyFaithful hx1 hy1)
+    Fb h339 hF.onClasses
 
 end Bundle
 

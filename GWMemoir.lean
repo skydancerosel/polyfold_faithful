@@ -245,6 +245,7 @@ import GWMemoir.NodeUnifSc
 import GWMemoir.NodeSaSphere
 import GWMemoir.NodeSaProp312
 import GWMemoir.NodeSaMfdMob
+import GWMemoir.Thm110Hyps
 import GWMemoir.NodeSaMfd
 import GWMemoir.NodeDef212Coord
 import GWMemoir.NodeDef212

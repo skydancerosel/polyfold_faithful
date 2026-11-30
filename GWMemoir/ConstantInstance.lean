@@ -91,7 +91,7 @@ theorem memoir_theorem_1_10_const {V : (constGCT om k δ).VectorBundle}
       W.polyfold = (constPC om k δ).polyfoldClass hZ ∧
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ (isEffective_toPolyfoldConstruction _ constU_locallyFaithful) _ c :=
-  memoir_theorem_1_10 constU_tangentFaithful constU_locallyFaithful Fb h339 hF
+  memoir_theorem_1_10 constU_tangentFaithful constU_locallyFaithful Fb h339 hF.onClasses
 
 end Base
 

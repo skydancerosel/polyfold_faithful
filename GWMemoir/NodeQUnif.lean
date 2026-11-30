@@ -462,7 +462,7 @@ theorem memoir_theorem_1_10_nodeQ {V : (nodeQGCT om k hδ d).VectorBundle}
       W.polyfold = (nodeQPC om k hδ d).polyfoldClass hZ ∧
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ (isEffective_toPolyfoldConstruction _ nodeQU_locallyFaithful) _ c :=
-  memoir_theorem_1_10 nodeQU_tangentFaithful nodeQU_locallyFaithful Fb h339 hF
+  memoir_theorem_1_10 nodeQU_tangentFaithful nodeQU_locallyFaithful Fb h339 hF.onClasses
 
 end Bundle
 

@@ -38,7 +38,8 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `SectionSpaces.lean` | §3.1 | the section spaces H^{3,δ₀}_c(S, u*TQ) and E_u inside a finite product of disc and neck pieces, the neck pieces in holomorphic polar coordinates (Def 1.1) |
 | `LocalAddition.lean` | Def 3.6 | the exponential map read as a local addition affine in the charts; that the geodesic exponential is one is stated |
 | `CauchyRiemann.lean`, `CauchyRiemannSection.lean` | §4.2 | ∂̄_J on stable maps, its naturality under isomorphisms, and the section functor it defines |
-| `Bundle.lean` | Prop 3.39, Thm 1.10 | the strong polyfold bundle W → Z from the named Prop 3.39 |
+| `Bundle.lean` | Prop 3.39, Thm 1.10 | the strong polyfold bundle W → Z from the named Prop 3.39, with strong bundle uniformizers at one object of every isomorphism class |
+| `Thm110Hyps.lean` | Thm 1.10, §3.6 | with the point-finiteness of the family, bundle uniformizers at every object put every object into the image of a uniformizer, so every isomorphism class is finite; on the stable maps with at least three marked points the class of a constant map is infinite (Möbius maps z ↦ c/z), so that form leaves no object (`gw_theorem_1_10_objectwise_isEmpty`). Thm 1.10 asks the bundle uniformizers on classes, which follows from Prop 3.10 and a lift of every uniformizer |
 | `CauchyRiemannFredholm.lean` | Thm 1.11 | from the named Props 4.7, 4.23, 4.25: ∂̄_J is an sc-Fredholm section with tame germs, its solution set the classes of J-holomorphic stable maps |
 | `Fibres.lean`, `FibreRepresentation.lean`, `FibreInstance.lean` | §1.2 | the fibres of W: forms of class (2+m, δ_m) inside a finite product over an atlas (completeness and density stated); ∂̄_J of a constant map is 0; the fibre representation and its instances |
 | `Evaluation.lean`, `EvaluationForms.lean` | Thm 1.12 | finite-dimensional manifolds and their products as polyfolds, smooth forms as sc-forms (closed to closed), ev : Z → Q^m (its sc-smoothness on uniformizers stated), and Thm 1.12 for closed forms on Q^m |
@@ -316,7 +317,11 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
   construction of §3 is to supply: the core-smoothness class is closed under the group action, inverses
   and composition, and each object maps to finitely many uniformizers (the locally finite refinement of
   §3.5). Prop 3.10, the existence of good uniformizers at every object, is a hypothesis of the final
-  statement: without it the conclusions of Thms 3.13 and 3.22 would hold for an empty family.
+  statement: without it the conclusions of Thms 3.13 and 3.22 would hold for an empty family. It is
+  used on classes (one object of every isomorphism class), and so are the strong bundle uniformizers
+  of Thm 1.10: asked at every object, together with the finiteness above, they would put every
+  object into the image of a uniformizer, while a constant stable map with three marked points has
+  infinitely many isomorphic copies (`Thm110Hyps.lean`).
 - **Gluing (§2.4).** The spaces on half-cylinders and on the finite cylinders Z_a are taken as
   restrictions of the cylinder spaces. On Z_a the restriction norm is equivalent to the
   intrinsic norm with constants independent of a (`zaN_norm_equiv`), and on the half-cylinders
@@ -337,7 +342,7 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
   fibre map is injective only on continuous forms (`not_factor_of_injOn_fibreElements`);
   `FibreRepresentation` asks for exactly that, and Thm 1.11 uses that ∂̄_J u is continuous.
 - **How Thms 1.10–1.12 are reached.** The bundle W → Z is taken in the form of Chapter 17.7 of the book
-  (Prop 3.39 stated there). The fibre hypotheses of Thm 1.11 hold on the constant maps from the sphere
+  (Prop 3.39 stated there), with the lifted families at one object of every isomorphism class. The fibre hypotheses of Thm 1.11 hold on the constant maps from the sphere
   with three marked points with no named proposition (`memoir_theorem_1_11_fibre_nonvacuous`), and on
   stable maps without nodes given the change-of-coordinates bound `AllPullbackBounded`. On the constant
   maps from that sphere the uniformizer construction (Def 19.1.3 of the book) is built and every named

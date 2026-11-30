@@ -334,7 +334,7 @@ theorem memoir_theorem_1_10_saQCU_shrink
       W.polyfold = (saQCUPC om q J hsm G δ h0 hmono hA hδ hδ0 hG hβ h1 hh).polyfoldClass hZ ∧
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ (isEffective_toPolyfoldConstruction _ (saQCU_locallyFaithful hh)) _ c :=
-  memoir_theorem_1_10 (saQCU_tangentFaithful hh) (saQCU_locallyFaithful hh) Fb h339 hF
+  memoir_theorem_1_10 (saQCU_tangentFaithful hh) (saQCU_locallyFaithful hh) Fb h339 hF.onClasses
 
 end Bundle
 

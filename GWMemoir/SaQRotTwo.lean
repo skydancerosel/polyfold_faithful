@@ -289,7 +289,8 @@ theorem memoir_theorem_1_10_saQCUR_shrinkRot
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ
           (isEffective_toPolyfoldConstruction _ (saQCUR_locallyFaithful hh θx θy)) _ c :=
-  memoir_theorem_1_10 (saQCUR_tangentFaithful hh θx θy) (saQCUR_locallyFaithful hh θx θy) Fb h339 hF
+  memoir_theorem_1_10 (saQCUR_tangentFaithful hh θx θy) (saQCUR_locallyFaithful hh θx θy)
+    Fb h339 hF.onClasses
 
 end Bundle
 

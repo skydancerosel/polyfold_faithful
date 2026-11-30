@@ -364,7 +364,7 @@ theorem memoir_theorem_1_10_saQ
       W.polyfold = (saQPC om q J hsm G δ h0 hmono hA hδ hδ0 hG hβ h1).polyfoldClass hZ ∧
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ (isEffective_toPolyfoldConstruction _ saQ_locallyFaithful) _ c :=
-  memoir_theorem_1_10 saQ_tangentFaithful saQ_locallyFaithful Fb h339 hF
+  memoir_theorem_1_10 saQ_tangentFaithful saQ_locallyFaithful Fb h339 hF.onClasses
 
 end Bundle
 

@@ -24,14 +24,17 @@ lifted families), the strong polyfold bundle construction of Definition 17.7.4, 
   Proposition 3.39 (1) on the transition sets; (2), (3) hold for the pull-back form
   (`modelMu_unit`, `modelMu_comp` of the book).  `ofProposition_3_39`: the strong polyfold
   bundle construction of Definition 17.7.4.
-* `HasBundleUniformizers Fb`: every object `α` carries a strong bundle uniformizer of `F̄(α)`
-  (the memoir lifts every good uniformizing family); `exists_bundleCoveringFamily`: then a
-  covering family of strong bundle uniformizers exists (index set `|C|`).
+* `HasBundleUniformizersOnClasses Fb`: one object of every isomorphism class carries a strong
+  bundle uniformizer of `F̄` (the memoir lifts the good uniformizing families);
+  `exists_bundleCoveringFamily`: then a covering family of strong bundle uniformizers exists
+  (index set `|C|`).  `HasBundleUniformizers Fb` (every object carries one) implies it
+  (`HasBundleUniformizers.onClasses`); `hasBundleUniformizersOnClasses_of_lift`: it follows from
+  uniformizers of `F` on every class and a lift of every member of `F`.
 * `bundleOf hZ hE Q c` (`bundleModelBundle` with the local regularity property from
   `isLRLocal_of_isEffective`), `bundleOf_eq` (independent of the covering family),
   `polyfold_bundleOf` (its base is the polyfold `c_C` of `S`, Theorem 17.1.26).
 * `strongPolyfoldBundle_of_3_39`: for a polyfold construction with (ZHOU) that is effective,
-  Proposition 3.39 and bundle uniformizers at every object give a strong polyfold bundle on
+  Proposition 3.39 and bundle uniformizers on every class give a strong polyfold bundle on
   `|P| : |E| → |C|` over `c_C`, independent of the covering family; witness
   `strongPolyfoldBundle_of_3_39_reflection` (the reflection bundle of the book, with `−1` acting
   on the fibre by `−1`).
@@ -51,6 +54,11 @@ lifted families), the strong polyfold bundle construction of Definition 17.7.4, 
 * The local regularity property of Definition 16.3.1 is not in the memoir's Definition 2.38;
   it follows from (ZHOU) and effectiveness (Propositions 7.4.22, 8.4.3 of the book), both of
   which `memoir_polyfold_structure` gives for `Z`.
+* The bundle uniformizers are asked at one object of every isomorphism class, which is what the
+  covering family uses.  Asked at every object, together with `PointFinite`, they leave no object
+  on the category of stable maps with at least three marked points
+  (`GWMemoir.gw_theorem_1_10_objectwise_isEmpty`): the hypothesis then puts every object into
+  the image of a uniformizer of `F`, while the class of a constant stable map is infinite.
 -/
 
 set_option maxSynthPendingDepth 3
@@ -97,19 +105,42 @@ theorem proposition_3_39_of
 def HasBundleUniformizers (Fb : V.StrongBundleUniformizerConstruction S) : Prop :=
   ∀ α, (Fb.F α).Nonempty
 
+/-- **One object of every isomorphism class carries a strong bundle uniformizer of `F̄`** (the
+lifted families of §3.6, at the centres of the good uniformizing families). -/
+def HasBundleUniformizersOnClasses (Fb : V.StrongBundleUniformizerConstruction S) : Prop :=
+  ∀ z : C.toGroupoidStr.OrbitSpace, ∃ α, C.toGroupoidStr.π α = z ∧ (Fb.F α).Nonempty
+
+/-- Bundle uniformizers at every object give bundle uniformizers on every class. -/
+theorem HasBundleUniformizers.onClasses {Fb : V.StrongBundleUniformizerConstruction S}
+    (h : HasBundleUniformizers Fb) : HasBundleUniformizersOnClasses Fb := fun z =>
+  Quotient.inductionOn z fun α => ⟨α, rfl, h α⟩
+
+/-- **Bundle uniformizers on every class from uniformizers on every class and lifts**: if every
+class meets an object `α` with `F(α) ≠ ∅`, and every member of every `F(α)` is the underlying
+uniformizer of a member of `F̄(α)` (the memoir lifts every good uniformizing family), then
+`HasBundleUniformizersOnClasses`. -/
+theorem hasBundleUniformizersOnClasses_of_lift {Fb : V.StrongBundleUniformizerConstruction S}
+    (hS : ∀ z : C.toGroupoidStr.OrbitSpace, ∃ α, C.toGroupoidStr.π α = z ∧ (S.F α).Nonempty)
+    (hl : ∀ α, ∀ Ψ ∈ S.F α, ∃ Ψb ∈ Fb.F α, Ψb.base = Ψ) : HasBundleUniformizersOnClasses Fb :=
+  fun z =>
+    let ⟨α, hα, Ψ, hΨ⟩ := hS z
+    let ⟨Ψb, hΨb, _⟩ := hl α Ψ hΨ
+    ⟨α, hα, Ψb, hΨb⟩
+
 open StrongPolyfoldBundleConstruction in
-/-- **A covering family of strong bundle uniformizers exists** when every object carries one:
-for every class `z ∈ |C|` a member of `F̄(α)`, `α` a representative of `z`. -/
+/-- **A covering family of strong bundle uniformizers exists** when one object of every class
+carries one: for every class `z ∈ |C|` a member of `F̄(α)`, `α` an object of `z` with
+`F̄(α) ≠ ∅`. -/
 theorem exists_bundleCoveringFamily (Q : V.StrongPolyfoldBundleConstruction S)
-    (h : HasBundleUniformizers Q.toStrongBundleUniformizerConstruction) :
+    (h : HasBundleUniformizersOnClasses Q.toStrongBundleUniformizerConstruction) :
     Nonempty Q.BundleCoveringFamily := by
   classical
-  let Ψ : C.toGroupoidStr.OrbitSpace → Q.Unif := fun z =>
-    ⟨(h (Quotient.out z)).some, Quotient.out z, (h (Quotient.out z)).some_mem⟩
+  choose α hα hne using h
+  let Ψ : C.toGroupoidStr.OrbitSpace → Q.Unif := fun z => ⟨(hne z).some, α z, (hne z).some_mem⟩
   refine ⟨⟨C.toGroupoidStr.OrbitSpace, Ψ, eq_univ_of_forall fun z => mem_iUnion.2 ⟨z, ?_⟩⟩⟩
-  have hat := S.isAt _ _ (Q.base_mem _ _ (h (Quotient.out z)).some_mem)
+  have hat := S.isAt _ _ (Q.base_mem _ _ (hne z).some_mem)
   have := (Q.modelBase Ψ z).1.mem_footprint_of_isAt hat
-  rwa [show C.toGroupoidStr.π (Quotient.out z) = z from Quotient.out_eq z] at this
+  rwa [hα z] at this
 
 variable (hZ : S.IsZhou) (hE : S.IsEffective) (Q : V.StrongPolyfoldBundleConstruction S)
 
@@ -128,9 +159,10 @@ theorem polyfold_bundleOf (c : Q.BundleCoveringFamily) :
   S.polyfoldClass_eq hZ c.base
 
 /-- **Proposition 3.39 and the lifted families give a strong polyfold bundle** over the polyfold
-`c_C` of an effective polyfold construction with (ZHOU), independent of the covering family. -/
+`c_C` of an effective polyfold construction with (ZHOU), independent of the covering family; the
+lifted families are asked on every class (`HasBundleUniformizersOnClasses`). -/
 theorem strongPolyfoldBundle_of_3_39 (Fb : V.StrongBundleUniformizerConstruction S)
-    (h339 : Proposition_3_39 Fb) (hF : HasBundleUniformizers Fb) :
+    (h339 : Proposition_3_39 Fb) (hF : HasBundleUniformizersOnClasses Fb) :
     ∃ W : StrongPolyfoldBundle V.proj.orbitMap, W.polyfold = S.polyfoldClass hZ ∧
       ∀ c : (ofProposition_3_39 Fb h339).BundleCoveringFamily,
         W = bundleOf hZ hE (ofProposition_3_39 Fb h339) c := by
@@ -147,7 +179,8 @@ open PolyfoldConstruction ReflectionBundle
 
 /-- **The hypotheses of `strongPolyfoldBundle_of_3_39` hold in a non-degenerate case**: the
 reflection bundle `ℝ × ℝ → ℝ` over `ℤ/2 ⋉ ℝ` of the book (non-trivial isotropy at `0`, acting on
-the fibre by `−1`) satisfies Proposition 3.39 and has bundle uniformizers at every object. -/
+the fibre by `−1`) satisfies Proposition 3.39 and has bundle uniformizers at every object, hence
+on every class. -/
 theorem strongPolyfoldBundle_of_3_39_reflection :
     ∃ W : StrongPolyfoldBundle reflV.proj.orbitMap,
       W.polyfold = reflectionConstruction.polyfoldClass reflection_isZhou ∧
@@ -155,7 +188,7 @@ theorem strongPolyfoldBundle_of_3_39_reflection :
           (proposition_3_39_of reflQ)).BundleCoveringFamily,
         W = bundleOf reflection_isZhou reflection_isEffective _ c :=
   strongPolyfoldBundle_of_3_39 reflection_isZhou reflection_isEffective _ (proposition_3_39_of reflQ)
-    fun _ => ⟨_, mem_singleton _⟩
+    (HasBundleUniformizers.onClasses fun _ => ⟨_, mem_singleton _⟩)
 
 end Witness
 
@@ -192,15 +225,19 @@ variable {h310 H hCS hPF h322 h16}
 Definitions 17.7.4, 16.3.1, 16.3.4): with Proposition 3.10, Theorems 3.13, 3.22, 1.6 (second
 countability) and the faithfulness of the actions (the hypotheses of `memoir_polyfold_structure`),
 and for the bundle a vector bundle GCT `P : E → Z` with a compatible strong bundle uniformizer
-construction `F̄` (the lifted families) satisfying Proposition 3.39, the bundle `|P| : |E| → Z`
-carries a strong polyfold bundle structure over the polyfold structure of `Z`, independent of
-the covering family. -/
+construction `F̄` (the lifted families, at one object of every class) satisfying Proposition
+3.39, the bundle `|P| : |E| → Z` carries a strong polyfold bundle structure over the polyfold
+structure of `Z`, independent of the covering family.
+
+`HasBundleUniformizers Fb` gives the hypothesis through `HasBundleUniformizers.onClasses`; on the
+category of all stable maps with at least three marked points it does not hold together with
+`PointFinite U` as we read it (`GWMemoir.gw_theorem_1_10_objectwise_isEmpty`). -/
 theorem memoir_theorem_1_10
     (hTF : ∀ (α : C.Obj), ∀ Ψ ∈ U.F α, ∀ y : Ψ.P.SmoothLevel, IsTangentFaithfulAt Ψ y)
     (hLF : ∀ (α : C.Obj), ∀ Ψ ∈ U.F α, IsLocallyFaithful Ψ)
     {V : (gwGCT h310 H hCS hPF h322 h16).VectorBundle}
     (Fb : V.StrongBundleUniformizerConstruction (gwPolyfoldConstruction h310 H hCS hPF h322 h16))
-    (h339 : Proposition_3_39 Fb) (hF : HasBundleUniformizers Fb) :
+    (h339 : Proposition_3_39 Fb) (hF : HasBundleUniformizersOnClasses Fb) :
     ∃ (hZ : (gwPolyfoldConstruction h310 H hCS hPF h322 h16).IsZhou)
       (W : StrongPolyfoldBundle V.proj.orbitMap),
       W.polyfold = (gwPolyfoldConstruction h310 H hCS hPF h322 h16).polyfoldClass hZ ∧
