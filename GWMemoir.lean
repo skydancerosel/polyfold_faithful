@@ -724,6 +724,8 @@ import GWMemoir.SaDiskLowJHolo
 import GWMemoir.SaDiskLowLTheta
 import GWMemoir.SaDiskNlDisks
 import GWMemoir.SaDiskNlGlue
+import GWMemoir.SaDiskNlPhiPar
+import GWMemoir.SaDiskNlPhi
 import GWMemoir.NodeTwoSurf
 import GWMemoir.NodeTwoMfd
 import GWMemoir.NodeTwoLShrink
