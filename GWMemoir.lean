@@ -87,6 +87,8 @@ import GWMemoir.GwIsoMixU
 import GWMemoir.GwIsoPairClosedG
 import GWMemoir.GwIsoPairClosedMix
 import GWMemoir.GwIsoPairClosed
+import GWMemoir.GwIsoPairRedFaith
+import GWMemoir.GwIsoPairRedStruct
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
