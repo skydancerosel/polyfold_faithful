@@ -473,6 +473,12 @@ import GWMemoir.LocAddBlkMul
 import GWMemoir.LocAddBlkSec
 import GWMemoir.LocAddBlkSecRep
 import GWMemoir.LocAddBlkChange
+import GWMemoir.S2HolChart
+import GWMemoir.S2HolCoef
+import GWMemoir.S2HolBlk
+import GWMemoir.S2HolSec
+import GWMemoir.S2HolProps
+import GWMemoir.S2HolChange
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
