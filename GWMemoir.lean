@@ -584,6 +584,12 @@ import GWMemoir.S2JPullOp
 import GWMemoir.S2JPullRep
 import GWMemoir.S2JPullIdx
 import GWMemoir.S2JPullWit
+import GWMemoir.S2QChart
+import GWMemoir.S2QForm
+import GWMemoir.S2QBlk
+import GWMemoir.S2QSc
+import GWMemoir.S2QWit
+import GWMemoir.S2QProd
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
