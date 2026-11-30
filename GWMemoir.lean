@@ -94,6 +94,9 @@ import GWMemoir.GwIsoPairPropMixed
 import GWMemoir.GwIsoFormHatSa
 import GWMemoir.GwIsoFormHatGlue
 import GWMemoir.GwIsoFormHatThm
+import GWMemoir.GwIsoQNoGo
+import GWMemoir.GwIsoQClosed
+import GWMemoir.GwIsoQFactor
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
