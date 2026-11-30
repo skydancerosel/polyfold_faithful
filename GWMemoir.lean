@@ -259,6 +259,11 @@ import GWMemoir.NodeBelCT
 import GWMemoir.NodeBelBeur
 import GWMemoir.NodeBelPsiB
 import GWMemoir.NodeBelHomeo
+import GWMemoir.NodeBelDiff
+import GWMemoir.NodeBelReg
+import GWMemoir.NodeBelInf
+import GWMemoir.NodeBelAcs
+import GWMemoir.NodeBelKS
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
