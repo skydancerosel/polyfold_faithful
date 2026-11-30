@@ -53,6 +53,15 @@ import GWMemoir.GwIsoTransSet
 import GWMemoir.GwIsoTransCS
 import GWMemoir.GwIsoRedCS
 import GWMemoir.GwIsoRedStruct
+import GWMemoir.GwIsoLenRho
+import GWMemoir.GwIsoLenSplice
+import GWMemoir.GwIsoLenInj
+import GWMemoir.GwIsoLenUnif
+import GWMemoir.GwIsoLenFaith
+import GWMemoir.GwIsoLenTransSet
+import GWMemoir.GwIsoLenTransCS
+import GWMemoir.GwIsoLenRedCS
+import GWMemoir.GwIsoLenRedStruct
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
