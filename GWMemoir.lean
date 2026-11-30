@@ -507,6 +507,11 @@ import GWMemoir.Index46Models
 import GWMemoir.Index46FBridge
 import GWMemoir.Index46FMain
 import GWMemoir.Index46FModels
+import GWMemoir.Index46GObstruct
+import GWMemoir.Index46GChart
+import GWMemoir.Index46GGW
+import GWMemoir.Index46GConst
+import GWMemoir.Index46GSec
 import GWMemoir.NodeQBase
 import GWMemoir.NodeQReg
 import GWMemoir.NodeQFamily
