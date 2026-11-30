@@ -573,6 +573,12 @@ import GWMemoir.S2JFredRep
 import GWMemoir.S2JFredIdx
 import GWMemoir.S2JFredOri
 import GWMemoir.S2JFredWit
+import GWMemoir.S2JPullTh
+import GWMemoir.S2JPullMul
+import GWMemoir.S2JPullOp
+import GWMemoir.S2JPullRep
+import GWMemoir.S2JPullIdx
+import GWMemoir.S2JPullWit
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
