@@ -271,6 +271,7 @@ import GWMemoir.NodeBelKChart
 import GWMemoir.NodeBelKPar
 import GWMemoir.NodeBelPDiff
 import GWMemoir.NodeBelFFam
+import GWMemoir.NodeBelQSmooth
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
