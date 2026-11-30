@@ -51,6 +51,8 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoFullFaith.lean` | Def 3.9, Prop 3.12 | for E ≠ 0 this uniformizer is locally faithful (`gwIsoF_isLocallyFaithful`) and tangent-faithful at every smooth point (`gwIsoF_isTangentFaithfulAt`), through a vector w with R w ≠ w in every fibre of the core and Dr(a, v)(0, w) = (0, π_a w) for the retraction of a splicing (`gwIsoF_scDeriv_retr`); witness: for every E ≠ 0, ω and cut-off an atlas, a neck and weights with all hypotheses, ℤ/2 moving a point over a ≠ 0 (`gwIsoF_witness`) |
 | `GwIsoFullLen.lean` | §2.4 (pp. 45–47), Def 3.11 | the readings of Ψ at the self-node are the atlas readings one unit deeper on each side (`gwIsoL_readings`), and this shift turns ⊕ and ⊖ at length R into ⊕ and ⊖ at length R + 2 (`gwIsoL_glue_shift`, `gwIsoL_anti_shift`); so Ψ(a, v) on the neck and the anti-gluing of its own pair are both at length φ(\|a\|) + 2 in the atlas, and on the end annuli the gluing is η itself (`gwIsoL_one_length`) |
 | `GwIsoFullCore.lean` | §2.4 (pp. 46–47), §3.1 (p. 68), Def 3.11 | the splicing core at the length φ(\|a\|) + 2 of Ψ on the atlas node pairs (`gwIsoFC_K`), invariant under ℤ/2 (`gwIsoFC_K_actG`, `gwIsoFC_K_rev`); for v representing a matching section η and 0 < \|a\| < 1/2 it is ker ⊖_a at the length φ(\|a\|) of Ψ in Ψ's readings (`gwIsoFC_K_iff_readings`), while `gwIsoK_K` is the anti-gluing at length φ(\|a\|) − 2 in those readings (`gwIsoFC_K0_iff_readings`) |
+| `GwIsoTransSet.lean` | Prop 3.12, Thm 3.13 (p. 70) | the transition set of the uniformizer Ψ over the full core with itself: every element of M(Ψ, Ψ) is the unit (q, 1, q) or (q, Ψ(σ, q), σ ∗ q) (`gwIsoTS_trans_cases`), so the pairs (s(h), t(h)) form the union of the graphs of (a, v) ↦ (a, v) and (a, v) ↦ (a, R v) (`gwIsoTS_transSet`, `gwIsoTS_trans_coord`); the domain map of Ψ(σ, q) is R for a = 0 and R_a for a ≠ 0 (`gwIsoTS_mor_dom_zero`, `gwIsoTS_mor_dom_ne`), the two elements over a point are distinct also where the graphs meet (`gwIsoTS_hat_ne`), and the target maps (a, v) ↦ (a, g v) are sc-diffeomorphisms of the core (`gwIsoTS_isScDiffeo`) |
+| `GwIsoTransCS.lean` | §3.1 (pp. 27–28), Thm 3.13 (p. 70) | core-smoothness for this uniformizer: a germ q ↦ Φ(q) is core-smooth on V when (q, z) ↦ φ_q(z), the domain maps read on the core S² \ (D_x ∪ D_y) of the nodal sphere and of every S_a, is sc-smooth on V × core (`gwIsoTC_CS`, `gwIsoTC_coreMap_morG`); the germs q ↦ Ψ̂(g, q) are core-smooth (`gwIsoTC_CS_hat`), every core-smooth germ is locally one of them (`gwIsoTC_germ_eventually_hat`), and Thm 3.13 holds for the family {Ψ} (`gwIsoTC_theorem_3_13`); for E ≠ 0 the openness of the domain alone does not single out the germ at the fixed points of R (`gwIsoTC_open_not_unique`); witness: for every E ≠ 0, ω and cut-off, all hypotheses, Thm 3.13 and a point moved by ℤ/2 (`gwIsoTC_witness`) |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -448,7 +450,12 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   uniformizer with group ℤ/2, Ψ(a, v) = ⊕_a η_v on S_a for a ≠ 0 and η_v on the nodal sphere
   for a = 0, injective on objects, full and faithful, centred at the constant map, locally
   faithful and tangent-faithful at every smooth point (`GwIsoFullUnif.lean`,
-  `GwIsoFullFaith.lean`).
+  `GwIsoFullFaith.lean`). For this uniformizer the transition set with itself is the union of
+  the graphs of (a, v) ↦ (a, v) and (a, v) ↦ (a, R v), and Thm 3.13 holds with the
+  core-smoothness of the domain maps read on S² \ (D_x ∪ D_y): the transition germs are
+  q ↦ Ψ̂(g, q), unique near every point, also at the fixed points of R where the two graphs
+  meet; there the openness of the domain alone would not single out the germ
+  (`GwIsoTransSet.lean`, `GwIsoTransCS.lean`).
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,

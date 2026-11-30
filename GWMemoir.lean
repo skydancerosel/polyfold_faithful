@@ -49,6 +49,8 @@ import GWMemoir.GwIsoFullUnif
 import GWMemoir.GwIsoFullFaith
 import GWMemoir.GwIsoFullLen
 import GWMemoir.GwIsoFullCore
+import GWMemoir.GwIsoTransSet
+import GWMemoir.GwIsoTransCS
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
