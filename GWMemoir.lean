@@ -305,6 +305,10 @@ import GWMemoir.AreaQHolo
 import GWMemoir.AreaQDecay
 import GWMemoir.AreaQGlued
 import GWMemoir.AreaQSec
+import GWMemoir.AreaRMeas
+import GWMemoir.AreaRComp
+import GWMemoir.AreaRCyl
+import GWMemoir.AreaRClass
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
