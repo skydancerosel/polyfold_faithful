@@ -89,6 +89,8 @@ import GWMemoir.GwIsoPairClosedMix
 import GWMemoir.GwIsoPairClosed
 import GWMemoir.GwIsoPairRedFaith
 import GWMemoir.GwIsoPairRedStruct
+import GWMemoir.GwIsoPairPropSelf
+import GWMemoir.GwIsoPairPropMixed
 import GWMemoir.GwIsoFormHatSa
 import GWMemoir.GwIsoFormHatGlue
 import GWMemoir.GwIsoFormHatThm
