@@ -232,6 +232,9 @@ import GWMemoir.NodeDef212
 import GWMemoir.NodeProp24Mob
 import GWMemoir.NodeProp24
 import GWMemoir.NodeProp24Kod
+import GWMemoir.NodeKSH1
+import GWMemoir.NodeKSSec
+import GWMemoir.NodeKS
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
