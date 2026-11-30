@@ -90,6 +90,13 @@ import GWMemoir.GwIsoBunThm
 import GWMemoir.GwIsoFibSwap
 import GWMemoir.GwIsoFibBun
 import GWMemoir.GwIsoFibThm
+import GWMemoir.GwIsoFormDenseCoef
+import GWMemoir.GwIsoFormDenseRep
+import GWMemoir.GwIsoFormDense
+import GWMemoir.GwIsoFormAct
+import GWMemoir.GwIsoFormIns
+import GWMemoir.GwIsoFormBun
+import GWMemoir.GwIsoFormThm
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
