@@ -18,6 +18,7 @@ import GWMemoir.GwIsoAct
 import GWMemoir.GwIsoScChart
 import GWMemoir.GwIsoScAtlas
 import GWMemoir.GwIsoScOp
+import GWMemoir.GwIsoSc2Smooth
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
