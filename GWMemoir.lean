@@ -22,6 +22,10 @@ import GWMemoir.GwIsoSc2Smooth
 import GWMemoir.GwIsoKSwap
 import GWMemoir.GwIsoKCore
 import GWMemoir.GwIsoKWit
+import GWMemoir.GwIsoKIns
+import GWMemoir.GwIsoKInsMem
+import GWMemoir.GwIsoKProj
+import GWMemoir.GwIsoKProjWit
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
