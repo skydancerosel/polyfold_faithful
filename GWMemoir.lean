@@ -356,6 +356,9 @@ import GWMemoir.SobolevAlgebra
 import GWMemoir.SobolevAlgebraH
 import GWMemoir.SobolevAlgebraComp
 import GWMemoir.SobolevAlgebraCompH
+import GWMemoir.SobolevCompN
+import GWMemoir.SobolevCompNH
+import GWMemoir.SobolevCompNWitness
 import GWMemoir.VarCoeffCR
 import GWMemoir.VarCoeffCRFredholm
 import GWMemoir.NonconstSection
