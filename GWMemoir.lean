@@ -525,6 +525,14 @@ import GWMemoir.S2DegMap
 import GWMemoir.S2DegSec
 import GWMemoir.S2DegFib
 import GWMemoir.S2DegIndex
+import GWMemoir.S2DegLinChart
+import GWMemoir.S2DegLinBlk
+import GWMemoir.S2DegLinSc
+import GWMemoir.S2DegLinLin
+import GWMemoir.S2DegLinIdx
+import GWMemoir.S2DegLinLev
+import GWMemoir.S2DegLinRep
+import GWMemoir.S2DegLinFred
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
