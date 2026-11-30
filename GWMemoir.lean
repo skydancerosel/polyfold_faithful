@@ -616,6 +616,7 @@ import GWMemoir.S2QCRot
 import GWMemoir.S2QCIdx
 import GWMemoir.S2QJ2Sec
 import GWMemoir.S2QJ2Prop
+import GWMemoir.S2QJ3Pair
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
@@ -672,6 +673,7 @@ import GWMemoir.SaQFredV
 import GWMemoir.SaQFredVWit
 import GWMemoir.SaQFredX
 import GWMemoir.SaQFredXEnd
+import GWMemoir.SaQFredY
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
