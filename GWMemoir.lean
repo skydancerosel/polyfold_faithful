@@ -43,6 +43,10 @@ import GWMemoir.GwIsoTorusHolo
 import GWMemoir.GwIsoGlueMap
 import GWMemoir.GwIsoGlueReg
 import GWMemoir.GwIsoGlueObj
+import GWMemoir.GwIsoFullTorus
+import GWMemoir.GwIsoFullInj
+import GWMemoir.GwIsoFullUnif
+import GWMemoir.GwIsoFullFaith
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
