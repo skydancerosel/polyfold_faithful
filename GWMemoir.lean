@@ -741,6 +741,9 @@ import GWMemoir.SaQFredJVDThree
 import GWMemoir.SaQFredJVDPair
 import GWMemoir.SaQFredJVEOne
 import GWMemoir.SaQFredJVERead
+import GWMemoir.SaQFredJVFOne
+import GWMemoir.SaQFredJVFRead
+import GWMemoir.SaQFredJVFPair
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
