@@ -83,6 +83,7 @@ import GWMemoir.GwIsoMixLReg
 import GWMemoir.GwIsoMixLW
 import GWMemoir.GwIsoMixAJoint
 import GWMemoir.GwIsoMixAEval
+import GWMemoir.GwIsoMixU
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
