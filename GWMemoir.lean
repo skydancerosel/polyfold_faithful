@@ -410,6 +410,8 @@ import GWMemoir.S2GenRot
 import GWMemoir.S2GenMat
 import GWMemoir.S2GenIso
 import GWMemoir.S2GenProps
+import GWMemoir.S2MobMap
+import GWMemoir.S2MobPull
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
