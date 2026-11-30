@@ -120,6 +120,11 @@ import GWMemoir.GwIsoQPreBound
 import GWMemoir.GwIsoQInSc
 import GWMemoir.GwIsoQOutScReg
 import GWMemoir.GwIsoQOutSc
+import GWMemoir.GwIsoQRevIn
+import GWMemoir.GwIsoQRevSh
+import GWMemoir.GwIsoQRevOp
+import GWMemoir.GwIsoQRevSeq
+import GWMemoir.GwIsoQThm322
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
