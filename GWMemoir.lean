@@ -70,6 +70,13 @@ import GWMemoir.GwIsoIsoSec
 import GWMemoir.GwIsoIsoRep
 import GWMemoir.GwIsoIsoCore
 import GWMemoir.GwIsoIsoUnif
+import GWMemoir.GwIsoPairShape
+import GWMemoir.GwIsoPairTrans
+import GWMemoir.GwIsoPairCat
+import GWMemoir.GwIsoPairCS
+import GWMemoir.GwIsoPairLTrans
+import GWMemoir.GwIsoPairLCat
+import GWMemoir.GwIsoPairLCS
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
