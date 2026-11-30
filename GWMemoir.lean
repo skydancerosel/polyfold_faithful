@@ -712,6 +712,7 @@ import GWMemoir.SaQFredJVHalfY
 import GWMemoir.SaQFredJVLev
 import GWMemoir.SaQFredJVC1
 import GWMemoir.SaQFredJVC1N
+import GWMemoir.SaQFredJVCk
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
