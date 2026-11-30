@@ -590,6 +590,11 @@ import GWMemoir.SaFredWitness
 import GWMemoir.SaFredAll
 import GWMemoir.SaFredAllIndex
 import GWMemoir.SaFredAllWitness
+import GWMemoir.SaFredNeOnto
+import GWMemoir.SaFredNe
+import GWMemoir.SaFredNeGerm
+import GWMemoir.SaFredNeIndex
+import GWMemoir.SaFredNeWitness
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
