@@ -612,6 +612,9 @@ import GWMemoir.SaFredNeIndex
 import GWMemoir.SaFredNeWitness
 import GWMemoir.SaNl
 import GWMemoir.SaNlWitness
+import GWMemoir.SaNlAllProp
+import GWMemoir.SaNlAll
+import GWMemoir.SaNlAllWitness
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
