@@ -79,6 +79,8 @@ import GWMemoir.GwIsoPairLCat
 import GWMemoir.GwIsoPairLCS
 import GWMemoir.GwIsoMixD
 import GWMemoir.GwIsoMixCont
+import GWMemoir.GwIsoMixLReg
+import GWMemoir.GwIsoMixLW
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
