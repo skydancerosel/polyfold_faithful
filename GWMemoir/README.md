@@ -127,6 +127,7 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoFormCmpARep.lean` | §1.2 pp. 6–7; §2.4 p. 51; §3.1 p. 66 | Every vector of the fibre `X₀` is represented by a form anti-linear off `±e₂` and `0` at `±e₂`; explicitly, by the anti-linear part of the glued form `∑ ρ_i ξs_i + ∑ χ_j ξN_j` of the continuous, periodic representatives of its disc and neck blocks |
 | `GwIsoFormCmpASob.lean` | Defs. 1.1, 1.4 pp. 3–4; §1.2 p. 7; §3.1 p. 66 | The reading `ξ(∂_s)` of that glued form is locally `H²` (`SobInvHloc 2`), hence continuous, at every point of `S²` off `±e₂`: in the chart `χ` at `e₂` the disc terms are `H²` readings composed with a smooth local diffeomorphism and the neck terms are periodic `H²` readings through `log`, both with smooth coefficients |
 | `GwIsoFormCmpAThm.lean` | Thm 1.10 p. 9; §2.4 Thm 2.50; §3.1 p. 66 | `memoir_theorem_1_10_gwIsoLen_onSaL_rep_partial`: every vector of the fibre is represented by a form whose reading is continuous and locally `H²` off `±e₂`; over `a ≠ 0` every vector of `L(q)` is represented by such a form whose reading lies in `ker ⊖̂_a`, on which the hat gluing `⊕̂_a` to the forms on `S_a` is defined |
+| `GwIsoFormSaThm.lean` | Thm 1.10 p. 9; §2.4 Thm 2.50 pp. 49–52; §3.1 p. 66, Def. 3.11 | `memoir_theorem_1_10_gwIsoLen_onSa`: over `q = (a, v)`, `a ≠ 0`, every vector of the fibre `L(q) = Π_{ρ(a)}(X₀)` has a unique regular representative `ξ`, and `x ↦ ⊕̂_a(ξ(∂_s))` is a `ℤ/2`-equivariant linear isomorphism from `L(q)` onto the locally `H²` `(0,1)`-forms on the torus `S_a`; over `a = 0`, `L(q) = X₀` |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -673,6 +674,9 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   (`gwIsoCmpB_toSaEquiv`), and each form on `S_a` is `⊕̂_a` of a form whose vector lies in
   `L(q)` (`gwIsoCmpB_onto_L`). In particular `L(q) ≠ 0` for `a ≠ 0`. Every vector of `L(q)` is
   represented by a regular form (`memoir_theorem_1_10_gwIsoLen_onSaL_rep_partial`).
+  For the self-node family, over `q = (a, v)` with `a ≠ 0`, the fibre `L(q)` of the bundle of
+  Theorem 1.10 is linearly isomorphic to the forms on the torus `S_a`, `ℤ/2`-equivariantly, by
+  `⊕̂_a` of the unique regular representative (`memoir_theorem_1_10_gwIsoLen_onSa`).
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,
