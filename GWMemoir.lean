@@ -427,6 +427,8 @@ import GWMemoir.S2MobPull
 import GWMemoir.LocAddCmpPt
 import GWMemoir.LocAddCmpTransfer
 import GWMemoir.LocAddCmpS2
+import GWMemoir.LocAddMobIso
+import GWMemoir.LocAddMobAt
 import GWMemoir.GluingUniform
 import GWMemoir.GluingUniformEst
 import GWMemoir.ZaNormPiece
