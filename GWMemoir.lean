@@ -183,6 +183,9 @@ import GWMemoir.Lem314Smooth
 import GWMemoir.SaSecFar
 import GWMemoir.SaSecShift
 import GWMemoir.SaSecLem317
+import GWMemoir.SaSplicePlat
+import GWMemoir.SaSpliceOps
+import GWMemoir.SaSpliceCore
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
