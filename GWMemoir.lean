@@ -530,6 +530,8 @@ import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
 import GWMemoir.SaCoreShrink
 import GWMemoir.SaCoreTwo
+import GWMemoir.SaSepLevels
+import GWMemoir.SaSepThm16
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
