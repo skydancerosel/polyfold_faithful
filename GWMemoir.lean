@@ -106,6 +106,8 @@ import GWMemoir.GwIsoQShear
 import GWMemoir.GwIsoQOutRep
 import GWMemoir.GwIsoQSpl
 import GWMemoir.GwIsoQOut
+import GWMemoir.GwIsoQLift
+import GWMemoir.GwIsoQLiftAe
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
