@@ -615,6 +615,8 @@ import GWMemoir.SaNlWitness
 import GWMemoir.SaNlAllProp
 import GWMemoir.SaNlAll
 import GWMemoir.SaNlAllWitness
+import GWMemoir.SaQFred
+import GWMemoir.SaQFredWitness
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
