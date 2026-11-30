@@ -562,6 +562,13 @@ import GWMemoir.S2JCoef
 import GWMemoir.S2JFrame
 import GWMemoir.S2JEq
 import GWMemoir.S2JMain
+import GWMemoir.S2JFredTh
+import GWMemoir.S2JFredMul
+import GWMemoir.S2JFredOp
+import GWMemoir.S2JFredRep
+import GWMemoir.S2JFredIdx
+import GWMemoir.S2JFredOri
+import GWMemoir.S2JFredWit
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
