@@ -15,6 +15,9 @@ import GWMemoir.FilledSection
 import GWMemoir.SphereStability
 import GWMemoir.GwIsoAut
 import GWMemoir.GwIsoAct
+import GWMemoir.GwIsoScChart
+import GWMemoir.GwIsoScAtlas
+import GWMemoir.GwIsoScOp
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
