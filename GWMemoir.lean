@@ -100,6 +100,9 @@ import GWMemoir.GwIsoQFactor
 import GWMemoir.GwIsoQIn
 import GWMemoir.GwIsoQSat
 import GWMemoir.GwIsoQShear
+import GWMemoir.GwIsoQOutRep
+import GWMemoir.GwIsoQSpl
+import GWMemoir.GwIsoQOut
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
