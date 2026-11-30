@@ -685,6 +685,7 @@ import GWMemoir.SaQFredSNeckV
 import GWMemoir.SaQFredJV
 import GWMemoir.SaQFredJVNeck
 import GWMemoir.SaQFredJVEnd
+import GWMemoir.SaQFredJVSc
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
