@@ -33,6 +33,9 @@ import GWMemoir.GwIsoKDenseOp
 import GWMemoir.GwIsoKDenseRep
 import GWMemoir.GwIsoKDense
 import GWMemoir.GwIsoKDenseWit
+import GWMemoir.GwIsoUnifReg
+import GWMemoir.GwIsoUnif
+import GWMemoir.GwIsoUnifFaith
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
