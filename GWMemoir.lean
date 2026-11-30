@@ -113,6 +113,7 @@ import GWMemoir.GwIsoQLift
 import GWMemoir.GwIsoQLiftAe
 import GWMemoir.GwIsoQSc
 import GWMemoir.GwIsoQPreBound
+import GWMemoir.GwIsoQInSc
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
