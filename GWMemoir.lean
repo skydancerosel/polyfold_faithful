@@ -100,6 +100,9 @@ import GWMemoir.GwIsoFormCmpThm
 import GWMemoir.GwIsoFormCmpBNeck
 import GWMemoir.GwIsoFormCmpBDisc
 import GWMemoir.GwIsoFormCmpBThm
+import GWMemoir.GwIsoFormCmpARep
+import GWMemoir.GwIsoFormCmpASob
+import GWMemoir.GwIsoFormCmpAThm
 import GWMemoir.GwIsoQNoGo
 import GWMemoir.GwIsoQClosed
 import GWMemoir.GwIsoQFactor
