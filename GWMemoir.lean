@@ -241,6 +241,10 @@ import GWMemoir.NodeProp24Kod
 import GWMemoir.NodeKSH1
 import GWMemoir.NodeKSSec
 import GWMemoir.NodeKS
+import GWMemoir.NodeKTMob
+import GWMemoir.NodeKTKS
+import GWMemoir.NodeKTFrozen
+import GWMemoir.NodeKTFreeze
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
