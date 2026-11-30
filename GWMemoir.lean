@@ -593,6 +593,11 @@ import GWMemoir.S2QBlk
 import GWMemoir.S2QSc
 import GWMemoir.S2QWit
 import GWMemoir.S2QProd
+import GWMemoir.S2QRegAtlas
+import GWMemoir.S2QRegConf
+import GWMemoir.S2QRegFrame
+import GWMemoir.S2QRegEq
+import GWMemoir.S2QRegMain
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
