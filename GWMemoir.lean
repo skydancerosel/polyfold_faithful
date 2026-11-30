@@ -26,6 +26,13 @@ import GWMemoir.GwIsoKIns
 import GWMemoir.GwIsoKInsMem
 import GWMemoir.GwIsoKProj
 import GWMemoir.GwIsoKProjWit
+import GWMemoir.GwIsoKScIns
+import GWMemoir.GwIsoKSc
+import GWMemoir.GwIsoKDenseGlue
+import GWMemoir.GwIsoKDenseOp
+import GWMemoir.GwIsoKDenseRep
+import GWMemoir.GwIsoKDense
+import GWMemoir.GwIsoKDenseWit
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
