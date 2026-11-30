@@ -368,6 +368,7 @@ import GWMemoir.NonconstProps
 import GWMemoir.SobolevCompC1
 import GWMemoir.SobolevCompC1Sc
 import GWMemoir.SobolevCompC1Witness
+import GWMemoir.SobolevCompNC1
 import GWMemoir.NonconstBlockRec
 import GWMemoir.NonconstBlock
 import GWMemoir.NonconstBlockSc1
@@ -696,6 +697,7 @@ import GWMemoir.GlueCut
 import GWMemoir.SaQFredJVHalf
 import GWMemoir.GlueCutY
 import GWMemoir.SaQFredJVHalfY
+import GWMemoir.SaQFredJVLev
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
