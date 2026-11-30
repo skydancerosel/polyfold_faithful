@@ -598,6 +598,7 @@ import GWMemoir.S2QRegConf
 import GWMemoir.S2QRegFrame
 import GWMemoir.S2QRegEq
 import GWMemoir.S2QRegMain
+import GWMemoir.S2QIdxSplit
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
