@@ -755,6 +755,10 @@ import GWMemoir.SaQFredJVGSec
 import GWMemoir.SaQFredJVGNodeY
 import GWMemoir.SaQFredJVGEnd
 import GWMemoir.SaQFredJVGRows
+import GWMemoir.SaQFredJVHHat
+import GWMemoir.SaQFredJVHOp
+import GWMemoir.SaQFredJVHEq
+import GWMemoir.SaQFredJVHDer
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
