@@ -275,6 +275,7 @@ import GWMemoir.NodeBelQSmooth
 import GWMemoir.NodeBelJDeriv
 import GWMemoir.NodeBelJCJoint
 import GWMemoir.NodeBelIJoint
+import GWMemoir.NodeBelSIdent
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
@@ -618,6 +619,7 @@ import GWMemoir.S2QCIdx
 import GWMemoir.S2QJ2Sec
 import GWMemoir.S2QJ2Prop
 import GWMemoir.S2QJ3Pair
+import GWMemoir.S2QProd2Abs
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
