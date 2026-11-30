@@ -580,6 +580,9 @@ import GWMemoir.SaFibInWitness
 import GWMemoir.SaFredBundle
 import GWMemoir.SaFredGerm
 import GWMemoir.SaFredWitness
+import GWMemoir.SaFredAll
+import GWMemoir.SaFredAllIndex
+import GWMemoir.SaFredAllWitness
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
