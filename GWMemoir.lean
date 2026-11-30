@@ -251,6 +251,10 @@ import GWMemoir.NodeBelHs
 import GWMemoir.NodeBelMul
 import GWMemoir.NodeBelRes
 import GWMemoir.NodeBelCauchy
+import GWMemoir.NodeBelDense
+import GWMemoir.NodeBelSob
+import GWMemoir.NodeBelDecay
+import GWMemoir.NodeBelPsi
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
