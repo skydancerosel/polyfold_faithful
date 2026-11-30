@@ -99,6 +99,9 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoFormIns.lean` | §2.4, Thm 2.50, Def 3.11 | a tuple with no disc blocks and neck blocks vanishing on s ≤ σ lies in the fibre (`gwIsoFI_mem_of_far`); the node pair P_k and the reinsertion L_k of the forms (`gwIsoFI_pair`, `gwIsoFI_ins`); Π_a = id + ∑_k L_k(π̂_{ρ(a)} − id)P_k on the fibre (`gwIsoFI_proj`), the identity at a = 0, a projection for \|a\| < a₁ (`gwIsoFI_proj_idem`), sc-smooth in (a, ξ) (`gwIsoFI_proj_isScSmooth`), commuting with ℤ/2 (`gwIsoFI_proj_actG`); for E ≠ 0 the fibre is nonzero and the generator of ℤ/2 moves a vector (`gwIsoFI_exists_ne`) |
 | `GwIsoFormBun.lean` | §3.6, Defs 2.6.1–2.6.8 (2021) | for any sc-smooth family of sc-operators P_a, idempotent on {\|a\| < r}, P_0 = id, commuting with an action of ℤ/2 (`GwIsoFormFam`): R(a, ξ) = (a, P_a ξ) is a strong bundle retraction (`gwIsoFB_R_isStrongBundleRetraction`); the strong bundle with fibre P_a(X) (`gwIsoFB_bundleD`), ℤ/2 acting by strong bundle maps (`gwIsoFB_isStrongBundleMap_act`); its pull-back to the core (`gwIsoFB_B`, `gwIsoFB_isStrongBundleMap_smul`) and the bundle data over Ψ (`gwIsoFB_data`) |
 | `GwIsoFormThm.lean` | Thm 1.10, §3.1, §3.6 | bundle data over Ψ with fibre L(q) = Π_a(X₀) for q = (a, v), X the H^{2,δ₀} (0,1)-forms along the constant map, and ℤ/2 acting by the pull-back along R (`gwIsoFT_data`); L(q) = X₀ for a = 0 (`gwIsoFT_rep_L_zero`); for E ≠ 0 the fibre is nonzero and the generator moves a vector (`gwIsoFT_exists_ne`); the strong polyfold bundle structure of Theorem 1.10 for this bundle, independent of the covering family (`memoir_theorem_1_10_gwIsoLen`). The forms are read in the chart at the constant map, anti-linear for J(0) |
+| `GwIsoFormHatSa.lean` | §3.1 (fibre `H^{2,δ₀}(Λ^{0,1} ⊗ u*TQ)`, p. 66), §1.2 (`S_a`, Def. 1.4) | The `(0,1)`-forms on the torus `S_a` along `u ≡ 0`, anti-linear for `J(0)` and locally `H^k`, identified with `H^k_loc(S_a, E)` by the value on `∂_s`; the pull-back along `R_a` |
+| `GwIsoFormHatGlue.lean` | §2.4, Thm 2.50 (hat gluing `⊕̂_a`, `⊖̂_a`), Def. 3.11 | At the self-node: `⊕̂_a` is a linear bijection from the readings on `∂_s` of forms in `ker ⊖̂_a`, locally `H^k` off the nodal points, onto `H^k_loc(S_a, E)` for every `k`; level-wise regularity; compatible with `R` and `R_a` |
+| `GwIsoFormHatThm.lean` | Thm 1.10, §2.4, §3.1, §3.6 | `⊕̂_a` as a `ℤ/2`-equivariant linear bijection onto the forms on `S_a`, level-wise; Theorem 1.10 for the self-node with the forms on `S_a` over `a ≠ 0` (`memoir_theorem_1_10_gwIsoLen_onSa_partial`); the hypotheses can be met (`gwIsoFH_witness`) |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -597,6 +600,15 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   H^{2,δ₀} (0,1)-forms, for E ≠ 0, and the fibre is not zero (`GwIsoFormBun.lean`,
   `GwIsoFormThm.lean`, `memoir_theorem_1_10_gwIsoLen`). The forms are read in the chart at the
   constant map, anti-linear for J(0).
+  At the self-node of the nodal sphere, along the constant map into `E`, the hat gluing `⊕̂_a`
+  (`0 < |a| < 1/2`) is a linear bijection from the `(0,1)`-forms in the kernel of `⊖̂_a`, read
+  on `∂_s` and locally `H^{2+m}` off the nodal points, onto the `(0,1)`-forms on the torus `S_a`
+  that are anti-linear for `J(0)` and locally `H^{2+m}`, on every level `m` It carries the
+  pull-back along `R` to the pull-back along `R_a`. `memoir_theorem_1_10_gwIsoLen_onSa_partial`
+  states this next to the conclusion of Theorem 1.10 for the bundle of the forms. The fibre
+  `Π_a(X₀)` of that bundle consists of block tuples; the statement concerns the forms these
+  tuples are meant to represent, under the condition that their readings on `∂_s` are continuous
+  and locally `H²` off the nodal points.
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,
