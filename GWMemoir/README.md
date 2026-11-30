@@ -120,6 +120,9 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoFormCmpRead.lean` | §1.2 pp. 6–7; §2.4 p. 51; §3.1 p. 66, Def. 3.11 | The readings `ξ(∂_s)` in the polar coordinate of `χ` at `e₂`: the forms on `S²`, anti-linear for `J(0)` off `±e₂` and `0` there, are linearly isomorphic to the maps `S² → E` vanishing at `±e₂`; the pull-back along `R` reads `f ↦ -(f ∘ R)` |
 | `GwIsoFormCmpAnti.lean` | §2.4 Thm 2.50 pp. 49–52; §3.1 p. 66 | The neck representatives in the reading, with `∂_{s'} = -∂_s` on the neck at `-e₂`; the hat anti-gluing `⊖̂_{ρ(a)}` of the node pair `P_k v` vanishes for every `k` exactly when the reading satisfies `GwIsoFHGAnti`, for readings continuous off `±e₂` |
 | `GwIsoFormCmpThm.lean` | Thm 1.10 p. 9; §2.4 Thm 2.50; §3.1 p. 66, Def. 3.11 | `memoir_theorem_1_10_gwIsoLen_onSaL_partial`: on the forms whose reading is continuous and locally `H²` off `±e₂`, membership in the fibre `L(q)` is membership of the reading in `ker ⊖̂_a`, and `⊕̂_a` is an injective `ℤ/2`-equivariant linear map from these forms to the forms on `S_a` |
+| `GwIsoFormCmpBNeck.lean` | §2.4 Thm 2.50 pp. 49–52; §3.1 p. 66 | A reading in `ker ⊖̂_a` vanishes near `±e₂` and is locally `H²` at every point of `S²`; the neck representatives of its form `ξ(∂_s) = f`, `ξ(∂_t) = -J(0) f` lie in `H^{2,δ}` |
+| `GwIsoFormCmpBDisc.lean` | §1.2 pp. 6–7; §3.1 p. 66 | The form of a reading on a tangent vector through the holomorphic chart `χ`, `ξ(w) = Re(c) f - Im(c) J(0) f` with `c = dχ(w)/dχ(∂_s)`; the disc representatives of the form of a reading in `ker ⊖̂_a` lie in `H^{2,δ}` |
+| `GwIsoFormCmpBThm.lean` | Thm 1.10 p. 9; §2.4 Thm 2.50; §3.1 p. 66 | Every reading in `ker ⊖̂_a` is the reading of a regular form; `⊕̂_a` is a linear isomorphism from the regular forms in `ker ⊖̂_a` onto the locally `H²` forms on `S_a`, each of them `⊕̂_a` of a form whose vector lies in `L(q)`; `L(q)` is not zero over `a ≠ 0` |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -660,10 +663,13 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   comparison holds on the vectors of `L(q)` represented by a `(0,1)`-form whose reading on `∂_s`
   is continuous and locally `H²` off the nodal points. For these vectors, lying in `L(q)` is the
   same as the reading lying in `ker ⊖̂_a`. On them, the hat gluing `⊕̂_a` is an injective linear
-  map to the forms on `S_a` that commutes with the action of `ℤ/2`. The full identification of
-  `L(q)` with the forms on `S_a` rests on two regularity statements, which are not formalized
-  here: every vector of `L(q)` has such a representative, and every reading in `ker ⊖̂_a` is
-  represented in the blocks.
+  map to the forms on `S_a` that commutes with the action of `ℤ/2`. Every form on `S_a` arises
+  this way. Each reading in `ker ⊖̂_a` is the reading of a regular form, so `⊕̂_a` is a linear
+  isomorphism from the regular forms in `ker ⊖̂_a` onto the forms on `S_a`
+  (`gwIsoCmpB_toSaEquiv`), and each form on `S_a` is `⊕̂_a` of a form whose vector lies in
+  `L(q)` (`gwIsoCmpB_onto_L`). In particular `L(q) ≠ 0` for `a ≠ 0`. The identification of all
+  of `L(q)` with the forms on `S_a` rests on one further regularity statement, which is not
+  formalized here: every vector of `L(q)` is represented by a regular form.
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,

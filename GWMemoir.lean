@@ -97,6 +97,9 @@ import GWMemoir.GwIsoFormHatThm
 import GWMemoir.GwIsoFormCmpRead
 import GWMemoir.GwIsoFormCmpAnti
 import GWMemoir.GwIsoFormCmpThm
+import GWMemoir.GwIsoFormCmpBNeck
+import GWMemoir.GwIsoFormCmpBDisc
+import GWMemoir.GwIsoFormCmpBThm
 import GWMemoir.GwIsoQNoGo
 import GWMemoir.GwIsoQClosed
 import GWMemoir.GwIsoQFactor
