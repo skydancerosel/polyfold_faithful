@@ -370,6 +370,9 @@ import GWMemoir.SobolevCompC1Sc
 import GWMemoir.SobolevCompC1Witness
 import GWMemoir.SobolevCompNC1
 import GWMemoir.SobolevCompNC1Sc
+import GWMemoir.ParamIntegralContDiff
+import GWMemoir.SobolevCompNC1J
+import GWMemoir.SobolevCompNC1JC
 import GWMemoir.NonconstBlockRec
 import GWMemoir.NonconstBlock
 import GWMemoir.NonconstBlockSc1
