@@ -253,6 +253,8 @@ import GWMemoir.NcNeckSecFilled
 import GWMemoir.NcNeckSecDer
 import GWMemoir.NcNeckSecReg
 import GWMemoir.NcNeckSecWitness
+import GWMemoir.NcNeckZeroRep
+import GWMemoir.NcNeckZeroReg
 import GWMemoir.SobInvChart
 import GWMemoir.SobInvManifold
 import GWMemoir.SobInvGlued
