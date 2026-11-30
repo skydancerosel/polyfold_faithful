@@ -678,6 +678,7 @@ import GWMemoir.SaQFredX
 import GWMemoir.SaQFredXEnd
 import GWMemoir.SaQFredY
 import GWMemoir.SaQFredZ
+import GWMemoir.SaQFredS
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
