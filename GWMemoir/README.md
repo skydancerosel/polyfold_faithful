@@ -21,9 +21,11 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `Skeleton.lean` | Ch. 1, 3 | the target (Q, ω, J), nodal surfaces and stability (Defs 1.2, 1.3), stable maps (Def 1.4), the sc-scale of the model spaces; Thms 3.13 and 3.22 as named statements; Thm 3.22 gives a metrizable orbit space |
 | `Groupoid.lean` | §3.1 | the groupoid of stable maps and their isomorphisms, as the groupoidal category of Definition 19.1.1 of the book |
 | `Witnesses.lean` | Defs 1.1–1.4 | the sphere with its standard complex structure and holomorphic stereographic charts; the sphere with three marked points and the sphere with one node; constant stable maps into any target |
-| `Reductions.lean`, `ReductionsRegularity.lean` | Thm 3.13, §3.5 | transition data from Thm 3.13; (ZHOU), effectiveness and tameness for faithful linear actions; Z is metrizable with (ZHOU) and carries a polyfold structure, given Prop 3.10, Thms 1.6, 3.13, 3.22 as named statements |
+| `Reductions.lean`, `ReductionsRegularity.lean` | Thm 3.13, §3.5 | transition data from Thm 3.13; (ZHOU), effectiveness and tameness for faithful linear actions (tangent-faithfulness from sections moved by every g ≠ 1, for domains with nodes, in `GwIsoAct.lean`); Z is metrizable with (ZHOU) and carries a polyfold structure, given Prop 3.10, Thms 1.6, 3.13, 3.22 as named statements |
 | `FilledSection.lean`, `FredholmGerm.lean` | Props 4.7–4.8 | Prop 4.8 from Props 4.7, 4.23 and 4.25, through Prop 4.26; Prop 4.8 gives the sc-Fredholm germ property (Def 3.1.11 of the book) |
 | `SphereStability.lean` | Def 1.3 | the sphere with three marked points is stable: every automorphism is the identity (Liouville in a stereographic chart) |
+| `GwIsoAut.lean` | Defs 1.2–1.4, 3.1 | the sphere with one nodal pair and one marked point has the two automorphisms 1 and R(z) = 1/z (`gwIso_iso_cases`); a non-constant R-invariant stable map into (E, ω) of class (k, δ), δ < 2π (`gwIso_map`, `gwIso_map_nonconst`), whose isotropy group in the groupoid of stable maps is ℤ/2 (`gwIso_map_autEquiv`, `gwIso_map_isotropy`), as for the constant map from the same surface (`gwIso_const_autEquiv`); Σ = ∅ is a stabilization in the sense of Def 3.1 (`gwIso_stabilization`) |
+| `GwIsoAct.lean` | §3.1, Def 3.11 | the action g ∗ (a, η) = (a, η ∘ g⁻¹) of this ℤ/2 on the parameters is a group action by linear maps fixing the gluing parameter (`gwIso_parAction`, `gwIso_chi_R`), preserving the smooth sections with matching values, which lie in every level (`gwIso_sec_regular`); the generator moves a section (`gwIso_parAct_ne`) and no g ≠ 1 is the identity near a point (`gwIso_param_locallyFaithful`); tangent-faithfulness when every g ≠ 1 moves a section (`gwIso_isTangentFaithfulAt_of_moves`), which the matching sections satisfy (`gwIso_moves`); witness on ℝ² (`gwIso_witness`) |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -345,6 +347,10 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
 - **Global statements**, stated as named propositions: good uniformizing families of stable maps
   (Prop 3.10), the transition maps (Thm 3.13), the topology of Z (Thms 1.6, 3.22), the index at
   general u (Thm 4.6), orientations (Appendices 5.10, 5.11 after Lemma 5.37), and the results
-  resting on them (Thms 1.10–1.12). Prop 3.10 and Thms 3.13 and 3.22 are the memoir's own arguments;
+  resting on them (Thms 1.10–1.12). The uniformizers built so far have G = {1}; for a stable map
+  with isotropy ℤ/2 (the sphere with one nodal pair), the automorphism group, the stabilization
+  and the action of Def 3.11 on the parameters with its faithfulness are in place
+  (`GwIsoAut.lean`, `GwIsoAct.lean`), the uniformizer with that group is not. Prop 3.10 and Thms
+  3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,
   Gromov compactness and elliptic regularity, and Thm 4.6 rests on Riemann–Roch.

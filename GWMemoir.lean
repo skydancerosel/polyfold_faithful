@@ -13,6 +13,8 @@ import GWMemoir.Reductions
 import GWMemoir.ReductionsRegularity
 import GWMemoir.FilledSection
 import GWMemoir.SphereStability
+import GWMemoir.GwIsoAut
+import GWMemoir.GwIsoAct
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
