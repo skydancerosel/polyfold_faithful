@@ -97,6 +97,7 @@ import GWMemoir.GwIsoFormHatThm
 import GWMemoir.GwIsoQNoGo
 import GWMemoir.GwIsoQClosed
 import GWMemoir.GwIsoQFactor
+import GWMemoir.GwIsoQIn
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
