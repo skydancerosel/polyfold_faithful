@@ -40,6 +40,9 @@ import GWMemoir.GwIsoTorusModel
 import GWMemoir.GwIsoTorusSurf
 import GWMemoir.GwIsoTorusInv
 import GWMemoir.GwIsoTorusHolo
+import GWMemoir.GwIsoGlueMap
+import GWMemoir.GwIsoGlueReg
+import GWMemoir.GwIsoGlueObj
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
