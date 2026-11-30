@@ -113,6 +113,9 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoFormHatSa.lean` | §3.1 (fibre `H^{2,δ₀}(Λ^{0,1} ⊗ u*TQ)`, p. 66), §1.2 (`S_a`, Def. 1.4) | The `(0,1)`-forms on the torus `S_a` along `u ≡ 0`, anti-linear for `J(0)` and locally `H^k`, identified with `H^k_loc(S_a, E)` by the value on `∂_s`; the pull-back along `R_a` |
 | `GwIsoFormHatGlue.lean` | §2.4, Thm 2.50 (hat gluing `⊕̂_a`, `⊖̂_a`), Def. 3.11 | At the self-node: `⊕̂_a` is a linear bijection from the readings on `∂_s` of forms in `ker ⊖̂_a`, locally `H^k` off the nodal points, onto `H^k_loc(S_a, E)` for every `k`; level-wise regularity; compatible with `R` and `R_a` |
 | `GwIsoFormHatThm.lean` | Thm 1.10, §2.4, §3.1, §3.6 | `⊕̂_a` as a `ℤ/2`-equivariant linear bijection onto the forms on `S_a`, level-wise; Theorem 1.10 for the self-node with the forms on `S_a` over `a ≠ 0` (`memoir_theorem_1_10_gwIsoLen_onSa_partial`); the hypotheses can be met (`gwIsoFH_witness`) |
+| `GwIsoFormCmpRead.lean` | §1.2 pp. 6–7; §2.4 p. 51; §3.1 p. 66, Def. 3.11 | The readings `ξ(∂_s)` in the polar coordinate of `χ` at `e₂`: the forms on `S²`, anti-linear for `J(0)` off `±e₂` and `0` there, are linearly isomorphic to the maps `S² → E` vanishing at `±e₂`; the pull-back along `R` reads `f ↦ -(f ∘ R)` |
+| `GwIsoFormCmpAnti.lean` | §2.4 Thm 2.50 pp. 49–52; §3.1 p. 66 | The neck representatives in the reading, with `∂_{s'} = -∂_s` on the neck at `-e₂`; the hat anti-gluing `⊖̂_{ρ(a)}` of the node pair `P_k v` vanishes for every `k` exactly when the reading satisfies `GwIsoFHGAnti`, for readings continuous off `±e₂` |
+| `GwIsoFormCmpThm.lean` | Thm 1.10 p. 9; §2.4 Thm 2.50; §3.1 p. 66, Def. 3.11 | `memoir_theorem_1_10_gwIsoLen_onSaL_partial`: on the forms whose reading is continuous and locally `H²` off `±e₂`, membership in the fibre `L(q)` is membership of the reading in `ker ⊖̂_a`, and `⊕̂_a` is an injective `ℤ/2`-equivariant linear map from these forms to the forms on `S_a` |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -637,6 +640,15 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   `Π_a(X₀)` of that bundle consists of block tuples; the statement concerns the forms these
   tuples are meant to represent, under the condition that their readings on `∂_s` are continuous
   and locally `H²` off the nodal points.
+  For the self-node family, Theorem 1.10 is stated with the fibre `L(q) = Π_{ρ(a)}(X₀)` compared
+  with the forms on the torus `S_a` (`memoir_theorem_1_10_gwIsoLen_onSaL_partial`). The
+  comparison holds on the vectors of `L(q)` represented by a `(0,1)`-form whose reading on `∂_s`
+  is continuous and locally `H²` off the nodal points. For these vectors, lying in `L(q)` is the
+  same as the reading lying in `ker ⊖̂_a`. On them, the hat gluing `⊕̂_a` is an injective linear
+  map to the forms on `S_a` that commutes with the action of `ℤ/2`. The full identification of
+  `L(q)` with the forms on `S_a` rests on two regularity statements, which are not formalized
+  here: every vector of `L(q)` has such a representative, and every reading in `ker ⊖̂_a` is
+  represented in the blocks.
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,
