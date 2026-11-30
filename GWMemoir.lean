@@ -180,6 +180,9 @@ import GWMemoir.Lem314Disks
 import GWMemoir.Lem314Iso
 import GWMemoir.Lem314Sec
 import GWMemoir.Lem314Smooth
+import GWMemoir.SaSecFar
+import GWMemoir.SaSecShift
+import GWMemoir.SaSecLem317
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
