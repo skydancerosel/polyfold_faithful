@@ -99,6 +99,8 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoQOut.lean` | §2.4 (pp. 45–47), Thm 3.13 (pp. 69–70) | The splicing at a given parameter `a₀` as a bounded operator `(H^{3,d}(ℝ × S¹))ⁿ → H^{3,δ₀}_c` (level `0`), sending a tuple to the vector of the splice of its representative with its circle average at the middle of the neck; when the representative agrees with the lift of a map on `S_{a₀}` on the band `|Re ζ| ≤ R₀/2 + 3`, the image is the vector spliced from that map and, for the pull-back of a glued map, a preimage for the pair `(gwIsoLF_unif, gwIsoO_unif)`; witness |
 | `GwIsoQLift.lean` | §2.4 (pp. 43–47); Thm 3.13 (pp. 69–70) | The lift to `ℂ` of `⊕_b η ∘ φ_b⁻¹ : S_{a₀} → E`, `b ∈ W`, on the strip `-L₀ ≤ Re ζ < L₀` and in particular on the band `\|Re ζ\| ≤ R(a₀)/2 + 3`, is `Σ_{n ∈ {-1,0,1}} γ_L(Re ξ + nL) · Ĥ_η(ξ + nλ̃_b)`. Here `ξ = C_b ζ`, `L = R(b) + 2`, `λ̃_b = L + iθ(b)`, `γ_L(x) = β(x - L/2) - β(x + L/2)` and `Ĥ_η(ζ) = η(χ⁻¹(e^{-2πζ}))`; it holds for every map `η : S² → E` |
 | `GwIsoQLiftAe.lean` | §2.4 (pp. 43–47), App. 5.1, Thm 5.1 (p. 137); Thm 3.13 (pp. 69–70) | The shear family applied to the reading, `Sh_{p(b)}(In v)`, has coordinates equal almost everywhere to continuous functions that are `1`-periodic in `t`. On the band these are the coordinates of the lift of `⊕_b η_v ∘ φ_b⁻¹`. The radii (saturation `R(a₀)/2 + 4`, cut-off `ρ_{R(a₀)/2+4}`, reading radius `R(a)/2 + 3`) are the same for all `b` near any `a ∈ W`, and for all `v`; witness |
+| `GwIsoQPreBound.lean` | §2.4 (pp. 43–47), App. 5.1, Thm 5.1 (p. 137); Thms 3.13 (pp. 69–70), 3.22 | For the pair `gwIsoLF_unif`, `gwIsoO_unif` at the self-node, near every `a ∈ W` the preimages of the glued maps are `Out(Sh_{p(b)}(In v))`, with the reading `In` and the splicing `Out` at `a₀` bounded and independent of `b`; these operators are bounded uniformly for `b` near `a` and continuous in `b` at every `v`. Hence: the preimage bound, continuous preimages for every `v`, and the joint continuity of `w` and of the transition map on `W × H^{3,δ₀}_c` (level `0`); the sequence condition for `(Ψ′, Ψ)`; Theorem 3.22 and the polyfold structure on the orbit space for `E ≠ 0` from the sequence condition for the reverse transition alone; witness |
+| `GwIsoQSc.lean` | App. 5.1, Thm 5.1 (p. 137), Lemmas 5.2, 5.3; §2.4 (pp. 43–47) | Families of sc-operators of the class of Theorem 5.1's proof keep that class under reparametrization by a `C^∞` map of the parameters. The shear family at the self-node, on the scale `H^{3+m,δ_m}(ℝ × S¹)` with strictly increasing weights, is in that class in `p = (L, ϑ)` on `{L > 0}` and in `b` on `W`, and `(b, u) ↦ Sh_{p(b)} u` is sc-smooth on `W ⊕ H^{3+m,δ_m}`; witness |
 | `GwIsoBunGen.lean` | Defs 17.7.1–17.7.4 (2021), §3.6, Prop 3.39 | for a GCT with one local uniformizer Ψ (Ψ ∈ F(α) for all α, every object Ψ(q), Ψ̂ continuous) and bundle data: a strong bundle p : K → O, G acting by strong bundle maps, fibres K_q ≅ L(q) ⊂ F equivariantly (`GwIsoBunData`). Builds the vector bundle GCT W with W_{Ψ(q)} = L(q) (`gwIsoBun_V`), the strong bundle uniformizer Ψ̄ (`gwIsoBun_unif`) and F̄(α) = {Ψ̄} (`gwIsoBun_Fb`). t̄(a, k) = g ∗ k on M(Ψ̄, Ψ̄) (`gwIsoBun_transT_eq`); Proposition 3.39 (1) (`gwIsoBun_proposition_3_39`); every object carries Ψ̄ (`gwIsoBun_hasBundleUniformizers`) |
 | `GwIsoBunTriv.lean` | Prop 2.6.8 (2021) | for every uniformizer, the trivial line bundle O × ℝ (pull-back of ℝ × ℝ → ℝ along a constant map, G acting on the base) satisfies the hypotheses of `GwIsoBunGen.lean` (`gwIsoBunTriv_data`). It shows the hypotheses can be met; it is not the bundle W of the memoir |
 | `GwIsoBunThm.lean` | Thm 1.10, §3.6 | for the self-node family at the length of Ψ and on the full core, for E ≠ 0 and bundle data D over Ψ: Proposition 3.39 on the transition set and bundle uniformizers on every class (`gwIsoBunL_proposition_3_39`, `gwIsoBunL_hasBundleUniformizersOnClasses`). The strong polyfold bundle structure on \|P\| : \|W\| → Z over the polyfold structure of Z, independent of the covering family (`memoir_theorem_1_10_gwIsoLen_partial`, `memoir_theorem_1_10_gwIso_partial`). Witness with the trivial line bundle (`memoir_theorem_1_10_gwIsoLen_partial_triv`). The fibre of (0,1)-forms along Ψ(a, v) is a hypothesis here |
@@ -564,7 +566,8 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   `a ∈ W`, the second component `v ↦ w(a, v)` of the transition map sends level `m` to level `m`
   and is a bounded linear operator on each level, compatibly with the inclusions. Existence of
   germs for the mixed pairs needs, in addition, the continuity of `a ↦ w(a, v)` on each level
-  and sc-smoothness in `(a, v)`; these are not formalized here.
+  `m ≥ 1` (on level `0` it holds, `GwIsoQPreBound.lean`) and sc-smoothness in `(a, v)`; these
+  are not formalized here.
   At every point of the torus `S_{a₀}`, the glued map `⊕_{a₀} η_{w(a, v)}` takes a value that
   depends jointly continuously on `(a, v) ∈ W × H^{3,δ₀}_c` on level `0`. The transition map is
   continuous on `W × H^{3,δ₀}_c` on level `0` exactly when `a ↦ w(a, v)` is continuous on `W`
@@ -575,15 +578,25 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   where `u` need not lie in the core fibre. The transition map is continuous on `W × H^{3,δ₀}_c`
   on level `0` exactly when such preimages can be chosen with norm at most `C ‖v‖`, with `C`
   uniform for `a` near each point of `W`, and, for the `v` of a dense set, continuously in `a`
-  (`GwIsoMixU.lean`). This estimate on the splicing is not formalized here.
+  (`GwIsoMixU.lean`). This estimate holds (`GwIsoQPreBound.lean`), with continuous preimages for
+  every `v`.
   Joint continuity of the transition map on `W × H^{3,δ₀}_c` (level `0`) is equivalent to one
   condition: near every point of `W`, preimages of the glued maps can be chosen by bounded
   operators `P_b`, with `‖P_b‖` locally bounded and `b ↦ P_b v` continuous. Such a family exists
   when the preimages factor as `Out ∘ Sh_b ∘ In`, where `In` and `Out` are bounded and do not
   depend on `b`, and `Sh_b` is a composition family of the kind in Theorem 5.1. This condition
   is stronger than the facts that need no estimate: the boundedness of each `w(a, ·)`, the joint
-  continuity of the point values and the closed graph do not imply it. The factorization itself
-  is not formalized here.
+  continuity of the point values and the closed graph do not imply it. The preimages do factor
+  in this way. `In` reads `η_v` in the logarithmic coordinate at the node, with a cut-off. `Out`
+  splices a tuple of `H^{3,0}(ℝ × S¹)` at the parameter `a₀`, through its periodic continuous
+  representative and its circle average at the middle of the neck. `Sh_b` is the sum of three
+  translates of the shear `(s, t) ↦ (s L_b/L₀, t + s(θ_b − θ₀)/L₀)`, saturated off a band and
+  weighted by a telescoping partition of unity, each a family of Theorem 5.1. On the band
+  `|Re ζ| ≤ R₀/2 + 3` the representative of `Sh_b(In v)` is the lift of `⊕_b η_v ∘ φ_b⁻¹`.
+  So the transition map is jointly continuous on `W × H^{3,δ₀}_c` (level `0`), and the sequence
+  condition of Definition 19.4.1 (v1) holds for `(Ψ′, Ψ)` (`GwIsoQPreBound.lean`). On the scale
+  `H^{3+m,δ_m}(ℝ × S¹)` the map `(b, u) ↦ Sh_b u` is sc-smooth on `W ⊕ H^{3+m,δ_m}`
+  (`GwIsoQSc.lean`).
   For the family {`gwIsoLF_unif`, `gwIsoO_unif`} with core-smoothness `gwIsoPb_CS`, the germs `q
   ↦ Ψ̂(g, q)` are core-smooth. Core-smoothness is stable under translation by `ℤ/2` for all four
   pairs, under inversion for the pairs `(Ψ, Ψ)` and `(Ψ′, Ψ′)`, and under composition for all
