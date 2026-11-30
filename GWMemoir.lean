@@ -543,6 +543,10 @@ import GWMemoir.S2DegEtaOp
 import GWMemoir.S2DegEtaRep
 import GWMemoir.S2DegEtaIdx
 import GWMemoir.S2DegEtaProps
+import GWMemoir.S2DegRegConf
+import GWMemoir.S2DegRegCoef
+import GWMemoir.S2DegRegEq
+import GWMemoir.S2DegRegMain
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
