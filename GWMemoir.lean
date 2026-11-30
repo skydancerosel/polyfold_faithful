@@ -537,6 +537,12 @@ import GWMemoir.S2DegLinIdx
 import GWMemoir.S2DegLinLev
 import GWMemoir.S2DegLinRep
 import GWMemoir.S2DegLinFred
+import GWMemoir.S2DegEtaBlk
+import GWMemoir.S2DegEtaMul
+import GWMemoir.S2DegEtaOp
+import GWMemoir.S2DegEtaRep
+import GWMemoir.S2DegEtaIdx
+import GWMemoir.S2DegEtaProps
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
