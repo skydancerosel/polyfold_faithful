@@ -527,6 +527,9 @@ import GWMemoir.S2DegFib
 import GWMemoir.S2DegIndex
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
+import GWMemoir.SaCoreCS
+import GWMemoir.SaCoreShrink
+import GWMemoir.SaCoreTwo
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
