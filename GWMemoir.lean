@@ -51,6 +51,8 @@ import GWMemoir.GwIsoFullLen
 import GWMemoir.GwIsoFullCore
 import GWMemoir.GwIsoTransSet
 import GWMemoir.GwIsoTransCS
+import GWMemoir.GwIsoRedCS
+import GWMemoir.GwIsoRedStruct
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
