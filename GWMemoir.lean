@@ -564,6 +564,9 @@ import GWMemoir.SaFibStd
 import GWMemoir.SaFibIn
 import GWMemoir.SaFibInFill
 import GWMemoir.SaFibInWitness
+import GWMemoir.SaFredBundle
+import GWMemoir.SaFredGerm
+import GWMemoir.SaFredWitness
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
