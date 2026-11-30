@@ -226,6 +226,9 @@ import GWMemoir.NodeSaMfdMob
 import GWMemoir.NodeSaMfd
 import GWMemoir.NodeDef212Coord
 import GWMemoir.NodeDef212
+import GWMemoir.NodeProp24Mob
+import GWMemoir.NodeProp24
+import GWMemoir.NodeProp24Kod
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
