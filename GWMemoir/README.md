@@ -38,6 +38,10 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoUnifReg.lean` | Defs 1.1, 1.4, p. 66 | at the self-node with u ≡ 0 into E, a continuous section with matching values represented by a tuple of the block space is of class (3, δ₀) at ±e₂ in the neck charts and locally H³ elsewhere (`gwIsoU_isClassNear`, `gwIsoU_hloc`), decays at ±e₂ for 0 < δ₀ ≤ 2π, so its area vanishes for every ω (`gwIsoU_area`), and is a stable map of class (3, δ₀) (`gwIsoU_stableMap`); two such sections with the same representative are equal (`gwIsoU_eq_of_isRep`) |
 | `GwIsoUnif.lean` | Def 3.9, Def 3.11, Prop 3.10, Prop 3.12 | on the slice a = 0 of the core, where the core is all of H^{3,δ₀}_c (an M-polyfold, the retract univ with one chart): v ↦ η_v with η_{g v} = η_v ∘ g (`gwIsoU_eta_act`), and the uniformizer Ψ : ℤ/2 ⋉ H^{3,δ₀}_c → C, Ψ(v) = η_v, Ψ(g, v) = g, with ℤ/2 acting by sc-operators, injective on objects, full and faithful (`gwIsoU_unif_partial`), centred at the constant map, so ℤ/2 ≅ Aut(Ψ(0)) (`gwIsoU_unif_partial_isCentredAt`, `gwIsoU_obj_zero`), with class uniformizers (`gwIsoU_UC_partial_hasClassUniformizers`) |
 | `GwIsoUnifFaith.lean` | Def 3.9, Prop 3.12 | for E ≠ 0 this uniformizer is locally faithful (`gwIsoU_isLocallyFaithful_partial`) and tangent-faithful at every smooth point (`gwIsoU_isTangentFaithfulAt_partial`), through a vector w with R w = −w ≠ w; witness: for every E ≠ 0 and ω an atlas and weights with all hypotheses, ℤ/2 moving a point (`gwIsoU_witness_partial`) |
+| `GwIsoTorusModel.lean` | §2.1 (pp. 13–14) | the torus T = ℂ/(iℤ + (L+iϑ)ℤ), L ≥ 1, as a manifold whose chart transitions are translations (`gwIsoT_trans_eq`), with complex structure multiplication by i (`gwIsoT_j`); ζ ↦ −ζ is a holomorphic involution (`gwIsoT_neg_holo`); T is not simply connected (`gwIsoT_not_simplyConnected`) |
+| `GwIsoTorusSurf.lean` | §2.1 (pp. 13–14), p. 17 | the glued surface S_a at the self-node of the sphere, for 0 < \|a\| < 1/2: core S² \ (D_x ∪ D_y) and neck Z_a glued by z_x · w_y = c(a) in the charts χ at e₂ and χ ∘ R at −e₂ (`gwIsoT_gluing`), mapped bijectively onto the torus with L = R + 2, ϑ = ϑ(a) (`gwIsoT_Phi_bijective`); as a nodal surface it is compact, connected, without nodes, biholomorphic to the torus, not simply connected, and has no unstable component (`gwIsoT_surf_spec`); witness: a = 1/4 (`gwIsoT_witness`) |
+| `GwIsoTorusInv.lean` | p. 17, Def 3.9 | in these charts the plumbing relation is R-symmetric for every c (`gwIsoT_plumbing_R`), so R descends to S_a for every 0 < \|a\| < 1/2: it is R on the core and [s,t] ↦ [R−s, ϑ−t] on the neck, reads ζ ↦ −ζ on the torus (`gwIsoT_Phi_Rsa`), and is an automorphism of S_a keeping the marked point, an involution and not the identity (`gwIsoT_Rn`, `gwIsoT_Rn_ne_refl`, `gwIsoT_Rn_invol`); the resulting ℤ/2 action is the one of `sphereNode` on the core (`gwIsoT_dIso_core`); witness: a = 1/4 (`gwIsoT_R_witness`) |
+| `GwIsoTorusHolo.lean` | §2.1 (pp. 13–14) | the complex structure of S_a is that of its pieces: π : ℂ → T has derivative the identification ℂ ≅ ℝ² (`gwIsoT_pi_mfderiv`), so s + it is a holomorphic coordinate on the neck (`gwIsoT_Phi_cyl_pi`); the inclusion of the core is differentiable with a bijective complex-linear derivative (`gwIsoT_core_holo`) |
 | `NodalPair.lean` | Defs 1.2–1.4 | two spheres joined at a node, with four marked points, and a constant stable map on it; charts and tangent coordinates of disjoint unions of manifolds |
 | `HalfCylinders.lean` | §2.4 | weighted Sobolev spaces on half-cylinders and finite cylinders as restrictions of the cylinder spaces of `Polyfold/Chapter1`, and their sc-structure |
 | `Scales.lean` | §2.4 | the scales H^{ℓ+m,δ_m} for every offset ℓ; Thm 2.50 (1): hat gluing for fixed a is an sc-isomorphism (Thm 2.50 (2) is proved in `ScSmoothHatAll.lean`) |
@@ -405,8 +409,12 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   under the action and contains points it moves (`GwIsoKSc.lean`, `GwIsoKDenseWit.lean`).
   On the slice a = 0 of that core there is a uniformizer with group ℤ/2, centred at the
   constant map, locally faithful and tangent-faithful at every smooth point (`GwIsoUnifReg.lean`,
-  `GwIsoUnif.lean`, `GwIsoUnifFaith.lean`); the uniformizer over the full core, with the glued
-  tori for a ≠ 0, is not.
+  `GwIsoUnif.lean`, `GwIsoUnifFaith.lean`). For 0 < |a| < 1/2 the glued surface S_a is a
+  compact connected Riemann surface biholomorphic to a torus, not simply connected, whose
+  complex structure is that of the core and the neck; with neck charts intertwined by R, the
+  involution R descends to an automorphism of every S_a keeping the marked point
+  (`GwIsoTorusModel.lean`, `GwIsoTorusSurf.lean`, `GwIsoTorusInv.lean`, `GwIsoTorusHolo.lean`).
+  The glued maps on S_a and the uniformizer over the full core are not.
   Prop 3.10 and Thms
   3.13 and 3.22 are the memoir's own arguments;
   the classical inputs they rest on are the Deligne–Mumford spaces of nodal Riemann surfaces,

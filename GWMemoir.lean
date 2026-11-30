@@ -36,6 +36,10 @@ import GWMemoir.GwIsoKDenseWit
 import GWMemoir.GwIsoUnifReg
 import GWMemoir.GwIsoUnif
 import GWMemoir.GwIsoUnifFaith
+import GWMemoir.GwIsoTorusModel
+import GWMemoir.GwIsoTorusSurf
+import GWMemoir.GwIsoTorusInv
+import GWMemoir.GwIsoTorusHolo
 import GWMemoir.FredholmGerm
 import GWMemoir.NodalPair
 import GWMemoir.HalfCylinders
