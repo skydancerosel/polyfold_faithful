@@ -553,6 +553,11 @@ import GWMemoir.S2DegRegConf
 import GWMemoir.S2DegRegCoef
 import GWMemoir.S2DegRegEq
 import GWMemoir.S2DegRegMain
+import GWMemoir.S2JConf
+import GWMemoir.S2JCoef
+import GWMemoir.S2JFrame
+import GWMemoir.S2JEq
+import GWMemoir.S2JMain
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
