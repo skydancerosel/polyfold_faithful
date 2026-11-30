@@ -126,6 +126,8 @@ import GWMemoir.GwIsoQRevOp
 import GWMemoir.GwIsoQRevSeq
 import GWMemoir.GwIsoQThm322
 import GWMemoir.GwIsoQWSc
+import GWMemoir.GwIsoQRScIn
+import GWMemoir.GwIsoQRSc
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
