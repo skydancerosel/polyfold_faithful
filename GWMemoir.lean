@@ -186,6 +186,9 @@ import GWMemoir.SaSecLem317
 import GWMemoir.SaSplicePlat
 import GWMemoir.SaSpliceOps
 import GWMemoir.SaSpliceCore
+import GWMemoir.SaGoodLoc
+import GWMemoir.SaGoodRep
+import GWMemoir.SaGoodObj
 import GWMemoir.Splicing249Def
 import GWMemoir.Splicing249
 import GWMemoir.Splicing249Hat
