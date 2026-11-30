@@ -247,6 +247,10 @@ import GWMemoir.NodeKTFrozen
 import GWMemoir.NodeKTFreeze
 import GWMemoir.NodeKT2Chart
 import GWMemoir.NodeBelL2
+import GWMemoir.NodeBelHs
+import GWMemoir.NodeBelMul
+import GWMemoir.NodeBelRes
+import GWMemoir.NodeBelCauchy
 import GWMemoir.NodeGoodFamily
 import GWMemoir.NodeGoodInstance
 import GWMemoir.NodeFibInj
