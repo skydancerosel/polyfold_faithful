@@ -610,6 +610,8 @@ import GWMemoir.S2QIdxProp
 import GWMemoir.S2QPkSec
 import GWMemoir.S2QPkFu
 import GWMemoir.S2QPkProp
+import GWMemoir.S2QCRot
+import GWMemoir.S2QCIdx
 import GWMemoir.Index46HForms
 import GWMemoir.Index46HConst
 import GWMemoir.SaCoreCS
