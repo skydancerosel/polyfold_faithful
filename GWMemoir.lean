@@ -540,6 +540,11 @@ import GWMemoir.SaCoreShrink
 import GWMemoir.SaCoreTwo
 import GWMemoir.SaSepLevels
 import GWMemoir.SaSepThm16
+import GWMemoir.SaFibProj
+import GWMemoir.SaFibBundle
+import GWMemoir.SaFibSection
+import GWMemoir.SaFibWitness
+import GWMemoir.SaFibStd
 import GWMemoir.NodeQHComp
 import GWMemoir.NodeQHStokes
 import GWMemoir.NodeQHGlued
