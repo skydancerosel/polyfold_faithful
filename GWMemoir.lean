@@ -294,6 +294,11 @@ import GWMemoir.AreaPStokes
 import GWMemoir.AreaPSobolev
 import GWMemoir.AreaPGlued
 import GWMemoir.AreaPWitness
+import GWMemoir.AreaQInj
+import GWMemoir.AreaQHolo
+import GWMemoir.AreaQDecay
+import GWMemoir.AreaQGlued
+import GWMemoir.AreaQSec
 import GWMemoir.LocalAdditionDiffeo
 import GWMemoir.ComplexTransport
 import GWMemoir.SobolevAlgebra
