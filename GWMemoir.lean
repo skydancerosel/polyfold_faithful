@@ -481,6 +481,9 @@ import GWMemoir.NegWeightIdent
 import GWMemoir.NegWeightProp
 import GWMemoir.Index46Reduce
 import GWMemoir.Index46Models
+import GWMemoir.Index46FBridge
+import GWMemoir.Index46FMain
+import GWMemoir.Index46FModels
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
