@@ -112,6 +112,11 @@ from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound
 | `GwIsoQThm322.lean` | Thms 3.13, 3.22 (pp. 69–70, 81–83) | Theorem 3.22 for `{Ψ, Ψ′}` = `{gwIsoLF_unif, gwIsoO_unif}` for every transition data, from the sequence conditions for `(Ψ, Ψ′)` and `(Ψ′, Ψ)` (`gwIsoPair_theorem_3_22`); for `E ≠ 0` the orbit space is metrizable, with (ZHOU), effective, with its polyfold class (`gwIsoPair_polyfold`); given the existence clause of Theorem 3.13 for the mixed pairs, Theorem 3.13, the closure properties, transition data, second countability and the polyfold structure (`gwIsoPair_redStruct_of_exists`) |
 | `GwIsoQRScIn.lean` | §2.4 (pp. 45–47), §3.1 (p. 66); Thm 3.13 (pp. 69–70) | The pieces of the reverse preimage operators that do not depend on the moving parameter, on every level: the reading `w ↦ ρ(s) e_k*(W_w(s + it) − η_w(e₂))`, `W_w` the lift of `⊕_{a₀} η_w`, as an sc-operator from `H^{3+m,δ_m}_c` to `H^{3+m,δ'_m}(ℝ × S¹)`; the constant sections lie on every level, so `w ↦ V(η_w(e₂))` is an sc-operator of `H^{3,δ₀}_c` |
 | `GwIsoQRSc.lean` | §2.4 (pp. 43–47), §3.1 (p. 66), App. 5.1, Thm 5.1 (p. 137); Thm 3.13 (pp. 69–70) | For the pair `gwIsoLF_unif`, `gwIsoO_unif` at the self-node, the reverse preimage operators `Q_b = ∑_k Out_{a',k} ∘ Sh′_{p′(b)} ∘ In′_k + V ∘ ev_{e₂}` form a family of Theorem 5.1's class in `b ∈ W`, with `p′` smooth on `W`; the parameters can be chosen once for all of `W`. Hence `(b, w) ↦ Q_b w` is sc-smooth on `W ⊕ H^{3,δ₀}_c`, and `Q_b w(b, v) = v` for `(b, v)` in the core over `W`; witness |
+| `GwIsoQGermRead.lean` | §3.1 (pp. 27–28); Thm 3.13 (pp. 69–70) | For the pair `gwIsoLF_unif`, `gwIsoO_unif` at the self-node, the readings of the mixed transitions: from `Ψ` to `Ψ'` the core reading is `z ↦ g κ_{Q(a)}(c(z))`, and from `Ψ'` to `Ψ` the torus reading is `t ↦ sh_{-m(a)}(g t)`, `m(a) = round(θ(a) − ϑ(a))` |
+| `GwIsoQGermSm.lean` | §3.1 (pp. 27–28); Thm 3.13 (pp. 69–70) | Core-smoothness of the mixed germs: `(a, z) ↦ κ_{Q(a)}(c(z))` is smooth on `W × core`, each shear `sh_m` is sc-smooth, and a germ whose torus readings are locally `sh_m ∘ g` with one `m` is core-smooth |
+| `GwIsoQGermInv.lean` | §2.4 (pp. 43–47); Thm 3.13 (pp. 69–70) | The inverse `b(σ) = a₀ (r(Re σ)/|a₀|) e^{−2πi Im σ}` of the shape `a ↦ τ̃(a) − τ₀`, smooth on `|σ| < 1/4`; for `b ∈ W`, `|b| < a₁`, every `w` of the core fibre at `a₀` is `w(b, v)` for some `(b, v)` in the core |
+| `GwIsoQGerm.lean` | §3.1 (pp. 27–28); Thm 3.13 (pp. 69–70) | The existence clause of Theorem 3.13 for the mixed pairs at the self-node: every transition from `Ψ` to `Ψ'` extends to a core-smooth germ whose target map is an sc-diffeomorphism. The same holds from `Ψ'` to `Ψ` when no gluing parameter `a ∈ W` with `|a| < a₁` lies on the negative real axis; this holds for `a₀ > 0` real (witness) and not for `a₀ < 0` real |
+| `GwIsoQPair.lean` | Thms 3.13, 3.22, 1.6 (pp. 9–10, 69–70, 81–83) | The polyfold structure on `{Ψ, Ψ′}` = `{gwIsoLF_unif, gwIsoO_unif}` for `E ≠ 0`, when the points `a ∈ W` with `\|a\| < a₁` avoid the negative real axis (for every positive real `a₀`): Theorem 3.13, the closure properties, point finiteness, transition data, second countability, Theorem 3.22, metrizability, (ZHOU), effective (`gwIsoPair_redStruct`) |
 | `GwIsoBunGen.lean` | Defs 17.7.1–17.7.4 (2021), §3.6, Prop 3.39 | for a GCT with one local uniformizer Ψ (Ψ ∈ F(α) for all α, every object Ψ(q), Ψ̂ continuous) and bundle data: a strong bundle p : K → O, G acting by strong bundle maps, fibres K_q ≅ L(q) ⊂ F equivariantly (`GwIsoBunData`). Builds the vector bundle GCT W with W_{Ψ(q)} = L(q) (`gwIsoBun_V`), the strong bundle uniformizer Ψ̄ (`gwIsoBun_unif`) and F̄(α) = {Ψ̄} (`gwIsoBun_Fb`). t̄(a, k) = g ∗ k on M(Ψ̄, Ψ̄) (`gwIsoBun_transT_eq`); Proposition 3.39 (1) (`gwIsoBun_proposition_3_39`); every object carries Ψ̄ (`gwIsoBun_hasBundleUniformizers`) |
 | `GwIsoBunTriv.lean` | Prop 2.6.8 (2021) | for every uniformizer, the trivial line bundle O × ℝ (pull-back of ℝ × ℝ → ℝ along a constant map, G acting on the base) satisfies the hypotheses of `GwIsoBunGen.lean` (`gwIsoBunTriv_data`). It shows the hypotheses can be met; it is not the bundle W of the memoir |
 | `GwIsoBunThm.lean` | Thm 1.10, §3.6 | for the self-node family at the length of Ψ and on the full core, for E ≠ 0 and bundle data D over Ψ: Proposition 3.39 on the transition set and bundle uniformizers on every class (`gwIsoBunL_proposition_3_39`, `gwIsoBunL_hasBundleUniformizersOnClasses`). The strong polyfold bundle structure on \|P\| : \|W\| → Z over the polyfold structure of Z, independent of the covering family (`memoir_theorem_1_10_gwIsoLen_partial`, `memoir_theorem_1_10_gwIso_partial`). Witness with the trivial line bundle (`memoir_theorem_1_10_gwIsoLen_partial_triv`). The fibre of (0,1)-forms along Ψ(a, v) is a hypothesis here |
@@ -587,8 +592,8 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   `Out′_k` are sc-operators and `b ↦ Sh_b` is a family of Theorem 5.1. So `(a, v) ↦ w(a, v)`
   and the transition map `(a, v) ↦ (τ̃(a) − τ₀, w(a, v))` are sc-smooth on
   `W ⊕ H^{3,δ₀}_c`, and `a ↦ w(a, v)` is continuous on `W` on every level (`GwIsoQWSc.lean`).
-  Existence of germs for the mixed pairs needs, in addition, the same for the reverse
-  transition and the smoothness of the readings on the cores; these are not formalized here.
+  The reverse transition `(b, w) ↦ v` is sc-smooth on `W ⊕ H^{3,δ₀}_c` as well and inverts `w(b,
+  ·)` on the core (`GwIsoQRSc.lean`).
   At every point of the torus `S_{a₀}`, the glued map `⊕_{a₀} η_{w(a, v)}` takes a value that
   depends jointly continuously on `(a, v) ∈ W × H^{3,δ₀}_c` on level `0`. The transition map is
   continuous on `W × H^{3,δ₀}_c` on level `0` exactly when `a ↦ w(a, v)` is continuous on `W`
@@ -653,6 +658,11 @@ node, and near the latter for a gluing parameter a ≠ 0 (rows above). For a cha
   for some `a₀`, it does not hold as stated, and the sequence condition is proved without it.
   Given the existence clause of Theorem 3.13 for the mixed pairs, the polyfold structure on `{Ψ,
   Ψ′}` follows (`gwIsoPair_redStruct_of_exists`).
+  The existence clause holds for `(Ψ, Ψ′)`, and for `(Ψ′, Ψ)` when the points `a ∈ W` with `|a|
+  < a₁` avoid the negative real axis, as for every positive real `a₀` (`GwIsoQGerm.lean`).
+  Across that axis the twist of the torus shape changes by one period, so the readings of `M(Ψ′,
+  Ψ)` on its two sides are two different shears. Under this condition the polyfold structure on
+  `{Ψ, Ψ′}` holds with no further hypothesis (`gwIsoPair_redStruct`).
   For the self-node family, Theorem 1.10 holds for every bundle over the uniformizer Ψ that
   carries the action of ℤ/2. Such a bundle is a strong bundle K → O on which ℤ/2 acts by strong
   bundle maps, with fibres identified equivariantly with closed subspaces L(q) of a Banach

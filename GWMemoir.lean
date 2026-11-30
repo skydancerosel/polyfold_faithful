@@ -128,6 +128,11 @@ import GWMemoir.GwIsoQThm322
 import GWMemoir.GwIsoQWSc
 import GWMemoir.GwIsoQRScIn
 import GWMemoir.GwIsoQRSc
+import GWMemoir.GwIsoQGermRead
+import GWMemoir.GwIsoQGermSm
+import GWMemoir.GwIsoQGermInv
+import GWMemoir.GwIsoQGerm
+import GWMemoir.GwIsoQPair
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
