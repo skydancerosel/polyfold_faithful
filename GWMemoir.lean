@@ -690,6 +690,8 @@ import GWMemoir.SaQFredJVNeck
 import GWMemoir.SaQFredJVEnd
 import GWMemoir.SaQFredJVSc
 import GWMemoir.SaQFredJVSc2
+import GWMemoir.GlueCut
+import GWMemoir.SaQFredJVHalf
 import GWMemoir.SaRotShift
 import GWMemoir.SaDiskRot
 import GWMemoir.SaSecRot
