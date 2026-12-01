@@ -20,7 +20,8 @@ the twist of `S_a`, which jumps across the negative real axis.
 * **`gwIsoQG_FO_read`**: the reading of `k ∈ M(Ψ, Ψ')` at a core point `z` is
   `g κ_{Q(a)}(c(z))`, where `Q(a)` are the torus parameters `(R(a) + 2, θ(a))` and `c(z)` the
   cylinder coordinates of `z`; it involves only the smooth branch `θ`.
-* **`gwIsoQG_OF_read`**: the reading of `k' ∈ M(Ψ', Ψ)` at `t ∈ T` is
+* **`gwIsoQG_OF_read`**: the reading of `k' ∈ M(Ψ', Ψ)` at `t ∈ T`, through
+  `sh_{m(a)} ∘ Φ_a` (`gwIsoPb_IsTorPtB`), is `g t`; through `Φ_a` alone it would be
   `sh_{-m(a)}(g t)`, `a` the gluing parameter of its target.
 -/
 
@@ -130,7 +131,7 @@ local notation "ΨF" => gwIsoPb_PsiF om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "ΨO" => gwIsoPb_PsiO om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "RT" => gwIsoPa_IsTorPt ha0 (ha)
 local notation "RFO" => gwIsoPa_read gwIsoTC_IsCorePt RT
-local notation "ROF" => gwIsoPa_read RT gwIsoPa_IsTorPtF
+local notation "ROF" => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀)
 local notation "ACT" => gwIso_actG A S δ h0 hmono
 local notation "WW" => gwIsoPb_w S j hD hF hβ ha0 ha1
 
@@ -227,25 +228,33 @@ theorem gwIsoQG_FO_read (k : (ΨF).Trans (ΨO)) :
     gwIsoQG_sh_core ha0 (ha) hne hlt ⟨z, hz'⟩]
 
 include hS hδ0 in
-/-- **The reading of `k' ∈ M(Ψ', Ψ)` on `T`**: `t ↦ sh_{-m(a)}(g t)`, `(a, v) = t(k')`,
-with `s(k') = (τ̃(a) - τ₀, g w(a, v))`. -/
+/-- **The reading of `k' ∈ M(Ψ', Ψ)` on `T`**: `t ↦ g t`, `(a, v) = t(k')`, with
+`s(k') = (τ̃(a) - τ₀, g w(a, v))`. Read through `Φ_a` alone it is `t ↦ sh_{-m(a)}(g t)`; the
+shear `sh_{m(a)}` of `gwIsoPb_IsTorPtB` cancels it. -/
 theorem gwIsoQG_OF_read (k' : (ΨO).Trans (ΨF)) :
     k'.tgt.down.1.1 ∈ gwIsoPa_W a₀ ∧ ∃ g : Multiplicative (ZMod 2),
       k'.src.down.1 = (gwIsoPa_shape a₀ k'.tgt.down.1.1, ACT g 0 (WW k'.tgt.down.1)) ∧
-      ∀ t : GwIsoPaT, ROF k'.mor.1 t =
-        gwIsoPa_sh (-gwIsoQG_m a₀ k'.tgt.down.1.1) (gwIsoPa_sgn g t) := by
+      ∀ t : GwIsoPaT, ROF k'.mor.1 t = gwIsoPa_sgn g t := by
   obtain ⟨hW, g, htgt, hrel⟩ := gwIsoQG_mor_rel om S j hD hS hF hδ0 hδ hβ ha0 ha1 k'.inv
   refine ⟨hW, g, htgt, fun t => ?_⟩
+  have f0 := ((gwIsoPa_trans_exists_iff k'.inv.src k'.inv.tgt).1 ⟨k'.inv, rfl, rfl⟩).some
+  have hne := gwIsoPb_FO_ne om S j hD hS hF hδ0 hδ hβ ha0 ha1 k'.inv.src k'.inv.tgt f0
+  have hlt := gwIsoLG_core_lt S j hD hF hδ0 hβ k'.inv.src.down.2
+  have hX : k'.inv.mor.1.1.dom = gwIsoT_surf hne hlt :=
+    congrArg StableMap.dom ((gwIsoPa_mor_src k'.inv).trans
+      (gwIsoLF_Psi_ne om S j hD hS hF hδ0 hδ hβ hne))
   obtain ⟨x, hx, hy⟩ := gwIsoPc_OF_val om S j hD hS hF hδ0 hδ hβ ha0 ha1 k' t
-  have h2 := hrel (k'.mor.1.2.2.φ.φ x) _ hy
+  have ev := gwIsoPb_IsTorPtB_val hy (gwIsoPb_IsTorPtB_of_eq a₀ hX (k'.mor.1.2.2.φ.φ x))
+  have h2 := hrel (k'.mor.1.2.2.φ.φ x) _ (gwIsoPa_IsTorPtF_of_eq hX (k'.mor.1.2.2.φ.φ x))
   have e1 : k'.inv.mor.1.2.2.φ.φ (k'.mor.1.2.2.φ.φ x) = x :=
     k'.mor.1.2.2.φ.symm_apply_apply x
   rw [e1] at h2
-  have e3 : t = gwIsoPa_sgn g (gwIsoPa_sh (gwIsoQG_m a₀ k'.tgt.down.1.1) (ROF k'.mor.1 t)) :=
-    gwIsoPa_IsTorPt_val ha0 (ha) hx h2
-  have e4 := congrArg (fun s => gwIsoPa_sh (-gwIsoQG_m a₀ k'.tgt.down.1.1) (gwIsoPa_sgn g s)) e3
-  exact (e4.trans ((congrArg (gwIsoPa_sh (-gwIsoQG_m a₀ k'.tgt.down.1.1))
-    (gwIsoQG_sgn_sgn g _)).trans (gwIsoQG_sh_neg _ _))).symm
+  have e3 := gwIsoPa_IsTorPt_val ha0 (ha) hx h2
+  calc ROF k'.mor.1 t = gwIsoPa_sgn g (gwIsoPa_sgn g (ROF k'.mor.1 t)) :=
+        (gwIsoQG_sgn_sgn g _).symm
+    _ = gwIsoPa_sgn g t := by
+        rw [ev]
+        exact congrArg (gwIsoPa_sgn g) e3.symm
 
 end Mor
 

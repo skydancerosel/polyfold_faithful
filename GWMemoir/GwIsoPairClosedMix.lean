@@ -52,6 +52,22 @@ lemma gwIsoPc_t0_eq (a b : ℂ) : gwIsoPa_t0 a = gwIsoPa_t0 b := by
     rfl
   rw [h a, h b]
 
+/-- **The shears leave `t₀` unchanged**: its first coordinate is `0`. -/
+lemma gwIsoPc_sh_t0 (m : ℤ) (a : ℂ) : gwIsoPa_sh m (gwIsoPa_t0 a) = gwIsoPa_t0 a := by
+  have e : (gwIsoT_q (nodeU_chart (pt 1))).1 + 1 = 0 := by
+    rw [nodeU_chart_pt1]
+    simp [gwIsoT_q]
+  have hc : gwIsoT_coord a (Sum.inl ⟨pt 1, gwIsoTC_pt1_core⟩) =
+      (0, (gwIsoT_q (nodeU_chart (pt 1))).2) := Prod.ext e rfl
+  have h1 : (gwIsoPa_t0 a).1 = 0 := by
+    change (gwIsoT_kap _ (gwIsoT_coord a _)).1 = 0
+    rw [hc]
+    simp only [gwIsoT_kap, zero_div]
+    rfl
+  refine Prod.ext rfl ?_
+  change (gwIsoPa_t0 a).2 - m • (gwIsoPa_t0 a).1 = (gwIsoPa_t0 a).2
+  rw [h1, smul_zero, sub_zero]
+
 /-! ## 2. Composites in a full subcategory of stable maps -/
 
 section Comp
@@ -122,7 +138,7 @@ local notation "ΨF" => gwIsoPb_PsiF om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "ΨO" => gwIsoPb_PsiO om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "RT" => gwIsoPa_IsTorPt ha0 (ha)
 local notation "RFO" => gwIsoPa_read gwIsoTC_IsCorePt RT
-local notation "ROF" => gwIsoPa_read RT gwIsoPa_IsTorPtF
+local notation "ROF" => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀)
 
 /-- `Ψ(g, q)` on the core: a core point `z` goes to `g z`. -/
 lemma gwIsoPc_morF_core (g : Multiplicative (ZMod 2)) (q : KK) {z : S2}
@@ -142,15 +158,15 @@ lemma gwIsoPc_morF_core (g : Multiplicative (ZMod 2)) (q : KK) {z : S2}
 /-- The core point `e₁` of `S_a` reads as `t₀` on `T`. -/
 lemma gwIsoPc_morF_t0 (g : Multiplicative (ZMod 2)) (q : KK) (hq : q.1.1 ≠ 0)
     (x : (MGF g q).1.dom.S) (h : gwIsoTC_IsCorePt (MGF g q).1.dom x (pt 1)) :
-    gwIsoPa_IsTorPtF (MGF g q).1.dom x (gwIsoPa_t0 a₀) := by
-  rw [gwIsoPc_t0_eq a₀ q.1.1]
+    gwIsoPb_IsTorPtB a₀ (MGF g q).1.dom x (gwIsoPa_t0 a₀) := by
+  rw [gwIsoPc_t0_eq a₀ q.1.1, ← gwIsoPc_sh_t0 (round (gwIsoPa_theta a₀ q.1.1 - glTwist q.1.1))]
   revert x h
   rw [gwIsoLF_morG_ne om S j hD hS hF hδ0 hδ hβ g hq]
   intro x h
   have hlt := gwIsoLG_core_lt S j hD hF hδ0 hβ q.2
   obtain ⟨hz, e⟩ := gwIsoPa_IsCorePt_surf (ha0' := hq) (ha' := hlt) h
   subst e
-  exact gwIsoPa_IsTorPtF_of_eq (ha0' := hq) (ha' := hlt) rfl _
+  exact gwIsoPb_IsTorPtB_of_eq a₀ (ha0' := hq) (ha' := hlt) rfl _
 
 /-- The relation of `k ∈ M(Ψ, Ψ')` with its reading at a core point `z`. -/
 lemma gwIsoPc_FO_val (k : (ΨF).Trans (ΨO)) {z : S2} (hz : z ∈ gwIsoTC_core) :
@@ -168,12 +184,12 @@ lemma gwIsoPc_FO_val (k : (ΨF).Trans (ΨO)) {z : S2} (hz : z ∈ gwIsoTC_core) 
 /-- The relation of `k ∈ M(Ψ', Ψ)` with its reading at `t ∈ T`. -/
 lemma gwIsoPc_OF_val (k : (ΨO).Trans (ΨF)) (t : GwIsoPaT) :
     ∃ x, RT k.mor.1.1.dom x t ∧
-      gwIsoPa_IsTorPtF k.mor.1.2.1.dom (k.mor.1.2.2.φ.φ x) (ROF k.mor.1 t) := by
+      gwIsoPb_IsTorPtB a₀ k.mor.1.2.1.dom (k.mor.1.2.2.φ.φ x) (ROF k.mor.1 t) := by
   obtain ⟨a, ha0', ha', P, hX, hY⟩ := gwIsoPb_OF_dom om S j hD hS hF hδ0 hδ hβ ha0 ha1 k
   obtain ⟨x, hx⟩ := gwIsoPa_IsTorPt_exists ha0 (ha) hX t
-  have hy := gwIsoPa_IsTorPtF_of_eq hY (k.mor.1.2.2.φ.φ x)
-  have e := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPa_IsTorPtF)
-    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPa_IsTorPtF_val) hx hy
+  have hy := gwIsoPb_IsTorPtB_of_eq a₀ hY (k.mor.1.2.2.φ.φ x)
+  have e := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀)
+    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPb_IsTorPtB_val) hx hy
   refine ⟨x, hx, ?_⟩
   rw [e]
   exact hy
@@ -198,13 +214,13 @@ lemma gwIsoPc_OF_transl (g : (ΨF).G) (k : (ΨO).Trans (ΨF)) (t : GwIsoPaT) :
     ROF (transl g k).mor.1 t = gwIsoPa_sgn g.down (ROF k.mor.1 t) := by
   obtain ⟨x, hx, hy⟩ := gwIsoPc_OF_val om S j hD hS hF hδ0 hδ hβ ha0 ha1 k t
   have t1 := gwIsoPa_transl_src (Ψ' := (ΨF)) g k
-  have h3 : ∀ x', gwIsoPa_IsTorPtF ((ΨF).mor (g, k.tgt)).1.1.dom x' (ROF k.mor.1 t) →
-      gwIsoPa_IsTorPtF ((ΨF).mor (g, k.tgt)).1.2.1.dom (((ΨF).mor (g, k.tgt)).1.2.2.φ.φ x')
+  have h3 : ∀ x', gwIsoPb_IsTorPtB a₀ ((ΨF).mor (g, k.tgt)).1.1.dom x' (ROF k.mor.1 t) →
+      gwIsoPb_IsTorPtB a₀ ((ΨF).mor (g, k.tgt)).1.2.1.dom (((ΨF).mor (g, k.tgt)).1.2.2.φ.φ x')
         (gwIsoPa_sgn g.down (ROF k.mor.1 t)) := fun x' hx' =>
     gwIsoPb_morF_rel om S j hD hS hF hδ0 hδ hβ g.down k.tgt.down x' _ hx'
-  obtain ⟨x2, h1, h2⟩ := gwIsoPa_comp_rel (Rs := RT) (Rt := gwIsoPa_IsTorPtF) t1 hx hy h3
-  have e2 := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPa_IsTorPtF)
-    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPa_IsTorPtF_val) h1 h2
+  obtain ⟨x2, h1, h2⟩ := gwIsoPa_comp_rel (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀) t1 hx hy h3
+  have e2 := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀)
+    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPb_IsTorPtB_val) h1 h2
   exact (congrArg (fun φ => ROF φ t) (gwIsoPa_transl_mor g k)).trans e2
 
 /-- **Precomposition with `Ψ̂(g, q)` on `M(Ψ, Ψ')`**: reads as `g` acting on the core. -/
@@ -252,15 +268,15 @@ lemma gwIsoPc_OOF_read (k : (ΨO).Trans (ΨF)) (k₁ : (ΨO).Trans (ΨO))
   obtain ⟨x', hx', hy'⟩ := gwIsoPc_OF_val om S j hD hS hF hδ0 hδ hβ ha0 ha1 k
     (gwIsoPa_sgn (gwIsoPc_g (ΨO) k₁).down t)
   have h3 : ∀ x'', RT k.mor.1.1.dom x'' (gwIsoPa_sgn (gwIsoPc_g (ΨO) k₁).down t) →
-      gwIsoPa_IsTorPtF k.mor.1.2.1.dom (k.mor.1.2.2.φ.φ x'')
+      gwIsoPb_IsTorPtB a₀ k.mor.1.2.1.dom (k.mor.1.2.2.φ.φ x'')
         (ROF k.mor.1 (gwIsoPa_sgn (gwIsoPc_g (ΨO) k₁).down t)) := fun x'' h => by
     rw [gwIsoPa_IsTorPt_inj ha0 (ha) h hx']
     exact hy'
   obtain ⟨x2, h1, h2⟩ := gwIsoPc_comp_rel3 (Rs := RT) (Rm := RT)
-    (Rt := gwIsoPa_IsTorPtF) (gwIsoPc_comp_src k k₁ hc) hx hy h3
+    (Rt := gwIsoPb_IsTorPtB a₀) (gwIsoPc_comp_src k k₁ hc) hx hy h3
   rw [gwIsoPc_comp_mor]
-  exact gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPa_IsTorPtF)
-    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPa_IsTorPtF_val) h1 h2
+  exact gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀)
+    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPb_IsTorPtB_val) h1 h2
 
 /-- **The composite `k' ∘ k`, `k ∈ M(Ψ, Ψ')`, `k' ∈ M(Ψ', Ψ)`**: the reading of `k'` at the
 reading of `k` at `e₁` is `±t₀`, with the sign of the group element of `k' ∘ k ∈ M(Ψ, Ψ)`. -/
@@ -273,12 +289,12 @@ lemma gwIsoPc_FOF_read (k : (ΨF).Trans (ΨO)) (k' : (ΨO).Trans (ΨF))
   obtain ⟨x', hx', hy'⟩ := gwIsoPc_OF_val om S j hD hS hF hδ0 hδ hβ ha0 ha1 k'
     (RFO k.mor.1 (pt 1))
   have h3 : ∀ x'', RT k'.mor.1.1.dom x'' (RFO k.mor.1 (pt 1)) →
-      gwIsoPa_IsTorPtF k'.mor.1.2.1.dom (k'.mor.1.2.2.φ.φ x'')
+      gwIsoPb_IsTorPtB a₀ k'.mor.1.2.1.dom (k'.mor.1.2.2.φ.φ x'')
         (ROF k'.mor.1 (RFO k.mor.1 (pt 1))) := fun x'' h => by
     rw [gwIsoPa_IsTorPt_inj ha0 (ha) h hx']
     exact hy'
   have hrel := gwIsoPc_comp_rel3 (Rs := gwIsoTC_IsCorePt) (Rm := RT)
-    (Rt := gwIsoPa_IsTorPtF) (gwIsoPc_comp_src k' k hc) hx hy h3
+    (Rt := gwIsoPb_IsTorPtB a₀) (gwIsoPc_comp_src k' k hc) hx hy h3
   rw [← gwIsoPc_comp_mor k' k hc] at hrel
   have em : c.mor.1 = MGF (gwIsoPc_g (ΨF) c).down c.src.down :=
     (congrArg Subtype.val (gwIsoPc_mor_g c)).symm
@@ -286,12 +302,12 @@ lemma gwIsoPc_FOF_read (k : (ΨF).Trans (ΨO)) (k' : (ΨO).Trans (ΨF))
     have f := ((gwIsoPa_trans_exists_iff k.src k.tgt).1 ⟨k, rfl, rfl⟩).some
     exact gwIsoPb_FO_ne om S j hD hS hF hδ0 hδ hβ ha0 ha1 k.src k.tgt f
   have key : ∀ φ : GWMor om 1 3 (δ 0), φ = MGF (gwIsoPc_g (ΨF) c).down c.src.down →
-      (∃ x, gwIsoTC_IsCorePt φ.1.dom x (pt 1) ∧ gwIsoPa_IsTorPtF φ.2.1.dom (φ.2.2.φ.φ x)
+      (∃ x, gwIsoTC_IsCorePt φ.1.dom x (pt 1) ∧ gwIsoPb_IsTorPtB a₀ φ.2.1.dom (φ.2.2.φ.φ x)
         (ROF k'.mor.1 (RFO k.mor.1 (pt 1)))) →
       ROF k'.mor.1 (RFO k.mor.1 (pt 1)) =
         gwIsoPa_sgn (gwIsoPc_g (ΨF) c).down (gwIsoPa_t0 a₀) := by
     rintro φ rfl ⟨x, h1, h2⟩
-    exact gwIsoPa_IsTorPtF_val h2 (gwIsoPb_morF_rel om S j hD hS hF hδ0 hδ hβ _ _ x _
+    exact gwIsoPb_IsTorPtB_val h2 (gwIsoPb_morF_rel om S j hD hS hF hδ0 hδ hβ _ _ x _
       (gwIsoPc_morF_t0 om S j hD hS hF hδ0 hδ hβ _ _ hne x h1))
   exact key c.mor.1 em hrel
 

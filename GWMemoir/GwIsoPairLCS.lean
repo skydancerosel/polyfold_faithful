@@ -26,6 +26,78 @@ namespace GWMemoir
 
 open Neck
 
+/-! ## 5. The torus points of the domains of `Ψ`, with the branch of the twist near `a₀` -/
+
+section TorB
+
+/-- **The torus points of `S_a`, `a ≠ 0`, with the branch of the twist near `a₀`**: `x` reads
+as `sh_{m(a)}(Φ_a(x))`, where `m(a) = round(θ(a) - ϑ(a))`, `θ` is the branch of the twist that
+is smooth near `a₀` (`gwIsoPa_theta`) and `ϑ(a)` the twist of `S_a`. Since
+`sh_m ∘ κ_{(L, ϑ)} = κ_{(L, ϑ + m)}`, this is `Φ_a` with the twist `θ(a)` in place of `ϑ(a)`;
+on `W` it is `Φ_{a₀} ∘ φ_a` (`gwIsoQG_Phi_isoShape`). HWZ read a point near the neck in the
+discs `D_x`, `D_y` (pp. 27–28), with no branch of the twist; `θ` keeps that reading smooth in
+`a` across the negative real axis, where `ϑ` jumps. -/
+def gwIsoPb_IsTorPtB (a₀ : ℂ) (X : NodalSurface 1) (x : X.S) (t : GwIsoPaT) : Prop :=
+  ∃ (a : ℂ) (ha0' : a ≠ 0) (ha' : ‖a‖ < 1 / 2) (h : X = gwIsoT_surf ha0' ha'),
+    gwIsoPa_sh (round (gwIsoPa_theta a₀ a - glTwist a))
+      (gwIsoT_Phi a (cast (congrArg NodalSurface.S h) x)) = t
+
+/-- The shear is injective. -/
+lemma gwIsoPb_sh_inj (m : ℤ) {u v : UnitAddCircle × UnitAddCircle}
+    (h : gwIsoPa_sh m u = gwIsoPa_sh m v) : u = v := by
+  rw [← gwIsoPa_sh_sh m u, h, gwIsoPa_sh_sh]
+
+/-- `sh_0` is the identity. -/
+lemma gwIsoPb_sh_zero (u : UnitAddCircle × UnitAddCircle) : gwIsoPa_sh 0 u = u := by
+  obtain ⟨x, y⟩ := u
+  simp [gwIsoPa_sh]
+
+/-- The shear commutes with `t ↦ -t`. -/
+lemma gwIsoPb_sh_neg (m : ℤ) (u : UnitAddCircle × UnitAddCircle) :
+    gwIsoPa_sh m (-u) = -gwIsoPa_sh m u := by
+  obtain ⟨x, y⟩ := u
+  refine Prod.ext rfl ?_
+  change -y - m • (-x) = -(y - m • x)
+  rw [smul_neg]
+  abel
+
+/-- The shear commutes with the action of `ℤ/2` on `T`. -/
+lemma gwIsoPb_sh_sgn (m : ℤ) (g : Multiplicative (ZMod 2)) (u : GwIsoPaT) :
+    gwIsoPa_sh m (gwIsoPa_sgn g u) = gwIsoPa_sgn g (gwIsoPa_sh m u) := by
+  by_cases h : Multiplicative.toAdd g = 0
+  · simp only [gwIsoPa_sgn, if_pos h]
+    exact (if_pos h).symm
+  · simp only [gwIsoPa_sgn, if_neg h]
+    exact (gwIsoPb_sh_neg m u).trans (if_neg h).symm
+
+lemma gwIsoPb_IsTorPtB_val {a₀ : ℂ} {X : NodalSurface 1} {x : X.S} {t t' : GwIsoPaT}
+    (h1 : gwIsoPb_IsTorPtB a₀ X x t) (h2 : gwIsoPb_IsTorPtB a₀ X x t') : t = t' := by
+  obtain ⟨a, ha0', ha', hX, e⟩ := h1
+  obtain ⟨b, hb0, hb, hX', e'⟩ := h2
+  subst hX
+  obtain rfl := gwIsoTC_surf_inj hX'
+  change gwIsoPa_sh (round (gwIsoPa_theta a₀ a - glTwist a)) (gwIsoT_Phi a x) = t at e
+  change gwIsoPa_sh (round (gwIsoPa_theta a₀ a - glTwist a)) (gwIsoT_Phi a x) = t' at e'
+  exact e.symm.trans e'
+
+lemma gwIsoPb_IsTorPtB_inj {a₀ : ℂ} {X : NodalSurface 1} {x x' : X.S} {t : GwIsoPaT}
+    (h1 : gwIsoPb_IsTorPtB a₀ X x t) (h2 : gwIsoPb_IsTorPtB a₀ X x' t) : x = x' := by
+  obtain ⟨a, ha0', ha', hX, e⟩ := h1
+  obtain ⟨b, hb0, hb, hX', e'⟩ := h2
+  subst hX
+  obtain rfl := gwIsoTC_surf_inj hX'
+  change gwIsoPa_sh (round (gwIsoPa_theta a₀ a - glTwist a)) (gwIsoT_Phi a x) = t at e
+  change gwIsoPa_sh (round (gwIsoPa_theta a₀ a - glTwist a)) (gwIsoT_Phi a x') = t at e'
+  exact (gwIsoT_Phi_bijective ha0' ha').1 (gwIsoPb_sh_inj _ (e.trans e'.symm))
+
+lemma gwIsoPb_IsTorPtB_of_eq (a₀ : ℂ) {X : NodalSurface 1} {a : ℂ} {ha0' : a ≠ 0}
+    {ha' : ‖a‖ < 1 / 2} (h : X = gwIsoT_surf ha0' ha') (x : X.S) :
+    gwIsoPb_IsTorPtB a₀ X x (gwIsoPa_sh (round (gwIsoPa_theta a₀ a - glTwist a))
+      (gwIsoT_Phi a (cast (congrArg NodalSurface.S h) x))) :=
+  ⟨a, ha0', ha', h, rfl⟩
+
+end TorB
+
 /-! ## 6. The readings of the four transition sets -/
 
 section Pair
@@ -62,8 +134,8 @@ lemma gwIsoPb_morO_rel (g : Multiplicative (ZMod 2)) (q' : KO) (x : (MGO g q').1
 
 /-- **`Ψ(g, q)` on `T`**: a torus point `t` of `Ψ(q) = (S_a, …)` goes to `g t`. -/
 lemma gwIsoPb_morF_rel (g : Multiplicative (ZMod 2)) (q : KK) (x : (MGF g q).1.dom.S)
-    (t : GwIsoPaT) (h : gwIsoPa_IsTorPtF (MGF g q).1.dom x t) :
-    gwIsoPa_IsTorPtF (MGF g q).2.1.dom ((MGF g q).2.2.φ.φ x) (gwIsoPa_sgn g t) := by
+    (t : GwIsoPaT) (h : gwIsoPb_IsTorPtB a₀ (MGF g q).1.dom x t) :
+    gwIsoPb_IsTorPtB a₀ (MGF g q).2.1.dom ((MGF g q).2.2.φ.φ x) (gwIsoPa_sgn g t) := by
   by_cases hq : q.1.1 = 0
   · obtain ⟨a, ha0', ha', hX, -⟩ := h
     have e : (MGF g q).1.dom = sphereNode := by
@@ -74,10 +146,10 @@ lemma gwIsoPb_morF_rel (g : Multiplicative (ZMod 2)) (q : KK) (x : (MGF g q).1.d
     rw [gwIsoLF_morG_ne om S j hD hS hF hδ0 hδ hβ g hq]
     intro x h
     have hlt := gwIsoLG_core_lt S j hD hF hδ0 hβ q.2
-    have e : t = gwIsoT_Phi q.1.1 x :=
-      gwIsoPa_IsTorPtF_val h (gwIsoPa_IsTorPtF_of_eq (ha0' := hq) (ha' := hlt) rfl x)
+    have e := gwIsoPb_IsTorPtB_val h (gwIsoPb_IsTorPtB_of_eq a₀ (ha0' := hq) (ha' := hlt) rfl x)
     subst e
-    exact ⟨q.1.1, hq, hlt, rfl, gwIsoPa_Phi_dIso hq hlt g x⟩
+    exact ⟨q.1.1, hq, hlt, rfl, (congrArg (gwIsoPa_sh _) (gwIsoPa_Phi_dIso hq hlt g x)).trans
+      (gwIsoPb_sh_sgn _ g _)⟩
 
 lemma gwIsoPb_read_morO (g : Multiplicative (ZMod 2)) (q' : KO) (t : GwIsoPaT) :
     gwIsoPa_read RT RT (MGO g q') t = gwIsoPa_sgn g t := by
@@ -122,9 +194,9 @@ def gwIsoPb_rFO (k : (ΨF).Trans (ΨO)) : GwIsoPaT :=
 def gwIsoPb_rOO (k : (ΨO).Trans (ΨO)) : GwIsoPaT :=
   gwIsoPa_read RT RT k.mor.1 (gwIsoPa_t0 a₀)
 
-/-- The reading of `M(Ψ', Ψ)`: `φ(Φ_{a₀}⁻¹ t₀)` on `T` through `Φ_a`. -/
+/-- The reading of `M(Ψ', Ψ)`: `φ(Φ_{a₀}⁻¹ t₀)` on `T` through `sh_{m(a)} ∘ Φ_a`. -/
 def gwIsoPb_rOF (k : (ΨO).Trans (ΨF)) : GwIsoPaT :=
-  gwIsoPa_read RT gwIsoPa_IsTorPtF k.mor.1 (gwIsoPa_t0 a₀)
+  gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀) k.mor.1 (gwIsoPa_t0 a₀)
 
 lemma gwIsoPb_rFF_hat (g : GwIsoUG) (q : (ΨF).O) :
     gwIsoPb_rFF om S j hD hS hF hδ0 hδ hβ ha0 ha1 ((ΨF).hat (g, q)) =
@@ -196,15 +268,16 @@ lemma gwIsoPb_FO_val (k : (ΨF).Trans (ΨO)) :
   exact hy
 
 lemma gwIsoPb_OF_val (k : (ΨO).Trans (ΨF)) :
-    ∃ x, RT k.mor.1.1.dom x (gwIsoPa_t0 a₀) ∧ gwIsoPa_IsTorPtF k.mor.1.2.1.dom
+    ∃ x, RT k.mor.1.1.dom x (gwIsoPa_t0 a₀) ∧ gwIsoPb_IsTorPtB a₀ k.mor.1.2.1.dom
       (k.mor.1.2.2.φ.φ x) (gwIsoPb_rOF om S j hD hS hF hδ0 hδ hβ ha0 ha1 k) := by
   obtain ⟨a, ha0', ha', P, hX, hY⟩ := gwIsoPb_OF_dom om S j hD hS hF hδ0 hδ hβ ha0 ha1 k
   obtain ⟨x, hx⟩ := gwIsoPa_IsTorPt_exists ha0 (ha) hX (gwIsoPa_t0 a₀)
-  have hy := gwIsoPa_IsTorPtF_of_eq hY (k.mor.1.2.2.φ.φ x)
-  have e := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPa_IsTorPtF)
-    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPa_IsTorPtF_val) hx hy
+  have hy := gwIsoPb_IsTorPtB_of_eq a₀ hY (k.mor.1.2.2.φ.φ x)
+  have e := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀)
+    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPb_IsTorPtB_val) hx hy
   refine ⟨x, hx, ?_⟩
-  change gwIsoPa_IsTorPtF _ _ (gwIsoPa_read RT gwIsoPa_IsTorPtF k.mor.1 (gwIsoPa_t0 a₀))
+  change gwIsoPb_IsTorPtB a₀ _ _
+    (gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀) k.mor.1 (gwIsoPa_t0 a₀))
   rw [e]
   exact hy
 
@@ -235,9 +308,9 @@ lemma gwIsoPb_OF_tr (k : (ΨO).Trans (ΨF)) :
       -gwIsoPb_rOF om S j hD hS hF hδ0 hδ hβ ha0 ha1 k := by
   obtain ⟨x, hx, hy⟩ := gwIsoPb_OF_val om S j hD hS hF hδ0 hδ hβ ha0 ha1 k
   have t1 := gwIsoPa_transl_src (Ψ' := (ΨF)) gwIsoTS_σ k
-  have h3 : ∀ x', gwIsoPa_IsTorPtF (((ΨF).mor (gwIsoTS_σ, k.tgt)).1).1.dom x'
+  have h3 : ∀ x', gwIsoPb_IsTorPtB a₀ (((ΨF).mor (gwIsoTS_σ, k.tgt)).1).1.dom x'
       (gwIsoPb_rOF om S j hD hS hF hδ0 hδ hβ ha0 ha1 k) →
-      gwIsoPa_IsTorPtF (((ΨF).mor (gwIsoTS_σ, k.tgt)).1).2.1.dom
+      gwIsoPb_IsTorPtB a₀ (((ΨF).mor (gwIsoTS_σ, k.tgt)).1).2.1.dom
         ((((ΨF).mor (gwIsoTS_σ, k.tgt)).1).2.2.φ.φ x')
         (-gwIsoPb_rOF om S j hD hS hF hδ0 hδ hβ ha0 ha1 k) := by
     intro x' hx'
@@ -245,11 +318,12 @@ lemma gwIsoPb_OF_tr (k : (ΨO).Trans (ΨF)) :
       hx'
     rw [gwIsoPa_sgn_sigma] at h4
     exact h4
-  obtain ⟨x2, h1, h2⟩ := gwIsoPa_comp_rel (Rs := RT) (Rt := gwIsoPa_IsTorPtF) t1 hx hy h3
-  have e2 := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPa_IsTorPtF)
-    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPa_IsTorPtF_val) h1 h2
+  obtain ⟨x2, h1, h2⟩ :=
+    gwIsoPa_comp_rel (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀) t1 hx hy h3
+  have e2 := gwIsoPa_read_eq (Rs := RT) (Rt := gwIsoPb_IsTorPtB a₀)
+    (fun _ _ _ _ => gwIsoPa_IsTorPt_inj ha0 (ha)) (fun _ _ _ _ => gwIsoPb_IsTorPtB_val) h1 h2
   have e3 := gwIsoPa_transl_mor (Ψ' := (ΨF)) gwIsoTS_σ k
-  have e4 := congrArg (fun φ => gwIsoPa_read RT gwIsoPa_IsTorPtF φ (gwIsoPa_t0 a₀)) e3
+  have e4 := congrArg (fun φ => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀) φ (gwIsoPa_t0 a₀)) e3
   exact e4.trans e2
 
 lemma gwIsoPb_FO_ne_gen {X Y : NodalSurface 1} (φ : X.Iso Y) {a : ℂ} {ha0' : a ≠ 0}
@@ -270,14 +344,16 @@ lemma gwIsoPb_FO_ne_gen {X Y : NodalSurface 1} (φ : X.Iso Y) {a : ℂ} {ha0' : 
 lemma gwIsoPb_OF_ne_gen {X Y : NodalSurface 1} (φ : X.Iso Y) {P : GwIsoTP}
     (hX : X = gwIsoO_surf ha0 (ha) P) {a : ℂ} {ha0' : a ≠ 0} {ha' : ‖a‖ < 1 / 2}
     (hY : Y = gwIsoT_surf ha0' ha') {x : X.S} {t : GwIsoPaT}
-    (hx : RT X x (gwIsoPa_t0 a₀)) (hy : gwIsoPa_IsTorPtF Y (φ.φ x) t) : -t ≠ t := by
+    (hx : RT X x (gwIsoPa_t0 a₀)) (hy : gwIsoPb_IsTorPtB a₀ Y (φ.φ x) t) : -t ≠ t := by
   subst hX hY
   have ex : x = Sum.inl ⟨pt 1, gwIsoTC_pt1_core⟩ :=
     gwIsoPa_IsTorPt_inj ha0 (ha) hx (gwIsoPa_IsTorPt_mk ha0 (ha) P _)
   subst ex
-  have ey := gwIsoPa_IsTorPtF_val hy (gwIsoPa_IsTorPtF_of_eq (ha0' := ha0') (ha' := ha') rfl _)
+  have ey := gwIsoPb_IsTorPtB_val hy
+    (gwIsoPb_IsTorPtB_of_eq a₀ (ha0' := ha0') (ha' := ha') rfl _)
   subst ey
-  intro h
+  intro h'
+  have h := gwIsoPb_sh_inj _ ((gwIsoPb_sh_neg _ _).trans h')
   have h1 : gwIsoT_Rsa a (φ.φ _) = φ.φ _ :=
     (gwIsoT_Phi_bijective ha0' ha').1 ((gwIsoT_Phi_Rsa ha0' ha' _).trans h)
   set x : gwIsoT_Sa a₀ := Sum.inl ⟨pt 1, gwIsoTC_pt1_core⟩
@@ -323,7 +399,8 @@ local notation "RT" => gwIsoPa_IsTorPt ha0 (ha)
 /-- **Core-smoothness** (memoir pp. 27–28) on `gwIsoPb_cat`: the domain isomorphisms of a germ
 `q ↦ Φ(q)`, read on the core of the domains of `Ψ` and on `T` for the domains of `Ψ'`, form
 an sc-smooth family `(q, x) ↦ φ_q(x)` on `V × (S² \ (D_x ∪ D_y))` (source `Ψ`) or `V × T`
-(source `Ψ'`). -/
+(source `Ψ'`). For the pair `(Ψ', Ψ)` the targets `S_a` are read on `T` through
+`sh_{m(a)} ∘ Φ_a` (`gwIsoPb_IsTorPtB`), with the branch of the twist near `a₀`. -/
 def gwIsoPb_CS : CSPred (UP) := fun Ψ Ψ' Φ V =>
   (Ψ.1 = ΨF → Ψ'.1 = ΨF →
     letI := MPolyfold.paracompactSpace_prod Ψ.1.P gwIsoTC_S2Poly
@@ -340,7 +417,7 @@ def gwIsoPb_CS : CSPred (UP) := fun Ψ Ψ' Φ V =>
   (Ψ.1 = ΨO → Ψ'.1 = ΨF →
     letI := MPolyfold.paracompactSpace_prod Ψ.1.P gwIsoPa_TPoly
     (Ψ.1.P.prod gwIsoPa_TPoly).IsScSmoothOn gwIsoPa_TPoly
-      (fun x => gwIsoPa_read RT gwIsoPa_IsTorPtF (Φ x.1).mor.1 x.2) (V ×ˢ univ))
+      (fun x => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀) (Φ x.1).mor.1 x.2) (V ×ˢ univ))
 
 local notation "CSP" => gwIsoPb_CS om S j hD hS hF hδ0 hδ hβ ha0 ha1
 

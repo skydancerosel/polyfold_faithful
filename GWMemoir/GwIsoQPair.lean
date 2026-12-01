@@ -7,10 +7,10 @@ import GWMemoir.GwIsoQThm322
 HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Theorems 3.13 and 3.22
 (pp. 69–70, 81–83), for the pair `{Ψ, Ψ'} = {gwIsoLF_unif, gwIsoO_unif}`.
 
-The existence clause of Theorem 3.13 for the mixed pairs holds when the points `a ∈ W` with
-`|a| < a₁` avoid the negative real axis (`gwIsoQG_mixedExists`); this holds for every positive
-real `a₀` (`gwIsoQG_slit_of_pos`). Under this condition the reassembly of
-`GWMemoir.GwIsoQThm322` has no further hypothesis.
+The existence clause of Theorem 3.13 for the mixed pairs holds for every `a₀ ≠ 0` with
+`|a₀| < a₁` (`gwIsoQG_mixedExists_all`); the form below keeps the slit hypothesis of
+`gwIsoQG_mixedExists`, which is not used. `GWMemoir.GwIsoQPairAll` states the result without
+it. The reassembly of `GWMemoir.GwIsoQThm322` has no further hypothesis.
 
 * **`gwIsoPair_redStruct`**: Theorem 3.13, the closure properties, point finiteness, transition
   data, and for every transition data second countability, Theorem 3.22 and the polyfold
@@ -45,11 +45,11 @@ local notation "UP" => gwIsoPb_UC om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "CSP" => gwIsoPb_CS om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "HB" => gwIsoPb_UC_hasClassUniformizers om S j hD hS hF hδ0 hδ hβ ha0 ha1
 
-/-- **The polyfold structure on `{Ψ, Ψ'}`**, for `E ≠ 0`, when the points `a ∈ W` with
-`|a| < a₁` avoid the negative real axis (for instance for every positive real `a₀`):
-Theorem 3.13, the closure properties, point finiteness, transition data, and for every
-transition data second countability, Theorem 3.22 and the polyfold structure on the orbit
-space, with (ZHOU) and effective. -/
+/-- **The polyfold structure on `{Ψ, Ψ'}`**, for `E ≠ 0`, in the form with the slit hypothesis
+(not used; `gwIsoPair_redStruct_all` in `GWMemoir.GwIsoQPairAll` has none): Theorem 3.13,
+the closure properties, point finiteness, transition data, and for every transition data
+second countability, Theorem 3.22 and the polyfold structure on the orbit space, with (ZHOU)
+and effective. -/
 theorem gwIsoPair_redStruct [Nontrivial E]
     (hslit : ∀ a ∈ gwIsoPa_W a₀, ‖a‖ < gwIsoKP_a1 A hF → a ∈ Complex.slitPlane) :
     Theorem_3_13 (UP) CSP ∧ CSClosed (UP) CSP ∧ PointFinite (UP) ∧

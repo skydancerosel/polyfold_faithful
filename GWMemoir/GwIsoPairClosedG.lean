@@ -187,11 +187,12 @@ def gwIsoPc_csOO (Φ : (ΨO).O → (ΨO).Trans (ΨO)) (V : Set (ΨO).O) : Prop :
   ((ΨO).P.prod gwIsoPa_TPoly).IsScSmoothOn gwIsoPa_TPoly
     (fun x => gwIsoPa_read RT RT (Φ x.1).mor.1 x.2) (V ×ˢ univ)
 
-/-- Core-smoothness of a germ in `M(Ψ', Ψ)`: on `T`, the targets read through `Φ_a`. -/
+/-- Core-smoothness of a germ in `M(Ψ', Ψ)`: on `T`, the targets read through
+`sh_{m(a)} ∘ Φ_a` (`gwIsoPb_IsTorPtB`). -/
 def gwIsoPc_csOF (Φ : (ΨO).O → (ΨO).Trans (ΨF)) (V : Set (ΨO).O) : Prop :=
   letI := MPolyfold.paracompactSpace_prod (ΨO).P gwIsoPa_TPoly
   ((ΨO).P.prod gwIsoPa_TPoly).IsScSmoothOn gwIsoPa_TPoly
-    (fun x => gwIsoPa_read RT gwIsoPa_IsTorPtF (Φ x.1).mor.1 x.2) (V ×ˢ univ)
+    (fun x => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀) (Φ x.1).mor.1 x.2) (V ×ˢ univ)
 
 lemma gwIsoPc_CS_FF (Φ : (ΨF).O → (ΨF).Trans (ΨF)) (V : Set (ΨF).O) :
     CSP UF UF Φ V ↔ gwIsoPc_csFF om S j hD hS hF hδ0 hδ hβ ha0 ha1 Φ V := by

@@ -13,14 +13,17 @@ pp. 27–28), Theorem 3.13 (pp. 69–70), for the pair `{Ψ = gwIsoLF_unif, Ψ' 
   reading `g₀ κ_{Q(a)}`; `gwIsoQG_germ_diffeo`, `gwIsoQG_germ_cs`.
 * **`gwIsoQG_FO_exists`**: every `h ∈ M(Ψ, Ψ')` extends to a core-smooth germ.
 * `gwIsoQG_m_eventually`: the shear index `m(a)` is locally constant off the negative real axis.
-* **`gwIsoQG_OF_exists`**: every `h' ∈ M(Ψ', Ψ)` extends to the core-smooth germ
-  `p ↦ Φ(G(p))⁻¹`, when no `a ∈ W` with `|a| < a₁` lies on the negative real axis.
-* **`gwIsoQG_mixedExists`**: `gwIsoPairClosed_MixedExists` under that hypothesis.
-* `gwIsoQG_witness`: the hypothesis holds for `a₀ = a₁/2 > 0`; `gwIsoQG_not_slit_of_neg`: it
-  does not hold for negative real `a₀`.
+* **`gwIsoQG_OF_exists_all`**: every `h' ∈ M(Ψ', Ψ)` extends to the core-smooth germ
+  `p ↦ Φ(G(p))⁻¹`, for every `a₀ ≠ 0` with `|a₀| < a₁`.
+* **`gwIsoQG_mixedExists_all`**: `gwIsoPairClosed_MixedExists` for every such `a₀`.
+* `gwIsoQG_OF_exists`, `gwIsoQG_mixedExists`: the same with the slit hypothesis, which is not
+  used.
+* `gwIsoQG_witness`: the slit hypothesis holds for `a₀ = a₁/2 > 0`; `gwIsoQG_not_slit_of_neg`:
+  it does not hold for negative real `a₀`.
 
-Reading of the OF germ: `t ↦ sh_{-m(a)}(g t)` with `m(a) = round(θ(a) - ϑ(a))`, and `ϑ` jumps
-by one across the negative real axis; there the reading is not locally of one form.
+Reading of the OF germ: through `sh_{m(a)} ∘ Φ_a` (`gwIsoPb_IsTorPtB`), `m(a) =
+round(θ(a) - ϑ(a))`, it is `t ↦ g t`. Through `Φ_a` alone it would be `t ↦ sh_{-m(a)}(g t)`,
+and `ϑ` jumps by one across the negative real axis.
 -/
 
 set_option autoImplicit false
@@ -118,7 +121,7 @@ local notation "UF" => gwIsoPb_unifF om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "UO" => gwIsoPb_unifO om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "RT" => gwIsoPa_IsTorPt ha0 (ha)
 local notation "RFO" => gwIsoPa_read gwIsoTC_IsCorePt RT
-local notation "ROF" => gwIsoPa_read RT gwIsoPa_IsTorPtF
+local notation "ROF" => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀)
 local notation "CSP" => gwIsoPb_CS om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "rFO" => gwIsoPb_rFO om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "ACT" => gwIso_actG A S δ h0 hmono
@@ -516,30 +519,37 @@ theorem gwIsoQG_FO_exists (h : (ΨF).Trans (ΨO)) :
 
 include hS hδ0 in
 /-- **The reading of `k⁻¹ ∈ M(Ψ', Ψ)`** for `k ∈ M(Ψ, Ψ')` with relation `g₀ sh_{m(a)}`:
-`t ↦ sh_{-m(a)}(g₀ t)`. -/
+`t ↦ g₀ t` through `sh_{m(a)} ∘ Φ_a`. -/
 theorem gwIsoQG_OF_read_inv (k : (ΨF).Trans (ΨO)) (g₀ : Multiplicative (ZMod 2))
     (hrel : ∀ (x : k.mor.1.1.dom.S) (t : GwIsoPaT), gwIsoPa_IsTorPtF k.mor.1.1.dom x t →
       RT k.mor.1.2.1.dom (k.mor.1.2.2.φ.φ x)
         (gwIsoPa_sgn g₀ (gwIsoPa_sh (gwIsoQG_m a₀ k.src.down.1.1) t))) (t : GwIsoPaT) :
-    ROF k.inv.mor.1 t = gwIsoQG_shT (-gwIsoQG_m a₀ k.src.down.1.1) (gwIsoPa_sgn g₀ t) := by
+    ROF k.inv.mor.1 t = gwIsoPa_sgn g₀ t := by
+  have f0 := ((gwIsoPa_trans_exists_iff k.src k.tgt).1 ⟨k, rfl, rfl⟩).some
+  have hne := gwIsoPb_FO_ne om S j hD hS hF hδ0 hδ hβ ha0 ha1 k.src k.tgt f0
+  have hlt := gwIsoLG_core_lt S j hD hF hδ0 hβ k.src.down.2
+  have hX : k.mor.1.1.dom = gwIsoT_surf hne hlt :=
+    congrArg StableMap.dom ((gwIsoPa_mor_src k).trans
+      (gwIsoLF_Psi_ne om S j hD hS hF hδ0 hδ hβ hne))
   obtain ⟨x, hx, hy⟩ := gwIsoPc_OF_val om S j hD hS hF hδ0 hδ hβ ha0 ha1 k.inv t
-  have h2 := hrel (k.inv.mor.1.2.2.φ.φ x) _ hy
+  have ev := gwIsoPb_IsTorPtB_val hy (gwIsoPb_IsTorPtB_of_eq a₀ hX (k.inv.mor.1.2.2.φ.φ x))
+  have h2 := hrel (k.inv.mor.1.2.2.φ.φ x) _ (gwIsoPa_IsTorPtF_of_eq hX (k.inv.mor.1.2.2.φ.φ x))
   have e1 : k.mor.1.2.2.φ.φ (k.inv.mor.1.2.2.φ.φ x) = x :=
     k.mor.1.2.2.φ.apply_symm_apply x
   rw [e1] at h2
-  have e3 : t = gwIsoPa_sgn g₀ (gwIsoPa_sh (gwIsoQG_m a₀ k.src.down.1.1) (ROF k.inv.mor.1 t)) :=
-    gwIsoPa_IsTorPt_val ha0 (ha) hx h2
-  have e4 := congrArg (fun s => gwIsoPa_sh (-gwIsoQG_m a₀ k.src.down.1.1) (gwIsoPa_sgn g₀ s)) e3
-  exact (e4.trans ((congrArg (gwIsoPa_sh (-gwIsoQG_m a₀ k.src.down.1.1))
-    (gwIsoQG_sgn_sgn g₀ _)).trans (gwIsoQG_sh_neg _ _))).symm
+  have e3 := gwIsoPa_IsTorPt_val ha0 (ha) hx h2
+  calc ROF k.inv.mor.1 t = gwIsoPa_sgn g₀ (gwIsoPa_sgn g₀ (ROF k.inv.mor.1 t)) :=
+        (gwIsoQG_sgn_sgn g₀ _).symm
+    _ = gwIsoPa_sgn g₀ t := by
+        rw [ev]
+        exact congrArg (gwIsoPa_sgn g₀) e3.symm
 
 include hS hδ0 in
-/-- **Existence in Theorem 3.13 for `(Ψ', Ψ)`**, when no gluing parameter of `W` with
-`|a| < a₁` lies on the negative real axis: every `h' ∈ M(Ψ', Ψ)` extends to the core-smooth
-germ `p ↦ Φ(G(p))⁻¹` on `{σ ∈ Σ}`, `Φ` the germ through `h'⁻¹`. -/
-theorem gwIsoQG_OF_exists
-    (hslit : ∀ a ∈ gwIsoPa_W a₀, ‖a‖ < gwIsoKP_a1 A hF → a ∈ Complex.slitPlane)
-    (h' : (ΨO).Trans (ΨF)) : ∃ V Φ, TransGerm (UP) CSP UO UF h' V Φ := by
+/-- **Existence in Theorem 3.13 for `(Ψ', Ψ)`**: every `h' ∈ M(Ψ', Ψ)` extends to the
+core-smooth germ `p ↦ Φ(G(p))⁻¹` on `{σ ∈ Σ}`, `Φ` the germ through `h'⁻¹`. Through
+`sh_{m(a)} ∘ Φ_a` its readings are `t ↦ g₀ t`, so no condition on `a₀ ≠ 0` is needed. -/
+theorem gwIsoQG_OF_exists_all (h' : (ΨO).Trans (ΨF)) :
+    ∃ V Φ, TransGerm (UP) CSP UO UF h' V Φ := by
   set h := h'.inv
   obtain ⟨hW0, g₀, -, hread0⟩ := gwIsoQG_FO_read om S j hD hS hF hδ0 hδ hβ ha0 ha1 h
   have hgood : gwIsoQG_good om S j hD hS hF hδ0 hδ hβ ha0 ha1 g₀ h.src h :=
@@ -573,15 +583,8 @@ theorem gwIsoQG_OF_exists
   · exact hd.right_inv p hp
   · exact (image_congr htgtΘ).trans hd.symm.image_eq
   · refine (gwIsoPc_CS_OF om S j hD hS hF hδ0 hδ hβ ha0 ha1 _ _).2 ?_
-    refine gwIsoQG_csOF_of om S j hD hS hF hδ0 hδ hβ ha0 ha1 _ hI g₀ fun p hp => ?_
-    have hgV := hd.mapsTo_inv hp
-    have hslit0 := hslit _ hgV ((gwIsoLS_core_iff S j hβ hF hD hδ0 _ _).1 (ginv p).down.2).1
-    have hcont : ContinuousAt (fun p' => (ginv p').down.1.1) p :=
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_uliftDown)).continuousAt.comp
-        (hd.isScSmoothOn_inv.continuousOn.continuousAt (hI.mem_nhds hp))
-    refine ⟨-gwIsoQG_m a₀ (ginv p).down.1.1, ?_⟩
-    filter_upwards [hcont.preimage_mem_nhds (gwIsoQG_m_eventually ha0 hgV.1 hslit0),
-      hI.mem_nhds hp] with p' hm hp' t
+    refine gwIsoQG_csOF_of om S j hD hS hF hδ0 hδ hβ ha0 ha1 _ hI g₀ fun p hp => ⟨0, ?_⟩
+    filter_upwards [hI.mem_nhds hp] with p' hp' t
     have hk := gwIsoQG_germ_good om S j hD hS hF hδ0 hδ hβ ha0 ha1 h g₀ (hd.mapsTo_inv hp')
     obtain ⟨hs, hr⟩ := hk
     set k := Φ (ginv p')
@@ -589,19 +592,33 @@ theorem gwIsoQG_OF_exists
       rw [hs]; exact hr
     have hrel := (gwIsoQG_read_of_g om S j hD hS hF hδ0 hδ hβ ha0 ha1 k g₀ hr').2.2.2
     have e := gwIsoQG_OF_read_inv om S j hD hS hF hδ0 hδ hβ ha0 ha1 k g₀ hrel t
-    rw [hs] at e
     change ROF k.inv.mor.1 t = _
     rw [e]
-    rw [show gwIsoQG_m a₀ (ginv p').down.1.1 = gwIsoQG_m a₀ (ginv p).down.1.1 from hm]
+    exact (gwIsoPb_sh_zero _).symm
+
+include hS hδ0 in
+/-- **Existence in Theorem 3.13 for `(Ψ', Ψ)`**, in the form with the slit hypothesis; the
+hypothesis is not used (`gwIsoQG_OF_exists_all`). -/
+theorem gwIsoQG_OF_exists
+    (_hslit : ∀ a ∈ gwIsoPa_W a₀, ‖a‖ < gwIsoKP_a1 A hF → a ∈ Complex.slitPlane)
+    (h' : (ΨO).Trans (ΨF)) : ∃ V Φ, TransGerm (UP) CSP UO UF h' V Φ :=
+  gwIsoQG_OF_exists_all om S j hD hS hF hδ0 hδ hβ ha0 ha1 h'
 
 include hS hδ0 in
 /-- **The existence clause of Theorem 3.13 for the mixed pairs** (`gwIsoPairClosed_MixedExists`),
-when no gluing parameter `a ∈ W` with `|a| < a₁` lies on the negative real axis. -/
-theorem gwIsoQG_mixedExists
-    (hslit : ∀ a ∈ gwIsoPa_W a₀, ‖a‖ < gwIsoKP_a1 A hF → a ∈ Complex.slitPlane) :
+for every `a₀ ≠ 0` with `|a₀| < a₁`. -/
+theorem gwIsoQG_mixedExists_all :
     gwIsoPairClosed_MixedExists om S j hD hS hF hδ0 hδ hβ ha0 ha1 :=
   ⟨gwIsoQG_FO_exists om S j hD hS hF hδ0 hδ hβ ha0 ha1,
-    gwIsoQG_OF_exists om S j hD hS hF hδ0 hδ hβ ha0 ha1 hslit⟩
+    gwIsoQG_OF_exists_all om S j hD hS hF hδ0 hδ hβ ha0 ha1⟩
+
+include hS hδ0 in
+/-- **The existence clause of Theorem 3.13 for the mixed pairs**, in the form with the slit
+hypothesis; the hypothesis is not used (`gwIsoQG_mixedExists_all`). -/
+theorem gwIsoQG_mixedExists
+    (_hslit : ∀ a ∈ gwIsoPa_W a₀, ‖a‖ < gwIsoKP_a1 A hF → a ∈ Complex.slitPlane) :
+    gwIsoPairClosed_MixedExists om S j hD hS hF hδ0 hδ hβ ha0 ha1 :=
+  gwIsoQG_mixedExists_all om S j hD hS hF hδ0 hδ hβ ha0 ha1
 
 end Germ
 

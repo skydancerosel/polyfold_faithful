@@ -350,7 +350,7 @@ local notation "ΨF" => gwIsoPb_PsiF om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "ΨO" => gwIsoPb_PsiO om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "RT" => gwIsoPa_IsTorPt ha0 (ha)
 local notation "RFO" => gwIsoPa_read gwIsoTC_IsCorePt RT
-local notation "ROF" => gwIsoPa_read RT gwIsoPa_IsTorPtF
+local notation "ROF" => gwIsoPa_read RT (gwIsoPb_IsTorPtB a₀)
 
 /-- `q ↦ a` is sc-smooth on `O`. -/
 lemma gwIsoQG_projF_isScSmooth :

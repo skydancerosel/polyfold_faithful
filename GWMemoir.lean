@@ -133,6 +133,7 @@ import GWMemoir.GwIsoQGermSm
 import GWMemoir.GwIsoQGermInv
 import GWMemoir.GwIsoQGerm
 import GWMemoir.GwIsoQPair
+import GWMemoir.GwIsoQPairAll
 import GWMemoir.GwIsoBunGen
 import GWMemoir.GwIsoBunTriv
 import GWMemoir.GwIsoBunThm
