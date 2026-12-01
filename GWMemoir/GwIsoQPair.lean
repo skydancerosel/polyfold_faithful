@@ -5,12 +5,14 @@ import GWMemoir.GwIsoQThm322
 # The polyfold structure on the pair `{Ψ, Ψ'}` at the self-node
 
 HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Theorems 3.13 and 3.22
-(pp. 69–70, 81–83), for the pair `{Ψ, Ψ'} = {gwIsoLF_unif, gwIsoO_unif}`.
+(pp. 69–70, 81–83), for the pair `{Ψ, Ψ'} = {gwIsoLF_unif, gwIsoO_unif}`, at every gluing
+parameter `a₀ ≠ 0` with `|a₀| < a₁`.
 
-The existence clause of Theorem 3.13 for the mixed pairs holds for every `a₀ ≠ 0` with
-`|a₀| < a₁` (`gwIsoQG_mixedExists_all`); the form below keeps the slit hypothesis of
-`gwIsoQG_mixedExists`, which is not used. `GWMemoir.GwIsoQPairAll` states the result without
-it. The reassembly of `GWMemoir.GwIsoQThm322` has no further hypothesis.
+Core-smoothness for the pair `(Ψ', Ψ)` reads the targets `S_a` on `T` through
+`sh_{m(a)} ∘ Φ_a` (`gwIsoPb_IsTorPtB`), the chart of `T` with the branch `θ` of the twist that
+is smooth near `a₀`. With this reading every transition from `Ψ'` to `Ψ` reads as `t ↦ g t`
+(`gwIsoQG_OF_read`), and the existence clause holds with no condition on `a₀`
+(`gwIsoQG_mixedExists`). The reassembly of `GWMemoir.GwIsoQThm322` then has no hypothesis.
 
 * **`gwIsoPair_redStruct`**: Theorem 3.13, the closure properties, point finiteness, transition
   data, and for every transition data second countability, Theorem 3.22 and the polyfold
@@ -45,13 +47,11 @@ local notation "UP" => gwIsoPb_UC om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "CSP" => gwIsoPb_CS om S j hD hS hF hδ0 hδ hβ ha0 ha1
 local notation "HB" => gwIsoPb_UC_hasClassUniformizers om S j hD hS hF hδ0 hδ hβ ha0 ha1
 
-/-- **The polyfold structure on `{Ψ, Ψ'}`**, for `E ≠ 0`, in the form with the slit hypothesis
-(not used; `gwIsoPair_redStruct_all` in `GWMemoir.GwIsoQPairAll` has none): Theorem 3.13,
-the closure properties, point finiteness, transition data, and for every transition data
-second countability, Theorem 3.22 and the polyfold structure on the orbit space, with (ZHOU)
-and effective. -/
-theorem gwIsoPair_redStruct [Nontrivial E]
-    (hslit : ∀ a ∈ gwIsoPa_W a₀, ‖a‖ < gwIsoKP_a1 A hF → a ∈ Complex.slitPlane) :
+/-- **The polyfold structure on `{Ψ, Ψ'}`**, for `E ≠ 0` and every `a₀ ≠ 0` with
+`|a₀| < a₁`: Theorem 3.13, the closure properties, point finiteness, transition data, and for
+every transition data second countability, Theorem 3.22 and the polyfold structure on the
+orbit space, with (ZHOU) and effective. -/
+theorem gwIsoPair_redStruct [Nontrivial E] :
     Theorem_3_13 (UP) CSP ∧ CSClosed (UP) CSP ∧ PointFinite (UP) ∧
       Nonempty (UP).TransitionData ∧
       ∀ T : (UP).TransitionData, Theorem_1_6_sc (UP) T (HB) ∧ Theorem_3_22 (UP) T ∧
@@ -60,7 +60,7 @@ theorem gwIsoPair_redStruct [Nontrivial E]
           (BasicConstruction.toPolyfoldConstruction hm).IsZhou ∧
           (BasicConstruction.toPolyfoldConstruction hm).IsEffective :=
   gwIsoPair_redStruct_of_exists om S j hD hS hF hδ0 hδ hβ ha0 ha1
-    (gwIsoQG_mixedExists om S j hD hS hF hδ0 hδ hβ ha0 ha1 hslit)
+    (gwIsoQG_mixedExists om S j hD hS hF hδ0 hδ hβ ha0 ha1)
 
 end Pair
 
