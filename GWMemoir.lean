@@ -917,6 +917,10 @@ import GWMemoir.InterfaceIndexZero
 import GWMemoir.TorusChartProps
 import GWMemoir.TorusModelCharts
 import GWMemoir.TorusTarget
+import GWMemoir.TorusMaps
+import GWMemoir.TorusBase
+import GWMemoir.TorusOrientBase
+import GWMemoir.TorusOrient
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
