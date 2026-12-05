@@ -941,6 +941,11 @@ import GWMemoir.TorusIntegralSheet
 import GWMemoir.TorusIntegralGlue
 import GWMemoir.TorusIntegralLocal
 import GWMemoir.TorusIntegralSheets
+import GWMemoir.TorusSheetChart
+import GWMemoir.TorusSheetKernel
+import GWMemoir.TorusSheetGraph
+import GWMemoir.TorusSheetFormula
+import GWMemoir.TorusSheetInvariant
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
