@@ -8,6 +8,15 @@ It is a separate Lean library (`lake build GWMemoir`); nothing in `Polyfold/` im
 Statements carry the memoir's labels (`memoir_theorem_2_46`, `memoir_lemma_5_12`, …) and are proved
 from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound` are used.
 
+## A first instance
+
+For three-pointed spheres in a flat torus T^{2n} = E/Λ (Λ cocompact, constant compatible J₀, class
+0), every input of Theorem 1.12 is proved: the polyfold structure, the Cauchy–Riemann section as an
+sc-Fredholm section of index 2n, compactness, the orientation, and the evaluation at the marked
+points. The section is transversal without perturbation, its solution set is the set of constant
+maps, and for the volume form of one factor the invariant is covol(Λ) ≠ 0
+(`memoir_theorem_1_12_torus_invariant`, `TorusUnitForm.lean`; the files `Torus*.lean` below).
+
 ## Contents
 
 | file | memoir | what is proved |
