@@ -125,12 +125,16 @@ theorem toStructure_pullback_torusEv {k : ℕ} (b : Module.Basis (Fin k) ℝ E) 
   toStructure_pullback_torusEv_mk L hsq hskew A δ h0 hmono d b
 
 set_option maxHeartbeats 4000000 in
-/-- **The unit form** (Memoir Theorem 1.12, p. 9): the sc-form `τ` of the translation-invariant
-form `pr₁^*ω` on `Q³`, `ω(b₁, …, b_{2n}) = 1` for `torusBasis hm`, is closed, and `ev^*τ` takes
-the value `1` on the coordinate frames `α e`. -/
-theorem torus_unitForm {m' : ℕ} (hm : m' + 1 = Module.finrank ℝ E) :
-    TorusUnitForm L hsq hskew A G δ h0 hmono d k' δ' hδ hm := by
-  refine ⟨torusUnitScForm L (torusBasis hm), d_torusUnitScForm L _, fun α hα e => ?_⟩
+/-- **The unit form takes the value `1` on the coordinate frames** (Memoir Theorem 1.12, p. 9):
+for the unit form `τ = torusUnitScForm (torusBasis hm)` itself, `ev^*τ (α e) = 1` on every torus
+frame `α`. -/
+theorem torusUnitScForm_eval_frame {m' : ℕ} (hm : m' + 1 = Module.finrank ℝ E)
+    (α : E → Fin (m' + 1) → (SEPT).X.PObj.TangentSpace)
+    (hα : IsTorusFrame L hsq hskew A δ h0 hmono d (torusBasis hm) α) (e : E) :
+    ((SEPT).baseEP.epFormsInftyEval (m' + 1)).ev
+      (ScForm.toStructure (RT).a.S.toPolyfoldStructure (toPolyfoldStructure_mem (RT).a.hS)
+        (ScMap.pullback (torusEv L hsq hskew A δ h0 hmono d) (m' + 1)
+          (torusUnitScForm L (torusBasis hm)))) (α e) = 1 := by
   obtain ⟨N, y, hN, hy, hαN⟩ :=
     isSubTuple_torusFrame L hsq hskew A G δ h0 hmono d k' δ' hδ hm hα e
   have h1 := toStructure_pullback_torusEv L hsq hskew A G δ h0 hmono d k' δ' hδ (torusBasis hm)
@@ -139,6 +143,15 @@ theorem torus_unitForm {m' : ℕ} (hm : m' + 1 = Module.finrank ℝ E) :
   refine ((SEPT).baseEP.epFormsInftyEval_of_zero (m' + 1) _ hN hy hαN).trans ?_
   exact evalFamily_pullback_torusUnitForm L hsq hskew A δ h0 hmono d hm
     (torusEvObj_isScSmoothMap L hsq hskew A δ h0 hmono d) hα e
+
+/-- **The unit form** (Memoir Theorem 1.12, p. 9): the sc-form `τ` of the translation-invariant
+form `pr₁^*ω` on `Q³`, `ω(b₁, …, b_{2n}) = 1` for `torusBasis hm`, is closed, and `ev^*τ` takes
+the value `1` on the coordinate frames `α e`. -/
+theorem torus_unitForm {m' : ℕ} (hm : m' + 1 = Module.finrank ℝ E) :
+    TorusUnitForm L hsq hskew A G δ h0 hmono d k' δ' hδ hm :=
+  ⟨torusUnitScForm L (torusBasis hm), d_torusUnitScForm L _,
+    torusUnitScForm_eval_frame L hsq hskew A G δ h0 hmono d k' δ' hδ hm⟩
+
 
 /-- **Memoir Theorem 1.12 on `Z_{0,3}(T^{2n})`: the invariant is `covol(Λ) ≠ 0`** (p. 9; 2021
 Theorem 16.6.6, p. 739), for cocompact `Λ`, `0 < δ₀` and `m' + 1 = dim E = 2n`: with `τ` the unit
@@ -156,5 +169,27 @@ theorem memoir_theorem_1_12_torus_invariant {m' : ℕ} (hm : m' + 1 = Module.fin
   memoir_theorem_1_12_torus_invariant_of_unitForm L hsq hskew A G δ h0 hmono d k' δ' hδ hm
     (torus_unitForm L hsq hskew A G δ h0 hmono d k' δ' hδ hm)
 
+
+
+/-- **Memoir Theorem 1.12 on `Z_{0,3}(T^{2n})` with the unit form named** (p. 9; 2021 Theorem
+16.6.6, p. 739), for cocompact `Λ`, `0 < δ₀` and `m' + 1 = dim E = 2n`: for `τ` the unit form
+`torusUnitScForm (torusBasis hm)` (closed, `d_torusUnitScForm`) and every admissible `θ̂` with the
+orientation inherited from `R`, `∫_θ̂ ev^*τ = μ_b(K₀) = covol(Λ) ≠ 0`. -/
+theorem memoir_theorem_1_12_torus_invariant_unit {m' : ℕ} (hm : m' + 1 = Module.finrank ℝ E) :
+    ∃ (n : (torusV L hsq hskew J' A δ h0 hmono d).groupoid.OrbitSpace → ℝ)
+      (U' : Set (torusCat L hsq hskew A δ h0 hmono d).OrbitSpace),
+      (sT).1.ControlsCompactness n U' ∧
+      ∀ P : OrientedPerturbation (sT).1 m', P.IsAdmissible n U' →
+        IsInheritedFrom (fun o P => IsCanonicalPerturbation o.hF.2 o.hsec o.o P) (RT) P →
+        P.integral (ScMap.pullback (torusEv L hsq hskew A δ h0 hmono d) (m' + 1)
+            (torusUnitScForm L (torusBasis hm))) =
+            ((torusBasis hm).addHaar (torusDomain L Fact.out)).toReal ∧
+          P.integral (ScMap.pullback (torusEv L hsq hskew A δ h0 hmono d) (m' + 1)
+            (torusUnitScForm L (torusBasis hm))) ≠ 0 := by
+  obtain ⟨α, hα⟩ := exists_isTorusFrame L hsq hskew A G δ h0 hmono d k' δ' hδ (torusBasis hm)
+  have hK := torusDomain_isAddFundamentalDomain L (Fact.out : L.Cocompact) (torusBasis hm).addHaar
+  exact torus_invariant_eq_covolume L hsq hskew A G δ h0 hmono d k' δ' hδ Fact.out hm
+    (torusEv L hsq hskew A δ h0 hmono d) α hα _ hK _ (d_torusUnitScForm L _)
+    (torusUnitScForm_eval_frame L hsq hskew A G δ h0 hmono d k' δ' hδ hm α hα)
 
 end GWMemoir
