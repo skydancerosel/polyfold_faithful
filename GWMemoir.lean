@@ -1092,6 +1092,10 @@ import GWMemoir.Torus4ZV1
 import GWMemoir.Torus4ZV2
 import GWMemoir.Torus4ZV3
 import GWMemoir.Torus4ZV4
+import GWMemoir.Torus4ZI4
+import GWMemoir.Torus4ZI5
+import GWMemoir.Torus4ZJ1
+import GWMemoir.Torus4ZJ2
 import GWMemoir.Torus4ZZ1
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
