@@ -1027,6 +1027,12 @@ import GWMemoir.Torus4GlobF5
 import GWMemoir.Torus4ZT1
 import GWMemoir.Torus4ZT2
 import GWMemoir.Torus4ZT3
+import GWMemoir.Torus4GlobK1
+import GWMemoir.Torus4GlobK2
+import GWMemoir.Torus4GlobK3
+import GWMemoir.Torus4GlobK4
+import GWMemoir.Torus4GlobK5
+import GWMemoir.Torus4GlobK6
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
