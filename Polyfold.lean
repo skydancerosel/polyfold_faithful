@@ -1535,4 +1535,7 @@ import Polyfold.Chapter16.Theorem1657Def1615
 import Polyfold.Chapter17.EveryUniformizerGauge
 import Polyfold.Chapter17.EveryUniformizerSub
 import Polyfold.Chapter19.CoveringContent
+import Polyfold.Chapter19.ConstructionCheatsheetBasic
+import Polyfold.Chapter19.ConstructionCheatsheetCovering
+import Polyfold.Chapter19.ConstructionCheatsheet
 import Polyfold.Examples.EveryUniformizer.Level
