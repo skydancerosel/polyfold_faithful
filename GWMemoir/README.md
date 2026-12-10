@@ -8,7 +8,7 @@ It is a separate Lean library (`lake build GWMemoir`); nothing in `Polyfold/` im
 Statements carry the memoir's labels (`memoir_theorem_2_46`, `memoir_lemma_5_12`, …) and are proved
 from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound` are used.
 
-## A first instance
+## First instances
 
 For three-pointed spheres in a flat torus T^{2n} = E/Λ (Λ cocompact, constant compatible J₀, class
 0), every input of Theorem 1.12 is proved: the polyfold structure, the Cauchy–Riemann section as an
@@ -17,6 +17,16 @@ points. The section is transversal without perturbation, its solution set is the
 maps, and for the volume form of one factor the invariant is covol(Λ) ≠ 0
 (`memoir_theorem_1_12_torus_invariant_unit`, with τ the unit form named in the statement;
 `TorusUnitForm.lean`; the files `Torus*.lean` below).
+
+For four-pointed spheres in the same torus, Z = Z_{0,4}(T^{2n}), Theorem 1.12 holds with no named
+hypotheses (`memoir_theorem_1_12_torus4_complete`, `Torus4ZL7.lean`). Here Z contains the nodal
+domains, where two spheres meet at a node with two marked points on each, and the inputs are proved
+across them: the polyfold structure near the nodes through the gluing with parameter a ≠ 0, the
+orientation of the solution set extended across the nodes, and the transfer of forms between the
+nodal and the sphere atlas. For ev = (ev₁, γ) : Z → T^{2n} × M̄_{0,4} and τ = vol_Λ ⊗ b, the
+polyfold admits bump functions, its boundary is empty, and ∫ ev^*τ over the unperturbed solution
+set is ε · covol(Λ) · 1 ≠ 0, with ε = ±1 the sign of the chosen model orientation against
+vol_Λ ⊗ b (the files `Torus4*.lean` below).
 
 ## Contents
 
