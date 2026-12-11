@@ -42,25 +42,12 @@ holomorphic, hence the identity (`eq_id_of_fix`).
   every morphism a unit, and **`p1MobUnif`**: the uniformizer `{1} ⋉ Conf₃ → p1MobCat`,
   `p ↦ (sphere3, M_p)`, fully faithful and injective on objects.
 
-## What remains for `Ψ_sm` on `Conf₃ × (H₀ ∩ B_r)`
+## The objects with `ξ ≠ 0`
 
-The objects `(sphere3, M_p ∘ ex_id(ξ))` for `ξ ≠ 0` are stable maps once two fields are proved:
-
-1. `regular`: `M_p ∘ ex_id(ξ)` is of class `H³_loc` (`IsHlocNear 3`) at every point, for
-   `ξ ∈ H^{3,δ₀}_c(S², u*TS²)`.  The disc coordinates of `ξ` are in `H³`; what is missing is
-   the chart reading `x ↦ σ(M_p(ex(φ⁻¹x, ξ(φ⁻¹x))))` as an `H³` function: the composition of the
-   `H³` disc coordinates with the smooth map `(x, c) ↦ σ ∘ M_p ∘ ex(φ⁻¹ x, Γ c)` (an `H³ ∘ C^∞`
-   lemma in two variables on the strip, `SobInvAt`).
-2. `area_nonneg`: by `p1sm_area_nonneg` it suffices that `ω(du v, du (j v)) ≥ 0`; for
-   `u = M_p ∘ ex_id(ξ)` this holds when `‖∇ξ‖_{C⁰}` is small compared with the conformal factor
-   of `dM_p`.  What is missing is a uniform `C¹` bound `‖ξ‖_{C¹} ≤ K ‖ξ‖_{H^{3,δ₀}}` (the library
-   has the `C⁰` bound `s2_sup_bound` and a `C¹` representative per disc, `exists_C1_rep`, without
-   a uniform constant), and the choice of `r` (depending on `p` through the conformal factor of
-   `M_p` on `S²`, so `O_sm` is then `{(p, ξ) | ‖ξ‖ < r(p)}`, an open subset of `Conf₃ × H₀`).
-
-With 1 and 2, the category, the functor and the fields `injective_obj`, `full`, `faithful` are
-those of `p1MobUnif` with `p1SmU_injective` and `p1Sm_iso_eq` in place of `p1Mob_inj` and
-`p1sm_sphere3_iso_apply`; `smooth_smul` is the identity (trivial group).
+The two remaining fields of a stable map for `(sphere3, M_p ∘ ex_id(ξ))` are proved in
+`GWMemoir.P1SmReg` (`regular`, for every smooth `M`) and `GWMemoir.P1SmArea` (`area_nonneg`, for
+`‖ξ‖` below a radius independent of `p`); the uniformizer `Ψ_sm` on `Conf₃ × (H₀ ∩ B_r)` is
+`p1SmUnif` in `GWMemoir.P1SmUnif`.
 -/
 
 set_option maxSynthPendingDepth 3
