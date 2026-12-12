@@ -1220,6 +1220,10 @@ import GWMemoir.P1NCXIdx
 import GWMemoir.P1NCYForm
 import GWMemoir.P1NCYZero
 import GWMemoir.P1NCYGlue
+import GWMemoir.P1NCZGlue
+import GWMemoir.P1NCUAbs
+import GWMemoir.P1NCUFill
+import GWMemoir.P1NCUZ
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
