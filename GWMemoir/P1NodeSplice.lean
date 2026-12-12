@@ -40,11 +40,12 @@ atlas),
 
 ## The hypotheses
 
-* `P1NDense` is the statement of Definition 1.1.6 for `p1NFu`; it is a hypothesis of this file
-  and is not proved here.  The route to it: a section along `u₀` is the sum of a part carried by
-  the discs of the main sphere, to be treated as in `sectionsDense_of_discsInCharts`, and the
-  transfer `Γ ζ` of a section `ζ` along the constant map, for which the density is
-  `sectionsDense_twoSpheres`.
+* `P1NDense` is the statement of Definition 1.1.6 for `p1NFu`; it is a hypothesis of this file.
+  It is proved in `GWMemoir.P1NDens` (`p1n_dense`, for `IsStdNeck A`, `GlueCharts A` and weights
+  in `(0, 2π)`): a section along `u₀` is the sum of a part carried by the discs of the main
+  sphere and the transfer `Γ ζ` of a section `ζ` along the constant map, for which the density is
+  `sectionsDense_twoSpheres`.  The versions without the hypothesis are `p1NSplicingU`,
+  `p1n_isScRetract_uncond` and `p1NPolyU` there.
 * `P1NSigDisc A`: the stabilization point lies in a disc of `A`.  It holds when the necks of `A`
   start at `s₀ = 1` (`p1n_sigDisc_of_one`); `p1n_exists_atlas` gives such an atlas with the
   standard neck charts and gluing data.
