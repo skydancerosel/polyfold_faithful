@@ -32,14 +32,13 @@ Let `χ₄ = p1ncsChi4` be the cut-off in the height with transition in `[21/25,
   `GWMemoir.p1ncsFill_ext` and `GWMemoir.p1ncs_hasRep` this gives the sc-smooth filled section
   of the chart and the representatives of `f_{u₀}(η_x)` on the ball.
 
-## What is not in this file
+## A map with `P1NCSBlk r M`, `r > 0`
 
-A map `M` with `P1NCSBlk r M` for some `r > 0`.  The form `p1ncsDiscForm η` is `qFu` of a
-section supported in the main sphere below the height `43/50`; in the blocks of an atlas of
-`S²` made of the discs of `A` on the main sphere and one disc at `e₂`, its representatives are
-`S2Q.qBlkL` of the blocks of `(1 − χ₄) η`, sc-smooth by `GWMemoir.S2Q.isScSmooth_qF`.  What is
-open is the transfer of the blocks between the atlas `A` of `twoSpheres` and that atlas of
-`S²` (multipliers by `1 − χ₄` and `1 − χ₄²` in the disc charts) as sc-operators.
+The form `p1ncsDiscForm η` is `qFu` of a section supported in the main sphere below the height
+`43/50`; in the blocks of an atlas of `S²` made of the discs of `A` on the main sphere and one
+disc at `e₂`, its representatives are `S2Q.qBlkL` of the blocks of `(1 − χ₄) η`, sc-smooth by
+`GWMemoir.S2Q.isScSmooth_qF`.  The transfer of the blocks between the atlas `A` of `twoSpheres`
+and that atlas of `S²` is in `GWMemoir.P1NCBBlk` (`p1ncb_blk`, with the radius `p1ncbRad`).
 -/
 
 set_option maxSynthPendingDepth 3
