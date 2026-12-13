@@ -1256,6 +1256,16 @@ import GWMemoir.NTTreeLevels
 import GWMemoir.NTTreeSB
 import GWMemoir.NTTreeFD
 import GWMemoir.NTTreeCR
+import GWMemoir.NTGlueFar
+import GWMemoir.NTGlueFar2
+import GWMemoir.NTGlueSmOps
+import GWMemoir.NTGlueSmFam
+import GWMemoir.NTGlueSmK
+import GWMemoir.NTGlueSmCpt
+import GWMemoir.NTGlueSmEq
+import GWMemoir.NTGlueSmKEst
+import GWMemoir.NTGlueSmTwo
+import GWMemoir.NTGlueNode
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
