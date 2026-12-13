@@ -1280,6 +1280,8 @@ import GWMemoir.NTFormDef
 import GWMemoir.NTFormOp
 import GWMemoir.NTForm
 import GWMemoir.NTFormCmp
+import GWMemoir.NTLinCap
+import GWMemoir.NTLinPart
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
