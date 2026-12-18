@@ -1417,6 +1417,8 @@ import GWMemoir.P1CrSepLoc
 import GWMemoir.P1CrSepCC
 import GWMemoir.P1CrSepN
 import GWMemoir.P1CrSepNN
+import GWMemoir.P1CrSepNN2
+import GWMemoir.P1CrSepNT
 import GWMemoir.NTFillGAbs
 import GWMemoir.NTFillG
 import GWMemoir.NTFillGCore
