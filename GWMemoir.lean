@@ -1493,6 +1493,10 @@ import GWMemoir.P1Cls3
 import GWMemoir.P1Cls4
 import GWMemoir.P1Cls5
 import GWMemoir.P1Cls6
+import GWMemoir.P1Cls7Sup
+import GWMemoir.P1Cls7Reg
+import GWMemoir.P1Cls7
+import GWMemoir.P1Cls7C
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
