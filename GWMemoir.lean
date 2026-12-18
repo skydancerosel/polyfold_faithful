@@ -1512,6 +1512,8 @@ import GWMemoir.P1Cls7Sup
 import GWMemoir.P1Cls7Reg
 import GWMemoir.P1Cls7
 import GWMemoir.P1Cls7C
+import GWMemoir.P1Cls8
+import GWMemoir.P1Cls8C
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
