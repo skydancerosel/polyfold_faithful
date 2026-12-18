@@ -1412,6 +1412,8 @@ import GWMemoir.P1CptCorner
 import GWMemoir.P1CptCornerEv
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
+import GWMemoir.P1OrChartCov
+import GWMemoir.P1OrSmCov
 import GWMemoir.NTBundle
 import GWMemoir.NTBundleP1
 import GWMemoir.P1BunSm
