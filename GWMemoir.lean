@@ -1502,6 +1502,8 @@ import GWMemoir.P1OrSm2Pt
 import GWMemoir.P1OrSm2Sign
 import GWMemoir.P1OrSm3Chart
 import GWMemoir.P1OrSm3Cont
+import GWMemoir.P1OrSm4Gen
+import GWMemoir.P1OrSm4
 import GWMemoir.NTBundle
 import GWMemoir.NTBundleP1
 import GWMemoir.P1BunSm
