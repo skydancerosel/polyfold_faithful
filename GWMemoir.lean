@@ -1386,6 +1386,12 @@ import GWMemoir.P1EvMove
 import GWMemoir.P1EvMove2
 import GWMemoir.P1MobComp
 import GWMemoir.P1MobComp2
+import GWMemoir.P1MobCompNData
+import GWMemoir.P1MobCompNCoef
+import GWMemoir.P1MobCompNOp
+import GWMemoir.P1MobCompNRep
+import GWMemoir.P1MobCompNPc
+import GWMemoir.P1MobCompN
 import GWMemoir.P1SmSm
 import GWMemoir.P1EvSep
 import GWMemoir.P1FinalBd
