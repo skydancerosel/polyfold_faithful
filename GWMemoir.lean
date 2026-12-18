@@ -1465,6 +1465,9 @@ import GWMemoir.P1CptMain
 import GWMemoir.P1CptMain2
 import GWMemoir.P1CptMain3
 import GWMemoir.P1CptMain4
+import GWMemoir.P1Cls1
+import GWMemoir.P1Cls2
+import GWMemoir.P1Cls3
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
