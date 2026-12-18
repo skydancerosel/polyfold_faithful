@@ -1557,6 +1557,11 @@ import GWMemoir.P1OffTC
 import GWMemoir.P1OffStrata
 import GWMemoir.P1OffTCGlob
 import GWMemoir.P1OffGlob
+import GWMemoir.P1Glob2Data
+import GWMemoir.P1Glob2Trans
+import GWMemoir.P1Glob2T3
+import GWMemoir.P1Glob2Final
+import GWMemoir.P1Glob2Cover
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
