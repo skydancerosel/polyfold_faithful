@@ -1434,6 +1434,9 @@ import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
 import GWMemoir.P1OrSmCov
+import GWMemoir.P1OrSm2Gen
+import GWMemoir.P1OrSm2Pt
+import GWMemoir.P1OrSm2Sign
 import GWMemoir.NTBundle
 import GWMemoir.NTBundleP1
 import GWMemoir.P1BunSm
