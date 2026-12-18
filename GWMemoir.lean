@@ -1413,6 +1413,8 @@ import GWMemoir.P1NSmTo11
 import GWMemoir.P1NSmTo12
 import GWMemoir.P1NSmTo13
 import GWMemoir.P1NSmTo14
+import GWMemoir.P1NSmTo15
+import GWMemoir.P1NSmTo16
 import GWMemoir.P1NSmInv1
 import GWMemoir.P1NSmInv2
 import GWMemoir.P1NSmInv3
