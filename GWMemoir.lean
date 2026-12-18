@@ -1368,6 +1368,9 @@ import GWMemoir.P1CornerObjMap
 import GWMemoir.P1CornerInjRd
 import GWMemoir.P1CornerInjSec
 import GWMemoir.P1CornerInj
+import GWMemoir.P1CornerAutDom
+import GWMemoir.P1CornerAut
+import GWMemoir.P1CornerAutF
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
