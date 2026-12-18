@@ -1427,6 +1427,9 @@ import GWMemoir.P1CptCornerEv
 import GWMemoir.P1CptEta
 import GWMemoir.P1CptEtaRep
 import GWMemoir.P1CptEtaObj
+import GWMemoir.P1CptEtaT
+import GWMemoir.P1CptEtaTObj
+import GWMemoir.P1CptEtaCont
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
