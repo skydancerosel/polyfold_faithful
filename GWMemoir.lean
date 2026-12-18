@@ -1455,6 +1455,10 @@ import GWMemoir.P1CptEtaTObj
 import GWMemoir.P1CptEtaCont
 import GWMemoir.P1CptEtaC
 import GWMemoir.P1CptEtaCObj
+import GWMemoir.P1CptMain
+import GWMemoir.P1CptMain2
+import GWMemoir.P1CptMain3
+import GWMemoir.P1CptMain4
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
