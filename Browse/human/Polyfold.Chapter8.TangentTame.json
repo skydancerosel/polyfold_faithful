@@ -1,0 +1,128 @@
+{
+ "Polyfold.EpGroupoid.isTame_tangentEpGroupoid_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_9": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_8_1_1_tame": {
+  "reading": null,
+  "book": [
+   "V8.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsTameRetract.tangent": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTame.tangent": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScIso.tangentPres": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsTame.tangentRetraction": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsTameWith.tangent": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.scDeriv_tangentRetraction_fst": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.scDeriv_tangentRetraction_inr": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_tangentSet": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_minimalSubspaceWith_tangentPres": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSet_eq_tangentPres": {
+  "reading": null,
+  "book": [
+   "V8.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_8_1_12_tame": {
+  "reading": null,
+  "book": [
+   "V8.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

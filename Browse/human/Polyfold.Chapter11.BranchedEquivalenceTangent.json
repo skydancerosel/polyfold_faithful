@@ -1,0 +1,218 @@
+{
+ "Polyfold.EPLocalization.EPLoc.hasIndependentTangentSums_pullTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.hasIndependentTangentSums_pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.tangentFunctor_map_eq": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_7_pull": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_7_push": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_8_pull": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_8_push": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.boundaryTheta_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.boundaryTheta_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.hasIndependentTangentSums_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.hasIndependentTangentSums_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangentTheta_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangentTheta_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangentValue_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangentValue_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.tangentSum_eq_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.tangentSum_mapDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.mapDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.orientedSum_mapDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta_apply_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentTheta_tangentMapOn": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTangentReducedAt.image_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTangentReducedAt_image_iff_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_submanifoldBoundary_image_iff_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

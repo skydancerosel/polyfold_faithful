@@ -1,0 +1,205 @@
+{
+ "Polyfold.MPolyfold.SmoothLevel": {
+  "reading": null,
+  "book": [
+   "V2.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isEmbedding_levelLift": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V2.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.metrizableSpace_level": {
+  "reading": null,
+  "book": [
+   "V2.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.metrizableSpace_smoothLevel": {
+  "reading": null,
+  "book": [
+   "V2.17",
+   "V5.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.metrizableSpace_tangentSpace": {
+  "reading": null,
+  "book": [
+   "V2.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.paracompactSpace_level": {
+  "reading": null,
+  "book": [
+   "V2.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.paracompactSpace_subtype": {
+  "reading": null,
+  "book": [
+   "V2.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.paracompactSpace_tangentSpace": {
+  "reading": null,
+  "book": [
+   "V2.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.smoothLevel_topology_eq": {
+  "reading": null,
+  "book": [
+   "V2.17",
+   "V5.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.compRetraction": {
+  "reading": null,
+  "book": [
+   "V2.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.compRetraction_retract": {
+  "reading": null,
+  "book": [
+   "V2.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cone_triangle": {
+  "reading": null,
+  "book": [
+   "V2.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.metrizableSpace_of_locally": {
+  "reading": null,
+  "book": [
+   "V2.62",
+   "V7.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.metrizableSpace_of_partition": {
+  "reading": null,
+  "book": [
+   "V2.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.metrizableSpace_of_pullback": {
+  "reading": null,
+  "book": [
+   "V2.62",
+   "V7.54",
+   "V8.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paracompactSpace_of_metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V2.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_15_three": {
+  "reading": null,
+  "book": [
+   "V2.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_19_four": {
+  "reading": null,
+  "book": [
+   "V2.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_19_three": {
+  "reading": null,
+  "book": [
+   "V2.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_2_3_10": {
+  "reading": null,
+  "book": [
+   "V2.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.truncDist": {
+  "reading": null,
+  "book": [
+   "V2.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

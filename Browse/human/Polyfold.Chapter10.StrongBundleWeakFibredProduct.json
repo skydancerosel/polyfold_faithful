@@ -1,0 +1,93 @@
+{
+ "Polyfold.SBWeakFibredProduct.nonempty_wfpSEP": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBWeakFibredProduct.projX": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBWeakFibredProduct.projZ": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBWeakFibredProduct.theorem_10_2_2": {
+  "reading": null,
+  "book": [
+   "V10.68",
+   "G.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBWeakFibredProduct.theorem_10_2_2_right": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBWeakFibredProduct.wfpSEP": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.coneHom": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.natEquiv_cone": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.pullbackAlong": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleWeakFibredProductExamples.theorem_10_2_2_negSEPHom": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

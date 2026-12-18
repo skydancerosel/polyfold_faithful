@@ -1,0 +1,138 @@
+{
+ "Polyfold.EpGroupoid.corollary_7_6_6": {
+  "reading": null,
+  "book": [
+   "V7.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_6_6_hypotheses_rn": {
+  "reading": null,
+  "book": [
+   "V7.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_invariant_nhds_of_isOpen": {
+  "reading": null,
+  "book": [
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isSaturated_nhds_finite_orbitPullback": {
+  "reading": null,
+  "book": [
+   "V7.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isScSmoothMap_orbit_urysohn": {
+  "reading": null,
+  "book": [
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_orbitExtension": {
+  "reading": null,
+  "book": [
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_6_5": {
+  "reading": null,
+  "book": [
+   "V7.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_of_π_mem_image_of_invariant": {
+  "reading": null,
+  "book": [
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitExtension": {
+  "reading": null,
+  "book": [
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitPullback": {
+  "reading": null,
+  "book": [
+   "V7.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitPullback_isSubordinate": {
+  "reading": null,
+  "book": [
+   "V7.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.saturation_diff_inter_eq_empty": {
+  "reading": null,
+  "book": [
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_5_4": {
+  "reading": null,
+  "book": [
+   "V7.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_5_7": {
+  "reading": null,
+  "book": [
+   "V7.58",
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_6_4": {
+  "reading": null,
+  "book": [
+   "V7.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "Polyfold.EP.isEquivalence_modelFunctor": {
+  "reading": null,
+  "book": [
+   "V8.55",
+   "G.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.modelFunctor": {
+  "reading": null,
+  "book": [
+   "V8.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.sub": {
+  "reading": null,
+  "book": [
+   "V8.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.subIncl": {
+  "reading": null,
+  "book": [
+   "V8.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

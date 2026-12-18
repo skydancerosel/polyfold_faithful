@@ -1,0 +1,130 @@
+{
+ "Polyfold.EpGroupoid.HasBoundaryFaces.eq_faceAt": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.face_isTame": {
+  "reading": null,
+  "book": [
+   "V14.36",
+   "G.165"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.facesThrough_eq": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.injective_closure": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.isFaceIn": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.isFaceIn_iff": {
+  "reading": null,
+  "book": [
+   "V14.36",
+   "G.165"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.isFaceStructuredOpen": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.isFaceStructured_restrictOpen": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.isFace_restrictOpen": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasBoundaryFaces.mem_of_mem_closure": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsGoodBoundaryNbhd.faces_isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isFaceStructured_iff_univ": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isFace_iff_isFaceIn_univ": {
+  "reading": null,
+  "book": [
+   "V14.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

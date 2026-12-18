@@ -1,0 +1,31 @@
+{
+ "Polyfold.StrongBundleLocalizationExamples.exists_unique_transport_z3": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.theorem_12_5_7_two_orbitMap_unique_z3": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.z3OrientationRep": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

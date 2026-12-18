@@ -1,0 +1,64 @@
+{
+ "Polyfold.IsStratRegularPoint.stratRegCond": {
+  "reading": null,
+  "book": [
+   "V4.93",
+   "G.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StratRegCond": {
+  "reading": null,
+  "book": [
+   "V4.93",
+   "G.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StratRegCond.transport": {
+  "reading": null,
+  "book": [
+   "V4.93",
+   "G.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isStratRegularPoint_iff_forall": {
+  "reading": null,
+  "book": [
+   "V4.53",
+   "V4.93",
+   "G.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isStratRegularValue_iff_forall": {
+  "reading": null,
+  "book": [
+   "V4.53",
+   "V4.93",
+   "G.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stratRegCond_chart_change": {
+  "reading": null,
+  "book": [
+   "V4.93",
+   "G.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "Polyfold.SBLocalization.cubeChart": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeSecSlice": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryFaceOnto_cubeGlue": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.180"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isLocalRepOn_cubeSecSlice": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.subDeriv_cubeChart_inr": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "Polyfold.EPLocalization.EPLoc.pointBranchedIntegral_pull": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_1_pull_equiv_point": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.pointIntegral": {
+  "reading": null,
+  "book": [
+   "V16.83",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.pointIntegralEff": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.pointIntegral_eq": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.count_eq_of_mk_eq": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.count_eq_pointIntegral": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

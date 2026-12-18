@@ -1,0 +1,97 @@
+{
+ "Polyfold.CobordismRelativeFormsInner": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_closed_form_of_ends": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.faceRestriction_pullOver": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.pullOver": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cobordismRelativeFormsInner": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt_eq_of_admissible_of_orientation": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt_eq_of_cobordism_of_orientation": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt_eq_of_homotopy_of_orientation": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_7_1_noBoundary_of_orientation": {
+  "reading": null,
+  "book": [
+   "V6.77",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_7_1_of_orientation": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "Polyfold.EpGroupoid.isOpen_compl_boundary": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tgt_mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.HasLocalExtensions": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsAuxNorm.isAuxNormOn": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsAuxNormOn": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.hasLocalExtensions_of_isAuxNorm": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_7_hyp": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_7_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsLocalAuxNorm.mono": {
+  "reading": null,
+  "book": [
+   "V12.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

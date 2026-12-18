@@ -1,0 +1,189 @@
+{
+ "Polyfold.GCT.LocalUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.IsTame": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.Trans": {
+  "reading": null,
+  "book": [
+   "V17.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.footprint": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.isOpen_footprint": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.reflection_isCentredAt": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.reflection_isTame": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.tautological": {
+  "reading": null,
+  "book": [
+   "V17.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer": {
+  "reading": null,
+  "book": [
+   "V17.3",
+   "V19.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.IsAt": {
+  "reading": null,
+  "book": [
+   "V17.3",
+   "V19.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.IsCentredAt": {
+  "reading": null,
+  "book": [
+   "V17.3",
+   "V19.2",
+   "G.195"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.Trans": {
+  "reading": null,
+  "book": [
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.ep": {
+  "reading": null,
+  "book": [
+   "V17.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.fiberEquiv": {
+  "reading": null,
+  "book": [
+   "V17.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.finite_fiber": {
+  "reading": null,
+  "book": [
+   "V17.10",
+   "V19.25",
+   "G.261"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.hat": {
+  "reading": null,
+  "book": [
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.isotropyEquiv": {
+  "reading": null,
+  "book": [
+   "V17.3",
+   "G.195"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.ncard_fiber_eq": {
+  "reading": null,
+  "book": [
+   "V17.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.ncard_fiber_le": {
+  "reading": null,
+  "book": [
+   "V17.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.remark_17_1_4": {
+  "reading": null,
+  "book": [
+   "V17.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

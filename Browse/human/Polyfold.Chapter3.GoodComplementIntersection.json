@@ -1,0 +1,86 @@
+{
+ "Polyfold.bigSigma": {
+  "reading": null,
+  "book": [
+   "V3.125"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_eq_smul_of_isExtremeRayGen": {
+  "reading": null,
+  "book": [
+   "V3.125"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosedConvexCone_of_disjoint": {
+  "reading": null,
+  "book": [
+   "V3.125"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_10": {
+  "reading": null,
+  "book": [
+   "V3.125",
+   "G.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_11": {
+  "reading": null,
+  "book": [
+   "V3.125",
+   "G.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_9": {
+  "reading": null,
+  "book": [
+   "V3.125",
+   "G.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_9_of_isClosed": {
+  "reading": null,
+  "book": [
+   "V3.125"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sigmaCompl": {
+  "reading": null,
+  "book": [
+   "V3.125"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wPart": {
+  "reading": null,
+  "book": [
+   "V3.125"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

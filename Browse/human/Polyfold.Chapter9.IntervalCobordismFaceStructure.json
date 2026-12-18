@@ -1,0 +1,40 @@
+{
+ "Polyfold.MPolyfold.theorem_4_2_11_isFaceStructured_of_tame": {
+  "reading": null,
+  "book": [
+   "V4.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFaceStructured_cubeProd": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFaceStructured_interval_cobordism": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_boundaryIntegral_interval": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "V6.76",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

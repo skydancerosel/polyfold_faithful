@@ -1,0 +1,60 @@
+{
+ "Polyfold.EpStrongBundle.definition_12_5_2_loc": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.definition_12_5_4_loc": {
+  "reading": null,
+  "book": [
+   "V12.25",
+   "G.140"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.definition_12_5_4_loc_iff": {
+  "reading": null,
+  "book": [
+   "V12.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_5_3_loc": {
+  "reading": null,
+  "book": [
+   "V12.24",
+   "G.140"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_5_3_push_loc": {
+  "reading": null,
+  "book": [
+   "V12.24",
+   "G.140"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orProj_two_loc": {
+  "reading": null,
+  "book": [
+   "V12.23",
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

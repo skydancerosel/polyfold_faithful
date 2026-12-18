@@ -1,0 +1,56 @@
+{
+ "Polyfold.IsSc1.scDeriv_tangentMap_vert": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_vert": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_tangentMap_vert": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.vert": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.vertChart": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.vert_injective": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

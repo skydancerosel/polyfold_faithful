@@ -1,0 +1,331 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.cls_comp_cls": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.Equiv.comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.Equiv.trans": {
+  "reading": null,
+  "book": [
+   "V10.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.IsRefinement.comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.cls_eq_cls_iff": {
+  "reading": null,
+  "book": [
+   "V10.51",
+   "V10.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.compLeft": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.compMid": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.compRight": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equiv_assoc": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equiv_comp_id": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equiv_comp_symm": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equiv_id_comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equiv_ofHom_comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equiv_symm_comp": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equivalence_equiv": {
+  "reading": null,
+  "book": [
+   "V10.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isRefinement_assoc": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.lemma_10_3_4": {
+  "reading": null,
+  "book": [
+   "V10.69",
+   "G.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.baseFunctor": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.category": {
+  "reading": null,
+  "book": [
+   "V10.55",
+   "G.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.homMk": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.homMk_comp": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.homMk_eq_homMk_iff": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.homMk_surjective": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.id_eq": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.inv_homMk": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.isEquivalence_base_of_isIso": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.isInvertedBy_localizationFunctor": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.isIso_of_isGeneralizedIso": {
+  "reading": null,
+  "book": [
+   "V10.57",
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.localizationFunctor": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.localizationFunctor_toPrefunctor": {
+  "reading": null,
+  "book": [
+   "V10.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.theorem_10_3_10": {
+  "reading": null,
+  "book": [
+   "V10.71",
+   "G.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationCategoryExamples.homMk_foldDiagram_comp": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationCategoryExamples.isIso_homMk_negDiagram": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationCategoryExamples.nonempty_comp_foldDiagram": {
+  "reading": null,
+  "book": [
+   "V10.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

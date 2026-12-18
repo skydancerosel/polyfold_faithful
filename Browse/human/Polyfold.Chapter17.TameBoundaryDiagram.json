@@ -1,0 +1,75 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.bdryModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryModelFunctor_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryModelFunctor_square": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryModelObj": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryModelObj_modelMap": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bijective_orbitMap_bdryModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.diagram_bX_bC": {
+  "reading": null,
+  "book": [
+   "V17.93",
+   "G.215"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.swap_diagram_bX_bC": {
+  "reading": null,
+  "book": [
+   "V17.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

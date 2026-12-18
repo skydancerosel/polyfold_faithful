@@ -1,0 +1,56 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_prod_fibredMap_of_isDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_isDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isDegSharpAt_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isDegSharpAt_of_isTameWith": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quotDim_prod": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

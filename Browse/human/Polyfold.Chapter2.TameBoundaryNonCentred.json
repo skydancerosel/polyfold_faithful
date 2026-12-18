@@ -1,0 +1,124 @@
+{
+ "Polyfold.MPolyfold.isOpen_reachSet": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.not_surjOn_phiTot": {
+  "reading": null,
+  "book": [
+   "V2.105",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.phiInv_isScSmoothOn": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.phiTot_isScSmoothOn": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.phi_isScDiffeoOn_nonCentred": {
+  "reading": null,
+  "book": [
+   "V2.104",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_7_12_scDiffeo_nonCentred": {
+  "reading": null,
+  "book": [
+   "V2.87",
+   "V2.104",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.reachSet": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.reachSet_eq_univ_of_isCenteredAt": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tameBoundaryPolyfold_satisfies_allReps": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tameBoundaryPolyfold_unique_allReps": {
+  "reading": null,
+  "book": [
+   "V2.104",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BTriple.exists_centred_subset": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.phiInv": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.phiInv_spec": {
+  "reading": null,
+  "book": [
+   "V2.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

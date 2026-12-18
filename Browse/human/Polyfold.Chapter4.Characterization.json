@@ -1,0 +1,281 @@
+{
+ "Polyfold.CornerChartData": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerChartData.chart": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerChartData.chart_isChart": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerChartData.chart_isCornerChart": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.isScDiffeoQuadrant_toConst": {
+  "reading": null,
+  "book": [
+   "V4.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart.contDiffOn_transition": {
+  "reading": null,
+  "book": [
+   "V4.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart.exists_centred": {
+  "reading": null,
+  "book": [
+   "V4.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart.exists_centred_tame": {
+  "reading": null,
+  "book": [
+   "V4.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart.isScPlusRetract": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart.isTameRetract": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.IsCornerChart.mem_smooth": {
+  "reading": null,
+  "book": [
+   "V4.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.compRetract": {
+  "reading": null,
+  "book": [
+   "V4.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.compRetract_isChart": {
+  "reading": null,
+  "book": [
+   "V4.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.exists_isCornerChart_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V4.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.isRelOpenInQuadrant_overlap": {
+  "reading": null,
+  "book": [
+   "V4.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasCornerStructure": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasCornerStructure.isTame": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsManifoldWithCorners.hasCornerStructure": {
+  "reading": null,
+  "book": [
+   "V4.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerStructure_iff": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerStructure_iff_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V4.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerStructure_of_centred": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isManifoldWithCorners_iff": {
+  "reading": null,
+  "book": [
+   "V4.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_toLevelOne_of_cover": {
+  "reading": null,
+  "book": [
+   "V4.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_1_2": {
+  "reading": null,
+  "book": [
+   "V4.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_1_2_chart": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_1_2_general": {
+  "reading": null,
+  "book": [
+   "V4.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.mem_smooth_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V4.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_cornerChartData": {
+  "reading": null,
+  "book": [
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPosition_top": {
+  "reading": null,
+  "book": [
+   "V4.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_relOpen": {
+  "reading": null,
+  "book": [
+   "V4.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

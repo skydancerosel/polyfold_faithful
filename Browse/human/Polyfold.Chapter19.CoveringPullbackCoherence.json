@@ -1,0 +1,47 @@
+{
+ "Polyfold.GroupoidalCategory.absFtBasic": {
+  "reading": null,
+  "book": [
+   "V19.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absFtTransition": {
+  "reading": null,
+  "book": [
+   "V19.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absFt_isCoherent": {
+  "reading": null,
+  "book": [
+   "V19.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absFt_isCompatible": {
+  "reading": null,
+  "book": [
+   "V19.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absFt_theorem_19_8_6_full": {
+  "reading": null,
+  "book": [
+   "V19.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

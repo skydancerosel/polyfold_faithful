@@ -1,0 +1,29 @@
+{
+ "Polyfold.GroupoidalCategory.absFt": {
+  "reading": null,
+  "book": [
+   "V19.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflAbsSquare": {
+  "reading": null,
+  "book": [
+   "V19.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflAbsSquare_act_neg": {
+  "reading": null,
+  "book": [
+   "V19.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

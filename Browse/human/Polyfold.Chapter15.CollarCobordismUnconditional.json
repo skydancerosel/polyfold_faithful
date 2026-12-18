@@ -1,0 +1,247 @@
+{
+ "Polyfold.EP.theorem_9_5_18_dim1_isLUC_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.OrientedRegularPerturbation.HasOrientedCobordism.to_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.OrientedRegularPerturbation.HasOrientedCobordismEff_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.OrientedRegularPerturbation.HasOrientedCobordism_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.OrientedRegularPerturbation.hasOrientedCobordism_refl_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_canonical_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_collar_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_eff_collar_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_eff_hyp_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_eff_oriented_collar_all": {
+  "reading": null,
+  "book": [
+   "V15.49",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_hyp_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_oriented_collar_all": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_wellDefined_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasOrientedCobordismEff_collar_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasOrientedCobordismEff_of_cylinder_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasOrientedCobordism_collar_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasOrientedCobordism_of_cylinder_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.integralEff_d_eq_zero_of_degIndex_eq_zero_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.integralEff_eq_of_cobordism_all": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.integral_d_eq_zero_of_degIndex_eq_zero_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.integral_d_eq_zero_of_degIndex_eq_zero_dim1_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.integral_eq_of_cobordism_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3_all": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3_dim1_hyp_all": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3_eff_all": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3_eff_hyp_all": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3_hyp_all": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

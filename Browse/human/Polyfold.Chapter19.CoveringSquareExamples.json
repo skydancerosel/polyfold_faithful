@@ -1,0 +1,84 @@
+{
+ "Polyfold.GroupoidalCategory.PullbackUniformizer.coveringModel": {
+  "reading": null,
+  "book": [
+   "V19.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.PullbackUniformizer.toSquare": {
+  "reading": null,
+  "book": [
+   "V19.101",
+   "G.273"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSqBasic": {
+  "reading": null,
+  "book": [
+   "V19.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSqBasic_definition_19_8_15": {
+  "reading": null,
+  "book": [
+   "V19.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSqFt": {
+  "reading": null,
+  "book": [
+   "V19.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSqTransition": {
+  "reading": null,
+  "book": [
+   "V19.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSquareU": {
+  "reading": null,
+  "book": [
+   "V19.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSquareU_isProperSquare": {
+  "reading": null,
+  "book": [
+   "V19.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absSquareU_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V19.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

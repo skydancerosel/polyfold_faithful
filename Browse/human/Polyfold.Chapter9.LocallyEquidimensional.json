@@ -1,0 +1,78 @@
+{
+ "Polyfold.EpGroupoid.IsLocallyEquidimensional": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsLocallyEquidimensional.exists_isOpen_isNDimensionalAt": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.exists_submanifoldTangent_eq": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isOfDim_unique": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.definition_9_1_2_footnote": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.definition_9_1_2_footnote_of_ne_zero": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.definition_9_1_2_footnote_zero": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocallyEquidimensional_iff": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

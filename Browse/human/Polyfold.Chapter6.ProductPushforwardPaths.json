@@ -1,0 +1,32 @@
+{
+ "Polyfold.IsPush.prodLift": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.orRay_prodLift": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prodOrOf": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

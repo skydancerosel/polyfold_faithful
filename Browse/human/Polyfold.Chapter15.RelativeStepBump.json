@@ -1,0 +1,30 @@
+{
+ "Polyfold.HalfSpaceBundle.theorem_15_3_7_relative_of_bump_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.relative_local_families_of_bump": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_relative_of_bump": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

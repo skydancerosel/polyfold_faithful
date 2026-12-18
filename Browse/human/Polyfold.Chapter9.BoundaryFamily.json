@@ -1,0 +1,50 @@
+{
+ "Polyfold.EpGroupoid.OrientedTameStructure.boundaryFamily": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.represents_boundaryFamily": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryStratumSet": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMorSaturated_boundaryStratumSet": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isNaturalOn_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

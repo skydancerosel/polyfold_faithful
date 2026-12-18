@@ -1,0 +1,120 @@
+{
+ "Polyfold.DetFiber": {
+  "reading": null,
+  "book": [
+   "V6.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetOn": {
+  "reading": null,
+  "book": [
+   "V6.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.coord": {
+  "reading": null,
+  "book": [
+   "V6.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.pretriv": {
+  "reading": null,
+  "book": [
+   "V6.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.detBasis": {
+  "reading": null,
+  "book": [
+   "V6.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.detPrebundle": {
+  "reading": null,
+  "book": [
+   "V6.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_localDetChart": {
+  "reading": null,
+  "book": [
+   "V6.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fredholmIncl": {
+  "reading": null,
+  "book": [
+   "V6.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_5_9": {
+  "reading": null,
+  "book": [
+   "V6.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_5_9_local": {
+  "reading": null,
+  "book": [
+   "V6.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_5_7": {
+  "reading": null,
+  "book": [
+   "V6.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_5_8": {
+  "reading": null,
+  "book": [
+   "V6.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_1": {
+  "reading": null,
+  "book": [
+   "V6.30",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

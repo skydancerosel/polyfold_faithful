@@ -1,0 +1,156 @@
+{
+ "Polyfold.SBLocalization.AtomicData.isLocalRepOn_mult": {
+  "reading": null,
+  "book": [
+   "V13.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.ofFamily": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.pointwiseNorm_mult_le": {
+  "reading": null,
+  "book": [
+   "V13.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricFamily": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricFamily.eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricFamily.exists_vanishing_nbhd": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricFamily.ofSeed": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricFamily.ofSeed_s": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricFamily.ofSeed_vanish": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_cutoff": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.normW_μ": {
+  "reading": null,
+  "book": [
+   "V13.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_4_1": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_4_2": {
+  "reading": null,
+  "book": [
+   "V13.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_5": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_6": {
+  "reading": null,
+  "book": [
+   "V13.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_6_1": {
+  "reading": null,
+  "book": [
+   "V13.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_6_2": {
+  "reading": null,
+  "book": [
+   "V13.45",
+   "V13.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

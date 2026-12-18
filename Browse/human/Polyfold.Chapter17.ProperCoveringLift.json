@@ -1,0 +1,140 @@
+{
+ "Polyfold.PointedGeometricLift": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedGeometricLift.basePt": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedGeometricLift.isScDiffeoOn_obj_summand": {
+  "reading": null,
+  "book": [
+   "V17.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedGeometricLift.smul_basePt": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedGeometricLift.toGeometricLift": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedGeometricLift.τy_pt": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedMPolyfoldCat": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedMPolyfoldCat.forget": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedMPolyfoldCat.map_pt": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PointedScDiffeo": {
+  "reading": null,
+  "book": [
+   "V17.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pointedModel": {
+  "reading": null,
+  "book": [
+   "V17.127",
+   "G.229"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pointedModel_fiber": {
+  "reading": null,
+  "book": [
+   "V17.127",
+   "G.229"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pointedModel_reflection": {
+  "reading": null,
+  "book": [
+   "V17.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pointedModel_reflection_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V17.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pointed_isProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.127",
+   "G.229"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

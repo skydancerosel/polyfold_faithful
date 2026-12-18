@@ -1,0 +1,59 @@
+{
+ "Polyfold.admitsBumpFunctions_prod_cube": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cubePolyfold": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cubePolyfold_degIndex": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prod_cube_isTame": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3_four_cube": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3_three_cube": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

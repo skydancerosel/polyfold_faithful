@@ -1,0 +1,129 @@
+{
+ "Polyfold.SEP.controlsCompactness_cube": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.corollary_15_3_10_2": {
+  "reading": null,
+  "book": [
+   "V15.26",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.cubeAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.interpAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.interpAuxNorm_of_cubeTime_eq_one": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.interpAuxNorm_of_cubeTime_eq_zero": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.interpSet": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isAuxNorm_cubeAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isAuxNorm_interpAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isCompact_closure_image_π_cube": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.mem_interpSet_one": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.mem_interpSet_zero": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsCompleteFiberNorm.congr": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isAuxNorm_max_mul": {
+  "reading": null,
+  "book": [
+   "V15.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

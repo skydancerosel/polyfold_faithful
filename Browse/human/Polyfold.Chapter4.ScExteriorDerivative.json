@@ -1,0 +1,138 @@
+{
+ "Polyfold.IsAmbientScForm": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsAmbientScForm.ambientD": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractScForm.retractD": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.ambientD": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ambientD_apply": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ambientD_whitneyMk": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.bookBracket": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.bookBracket_eq_neg_lieBracket": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.correctSign": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDeriv_eq_invariantFormula": {
+  "reading": null,
+  "book": [
+   "V4.83",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.invariantFormula": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.invariantFormula_printedSign_counterexample": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.item158Sign": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.printedSign": {
+  "reading": null,
+  "book": [
+   "V4.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_relation": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

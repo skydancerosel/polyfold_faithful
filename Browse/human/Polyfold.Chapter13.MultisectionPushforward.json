@@ -1,0 +1,220 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.isStructurable_pullMult": {
+  "reading": null,
+  "book": [
+   "V16.63",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.isStructurable_pushMult": {
+  "reading": null,
+  "book": [
+   "V16.63",
+   "G.163"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.comp_liftMor": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.continuousAt_of_mor": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.continuousOn_liftMor": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.injOn_liftMor": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.isDiffeoComponent_push": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.liftMor": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.liftMor_biact": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.liftMor_comp": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.liftMor_eq_of_comp": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.liftMor_inv": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.liftMor_Γ": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.mapsTo_connectedComponentIn": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.pushSec_compat": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isStructurable_pullMult": {
+  "reading": null,
+  "book": [
+   "V16.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isStructurable_pushMult": {
+  "reading": null,
+  "book": [
+   "V16.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushDecoration": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushGood": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushNbhd": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushTau": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushTuple": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_4_3": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_4_3_structured": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

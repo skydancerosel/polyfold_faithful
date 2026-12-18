@@ -1,0 +1,62 @@
+{
+ "Polyfold.SectionOrientation.prodFirst": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SectionOrientation.prodFirst₀": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientation_prodFirstFun": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prodFirstFun": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prodOrOf_orTransfer": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toChartOr_prodFirstFun": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

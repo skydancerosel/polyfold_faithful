@@ -1,0 +1,47 @@
+{
+ "Polyfold.SBLocalization.AtomicData.IsLocallyTransported": {
+  "reading": null,
+  "book": [
+   "V13.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_3_hyp": {
+  "reading": null,
+  "book": [
+   "V13.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_3_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V13.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_3_local": {
+  "reading": null,
+  "book": [
+   "V13.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_5_structurable_hyp": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

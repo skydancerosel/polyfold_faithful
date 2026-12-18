@@ -1,0 +1,60 @@
+{
+ "Polyfold.ScRetraction.isScSubspace_reducedTangentSpaceWith": {
+  "reading": null,
+  "book": [
+   "V2.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.flor_nonnegRange_simplicial": {
+  "reading": null,
+  "book": [
+   "V2.33",
+   "G.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.partialConeWith_eq_image_scDeriv": {
+  "reading": null,
+  "book": [
+   "V2.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_2_4_8_isPartialQuadrant": {
+  "reading": null,
+  "book": [
+   "V2.33",
+   "V2.37",
+   "G.9",
+   "G.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_2_4_8_partialConeWith": {
+  "reading": null,
+  "book": [
+   "V2.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_2_4_8_quotient_simplicial": {
+  "reading": null,
+  "book": [
+   "V2.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

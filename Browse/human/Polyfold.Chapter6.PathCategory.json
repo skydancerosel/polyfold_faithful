@@ -1,0 +1,317 @@
+{
+ "Polyfold.PathCat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.category": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.comp_mk": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.exists_eq_mk": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.groupoid": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.homMk": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.id_eq_mk": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.inv_mk": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCat.mk_eq_mk_iff": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScHomotopic": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScHomotopic.refl": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScHomotopic.symm": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScHomotopic.trans": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.concat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.concat_assoc": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.concat_congr": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.concat_const": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.concat_reverse": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.const": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.const_concat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.reverse": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.reverse_concat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.source_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPath.target_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPathClass": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPathClass.comp": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.assocReparam": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.concatPath_of_le_two_thirds": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.concatPath_of_one_third_le": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScHomotopyRel_triHomotopy": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_const_of_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_ite": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_ite₃": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.smoothTransition_half": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

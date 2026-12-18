@@ -1,0 +1,31 @@
+{
+ "Polyfold.FamilyCompactness": {
+  "reading": null,
+  "book": [
+   "V3.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_7_2": {
+  "reading": null,
+  "book": [
+   "V3.52",
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_7_3": {
+  "reading": null,
+  "book": [
+   "V3.53",
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

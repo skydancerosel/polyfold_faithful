@@ -1,0 +1,203 @@
+{
+ "Polyfold.EpGroupoid.continuous_cylEndMap": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.continuous_cylOrbitTime": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cylEnd": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cylEndMap": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cylEndMap_π": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cylOrbitTime": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cylOrbitTime_eq_zero_or_one": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cylOrbitTime_π": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.injective_cylEndMap": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isClosed_cylEnd": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.measurableSet_cylEnd": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.signedMeasure_univ_eq_cylEnds": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryMeasureEff_cyl_univ": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryMeasure_cyl_univ": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundary_cyl_time": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cylEndMap_mem_orbitSupp_one": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cylEndMap_mem_orbitSupp_zero": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_boundary_inter_supp_cyl_iff": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theta_cubeIncl_one": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theta_cubeIncl_zero": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theta_cyl_of_time_one": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theta_cyl_of_time_zero": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

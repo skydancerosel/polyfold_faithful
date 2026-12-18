@@ -1,0 +1,113 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.proposition_11_5_3_book": {
+  "reading": null,
+  "book": [
+   "V11.32",
+   "G.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.HasLocalSectionStructure": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsLocalRepOn": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection": {
+  "reading": null,
+  "book": [
+   "V11.31",
+   "G.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isScPlusMultisection_pullMult": {
+  "reading": null,
+  "book": [
+   "V11.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isScPlusMultisection_pushMult": {
+  "reading": null,
+  "book": [
+   "V11.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_isLocalRepOn_pullMult": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_isLocalRepOn_pushMult": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusMultisection_pullMult": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusMultisection_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V11.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_11_5_2_book": {
+  "reading": null,
+  "book": [
+   "V11.31",
+   "G.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

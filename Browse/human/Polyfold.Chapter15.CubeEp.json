@@ -1,0 +1,138 @@
+{
+ "Polyfold.EpGroupoid.admitsBumpFunctionsPointwise_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.18",
+   "V15.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cubeIncl": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cubeOrbitMap": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.cubeProj": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndex_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndex_cubeProd_one_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isCompact_image_π_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isTame_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.cubeLiftEp": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.cubeSEP": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.hasCompactSolutionSetEp_cubeLiftEp": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isScFredholmSectionFunctor_cubeLiftEp": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isScSmoothSectionFunctor_cubeLiftEp": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.solutionSet_cubeLiftEp": {
+  "reading": null,
+  "book": [
+   "V15.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "Polyfold.MPolyfold.formDescend": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_formDescend": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_injective_of_isLocalScDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScForm_of_formPullback": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

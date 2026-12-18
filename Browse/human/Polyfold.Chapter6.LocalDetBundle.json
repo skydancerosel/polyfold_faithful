@@ -1,0 +1,135 @@
+{
+ "Polyfold.FredholmOp": {
+  "reading": null,
+  "book": [
+   "V6.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart": {
+  "reading": null,
+  "book": [
+   "V6.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.frame": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.frame_ne_zero": {
+  "reading": null,
+  "book": [
+   "V6.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.gammaProj_frame_eq": {
+  "reading": null,
+  "book": [
+   "V6.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.kerFrame": {
+  "reading": null,
+  "book": [
+   "V6.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.kerMap": {
+  "reading": null,
+  "book": [
+   "V6.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.kerProj": {
+  "reading": null,
+  "book": [
+   "V6.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.lemma_6_5_2": {
+  "reading": null,
+  "book": [
+   "V6.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalDetChart.ySol": {
+  "reading": null,
+  "book": [
+   "V6.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_5_1": {
+  "reading": null,
+  "book": [
+   "V6.20",
+   "V6.65",
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_5_5": {
+  "reading": null,
+  "book": [
+   "V6.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projRestrict": {
+  "reading": null,
+  "book": [
+   "V6.20",
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_5_4": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

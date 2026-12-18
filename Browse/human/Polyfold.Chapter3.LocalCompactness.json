@@ -1,0 +1,75 @@
+{
+ "Polyfold.IsBasicGerm": {
+  "reading": null,
+  "book": [
+   "V3.10",
+   "V3.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.exists_lift": {
+  "reading": null,
+  "book": [
+   "V3.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.isCompact_lift_image": {
+  "reading": null,
+  "book": [
+   "V3.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_1_15_local": {
+  "reading": null,
+  "book": [
+   "V3.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_fixedPoint_continuousOn": {
+  "reading": null,
+  "book": [
+   "V3.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_13_local": {
+  "reading": null,
+  "book": [
+   "V3.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_1_compactness": {
+  "reading": null,
+  "book": [
+   "V3.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_1_regularity": {
+  "reading": null,
+  "book": [
+   "V3.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

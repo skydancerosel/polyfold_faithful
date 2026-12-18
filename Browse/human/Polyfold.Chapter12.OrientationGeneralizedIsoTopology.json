@@ -1,0 +1,57 @@
+{
+ "Polyfold.MPolyfold.IsLocalScDiffeo.admitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_one_homeo_cls": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_two_cls": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.admitsBumpFunctions_B": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isScFredholmSectionTame_pullback": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isTame_B": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

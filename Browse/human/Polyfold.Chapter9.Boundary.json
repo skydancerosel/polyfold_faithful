@@ -1,0 +1,191 @@
+{
+ "Polyfold.EpGroupoid.IsBoundaryCharacterized": {
+  "reading": null,
+  "book": [
+   "V9.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryPart": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta_eq": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta_indicator_of_mem": {
+  "reading": null,
+  "book": [
+   "V9.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta_le": {
+  "reading": null,
+  "book": [
+   "V9.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta_one": {
+  "reading": null,
+  "book": [
+   "V9.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.eq_boundaryTheta": {
+  "reading": null,
+  "book": [
+   "V9.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.filter_tangentValue_eq": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBoundaryCharacterized_boundaryTheta": {
+  "reading": null,
+  "book": [
+   "V9.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBoundaryCharacterized_zero": {
+  "reading": null,
+  "book": [
+   "V9.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_one": {
+  "reading": null,
+  "book": [
+   "V9.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isFunctorial_boundaryTheta": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_2_15_1": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_2_15_2": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_2_15_3": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_submanifoldBoundary_iff": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldBoundary": {
+  "reading": null,
+  "book": [
+   "V9.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryTheta_halfLineCorner": {
+  "reading": null,
+  "book": [
+   "V9.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryTheta_halfLine_one": {
+  "reading": null,
+  "book": [
+   "V9.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_unique_isBoundaryCharacterized_halfLine": {
+  "reading": null,
+  "book": [
+   "V9.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

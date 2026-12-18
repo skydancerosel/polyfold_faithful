@@ -1,0 +1,52 @@
+{
+ "Polyfold.MPolyfold.HasCornerStructureOfDim.boundary_subset_closure_degIndex_eq_one": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_isOpen_boundaryStratum_eq": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpen_degIndex_le_one": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.setOf_degIndex_eq_one": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldBoundary_subset_closure_boundaryStratum": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

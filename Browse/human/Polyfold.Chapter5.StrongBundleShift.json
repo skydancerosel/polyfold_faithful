@@ -1,0 +1,75 @@
+{
+ "Polyfold.MPolyfold.mem_shift_smoothSet_iff": {
+  "reading": null,
+  "book": [
+   "G.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.mem_shift_doubleLevel_iff": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.regularizing_sectionShift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.sectionShift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.shift": {
+  "reading": null,
+  "book": [
+   "V5.14",
+   "G.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.solutionSet_sectionShift": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

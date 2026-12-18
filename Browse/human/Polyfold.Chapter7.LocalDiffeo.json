@@ -1,0 +1,66 @@
+{
+ "Polyfold.MPolyfold.IsLocalScDiffeo.degIndex_eq": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.isTame": {
+  "reading": null,
+  "book": [
+   "V7.8",
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.isTame_iff_of_surjective": {
+  "reading": null,
+  "book": [
+   "V7.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.levelOne": {
+  "reading": null,
+  "book": [
+   "V7.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.maxLevel_eq": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.exists_tame_chart": {
+  "reading": null,
+  "book": [
+   "V7.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.maxLevel": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

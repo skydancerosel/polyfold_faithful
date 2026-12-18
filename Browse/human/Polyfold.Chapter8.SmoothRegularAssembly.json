@@ -1,0 +1,165 @@
+{
+ "Polyfold.EP.corollary_7_4_11_all_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.90",
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isLUC_tangent_lift_of_isSLUC": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_9_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_8_1_17_two_all_of_isSLUC": {
+  "reading": null,
+  "book": [
+   "V8.45",
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_8_1_17_two_of_isSLUC": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_7_4_13_all_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.91",
+   "V7.102",
+   "V19.41",
+   "G.268"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_7_4_24_all_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.94",
+   "V7.102",
+   "V19.41",
+   "G.268"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.JumpingRetract.not_isZhou_unconditional": {
+  "reading": null,
+  "book": [
+   "V7.95",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_4_11_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_6_8_of_isZhou'": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSmoothUC_of_isZhou'": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonEffectivePart_tangent_eq_of_isLUC": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_10_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_22_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_8_unconditional": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_8_1_17_one_of_isLUC": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.smoothRegular": {
+  "reading": null,
+  "book": [
+   "V7.86",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

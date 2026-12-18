@@ -1,0 +1,88 @@
+{
+ "Polyfold.StrongBundle.IsScFredholmGermTame.param": {
+  "reading": null,
+  "book": [
+   "V3.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSection.param": {
+  "reading": null,
+  "book": [
+   "V3.91",
+   "G.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSectionTame.param": {
+  "reading": null,
+  "book": [
+   "V3.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt_paramSection": {
+  "reading": null,
+  "book": [
+   "V3.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt_paramSection_zero": {
+  "reading": null,
+  "book": [
+   "V3.92",
+   "G.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_paramSection": {
+  "reading": null,
+  "book": [
+   "V3.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_21'": {
+  "reading": null,
+  "book": [
+   "V3.91",
+   "G.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_21_preprint": {
+  "reading": null,
+  "book": [
+   "V3.91",
+   "G.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_21_tame": {
+  "reading": null,
+  "book": [
+   "V3.106",
+   "G.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

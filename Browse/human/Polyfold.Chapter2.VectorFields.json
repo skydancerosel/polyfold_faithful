@@ -1,0 +1,229 @@
+{
+ "Polyfold.IsRelOpenInQuadrant.mem_closure_interior_lvlSet": {
+  "reading": null,
+  "book": [
+   "V4.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField": {
+  "reading": null,
+  "book": [
+   "V4.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.diff_identity": {
+  "reading": null,
+  "book": [
+   "V4.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.isScSmooth_comp": {
+  "reading": null,
+  "book": [
+   "V4.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.mem_retractTangent": {
+  "reading": null,
+  "book": [
+   "V4.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.scDeriv_apply": {
+  "reading": null,
+  "book": [
+   "V4.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.shift": {
+  "reading": null,
+  "book": [
+   "V4.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScVectorField": {
+  "reading": null,
+  "book": [
+   "V4.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_zeroVectorField": {
+  "reading": null,
+  "book": [
+   "V4.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScVectorField_zero": {
+  "reading": null,
+  "book": [
+   "V4.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_zeroVectorField": {
+  "reading": null,
+  "book": [
+   "V4.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.zeroVectorField": {
+  "reading": null,
+  "book": [
+   "V4.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fderivWithin_fderivWithin_eq": {
+  "reading": null,
+  "book": [
+   "V4.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isRetractVectorField_zero": {
+  "reading": null,
+  "book": [
+   "V4.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_scDeriv_apply": {
+  "reading": null,
+  "book": [
+   "V4.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelMap_comp_shift_eq": {
+  "reading": null,
+  "book": [
+   "V4.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelMap_shift_shift_eq": {
+  "reading": null,
+  "book": [
+   "V4.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_4_4_5_local": {
+  "reading": null,
+  "book": [
+   "V4.72",
+   "G.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket": {
+  "reading": null,
+  "book": [
+   "V4.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket_antisymm": {
+  "reading": null,
+  "book": [
+   "V4.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket_mem_tangent": {
+  "reading": null,
+  "book": [
+   "V4.71",
+   "G.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangent_shift": {
+  "reading": null,
+  "book": [
+   "V4.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_tangentMap_inr": {
+  "reading": null,
+  "book": [
+   "V4.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scSecondDeriv": {
+  "reading": null,
+  "book": [
+   "V4.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scSecondDeriv_symm": {
+  "reading": null,
+  "book": [
+   "V4.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

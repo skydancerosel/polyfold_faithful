@@ -1,0 +1,48 @@
+{
+ "Polyfold.EpGroupoid.OrientedSheetFamily.localSignedMeasure": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily.overlap": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_effIsotropy_normalizing": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_isotropy_normalizing": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.existsUnique_familyMeasure": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

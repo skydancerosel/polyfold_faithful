@@ -1,0 +1,33 @@
+{
+ "Polyfold.exists_margin_of_isCompact": {
+  "reading": null,
+  "book": [
+   "V5.73",
+   "G.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_5_3_8_arc": {
+  "reading": null,
+  "book": [
+   "V5.73",
+   "G.44",
+   "G.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_5_3_8_relative": {
+  "reading": null,
+  "book": [
+   "V5.73",
+   "G.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

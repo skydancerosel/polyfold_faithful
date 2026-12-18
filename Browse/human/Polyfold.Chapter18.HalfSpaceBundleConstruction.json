@@ -1,0 +1,38 @@
+{
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.corner_mem_boundarySet": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.exists_ne_unit_corner": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfQ": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfS": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

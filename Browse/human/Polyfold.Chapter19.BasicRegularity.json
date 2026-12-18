@@ -1,0 +1,317 @@
+{
+ "Polyfold.EP.exists_liftVal_eq_of_mem": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.liftVal": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isZhouAt_of_isZhouAt": {
+  "reading": null,
+  "book": [
+   "V19.46",
+   "G.265"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isZhouAt_of_isZhouAt_obj": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsLRAt": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsZhouAt": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLR_iff_forall_isLRAt": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou_iff_forall_isZhouAt": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.full_pieceFunctor": {
+  "reading": null,
+  "book": [
+   "V19.46",
+   "G.265"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isLocalScDiffeo_pieceFunctor_obj": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsLR": {
+  "reading": null,
+  "book": [
+   "V19.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsLRLevel": {
+  "reading": null,
+  "book": [
+   "V19.40",
+   "G.266"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsLUC": {
+  "reading": null,
+  "book": [
+   "V19.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsLUCLevel": {
+  "reading": null,
+  "book": [
+   "V19.38",
+   "G.266"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsLevelClass": {
+  "reading": null,
+  "book": [
+   "V19.38",
+   "G.266"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsSLR": {
+  "reading": null,
+  "book": [
+   "V19.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsSLUC": {
+  "reading": null,
+  "book": [
+   "V19.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsSmoothClass": {
+  "reading": null,
+  "book": [
+   "V19.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.IsZhou": {
+  "reading": null,
+  "book": [
+   "V19.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.definition_19_5_5": {
+  "reading": null,
+  "book": [
+   "V19.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isZhou_toEP_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V19.37",
+   "G.268"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.mem_levelSet_iff_of_π_eq": {
+  "reading": null,
+  "book": [
+   "V19.38",
+   "G.266"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.mem_smoothSet_iff_of_π_eq": {
+  "reading": null,
+  "book": [
+   "V19.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_5_11": {
+  "reading": null,
+  "book": [
+   "V19.41",
+   "G.268"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_5_7": {
+  "reading": null,
+  "book": [
+   "V19.37",
+   "G.265"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.IsLRAt": {
+  "reading": null,
+  "book": [
+   "V19.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.IsLUCAt": {
+  "reading": null,
+  "book": [
+   "V19.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.IsZhouAt": {
+  "reading": null,
+  "book": [
+   "V19.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.isLRAt_of_isLRAt": {
+  "reading": null,
+  "book": [
+   "V19.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.isLUCAt_iff": {
+  "reading": null,
+  "book": [
+   "V19.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.isZhouAt_iff": {
+  "reading": null,
+  "book": [
+   "V19.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.tangentMor_ep_eq": {
+  "reading": null,
+  "book": [
+   "V19.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.tangentSmul": {
+  "reading": null,
+  "book": [
+   "V19.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.toEP": {
+  "reading": null,
+  "book": [
+   "V19.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

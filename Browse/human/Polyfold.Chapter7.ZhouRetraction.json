@@ -1,0 +1,32 @@
+{
+ "Polyfold.ZhouLine.isLossFamily_zhouFam": {
+  "reading": null,
+  "book": [
+   "V7.82",
+   "V10.75",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ZhouLine.zhouFam": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ZhouLine.zhouRetraction": {
+  "reading": null,
+  "book": [
+   "V7.82",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

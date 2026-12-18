@@ -1,0 +1,133 @@
+{
+ "Polyfold.HasLocalPropagation.isPushI_iff": {
+  "reading": null,
+  "book": [
+   "V6.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HasLocalPropagationI": {
+  "reading": null,
+  "book": [
+   "V6.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPropagationContinuousI": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPropagationContinuousI.toReal": {
+  "reading": null,
+  "book": [
+   "V6.71",
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.OrPullbackI": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.existsUnique_orientationTopology_interval": {
+  "reading": null,
+  "book": [
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isTame_prod_unitInterval": {
+  "reading": null,
+  "book": [
+   "V6.48",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orTransportI": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orTransportI_eq_of_homotopy": {
+  "reading": null,
+  "book": [
+   "V6.57",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orTransportI_restrict": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orTransportI_star": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_11_interval": {
+  "reading": null,
+  "book": [
+   "V6.48",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_17_interval": {
+  "reading": null,
+  "book": [
+   "V6.75",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.unitSquarePolyfold": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

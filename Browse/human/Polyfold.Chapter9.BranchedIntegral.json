@@ -1,0 +1,96 @@
+{
+ "Polyfold.EpGroupoid.branchedIntegral": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedIntegralEff": {
+  "reading": null,
+  "book": [
+   "V9.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasure": {
+  "reading": null,
+  "book": [
+   "V9.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasureEff": {
+  "reading": null,
+  "book": [
+   "V9.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasure_eq_zero": {
+  "reading": null,
+  "book": [
+   "V9.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.existsUnique_branchedMeasure": {
+  "reading": null,
+  "book": [
+   "V9.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMorTangentOn_hat": {
+  "reading": null,
+  "book": [
+   "V9.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_5_13_1": {
+  "reading": null,
+  "book": [
+   "V9.57",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_4": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_5": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

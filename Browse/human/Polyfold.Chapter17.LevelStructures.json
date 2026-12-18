@@ -1,0 +1,185 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.corollary_17_1_29": {
+  "reading": null,
+  "book": [
+   "V17.35",
+   "G.206"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.corollary_17_1_29_of_coveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isEquivalence_levelOneModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.35",
+   "G.206"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOpenEmbedding_levelOneFunctor": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.levelOneConstruction": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.levelOneModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.levelOneTransEquiv": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.levelOneUnif": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.levelOne_hasRegularity_iff": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.levelOne_hasUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.ltrPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_1_28": {
+  "reading": null,
+  "book": [
+   "V17.33",
+   "G.205"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.level": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.levelIncl": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.levelTopology": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.level_properties": {
+  "reading": null,
+  "book": [
+   "V17.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.level_spec": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.metrizableSpace_level": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.range_levelIncl_obj": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

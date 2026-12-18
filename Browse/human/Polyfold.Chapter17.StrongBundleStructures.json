@@ -1,0 +1,278 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizer.exists_obj_eq_zero": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizer.footprint": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizer.footprint_eq": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.TransSpace": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.Unif": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.baseUnif": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.exists_zero_mem": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.isLocalStrongBundleIso_src": {
+  "reading": null,
+  "book": [
+   "V17.121",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.transBundle": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerConstruction.transT": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.Trans": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.faithful": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.full": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.functor": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.obj_injective": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.transAct": {
+  "reading": null,
+  "book": [
+   "V17.120",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.transAct_comp": {
+  "reading": null,
+  "book": [
+   "V17.120",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.transAct_inv": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.transAct_unit": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.transBase": {
+  "reading": null,
+  "book": [
+   "V17.120",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.transEquiv": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isStrongBundleMap_inv": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isStrongBundleMap_unit": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transInv": {
+  "reading": null,
+  "book": [
+   "V17.121",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transInv_transInv": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transUnit": {
+  "reading": null,
+  "book": [
+   "V17.121",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

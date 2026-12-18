@@ -1,0 +1,201 @@
+{
+ "Polyfold.EP.exists_isEquivalence_lift": {
+  "reading": null,
+  "book": [
+   "V10.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_10_1_18": {
+  "reading": null,
+  "book": [
+   "V10.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.bijective_isotropyHom": {
+  "reading": null,
+  "book": [
+   "V10.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isClosed_nonEffectivePart_iff": {
+  "reading": null,
+  "book": [
+   "V10.10",
+   "V10.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.liftOne": {
+  "reading": null,
+  "book": [
+   "V10.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.remark_10_1_12": {
+  "reading": null,
+  "book": [
+   "V10.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.continuous_reducedMap": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isOpenMap_reducedMap": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isotropyHom": {
+  "reading": null,
+  "book": [
+   "V10.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isotropyHom_mem_trivialSet_iff": {
+  "reading": null,
+  "book": [
+   "V10.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.liftOne": {
+  "reading": null,
+  "book": [
+   "V10.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.mem_nonEffectivePart_of_mor": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.mor_mem_nonEffectivePart": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.nonEffectivePart_eq": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_13": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_14": {
+  "reading": null,
+  "book": [
+   "V10.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_16": {
+  "reading": null,
+  "book": [
+   "V10.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.reduced": {
+  "reading": null,
+  "book": [
+   "V10.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.reducedGroupoidFunctor": {
+  "reading": null,
+  "book": [
+   "V10.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.reducedMap": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.reducedπ_eq_of_mor": {
+  "reading": null,
+  "book": [
+   "V10.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.continuousAt_comp": {
+  "reading": null,
+  "book": [
+   "V10.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

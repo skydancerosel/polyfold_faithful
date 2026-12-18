@@ -1,0 +1,94 @@
+{
+ "Polyfold.IsScRetract.locallyPathConnectedSpace": {
+  "reading": null,
+  "book": [
+   "V2.73",
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.pathComponentIn_mem_nhds": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasBasis_isOpen_isConnected": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isConnected_iff_isPathConnected": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpen_connectedComponent": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.locallyConnectedSpace": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.locallyPathConnectedSpace": {
+  "reading": null,
+  "book": [
+   "V2.77",
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.locallyPathConnectedSpace_quotient": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_ball_joinedIn": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eqOn_sections_of_isPreconnected": {
+  "reading": null,
+  "book": [
+   "V7.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

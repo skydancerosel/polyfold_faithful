@@ -1,0 +1,61 @@
+{
+ "Polyfold.IsInducedSectionOrientation": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInducedSectionOrientation.sectionAdd": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cobordismOrientationHyp": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cobordismOrientation_of_induced": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEndProductOrientation_cobOr": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "V6.76",
+   "G.54",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solReadOrOpen_prodFirst_iff": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

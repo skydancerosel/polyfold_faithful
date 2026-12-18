@@ -1,0 +1,30 @@
+{
+ "Polyfold.isScSmooth_intervalIntegral": {
+  "reading": null,
+  "book": [
+   "V4.96",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSck_intervalIntegral": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_intervalIntegral": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

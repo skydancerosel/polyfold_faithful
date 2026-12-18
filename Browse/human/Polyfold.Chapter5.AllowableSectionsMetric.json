@@ -1,0 +1,61 @@
+{
+ "Polyfold.StrongBundle.allowableDist": {
+  "reading": null,
+  "book": [
+   "V5.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.allowableDist_le_iff": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "V5.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.allowableMetric": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "G.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.completeSpace_allowableSections_empty": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "G.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.completeSpace_allowableSections_point": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "G.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.not_completeSpace_allowableSections": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "G.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

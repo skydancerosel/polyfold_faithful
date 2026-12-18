@@ -1,0 +1,104 @@
+{
+ "Polyfold.SBLocalization.ZLimitSetting.exists_limitRep": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitSetting.exists_nbhd_near": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitSetting.exists_nbhd_yb": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.coherentNbhdSystem_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_zCoherentNbhdSystem_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasThetaLocalEq_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.168"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_9_3_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_4_10_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_4_14_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_4_6_2_of_limit": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.168"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.sections_eq_of_theta_closure": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.168"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

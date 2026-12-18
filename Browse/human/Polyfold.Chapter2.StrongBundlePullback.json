@@ -1,0 +1,93 @@
+{
+ "Polyfold.PullbackChartData": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.compatible_toChart": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.toChart": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.transitionOne_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.transition_eqOn": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.transition_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paracompactSpace_pullbackSpace": {
+  "reading": null,
+  "book": [
+   "V2.61",
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_6_8": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullbackAtlas": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullbackFiberCLE": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

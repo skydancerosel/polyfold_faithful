@@ -1,0 +1,268 @@
+{
+ "Polyfold.SBLocalization.FaceStructuredMultisection": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredMultisection.restrictFace": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredMultisection.restrictFace'": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple.restrictFace": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple.restrictFace_isFaceRelScPlus": {
+  "reading": null,
+  "book": [
+   "V14.41",
+   "G.184"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple.zero": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexFamily": {
+  "reading": null,
+  "book": [
+   "V14.3",
+   "V14.41",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexFamily.unit": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCompatibleAssignment": {
+  "reading": null,
+  "book": [
+   "V14.42",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCompatibleAssignment.equiv": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCompatibleAssignment.index_eq": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCompatibleAssignment.inter": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCompatibleAssignment.Λ_eq": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelStructured": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelStructured.restrictTo": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple": {
+  "reading": null,
+  "book": [
+   "V14.41",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Equiv": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Equiv.refl": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Equiv.restrictTo": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Equiv.symm": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Equiv.trans": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Sigma": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.U": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.mor": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.restrictTo": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.restrictTo_U": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.restrictTo_restrictTo_equiv": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isCompatibleAssignment_zero": {
+  "reading": null,
+  "book": [
+   "V14.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

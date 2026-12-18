@@ -1,0 +1,270 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.CatAltForm": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsFunctorialForm": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.TObj": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catConstForm": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catConstForm_mem": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catForms": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catFormsInfty": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catFormsInftyD": {
+  "reading": null,
+  "book": [
+   "V17.108",
+   "G.224"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catFormsInftyD_catFormsInftyD": {
+  "reading": null,
+  "book": [
+   "V17.108",
+   "G.224"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catFormsInftyD_catFormsToInfty": {
+  "reading": null,
+  "book": [
+   "V17.108",
+   "G.224"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catFormsInftyEquiv": {
+  "reading": null,
+  "book": [
+   "V17.108",
+   "G.224"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.catFormsToInfty": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_6_2": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_6_3": {
+  "reading": null,
+  "book": [
+   "V17.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.formPullback_trSrc_unifRep": {
+  "reading": null,
+  "book": [
+   "V17.107",
+   "G.223"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.formsPullback_comparison_modelFormInfty": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelFormInfty": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelRep": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelRep_mem_epForms": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_6_1": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unifRep": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unifRep_mem_scForms_of_isCoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.107",
+   "G.223"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unifTangent": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unifTangent_transTangent": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyUnifTangent": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formGlue": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_injective_of_cover": {
+  "reading": null,
+  "book": [
+   "V17.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScForm_of_formPullback_cover": {
+  "reading": null,
+  "book": [
+   "V17.107",
+   "G.223"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.sigmaForm": {
+  "reading": null,
+  "book": [
+   "V17.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

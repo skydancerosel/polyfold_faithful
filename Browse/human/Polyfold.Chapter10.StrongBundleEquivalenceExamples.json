@@ -1,0 +1,56 @@
+{
+ "Polyfold.StrongBundleEquivalenceExamples.bijOn_pushforward_example": {
+  "reading": null,
+  "book": [
+   "V10.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleEquivalenceExamples.isStrongBundleEquivalence_pullbackProj'": {
+  "reading": null,
+  "book": [
+   "V10.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleEquivalenceExamples.negSEPHom": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleEquivalenceExamples.negSEPHom_mem_equivalences": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleEquivalenceExamples.strongBundleNatEquiv_example": {
+  "reading": null,
+  "book": [
+   "V10.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleEquivalenceExamples.trivialNeg_obj_ne_id": {
+  "reading": null,
+  "book": [
+   "V10.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

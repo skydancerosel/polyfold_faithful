@@ -1,0 +1,67 @@
+{
+ "Polyfold.StrongBundle.LocalIso.GermAgree₄": {
+  "reading": null,
+  "book": [
+   "V12.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.linSet_mpullPt": {
+  "reading": null,
+  "book": [
+   "V12.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.morVia": {
+  "reading": null,
+  "book": [
+   "V12.44",
+   "G.138"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.morVia_eq": {
+  "reading": null,
+  "book": [
+   "V12.44",
+   "G.138"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.mpullPt": {
+  "reading": null,
+  "book": [
+   "V12.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.mpullPt_eq_pullPt": {
+  "reading": null,
+  "book": [
+   "V12.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.transferT_mpullPt₄": {
+  "reading": null,
+  "book": [
+   "V12.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

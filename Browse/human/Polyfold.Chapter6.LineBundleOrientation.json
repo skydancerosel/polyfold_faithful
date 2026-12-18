@@ -1,0 +1,65 @@
+{
+ "Polyfold.IsLineOrientation": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.eq_of_apply_eq": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.OrCover": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_lineOrientation_apply_eq": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_two_lineOrientation": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCoveringMap_orCover": {
+  "reading": null,
+  "book": [
+   "V6.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

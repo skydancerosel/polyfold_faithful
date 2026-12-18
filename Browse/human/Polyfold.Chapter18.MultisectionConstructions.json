@@ -1,0 +1,113 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.AdmitsModelBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V18.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.AdmitsModelPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V18.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.admitsBumpFunctionsPointwise_model_iff": {
+  "reading": null,
+  "book": [
+   "V18.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasScPartitionsOfUnity_model_iff": {
+  "reading": null,
+  "book": [
+   "V18.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remark_18_4_2": {
+  "reading": null,
+  "book": [
+   "V18.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remark_18_4_2_generalizedIso": {
+  "reading": null,
+  "book": [
+   "V18.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_atomicData": {
+  "reading": null,
+  "book": [
+   "V18.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.proposition_18_4_3": {
+  "reading": null,
+  "book": [
+   "V18.40",
+   "G.248"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.proposition_18_4_3_formula": {
+  "reading": null,
+  "book": [
+   "V18.40",
+   "G.248"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_4_4": {
+  "reading": null,
+  "book": [
+   "V18.41",
+   "G.249"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.orbitBoundaryDomSupp": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.orbitDomSupp": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

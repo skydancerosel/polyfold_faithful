@@ -1,0 +1,129 @@
+{
+ "Polyfold.EpGroupoid.isOpen_setOf_eq_of_src": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.covers": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.eq_of_obj_eq": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.fiberEquiv": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.isScPlusSectionOn_pullSec": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.isWFunctor_pull": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.obj_fibAct": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.ofCovering": {
+  "reading": null,
+  "book": [
+   "V13.51",
+   "V13.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.ofEquivalence": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.pull": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.pullSec": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.pullSec_eq_iff": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.pull_ofEquivalence": {
+  "reading": null,
+  "book": [
+   "V13.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

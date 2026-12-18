@@ -1,0 +1,65 @@
+{
+ "Polyfold.IsScFredholm.isRegularizing": {
+  "reading": null,
+  "book": [
+   "V1.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScFredholm.restrict": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.IsRegularizing": {
+  "reading": null,
+  "book": [
+   "V1.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholm_iff": {
+  "reading": null,
+  "book": [
+   "V1.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholm_of_isRegularizing": {
+  "reading": null,
+  "book": [
+   "V1.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholm_of_isRegularizing_index": {
+  "reading": null,
+  "book": [
+   "V1.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScOperator_of_mapsTo": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "Polyfold.EpGroupoid.isDescentMap_orbitSupp": {
+  "reading": null,
+  "book": [
+   "V9.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_9_one": {
+  "reading": null,
+  "book": [
+   "V9.8",
+   "V9.64",
+   "G.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subsingleton_isotropy_of_isManifoldType": {
+  "reading": null,
+  "book": [
+   "V9.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

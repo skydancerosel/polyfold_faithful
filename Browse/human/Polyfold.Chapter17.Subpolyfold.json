@@ -1,0 +1,147 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.IsSubpolyfold": {
+  "reading": null,
+  "book": [
+   "V17.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsSubpolyfold.isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsSubpolyfoldModel": {
+  "reading": null,
+  "book": [
+   "V17.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.irrationalConstruction": {
+  "reading": null,
+  "book": [
+   "V17.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isEpSubgroupoid_preimage_modelFunctor_iff": {
+  "reading": null,
+  "book": [
+   "V17.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSubMPolyfold_of_isCoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSubpolyfoldModel_iff_forall": {
+  "reading": null,
+  "book": [
+   "V17.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSubpolyfold_iff_forall_unif": {
+  "reading": null,
+  "book": [
+   "V17.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSubpolyfold_of_isSubpolyfoldModel": {
+  "reading": null,
+  "book": [
+   "V17.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.overlap_isSubpolyfold_zero": {
+  "reading": null,
+  "book": [
+   "V17.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_3_4": {
+  "reading": null,
+  "book": [
+   "V17.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_3_4_empty_family": {
+  "reading": null,
+  "book": [
+   "V17.60",
+   "G.196"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_3_4_of_nonempty": {
+  "reading": null,
+  "book": [
+   "V17.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_isSubpolyfold_zero": {
+  "reading": null,
+  "book": [
+   "V17.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_not_isSubpolyfold_rat": {
+  "reading": null,
+  "book": [
+   "V17.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remark_17_3_3": {
+  "reading": null,
+  "book": [
+   "V17.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

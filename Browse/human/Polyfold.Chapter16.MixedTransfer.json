@@ -1,0 +1,69 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.isReflexiveAuxNorm_pullNorm": {
+  "reading": null,
+  "book": [
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.isReflexiveAuxNorm_pushNorm": {
+  "reading": null,
+  "book": [
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.mixedTendsto": {
+  "reading": null,
+  "book": [
+   "V16.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isReflexiveAuxNorm_iff_forall": {
+  "reading": null,
+  "book": [
+   "V16.52",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.mixedTendsto_iff_forall": {
+  "reading": null,
+  "book": [
+   "V16.53",
+   "V16.56",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.proposition_16_3_16_two": {
+  "reading": null,
+  "book": [
+   "V16.56",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.mixedTendstoIn_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

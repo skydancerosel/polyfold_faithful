@@ -1,0 +1,114 @@
+{
+ "Polyfold.SBLocalization.CubeLiftFace": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.193"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_3_of_rel": {
+  "reading": null,
+  "book": [
+   "V15.34",
+   "G.189"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_3_struct": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_3_struct_charged": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeSide": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cube_biact_snd": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.glueO": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.glueTau": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryStructurable_cubeGlue_of_cubeLiftFace": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.180"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryStructurable_of_sides": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.193"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryWFunctor_of_sides": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mor_glue": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

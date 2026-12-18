@@ -1,0 +1,112 @@
+{
+ "Polyfold.EP.isLUC_tangent_lift": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_8_1_17_two_all": {
+  "reading": null,
+  "book": [
+   "V8.52",
+   "G.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.tangentEP": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.tangentLiftEpEquiv": {
+  "reading": null,
+  "book": [
+   "V8.52",
+   "G.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.EpEquiv": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.EpEquiv.isLUC": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.EpEquiv.nonEffectivePart_eq": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.EpEquiv.shift": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.proposition_8_1_17_two_all_pointEP": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasConnectedDenseLevelOneReps_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentShiftEpEquiv": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.ScEquiv.toHomeomorph": {
+  "reading": null,
+  "book": [
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

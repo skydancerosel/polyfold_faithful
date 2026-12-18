@@ -1,0 +1,65 @@
+{
+ "Polyfold.GroupoidalCategory.definition_19_8_4_one_implies_three": {
+  "reading": null,
+  "book": [
+   "V19.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.definition_19_8_4_one_without_compatible": {
+  "reading": null,
+  "book": [
+   "V19.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.definition_19_8_4_without_compatible": {
+  "reading": null,
+  "book": [
+   "V19.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.lemma_19_7_17_one_twistBasic": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.lemma_19_7_17_one_without_compatible": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.lemma_19_7_17_two_without_compatible": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.twoBasic": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

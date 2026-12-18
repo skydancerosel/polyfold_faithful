@@ -1,0 +1,103 @@
+{
+ "Polyfold.EpGroupoid.AdmitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V12.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.AdmitsBumpFunctionsPointwise": {
+  "reading": null,
+  "book": [
+   "V12.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.AdmitsBumpFunctionsPointwise.weak": {
+  "reading": null,
+  "book": [
+   "V12.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.admitsBumpFunctionsPointwise_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V12.10",
+   "V12.12",
+   "V12.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_epBump_of_objBump": {
+  "reading": null,
+  "book": [
+   "V12.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_invariant_extension": {
+  "reading": null,
+  "book": [
+   "V12.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_natAverage": {
+  "reading": null,
+  "book": [
+   "V12.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_objBump_of_epBump": {
+  "reading": null,
+  "book": [
+   "V12.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_12_3_2_1": {
+  "reading": null,
+  "book": [
+   "V12.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_12_3_2_1_weak": {
+  "reading": null,
+  "book": [
+   "V12.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_12_3_2_2": {
+  "reading": null,
+  "book": [
+   "V12.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

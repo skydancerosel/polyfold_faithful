@@ -1,0 +1,49 @@
+{
+ "Polyfold.ClassicalDet": {
+  "reading": null,
+  "book": [
+   "V6.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.classicalDet_apply": {
+  "reading": null,
+  "book": [
+   "V6.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.classicalDet_two_orientations": {
+  "reading": null,
+  "book": [
+   "V6.81",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.classicalDet_vectorBundle": {
+  "reading": null,
+  "book": [
+   "V6.81",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.derivFredholm": {
+  "reading": null,
+  "book": [
+   "V6.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

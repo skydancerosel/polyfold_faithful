@@ -1,0 +1,50 @@
+{
+ "Polyfold.EpGroupoid.IsBoundaryLocal": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.boundarySheet_eq_empty": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.exists_restrict_subset": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryMeasure_eq_zero_of_integ_eq_zero": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryMeasure_univ_eq": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

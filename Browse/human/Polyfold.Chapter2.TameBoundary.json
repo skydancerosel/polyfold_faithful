@@ -1,0 +1,661 @@
+{
+ "Polyfold.MPolyfold.HasReducedComplementAt": {
+  "reading": null,
+  "book": [
+   "V2.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasTameInducedStructure": {
+  "reading": null,
+  "book": [
+   "V2.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTameSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.78",
+   "G.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTameSubMPolyfold.isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.LocalBoundaryCategory": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TameBoundarySpace": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TameSubData": {
+  "reading": null,
+  "book": [
+   "V2.78",
+   "G.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryStructureFunctor": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.encard_tameBoundaryMap_preimage": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_localPieces_chart": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasReducedComplementAt_self": {
+  "reading": null,
+  "book": [
+   "V2.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTameInducedStructure_univ": {
+  "reading": null,
+  "book": [
+   "V2.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isCornerIndex_degIndex": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isFaceIn_univ_iff": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTameSubMPolyfold_univ": {
+  "reading": null,
+  "book": [
+   "V2.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_7_5": {
+  "reading": null,
+  "book": [
+   "V2.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_7_7": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.quadrantPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.quadrantPolyfold_encard_preimage": {
+  "reading": null,
+  "book": [
+   "V2.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.quadrantPolyfold_isTame": {
+  "reading": null,
+  "book": [
+   "V2.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.quadrantPolyfold_tameBoundarySpace_nonempty": {
+  "reading": null,
+  "book": [
+   "V2.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.quadrantPolyfold_univ": {
+  "reading": null,
+  "book": [
+   "V2.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.range_tameBoundaryMap": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tameBoundaryMap": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BRel": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BRel.refl": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BRel.symm": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BRel.trans": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BSpace": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BTriple": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsCenteredAt": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsCornerIndex": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsFaceIn": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsFaceStructuredOpen": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsMor": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsMor.trans": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.LObj": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.LocalPieces": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.bMap": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.bMap_image_uSet": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.bSetoid": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.boundaryFunctor": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.boundaryFunctor_map_bijective": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.boundaryFunctor_map_injective": {
+  "reading": null,
+  "book": [
+   "V2.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.encard_bMap_preimage": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.exists_faceExt_eq": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.exists_nbhd_faces_mem": {
+  "reading": null,
+  "book": [
+   "V2.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.exists_nbhd_forall_isFaceStructuredOpen": {
+  "reading": null,
+  "book": [
+   "G.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceAt": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceAt_inter_eq": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceExt": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceExt_unique": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceStructuredNbhds": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceStructuredNbhdsAt": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceStructuredNbhdsAt_nonempty": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceStructuredNbhds_eq_iUnion": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.faceStructuredOpens": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.facesThrough": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.inter_mem_faceStructuredNbhds": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.inter_mem_faceStructuredNbhdsAt": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isCenteredAt_reach": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isCornerIndex_zero": {
+  "reading": null,
+  "book": [
+   "V2.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isOpen_reach": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.mem_faceStructuredNbhds_of_subset": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.phi": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.phi_bijective_of_isCenteredAt": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.phi_injective": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.proposition_2_7_5": {
+  "reading": null,
+  "book": [
+   "V2.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.range_bMap": {
+  "reading": null,
+  "book": [
+   "V2.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.reach": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.reach_mem_faceStructuredNbhdsAt": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.sUnion_faceStructuredNbhds": {
+  "reading": null,
+  "book": [
+   "V2.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.uSet": {
+  "reading": null,
+  "book": [
+   "V2.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

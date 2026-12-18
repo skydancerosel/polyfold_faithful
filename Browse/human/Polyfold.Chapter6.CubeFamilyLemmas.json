@@ -1,0 +1,51 @@
+{
+ "Polyfold.lemma_6_6_4_cube": {
+  "reading": null,
+  "book": [
+   "V6.33",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_4_cube_family": {
+  "reading": null,
+  "book": [
+   "V6.33",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_5_isManifold_cube": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_5_isSubmanifoldOfDim_cube": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_21_tame_cube": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

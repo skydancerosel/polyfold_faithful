@@ -1,0 +1,86 @@
+{
+ "Polyfold.StrongBundle.IsGoodPositionGermTame": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGermTame.isGoodPositionGerm": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGermTame.isScFredholmGermTame": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermTame": {
+  "reading": null,
+  "book": [
+   "V3.45",
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermTame.isScFredholmGerm": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSection": {
+  "reading": null,
+  "book": [
+   "V3.16",
+   "V3.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSection.mem_smoothSet_of_isZeroAt": {
+  "reading": null,
+  "book": [
+   "V3.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSectionTame": {
+  "reading": null,
+  "book": [
+   "V3.45",
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSectionWholeChart.isScFredholmSection": {
+  "reading": null,
+  "book": [
+   "V3.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

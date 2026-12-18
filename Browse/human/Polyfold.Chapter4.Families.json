@@ -1,0 +1,111 @@
+{
+ "Polyfold.FibreLocal": {
+  "reading": null,
+  "book": [
+   "V4.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStratRegularPoint": {
+  "reading": null,
+  "book": [
+   "V4.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStratRegularValue": {
+  "reading": null,
+  "book": [
+   "V4.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_local_family": {
+  "reading": null,
+  "book": [
+   "V4.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_slice_retraction": {
+  "reading": null,
+  "book": [
+   "V4.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fibreSet": {
+  "reading": null,
+  "book": [
+   "V4.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGeneralPositionRetractAt_slice": {
+  "reading": null,
+  "book": [
+   "V4.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_slice": {
+  "reading": null,
+  "book": [
+   "V4.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPres": {
+  "reading": null,
+  "book": [
+   "V4.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_slice": {
+  "reading": null,
+  "book": [
+   "V4.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_4_3_1_of_subset": {
+  "reading": null,
+  "book": [
+   "V4.64",
+   "V4.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_4_3_1_preprint": {
+  "reading": null,
+  "book": [
+   "V4.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

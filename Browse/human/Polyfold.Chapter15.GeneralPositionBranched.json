@@ -1,0 +1,131 @@
+{
+ "Polyfold.SBLocalization.isClosed_orbitSupp_comp": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isClosed_supp_comp": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isCompact_orbitSupp_comp": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFunctorial_comp": {
+  "reading": null,
+  "book": [
+   "V15.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pos_iff_exists_eq": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_3_6_isBranchedEpSubgroupoid_hyp": {
+  "reading": null,
+  "book": [
+   "V15.28",
+   "G.161"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_3_6_localBranching_hyp": {
+  "reading": null,
+  "book": [
+   "V15.28",
+   "G.161"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.supp_comp_subset_controlled": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_in_particular_hyp": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_of_isInGeneralPosition_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_statement": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "V15.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_statement_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

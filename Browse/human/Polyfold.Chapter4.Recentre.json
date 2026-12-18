@@ -1,0 +1,237 @@
+{
+ "Polyfold.MChart.chartDegIndex_recentre": {
+  "reading": null,
+  "book": [
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.isTameRetract_recentre": {
+  "reading": null,
+  "book": [
+   "V4.16",
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.recentre": {
+  "reading": null,
+  "book": [
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.recentre_apply_self": {
+  "reading": null,
+  "book": [
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.recentre_isChart": {
+  "reading": null,
+  "book": [
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTame.exists_centredChart": {
+  "reading": null,
+  "book": [
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_centredChart": {
+  "reading": null,
+  "book": [
+   "V4.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.restrictIn": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.restrictIn_isTame": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsChart.exists_centred": {
+  "reading": null,
+  "book": [
+   "V4.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsChart.recentre": {
+  "reading": null,
+  "book": [
+   "V4.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible.recentre": {
+  "reading": null,
+  "book": [
+   "V4.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.recentre": {
+  "reading": null,
+  "book": [
+   "V4.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_sub_recentre": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.image_sub_partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isPartialQuadrant_partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScDiffeoQuadrant_translate": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScRetract_recentre": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_add_const": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_sub_const": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.minimalSubspaceWith_recentreIso": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.partialQuadrantAtWith_recentreIso": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.recentreIso": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.recentreNbhd": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.recentreNbhd_inter_eq": {
+  "reading": null,
+  "book": [
+   "V4.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.relOpen_translate": {
+  "reading": null,
+  "book": [
+   "V4.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "Polyfold.EndRegion.sum_integral_eq": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_endCutoffs": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tendsto_boundaryIntegral_levels": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tendsto_boundaryIntegral_smulFun": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "Polyfold.EpStrongBundle.IsFunctorialSection.prod": {
+  "reading": null,
+  "book": [
+   "V15.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsScPlusSectionFunctor.prod": {
+  "reading": null,
+  "book": [
+   "V15.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsScSmoothSectionFunctor.prod": {
+  "reading": null,
+  "book": [
+   "V15.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.prod": {
+  "reading": null,
+  "book": [
+   "V15.55",
+   "G.160"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.prod_μ": {
+  "reading": null,
+  "book": [
+   "V15.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocalScDiffeo_prodPullbackSplit": {
+  "reading": null,
+  "book": [
+   "V15.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prodPullbackSplit": {
+  "reading": null,
+  "book": [
+   "V15.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

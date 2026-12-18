@@ -1,0 +1,79 @@
+{
+ "Polyfold.continuous_kerDetMk": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_two_lineOrientation_det_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_of_complexStructure": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_of_kernel_loop": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_prod": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_prod_of_equiv": {
+  "reading": null,
+  "book": [
+   "V6.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_of_loop": {
+  "reading": null,
+  "book": [
+   "V6.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.nonempty_lineOrientation_det_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V6.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "Polyfold.EPLocalization.Diagram.Equiv.tangent": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.tangent": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.degIndexOrbit_orbitMap": {
+  "reading": null,
+  "book": [
+   "V11.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_tangent_comp": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_tangent_id": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.tangent": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.degIndexOrbit_orbitMap": {
+  "reading": null,
+  "book": [
+   "V11.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isGeneralizedIso_tangent": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.proposition_11_1_2": {
+  "reading": null,
+  "book": [
+   "V11.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.tangentFunctor": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.tangentFunctor_map_homMk": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.tangentFunctor_map_localizationFunctor": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.tangentFunctor_obj": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_1_1": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.projLeft_comp_wfpLift": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.projRight_comp_wfpLift": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.wfpLift": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangent_comp": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangent_id": {
+  "reading": null,
+  "book": [
+   "V11.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

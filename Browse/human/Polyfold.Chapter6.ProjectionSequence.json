@@ -1,0 +1,124 @@
+{
+ "Polyfold.IsGoodLeftProj.of_projLE": {
+  "reading": null,
+  "book": [
+   "V6.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.comp_comp_eq_of_projLE": {
+  "reading": null,
+  "book": [
+   "V6.14",
+   "V6.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_6_4_12": {
+  "reading": null,
+  "book": [
+   "V6.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.gammaProj": {
+  "reading": null,
+  "book": [
+   "V6.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.gammaProj_tmul": {
+  "reading": null,
+  "book": [
+   "V6.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.gammaProj_wedge_tmul": {
+  "reading": null,
+  "book": [
+   "V6.13",
+   "V6.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_span_append_of_ker": {
+  "reading": null,
+  "book": [
+   "V6.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projSeq": {
+  "reading": null,
+  "book": [
+   "V6.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projSeqJ": {
+  "reading": null,
+  "book": [
+   "V6.12",
+   "V6.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projSeqPhi": {
+  "reading": null,
+  "book": [
+   "V6.12",
+   "V6.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projSeqPi": {
+  "reading": null,
+  "book": [
+   "V6.12",
+   "V6.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_4_10": {
+  "reading": null,
+  "book": [
+   "V6.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_4_11": {
+  "reading": null,
+  "book": [
+   "V6.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

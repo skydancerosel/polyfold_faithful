@@ -1,0 +1,355 @@
+{
+ "Polyfold.EP.equivalences": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.comp": {
+  "reading": null,
+  "book": [
+   "V10.2",
+   "V10.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.essSurj": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.exists_iso": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.exists_mor_eq": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.id": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isEquivalence_toFunctor": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.mor_injective": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.of_natTrans": {
+  "reading": null,
+  "book": [
+   "V10.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.continuous_orbitMap": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isEquivalence_iff": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isLocalScDiffeoAt_mor": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isLocalScDiffeoAt_obj_tgt": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isLocalScDiffeo_mor": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isOpenMap_orbitMap": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.lemma_10_1_2": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_5": {
+  "reading": null,
+  "book": [
+   "V10.5",
+   "V10.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_6": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_10_1_7": {
+  "reading": null,
+  "book": [
+   "V10.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isEquivalence_pairToPoint": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.not_exists_leftInverse_pairToPoint": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.pairToPoint": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.continuous_app": {
+  "reading": null,
+  "book": [
+   "V10.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.isLocalScDiffeo_app": {
+  "reading": null,
+  "book": [
+   "V10.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.isLocalScDiffeo_obj": {
+  "reading": null,
+  "book": [
+   "V10.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.toNatIso": {
+  "reading": null,
+  "book": [
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.bijective_orbitMap_of_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.essSurj_iff": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.faithful_iff": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.full_iff": {
+  "reading": null,
+  "book": [
+   "V10.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.injective_orbitMap_of_full": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.surjective_orbitMap_iff": {
+  "reading": null,
+  "book": [
+   "V10.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeoAt": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeoAt.comp": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeoAt.congr": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeoAt.of_comp_left": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeoAt.of_comp_right": {
+  "reading": null,
+  "book": [
+   "V10.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.definition_10_1_4": {
+  "reading": null,
+  "book": [
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

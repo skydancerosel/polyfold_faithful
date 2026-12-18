@@ -1,0 +1,74 @@
+{
+ "Polyfold.coFG_range_one_add": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finiteDimensional_ker_one_add": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_range_one_add": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCompactOperator_of_finiteDimensional_range": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_add_isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V1.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_of_banach": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_one_add": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isStrictMap_of_isClosed_range": {
+  "reading": null,
+  "book": [
+   "V1.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

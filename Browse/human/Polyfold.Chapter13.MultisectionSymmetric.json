@@ -1,0 +1,56 @@
+{
+ "Polyfold.SBLocalization.IsLocalRepOn.exists_equal_weights": {
+  "reading": null,
+  "book": [
+   "V13.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructure": {
+  "reading": null,
+  "book": [
+   "V13.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusSectionOn_transportSection": {
+  "reading": null,
+  "book": [
+   "V13.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_2_6": {
+  "reading": null,
+  "book": [
+   "V13.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.prodIsotropyAction": {
+  "reading": null,
+  "book": [
+   "V13.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.transportSection": {
+  "reading": null,
+  "book": [
+   "V13.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

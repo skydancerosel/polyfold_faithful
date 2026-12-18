@@ -1,0 +1,58 @@
+{
+ "Polyfold.Jump.Family": {
+  "reading": null,
+  "book": [
+   "V3.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Jump.Family.isScSmooth_map": {
+  "reading": null,
+  "book": [
+   "V3.129",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Jump.exists_proj_eq": {
+  "reading": null,
+  "book": [
+   "V3.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Jump.family": {
+  "reading": null,
+  "book": [
+   "V3.129",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Jump.proj_of_nonpos": {
+  "reading": null,
+  "book": [
+   "V3.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Jump.proj_proj": {
+  "reading": null,
+  "book": [
+   "V3.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

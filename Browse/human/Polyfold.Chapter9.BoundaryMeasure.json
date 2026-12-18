@@ -1,0 +1,96 @@
+{
+ "Polyfold.EpGroupoid.OrientedSheetFamily.nonemptyPart": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.isMeasIn_boundarySheet": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.existsUnique_boundaryMeasure": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hcov_msheets_of_isCompact": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V11.29",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hcov_zero": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V11.29",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_15_hyp": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_15_msheets": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V11.29",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_16_hyp": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_16_msheets": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V11.29",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

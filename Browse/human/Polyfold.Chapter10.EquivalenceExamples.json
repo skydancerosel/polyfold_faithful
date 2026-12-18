@@ -1,0 +1,137 @@
+{
+ "Polyfold.EpGroupoid.Examples.example1015Functor": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example1015X": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example1015X_reducedπ_one_eq_three": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example1015X_two_mem_nonEffectivePart": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example1015Y": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example1015Y_reducedπ_one_ne_three": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example1015Y_two_not_mem_nonEffectivePart": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example_10_1_15": {
+  "reading": null,
+  "book": [
+   "V10.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isEquivalence_negFunctor": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.negFunctor": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.orbitMap_id_eq_negFunctor": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.pointReflectionEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.remark_10_1_11": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.remark_10_1_11_family": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.remark_10_1_11_scSmooth": {
+  "reading": null,
+  "book": [
+   "V10.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

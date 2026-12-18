@@ -1,0 +1,164 @@
+{
+ "Polyfold.IsMeasureZero": {
+  "reading": null,
+  "book": [
+   "V9.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.chartImage": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.crossLines": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.essentialSet": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.essentialSet_crossLines": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.essentialSet_eq": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZero_iUnion": {
+  "reading": null,
+  "book": [
+   "V9.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZero_of_forall_mem": {
+  "reading": null,
+  "book": [
+   "V9.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZero_setOf_relTangent_ne_top": {
+  "reading": null,
+  "book": [
+   "V9.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_9_4_2": {
+  "reading": null,
+  "book": [
+   "V9.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_9_4_2_open": {
+  "reading": null,
+  "book": [
+   "V9.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_9_4_6": {
+  "reading": null,
+  "book": [
+   "V9.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.nonEssential_crossLines": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_isMeasureZero_univ": {
+  "reading": null,
+  "book": [
+   "V9.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.relTangent": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.relTangent_eq_map": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.relTangent_eq_top_iff": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.span_tangentConeAt_chartImage_eq_map": {
+  "reading": null,
+  "book": [
+   "V9.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

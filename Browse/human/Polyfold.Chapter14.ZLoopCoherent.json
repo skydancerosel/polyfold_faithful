@@ -1,0 +1,239 @@
+{
+ "Polyfold.SBLocalization.HasThetaLocalEq": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.168"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.HasThetaLocalEq.proposition_14_4_6_2": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZCoherentNbhdSystem": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZCoherentNbhdSystem.disjoint_orbit": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZSections": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZSections.arc_transport": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZSections.proposition_14_4_6_2_of_mem": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.168"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZSections.zRel_sections_eq": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZSections.zero": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.approxClass_eq_or_disjoint": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_zCoherentNbhdSystem_hyp": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_zCoherentNbhdSystem_zero": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasThetaLocalEq_zero": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_13_1": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_13_2": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_13_3": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_13_4": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_13_classSection": {
+  "reading": null,
+  "book": [
+   "V14.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_4_9_3_hyp": {
+  "reading": null,
+  "book": [
+   "V14.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mapsTo_Φ_Vb": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mapsTo_Φ_closure": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_boundary_of_Φ": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_4_10_hyp": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_4_6_2_statement": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tgt_mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Φ_mem_boundary": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

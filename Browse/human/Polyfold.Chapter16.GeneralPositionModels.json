@@ -1,0 +1,50 @@
+{
+ "Polyfold.StrongPolyfoldBundle.FredholmSection.isInGeneralPositionWith_iff_forall": {
+  "reading": null,
+  "book": [
+   "V16.80",
+   "G.187"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.isInGeneralPositionWith_iff_of_mem": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.isInGeneralPositionWith_iff_of_rep": {
+  "reading": null,
+  "book": [
+   "V16.80",
+   "G.187"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.exists_isPerturbedSuborbifold_of_generalPosition_hyp": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isInGeneralPosition_rep_iff": {
+  "reading": null,
+  "book": [
+   "V16.80",
+   "G.187"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

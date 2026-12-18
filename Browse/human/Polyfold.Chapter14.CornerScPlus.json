@@ -1,0 +1,50 @@
+{
+ "Polyfold.IsScPlusOnFaceNear.isScPlusOnCornerNear": {
+  "reading": null,
+  "book": [
+   "V14.41",
+   "G.184"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple.restrictFace_isCornerRelScPlus": {
+  "reading": null,
+  "book": [
+   "V14.41",
+   "G.184"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCornerRelScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V14.41",
+   "G.184"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsFaceRelScPlusSectionOn.isCornerRelScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isCornerRelScPlusSectionOn_fiberZero": {
+  "reading": null,
+  "book": [
+   "V14.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

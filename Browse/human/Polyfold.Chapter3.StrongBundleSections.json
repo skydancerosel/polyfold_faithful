@@ -1,0 +1,155 @@
+{
+ "Polyfold.IsConjugateToBasicGerm": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFilledVersion": {
+  "reading": null,
+  "book": [
+   "V3.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.congr_left": {
+  "reading": null,
+  "book": [
+   "V3.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSection.sectionAdd": {
+  "reading": null,
+  "book": [
+   "V3.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsChart": {
+  "reading": null,
+  "book": [
+   "V3.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermWholeChart": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSectionWholeChart": {
+  "reading": null,
+  "book": [
+   "V3.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSection.isScSmoothRetractMap_one": {
+  "reading": null,
+  "book": [
+   "V3.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection.isScSmoothRetractMap": {
+  "reading": null,
+  "book": [
+   "V3.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection.isScSmoothSectionGerm": {
+  "reading": null,
+  "book": [
+   "V3.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection.sectionAdd": {
+  "reading": null,
+  "book": [
+   "V3.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSectionGerm": {
+  "reading": null,
+  "book": [
+   "V3.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.add_mem_K": {
+  "reading": null,
+  "book": [
+   "V3.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.isZeroAt_iff": {
+  "reading": null,
+  "book": [
+   "V3.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.principal": {
+  "reading": null,
+  "book": [
+   "V3.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.principal_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V3.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

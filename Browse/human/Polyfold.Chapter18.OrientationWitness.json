@@ -1,0 +1,56 @@
+{
+ "Polyfold.EpStrongBundle.orMor_eq_self_of_bijective": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.exists_isModelContOrOn_reflDiag": {
+  "reading": null,
+  "book": [
+   "V18.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.exists_isModelOrientation_reflDiag": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_exists_two_orientations": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_isOrientable": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_orPush_isotropy_eq": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

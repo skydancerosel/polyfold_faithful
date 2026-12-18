@@ -1,0 +1,67 @@
+{
+ "Polyfold.IsContOrOn.congr_or": {
+  "reading": null,
+  "book": [
+   "V12.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsContOrOn.mono_or": {
+  "reading": null,
+  "book": [
+   "V12.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isContOrOn_of_local_or": {
+  "reading": null,
+  "book": [
+   "V12.45",
+   "G.138"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_smoothTransPath_or": {
+  "reading": null,
+  "book": [
+   "V12.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scPath_induction_or": {
+  "reading": null,
+  "book": [
+   "V12.45",
+   "G.138"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.smoothTransPath_or": {
+  "reading": null,
+  "book": [
+   "V12.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.smoothTransPath_or_mem": {
+  "reading": null,
+  "book": [
+   "V12.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

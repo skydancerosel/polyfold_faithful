@@ -1,0 +1,40 @@
+{
+ "Polyfold.LocalBundle.bundle": {
+  "reading": null,
+  "book": [
+   "V4.94",
+   "G.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalBundle.isScSmoothSection_sec": {
+  "reading": null,
+  "book": [
+   "V4.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalBundle.sec": {
+  "reading": null,
+  "book": [
+   "V4.94",
+   "G.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFilling2021_of_R_eq_self": {
+  "reading": null,
+  "book": [
+   "V4.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

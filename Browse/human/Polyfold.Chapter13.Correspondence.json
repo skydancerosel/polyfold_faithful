@@ -1,0 +1,363 @@
+{
+ "Polyfold.SBLocalization.IndexCorr": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.Sat": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.biact": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.biact_biact": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.biact_one_one": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.example_13_3_3": {
+  "reading": null,
+  "book": [
+   "V13.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.fromUnit": {
+  "reading": null,
+  "book": [
+   "V13.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.ind": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.map": {
+  "reading": null,
+  "book": [
+   "V13.26",
+   "V13.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.map_map": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.map_refl": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.mk": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.mk_eq_mk": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.ofEquiv": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.ofPerm": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.prod": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.prod_biact": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.prod_ofPerm": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.prod_swap": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_iff": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_map": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_mk": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_mono": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_of_forall": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_prod": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_swap": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.swap": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.swapEquiv": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.swap_swap": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.toUnit": {
+  "reading": null,
+  "book": [
+   "V13.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.Equiv": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.Sat": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.card_fiber_prodMap": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.equivalence": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.map": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.prod": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.sat_iff_of_equiv": {
+  "reading": null,
+  "book": [
+   "V13.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.setoid": {
+  "reading": null,
+  "book": [
+   "V13.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexDiagram.swap": {
+  "reading": null,
+  "book": [
+   "V13.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

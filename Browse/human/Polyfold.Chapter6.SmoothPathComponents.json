@@ -1,0 +1,51 @@
+{
+ "Polyfold.MPolyfold.IsScSmoothMap.exists_scPlus_lift": {
+  "reading": null,
+  "book": [
+   "V6.49",
+   "G.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_scPlusPath_of_mem_connectedComponent": {
+  "reading": null,
+  "book": [
+   "V6.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_pathComponent_iff_exists_scPath": {
+  "reading": null,
+  "book": [
+   "V6.58",
+   "G.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.paths_before_proposition_6_2_2": {
+  "reading": null,
+  "book": [
+   "V6.49",
+   "G.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.scJoinedIn_of_isConnected": {
+  "reading": null,
+  "book": [
+   "V6.49",
+   "G.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

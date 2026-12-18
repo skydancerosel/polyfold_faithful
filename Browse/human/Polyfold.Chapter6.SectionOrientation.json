@@ -1,0 +1,104 @@
+{
+ "Polyfold.IsOrientableNbhd": {
+  "reading": null,
+  "book": [
+   "V6.50",
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsOrientableSection'": {
+  "reading": null,
+  "book": [
+   "V6.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSectionOrientation": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Orx": {
+  "reading": null,
+  "book": [
+   "V6.55",
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isOrientableNbhd": {
+  "reading": null,
+  "book": [
+   "V6.50",
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isChart_orChart": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_orChart": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orChart": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.restrictOr": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toChartOr": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toChartOr_orChart": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

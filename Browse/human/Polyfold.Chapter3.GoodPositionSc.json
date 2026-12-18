@@ -1,0 +1,92 @@
+{
+ "Polyfold.IsGoodComplement.isScGoodComplementIn": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodPositionAtSc": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPosition.isInGoodPositionSc": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionSc": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionSc.toIsInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionScIn": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScGoodComplement": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScGoodComplementIn": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPositionSc_iff": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScGoodComplement_iff": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

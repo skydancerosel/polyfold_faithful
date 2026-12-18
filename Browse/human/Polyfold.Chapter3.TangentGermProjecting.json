@@ -1,0 +1,67 @@
+{
+ "Polyfold.MPolyfold.HasTangentGermProperty.exists_isRegular": {
+  "reading": null,
+  "book": [
+   "V3.24",
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_isRegular": {
+  "reading": null,
+  "book": [
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_projecting": {
+  "reading": null,
+  "book": [
+   "V3.24",
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.regraph": {
+  "reading": null,
+  "book": [
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_2021def": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_loc": {
+  "reading": null,
+  "book": [
+   "V3.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

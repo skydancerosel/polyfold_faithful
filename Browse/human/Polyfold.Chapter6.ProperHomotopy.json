@@ -1,0 +1,49 @@
+{
+ "Polyfold.IsProperOrientedHomotopyBetween": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsCobordismData": {
+  "reading": null,
+  "book": [
+   "G.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_homotopy_cobordism": {
+  "reading": null,
+  "book": [
+   "V5.73",
+   "G.44",
+   "G.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_homotopy_cobordism_data": {
+  "reading": null,
+  "book": [
+   "G.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isCobordismData": {
+  "reading": null,
+  "book": [
+   "G.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

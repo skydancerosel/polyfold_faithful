@@ -1,0 +1,47 @@
+{
+ "Polyfold.IsScSmoothRetractMap.prodBundleMap": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleMap.prod": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract.prod": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.prod": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.bundleSwap": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

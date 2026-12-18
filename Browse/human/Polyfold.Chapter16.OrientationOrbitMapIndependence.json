@@ -1,0 +1,31 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_two_orbitMap_unique_of_isLRLocal": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_of_isLRLocal": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_of_isLRLocal_polyfold": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

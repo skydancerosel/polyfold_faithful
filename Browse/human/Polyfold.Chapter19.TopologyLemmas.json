@@ -1,0 +1,229 @@
+{
+ "Polyfold.Chapter19.IsOrbitChart": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.IsOrbitChart.homeomorph": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.IsOrbitChart.metrizableSpace_range": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.IsOrbitChart.orbitChartV2_of_regularSpace": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.IsOrbitChart.orbitChartV2_of_v3": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.IsOrbitChart.orbitChartV3_of_v2": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.IsOrbitChart.t2Space_range": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.OrbitChartV2": {
+  "reading": null,
+  "book": [
+   "V19.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.OrbitChartV3": {
+  "reading": null,
+  "book": [
+   "V19.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.TransitionV1": {
+  "reading": null,
+  "book": [
+   "V19.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.completelyRegularSpace_of_orbitCharts": {
+  "reading": null,
+  "book": [
+   "V19.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.exists_invariant_urysohn": {
+  "reading": null,
+  "book": [
+   "V19.27",
+   "G.262"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.exists_isOpen_metrizableSpace_of_isLocalHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.finiteSheets_witness_snd": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.isClosed_range_of_transitionV1": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.isOrbitChart_quotientMk": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.metrizableSpace_of_isLocalHomeomorph_of_finiteSheets": {
+  "reading": null,
+  "book": [
+   "V19.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.metrizableSpace_of_orbitCharts_paracompact": {
+  "reading": null,
+  "book": [
+   "V19.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.metrizableSpace_of_orbitCharts_secondCountable": {
+  "reading": null,
+  "book": [
+   "V19.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.orbitCharts_witness_reflection": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.paracompactSpace_of_isLocalHomeomorph_of_finiteSheets": {
+  "reading": null,
+  "book": [
+   "V19.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.paracompact_and_orbitChartV2_of_metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V19.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.regularSpace_of_isLocalHomeomorph_of_t2": {
+  "reading": null,
+  "book": [
+   "V19.22",
+   "G.260"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.t2Space_of_forall_closure_subset_t2": {
+  "reading": null,
+  "book": [
+   "V19.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.t2Space_of_orbitCharts": {
+  "reading": null,
+  "book": [
+   "V19.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

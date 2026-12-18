@@ -1,0 +1,103 @@
+{
+ "Polyfold.EpGroupoid.NaturalRep.finite_fiber_translation_π": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isClosedMap_translation_π": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isTameBranched_translation": {
+  "reading": null,
+  "book": [
+   "V15.13",
+   "G.152"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.nonempty_tameBranching_translation": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.paracompactSpace_orbitSupp_translation": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.translation_hasPropernessProperty": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.translation_isProperSubset": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.translation_π_eq_π_iff": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_2_3_restricted_hyp": {
+  "reading": null,
+  "book": [
+   "V15.13",
+   "G.152"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_restricted_hyp": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.locallyFinite_image_of_isClosedMap": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

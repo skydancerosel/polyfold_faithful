@@ -1,0 +1,52 @@
+{
+ "Polyfold.EPLocalization.EPLoc.theorem_11_4_4_pull_dim1": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_4_4_push_dim1": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_4_5_pull_dim1": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_4_5_push_dim1": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.measure_span_core_bd_dim1": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

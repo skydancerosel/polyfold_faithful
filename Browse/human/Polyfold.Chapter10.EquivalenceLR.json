@@ -1,0 +1,179 @@
+{
+ "Polyfold.EP.proposition_10_1_19": {
+  "reading": null,
+  "book": [
+   "V10.16",
+   "G.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart": {
+  "reading": null,
+  "book": [
+   "V10.62",
+   "V11.17",
+   "G.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart.Q_Φ": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart.bijective_conj": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart.conj": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart.exists_naturalRep_pull": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart.exists_naturalRep_push": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.exists_transportChart": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_10_one": {
+  "reading": null,
+  "book": [
+   "V10.63",
+   "G.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_10_one_of_isLR_right": {
+  "reading": null,
+  "book": [
+   "V10.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_10_two": {
+  "reading": null,
+  "book": [
+   "V10.63",
+   "G.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_9": {
+  "reading": null,
+  "book": [
+   "V10.62",
+   "G.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.HasLR": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eqOn_Γ": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eqOn_Φ": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.hasLR_iff_of_equivariant": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLR_iff_hasLR": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EquivalenceLRExamples.nonempty_transportChart_pointEP": {
+  "reading": null,
+  "book": [
+   "V10.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EquivalenceLRExamples.proposition_10_1_10_hypotheses": {
+  "reading": null,
+  "book": [
+   "V10.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

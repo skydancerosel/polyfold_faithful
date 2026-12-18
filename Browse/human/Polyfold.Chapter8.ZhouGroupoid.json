@@ -1,0 +1,79 @@
+{
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.Data": {
+  "reading": null,
+  "book": [
+   "V7.82",
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.appendix_7_6_3": {
+  "reading": null,
+  "book": [
+   "V7.82",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.closure_nonEffectivePart_diff": {
+  "reading": null,
+  "book": [
+   "V7.82",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.mem_O_iff'": {
+  "reading": null,
+  "book": [
+   "V7.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.nonEffectivePart_eq": {
+  "reading": null,
+  "book": [
+   "V7.82",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.not_isLUC": {
+  "reading": null,
+  "book": [
+   "V7.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.not_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.95",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouRetract.not_t2Space_reducedMor": {
+  "reading": null,
+  "book": [
+   "V7.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

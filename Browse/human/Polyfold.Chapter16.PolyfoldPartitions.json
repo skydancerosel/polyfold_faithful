@@ -1,0 +1,101 @@
+{
+ "Polyfold.EpFunctor.IsEquivalence.hasScPartitionsOfUnity_iff": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isScSmoothMap_comp_π_of_comp_obj": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasOrbitScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasScPartitionsOfUnity_iff_orbit": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitDescend": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.preimage_closure_π": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PartitionOfUnity.comap": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.AdmitsScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V16.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.definition_16_1_5_two": {
+  "reading": null,
+  "book": [
+   "V16.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.proposition_16_1_4": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.proposition_16_1_4_two": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

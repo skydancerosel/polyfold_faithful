@@ -1,0 +1,41 @@
+{
+ "Polyfold.IsFillingGerm": {
+  "reading": null,
+  "book": [
+   "V3.7",
+   "V3.9",
+   "V3.13",
+   "V3.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusGerm": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.preimage": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fillDefect": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

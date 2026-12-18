@@ -1,0 +1,168 @@
+{
+ "Polyfold.ProperPolyfoldCoveringStructure.HatTr": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.baseEP": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.baseFunctor": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.exists_isProperMap_hatModel": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.exists_isProperMap_hatTr": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatEP": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.141",
+   "G.231"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatFunctor": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatFunctor_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V17.141",
+   "G.231"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.141",
+   "G.231"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatMorPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatObjPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.isHomeomorph_hatOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.141",
+   "G.231"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.square_mor": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.square_obj": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.z3HatFam_isCoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.z3HatModel_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

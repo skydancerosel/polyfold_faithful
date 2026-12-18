@@ -1,0 +1,182 @@
+{
+ "Polyfold.CoveringEquivalence.Examples.theorem_11_6_6_pairToPoint": {
+  "reading": null,
+  "book": [
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isProperMap": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.evenlyCovered_of_isProperMap": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.restrictTarget": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.finite_fiber_hObj": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.hFunctor": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.hMor": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.hMor_src": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.hMor_tgt": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.hObj": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.isLocalScDiffeo_hObj": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.isProperCovering_hFunctor_of": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.isProperMap_hObj": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.isScDiffeo_fibredMap_hFunctor": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.mor_conj": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.natTransProj": {
+  "reading": null,
+  "book": [
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.projLeftHom": {
+  "reading": null,
+  "book": [
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.projRightHom": {
+  "reading": null,
+  "book": [
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.surjective_hObj": {
+  "reading": null,
+  "book": [
+   "V11.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.theorem_11_6_6": {
+  "reading": null,
+  "book": [
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

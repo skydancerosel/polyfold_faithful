@@ -1,0 +1,106 @@
+{
+ "Polyfold.IsStrongBundleIso.refl": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.symm": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.toIso": {
+  "reading": null,
+  "book": [
+   "V2.56",
+   "G.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.trans": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleMap.isHom": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBR": {
+  "reading": null,
+  "book": [
+   "V2.56",
+   "G.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBR.IsHom": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBR.forget0": {
+  "reading": null,
+  "book": [
+   "V2.56",
+   "G.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBR.forget1": {
+  "reading": null,
+  "book": [
+   "V2.56",
+   "G.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetr": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isStrongBundleIso_iff": {
+  "reading": null,
+  "book": [
+   "V2.54",
+   "G.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

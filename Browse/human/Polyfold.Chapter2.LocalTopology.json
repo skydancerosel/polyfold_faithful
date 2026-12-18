@@ -1,0 +1,553 @@
+{
+ "Polyfold.AdmitsCompleteMetricOn": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.AdmitsCompleteMetricOn.metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.AdmitsCompleteMetricOn.mono": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.AdmitsCompleteMetricOn.of_isEmbedding": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsAlmostLocallyContractible": {
+  "reading": null,
+  "book": [
+   "V2.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.completelyRegularSpace": {
+  "reading": null,
+  "book": [
+   "V2.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.exists_subset": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.isLocallyCompleteRel": {
+  "reading": null,
+  "book": [
+   "V2.68",
+   "G.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.of_isEmbedding": {
+  "reading": null,
+  "book": [
+   "V2.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.regularSpace": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.t1Space": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyComplete.t2Space": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyCompleteRel": {
+  "reading": null,
+  "book": [
+   "V2.68",
+   "G.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLocallyFiniteSetFamily": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsParacompactBySubcover": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsParacompactStar": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialQuadrant.exists_smooth_near": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.exists_ball_inter_subset": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract.exists_isComplete_closure": {
+  "reading": null,
+  "book": [
+   "V2.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.isLocallyComplete_source": {
+  "reading": null,
+  "book": [
+   "V2.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocallyComplete": {
+  "reading": null,
+  "book": [
+   "V2.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.image_lvlSetInfty": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.joinedIn_lvlSetInfty_of_segment": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.lvlSetInfty": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.smoothSeq": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.smoothSeq_mem": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.smoothSeq_zero": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.toBase_smoothSeq": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_isClosed_retract_inter_closedBall": {
+  "reading": null,
+  "book": [
+   "V2.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.admitsCompleteMetricOn_of_isComplete": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_2_1_7": {
+  "reading": null,
+  "book": [
+   "V2.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.definition_2_2_3": {
+  "reading": null,
+  "book": [
+   "V2.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.definition_2_3_4": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isOpen_closure_subset_of_paracompact": {
+  "reading": null,
+  "book": [
+   "V2.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isAlmostLocallyContractible_univ": {
+  "reading": null,
+  "book": [
+   "V2.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isComplete_inter_of_isClosed": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocallyComplete_of_completeSpace": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocallyComplete_of_metric": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocallyComplete_real": {
+  "reading": null,
+  "book": [
+   "V2.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocallyComplete_univ_retract": {
+  "reading": null,
+  "book": [
+   "V2.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isParacompactStar_iff": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isParacompactStar_real": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_1_9": {
+  "reading": null,
+  "book": [
+   "V2.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_2_1": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_2_1_infty": {
+  "reading": null,
+  "book": [
+   "V2.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_2_2": {
+  "reading": null,
+  "book": [
+   "V2.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_3_5": {
+  "reading": null,
+  "book": [
+   "V2.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_7_2": {
+  "reading": null,
+  "book": [
+   "V2.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_isParacompactBySubcover_real": {
+  "reading": null,
+  "book": [
+   "V2.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_10": {
+  "reading": null,
+  "book": [
+   "V2.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_4": {
+  "reading": null,
+  "book": [
+   "V2.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_8_1": {
+  "reading": null,
+  "book": [
+   "V2.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_8_2": {
+  "reading": null,
+  "book": [
+   "V2.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_8_3": {
+  "reading": null,
+  "book": [
+   "V2.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_8_4": {
+  "reading": null,
+  "book": [
+   "V2.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_2_6": {
+  "reading": null,
+  "book": [
+   "V2.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_6": {
+  "reading": null,
+  "book": [
+   "V2.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_7": {
+  "reading": null,
+  "book": [
+   "V2.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_2_1_6": {
+  "reading": null,
+  "book": [
+   "V2.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_2_2_4": {
+  "reading": null,
+  "book": [
+   "V2.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

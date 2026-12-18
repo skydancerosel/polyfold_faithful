@@ -1,0 +1,52 @@
+{
+ "Polyfold.SBLocalization.corollary_15_3_10_3_of_rel_onto": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeLiftFace_holds": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.193"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryStructurable_cubeGlue": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.180",
+   "G.193"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_of_isScPlusSectionOn_open": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.193"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusSectionOn_cubeLiftSec": {
+  "reading": null,
+  "book": [
+   "V15.47",
+   "G.193"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

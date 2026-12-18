@@ -1,0 +1,42 @@
+{
+ "Polyfold.SBLocalization.cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cylinderKernelFrameConvention_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_timeFirst_frame_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSectionOrientation_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

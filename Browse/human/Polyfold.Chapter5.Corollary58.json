@@ -1,0 +1,59 @@
+{
+ "Polyfold.IsFillingGerm.germ_shift": {
+  "reading": null,
+  "book": [
+   "V5.14",
+   "G.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillingGerm.mem_range_toBase_of_fillDefect": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_2_5": {
+  "reading": null,
+  "book": [
+   "V5.13",
+   "G.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_2_5_isScFredholmSection": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_2_5_two": {
+  "reading": null,
+  "book": [
+   "V5.13",
+   "G.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholmGerm_sectionShift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

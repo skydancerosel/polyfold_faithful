@@ -1,0 +1,75 @@
+{
+ "Polyfold.StrongBundle.IsBoundaryScPlusSection": {
+  "reading": null,
+  "book": [
+   "V5.88",
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.boundarySupport": {
+  "reading": null,
+  "book": [
+   "V5.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.degIndex_ne_zero_of_mem_boundary": {
+  "reading": null,
+  "book": [
+   "V5.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_boundary_extension": {
+  "reading": null,
+  "book": [
+   "V5.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_local_bounded": {
+  "reading": null,
+  "book": [
+   "V5.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_local_extension": {
+  "reading": null,
+  "book": [
+   "V5.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isBoundaryScPlusSection_fiberZero": {
+  "reading": null,
+  "book": [
+   "V5.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_4_2": {
+  "reading": null,
+  "book": [
+   "V5.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

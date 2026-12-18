@@ -1,0 +1,121 @@
+{
+ "Polyfold.EpGroupoid.Remark913Hyp.exists_seq_goodSet_structureβ": {
+  "reading": null,
+  "book": [
+   "V9.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp.zero_mem_badSet": {
+  "reading": null,
+  "book": [
+   "V9.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.dense_goodSet": {
+  "reading": null,
+  "book": [
+   "V9.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_tangentTheta_of_isSmoothSubmanifold": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isClosed_tangentSubmanifold": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isNowhereDense_badSet": {
+  "reading": null,
+  "book": [
+   "V9.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_2_7_1_dense": {
+  "reading": null,
+  "book": [
+   "V9.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_2_7_2": {
+  "reading": null,
+  "book": [
+   "V9.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_2_7_2_rn": {
+  "reading": null,
+  "book": [
+   "V9.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.paracompactSpace_orbitSupp_tangentTheta": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentBranchingHyp_of_isSmoothSubmanifold": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasDomainInvarianceAt": {
+  "reading": null,
+  "book": [
+   "V9.21",
+   "G.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasDomainInvarianceAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.21",
+   "G.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

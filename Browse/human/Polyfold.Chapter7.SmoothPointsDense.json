@@ -1,0 +1,70 @@
+{
+ "Polyfold.EpGroupoid.dense_orbitSmooth": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitLevel_antitone": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitSmooth": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitSmooth_eq_iInter": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.p289_dense": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.p290_orbit_filtration": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.preimage_orbitLevel": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

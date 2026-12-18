@@ -1,0 +1,115 @@
+{
+ "Polyfold.EPLocalization.Diagram.formsPullback": {
+  "reading": null,
+  "book": [
+   "V11.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.formsPullback_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V11.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.formsPush": {
+  "reading": null,
+  "book": [
+   "V11.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.formsPush_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V11.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.formsPullback": {
+  "reading": null,
+  "book": [
+   "V11.9",
+   "V11.12",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.formsPullback_comp": {
+  "reading": null,
+  "book": [
+   "V11.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.formsPullback_homMk": {
+  "reading": null,
+  "book": [
+   "V11.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.formsPush": {
+  "reading": null,
+  "book": [
+   "V11.9",
+   "V11.12",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.formsPush_homMk": {
+  "reading": null,
+  "book": [
+   "V11.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_2_1_one": {
+  "reading": null,
+  "book": [
+   "V11.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_2_1_three": {
+  "reading": null,
+  "book": [
+   "V11.9",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_2_1_two": {
+  "reading": null,
+  "book": [
+   "V11.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_left": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_of_polyfold": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.transport_left": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

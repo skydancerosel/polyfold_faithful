@@ -1,0 +1,59 @@
+{
+ "Polyfold.SBLocalization.exists_tameChart_centred": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "V15.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasParamOntoOpen": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasPointwiseParamOnto": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_of_goodSystem": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_of_paracompact": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "V15.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_statement_epSEP_zero_of_goodSystem": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "Polyfold.SBPC.Diagram": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.Diagram.CommonRefinement": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.Diagram.comp": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.Diagram.hasCommonRefinement_comp": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.Examples.theorem_11_6_6_ep": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.fibredLift": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.proposition_11_6_8": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPCLoc": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPCLoc.I": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPCLoc.fromLoc": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPCLoc.homMk_eq": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPCLoc.inv_homMk": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPCLoc.isIso_I_map": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

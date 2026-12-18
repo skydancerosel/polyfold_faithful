@@ -1,0 +1,57 @@
+{
+ "Polyfold.SBLocalization.isParamGP_iff_onto_chart": {
+  "reading": null,
+  "book": [
+   "V15.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isParamOntoVec_iff_isParamGP": {
+  "reading": null,
+  "book": [
+   "V15.44",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.levelLift_eq_zero_of_centred": {
+  "reading": null,
+  "book": [
+   "V15.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linAt_principal_eq_subDeriv": {
+  "reading": null,
+  "book": [
+   "V15.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_support_linearization_zero_iff": {
+  "reading": null,
+  "book": [
+   "V15.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.onto_chart_iff": {
+  "reading": null,
+  "book": [
+   "V15.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

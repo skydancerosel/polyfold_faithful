@@ -1,0 +1,51 @@
+{
+ "Polyfold.DimensionJump.P": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DimensionJump.boundary_eq": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DimensionJump.chart": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DimensionJump.degIndex_eq": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DimensionJump.scDeriv_end": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

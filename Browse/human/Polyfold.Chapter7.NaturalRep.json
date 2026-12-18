@@ -1,0 +1,156 @@
+{
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets": {
+  "reading": null,
+  "book": [
+   "V7.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.eqOn_σ_mul": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.eqOn_σ_one": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.hat_mul": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.hat_one": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.isConnected_unionHat": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.mkRep": {
+  "reading": null,
+  "book": [
+   "V7.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.Sheets.unionHat": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.exists_naturalRep_sheets": {
+  "reading": null,
+  "book": [
+   "V7.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.exists_sheets": {
+  "reading": null,
+  "book": [
+   "V7.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatRepConstruction.restrict": {
+  "reading": null,
+  "book": [
+   "V7.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_naturalRep_restrict": {
+  "reading": null,
+  "book": [
+   "V7.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_naturalRep_shrink": {
+  "reading": null,
+  "book": [
+   "V7.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_6_2": {
+  "reading": null,
+  "book": [
+   "V7.19",
+   "V7.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_6_3": {
+  "reading": null,
+  "book": [
+   "V7.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_1_13": {
+  "reading": null,
+  "book": [
+   "V7.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_6_1": {
+  "reading": null,
+  "book": [
+   "V7.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

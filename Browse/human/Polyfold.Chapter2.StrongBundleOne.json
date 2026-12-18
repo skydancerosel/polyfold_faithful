@@ -1,0 +1,128 @@
+{
+ "Polyfold.StrongBundle.One": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.atlas1": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.continuous_oneVal": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScPlusSection_iff": {
+  "reading": null,
+  "book": [
+   "V2.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScSmoothMap_oneVal": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScSmoothMap_proj1": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.mem_doubleLevel_iff": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.mem_oneSet_iff": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.metrizableSpace_one": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.oneChart": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.oneChart_compatible": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.oneSet": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.paracompactSpace_one": {
+  "reading": null,
+  "book": [
+   "V2.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.toMPolyfold1": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

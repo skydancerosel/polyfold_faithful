@@ -1,0 +1,119 @@
+{
+ "Polyfold.EpGroupoid.lemma_14_2_1": {
+  "reading": null,
+  "book": [
+   "V14.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_14_2_1_system": {
+  "reading": null,
+  "book": [
+   "V14.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryDecoration.Tau.restrict": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryDecoration.mor_mono": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryDecoration.restrictTo": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.HasP4": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.HasP4.restrict": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.equiv_restrict": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.proposition_14_2_3": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.proposition_14_2_3_class": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.restrict": {
+  "reading": null,
+  "book": [
+   "V14.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.closure_mor_subset": {
+  "reading": null,
+  "book": [
+   "V14.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_14_2_2": {
+  "reading": null,
+  "book": [
+   "V14.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

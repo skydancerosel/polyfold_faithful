@@ -1,0 +1,128 @@
+{
+ "Polyfold.cokerInl": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cokerInr": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cokerProdEquiv": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.definition_6_4_16": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.directSumDet": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.directSumDet_bijective": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.directSumVec": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.directSumVec_eq_smul": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_coker_prodMap": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_ker_prodMap": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_prodMap": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kerInl": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kerInr": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kerProdEquiv": {
+  "reading": null,
+  "book": [
+   "V6.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

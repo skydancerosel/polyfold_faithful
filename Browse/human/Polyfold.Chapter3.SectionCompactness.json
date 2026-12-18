@@ -1,0 +1,47 @@
+{
+ "Polyfold.IsStrongBundleIso.snd_eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V3.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuousOn_levelChartSymm": {
+  "reading": null,
+  "book": [
+   "V3.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_of_mem_closure_of_continuousOn": {
+  "reading": null,
+  "book": [
+   "V3.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tendsto_of_isCompact_of_tendsto_map": {
+  "reading": null,
+  "book": [
+   "V3.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_13_local_subset": {
+  "reading": null,
+  "book": [
+   "V3.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

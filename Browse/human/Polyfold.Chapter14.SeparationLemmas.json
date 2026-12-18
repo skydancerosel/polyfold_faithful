@@ -1,0 +1,155 @@
+{
+ "Polyfold.Linearization15.IsLocDich": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.IsSeparatedAt": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.IsSeparatedAt.eventually": {
+  "reading": null,
+  "book": [
+   "V15.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.exists_fin_partition": {
+  "reading": null,
+  "book": [
+   "V15.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.exists_isLocDich_mem": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.exists_isOpen_dichotomy": {
+  "reading": null,
+  "book": [
+   "V15.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.exists_isSeparatedAt_subseq": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.exists_nonempty_interior_of_finite_closed_cover": {
+  "reading": null,
+  "book": [
+   "V15.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.interior_biUnion_eq_empty": {
+  "reading": null,
+  "book": [
+   "V15.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.lemma_15_1_4": {
+  "reading": null,
+  "book": [
+   "V15.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.lemma_15_1_5": {
+  "reading": null,
+  "book": [
+   "V15.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.not_proposition_15_1_3_of_isolated": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.not_proposition_15_1_3_point": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.proposition_15_1_3_hyp": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.proposition_15_1_3_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V15.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.remark_15_1_6": {
+  "reading": null,
+  "book": [
+   "V15.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.wsum_pair_eq_of_isLocal": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "Polyfold.ChartPoint.linZero_congr_of_eventuallyEq": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.linZero_prodPt_paramLift": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.pullOr_tangentOrOf_prodOrFirst₀_iff": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.modelDeriv_prodRn": {
+  "reading": null,
+  "book": [
+   "G.54",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentOr_toChartOr_prodFirst": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

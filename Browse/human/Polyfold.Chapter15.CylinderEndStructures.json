@@ -1,0 +1,38 @@
+{
+ "Polyfold.EpGroupoid.card_isotropy_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AreMatchedAt": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isCylinderBoundaryOf_of_matched": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isLocalEndIdentity_of_matched": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

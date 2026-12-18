@@ -1,0 +1,47 @@
+{
+ "Polyfold.LocalPart.exists_average": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.exists_isCompact_nhds_supp": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.exists_orbit_bump": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.exists_orbit_cutoff": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.isScSmoothOn_orbitExtension": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

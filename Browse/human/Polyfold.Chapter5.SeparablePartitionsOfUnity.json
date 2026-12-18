@@ -1,0 +1,54 @@
+{
+ "Polyfold.MPolyfold.admitsScPartitionsOfUnity_of_hilbert_unconditional": {
+  "reading": null,
+  "book": [
+   "V5.63",
+   "V7.57",
+   "V7.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.separableSpace_zero": {
+  "reading": null,
+  "book": [
+   "V5.63",
+   "G.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.admitsContDiffPartitionsOfUnity_of_separable": {
+  "reading": null,
+  "book": [
+   "V5.62",
+   "V5.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_5_17_unconditional": {
+  "reading": null,
+  "book": [
+   "V5.63",
+   "G.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.godefroyTroyanskiWhitfieldZizlerStatement_of_separable": {
+  "reading": null,
+  "book": [
+   "V5.62",
+   "V7.68",
+   "G.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

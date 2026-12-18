@@ -1,0 +1,49 @@
+{
+ "Polyfold.SobolevCube.cubeSc": {
+  "reading": null,
+  "book": [
+   "V5.76",
+   "G.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevCube.dense_smoothLvl_cube": {
+  "reading": null,
+  "book": [
+   "V5.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevCube.remark_5_5_5_W14_cube": {
+  "reading": null,
+  "book": [
+   "V5.76",
+   "G.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevCube.remark_5_5_5_W14_instance": {
+  "reading": null,
+  "book": [
+   "V5.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevCube.remark_5_5_5_W1_3_2_cube": {
+  "reading": null,
+  "book": [
+   "V5.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

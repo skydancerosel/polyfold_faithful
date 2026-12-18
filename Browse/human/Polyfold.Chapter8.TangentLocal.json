@@ -1,0 +1,92 @@
+{
+ "Polyfold.MPolyfold.IsLocalScDiffeo.bijOn_tangentFiber": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.surjective_tangentMap": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.tangentMap": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.bijOn_tangentFiber": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.tangent": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.tangentMap": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpenEmbedding_tangentMap_subtypeVal": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpen_tangentPreimage": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_tangentMap_subtypeVal": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMapOn_isScSmoothOn": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

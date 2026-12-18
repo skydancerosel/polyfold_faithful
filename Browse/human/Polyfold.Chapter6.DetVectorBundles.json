@@ -1,0 +1,71 @@
+{
+ "Polyfold.DetBundle.coord_wedgeAt_eq_det": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetBundle.lamDualPrebundle": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetBundle.lamPrebundle": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetBundle.lemma_6_5_3": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetBundle.lemma_6_5_3_prod": {
+  "reading": null,
+  "book": [
+   "V6.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetBundle.tenMap_tenInv_eq": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DetBundle.tenPrebundle": {
+  "reading": null,
+  "book": [
+   "V6.22",
+   "G.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

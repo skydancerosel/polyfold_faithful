@@ -1,0 +1,119 @@
+{
+ "Polyfold.EpGroupoid.IsOrientable": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsOrientation": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsOrientation.mk'": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.grForget_orientedSum": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.orientedSum": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOrientation_sum_rn": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOrientation_zero": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orientedSection": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orientedSection_comp_grForgetFunctor_obj": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orientedSection_comp_grHatProj": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_3_3": {
+  "reading": null,
+  "book": [
+   "V9.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

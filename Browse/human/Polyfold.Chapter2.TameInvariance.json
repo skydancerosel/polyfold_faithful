@@ -1,0 +1,65 @@
+{
+ "Polyfold.IsScDiffeoQuadrant": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDiffeoQuadrant.isTameRetract_image": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDiffeoQuadrant.isTame_transport": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDiffeoQuadrant.scDeriv_transport": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDiffeoQuadrant.transport": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSplitting.map": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSubspace.map": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

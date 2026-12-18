@@ -1,0 +1,112 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.isOpenEmbedding_tangentUnifFunctor": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScSmoothMap_tangentTrBundleProj": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflectionTangentConstruction": {
+  "reading": null,
+  "book": [
+   "V17.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_continuous_hat_all": {
+  "reading": null,
+  "book": [
+   "V17.55",
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_theorem_17_2_17": {
+  "reading": null,
+  "book": [
+   "V17.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentConstruction": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentConstruction_hasUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentData": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentF": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTrBundleProj": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentUnif": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_2_17_hyp": {
+  "reading": null,
+  "book": [
+   "V17.55",
+   "G.210"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

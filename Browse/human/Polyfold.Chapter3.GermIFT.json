@@ -1,0 +1,146 @@
+{
+ "Polyfold.ContractionGerm.isSckGerm_succ_of_next": {
+  "reading": null,
+  "book": [
+   "V3.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.lemma_3_3_4": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.next": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.nextB": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.nextB_isSckGerm": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.next_sol": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.sol_isSckGerm": {
+  "reading": null,
+  "book": [
+   "V3.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.toContractionGerm": {
+  "reading": null,
+  "book": [
+   "V3.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_3_7": {
+  "reading": null,
+  "book": [
+   "V3.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentShuffle": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_35_preprint": {
+  "reading": null,
+  "book": [
+   "V3.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_35_smooth_preprint": {
+  "reading": null,
+  "book": [
+   "V3.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_3_2_of_isSc0ContractionGerm": {
+  "reading": null,
+  "book": [
+   "V3.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_3_6": {
+  "reading": null,
+  "book": [
+   "V3.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_3_6_of_isSc0ContractionGerm": {
+  "reading": null,
+  "book": [
+   "V3.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_3_6_smooth": {
+  "reading": null,
+  "book": [
+   "V3.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

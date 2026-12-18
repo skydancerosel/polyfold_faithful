@@ -1,0 +1,58 @@
+{
+ "Polyfold.IsFillingGerm.fillerRestrict_eq_linAt": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionAtGerm_of_chart": {
+  "reading": null,
+  "book": [
+   "V3.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionAtGerm_of_chart_dense": {
+  "reading": null,
+  "book": [
+   "V3.79",
+   "V3.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGerm_of_chart": {
+  "reading": null,
+  "book": [
+   "V3.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGerm_of_linAt_surj": {
+  "reading": null,
+  "book": [
+   "V3.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt_eq_germDeriv": {
+  "reading": null,
+  "book": [
+   "V3.78",
+   "V3.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

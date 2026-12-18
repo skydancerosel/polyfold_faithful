@@ -1,0 +1,58 @@
+{
+ "Polyfold.SBLocalization.SDiagram.fibInj_Ψ_of_equiv": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.equivalences_Ψ_of_isIso": {
+  "reading": null,
+  "book": [
+   "V10.71",
+   "G.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.isIso_homMk_iff": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SEPLoc.isIso_iff_isGeneralizedIso": {
+  "reading": null,
+  "book": [
+   "V10.71",
+   "G.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.equivalences_of_natEquiv_comp": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.exists_isStrongBundleIsoOn": {
+  "reading": null,
+  "book": [
+   "V10.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

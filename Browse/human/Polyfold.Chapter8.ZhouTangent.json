@@ -1,0 +1,246 @@
+{
+ "Polyfold.EpGroupoid.Examples.JumpingRetract.not_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.95",
+   "G.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.corollary_7_6_8_of_isZhou_point": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isSLR_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.proposition_7_4_8_point": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.theorem_7_4_13_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eqOn_Φ_of_tangent": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eq_self_of_smooth_tangent": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.exists_eq_Φ_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.fix_and_tangent_of_mem_closure": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.mem_tangentU_of_fiber": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.tangentMor_eq_tΦ": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.tangentMor_isoΓ": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.tangentMor_Γ": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.tΦ_eq_self_of_eqOn": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.tΦ_eq_tΦ": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_4_11": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_4_11_lift": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_6_8_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSmoothUC_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isVSLUC_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou_of_isZhou'": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_4_6": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_10": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_22": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_8": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_4_13": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_4_24": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

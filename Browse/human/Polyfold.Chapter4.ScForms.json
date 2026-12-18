@@ -1,0 +1,263 @@
+{
+ "Polyfold.BundledMPolyfold.directedSystem_forms": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.forms": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInfty": {
+  "reading": null,
+  "book": [
+   "V4.82",
+   "G.37",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyGraded": {
+  "reading": null,
+  "book": [
+   "V4.82",
+   "G.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyOf": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyOf_formsMap": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsMap": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsMap_comp": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractScForm": {
+  "reading": null,
+  "book": [
+   "V4.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract.whitney": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.whitney": {
+  "reading": null,
+  "book": [
+   "V4.80",
+   "G.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScForm": {
+  "reading": null,
+  "book": [
+   "V4.81",
+   "G.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScForm.isRetractScForm": {
+  "reading": null,
+  "book": [
+   "V4.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartForm": {
+  "reading": null,
+  "book": [
+   "V4.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartForm_eq": {
+  "reading": null,
+  "book": [
+   "V4.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartForm_transition": {
+  "reading": null,
+  "book": [
+   "V4.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.constForm_mem_scForms": {
+  "reading": null,
+  "book": [
+   "V4.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formLower": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formLower_mem_scForms": {
+  "reading": null,
+  "book": [
+   "V4.82",
+   "G.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScForm_of_cover": {
+  "reading": null,
+  "book": [
+   "V4.81",
+   "G.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lowerFiberCLM": {
+  "reading": null,
+  "book": [
+   "V4.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.scForms": {
+  "reading": null,
+  "book": [
+   "V4.81",
+   "G.37",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.fiberPow": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.whitney": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.whitney": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.whitney_retract": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractWhitney": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractWhitneyMap": {
+  "reading": null,
+  "book": [
+   "V4.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

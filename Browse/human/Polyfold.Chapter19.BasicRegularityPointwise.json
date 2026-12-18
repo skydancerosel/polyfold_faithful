@@ -1,0 +1,113 @@
+{
+ "Polyfold.EP.full_liftFunctor": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isGenIsoInvariant_isLUC_lift": {
+  "reading": null,
+  "book": [
+   "V19.39",
+   "G.267"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isLocalScDiffeo_liftFunctor": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.full_liftOne": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isLUCAt_obj": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsLUCAt": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLUC_iff_forall_isLUCAt": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.exists_isLUC_lift_model": {
+  "reading": null,
+  "book": [
+   "V19.39",
+   "G.267"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isLUCLevel_zero_of_isLUC": {
+  "reading": null,
+  "book": [
+   "V19.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_5_9": {
+  "reading": null,
+  "book": [
+   "V19.39",
+   "G.267"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflectionBasic_proposition_19_5_9": {
+  "reading": null,
+  "book": [
+   "V19.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.z3Basic_proposition_19_5_9": {
+  "reading": null,
+  "book": [
+   "V19.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

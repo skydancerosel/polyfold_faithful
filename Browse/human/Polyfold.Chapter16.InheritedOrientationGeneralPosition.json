@@ -1,0 +1,100 @@
+{
+ "Polyfold.SBLocalization.SDiagram.isGoodPositionAt_pushMult_of_isInGeneralPosition": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "V16.80",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isInGeneralPosition_pushMult_iff_of_pullback_eq": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.pushforward_eq_of_pullback_eq": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsCanonicalInGeneralPosition": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.Correspondence.isScFredholmSectionTame": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.Correspondence.ofDiagram": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isInheritedFrom_generalPosition_iff_of_correspondence": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isInheritedFrom_of_correspondence_generalPosition": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_correspondence": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_correspondence_generalPosition": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

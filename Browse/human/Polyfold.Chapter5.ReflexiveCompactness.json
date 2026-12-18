@@ -1,0 +1,102 @@
+{
+ "Polyfold.StrongBundle.HasReflexiveLocalCompactness": {
+  "reading": null,
+  "book": [
+   "V5.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.closure_auxLe_subset": {
+  "reading": null,
+  "book": [
+   "V5.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_nhds_not_auxLe": {
+  "reading": null,
+  "book": [
+   "V5.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isClosed_setOf_auxLe": {
+  "reading": null,
+  "book": [
+   "V5.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.not_auxLe_of_not_mem_levelSet": {
+  "reading": null,
+  "book": [
+   "V5.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.hasReflexiveFibers_bundle": {
+  "reading": null,
+  "book": [
+   "V5.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.hasReflexiveLocalCompactness_bundle": {
+  "reading": null,
+  "book": [
+   "V5.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.theorem_5_2_8_witness": {
+  "reading": null,
+  "book": [
+   "V5.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_2_7": {
+  "reading": null,
+  "book": [
+   "V5.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_8": {
+  "reading": null,
+  "book": [
+   "V5.85",
+   "V5.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_8_of_continuous": {
+  "reading": null,
+  "book": [
+   "V5.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

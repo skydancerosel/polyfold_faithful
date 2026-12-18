@@ -1,0 +1,102 @@
+{
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.isStrongBundleMap_transMul_reflection": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.BarFP": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.TransFP": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.barFPEquiv": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isStrongBundleMap_transMul": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transFPBundle": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transFPPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transMul": {
+  "reading": null,
+  "book": [
+   "V17.121",
+   "G.226"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transMulBar": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transMulBar_eq": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.transT_transMul": {
+  "reading": null,
+  "book": [
+   "V17.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

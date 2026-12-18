@@ -1,0 +1,86 @@
+{
+ "Polyfold.RealKTop": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.RealKTop.isLocallyCompleteRel": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.RealKTop.not_isLocallyComplete": {
+  "reading": null,
+  "book": [
+   "V2.91",
+   "G.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.RealKTop.not_regularSpace": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCompletelyMetrizableSpace_of_isEmbedding_compl_range": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocallyCompleteRel_of_forall_isCompletelyMetrizable": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kSeq": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kTop": {
+  "reading": null,
+  "book": [
+   "V2.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_2_1_6_strict": {
+  "reading": null,
+  "book": [
+   "V2.68",
+   "V2.91",
+   "G.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

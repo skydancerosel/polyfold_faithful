@@ -1,0 +1,96 @@
+{
+ "Polyfold.EPLocalization.EPLoc.Theorem_10_3_19": {
+  "reading": null,
+  "book": [
+   "V10.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_10_3_19_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V10.66",
+   "G.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_10_3_19_of_isEffective_hypotheses": {
+  "reading": null,
+  "book": [
+   "V10.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isLR_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V10.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRCounterexample.isLR_z3EpBundle": {
+  "reading": null,
+  "book": [
+   "V10.67",
+   "G.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRCounterexample.not_naturallyEquivalent_id_inv": {
+  "reading": null,
+  "book": [
+   "V10.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRCounterexample.not_theorem_10_3_19": {
+  "reading": null,
+  "book": [
+   "V10.65",
+   "G.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRCounterexample.not_theorem_10_5_7": {
+  "reading": null,
+  "book": [
+   "V10.67",
+   "G.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRCounterexample.theorem_10_3_19_counterexample": {
+  "reading": null,
+  "book": [
+   "V10.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Theorem_10_5_7": {
+  "reading": null,
+  "book": [
+   "V10.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "Polyfold.BundledMPolyfold.formsD": {
+  "reading": null,
+  "book": [
+   "V4.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsD_formsMap": {
+  "reading": null,
+  "book": [
+   "V4.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsD_formsStep": {
+  "reading": null,
+  "book": [
+   "V4.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyD": {
+  "reading": null,
+  "book": [
+   "V4.87",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyDRange": {
+  "reading": null,
+  "book": [
+   "V4.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyDRange_le_ker": {
+  "reading": null,
+  "book": [
+   "V4.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyD_comp_formsInftyD": {
+  "reading": null,
+  "book": [
+   "V4.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyD_of": {
+  "reading": null,
+  "book": [
+   "V4.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyGradedD": {
+  "reading": null,
+  "book": [
+   "V4.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyGradedD_comp_self": {
+  "reading": null,
+  "book": [
+   "V4.86",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.scDeRham": {
+  "reading": null,
+  "book": [
+   "V4.88",
+   "G.39",
+   "G.80",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.scDeRhamMk": {
+  "reading": null,
+  "book": [
+   "V4.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.scDeRhamMk_eq_iff": {
+  "reading": null,
+  "book": [
+   "V4.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_formLower": {
+  "reading": null,
+  "book": [
+   "V4.87",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

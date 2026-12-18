@@ -1,0 +1,110 @@
+{
+ "Polyfold.SBLocalization.AtomicData.toOn": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicDataOn": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicDataOn.IsRelated": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicDataOn.Reach": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicDataOn.count": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CommData.smulFunOver": {
+  "reading": null,
+  "book": [
+   "V13.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsAtomic.isAtomicOn": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsAtomicOn": {
+  "reading": null,
+  "book": [
+   "V13.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_orbit_nbhd": {
+  "reading": null,
+  "book": [
+   "V13.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionSmulFun_of_eq_zero": {
+  "reading": null,
+  "book": [
+   "V13.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_7": {
+  "reading": null,
+  "book": [
+   "V13.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_13_5_7_book": {
+  "reading": null,
+  "book": [
+   "V13.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

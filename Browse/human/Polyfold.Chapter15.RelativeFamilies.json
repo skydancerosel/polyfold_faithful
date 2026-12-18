@@ -1,0 +1,119 @@
+{
+ "Polyfold.SBLocalization.IsParamOntoAtRel": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoAtRel.famAdd_left": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoAtRel.famAdd_right": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoAtRel.of_reducedOnto": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelGPFamily": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelGPFamily.add": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelGPFamily.mono": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelGPFamily.zero": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelGPFamily.zeroOn": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.eq_zeroMultisection_of_notMem_domSupp": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isLinearFamily_zero": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isParamOntoAtRel_zero_iff": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd_eq_left_of_notMem_domSupp": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

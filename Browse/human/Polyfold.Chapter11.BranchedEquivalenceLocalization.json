@@ -1,0 +1,399 @@
+{
+ "Polyfold.EPLocalization.Diagram.IsRefinement.isEquivalence_Φ_iff": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pullTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pullTheta_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pullTheta_eq_of_isRefinement": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pushTheta_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pushTheta_eq_of_isRefinement": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.equiv_rep_homMk": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.homMk_rep": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isEquivalence_rep_Φ": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isFunctorial_pullTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isFunctorial_pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isNDimensional_pullTheta": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isNDimensional_pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.orbitSupp_pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pullTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pullTheta_comp": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pullTheta_homMk": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pullTheta_pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pushTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pushTheta_comp": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pushTheta_homMk": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pushTheta_inv": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.pushTheta_pullTheta": {
+  "reading": null,
+  "book": [
+   "V11.16",
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.rep": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_3_five": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_3_four": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_3_one": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_3_six": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_3_three": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_3_two": {
+  "reading": null,
+  "book": [
+   "V11.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isBranchedEpSubgroupoid_pullbackTheta_reflectionCover": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isBranchedEpSubgroupoid_reflectionTheta": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isGeneralizedIso_reflectionCoverDiagram": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.localBranchingStructure_reflectionTheta": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.pullbackTheta_reflectionCover_two_points": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.pushTheta_reflectionCoverDiagram": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.pushforwardTheta_pullbackTheta_reflectionCover": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.reflectionCoverDiagram": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.reflectionCoverEP": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.reflectionEP": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.reflectionTheta": {
+  "reading": null,
+  "book": [
+   "V11.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.pushforwardTheta_projLeft_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.pushforwardTheta_projRight_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

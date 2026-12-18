@@ -1,0 +1,93 @@
+{
+ "Polyfold.MPolyfold.IsScSmoothMap.mapsTo_levelSet": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_tangentMap": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelVal_tangentProj_tangentMap": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_tangentMap": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap": {
+  "reading": null,
+  "book": [
+   "V2.22",
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_comp": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_id": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_mapsTo_fiber": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_mk": {
+  "reading": null,
+  "book": [
+   "V2.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

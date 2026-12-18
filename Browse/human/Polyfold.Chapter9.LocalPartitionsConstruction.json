@@ -1,0 +1,20 @@
+{
+ "Polyfold.EP.hasLocalPartitions": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.exists_cutoff": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

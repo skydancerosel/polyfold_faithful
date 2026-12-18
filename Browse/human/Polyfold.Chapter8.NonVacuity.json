@@ -1,0 +1,47 @@
+{
+ "Polyfold.CoveringExamples.isCoveringFunctor_id": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringExamples.isProperCovering_reflectionLift": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringExamples.theorem_8_5_3_five_as_printed": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringExamples.theorem_8_5_3_five_as_printed_nonvacuous": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringExamples.theorem_8_5_8_id": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "Polyfold.MPolyfold.SubmanifoldOrientation.stratumOrientation": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.stratumOrientation_tangent": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.incFrame_mem_boundaryFramesAt_iff": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isInwardVec_incFrame_iff": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

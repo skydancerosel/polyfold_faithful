@@ -1,0 +1,92 @@
+{
+ "Polyfold.LineOrientation.comp": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.Frame.coordChange_continuousOn": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.Frame.pretriv": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.comp": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.det": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.transport": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.transport_comp": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.transport_eq": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.transport_injective": {
+  "reading": null,
+  "book": [
+   "V6.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

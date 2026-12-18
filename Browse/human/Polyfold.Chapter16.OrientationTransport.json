@@ -1,0 +1,38 @@
+{
+ "Polyfold.SBLocalization.SDiagram.exists_orientation_of_eq": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.orientation_transport_hyp": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_diagram": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.transport_hyp": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

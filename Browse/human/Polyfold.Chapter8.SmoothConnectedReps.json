@@ -1,0 +1,173 @@
+{
+ "Polyfold.EP.isVSLUC_of_isSLUC'": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_16_all_of_isVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92",
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_17_all_of_isVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92",
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_17_of_isVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_18_unconditional": {
+  "reading": null,
+  "book": [
+   "V7.92",
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isPreconnected_liftU": {
+  "reading": null,
+  "book": [
+   "V7.83",
+   "V7.85",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.levelConnected": {
+  "reading": null,
+  "book": [
+   "V7.104",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.subset_closure_inter_levelSet": {
+  "reading": null,
+  "book": [
+   "V7.83",
+   "V7.85",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_6_8_of_imp": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_naturalRep_levelConnected": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasConnectedDenseLevelOneReps": {
+  "reading": null,
+  "book": [
+   "V7.83",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSmoothUC_of_isVSLUC'": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_4_15_of_isVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonEffectivePart_liftOne_eq_of_isClosed": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_16_of_isVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_8_1_17_one_of_isOpenMap": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_6_7_of_isLUC": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.smoothConnected": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

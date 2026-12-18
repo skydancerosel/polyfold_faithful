@@ -1,0 +1,255 @@
+{
+ "Polyfold.MPolyfold.lemma_2_7_15": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_7_12": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_7_16": {
+  "reading": null,
+  "book": [
+   "V2.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tameBoundary": {
+  "reading": null,
+  "book": [
+   "V2.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_2_7_13": {
+  "reading": null,
+  "book": [
+   "V2.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BRel.exists_common": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.BTriple.exists_shrink": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.IsBOpen": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.bTopology": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.continuous_bMap": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.eq_of_isOpen_uSet": {
+  "reading": null,
+  "book": [
+   "V2.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.eq_of_mem_uSet": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.exists_isOpen_bMap_image": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.exists_mem_uSet_tripleOf": {
+  "reading": null,
+  "book": [
+   "V2.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.exists_nbhd_faceExt_inter_subset": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isBOpen_iff": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isOpenEmbedding_phi": {
+  "reading": null,
+  "book": [
+   "V2.87",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isOpen_iff_forall_uSet": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isOpen_iff_isBOpen": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isOpen_uSet": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.isTopologicalBasis_uSet": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.lemma_2_7_15": {
+  "reading": null,
+  "book": [
+   "V2.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.metrizableSpace_preimage": {
+  "reading": null,
+  "book": [
+   "V2.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.phiHomeomorph": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.proposition_2_7_12": {
+  "reading": null,
+  "book": [
+   "V2.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.proposition_2_7_16": {
+  "reading": null,
+  "book": [
+   "V2.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.theorem_2_7_13_topology": {
+  "reading": null,
+  "book": [
+   "V2.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameBoundary.tripleOf": {
+  "reading": null,
+  "book": [
+   "V2.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

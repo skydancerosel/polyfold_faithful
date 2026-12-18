@@ -1,0 +1,147 @@
+{
+ "Polyfold.EpGroupoid.ZSetup": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.Arc": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.Arc.symm": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.Arc.trans": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.ZRel": {
+  "reading": null,
+  "book": [
+   "V14.21",
+   "V14.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.ZRel.mem_V": {
+  "reading": null,
+  "book": [
+   "V14.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.lemma_14_4_5": {
+  "reading": null,
+  "book": [
+   "V14.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.lemma_14_4_5_class": {
+  "reading": null,
+  "book": [
+   "V14.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.trivialSetup": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.zClass": {
+  "reading": null,
+  "book": [
+   "V14.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.zRel_equivalence": {
+  "reading": null,
+  "book": [
+   "V14.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.zRel_iff_unit_step": {
+  "reading": null,
+  "book": [
+   "V14.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZSetup.zRel_smul": {
+  "reading": null,
+  "book": [
+   "V14.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.Pairs": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.pairs_ofPerm": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.pairs_swap": {
+  "reading": null,
+  "book": [
+   "V14.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "Polyfold.MPolyfold.IsAgreeingOver": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsFaceCompatible": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.RelForms": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.bForms": {
+  "reading": null,
+  "book": [
+   "V4.90",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.bFormsInfty": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_mem_bForms": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formsPullback_mem_bForms": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.jStar": {
+  "reading": null,
+  "book": [
+   "V4.90",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.jStar_comp_D": {
+  "reading": null,
+  "book": [
+   "V4.90",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.le_bForms": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relD": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relDRange": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relD_comp_relD": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relDeRham": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.39",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relDeRhamEquivOfNoBoundary": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "V6.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relDeRhamMk": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relDeRhamMk_eq_iff": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

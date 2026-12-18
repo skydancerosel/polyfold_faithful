@@ -1,0 +1,122 @@
+{
+ "Polyfold.IsGoodPositionAtScGerm": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGermSc": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGermTame.isGoodPositionGermSc": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGermSc_iff": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_1_27_sc": {
+  "reading": null,
+  "book": [
+   "V3.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.forall_isGoodPositionGermSc_iff": {
+  "reading": null,
+  "book": [
+   "V3.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_26_sc": {
+  "reading": null,
+  "book": [
+   "V3.69",
+   "V3.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_10_sc": {
+  "reading": null,
+  "book": [
+   "V3.50",
+   "V3.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_11_sc": {
+  "reading": null,
+  "book": [
+   "V3.51",
+   "V3.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_one_sc": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_one_sc_of_tame": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_sc": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfF": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfF_hasCompactModuliSpace": {
+  "reading": null,
+  "book": [
+   "V18.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfF_hasReflexiveLocalCompactness": {
+  "reading": null,
+  "book": [
+   "V18.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfF_zeroSet": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfQ_hasModelMPolyfoldPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfS_admitsModelBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V18.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.isBoundaryFaceOntoFunctor_halfF": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_15_3_9_categorical_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_2_6_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_4_4_modelFree_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_6_1_modelFree_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_6_1_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.topPoint_mem_zeroSet_boundarySet": {
+  "reading": null,
+  "book": [
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

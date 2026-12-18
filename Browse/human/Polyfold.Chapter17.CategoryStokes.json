@@ -1,0 +1,250 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.IsTameOrientedVia": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.boundaryIntegralEffVia": {
+  "reading": null,
+  "book": [
+   "V17.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.boundaryIntegralVia": {
+  "reading": null,
+  "book": [
+   "V17.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.boundaryVia": {
+  "reading": null,
+  "book": [
+   "V17.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.definition_17_6_5": {
+  "reading": null,
+  "book": [
+   "V17.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.integralEffVia": {
+  "reading": null,
+  "book": [
+   "V17.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.integralVia": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.isLUC_model": {
+  "reading": null,
+  "book": [
+   "V17.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.modelPull_boundaryVia": {
+  "reading": null,
+  "book": [
+   "V17.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.ofModel": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.pull_toOriented": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_10_dim1_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V17.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_10_hyp": {
+  "reading": null,
+  "book": [
+   "V17.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_10_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V17.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_4": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_6": {
+  "reading": null,
+  "book": [
+   "V17.112",
+   "G.225"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_6_dim1": {
+  "reading": null,
+  "book": [
+   "V17.112",
+   "G.225"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_dim1_hyp": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_dim1_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_hyp": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_of_epStokes_of_family": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_8": {
+  "reading": null,
+  "book": [
+   "V17.114",
+   "G.225"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_9": {
+  "reading": null,
+  "book": [
+   "V17.115",
+   "G.225"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_9_dim1": {
+  "reading": null,
+  "book": [
+   "V17.115",
+   "G.225"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.toOriented": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

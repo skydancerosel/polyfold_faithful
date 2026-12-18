@@ -1,0 +1,91 @@
+{
+ "Polyfold.EpGroupoid.isMeasureZeroBoundary_point_iff": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lebesgueSigmaBoundary_point": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsFaceNull": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.not_isFaceNull_face": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SheetNullSets.point": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.halfLineTame": {
+  "reading": null,
+  "book": [
+   "V9.53",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.halfLine_lebesgueSigmaBoundary": {
+  "reading": null,
+  "book": [
+   "V9.53",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.halfLine_not_isMeasureZeroBoundary": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.halfLine_orbitSupp_boundary_nonempty": {
+  "reading": null,
+  "book": [
+   "V9.53",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

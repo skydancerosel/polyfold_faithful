@@ -1,0 +1,254 @@
+{
+ "Polyfold.EpGroupoid.exists_isProperMap_fullSub": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isEpSubgroupoid_of_isOpen": {
+  "reading": null,
+  "book": [
+   "V7.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isEpSubgroupoid_saturation": {
+  "reading": null,
+  "book": [
+   "V7.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isEpSubgroupoid_trivial": {
+  "reading": null,
+  "book": [
+   "V7.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_fullSub_src": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_fullSub_tgt": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothComp_fullSub": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_fullSub_inv": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_fullSub_unit": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_val_subMor": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_val_subObj": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothOn_retractInto_subMor": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothOn_retractInto_subObj": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSubMPolyfold_morOn": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSubMPolyfold_preimage_src": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSubMPolyfold_preimage_tgt": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.morOn_eq_preimage_src": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.morOn_eq_preimage_tgt": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_22": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.src_mem_of_tgt_mem_of_isSaturated": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subEpFunctor": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subEpFunctor_faithful": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subEpFunctor_full": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subEpGroupoid_comp_val": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subEpGroupoid_src_val": {
+  "reading": null,
+  "book": [
+   "V7.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subMorPolyfold": {
+  "reading": null,
+  "book": [
+   "V7.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subObjPolyfold": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

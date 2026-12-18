@@ -1,0 +1,331 @@
+{
+ "Polyfold.EPLocalization.Diagram.Equiv.liftOne": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.liftOne": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_liftOne_comp": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_liftOne_id": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.liftOne": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.orbitMap_tangentProj_tangentAny": {
+  "reading": null,
+  "book": [
+   "V16.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isGeneralizedIso_liftOneHom": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.liftOneHom": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.liftOneHom_comp": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.liftOneHom_id": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.orbitIncl_orbitMap_liftOneHom": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.orbitMap_liftOneHom_eq": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.orbitMap_tangentProj_tangentHom": {
+  "reading": null,
+  "book": [
+   "V16.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.liftOne_comp": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.liftOne_id": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.orbitIncl_orbitMap_liftOne": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.orbitMap_tangentProj_tangent": {
+  "reading": null,
+  "book": [
+   "V16.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.PolyfoldPair": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.RaisedSpace": {
+  "reading": null,
+  "book": [
+   "V16.35",
+   "G.156"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.continuous_tangentProj": {
+  "reading": null,
+  "book": [
+   "V16.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raise": {
+  "reading": null,
+  "book": [
+   "V16.35",
+   "G.156"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseHomeomorph": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseIncl": {
+  "reading": null,
+  "book": [
+   "V16.35",
+   "G.156"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseIncl_tangentProj_tangentMap": {
+  "reading": null,
+  "book": [
+   "V16.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseMap": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseMap_comp": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseMap_eq": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseN": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseStructure": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raiseStructure_equiv": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.raise_eq": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.range_raiseIncl": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentProj": {
+  "reading": null,
+  "book": [
+   "V16.36",
+   "G.156"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentProj_tangentMap": {
+  "reading": null,
+  "book": [
+   "V16.36",
+   "G.156"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.liftOne_isZhou": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.liftOne_paracompact": {
+  "reading": null,
+  "book": [
+   "V16.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

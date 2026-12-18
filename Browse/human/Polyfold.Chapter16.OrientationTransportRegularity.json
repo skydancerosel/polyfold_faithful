@@ -1,0 +1,71 @@
+{
+ "Polyfold.HalfSpaceBundle.exists_unique_transport_halfSpace_of_isLR": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.isLRGerm_of_admitsBumpFunctions_halfSEP": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V10.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_two_orbitMap_unique_of_isLR": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.exists_unique_transport_z3_of_isLR": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.isLRGerm_of_admitsBumpFunctions_z3SEP": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V10.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_of_isLR": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport_of_isLR_polyfold": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

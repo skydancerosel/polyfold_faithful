@@ -1,0 +1,110 @@
+{
+ "Polyfold.ContractionData.exists_solution_smooth": {
+  "reading": null,
+  "book": [
+   "V4.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_fibre_retraction": {
+  "reading": null,
+  "book": [
+   "V4.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_goodComplement_stratSub": {
+  "reading": null,
+  "book": [
+   "V4.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_stratSub": {
+  "reading": null,
+  "book": [
+   "V4.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isPartialQuadrant_quadAt": {
+  "reading": null,
+  "book": [
+   "V4.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.measure_image_stratCritSet": {
+  "reading": null,
+  "book": [
+   "V4.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadAt": {
+  "reading": null,
+  "book": [
+   "V4.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadC": {
+  "reading": null,
+  "book": [
+   "V4.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stratCritSet": {
+  "reading": null,
+  "book": [
+   "V4.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stratSub": {
+  "reading": null,
+  "book": [
+   "V4.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_8_22_smooth": {
+  "reading": null,
+  "book": [
+   "V4.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.zeroSetOf": {
+  "reading": null,
+  "book": [
+   "V4.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "Polyfold.SBLocalization.IndexCorr.sat_pairs": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete": {
+  "reading": null,
+  "book": [
+   "V14.39",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.Vh_subset_P": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.closure_Vh_subset": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.compatNbhd": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.compat_aux": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.exists_": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.exists_zCoherentNbhdSystem": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.hasThetaLocalEq": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.isFaceScPlus": {
+  "reading": null,
+  "book": [
+   "V14.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.isProper": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.mapsTo_Vh_P": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.mem_bdry": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.morBetween_subset_Ohat": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.proposition_14_4_10": {
+  "reading": null,
+  "book": [
+   "V14.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.proposition_14_4_14": {
+  "reading": null,
+  "book": [
+   "V14.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.proposition_14_4_6_2": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.168"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.toLimit": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.toZData": {
+  "reading": null,
+  "book": [
+   "V14.39",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.toZSections": {
+  "reading": null,
+  "book": [
+   "V14.39",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.bdryRetr": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.bdryRetr_of_mem": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.coe_bdryRetr_of_mem": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_zConcrete_of_hasP4": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_zConcrete_of_tame": {
+  "reading": null,
+  "book": [
+   "V14.39",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isoRetr": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isoRetr_val": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ofPerm_isoRetr": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.rep_isoRetr": {
+  "reading": null,
+  "book": [
+   "V14.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

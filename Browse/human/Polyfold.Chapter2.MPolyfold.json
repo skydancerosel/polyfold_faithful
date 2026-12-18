@@ -1,0 +1,336 @@
+{
+ "Polyfold.IsRelOpenInQuadrant.toMPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.selfChart": {
+  "reading": null,
+  "book": [
+   "V2.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.toMPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.12",
+   "V2.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas.Equiv": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas.Equiv.refl": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas.Equiv.symm": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas.equiv_iff": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.Compatible": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.Compatible.restrict": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.compatible_of_locally": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.compatible_self": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.isScRetract_overlap": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.overlap": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.transition": {
+  "reading": null,
+  "book": [
+   "V2.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsChart": {
+  "reading": null,
+  "book": [
+   "V2.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsChart.compatible": {
+  "reading": null,
+  "book": [
+   "V2.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsChart.restrict": {
+  "reading": null,
+  "book": [
+   "V2.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap": {
+  "reading": null,
+  "book": [
+   "V2.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap.comp": {
+  "reading": null,
+  "book": [
+   "V2.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothOn": {
+  "reading": null,
+  "book": [
+   "V2.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothOn.comp": {
+  "reading": null,
+  "book": [
+   "V2.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_isChart_mem_source": {
+  "reading": null,
+  "book": [
+   "V2.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isChart_congr": {
+  "reading": null,
+  "book": [
+   "V2.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_id": {
+  "reading": null,
+  "book": [
+   "V2.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isSubMPolyfold_univ": {
+  "reading": null,
+  "book": [
+   "V2.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelIncl": {
+  "reading": null,
+  "book": [
+   "V2.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelSet": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelSet_succ_subset": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelSet_zero": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelTopology": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_levelSet_iff": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.smoothSet": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_3_9": {
+  "reading": null,
+  "book": [
+   "V2.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

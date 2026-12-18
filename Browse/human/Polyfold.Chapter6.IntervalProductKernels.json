@@ -1,0 +1,41 @@
+{
+ "Polyfold.ChartPoint.existsUnique_ivOrFirst": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.ivOrFirst₀_apply": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPush.ivLift": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.ivLift": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

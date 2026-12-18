@@ -1,0 +1,62 @@
+{
+ "Polyfold.EP.branchedIntegralDimZero": {
+  "reading": null,
+  "book": [
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.branchedIntegralEffDimZero": {
+  "reading": null,
+  "book": [
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isolatedStructure_localMeasureEff": {
+  "reading": null,
+  "book": [
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsTameOfDimZero": {
+  "reading": null,
+  "book": [
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isolatedStructure": {
+  "reading": null,
+  "book": [
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTameInducedStructure_singleton": {
+  "reading": null,
+  "book": [
+   "V9.70",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

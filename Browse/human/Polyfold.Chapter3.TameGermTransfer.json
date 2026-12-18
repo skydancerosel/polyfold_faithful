@@ -1,0 +1,70 @@
+{
+ "Polyfold.CornerFilling.zero_not_mem_interior": {
+  "reading": null,
+  "book": [
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermInterior": {
+  "reading": null,
+  "book": [
+   "V3.110",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermInterior.isScFredholmGerm2017": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermInterior.isScFredholmGermTame": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmGermTame_of_chart_interior": {
+  "reading": null,
+  "book": [
+   "V3.103",
+   "V3.115",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmSectionTame_of_interior": {
+  "reading": null,
+  "book": [
+   "V3.103",
+   "V3.110",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.isScFredholmGermInterior_graphSection": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

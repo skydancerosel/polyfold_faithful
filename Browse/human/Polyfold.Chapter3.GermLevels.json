@@ -1,0 +1,66 @@
+{
+ "Polyfold.IsSc1GermWith.continuousOn_levelDeriv": {
+  "reading": null,
+  "book": [
+   "V3.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1GermWith.continuousOn_levelDeriv_clm": {
+  "reading": null,
+  "book": [
+   "V3.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1GermWith.exists_levelDeriv": {
+  "reading": null,
+  "book": [
+   "V3.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1GermWith.hasFDerivWithinAt_level": {
+  "reading": null,
+  "book": [
+   "V3.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm.contDiffOn_levels": {
+  "reading": null,
+  "book": [
+   "V3.4",
+   "V3.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm.shift": {
+  "reading": null,
+  "book": [
+   "V3.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.shift": {
+  "reading": null,
+  "book": [
+   "V3.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

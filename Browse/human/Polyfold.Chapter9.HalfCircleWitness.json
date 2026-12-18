@@ -1,0 +1,63 @@
+{
+ "Polyfold.HalfCircle.arcOrientation": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfCircle.arc_hloc": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfCircle.arc_isLUC": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfCircle.stokes": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfCircle.stokes_eff": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfCircle.stokes_hypotheses": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

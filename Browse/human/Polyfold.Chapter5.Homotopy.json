@@ -1,0 +1,115 @@
+{
+ "Polyfold.StrongBundle.IsGenCompactHomotopy": {
+  "reading": null,
+  "book": [
+   "V5.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGenCompactHomotopy.isCompact_solutionSet_restrict": {
+  "reading": null,
+  "book": [
+   "V5.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.chartLinCutoff": {
+  "reading": null,
+  "book": [
+   "V5.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isCompl_ker_of_ne_zero": {
+  "reading": null,
+  "book": [
+   "V5.42",
+   "V5.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_scPlusSection_linAt": {
+  "reading": null,
+  "book": [
+   "V5.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_chartLinCutoff": {
+  "reading": null,
+  "book": [
+   "V5.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_3_16_preprint": {
+  "reading": null,
+  "book": [
+   "V5.42",
+   "V5.69",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_3_17": {
+  "reading": null,
+  "book": [
+   "V5.44",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ne_zero_of_isCompl_ker": {
+  "reading": null,
+  "book": [
+   "V5.42",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.restrictSection": {
+  "reading": null,
+  "book": [
+   "V5.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_clm_sub_apply": {
+  "reading": null,
+  "book": [
+   "V5.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_smul_apply": {
+  "reading": null,
+  "book": [
+   "V5.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

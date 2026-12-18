@@ -1,0 +1,30 @@
+{
+ "Polyfold.MPolyfold.AdmitsBumpFunctions.hasScPlusSectionsThrough": {
+  "reading": null,
+  "book": [
+   "V6.1",
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.index_locally_constant_tame": {
+  "reading": null,
+  "book": [
+   "V3.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_index_locally_constant_general_tame": {
+  "reading": null,
+  "book": [
+   "V3.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

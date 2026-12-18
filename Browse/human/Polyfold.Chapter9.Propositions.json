@@ -1,0 +1,437 @@
+{
+ "Polyfold.EpGroupoid.IsDimDecomposition": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsLocallyFiniteFamily": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsNDimensional": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.DimPartsAgreeNear": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.DimPartsAgreeNear.exists_naturalRep": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.IsOfDim": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPartStructure": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPartStructure_isOfDim": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart_eq_of_isOfDim": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart_eq_zero": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPartsAgreeNear_of_isOfDim": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dim_unique": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.eq_sum_dimPart": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Proposition_9_1_11": {
+  "reading": null,
+  "book": [
+   "V9.9",
+   "G.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Proposition_9_1_12": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp.eq_add_of_thetaGraphs_eq": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp.structureβ": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp.structureγ": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp.γ₂_pos": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.SymmetricBranchingStructure.dimPart_Φ": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.SymmetricBranchingStructure.dim_smul": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.axis2": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.decompA": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.decompA_isDimDecomposition": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.decompB": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.decompB_isDimDecomposition": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_indicator_rn": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_sum_rn": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isNDimensional_sum_rn": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isNDimensional_zero": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.localBranchingStructure_indicator_rn": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.localBranchingStructure_sum_rn": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.not_proposition_9_1_11_rn": {
+  "reading": null,
+  "book": [
+   "V9.9",
+   "V11.18",
+   "G.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.paracompactSpace_orbitSupp_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark913Hyp_expNegInvGlue": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_1_3_b": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.rnPolyfold_isSubmanifoldOfDim_singleton": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.thetaGraphs": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.thetaGraphs_eq": {
+  "reading": null,
+  "book": [
+   "V9.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasDimAt.unique": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.exists_hasDimAt": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasDimAt_image_iff": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.graph2": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPolyfold_hasDimAt_range": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPolyfold_isSmoothSubmanifold_range": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPolyfold_isSubmanifoldOfDim_graph2": {
+  "reading": null,
+  "book": [
+   "V9.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

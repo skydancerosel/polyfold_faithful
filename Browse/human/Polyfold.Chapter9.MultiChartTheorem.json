@@ -1,0 +1,40 @@
+{
+ "Polyfold.EpGroupoid.FormEval.multiBranchedIntegral": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.multiBranchedIntegralEff": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.theorem_9_5_4_multi": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.theorem_9_5_5_multi": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

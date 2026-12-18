@@ -1,0 +1,67 @@
+{
+ "Polyfold.GroupoidStr.TransitionSet": {
+  "reading": null,
+  "book": [
+   "V17.5",
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.TransitionSet.comp_assoc": {
+  "reading": null,
+  "book": [
+   "V17.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.TransitionSet.equivWeakFibredProduct": {
+  "reading": null,
+  "book": [
+   "V17.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.TransitionSet.inv": {
+  "reading": null,
+  "book": [
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.TransitionSet.mul": {
+  "reading": null,
+  "book": [
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.TransitionSet.mul_eq_comp": {
+  "reading": null,
+  "book": [
+   "V17.5",
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.TransitionSet.unit": {
+  "reading": null,
+  "book": [
+   "V19.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

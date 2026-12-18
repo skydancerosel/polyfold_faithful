@@ -1,0 +1,363 @@
+{
+ "Polyfold.IsPartialQuadrant": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialQuadrant.convex": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialQuadrant.isClosed": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialQuadrant.uniqueDiffWithinAt_lvlSet": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.isScDomain": {
+  "reading": null,
+  "book": [
+   "V1.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0.comp": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0.congr": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0.continuousOn_base": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0.levelMap_mapsTo": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1.congr": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1.scDeriv_eqOn": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1.tangentMap_eqOn": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.continuousOn_deriv": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.eq_of_uniqueDiffWithinAt": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDomain": {
+  "reading": null,
+  "book": [
+   "V1.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDomain.tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.12",
+   "V1.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth": {
+  "reading": null,
+  "book": [
+   "V1.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck": {
+  "reading": null,
+  "book": [
+   "V1.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.of_le": {
+  "reading": null,
+  "book": [
+   "V1.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.of_succ": {
+  "reading": null,
+  "book": [
+   "V1.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.lvlSet": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.lvlSet_tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.tangent": {
+  "reading": null,
+  "book": [
+   "V1.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.isSc0": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isPartialQuadrant_univ": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSc0_id": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_iff": {
+  "reading": null,
+  "book": [
+   "V1.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelMap": {
+  "reading": null,
+  "book": [
+   "V1.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lvlSet_quadrant": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadrant": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadrant_convex": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadrant_isClosed": {
+  "reading": null,
+  "book": [
+   "V1.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentMap": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentMapWith": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

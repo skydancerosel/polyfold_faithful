@@ -1,0 +1,48 @@
+{
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.isAuxNormBook_reflJump": {
+  "reading": null,
+  "book": [
+   "V18.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.lemma_18_1_8_book_without_continuity": {
+  "reading": null,
+  "book": [
+   "V18.16",
+   "G.241"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_baseScale_witness": {
+  "reading": null,
+  "book": [
+   "V18.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsAuxNormBook.baseScale": {
+  "reading": null,
+  "book": [
+   "V18.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isAuxNormIn_iff_isAuxNormBook_continuous": {
+  "reading": null,
+  "book": [
+   "V18.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

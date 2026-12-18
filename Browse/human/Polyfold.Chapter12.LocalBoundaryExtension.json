@@ -1,0 +1,183 @@
+{
+ "Polyfold.IsBoundaryScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusOnFaceNear": {
+  "reading": null,
+  "book": [
+   "V5.88",
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalBundleAction": {
+  "reading": null,
+  "book": [
+   "V12.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalBundleAction.average": {
+  "reading": null,
+  "book": [
+   "V12.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalBundleAction.trivial": {
+  "reading": null,
+  "book": [
+   "V12.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryExtension": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryExtension_fst": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryExtension_mem": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryExtension_toBase_snd": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cornerKill_insert_of_coord_eq_zero": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_12_3_8": {
+  "reading": null,
+  "book": [
+   "V12.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScSmooth_faceTerm": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isBoundaryScPlusSectionOn_zero": {
+  "reading": null,
+  "book": [
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_retractBoundary_iff": {
+  "reading": null,
+  "book": [
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_strongShiftOne_sum_smul": {
+  "reading": null,
+  "book": [
+   "V12.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_12_3_7": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_12_3_7_nonvacuous": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_12_3_7_of_faces_at": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractBoundary": {
+  "reading": null,
+  "book": [
+   "V12.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sum_powerset_erase_empty_alternating": {
+  "reading": null,
+  "book": [
+   "V12.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

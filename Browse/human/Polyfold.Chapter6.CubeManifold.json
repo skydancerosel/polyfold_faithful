@@ -1,0 +1,31 @@
+{
+ "Polyfold.cubeModel": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.instIsManifoldCube": {
+  "reading": null,
+  "book": [
+   "V6.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isManifold_modelPi": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

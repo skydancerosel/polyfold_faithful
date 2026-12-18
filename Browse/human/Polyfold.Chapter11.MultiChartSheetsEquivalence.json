@@ -1,0 +1,42 @@
+{
+ "Polyfold.EpGroupoid.FormEval.ChartCover.imageCross": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.image_mem_msheets_cross": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.isMeasIn_image_cross": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.msInteg_image_cross": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

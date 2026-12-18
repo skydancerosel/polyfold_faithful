@@ -1,0 +1,74 @@
+{
+ "Polyfold.IsFilledVersion.fillerRestrict_eq_linAt": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionIn.transport": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.linAt_chart_independence": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt_chart_change": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt_eq_scDeriv": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rho_scDeriv_comp_r": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_fiber_of_vanishing": {
+  "reading": null,
+  "book": [
+   "V3.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

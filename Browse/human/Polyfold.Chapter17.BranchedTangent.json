@@ -1,0 +1,238 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.GrC": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GrHatC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsOrientationC": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrTC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangent": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangentSection": {
+  "reading": null,
+  "book": [
+   "V17.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangentSection_zero": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangent_comp_tangentModelObj": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangent_eq": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangent_nonneg": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangent_tangentUnifObj": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_5_6": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grForgetC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grHatPushC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grPushC": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isFunctorial_branchedTangent": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrientationC_zero": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelGrPush": {
+  "reading": null,
+  "book": [
+   "V17.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelGrPush_tangentValue_eq": {
+  "reading": null,
+  "book": [
+   "V17.102",
+   "G.220"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelTangentTheta": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.orTCPull": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_5_7": {
+  "reading": null,
+  "book": [
+   "V17.102",
+   "G.220"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.sectionPull": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentSectionVia": {
+  "reading": null,
+  "book": [
+   "V17.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentThetaVia": {
+  "reading": null,
+  "book": [
+   "V17.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tcMove": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

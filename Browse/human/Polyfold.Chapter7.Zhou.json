@@ -1,0 +1,662 @@
+{
+ "Polyfold.EP.IsSLR": {
+  "reading": null,
+  "book": [
+   "V7.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.IsSLUC": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lift": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.liftOne": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lift_succ": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lift_succ'": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lift_zero": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.hasLevelOneConnectedDenseReps_lift_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isSLUC_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isZhou'_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isZhou_lift_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isZhou_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.lemma_7_4_4_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.lift_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.pointEP": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.smoothRegular_lift_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasLevelOneConnectedDenseReps": {
+  "reading": null,
+  "book": [
+   "V7.85",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsLR": {
+  "reading": null,
+  "book": [
+   "V7.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsLR'": {
+  "reading": null,
+  "book": [
+   "V7.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsSmoothUC": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsZhou": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsZhou'": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eqOn_of_isClosed_liftOne": {
+  "reading": null,
+  "book": [
+   "V7.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eq_self_of_smooth_clopen": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eq_self_of_π_eq": {
+  "reading": null,
+  "book": [
+   "V7.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eventually_Φ_eq_Γ": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.exists_Φ_eq_of_π_eq": {
+  "reading": null,
+  "book": [
+   "V7.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isoΓ": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isoΓ_mem_trivialSubgroup_iff": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isoΓ_val": {
+  "reading": null,
+  "book": [
+   "V7.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasLevelOneConnectedDenseReps_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V7.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLR_iff_isLR'": {
+  "reading": null,
+  "book": [
+   "V7.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLUC_liftOne_of_isSmoothUC": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLUC_of_isLUC_liftOne": {
+  "reading": null,
+  "book": [
+   "V7.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLUC_of_isSmoothUC": {
+  "reading": null,
+  "book": [
+   "V7.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLUC_of_subsingleton_mor": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSmoothUC_of_isVSLUC": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSmoothUC_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSmoothUC_trivial": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isVSLUC_of_isSmoothUC": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isVSLUC_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isVSLUC_trivial": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou'_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou'_of_trivialSubgroup_eq_top": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou'_trivial": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou_of_trivialSubgroup_eq_top": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou_trivial": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_4_15": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_4_20": {
+  "reading": null,
+  "book": [
+   "V7.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_4_4": {
+  "reading": null,
+  "book": [
+   "V7.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_trivialSetInf_iff": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_trivialSubgroupInf_iff": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_16": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_17": {
+  "reading": null,
+  "book": [
+   "V7.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_4_2": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_7_4_3": {
+  "reading": null,
+  "book": [
+   "V7.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.trivialSetInf": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.trivialSubgroupInf": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.trivialSubgroup_le_trivialSubgroupInf": {
+  "reading": null,
+  "book": [
+   "V7.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.DenseSmooth.exists_smooth": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.DenseSmooth.subset_closure_inter": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.DenseSmoothTangent": {
+  "reading": null,
+  "book": [
+   "V7.86",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SmoothConnected": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SmoothRegular": {
+  "reading": null,
+  "book": [
+   "V7.86",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentDeterminedSmooth": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentDeterminedSmooth.eq_self": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.denseSmoothTangent_discrete_unit": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.eqOn_tangentFiber_of_mem_closure": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.smoothRegular_discrete_unit": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.smoothRegular_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V7.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_of_mem_closure_of_continuousAt": {
+  "reading": null,
+  "book": [
+   "V7.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

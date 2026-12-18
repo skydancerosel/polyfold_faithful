@@ -1,0 +1,113 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.IsContinuousFunctionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsInGeneralPositionIn": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsTransversalIn": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.controlsCompactness_model": {
+  "reading": null,
+  "book": [
+   "V18.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_push_of_model": {
+  "reading": null,
+  "book": [
+   "V18.51",
+   "G.249"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.perturbation_manifoldType": {
+  "reading": null,
+  "book": [
+   "V18.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.perturbation_orbifoldType": {
+  "reading": null,
+  "book": [
+   "V18.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1": {
+  "reading": null,
+  "book": [
+   "V18.51",
+   "G.253"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_existence": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_in_particular": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_oriented": {
+  "reading": null,
+  "book": [
+   "V18.52",
+   "G.253"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_structurable": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "Polyfold.UntamedCorner.isConjugateToBasicGerm_g": {
+  "reading": null,
+  "book": [
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isFilling2021_g": {
+  "reading": null,
+  "book": [
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isGoodPositionAtGerm_g": {
+  "reading": null,
+  "book": [
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isStrongBundleRetraction_R": {
+  "reading": null,
+  "book": [
+   "V3.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.not_isTame_baseRetr": {
+  "reading": null,
+  "book": [
+   "V3.129",
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.solutionSet_eq": {
+  "reading": null,
+  "book": [
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.theorem_3_6_8_untamed_local": {
+  "reading": null,
+  "book": [
+   "V3.130",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

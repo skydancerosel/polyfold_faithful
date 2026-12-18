@@ -1,0 +1,47 @@
+{
+ "Polyfold.MPolyfold.HasDimAt": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasDimAt.finrank_eq": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSubmanifoldOfDim": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.finrank_tangentSpace_chart_change": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasDimAt_inter_isOpen_iff": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

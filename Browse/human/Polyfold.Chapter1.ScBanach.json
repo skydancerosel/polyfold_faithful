@@ -1,0 +1,381 @@
+{
+ "Polyfold.IsScOperator": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScOperator.toScOperator": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.closedComplemented": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.symm": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSubspace": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.const": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.constScale_smoothLvl": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.denseRange_incl": {
+  "reading": null,
+  "book": [
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.denseRange_inclK": {
+  "reading": null,
+  "book": [
+   "V1.1",
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.isClosed_levelSub": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.levelSub": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.ofSubspace": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.ofSubspaceScale": {
+  "reading": null,
+  "book": [
+   "V1.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.prod": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.prod_smoothLvl": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.proposition_1_1_7": {
+  "reading": null,
+  "book": [
+   "V1.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.proposition_1_1_7_iff": {
+  "reading": null,
+  "book": [
+   "V1.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.proposition_1_1_8": {
+  "reading": null,
+  "book": [
+   "V1.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.quotient": {
+  "reading": null,
+  "book": [
+   "V1.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.quotientMap": {
+  "reading": null,
+  "book": [
+   "V1.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.quotientScale": {
+  "reading": null,
+  "book": [
+   "V1.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shift": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shiftIncl": {
+  "reading": null,
+  "book": [
+   "V1.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shiftK": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shift_smoothLvl": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScIso": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScIso.symm": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScIso.trans": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.comp": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.ext_base": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.isScOperator": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.mapsTo_smoothLvl": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPlus": {
+  "reading": null,
+  "book": [
+   "V1.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPlus.isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V1.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPlus.toScOperator": {
+  "reading": null,
+  "book": [
+   "V1.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScScale": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScScale.smooth": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScScale.smoothLvl": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScScale.toBase": {
+  "reading": null,
+  "book": [
+   "V1.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

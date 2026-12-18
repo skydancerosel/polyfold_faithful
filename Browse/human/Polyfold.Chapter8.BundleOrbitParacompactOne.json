@@ -1,0 +1,104 @@
+{
+ "Polyfold.EpStrongBundle.OrbitSpaceOne": {
+  "reading": null,
+  "book": [
+   "V8.47",
+   "G.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.continuous_bundleOneSmul": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isClosedEmbedding_zeroOrbitMapOne": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isOpenEmbedding_bundleOneOrbitQuotientMap": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isOpenMap_πOne": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.metrizableSpace_orbitSpaceOne": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_8_4_1": {
+  "reading": null,
+  "book": [
+   "V8.47",
+   "G.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_8_4_1_one_iff_three": {
+  "reading": null,
+  "book": [
+   "V8.47",
+   "G.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_8_4_1_one_imp_three": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_8_4_1_three_imp_one": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.πOne_eq_πOne_iff": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "Polyfold.CompactnessCondition371": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.DerivCondition371": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.compactnessCondition_conj": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.derivCondition_conj": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.derivOpAt": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_targetSplitting371": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_7_1_general": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

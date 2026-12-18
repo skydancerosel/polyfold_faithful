@@ -1,0 +1,129 @@
+{
+ "Polyfold.EP.pointIntegralEff_eq_of_cobordism_all": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.pointIntegral_eq_of_cobordism_all": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.PointSuborbifold.count_eq_of_hasCobordism_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_index_zero_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_index_zero_oriented_all": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_index_zero_wellDefined_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasOrientedCobordism_of_isCanonical_all": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IndexZeroInput_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.hasOrientedCobordism_of_indexZeroInput_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_canonical_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_exists_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_inherited_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_canonical_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_wellDefined_all": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "Polyfold.MPolyfold.isHNull_iff_isMeasureZero_cornerChartedSpace": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_iff_isMeasureZero_sheet": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "V9.43",
+   "V9.50",
+   "G.105",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_iff_subPolyfold": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hNull_iff_volume_euclidean": {
+  "reading": null,
+  "book": [
+   "V9.43",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

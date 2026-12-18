@@ -1,0 +1,74 @@
+{
+ "Polyfold.IsOrientableSectionLoc": {
+  "reading": null,
+  "book": [
+   "V6.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSectionOrientationLoc": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSectionOrientationLoc.exists_two": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isSectionOrientationLoc_iff": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOrientableSectionLoc_iff": {
+  "reading": null,
+  "book": [
+   "V6.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientationLoc_iff": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientationLoc_iff_forall_dom_isSectionOrientation": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_13_loc": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

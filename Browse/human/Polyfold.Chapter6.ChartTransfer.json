@@ -1,0 +1,318 @@
+{
+ "Polyfold.ChartPoint.IsScPlusOp.conj": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.baseDeriv": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.baseDeriv_self": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.baseDeriv_trans": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.fiberMap": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.fiberMap_self": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.fiberMap_trans": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.isScOperator_baseDeriv": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.isScOperator_fiberMap": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.mem_linSet_transfer_iff": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orTransfer": {
+  "reading": null,
+  "book": [
+   "V6.53",
+   "G.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orTransfer_apply": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orTransfer_self": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orTransfer_trans": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.scDeriv_principal_baseDeriv": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.transferK": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.transferT": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.transferT_self_apply": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.transferT_trans_apply": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodLeftProj.conj": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.conj": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.conj_apply": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.conj_congr": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.conj_refl": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.conj_trans": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjCokerEquiv": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjDet": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjDet_congr": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjDet_refl": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjDet_trans": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjDet_wedge_tmul": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjKerEquiv": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coord_conjDet_coordInv": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.gammaProj_conjDet": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_conj": {
+  "reading": null,
+  "book": [
+   "V6.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "Polyfold.EpGroupoid.NatNbhd.Le": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatNbhd.exists_le_of_finite": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructure.toOn": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.P_s": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.add": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.apply_fib": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.card_pos": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.pi": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.rep_of_apply_fib": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.restrict": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.s_eq_fiberZero": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.smul": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.smulFun": {
+  "reading": null,
+  "book": [
+   "V13.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.smulSection": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.smulSection_apply": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.sumSection": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.sumSection_apply": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_symmetricStructureOn": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_comp": {
+  "reading": null,
+  "book": [
+   "V13.46",
+   "V13.52",
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_sectionSmul": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_sectionSum": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_unit": {
+  "reading": null,
+  "book": [
+   "V13.46",
+   "V13.52",
+   "V13.55",
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

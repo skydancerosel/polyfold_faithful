@@ -1,0 +1,38 @@
+{
+ "Polyfold.ChartPoint.baseDeriv_prodPt": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.fiberMap_prodPt": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orTransfer_prodPt_prodOrFirst": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conjDet_prod_extDetFirst": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

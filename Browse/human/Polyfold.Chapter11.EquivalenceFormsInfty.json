@@ -1,0 +1,85 @@
+{
+ "Polyfold.EP.epFormsInftyD_comp_epFormsInftyPush": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyPullback_comp_epFormsInftyPush": {
+  "reading": null,
+  "book": [
+   "V11.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyPush": {
+  "reading": null,
+  "book": [
+   "V11.10",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyPush_comp_epFormsInftyPullback": {
+  "reading": null,
+  "book": [
+   "V11.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyPush_eq_of_comp_eq_id": {
+  "reading": null,
+  "book": [
+   "V11.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lemma_11_2_4_two": {
+  "reading": null,
+  "book": [
+   "V11.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lemma_11_2_5_push": {
+  "reading": null,
+  "book": [
+   "V11.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lemma_11_2_6": {
+  "reading": null,
+  "book": [
+   "V11.11",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lemma_11_2_6_push": {
+  "reading": null,
+  "book": [
+   "V11.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

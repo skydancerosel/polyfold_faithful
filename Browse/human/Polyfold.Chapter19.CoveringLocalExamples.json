@@ -1,0 +1,74 @@
+{
+ "Polyfold.GroupoidalCategory.divModel": {
+  "reading": null,
+  "book": [
+   "V19.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_continuous_tgtHat_twistBasic": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_isCompatible_twistBasic": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_remark_19_7_19_divides": {
+  "reading": null,
+  "book": [
+   "V19.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.proposition_19_7_15_two_without_compatible": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.theorem_19_7_25_absBasic": {
+  "reading": null,
+  "book": [
+   "V19.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.twistBasic": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.twistCU": {
+  "reading": null,
+  "book": [
+   "V19.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

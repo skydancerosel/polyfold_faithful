@@ -1,0 +1,223 @@
+{
+ "Polyfold.EpGroupoid.LocalBranchingStructure.IsTopSlice": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart_topDim_eq_of_hasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart_topDim_eq_sum_slices": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPartsAgreeNear_of_hasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isSubMPolyfold_tangentSubmanifold": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_6_4_of_hasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.proposition_9_6_5": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.sum_class_eq_of_hasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.sum_class_eq_sum_of_isTopSlice": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Remark913Hyp.exists_mixed_rn_two": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums_of_hasGraphChartAt_of_hasLocallyConstantDimAt": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums_rn": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_tangentTheta_rn": {
+  "reading": null,
+  "book": [
+   "V9.23",
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_12_of_hasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_12_rn": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasLocallyConstantDimAt": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TopMultiplicityAt": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_generic_slice": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_slice_of_isGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasGraphChartAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasLocallyConstantDimAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.topMultiplicityAt_of_hasGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.topMultiplicity_rn": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "Polyfold.SBLocalization.CompatibleFaceData.theorem_14_6_3_extension": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.theorem_14_6_3_extension_charged": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.assemblyHyp_holds": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "V14.46",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.sizeControl": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "V16.71",
+   "G.171",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_charged": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_charged_statement": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_extension_statement_holds": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_iff": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

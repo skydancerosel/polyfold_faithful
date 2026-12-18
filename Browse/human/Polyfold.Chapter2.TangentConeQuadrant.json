@@ -1,0 +1,75 @@
+{
+ "Polyfold.MPolyfold.definition_2_5_8_degIndex": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_partialConeFiberModel_eq_finrank": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isPartialQuadrant_partialConeFiberModel": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_partialConeFiberModel_iff": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_reducedTangentFiber_iff_lineality": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.partialConeFiberModel": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_zero_eq_finrank_quotient": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_minimalSubspaceWith_iff_lineality": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

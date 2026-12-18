@@ -1,0 +1,113 @@
+{
+ "Polyfold.EpGroupoid.HasOrientedRepAt": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOrientation_of_hasOrientedRepAt": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.branchedTangentSection_eq_unif": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasOrientedRepAt_model_of_unif": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasOrientedRepAt_unif_of_model": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrientationC_of_unif": {
+  "reading": null,
+  "book": [
+   "V17.105",
+   "G.221"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrientation_model_of_unif": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrientation_unif_of_isOrientationC": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remark_17_5_9_hyp": {
+  "reading": null,
+  "book": [
+   "V17.105",
+   "G.221"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unifOrPull": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unifSectionPull": {
+  "reading": null,
+  "book": [
+   "V17.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unif_of_isOrientationC": {
+  "reading": null,
+  "book": [
+   "V17.105",
+   "G.221"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

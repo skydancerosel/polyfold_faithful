@@ -1,0 +1,98 @@
+{
+ "Polyfold.EP.Lreg": {
+  "reading": null,
+  "book": [
+   "V10.74",
+   "G.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.Lreg.point": {
+  "reading": null,
+  "book": [
+   "V10.74",
+   "G.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.fullyFaithful_ι_lreg": {
+  "reading": null,
+  "book": [
+   "V10.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isClosedUnderIsomorphisms_lreg": {
+  "reading": null,
+  "book": [
+   "V10.74",
+   "G.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lreg": {
+  "reading": null,
+  "book": [
+   "V10.74",
+   "G.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lreg_iff_of_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V10.74",
+   "G.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.lreg_pointEP": {
+  "reading": null,
+  "book": [
+   "V10.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isClosedUnderIsomorphisms_lreg": {
+  "reading": null,
+  "book": [
+   "V10.74",
+   "G.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.lreg": {
+  "reading": null,
+  "book": [
+   "V10.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.lreg_A_of_lreg": {
+  "reading": null,
+  "book": [
+   "V10.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

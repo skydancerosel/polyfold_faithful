@@ -1,0 +1,57 @@
+{
+ "Polyfold.GCT.LocalUniformizer.TransportData": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.TransportData.mor_eq": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.reflectionTransport_σ_ne": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.Functorial": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.remark_17_1_7": {
+  "reading": null,
+  "book": [
+   "V17.7",
+   "G.197"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.reflectionFunctorial": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

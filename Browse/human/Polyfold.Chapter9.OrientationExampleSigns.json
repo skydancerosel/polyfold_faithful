@@ -1,0 +1,49 @@
+{
+ "Polyfold.example_9_3_5_six": {
+  "reading": null,
+  "book": [
+   "V9.33",
+   "G.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ncard_signOrientations": {
+  "reading": null,
+  "book": [
+   "V9.33",
+   "G.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientedLift1_const_eq_orientedLift2_const": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientedLift1_eq_orientedLift2_iff": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientedLift2_injective": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

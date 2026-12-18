@@ -1,0 +1,29 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasReflexiveFibersIn.hasReflexivePieces": {
+  "reading": null,
+  "book": [
+   "V18.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.hasReflexivePieces_iff": {
+  "reading": null,
+  "book": [
+   "V18.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isReflexiveAuxNormDirect_iff_of_hasReflexiveFibers": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

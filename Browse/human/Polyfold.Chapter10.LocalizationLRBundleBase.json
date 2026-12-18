@@ -1,0 +1,82 @@
+{
+ "Polyfold.EpStrongBundle.IsLRLocal": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V10.67",
+   "V10.72",
+   "V16.37",
+   "G.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsLRLocal.isLR": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V10.67",
+   "V16.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isLRLocal_trivial": {
+  "reading": null,
+  "book": [
+   "V8.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRBundleBaseExamples.not_theorem_10_5_7_of_isLRLocal": {
+  "reading": null,
+  "book": [
+   "V10.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalizationLRBundleBaseExamples.theorem_10_5_7_of_isEffective_of_isLRLocal_hypotheses": {
+  "reading": null,
+  "book": [
+   "V10.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_10_5_7_of_isEffective_of_isLRLocal": {
+  "reading": null,
+  "book": [
+   "V10.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_10_5_7_of_isEffective_of_isLRLocal'": {
+  "reading": null,
+  "book": [
+   "V10.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.exists_family_of_isLRLocal": {
+  "reading": null,
+  "book": [
+   "V10.67",
+   "V10.73",
+   "G.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

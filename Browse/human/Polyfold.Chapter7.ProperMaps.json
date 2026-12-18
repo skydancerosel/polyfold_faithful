@@ -1,0 +1,83 @@
+{
+ "Polyfold.MPolyfold.isProperMap_domRestrict_iff": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isProperMap_domRestrict_iff_isCompact_preimage": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isProperMap_domRestrict_iff_of_isClosed": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_tendsto_subseq_of_isProperMap": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finite_setOf_of_isProperMap_domRestrict": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_image_preimage_of_isProperMap_domRestrict": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_of_isProperMap_domRestrict": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isProperMap_domRestrict_closure_mono": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isProperMap_iff_exists_tendsto_subseq": {
+  "reading": null,
+  "book": [
+   "V7.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

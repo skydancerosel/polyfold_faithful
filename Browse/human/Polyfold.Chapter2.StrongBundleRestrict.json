@@ -1,0 +1,83 @@
+{
+ "Polyfold.IsStrongBundleRetraction.restrict": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas.Equiv.trans": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MAtlas.equivalence": {
+  "reading": null,
+  "book": [
+   "V2.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleAtlas.Equiv.trans": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleAtlas.equiv_iff": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleAtlas.equivalence": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible.restrict": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.compatible_of_locally": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.restrict": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

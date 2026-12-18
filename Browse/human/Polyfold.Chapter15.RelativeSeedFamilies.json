@@ -1,0 +1,30 @@
+{
+ "Polyfold.SBLocalization.HasLocalParamSeedsRel": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoVecRel": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_relGPFamily_of_seeds": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "Polyfold.PullbackChartData.ofProdChart": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScPlusSection_prodChart": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3_four_interval": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3_three_interval": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

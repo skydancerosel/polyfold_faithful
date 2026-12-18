@@ -1,0 +1,112 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.emptyConstruction": {
+  "reading": null,
+  "book": [
+   "V17.6",
+   "G.196"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_hasCoveringUniformizers_empty": {
+  "reading": null,
+  "book": [
+   "V17.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_hasUniformizers_empty": {
+  "reading": null,
+  "book": [
+   "V17.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_lemma_17_1_9": {
+  "reading": null,
+  "book": [
+   "V17.9",
+   "G.259"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflectionConstruction": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflectionConstruction_isTame": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_hasPropernessProperty": {
+  "reading": null,
+  "book": [
+   "V17.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_hatSheet_ne": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_lemma_17_1_9": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.twistConstruction": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3Construction": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3_not_continuous_hat": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

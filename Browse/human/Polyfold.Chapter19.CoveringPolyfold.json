@@ -1,0 +1,218 @@
+{
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.basePolyfold": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.definition_19_7_27": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.fibPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.fibSet": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.fibredMorP": {
+  "reading": null,
+  "book": [
+   "V19.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.gammaFib": {
+  "reading": null,
+  "book": [
+   "V19.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.gammaHat": {
+  "reading": null,
+  "book": [
+   "V19.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.hatPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isLocalScDiffeo_pB": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isScDiffeoOn_id_of_isLocalScDiffeo_pB": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isScDiffeoOn_toFibSet": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isSubMPolyfold_fibSet": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isTame_basePolyfold": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isTame_hatPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.ofProperCoveringUniformizer": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.proposition_19_7_26": {
+  "reading": null,
+  "book": [
+   "V19.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_28_one_hyp": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_28_three_hyp": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_28_two_hyp": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_hyp": {
+  "reading": null,
+  "book": [
+   "V19.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.toProperCoveringConstruction": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.toProperCoveringUniformizer": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.toProperPolyfoldCoveringFunctor": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.toProperPolyfoldCoveringStructure": {
+  "reading": null,
+  "book": [
+   "V19.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

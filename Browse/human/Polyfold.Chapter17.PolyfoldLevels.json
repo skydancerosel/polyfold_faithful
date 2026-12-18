@@ -1,0 +1,219 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.HasRegularity": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.HasRegularity.mono": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.HasRegularity.of_isomorphic": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.boundary": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.boundarySet": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_1_30": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndex": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndex_eq": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndex_eq_of_iso": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndex_polyfoldClass": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasRegularity_iff": {
+  "reading": null,
+  "book": [
+   "V17.32",
+   "G.204"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasRegularity_modelFunctor_obj": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasRegularity_zero": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSaturated_boundarySet": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSaturated_regSet": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.maxRegularity": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.maxRegularity_eq": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regIncl": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regSet": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regSetInf": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regSet_antitone": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regSet_zero": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regSub": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.regularity_eq_of_mem": {
+  "reading": null,
+  "book": [
+   "V17.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

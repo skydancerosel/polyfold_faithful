@@ -1,0 +1,137 @@
+{
+ "Polyfold.EpGroupoid.NaturalRepFinite.eq_of_mem_U": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite.eq_of_mem_sheet": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite.exists_sheet_of_mem_morOn": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite.srcInv_unit": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite.unit_mem_morOn": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite.unit_mem_sheet": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.eq_of_isPreconnected": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitRep": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitRep.arc_transport": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitRep.mem_o_of_mem_W": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitRep.sections_eq": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitRep.sheet_subset_M": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitRep.tau_eq": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZLimitSetting": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZSections.CompatNbhd": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.isLocalStrongBundleIso_tgtGmap": {
+  "reading": null,
+  "book": [
+   "V19.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopEB": {
+  "reading": null,
+  "book": [
+   "V19.97",
+   "G.273"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.natTopEB": {
+  "reading": null,
+  "book": [
+   "V19.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.NatOpenEA": {
+  "reading": null,
+  "book": [
+   "V19.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.continuous_orbitProjA": {
+  "reading": null,
+  "book": [
+   "V19.109",
+   "G.275"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.isProperSquare_pbarSq": {
+  "reading": null,
+  "book": [
+   "V19.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.lemma_19_8_21_hyp": {
+  "reading": null,
+  "book": [
+   "V19.109",
+   "G.273",
+   "G.275"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.metrizableSpace_natTopEA": {
+  "reading": null,
+  "book": [
+   "V19.109",
+   "G.275"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.natTopEA": {
+  "reading": null,
+  "book": [
+   "V19.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.SquareUniformizerConstruction.theorem_19_8_22_topology_hyp": {
+  "reading": null,
+  "book": [
+   "V19.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isProperStrongBundleCoveringSquare_of_sheets": {
+  "reading": null,
+  "book": [
+   "V19.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

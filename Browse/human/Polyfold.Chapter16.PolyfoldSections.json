@@ -1,0 +1,173 @@
+{
+ "Polyfold.StrongPolyfoldBundle.ScPlusSection": {
+  "reading": null,
+  "book": [
+   "V16.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection": {
+  "reading": null,
+  "book": [
+   "V16.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.IsScPlus": {
+  "reading": null,
+  "book": [
+   "V16.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.continuous_toFun": {
+  "reading": null,
+  "book": [
+   "V16.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.ext_toFun": {
+  "reading": null,
+  "book": [
+   "V16.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.isScPlus_iff": {
+  "reading": null,
+  "book": [
+   "V16.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.p_toFun": {
+  "reading": null,
+  "book": [
+   "V16.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.toFun": {
+  "reading": null,
+  "book": [
+   "V16.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.Rel": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.Rel.refl": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.Rel.symm": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.Rel.trans": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.pushforward_eq_of_Γ": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.rel_iff": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.rel_of_f_eq": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.SectionRep.setoid": {
+  "reading": null,
+  "book": [
+   "V16.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.equiv_iff_exists_Γ": {
+  "reading": null,
+  "book": [
+   "V16.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.Γ_base": {
+  "reading": null,
+  "book": [
+   "V16.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

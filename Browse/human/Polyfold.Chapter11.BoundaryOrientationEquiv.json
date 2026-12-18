@@ -1,0 +1,105 @@
+{
+ "Polyfold.EPLocalization.Diagram.pullSection_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.pushSection_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_9_pull_boundaryOp": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_9_pull_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_9_push_boundaryOp": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_9_push_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isReducedBoundaryTransfer_tangentMor": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.theorem_11_3_9_push_boundaryOp_example935": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.CarriesTameTangents": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsReducedBoundaryTransfer.isBoundaryTransfer": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.carriesTameTangents_id": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

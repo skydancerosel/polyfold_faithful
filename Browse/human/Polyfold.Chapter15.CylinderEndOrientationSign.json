@@ -1,0 +1,56 @@
+{
+ "Polyfold.SBLocalization.CylinderKernelFrameConvention": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.HasTimeFirstFrames": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.areMatchedAt_one": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.areMatchedAt_zero": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryOrient_tangent_eq_faceOrient_of_end_one": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryOrient_tangent_ne_faceOrient_of_end_zero": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

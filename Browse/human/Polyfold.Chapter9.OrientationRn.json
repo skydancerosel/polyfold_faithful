@@ -1,0 +1,149 @@
+{
+ "Polyfold.ContinuousOn.frameDet": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOrientation_sum_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V9.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_3_4_of_hasGraphBallAt": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_3_4_rn": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasContinuousLevelOneOn": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasGraphBallAt": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGraphBallAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.exists_isOpen_tangent_eq_iff": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasOrientedGoodPointsAt_of_hasGraphBallAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_rn": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_goodSet_exampleT1_ne_exampleT2": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasContinuousLevelOneOn_rn": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasGraphBallAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasOrientedGoodPointsAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_9_3_4_mixed_dim_rn": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientation_eq_iff_frameDet": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

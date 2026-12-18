@@ -1,0 +1,62 @@
+{
+ "Polyfold.EP.theorem_9_5_15_dim1": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_16_dim1": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.exists_boundarySheet_subsingleton": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hcovEff_dim1_of_loc": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hcov_dim1_of_loc": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_isOpen_boundaryStratum_subsingleton": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

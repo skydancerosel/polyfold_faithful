@@ -1,0 +1,524 @@
+{
+ "Polyfold.EpFunctor.FiberCat": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsFullyFaithfulOpenEmbedding": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.comp_Ψ": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.geometricLift": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.isFullyFaithfulOpenEmbedding_Φ": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.isFullyFaithfulOpenEmbedding_Ψ": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.range_Φ_mor": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.range_Φ_obj": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.range_Ψ_mor": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.range_Ψ_obj": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.Φ": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.Ψ": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.covering_restrict": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.fiberIsotropy": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.fintypeFiberCat": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.nonempty_fiberCat": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.restrictFiber": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_8_5_8": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.Ux": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.YMor": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.YObj": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.fibredInv": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isLocalScDiffeo_ySrc": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isLocalScDiffeo_yTgt": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isProperMap_yTgt": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isScDiffeoOn_τy": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isScDiffeoOn_φ": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isScSmoothCompSheet_y": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isScSmoothMap_fibredInv": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.isScSmoothMap_smul": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.smul_def": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.smul_def'": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.sourceStr": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.yMorPolyfold": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.yObjPolyfold": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.τ_equivariant": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.τy": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.τy_φ": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.φ": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.φ_comp": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.φ_id": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift.φ_inv_φ": {
+  "reading": null,
+  "book": [
+   "V8.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.FullOb": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsCoveringFunctor.existsUnique_lift": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsCoveringFunctor.lift": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfoldCat.ofOpen": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScDiffeo.ofOpen": {
+  "reading": null,
+  "book": [
+   "V8.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor_evenlyCovered": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor_finite_fiber": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor_isLocalScDiffeo": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor_isScDiffeo_fibredMap": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor_surjective": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftFunctor_surjective_iff": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftSource": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.geometricLiftTarget": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCoveringFunctor_of_isEmpty": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_8_5_7": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

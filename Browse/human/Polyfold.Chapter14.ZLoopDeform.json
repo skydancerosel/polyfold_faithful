@@ -1,0 +1,93 @@
+{
+ "Polyfold.EpGroupoid.Sheet.eventually_srcInv_eq_unit": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Sheet.tendsto_srcInv": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData": {
+  "reading": null,
+  "book": [
+   "V14.25",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData.Arc.eventually_srcInv": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData.eventually_zClass_subset": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData.proposition_14_4_6_1": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData.proposition_14_4_6_1_open": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData.trivial": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ZData.trivial_zRel": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tendsto_comp_of_eventually": {
+  "reading": null,
+  "book": [
+   "V14.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

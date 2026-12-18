@@ -1,0 +1,88 @@
+{
+ "Polyfold.SBLocalization.BoundarySymmetricStructure.mem_suppAt_iff": {
+  "reading": null,
+  "book": [
+   "V15.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsBoundaryScPlusMultisection.suppAt_subset_oneSet": {
+  "reading": null,
+  "book": [
+   "V15.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryDomSupp_subset_boundary": {
+  "reading": null,
+  "book": [
+   "V15.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_nhds_pointwiseNorm_lt": {
+  "reading": null,
+  "book": [
+   "V15.41",
+   "G.177"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSaturated_boundaryDomSupp_of_isBoundaryScPlusMultisection": {
+  "reading": null,
+  "book": [
+   "V15.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_15_3_9_cutoff_hyp": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "V15.41",
+   "G.177"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.normW_image_suppAt_subset": {
+  "reading": null,
+  "book": [
+   "V15.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_tgt_of_boundary": {
+  "reading": null,
+  "book": [
+   "V15.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_9_of_extension": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "V15.41",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

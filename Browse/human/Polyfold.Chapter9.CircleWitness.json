@@ -1,0 +1,39 @@
+{
+ "Polyfold.EpGroupoid.circle_theorem_9_5_4": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.circle_witness": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.circleOrientation": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPolyfold_isSubmanifoldOfDim_unitCircle2": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "Polyfold.ChartPoint.stabPhi": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.stabPhi_finAppend": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.stabT": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.stabT_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.comp": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.cont_orRay_path": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.orRay": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_append": {
+  "reading": null,
+  "book": [
+   "V6.45",
+   "V6.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_comp": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_congr": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_eq_orRay": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_square": {
+  "reading": null,
+  "book": [
+   "V6.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_trans": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.chartPt": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_stabCoprod": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabSign_inv": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toPerm_stabSign_symm": {
+  "reading": null,
+  "book": [
+   "V6.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

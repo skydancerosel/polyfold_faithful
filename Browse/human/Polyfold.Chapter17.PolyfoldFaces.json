@@ -1,0 +1,103 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.IsFaceStructuredVia": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsFaceVia": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndexVia": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndexVia_eq": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndexVia_π": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isFaceStructuredVia_iff": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isFaceVia_iff_isFaceIn": {
+  "reading": null,
+  "book": [
+   "V17.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isFaceVia_iff_isOrbitFace": {
+  "reading": null,
+  "book": [
+   "V17.64",
+   "G.212"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_3_8": {
+  "reading": null,
+  "book": [
+   "V17.65",
+   "G.212"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.quadrantConstruction": {
+  "reading": null,
+  "book": [
+   "V17.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.quadrant_proposition_17_3_8": {
+  "reading": null,
+  "book": [
+   "V17.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

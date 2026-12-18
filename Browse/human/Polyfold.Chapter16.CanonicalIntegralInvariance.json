@@ -1,0 +1,110 @@
+{
+ "Polyfold.SBLocalization.cylinderOrientationStatement_of_isCanonical": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.CanonicalInput": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.isSectionOrientation": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.cylinderInput_canonical": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.indexZeroInput_of_canonicalInput": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_canonical": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_canonical_of_forall": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_canonical_input": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_inherited": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_canonical_input": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_inherited": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.hasReflexiveFibers_of": {
+  "reading": null,
+  "book": [
+   "V16.79",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.exists_reflexive_chart": {
+  "reading": null,
+  "book": [
+   "V16.79",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.hasReflexiveFibers_of_isStrongBundleIsoOn": {
+  "reading": null,
+  "book": [
+   "V16.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

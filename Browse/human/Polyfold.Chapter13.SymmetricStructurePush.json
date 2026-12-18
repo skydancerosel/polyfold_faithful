@@ -1,0 +1,137 @@
+{
+ "Polyfold.SBLocalization.IsPushNbhd": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsPushNbhd.Qinv_Φ": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsPushNbhd.isScPlusSectionOn_pushSec": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsPushNbhd.pushSec_eq": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsPushNbhd.Γ_comp_ψ": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsPushNbhd.Φ_eq": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.fibAct_fibAct_inv": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.fibAct_inv_fibAct": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PushChart.π_fibAct": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.conjEquiv": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_isPushNbhd": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushChart": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushSec": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pushStructure": {
+  "reading": null,
+  "book": [
+   "V13.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

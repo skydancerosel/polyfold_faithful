@@ -1,0 +1,119 @@
+{
+ "Polyfold.FourTermExact": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.Choice": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.Choice.exists_smul_source_value": {
+  "reading": null,
+  "book": [
+   "V6.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.Choice.value": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.Choice.wedgeC": {
+  "reading": null,
+  "book": [
+   "V6.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.canonicalChoice": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.lemma_6_3_3": {
+  "reading": null,
+  "book": [
+   "V6.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.phi": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.phiEquiv": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.phi_ne_zero": {
+  "reading": null,
+  "book": [
+   "V6.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.proposition_6_3_5": {
+  "reading": null,
+  "book": [
+   "V6.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FourTermExact.psi": {
+  "reading": null,
+  "book": [
+   "V6.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.contractDual": {
+  "reading": null,
+  "book": [
+   "V6.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

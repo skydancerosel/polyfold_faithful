@@ -1,0 +1,65 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.exists_sheet_transFaceSet": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.faceTrEquiv": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.lemma_17_4_13_subMPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.degIndex_tr": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_4_13_literal": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_4_13_literal_quadrant": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.not_isTameSubMPolyfold_of_mem_closure": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

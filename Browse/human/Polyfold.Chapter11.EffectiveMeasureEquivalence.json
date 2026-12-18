@@ -1,0 +1,82 @@
+{
+ "Polyfold.EpFunctor.TransportChart.card_effIsotropy_eq": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.hcovL_pull": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.hcovL_push": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.integralEff_pull_equiv": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.integralEff_push_equiv": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.measure_pull_core_eff": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_2_pull_equiv": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_2_push_equiv": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

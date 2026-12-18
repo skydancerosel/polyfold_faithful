@@ -1,0 +1,39 @@
+{
+ "Polyfold.isGeneralPositionGerm_cubeSlice_of_vertex": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGeneralPositionGerm_of_cubeSlice": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGeneralPositionGerm_slice_of_end": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullOr_tangentOr_ivFirst_iff_slice_of_end": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "Polyfold.EpGroupoid.IsEpFace.subset_boundary": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eventually_Γ_eq": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eventually_Φ_eq": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.eventually_mem_of_isEpFace": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isEpFace_germ": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isEpFace_mem": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.finite_isEpFace_mem": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusOnFaceNear.congr_nhds": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceGermIn": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsFaceRelScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsFaceRelScPlusSectionOn.mono": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsFaceScPlusSectionOn.isFaceRelScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceRelScPlusSectionOn_fiberZero": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_of_local": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

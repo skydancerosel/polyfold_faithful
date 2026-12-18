@@ -1,0 +1,63 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.finrank_quotient_reducedTangent_eq_degIndex": {
+  "reading": null,
+  "book": [
+   "V17.56",
+   "V18.12",
+   "G.211"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.partialCone": {
+  "reading": null,
+  "book": [
+   "V17.56",
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.partialCone_eq": {
+  "reading": null,
+  "book": [
+   "V17.56",
+   "V18.12",
+   "G.211"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.partialCone_ne_univ": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reducedTangent": {
+  "reading": null,
+  "book": [
+   "V17.56",
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reducedTangent_eq": {
+  "reading": null,
+  "book": [
+   "V17.56",
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "Polyfold.EpGroupoid.SmoothRel": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.smoothRel_equivalence": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsTwoToOne": {
+  "reading": null,
+  "book": [
+   "V12.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.OrRel": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.definition_12_5_2": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.definition_12_5_4": {
+  "reading": null,
+  "book": [
+   "V12.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.orRel_equivalence": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.orbitProj": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_12_5_6_mp": {
+  "reading": null,
+  "book": [
+   "V12.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_12_5_6_mpr_invariant": {
+  "reading": null,
+  "book": [
+   "V12.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_5_3_hyp": {
+  "reading": null,
+  "book": [
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_other_or": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orProj_two": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

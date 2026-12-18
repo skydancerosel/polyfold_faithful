@@ -1,0 +1,74 @@
+{
+ "Polyfold.ChartPoint.existsUnique_prodOrFirst": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.exists_extConjDetFirst_eq_sign_smul": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodOrFirst": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eventually_indSign_eq": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDetFirst": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDetFirst_eq_indSign_smul_extDetN": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDetFirst_wedge_tmul": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_extPullFirst": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "Polyfold.reflectionHatModel_morita": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.reflectionHatModel_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.reflectionPolyfoldCoveringFunctor": {
+  "reading": null,
+  "book": [
+   "V17.138"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetFixedPolyfoldCoveringStructure": {
+  "reading": null,
+  "book": [
+   "V17.138",
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

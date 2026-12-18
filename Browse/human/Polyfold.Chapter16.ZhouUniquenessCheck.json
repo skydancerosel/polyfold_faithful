@@ -1,0 +1,101 @@
+{
+ "Polyfold.EpGroupoid.Examples.hasParacompactOrbitSpace_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.injective_π_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isHomeomorph_π_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.trivialZ3OrbitHomeomorph": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.Remark_16_1_7": {
+  "reading": null,
+  "book": [
+   "V16.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.Uniqueness_16_1_2": {
+  "reading": null,
+  "book": [
+   "V16.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.not_remark_16_1_7": {
+  "reading": null,
+  "book": [
+   "V16.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.not_uniqueness_16_1_2": {
+  "reading": null,
+  "book": [
+   "V16.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.uniqueness_16_1_2_counterexample": {
+  "reading": null,
+  "book": [
+   "V16.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.z3Polyfold": {
+  "reading": null,
+  "book": [
+   "V16.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.z3PolyfoldStructure": {
+  "reading": null,
+  "book": [
+   "V16.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "Polyfold.StrongBundle.SolutionSetInGeneralPosition.isManifold": {
+  "reading": null,
+  "book": [
+   "V5.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.hasDimAt_solutionSet_inter": {
+  "reading": null,
+  "book": [
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isSubmanifoldOfDim_solutionSet": {
+  "reading": null,
+  "book": [
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_26_isManifold": {
+  "reading": null,
+  "book": [
+   "V3.94",
+   "V3.95",
+   "G.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_isManifold_2021": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_isManifold_2021def": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_10_isManifold": {
+  "reading": null,
+  "book": [
+   "V3.86",
+   "V3.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_isSubmanifoldOfDim": {
+  "reading": null,
+  "book": [
+   "V3.94",
+   "V3.97",
+   "G.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_10_isManifold": {
+  "reading": null,
+  "book": [
+   "V5.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_isManifold": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflPair_hasReflexivePieces": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_exists_isAuxNormBook": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_exists_isAuxNormDirect": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_exists_isReflexiveAuxNormDirect": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_isReflexiveAuxNormDirect_iff": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_theorem_18_1_12_three": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_theorem_18_1_12_three_reflexive": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ_theorem_18_1_12_two": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

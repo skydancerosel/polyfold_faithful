@@ -1,0 +1,93 @@
+{
+ "Polyfold.IsScHomotopyRel": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_contDiff_eq_id_near_Icc_mapsTo": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScPlusSection_pullback_of_family": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScPlusSection_pullback_of_mapsTo_of_bump": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScSmoothMap_eq_one_nhdsSet": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_nhds_isCompact_zeros": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasScPlusSectionsThrough_pullback_rn_of_bump": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pt1": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pt2": {
+  "reading": null,
+  "book": [
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "Polyfold.SBLocalization.ChartOnto": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.chartOnto_of_isLinSurjAt_subRestrict": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_solutionSet_interior": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_solutionSet_of_isGoodPosition": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isLinSurjAt_subRestrict": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.subDeriv": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.surjective_toIntr_subDeriv_iff": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

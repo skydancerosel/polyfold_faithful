@@ -1,0 +1,76 @@
+{
+ "Polyfold.SBLocalization.exists_local_paramGP_rel": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_of_multisectionAdd_pos_at": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_pos_supp_rel_subset": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasParametricGeneralPositionRel": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.sectionAdd_paramSec_zero": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.subSec_eq_of_add": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_relative_of_local": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_9_of_local_rel": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

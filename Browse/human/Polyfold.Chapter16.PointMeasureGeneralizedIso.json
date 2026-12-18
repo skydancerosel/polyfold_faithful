@@ -1,0 +1,30 @@
+{
+ "Polyfold.EPLocalization.EPLoc.point_theorem_11_4_1_pull": {
+  "reading": null,
+  "book": [
+   "V16.83",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.point_theorem_11_4_1_push": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.point_measure_span_core": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

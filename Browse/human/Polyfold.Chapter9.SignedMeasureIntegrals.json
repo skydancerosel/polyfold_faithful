@@ -1,0 +1,48 @@
+{
+ "Polyfold.SignedDensity.abs_setIntegral_sub_le": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SignedDensity.eq_setIntegral_of_estimate": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SignedDensity.eq_setIntegral_of_local_estimate": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SignedDensity.setIntegral_eq_jordan": {
+  "reading": null,
+  "book": [
+   "V9.69",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SignedDensity.setIntegral_sub_toSignedMeasure": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "Polyfold.MPolyfold.proposition_2_3_19_3_linear": {
+  "reading": null,
+  "book": [
+   "V2.25",
+   "G.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_3_19_4": {
+  "reading": null,
+  "book": [
+   "V2.25",
+   "G.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subInclusionCLM": {
+  "reading": null,
+  "book": [
+   "V2.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subRetractionCLM": {
+  "reading": null,
+  "book": [
+   "V2.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

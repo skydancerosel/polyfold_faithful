@@ -1,0 +1,185 @@
+{
+ "Polyfold.ContractionData": {
+  "reading": null,
+  "book": [
+   "V3.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionData.exists_radii": {
+  "reading": null,
+  "book": [
+   "V3.64",
+   "V4.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionData.exists_solution": {
+  "reading": null,
+  "book": [
+   "V3.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii": {
+  "reading": null,
+  "book": [
+   "V3.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.contDiffOn_Φ": {
+  "reading": null,
+  "book": [
+   "V3.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.contDiffOn_τ": {
+  "reading": null,
+  "book": [
+   "V3.67",
+   "V4.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.continuousOn_τ": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.eq_τ": {
+  "reading": null,
+  "book": [
+   "V3.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.exists_fixed": {
+  "reading": null,
+  "book": [
+   "V3.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.hasFDerivWithinAt_τ": {
+  "reading": null,
+  "book": [
+   "V3.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.lipschitzOnWith_τ": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.mapsTo_ball": {
+  "reading": null,
+  "book": [
+   "V3.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.norm_sub_le": {
+  "reading": null,
+  "book": [
+   "V3.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.norm_τ_le": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.norm_τ_sub_le": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.norm_τ_sub_le_eps": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.norm_τ_sub_le_global": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.norm_τ_sub_le_of_norm_le": {
+  "reading": null,
+  "book": [
+   "V3.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Radii.τ": {
+  "reading": null,
+  "book": [
+   "V3.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_8_22": {
+  "reading": null,
+  "book": [
+   "V3.63",
+   "V4.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

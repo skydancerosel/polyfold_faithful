@@ -1,0 +1,66 @@
+{
+ "Polyfold.EP.exists_boundary_functional": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.exists_stokes_partition": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.stokes_of_partition": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_17_boundary_sum": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_17_of_boundary": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_18_boundary_sum": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_18_of_boundary": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

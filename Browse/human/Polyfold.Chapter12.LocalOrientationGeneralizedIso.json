@@ -1,0 +1,71 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.isScFredholmSectionTame_of_eq_pushforward": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.orbitOrMapLoc": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_cls_loc": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_functorial_loc": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_one_loc_cls": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.140",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_two_loc_cls_unique": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.140",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.orbitOrMapLoc_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

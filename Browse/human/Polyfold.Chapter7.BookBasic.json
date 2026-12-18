@@ -1,0 +1,137 @@
+{
+ "Polyfold.EpGroupoid.IsotropySheetData": {
+  "reading": null,
+  "book": [
+   "V7.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite.mem_U_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V7.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_1_17_4": {
+  "reading": null,
+  "book": [
+   "V7.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_1_17_5": {
+  "reading": null,
+  "book": [
+   "V7.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_1_17_6": {
+  "reading": null,
+  "book": [
+   "V7.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_1_17_7": {
+  "reading": null,
+  "book": [
+   "V7.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isotropySheetData": {
+  "reading": null,
+  "book": [
+   "V7.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_1_16": {
+  "reading": null,
+  "book": [
+   "V7.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.not_printed_2017_reflection": {
+  "reading": null,
+  "book": [
+   "V7.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_14": {
+  "reading": null,
+  "book": [
+   "V7.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_14_of_naturalRep": {
+  "reading": null,
+  "book": [
+   "V7.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_15": {
+  "reading": null,
+  "book": [
+   "V7.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_definition_7_1_7": {
+  "reading": null,
+  "book": [
+   "V7.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_definition_7_1_7_remarkFunctor": {
+  "reading": null,
+  "book": [
+   "V7.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.src_eq_tgt_of_printed_2017": {
+  "reading": null,
+  "book": [
+   "V7.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

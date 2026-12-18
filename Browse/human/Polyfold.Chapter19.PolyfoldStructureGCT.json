@@ -1,0 +1,86 @@
+{
+ "Polyfold.GroupoidalCategory.BasicConstruction.continuous_hat": {
+  "reading": null,
+  "book": [
+   "V19.33",
+   "G.263"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.hasCoveringUniformizers_toPolyfoldConstruction": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isEquivalence_modelFunctor": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isGeneralizedIso_comparison": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_5_3_one": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_5_3_two": {
+  "reading": null,
+  "book": [
+   "V19.33",
+   "G.263"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.toGCTOfMetrizable": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.toLocalUniformizer": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.toPolyfoldConstruction": {
+  "reading": null,
+  "book": [
+   "V19.33",
+   "G.263"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

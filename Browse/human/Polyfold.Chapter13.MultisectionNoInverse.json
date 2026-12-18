@@ -1,0 +1,78 @@
+{
+ "Polyfold.SBLocalization.NoInverse.add_le_one_of_ne": {
+  "reading": null,
+  "book": [
+   "V13.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.NoInverse.exists_no_inverse": {
+  "reading": null,
+  "book": [
+   "V13.24",
+   "G.143"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.NoInverse.isLocalRepOn_twoValued": {
+  "reading": null,
+  "book": [
+   "V13.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.NoInverse.isScPlusMultisection_twoValued": {
+  "reading": null,
+  "book": [
+   "V13.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.NoInverse.remark_13_2_9_no_inverse": {
+  "reading": null,
+  "book": [
+   "V13.24",
+   "G.143"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.NoInverse.twoValued": {
+  "reading": null,
+  "book": [
+   "V13.24",
+   "G.143"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V13.24",
+   "G.143"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.zeroMultisection_fib": {
+  "reading": null,
+  "book": [
+   "V13.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

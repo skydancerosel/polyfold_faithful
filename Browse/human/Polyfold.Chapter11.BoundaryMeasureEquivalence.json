@@ -1,0 +1,122 @@
+{
+ "Polyfold.EpFunctor.hcovB_pull": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.hcovB_push": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.measurable_bsuppInv": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.measurable_bsuppMap": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.measure_pull_core_bd": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.orbitSupp_boundaryTheta_pull": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_4_pull_equiv": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_4_push_equiv": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_5_pull_equiv": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_11_4_5_push_equiv": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryMeasure": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryMeasureEff": {
+  "reading": null,
+  "book": [
+   "V11.29",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

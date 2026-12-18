@@ -1,0 +1,39 @@
+{
+ "Polyfold.EpGroupoid.FormEval.IsMul": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.isMul_smul": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.localMeasure_eq_sum_setIntegral_mul": {
+  "reading": null,
+  "book": [
+   "V9.69",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.abs_branchedMeasure_sub_le": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

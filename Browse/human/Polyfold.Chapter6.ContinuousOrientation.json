@@ -1,0 +1,38 @@
+{
+ "Polyfold.HasLocalPropagation.eq_trans": {
+  "reading": null,
+  "book": [
+   "V6.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsContinuousOrientation": {
+  "reading": null,
+  "book": [
+   "V6.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_orientableNbhd": {
+  "reading": null,
+  "book": [
+   "V6.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_two_isContinuousOrientation": {
+  "reading": null,
+  "book": [
+   "V6.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

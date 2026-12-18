@@ -1,0 +1,245 @@
+{
+ "Polyfold.StrongBundle.IsAuxNorm": {
+  "reading": null,
+  "book": [
+   "V5.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.exists_bounds": {
+  "reading": null,
+  "book": [
+   "V5.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.exists_norm_liftOne_le": {
+  "reading": null,
+  "book": [
+   "V5.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.nonneg": {
+  "reading": null,
+  "book": [
+   "V5.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.smul": {
+  "reading": null,
+  "book": [
+   "V5.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsCompleteFiberNorm": {
+  "reading": null,
+  "book": [
+   "V5.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.complete_liftOneFiber": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.continuous_gluedNorm": {
+  "reading": null,
+  "book": [
+   "V5.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_le_mul_norm_liftOne": {
+  "reading": null,
+  "book": [
+   "V5.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_norm_liftOne_le_mul": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.gluedNorm": {
+  "reading": null,
+  "book": [
+   "V5.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.gluedNorm_bounds": {
+  "reading": null,
+  "book": [
+   "V5.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isChart_oneChartOf": {
+  "reading": null,
+  "book": [
+   "V5.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isClosed_slice": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isCompleteFiberNorm_gluedNorm": {
+  "reading": null,
+  "book": [
+   "V5.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.liftOneFiber": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.liftOneFiber_injective": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.mem_oneSet_iff_of_isChart": {
+  "reading": null,
+  "book": [
+   "V5.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.mem_range_liftOneFiber": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.oneChartOf": {
+  "reading": null,
+  "book": [
+   "V5.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.oneChartOf_compatible": {
+  "reading": null,
+  "book": [
+   "V5.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.oneFiber": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.toOne": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.zeroOne": {
+  "reading": null,
+  "book": [
+   "V5.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_1_2": {
+  "reading": null,
+  "book": [
+   "V5.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_1_3_compare": {
+  "reading": null,
+  "book": [
+   "V5.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_1_3_exists": {
+  "reading": null,
+  "book": [
+   "V5.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

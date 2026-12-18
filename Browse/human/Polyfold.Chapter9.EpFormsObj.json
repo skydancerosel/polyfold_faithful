@@ -1,0 +1,40 @@
+{
+ "Polyfold.EP.epDeRhamComplex": {
+  "reading": null,
+  "book": [
+   "V8.54",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyToObj": {
+  "reading": null,
+  "book": [
+   "V8.54",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyToObj_injective": {
+  "reading": null,
+  "book": [
+   "V8.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.formsInftyD_comp_epFormsInftyToObj": {
+  "reading": null,
+  "book": [
+   "V8.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

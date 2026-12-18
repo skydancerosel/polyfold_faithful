@@ -1,0 +1,139 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.orbitMap_π_fiberZero": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.orbitMap_π_fiberZero": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.μ_ne_fiberZero": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.π_eq_fiberZero_iff": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.π_fiberZero_eq_of_π_eq": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.normY": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.normY_Γ": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.p_zeroAt": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.zeroAt": {
+  "reading": null,
+  "book": [
+   "V16.59",
+   "G.167"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.zeroAt_eq_of_mem": {
+  "reading": null,
+  "book": [
+   "V16.59",
+   "G.167"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.p_zeroAt": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.zeroAt": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.zeroAt_eq": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.zeroAt_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.Γ_π_eq_zeroAt_iff": {
+  "reading": null,
+  "book": [
+   "V16.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

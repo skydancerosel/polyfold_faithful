@@ -1,0 +1,183 @@
+{
+ "Polyfold.PC": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Diagram": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Diagram.CommonRefinement": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Diagram.HasCommonRefinement": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Diagram.hasCommonRefinement_equivalence": {
+  "reading": null,
+  "book": [
+   "V11.41",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.diagram": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.diagram'": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.equivalences_pairToPoint": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.fibredPair": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.hasCommonRefinement_diagram": {
+  "reading": null,
+  "book": [
+   "V11.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.hasCommonRefinement_diagram_diagram": {
+  "reading": null,
+  "book": [
+   "V11.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.isEquivalence_fibredFst": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.pair": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Examples.point": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.equivalences": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.fibred": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.fibredFst": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.fibredSnd": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.proposition_11_6_8": {
+  "reading": null,
+  "book": [
+   "V11.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.comp_assoc": {
+  "reading": null,
+  "book": [
+   "V11.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

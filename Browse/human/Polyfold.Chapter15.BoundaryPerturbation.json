@@ -1,0 +1,39 @@
+{
+ "Polyfold.SBLocalization.IsBranchGoodPosition": {
+  "reading": null,
+  "book": [
+   "V15.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsGoodPositionAt": {
+  "reading": null,
+  "book": [
+   "V15.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_branch_goodPosition": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_hyp": {
+  "reading": null,
+  "book": [
+   "V15.15",
+   "G.150"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

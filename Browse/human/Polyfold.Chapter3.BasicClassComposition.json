@@ -1,0 +1,76 @@
+{
+ "Polyfold.ConjugationData.compIso_eq_strongShift": {
+  "reading": null,
+  "book": [
+   "V3.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.comp": {
+  "reading": null,
+  "book": [
+   "V3.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.pushforward_comp": {
+  "reading": null,
+  "book": [
+   "V3.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.shift": {
+  "reading": null,
+  "book": [
+   "V3.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.isStrongBundleIso_prodMap": {
+  "reading": null,
+  "book": [
+   "V3.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.linIso_isStrongBundleIso": {
+  "reading": null,
+  "book": [
+   "V3.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_4_3": {
+  "reading": null,
+  "book": [
+   "V3.76",
+   "G.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_4_3_isConjugate": {
+  "reading": null,
+  "book": [
+   "V3.76",
+   "G.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

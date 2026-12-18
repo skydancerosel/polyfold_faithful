@@ -1,0 +1,161 @@
+{
+ "Polyfold.IsClosedConvexCone.exists_pos_functional": {
+  "reading": null,
+  "book": [
+   "V3.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsClosedConvexCone.isExtremeRay_rayOf_iff": {
+  "reading": null,
+  "book": [
+   "V3.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsExtremeRay": {
+  "reading": null,
+  "book": [
+   "V3.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsQuadrantIn": {
+  "reading": null,
+  "book": [
+   "V3.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.encard_extremeRays_nonnegOrthant": {
+  "reading": null,
+  "book": [
+   "V3.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extremeRays": {
+  "reading": null,
+  "book": [
+   "V3.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extremeRays_image": {
+  "reading": null,
+  "book": [
+   "V3.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extremeRays_nonnegOrthant": {
+  "reading": null,
+  "book": [
+   "V3.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ker_zeroIdxProj_le": {
+  "reading": null,
+  "book": [
+   "V3.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_1": {
+  "reading": null,
+  "book": [
+   "V3.123",
+   "G.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_1_zero_union": {
+  "reading": null,
+  "book": [
+   "V3.123",
+   "G.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_2": {
+  "reading": null,
+  "book": [
+   "V3.124",
+   "G.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_3": {
+  "reading": null,
+  "book": [
+   "V3.124",
+   "G.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_3_goodPosition": {
+  "reading": null,
+  "book": [
+   "V3.124",
+   "G.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_lemma_3_8_1_zero": {
+  "reading": null,
+  "book": [
+   "V3.123",
+   "G.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rayOf": {
+  "reading": null,
+  "book": [
+   "V3.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.zeroIdxProj": {
+  "reading": null,
+  "book": [
+   "V3.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

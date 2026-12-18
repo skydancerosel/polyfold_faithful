@@ -1,0 +1,129 @@
+{
+ "Polyfold.SBLocalization.ZConcrete.BetaSpec": {
+  "reading": null,
+  "book": [
+   "V14.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.assemblyInput": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.biact_eq": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.biact_τ": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.exists_betaSpec": {
+  "reading": null,
+  "book": [
+   "V14.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.localExt": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.localExt_spec": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.transportInput": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.Γ_eq": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ZConcrete.Φ_eq": {
+  "reading": null,
+  "book": [
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.closure_support_subset": {
+  "reading": null,
+  "book": [
+   "V14.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_assemblyInput": {
+  "reading": null,
+  "book": [
+   "V14.46",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_mor_of_ne_zero": {
+  "reading": null,
+  "book": [
+   "V14.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tgt_mem_of_closure": {
+  "reading": null,
+  "book": [
+   "V14.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "Polyfold.MPolyfold.proposition_2_7_12_book": {
+  "reading": null,
+  "book": [
+   "V2.87",
+   "V2.103",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_2_7_13_book": {
+  "reading": null,
+  "book": [
+   "V2.89",
+   "V2.103",
+   "G.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "Polyfold.isScFredholm_of_conj": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_conjMap": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_conjMap": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scIsoConjMap": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

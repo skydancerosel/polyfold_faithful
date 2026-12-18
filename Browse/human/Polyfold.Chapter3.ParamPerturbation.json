@@ -1,0 +1,112 @@
+{
+ "Polyfold.IsBasicGerm.paramExtend": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsConjugateToBasicGerm.paramExtend": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.paramMap": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.ofProd": {
+  "reading": null,
+  "book": [
+   "V3.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.ofProd_isTame": {
+  "reading": null,
+  "book": [
+   "V3.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.ofProd_mem_tangent": {
+  "reading": null,
+  "book": [
+   "V3.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScPlusSection_paramComb": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.pullback": {
+  "reading": null,
+  "book": [
+   "V3.91",
+   "V8.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_smul": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paramSection": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paramSection_eq_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V3.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prod_rn_isTame": {
+  "reading": null,
+  "book": [
+   "V3.91",
+   "V4.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

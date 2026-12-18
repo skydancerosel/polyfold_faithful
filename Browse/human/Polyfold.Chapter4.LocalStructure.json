@@ -1,0 +1,247 @@
+{
+ "Polyfold.IsGeneralPositionRetractAt.isGoodPositionRetractAt": {
+  "reading": null,
+  "book": [
+   "V4.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.cornerPreimage": {
+  "reading": null,
+  "book": [
+   "V4.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScPlusRetractionOn_of_chart": {
+  "reading": null,
+  "book": [
+   "V4.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_3_2": {
+  "reading": null,
+  "book": [
+   "V4.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_3_2_codim": {
+  "reading": null,
+  "book": [
+   "V4.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_3_2_not_mem_boundary": {
+  "reading": null,
+  "book": [
+   "V4.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_2_11_four_of_chart": {
+  "reading": null,
+  "book": [
+   "V4.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_2_11_preprint": {
+  "reading": null,
+  "book": [
+   "V4.50",
+   "V4.65",
+   "G.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.add_mem_iff_of_mem_zero": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coordsOn_surjective": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndexWith_add_of_mem_zero": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_slice": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_cornerModel_retraction": {
+  "reading": null,
+  "book": [
+   "V4.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_goodComplement_le_zero": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isClosed_isCompl_le": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_scComplement_le": {
+  "reading": null,
+  "book": [
+   "V4.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_scPlus_retraction_corner": {
+  "reading": null,
+  "book": [
+   "V4.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGeneralPositionRetractAt_of_sup_eq_top": {
+  "reading": null,
+  "book": [
+   "V4.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.killOn": {
+  "reading": null,
+  "book": [
+   "V4.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_minimalSubspaceWith_zero": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.minimalSubspaceWith_zero_le": {
+  "reading": null,
+  "book": [
+   "V4.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quotDim_le_finrank_of_eq_sup": {
+  "reading": null,
+  "book": [
+   "V4.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_4_3_2_chart": {
+  "reading": null,
+  "book": [
+   "V4.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sup_minimalSubspaceWith_eq_top": {
+  "reading": null,
+  "book": [
+   "V4.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sup_minimalSubspaceWith_eq_top_graph": {
+  "reading": null,
+  "book": [
+   "V4.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_4_2_11_chart": {
+  "reading": null,
+  "book": [
+   "V4.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_4_2_11_four_chart": {
+  "reading": null,
+  "book": [
+   "V4.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

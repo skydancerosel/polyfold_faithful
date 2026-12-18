@@ -1,0 +1,113 @@
+{
+ "Polyfold.EpFunctor.NaturallyEquivalent.comp_left": {
+  "reading": null,
+  "book": [
+   "V8.16",
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.NaturallyEquivalent.comp_right": {
+  "reading": null,
+  "book": [
+   "V8.16",
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.NaturallyEquivalent.refl": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.NaturallyEquivalent.symm": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.NaturallyEquivalent.trans": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.naturallyEquivalent_equivalence": {
+  "reading": null,
+  "book": [
+   "V8.16",
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.isScSmoothMap_comp_app": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.refl": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.symm": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.trans": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.whiskerLeft": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.whiskerRight": {
+  "reading": null,
+  "book": [
+   "V8.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

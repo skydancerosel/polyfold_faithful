@@ -1,0 +1,452 @@
+{
+ "Polyfold.EPLocalization.Diagram": {
+  "reading": null,
+  "book": [
+   "V10.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.Equiv": {
+  "reading": null,
+  "book": [
+   "V10.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.Equiv.comp": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.Equiv.orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.Equiv.refl": {
+  "reading": null,
+  "book": [
+   "V10.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.Equiv.symm": {
+  "reading": null,
+  "book": [
+   "V10.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.Equiv.trans": {
+  "reading": null,
+  "book": [
+   "V10.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsCommonRefinement": {
+  "reading": null,
+  "book": [
+   "V10.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement": {
+  "reading": null,
+  "book": [
+   "V10.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.comp": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.equiv": {
+  "reading": null,
+  "book": [
+   "V10.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.refl": {
+  "reading": null,
+  "book": [
+   "V10.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.trans": {
+  "reading": null,
+  "book": [
+   "V10.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.admissible": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.comp": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.continuous_orbitMap": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.equiv_assoc": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.equiv_iff": {
+  "reading": null,
+  "book": [
+   "V10.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.id": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isHomeomorph_orbitMap": {
+  "reading": null,
+  "book": [
+   "V10.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_assoc": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_comp_id": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_comp_symm": {
+  "reading": null,
+  "book": [
+   "V10.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_id": {
+  "reading": null,
+  "book": [
+   "V10.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_id_comp": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_of_naturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V10.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isRefinement_precomp": {
+  "reading": null,
+  "book": [
+   "V10.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.lemma_10_3_2": {
+  "reading": null,
+  "book": [
+   "V10.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.lemma_10_3_4": {
+  "reading": null,
+  "book": [
+   "V10.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.lemma_10_3_6": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.orbitMap": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.orbitMapQ": {
+  "reading": null,
+  "book": [
+   "V10.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.orbitMapQ_mk": {
+  "reading": null,
+  "book": [
+   "V10.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.orbitMap_comp": {
+  "reading": null,
+  "book": [
+   "V10.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.orbitMap_orbitMap_F": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.precomp": {
+  "reading": null,
+  "book": [
+   "V10.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.setoid": {
+  "reading": null,
+  "book": [
+   "V10.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.theorem_10_3_8": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.assocFunctor": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.diagFunctor": {
+  "reading": null,
+  "book": [
+   "V10.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.isEquivalence_assocFunctor": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.isEquivalence_diagFunctor": {
+  "reading": null,
+  "book": [
+   "V10.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.isEquivalence_wfpMap": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.projLeft_comp_wfpMap": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.projRight_comp_wfpMap": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.wfp": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.wfpMap": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.of_comp_left": {
+  "reading": null,
+  "book": [
+   "V10.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.NaturallyEquivalent.orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.orbitMap_comp": {
+  "reading": null,
+  "book": [
+   "V10.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

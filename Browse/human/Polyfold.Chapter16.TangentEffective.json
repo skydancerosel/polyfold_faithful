@@ -1,0 +1,86 @@
+{
+ "Polyfold.EffPolyfold.tangent": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EffPolyfold.tangentFunctor": {
+  "reading": null,
+  "book": [
+   "V16.34",
+   "G.157"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isEffective_tangentEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.levelVal_tangentProj_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangent_isotropy_eq_one": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.IsEffective.tangent": {
+  "reading": null,
+  "book": [
+   "V16.34",
+   "G.157"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent_comp_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V16.34",
+   "G.157"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linearMap_eq_self_of_eqOn_isOpen": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_16_2_4_eff": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

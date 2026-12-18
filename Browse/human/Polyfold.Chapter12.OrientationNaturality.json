@@ -1,0 +1,140 @@
+{
+ "Polyfold.EpStrongBundle.IsOrInvariant": {
+  "reading": null,
+  "book": [
+   "V12.43",
+   "G.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.isOrInvariant_pullOr": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.isOrInvariant_pushOr": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.orbitOrMap": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.orbitOrMap_bijective": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.orbitProj_orbitOrMap": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pullOr": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pullback_pushforward_witness": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pushOr": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pushOr_obj": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pushOr_unique": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.smoothOrbitMap_bijective": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.definition_12_5_4_iff": {
+  "reading": null,
+  "book": [
+   "V12.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_12_5_7_one_hyp": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.158"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_12_5_7_two_invariant": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.158"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

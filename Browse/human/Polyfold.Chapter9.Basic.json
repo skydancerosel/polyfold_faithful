@@ -1,0 +1,182 @@
+{
+ "Polyfold.EpGroupoid.IsBranchedEpSubgroupoid": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsClosedBranched": {
+  "reading": null,
+  "book": [
+   "V9.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsCompactBranched": {
+  "reading": null,
+  "book": [
+   "V9.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsFunctorial": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsManifoldType": {
+  "reading": null,
+  "book": [
+   "V9.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsOrbifoldType": {
+  "reading": null,
+  "book": [
+   "V9.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isClosed_preimage_val_supp": {
+  "reading": null,
+  "book": [
+   "V9.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.mem_supp_iff": {
+  "reading": null,
+  "book": [
+   "V9.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_indicator": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_zero": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isCompactBranched_indicator": {
+  "reading": null,
+  "book": [
+   "V9.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocallyClosed_supp": {
+  "reading": null,
+  "book": [
+   "V9.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isManifoldType_indicator": {
+  "reading": null,
+  "book": [
+   "V9.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_1_5": {
+  "reading": null,
+  "book": [
+   "V9.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.localBranchingStructure_indicator": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitSupp": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.preimage_π_orbitSupp": {
+  "reading": null,
+  "book": [
+   "V9.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.supp": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPolyfold_isSmoothSubmanifold_singleton": {
+  "reading": null,
+  "book": [
+   "V9.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

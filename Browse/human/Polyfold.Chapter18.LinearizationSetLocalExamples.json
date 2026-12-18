@@ -1,0 +1,29 @@
+{
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.definition_18_1_4_local_halfF": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.definition_18_1_4_local_reflDiag": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.linPush_reflDiag_neg_local": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

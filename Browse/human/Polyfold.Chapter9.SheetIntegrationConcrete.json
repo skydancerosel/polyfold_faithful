@@ -1,0 +1,50 @@
+{
+ "Polyfold.EpGroupoid.FormEval.integ": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.integ_eq_zero_of_ev_eq_zero": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.sheetIntegration": {
+  "reading": null,
+  "book": [
+   "V9.54",
+   "V9.55",
+   "V9.56",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.sheetNull": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.sheets": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

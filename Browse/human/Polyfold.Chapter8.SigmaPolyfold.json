@@ -1,0 +1,119 @@
+{
+ "Polyfold.MChart.compatible_of_disjoint": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.pushforward": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_sigma": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isChart_sigmaChart_iff": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalScDiffeo_sigma_iff": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_sigmaMk": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_sigmaProdDistrib": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_sigma_iff": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTame_sigma_iff": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.sigma": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.sigmaChart": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScDiffeoOn_prod_discrete_sigma": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paracompactSpace_sigma": {
+  "reading": null,
+  "book": [
+   "V8.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

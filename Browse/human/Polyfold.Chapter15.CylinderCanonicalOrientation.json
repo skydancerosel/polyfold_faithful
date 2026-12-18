@@ -1,0 +1,79 @@
+{
+ "Polyfold.SBLocalization.corollary_15_4_4_canonicalOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_eff_canonicalOrientation": {
+  "reading": null,
+  "book": [
+   "V15.49",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_eff_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cylinderKernelFrameConvention_of_isIndexAt": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isIndexAt_cubeLiftEp": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isOrInvariant_cubeOrientation_of_forall_unit": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_1_cylinder": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

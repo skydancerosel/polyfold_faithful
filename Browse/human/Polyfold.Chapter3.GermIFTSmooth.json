@@ -1,0 +1,56 @@
+{
+ "Polyfold.ContractionGerm.isSc0ContractionGerm_next": {
+  "reading": null,
+  "book": [
+   "V3.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_3_7_isScSmoothGerm": {
+  "reading": null,
+  "book": [
+   "V3.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSckGerm_contractionMap_iff": {
+  "reading": null,
+  "book": [
+   "V3.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSckGerm_of_levels": {
+  "reading": null,
+  "book": [
+   "V3.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_35_isScSmoothGerm_preprint": {
+  "reading": null,
+  "book": [
+   "V3.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_35_of_isSc0ContractionGerm_preprint": {
+  "reading": null,
+  "book": [
+   "V3.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

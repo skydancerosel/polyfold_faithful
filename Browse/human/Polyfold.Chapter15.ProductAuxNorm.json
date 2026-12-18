@@ -1,0 +1,30 @@
+{
+ "Polyfold.EpStrongBundle.isAuxNorm_prodAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.56",
+   "G.160"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isAuxNorm_prodAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.prodAuxNorm": {
+  "reading": null,
+  "book": [
+   "V15.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

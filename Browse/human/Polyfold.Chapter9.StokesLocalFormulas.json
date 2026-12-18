@@ -1,0 +1,65 @@
+{
+ "Polyfold.EpGroupoid.NaturalRep.exists_ultrafilter_le_nhds": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TameBranchingStructure.isCompact_inter": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TameBranchingStructure.stokes_sheets": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_17_of_localization": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrientedSheet": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrientedSheet.stokes": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.stokes_formsInftyRestrict_of_isCompact": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

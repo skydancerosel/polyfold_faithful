@@ -1,0 +1,182 @@
+{
+ "Polyfold.EpGroupoid.bPMor": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.bPObj": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryEpFunctor": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_bSrc": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_bTgt": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothCompSheet_bComp": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothComp_bComp": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_bInv": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_bUnit": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isTame_boundaryEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.paracompactSpace_bMor": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.paracompactSpace_bObj": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.phiTot_bSrc": {
+  "reading": null,
+  "book": [
+   "V7.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_6_9_full": {
+  "reading": null,
+  "book": [
+   "V7.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.trivial_quadrant_boundaryEp_witness": {
+  "reading": null,
+  "book": [
+   "V7.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLiftOf_bLift_sheet": {
+  "reading": null,
+  "book": [
+   "V7.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalScDiffeo_bLift": {
+  "reading": null,
+  "book": [
+   "V7.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_bLift": {
+  "reading": null,
+  "book": [
+   "V7.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothOn_of_bMap": {
+  "reading": null,
+  "book": [
+   "V7.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "Polyfold.SBLocalization.IsInGeneralPositionAt": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsReducedOntoAtLevel": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_reduced_preimage_of_isGeneralPositionGerm": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isGeneralPositionGerm_branch_at": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isGoodPositionAt_of_isInGeneralPositionAt": {
+  "reading": null,
+  "book": [
+   "V15.15",
+   "G.151"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_iff_forall_at": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isReducedOntoAtLevel_of_isGeneralPositionGerm": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.surjective_reduced_toIntr_of_isGeneralPositionGerm": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_generalPosition_hyp": {
+  "reading": null,
+  "book": [
+   "V15.15",
+   "G.151"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.linKer_sup_reduced_eq_of_isGeneralPositionAt": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

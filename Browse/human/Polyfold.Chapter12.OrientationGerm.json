@@ -1,0 +1,83 @@
+{
+ "Polyfold.EpGroupoid.Sheet.tgtInv_eq_near_or": {
+  "reading": null,
+  "book": [
+   "V12.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.germEq_locIso": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.orEqv_eq_orxVia": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.germEq_morIso_sheet": {
+  "reading": null,
+  "book": [
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.pullOrx_morIso_eq_orMor": {
+  "reading": null,
+  "book": [
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.GermEq": {
+  "reading": null,
+  "book": [
+   "V12.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.mmorK_germ": {
+  "reading": null,
+  "book": [
+   "V12.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.mmorT_germ": {
+  "reading": null,
+  "book": [
+   "V12.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.morVia_germ": {
+  "reading": null,
+  "book": [
+   "V12.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

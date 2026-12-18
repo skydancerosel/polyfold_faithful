@@ -1,0 +1,113 @@
+{
+ "Polyfold.IsGoodComplement": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodComplement.map": {
+  "reading": null,
+  "book": [
+   "V3.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V3.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPosition.map": {
+  "reading": null,
+  "book": [
+   "V3.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.QuadrantNormalForm": {
+  "reading": null,
+  "book": [
+   "V3.21",
+   "V3.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_quadrantNormalForm": {
+  "reading": null,
+  "book": [
+   "V3.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_8": {
+  "reading": null,
+  "book": [
+   "V3.55",
+   "V3.118"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_quadCone_of_vanIdx": {
+  "reading": null,
+  "book": [
+   "V3.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_1_25": {
+  "reading": null,
+  "book": [
+   "V3.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_8_12": {
+  "reading": null,
+  "book": [
+   "V3.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sigmaCoord_surjective": {
+  "reading": null,
+  "book": [
+   "V3.21",
+   "V3.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.vanIdx": {
+  "reading": null,
+  "book": [
+   "V3.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

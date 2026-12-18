@@ -1,0 +1,78 @@
+{
+ "Polyfold.SBLocalization.HasParamOntoOpen": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.HasPointwiseParamOnto": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasLocalParamSeeds_of": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasParamOntoOpen_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasPointwiseParamOnto_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isParamOntoVec_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_of_pointwise": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_statement_epSEP_zero_of_pointwise": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

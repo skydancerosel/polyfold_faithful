@@ -1,0 +1,31 @@
+{
+ "Polyfold.EpGroupoid.remark_9_1_10_manifold_proj": {
+  "reading": null,
+  "book": [
+   "V9.65",
+   "G.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_1_10_orbifold_etale": {
+  "reading": null,
+  "book": [
+   "V9.65",
+   "G.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalDiffeomorph_of_isLocalScDiffeo": {
+  "reading": null,
+  "book": [
+   "V9.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

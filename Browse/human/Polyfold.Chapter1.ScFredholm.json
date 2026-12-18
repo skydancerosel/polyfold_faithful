@@ -1,0 +1,120 @@
+{
+ "Polyfold.IsScFredholm": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.K_le_smooth": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.index": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.index_eq": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.isFredholm": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.ker_lvl": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.range_lvl": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPlus.regularizing_add": {
+  "reading": null,
+  "book": [
+   "V1.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPlus.toScOperator_mem_range_toBase_succ": {
+  "reading": null,
+  "book": [
+   "V1.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_1_10": {
+  "reading": null,
+  "book": [
+   "V1.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_1_11_preprint": {
+  "reading": null,
+  "book": [
+   "V1.9",
+   "V1.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scIndex": {
+  "reading": null,
+  "book": [
+   "V1.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

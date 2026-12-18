@@ -1,0 +1,240 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.IsScSmoothFunctionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsScPlusMultisectionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsScPlusMultisectionIn": {
+  "reading": null,
+  "book": [
+   "V18.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsScPlusMultisectionIn.of_comparison": {
+  "reading": null,
+  "book": [
+   "V18.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsStructurableFunctor": {
+  "reading": null,
+  "book": [
+   "V18.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsStructurableFunctor.isScPlusMultisectionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsStructurableIn": {
+  "reading": null,
+  "book": [
+   "V18.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsStructurableIn.of_comparison": {
+  "reading": null,
+  "book": [
+   "V18.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.StrongBundleProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.143",
+   "V18.37",
+   "G.234"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundlePull_eq_pullMult": {
+  "reading": null,
+  "book": [
+   "V18.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundlePull_multisectionFunctorAdd": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundlePull_multisectionFunctorSmul": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isScPlusMultisectionFunctor_add_smul": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isWFunctor_bundlePull": {
+  "reading": null,
+  "book": [
+   "V18.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pointwiseNormFunctor_isGreatest": {
+  "reading": null,
+  "book": [
+   "V18.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pointwiseNorm_bundlePull": {
+  "reading": null,
+  "book": [
+   "V18.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_3_2": {
+  "reading": null,
+  "book": [
+   "V18.31",
+   "G.247"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_3_4": {
+  "reading": null,
+  "book": [
+   "V18.34",
+   "G.247"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_3_5": {
+  "reading": null,
+  "book": [
+   "V18.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_3_6": {
+  "reading": null,
+  "book": [
+   "V18.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.isMorInvariant_multisectionFunctorAdd": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.isMorInvariant_multisectionFunctorSmul": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.multisectionFunctorAdd": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.multisectionFunctorSmul": {
+  "reading": null,
+  "book": [
+   "V18.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.pointwiseNormFunctor": {
+  "reading": null,
+  "book": [
+   "V18.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.pointwiseNormFunctor_tgt": {
+  "reading": null,
+  "book": [
+   "V18.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

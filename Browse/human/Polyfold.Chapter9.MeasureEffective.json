@@ -1,0 +1,211 @@
+{
+ "Polyfold.EpGroupoid.IsFunctorial.eq_of_π_eq": {
+  "reading": null,
+  "book": [
+   "V9.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.toReduced": {
+  "reading": null,
+  "book": [
+   "V9.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.MU_inter_preimage_eq_iUnion": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.MU_inter_preimage_eq_iUnion_quotient": {
+  "reading": null,
+  "book": [
+   "V9.54",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.card_quotient_stabilizer_mul_card_effIsotropy": {
+  "reading": null,
+  "book": [
+   "V9.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.card_quotient_stabilizer_mul_card_isotropy": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.card_trivialSubgroup_eq": {
+  "reading": null,
+  "book": [
+   "V9.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.exists_slice": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.kerΦ_eq_trivialSubgroup": {
+  "reading": null,
+  "book": [
+   "V9.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.kerΦ_le_stabilizer": {
+  "reading": null,
+  "book": [
+   "V9.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.mapsTo_Φ_MU": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.mem_stabilizer_iff_Φ": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.pairwise_disjoint_image_Φ_out": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.stabilizerEquivIsotropy_mem_trivialSubgroup_iff": {
+  "reading": null,
+  "book": [
+   "V9.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.Φ_hyps": {
+  "reading": null,
+  "book": [
+   "V9.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.π_Φ": {
+  "reading": null,
+  "book": [
+   "V9.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_effIsotropy_eq_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V9.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_effIsotropy_eq_of_mor": {
+  "reading": null,
+  "book": [
+   "V9.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_effIsotropy_eq_reduced": {
+  "reading": null,
+  "book": [
+   "V9.57",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_effIsotropy_mul_card_trivialSubgroup": {
+  "reading": null,
+  "book": [
+   "V9.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.card_isotropy_eq_of_mor": {
+  "reading": null,
+  "book": [
+   "V9.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.image_π_MU_eq": {
+  "reading": null,
+  "book": [
+   "V9.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isFunctorial_reduced_iff": {
+  "reading": null,
+  "book": [
+   "V9.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

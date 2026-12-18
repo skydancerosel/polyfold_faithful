@@ -1,0 +1,86 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.TTrM": {
+  "reading": null,
+  "book": [
+   "V17.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScDiffeoOn_tangentTrChartExt": {
+  "reading": null,
+  "book": [
+   "V17.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.metrizableSpace_TTrM": {
+  "reading": null,
+  "book": [
+   "V17.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_2_14": {
+  "reading": null,
+  "book": [
+   "V17.51",
+   "G.207"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_2_15": {
+  "reading": null,
+  "book": [
+   "V17.52",
+   "G.208"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTrHomeomorph": {
+  "reading": null,
+  "book": [
+   "V17.51",
+   "G.207"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTrPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTr_isLocalScDiffeo_src": {
+  "reading": null,
+  "book": [
+   "V17.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTr_isScSmoothMap_mul": {
+  "reading": null,
+  "book": [
+   "V17.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

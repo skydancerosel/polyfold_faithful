@@ -1,0 +1,41 @@
+{
+ "Polyfold.MPolyfold.lieBracket_restrictOpen": {
+  "reading": null,
+  "book": [
+   "V4.77",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.restrictVectorField": {
+  "reading": null,
+  "book": [
+   "V4.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_5_1_open": {
+  "reading": null,
+  "book": [
+   "V4.77",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_5_1_open_ambient": {
+  "reading": null,
+  "book": [
+   "V4.77",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

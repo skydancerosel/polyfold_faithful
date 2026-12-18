@@ -1,0 +1,58 @@
+{
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.isContOrOn_pullOr_hyp": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.isContOrOn_pushOr_hyp": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pullOr_eq_pullOrx": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.isContOrOn_of_pullOrx": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_12_5_7_two_cont": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.158"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_12_5_7_two_hyp": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.158"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

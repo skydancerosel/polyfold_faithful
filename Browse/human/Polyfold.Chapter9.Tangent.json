@@ -1,0 +1,375 @@
+{
+ "Polyfold.EpGroupoid.Gr": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GrObj": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasIndependentTangentSums": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.tangentSum": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.tangentSum_eq_of_isGoodPoint": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.tangentSum_transport": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.transport": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.SmoothCat": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TangentBranchingHyp": {
+  "reading": null,
+  "book": [
+   "V9.23",
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grProj": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grPush": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grPush_comp": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grPush_mem": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grPush_tangentValue": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grPush_unit": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums_of_dimPartsAgreeNear": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums_of_isOfDim": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums_of_subset_goodSet": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_tangentTheta": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_tangentTheta_zero": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isFunctorial_tangentTheta": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.sum_tangent_eq_sum_tangent": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentBranchingHyp_zero": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_eq_tangentMapOn_hat": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "V8.12",
+   "V9.11",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_injOn": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_unit_of_eq": {
+  "reading": null,
+  "book": [
+   "V9.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentSection": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentSubmanifold": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentTheta": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentTheta_eq": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentTheta_nonneg": {
+  "reading": null,
+  "book": [
+   "V9.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentValue": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentValue_eq": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_2_1": {
+  "reading": null,
+  "book": [
+   "V9.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasTangentSlicesAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_submanifoldTangent_iff": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldTangent": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldTangent_image": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldTangent_inter_isOpen": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldTangent_subset_tangentFiber": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasIndependentTangentSums_indicator": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

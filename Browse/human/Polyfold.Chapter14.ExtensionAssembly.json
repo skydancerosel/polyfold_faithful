@@ -1,0 +1,249 @@
+{
+ "Polyfold.SBLocalization.AssemblyHyp": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.crit": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.critV": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.crit_nonempty": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.critτ": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.domSupp_mult_subset": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.exists_cutoff": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.extension": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isOpen_critV": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isSaturated_boundaryDomSupp": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isStructurable_mult": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isWFunctor_mult": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.mult": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.mult_boundary": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.mult_eq": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.mult_of_not_mem_C": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.s0_eq_zero": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.ssec_boundary": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CriterionData.hasLocalSectionStructure": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.assemblyHyp_of_boundary_eq_empty": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.emptyAssemblyInput": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.emptyTransportInput": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.emptyZSetup": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_comp_inv": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fibAct_eq_fiberZero_iff": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_extension_statement_of_assembly": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_of_assembly": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

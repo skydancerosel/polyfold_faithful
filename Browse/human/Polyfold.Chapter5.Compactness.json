@@ -1,0 +1,210 @@
+{
+ "Polyfold.IsBasicGerm.exists_isCompact_bdd": {
+  "reading": null,
+  "book": [
+   "V5.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsBasicGerm.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsConjugateToBasicGerm.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsConjugateToBasicGerm.shift_germ": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.exists_isCompact_bdd": {
+  "reading": null,
+  "book": [
+   "V5.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleMap.exists_fiber_bound_one": {
+  "reading": null,
+  "book": [
+   "V5.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tendsto_smoothLevel_iff": {
+  "reading": null,
+  "book": [
+   "V5.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.shiftParam": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.AuxLe": {
+  "reading": null,
+  "book": [
+   "V5.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.auxLe_of_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V5.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProper": {
+  "reading": null,
+  "book": [
+   "V5.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProper.isWeaklyProper": {
+  "reading": null,
+  "book": [
+   "V5.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsWeaklyProper": {
+  "reading": null,
+  "book": [
+   "V5.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsWeaklyProper.isCompact_solutionSet": {
+  "reading": null,
+  "book": [
+   "V5.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_2_5_chart": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_nbhd_isCompact_closure_bdd": {
+  "reading": null,
+  "book": [
+   "V5.9",
+   "V5.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCompact_solutionSet_level": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_5_3_4": {
+  "reading": null,
+  "book": [
+   "V5.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_2_iff": {
+  "reading": null,
+  "book": [
+   "V5.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_2_preprint": {
+  "reading": null,
+  "book": [
+   "V5.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_3": {
+  "reading": null,
+  "book": [
+   "V5.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_4": {
+  "reading": null,
+  "book": [
+   "V5.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

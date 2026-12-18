@@ -1,0 +1,51 @@
+{
+ "Polyfold.OrSpaceLoc": {
+  "reading": null,
+  "book": [
+   "V6.71",
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orLocalTransportLoc_good_iff": {
+  "reading": null,
+  "book": [
+   "V6.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orTopologyLoc": {
+  "reading": null,
+  "book": [
+   "V6.71",
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_11_loc": {
+  "reading": null,
+  "book": [
+   "V6.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_17_loc": {
+  "reading": null,
+  "book": [
+   "V6.74",
+   "V6.75",
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

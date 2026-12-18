@@ -1,0 +1,62 @@
+{
+ "Polyfold.EP.boundaryBranchedMeasureDim1_apply_all": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.boundaryBranchedMeasureEffDim1_apply_all": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.boundarySheet_finite_of_loc": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.boundarySheet_mem_finPointSheets_of_loc": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_15_dim1_all": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_16_dim1_all": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

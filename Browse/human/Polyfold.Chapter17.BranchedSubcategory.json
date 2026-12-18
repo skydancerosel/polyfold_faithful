@@ -1,0 +1,309 @@
+{
+ "Polyfold.EpGroupoid.isTameBranched_iff_exists": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.IsCompactBranched": {
+  "reading": null,
+  "book": [
+   "V17.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.IsManifoldTypeBranched": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.IsOrbifoldTypeBranched": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsBranchedSubcategory": {
+  "reading": null,
+  "book": [
+   "V17.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsBranchedSubcategory.unif": {
+  "reading": null,
+  "book": [
+   "V17.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsTameModel": {
+  "reading": null,
+  "book": [
+   "V17.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsTameModel.forall": {
+  "reading": null,
+  "book": [
+   "V17.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsTameSubcategory": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsTameVia": {
+  "reading": null,
+  "book": [
+   "V17.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_5_1_covering": {
+  "reading": null,
+  "book": [
+   "V17.94",
+   "G.216"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_5_3_two": {
+  "reading": null,
+  "book": [
+   "V17.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_5_4_three": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.image_modelOrbitMap_orbitSupp": {
+  "reading": null,
+  "book": [
+   "V17.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isBranchedEpSubgroupoid_modelPull_iff": {
+  "reading": null,
+  "book": [
+   "V17.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isBranchedEpSubgroupoid_unif_of_isCoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.94",
+   "G.216"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isCompactBranched_iff_model": {
+  "reading": null,
+  "book": [
+   "V17.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isManifoldType_modelPull_iff": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrbifoldType_modelPull_iff": {
+  "reading": null,
+  "book": [
+   "V17.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.localBranching_of_tr": {
+  "reading": null,
+  "book": [
+   "V17.94",
+   "G.216"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPull": {
+  "reading": null,
+  "book": [
+   "V17.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPull_modelPush": {
+  "reading": null,
+  "book": [
+   "V17.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPush": {
+  "reading": null,
+  "book": [
+   "V17.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPush_modelPull": {
+  "reading": null,
+  "book": [
+   "V17.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPush_pushTheta_comparison": {
+  "reading": null,
+  "book": [
+   "V17.96",
+   "G.218"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_5_2_one": {
+  "reading": null,
+  "book": [
+   "V17.95",
+   "G.218"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_5_2_two": {
+  "reading": null,
+  "book": [
+   "V17.95",
+   "G.218"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.pullTheta_comparison_modelPull": {
+  "reading": null,
+  "book": [
+   "V17.96",
+   "G.218"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.pushTheta_comparison_modelPull": {
+  "reading": null,
+  "book": [
+   "V17.96",
+   "G.218"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.isFunctorial_pushTheta": {
+  "reading": null,
+  "book": [
+   "V17.94",
+   "G.217"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.pushTheta": {
+  "reading": null,
+  "book": [
+   "V17.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.pushTheta_eq": {
+  "reading": null,
+  "book": [
+   "V17.94",
+   "G.217"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.IsFunctorial": {
+  "reading": null,
+  "book": [
+   "V17.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

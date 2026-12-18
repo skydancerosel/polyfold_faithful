@@ -1,0 +1,56 @@
+{
+ "Polyfold.MPolyfold.IsOrientedAt.map_tangentMapOn": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrTangent.map": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.mapDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.mapDiffeo_tangent": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartVec_tangentMapOn_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldTangent_image_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

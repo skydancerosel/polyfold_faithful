@@ -1,0 +1,210 @@
+{
+ "Polyfold.EpFunctor.continuous_mor": {
+  "reading": null,
+  "book": [
+   "V7.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ofContinuous": {
+  "reading": null,
+  "book": [
+   "V7.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.conjIsotropy": {
+  "reading": null,
+  "book": [
+   "V7.16",
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.conjIsotropy_val": {
+  "reading": null,
+  "book": [
+   "V7.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_mor_iff_continuous": {
+  "reading": null,
+  "book": [
+   "V7.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_mor_of_continuous": {
+  "reading": null,
+  "book": [
+   "V7.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isotropyConj_eq_isotropyConj_conj": {
+  "reading": null,
+  "book": [
+   "V7.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_1_11": {
+  "reading": null,
+  "book": [
+   "V7.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_1_11_of_isProperMap": {
+  "reading": null,
+  "book": [
+   "V7.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_1_11_swap": {
+  "reading": null,
+  "book": [
+   "V7.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_1_11_swap_of_isProperMap": {
+  "reading": null,
+  "book": [
+   "V7.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mor_eq_srcInv_obj_src": {
+  "reading": null,
+  "book": [
+   "V7.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nat_card_isotropy_eq": {
+  "reading": null,
+  "book": [
+   "V7.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonempty_isotropy_mulEquiv": {
+  "reading": null,
+  "book": [
+   "V7.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_10": {
+  "reading": null,
+  "book": [
+   "V7.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_10_of_isProperMap": {
+  "reading": null,
+  "book": [
+   "V7.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_12": {
+  "reading": null,
+  "book": [
+   "V7.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_8": {
+  "reading": null,
+  "book": [
+   "V7.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_8_isOpenQuotientMap": {
+  "reading": null,
+  "book": [
+   "V7.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_8_map_nhds": {
+  "reading": null,
+  "book": [
+   "V7.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_9": {
+  "reading": null,
+  "book": [
+   "V7.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_9_firstCountableTopology": {
+  "reading": null,
+  "book": [
+   "V7.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_9_of_hasAntitoneBasis": {
+  "reading": null,
+  "book": [
+   "V7.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "Polyfold.EpGroupoid.GoodSystem.isGoodIn_univ": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsGoodIn": {
+  "reading": null,
+  "book": [
+   "V13.7",
+   "G.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsGoodIn.closure_subset": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsGoodIn.isGoodOn": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsProperSubsetIn": {
+  "reading": null,
+  "book": [
+   "V13.7",
+   "G.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.closure_subset_of_isProperSubsetIn": {
+  "reading": null,
+  "book": [
+   "V13.7",
+   "G.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_localSection": {
+  "reading": null,
+  "book": [
+   "V13.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_mor_tgt_mem": {
+  "reading": null,
+  "book": [
+   "V13.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isGoodIn_iff": {
+  "reading": null,
+  "book": [
+   "V13.7",
+   "G.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperMap_iff_ultrafilter_of_isInducing": {
+  "reading": null,
+  "book": [
+   "V13.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubsetIn_iff_ultrafilter": {
+  "reading": null,
+  "book": [
+   "V13.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubsetIn_of_isProperSubset": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_iff_ultrafilter": {
+  "reading": null,
+  "book": [
+   "V13.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_of_isProperSubsetIn": {
+  "reading": null,
+  "book": [
+   "V13.7",
+   "G.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subSrc": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subTgt": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_13_1_7_book": {
+  "reading": null,
+  "book": [
+   "V13.7",
+   "G.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

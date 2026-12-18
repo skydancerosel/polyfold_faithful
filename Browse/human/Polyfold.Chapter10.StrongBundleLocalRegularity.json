@@ -1,0 +1,79 @@
+{
+ "Polyfold.EpStrongBundle.HasLRLocal": {
+  "reading": null,
+  "book": [
+   "V10.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.exists_transport": {
+  "reading": null,
+  "book": [
+   "V10.72",
+   "G.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.transport_Γ": {
+  "reading": null,
+  "book": [
+   "V10.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor.obj_lrAct": {
+  "reading": null,
+  "book": [
+   "V10.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.hasLRLocal_iff_of_equivariant": {
+  "reading": null,
+  "book": [
+   "V10.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isLRLocal_iff_hasLRLocal": {
+  "reading": null,
+  "book": [
+   "V10.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_10_4_6": {
+  "reading": null,
+  "book": [
+   "V10.61",
+   "V10.72",
+   "G.122",
+   "G.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_10_5_6": {
+  "reading": null,
+  "book": [
+   "V10.61",
+   "G.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

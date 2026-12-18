@@ -1,0 +1,41 @@
+{
+ "Polyfold.SBLocalization.IsCanonicalFor.eq_pullSection": {
+  "reading": null,
+  "book": [
+   "V15.51",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCanonicalFor.pullSection_eq_pullSection": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCanonicalPerturbation.eq_pullback": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.canonSum_pullOr": {
+  "reading": null,
+  "book": [
+   "V15.51",
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

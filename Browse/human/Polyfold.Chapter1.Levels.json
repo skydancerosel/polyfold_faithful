@@ -1,0 +1,319 @@
+{
+ "Polyfold.IsSc0.shift": {
+  "reading": null,
+  "book": [
+   "V1.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Levels": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Levels.contDiffOn": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Levels.continuousOn_clm": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Levels.isSc1With": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Levels.toBase_apply": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.contDiffOn_level": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.continuousOn_levelDeriv": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.continuousOn_levelDeriv_clm": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.exists_levelDeriv": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.hasFDerivWithinAt_level": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.isSc1Levels": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.levelDeriv_eq": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.levelMap_tangentMapWith": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.shift": {
+  "reading": null,
+  "book": [
+   "V1.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.toBase_levelDeriv": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScDomain.shift": {
+  "reading": null,
+  "book": [
+   "V1.16",
+   "V1.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.contDiffOn_levels": {
+  "reading": null,
+  "book": [
+   "V1.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.of_contDiffOn_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V1.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.of_contDiffOn_levels": {
+  "reading": null,
+  "book": [
+   "V1.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.shift": {
+  "reading": null,
+  "book": [
+   "V1.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.contDiffOn_base": {
+  "reading": null,
+  "book": [
+   "V1.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.contDiffOn_levels": {
+  "reading": null,
+  "book": [
+   "V1.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.contDiffOn_levels'": {
+  "reading": null,
+  "book": [
+   "V1.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.contDiffOn_levels_of_le": {
+  "reading": null,
+  "book": [
+   "V1.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.shift": {
+  "reading": null,
+  "book": [
+   "V1.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shift_tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.12",
+   "V1.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.contDiffOn_clm_comp_of_isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuousOn_clm_comp_of_isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_1_2_5": {
+  "reading": null,
+  "book": [
+   "V1.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_1_2_5_base": {
+  "reading": null,
+  "book": [
+   "V1.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_delta_of_continuousOn": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelDeriv": {
+  "reading": null,
+  "book": [
+   "V1.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_2_1": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_2_4": {
+  "reading": null,
+  "book": [
+   "V1.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

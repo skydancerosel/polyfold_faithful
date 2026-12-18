@@ -1,0 +1,21 @@
+{
+ "Polyfold.MPolyfold.IsMorseOrRegularPoint.morseClause": {
+  "reading": null,
+  "book": [
+   "V5.71",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothParam.fderivWithin_ne_zero_congr": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

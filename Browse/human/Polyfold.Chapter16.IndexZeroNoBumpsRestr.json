@@ -1,0 +1,47 @@
+{
+ "Polyfold.EP.isPointTame_sub": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PointSolution.countEff_restr": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PointSolution.count_restr": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PointSolution.restr": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointCount_eq_of_isTransversalPerturbation_restr": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

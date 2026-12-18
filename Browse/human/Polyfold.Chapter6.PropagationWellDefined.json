@@ -1,0 +1,111 @@
+{
+ "Polyfold.HasLocalPropagation": {
+  "reading": null,
+  "book": [
+   "V6.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.congr_data": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_congr_data": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_eq_of_prefix": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuous_principal_pullbackSlice": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isZeroAt_sectionAdd_combo": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linAt_principal_combo": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_7": {
+  "reading": null,
+  "book": [
+   "V6.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.push_eq_of_homotopy": {
+  "reading": null,
+  "book": [
+   "V6.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sqEdge": {
+  "reading": null,
+  "book": [
+   "V6.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sqPath": {
+  "reading": null,
+  "book": [
+   "V6.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_11": {
+  "reading": null,
+  "book": [
+   "V6.48",
+   "G.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

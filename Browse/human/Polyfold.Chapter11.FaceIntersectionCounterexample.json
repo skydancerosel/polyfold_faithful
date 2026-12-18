@@ -1,0 +1,32 @@
+{
+ "Polyfold.EpGroupoid.FacesMeetInFaces": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceMeetExample.isEpFaceStructured_XV": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceMeetExample.not_facesMeetInFaces": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

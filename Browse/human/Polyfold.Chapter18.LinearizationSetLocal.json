@@ -1,0 +1,93 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.definition_18_1_4_local": {
+  "reading": null,
+  "book": [
+   "V18.9",
+   "G.237"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_index_linSetLoc": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_linZeroLoc_transAct": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linOpLoc": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linPush_mem_linSetLoc": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSetLoc": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSetLocAt": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSetLoc_eq_linSetLocAt": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSet_subset_linSetLoc": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "Polyfold.HalfSpaceBundle.boundaryTheta_halfSEP_witness": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.hasFullBoundaryWeight_halfSEP_graphSection": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.isInGeneralPositionAt_graphSection": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

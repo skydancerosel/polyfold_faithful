@@ -1,0 +1,236 @@
+{
+ "Polyfold.LocalTransport": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.IsFine": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.IsLebesgueNumber": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.exists_isLebesgueNumber": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.exists_isSqLebesgueNumber": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.isFine_of_isLebesgueNumber": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.push_congr": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.push_eq_push": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.push_eq_refl": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transportN": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transportN_eq_of_isFine": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transportN_eq_push": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transportN_square": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_concatPath": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_congr": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_const": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_eq_of_isScHomotopyRel": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_eq_push": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_halves": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_reparam": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_unique": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.dSeg": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.equiv_paste_squares": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hSeg": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.vSeg": {
+  "reading": null,
+  "book": [
+   "V6.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

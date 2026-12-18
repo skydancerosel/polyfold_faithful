@@ -1,0 +1,38 @@
+{
+ "Polyfold.EpGroupoid.fact_3_subObj": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.fact_4_subObj": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subObjInclusionCLM": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subObjRetractionCLM": {
+  "reading": null,
+  "book": [
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

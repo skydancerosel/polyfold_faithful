@@ -1,0 +1,40 @@
+{
+ "Polyfold.ChartPoint.ivOrFirst₀_conj": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.IsIntervalProductAt": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.orVia_ivFirstFun": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.orVia_ivOrFirst₀": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

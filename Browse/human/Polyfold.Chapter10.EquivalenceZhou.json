@@ -1,0 +1,75 @@
+{
+ "Polyfold.EP.isLR_iff_lift_self": {
+  "reading": null,
+  "book": [
+   "V10.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isSLR_iff_of_isLR_iff": {
+  "reading": null,
+  "book": [
+   "V10.16",
+   "G.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isZhou_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V10.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isZhou_of_isZhou_right": {
+  "reading": null,
+  "book": [
+   "V10.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.proposition_10_1_17": {
+  "reading": null,
+  "book": [
+   "V10.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangentMor_mor": {
+  "reading": null,
+  "book": [
+   "V10.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_smoothSet_src_iff": {
+  "reading": null,
+  "book": [
+   "V10.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_smoothSet_tgt_iff": {
+  "reading": null,
+  "book": [
+   "V10.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

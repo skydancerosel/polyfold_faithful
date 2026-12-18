@@ -1,0 +1,143 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.continuous_orbitMap_whitneyCatProj": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.eq_whitneyOrbitTopology": {
+  "reading": null,
+  "book": [
+   "V17.106",
+   "G.222"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOpenEmbedding_whitneyOrbitChart": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScSmoothMap_whitneyTrBundleProj": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.metrizableSpace_whitneyOrbitTopology": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_6_1_hyp": {
+  "reading": null,
+  "book": [
+   "V17.106",
+   "G.222"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_proposition_17_6_1": {
+  "reading": null,
+  "book": [
+   "V17.106",
+   "G.222"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyConstruction": {
+  "reading": null,
+  "book": [
+   "V17.106",
+   "G.222"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyConstruction_hasUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyGCT": {
+  "reading": null,
+  "book": [
+   "V17.106",
+   "G.222"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyOrbitTopology": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTrBundleProj": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyUnif": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.wtrNPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.wtrN_isScSmoothMap_mul": {
+  "reading": null,
+  "book": [
+   "V17.106",
+   "G.222"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

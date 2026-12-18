@@ -1,0 +1,88 @@
+{
+ "Polyfold.MPolyfold.completeSpace_tangentFiber": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.definition_2_3_14": {
+  "reading": null,
+  "book": [
+   "V2.19",
+   "G.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_transition_clm": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSubspace_tangentFiberModel": {
+  "reading": null,
+  "book": [
+   "V2.19",
+   "G.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberContinuousLinearEquiv": {
+  "reading": null,
+  "book": [
+   "V2.19",
+   "G.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberLinearEquiv": {
+  "reading": null,
+  "book": [
+   "V2.19",
+   "V2.21",
+   "G.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberTransition": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberTransitionEquiv": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.transitionCLM_mem_range_toBase": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

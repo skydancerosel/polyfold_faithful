@@ -1,0 +1,77 @@
+{
+ "Polyfold.GCT": {
+  "reading": null,
+  "book": [
+   "V17.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.reflection": {
+  "reading": null,
+  "book": [
+   "V17.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.reflection_exists_ne_unit": {
+  "reading": null,
+  "book": [
+   "V17.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.translation": {
+  "reading": null,
+  "book": [
+   "V17.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory": {
+  "reading": null,
+  "book": [
+   "V17.1",
+   "V19.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.translation": {
+  "reading": null,
+  "book": [
+   "V17.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.definition_17_1_2": {
+  "reading": null,
+  "book": [
+   "V17.2",
+   "G.194"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.metrizableSpace_translation_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V17.2",
+   "G.194"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

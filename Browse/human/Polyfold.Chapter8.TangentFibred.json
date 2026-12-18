@@ -1,0 +1,84 @@
+{
+ "Polyfold.EpGroupoid.compPolyfold": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScDiffeoOn_tangentCompPairs": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "V8.9",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_2_book": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_2_compMul": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "V8.9",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_2_tangentMul": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.range_tangentCompPairs": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentCompPairs": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalScDiffeo_of_comp_eq": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

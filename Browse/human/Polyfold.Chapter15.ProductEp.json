@@ -1,0 +1,111 @@
+{
+ "Polyfold.EpGroupoid.degIndex_prod": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isTame_prod": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.prod": {
+  "reading": null,
+  "book": [
+   "V15.17",
+   "G.160"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.prodFst": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.prodSnd": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.prod_isScSmoothCompSheet": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.prod_π_eq_π_iff": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.prod": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.prodMap": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.prodMap": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothOn.prodMap": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isProperMap_domRestrict_prod": {
+  "reading": null,
+  "book": [
+   "V15.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

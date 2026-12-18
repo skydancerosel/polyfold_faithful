@@ -1,0 +1,93 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasTransportedScPlusSections": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.definition_18_1_4_hyp": {
+  "reading": null,
+  "book": [
+   "V18.9",
+   "G.237"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_index_linSet_hyp": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linOp": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linPush_mem_linSet_hyp": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSetAt": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSetAt_index": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSetAt_subset_hyp": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linSet_eq_linSetAt_hyp": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.mem_linSet_iff": {
+  "reading": null,
+  "book": [
+   "V18.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

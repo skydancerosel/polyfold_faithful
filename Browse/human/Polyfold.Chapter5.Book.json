@@ -1,0 +1,237 @@
+{
+ "Polyfold.GenCompactHomotopyWitness.arctanTime": {
+  "reading": null,
+  "book": [
+   "V5.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GenCompactHomotopyWitness.hasSurjDerivAt_arctanTime": {
+  "reading": null,
+  "book": [
+   "V5.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GenCompactHomotopyWitness.isSubmersiveGenCompactHomotopy_witness": {
+  "reading": null,
+  "book": [
+   "V5.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GenCompactHomotopyWitness.not_isGenCompactHomotopy_witness": {
+  "reading": null,
+  "book": [
+   "V5.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasSurjDerivAt": {
+  "reading": null,
+  "book": [
+   "V5.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.auxLe_fiberZero": {
+  "reading": null,
+  "book": [
+   "V5.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsCompactFredholmRestriction": {
+  "reading": null,
+  "book": [
+   "V5.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGenCompactHomotopy.isSubmersiveGenCompactHomotopy": {
+  "reading": null,
+  "book": [
+   "V5.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProper.isWeaklyProperOnU": {
+  "reading": null,
+  "book": [
+   "V5.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProperLtInfty": {
+  "reading": null,
+  "book": [
+   "V5.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProperLtInfty.isProper": {
+  "reading": null,
+  "book": [
+   "V5.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProperLtInfty.isWeaklyProperLtInfty": {
+  "reading": null,
+  "book": [
+   "V5.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsSubmersiveGenCompactHomotopy": {
+  "reading": null,
+  "book": [
+   "V5.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsSubmersiveGenCompactHomotopy.isCompact_solutionSet_restrict": {
+  "reading": null,
+  "book": [
+   "V5.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsWeaklyProperLtInfty": {
+  "reading": null,
+  "book": [
+   "V5.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsWeaklyProperLtInfty.isWeaklyProperOnU": {
+  "reading": null,
+  "book": [
+   "V5.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsWeaklyProperOnU": {
+  "reading": null,
+  "book": [
+   "V5.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsWeaklyProperOnU.isCompact_solutionSet": {
+  "reading": null,
+  "book": [
+   "V5.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isCompactFredholmRestriction_of_eq_empty": {
+  "reading": null,
+  "book": [
+   "V5.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isWeaklyProperOnU_iff": {
+  "reading": null,
+  "book": [
+   "V5.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isZeroAt_of_not_mem_of_support_subset": {
+  "reading": null,
+  "book": [
+   "V5.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSubMPolyfold_solutionSet_of_manifold": {
+  "reading": null,
+  "book": [
+   "V5.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_3_16": {
+  "reading": null,
+  "book": [
+   "V5.69",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_2": {
+  "reading": null,
+  "book": [
+   "V5.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_2_2_tfae": {
+  "reading": null,
+  "book": [
+   "V5.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_5": {
+  "reading": null,
+  "book": [
+   "V5.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

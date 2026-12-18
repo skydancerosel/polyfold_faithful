@@ -1,0 +1,147 @@
+{
+ "Polyfold.GroupoidalCategory.expBasic": {
+  "reading": null,
+  "book": [
+   "V19.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.expBasic_exists_trans": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.expBasic_hB": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.expBasic_metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.expBasic_not_lemma_19_4_3": {
+  "reading": null,
+  "book": [
+   "V19.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.expBasic_propernessV2": {
+  "reading": null,
+  "book": [
+   "V19.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.gluedBasic_hB": {
+  "reading": null,
+  "book": [
+   "V19.44",
+   "G.258"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.gluedBasic_not_propernessV1": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.gluedBasic_not_propernessV2": {
+  "reading": null,
+  "book": [
+   "V19.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.gluedBasic_propernessV3": {
+  "reading": null,
+  "book": [
+   "V19.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_lemma_19_4_3": {
+  "reading": null,
+  "book": [
+   "V19.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.proposition_19_4_2_v3_without_limit": {
+  "reading": null,
+  "book": [
+   "V19.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflectionBasic_hB": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflectionBasic_metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflectionBasic_propernessV2": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.reflectionBasic_t2Space": {
+  "reading": null,
+  "book": [
+   "V19.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

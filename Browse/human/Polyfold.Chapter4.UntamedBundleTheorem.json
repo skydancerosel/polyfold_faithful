@@ -1,0 +1,92 @@
+{
+ "Polyfold.StrongBundle.IsTameBundle": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isScFredholmGerm2021_not_2017": {
+  "reading": null,
+  "book": [
+   "V3.131",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isScFredholmGerm2021_not_tame": {
+  "reading": null,
+  "book": [
+   "V3.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isTameBundle_bundle": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.not_isScFredholmGermTame_sec_zero": {
+  "reading": null,
+  "book": [
+   "V3.131",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.not_theorem_3_6_8_conclusion": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.theorem_3_1_22_untamed_not": {
+  "reading": null,
+  "book": [
+   "V3.94",
+   "V3.103",
+   "V3.130",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.theorem_3_6_8_untamed_example": {
+  "reading": null,
+  "book": [
+   "V3.115",
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.theorem_3_6_8_untamed_not": {
+  "reading": null,
+  "book": [
+   "V3.85",
+   "V3.115",
+   "V3.130",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

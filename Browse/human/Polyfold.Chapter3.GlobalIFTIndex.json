@@ -1,0 +1,39 @@
+{
+ "Polyfold.StrongBundle.IsLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V3.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsLinSurjAt.linAt_surjective": {
+  "reading": null,
+  "book": [
+   "V3.100",
+   "V5.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsSurjLinOfIndex": {
+  "reading": null,
+  "book": [
+   "V3.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPositionIn_of_subset": {
+  "reading": null,
+  "book": [
+   "V3.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

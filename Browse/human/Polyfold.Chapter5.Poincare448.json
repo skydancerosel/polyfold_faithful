@@ -1,0 +1,39 @@
+{
+ "Polyfold.LocalPoincare": {
+  "reading": null,
+  "book": [
+   "V4.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_primitive_of_factor": {
+  "reading": null,
+  "book": [
+   "V4.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasPoincare_lift": {
+  "reading": null,
+  "book": [
+   "V4.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_4_8_of_local": {
+  "reading": null,
+  "book": [
+   "V4.95",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

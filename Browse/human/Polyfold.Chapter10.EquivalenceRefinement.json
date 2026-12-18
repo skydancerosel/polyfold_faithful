@@ -1,0 +1,155 @@
+{
+ "Polyfold.EpGroupoid.Examples.isEquivalence_reflectionCover": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.not_injective_reflectionCover_obj": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.reflectionCover": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.epGroupoid": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.exists_isProperMap": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.functor": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.groupoidStr": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.isLocalScDiffeo_src": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.isLocalScDiffeo_tgt": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.isScSmoothCompSheet": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.morPolyfold": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.morSet": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.objPolyfold": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.objSet": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.proposition_10_1_3": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenCover.univ": {
+  "reading": null,
+  "book": [
+   "V10.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

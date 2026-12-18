@@ -1,0 +1,146 @@
+{
+ "Polyfold.EpGroupoid.corollary_7_3_6": {
+  "reading": null,
+  "book": [
+   "V7.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_3_8": {
+  "reading": null,
+  "book": [
+   "V7.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.corollary_7_3_8_of_isCompact": {
+  "reading": null,
+  "book": [
+   "V7.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isOpen_metrizableSpace_closure": {
+  "reading": null,
+  "book": [
+   "V7.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_metrizable_nhds_subtype": {
+  "reading": null,
+  "book": [
+   "V7.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_3_2": {
+  "reading": null,
+  "book": [
+   "V7.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_3_2_naturalRep": {
+  "reading": null,
+  "book": [
+   "V7.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_3_3": {
+  "reading": null,
+  "book": [
+   "V7.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_3_4": {
+  "reading": null,
+  "book": [
+   "V7.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_7_3_5": {
+  "reading": null,
+  "book": [
+   "V7.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.locallyPathConnectedSpace_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V7.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.metrizableSpace_of_paracompactSpace_subtype": {
+  "reading": null,
+  "book": [
+   "V7.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.metrizableSpace_orbitRel_quotient_naturalRep": {
+  "reading": null,
+  "book": [
+   "V7.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.t1Space_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V7.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_3_1": {
+  "reading": null,
+  "book": [
+   "V7.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_3_1_metrizable": {
+  "reading": null,
+  "book": [
+   "V7.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

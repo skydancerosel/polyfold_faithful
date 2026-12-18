@@ -1,0 +1,57 @@
+{
+ "Polyfold.DerivCondition": {
+  "reading": null,
+  "book": [
+   "V3.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.contrMap358_contraction": {
+  "reading": null,
+  "book": [
+   "V3.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.famInv_isScSmooth_of": {
+  "reading": null,
+  "book": [
+   "V3.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fiberIsoMap_isStrongBundleIso": {
+  "reading": null,
+  "book": [
+   "V3.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.norm_sub_sub_le_of_hasFDerivWithinAt_segment": {
+  "reading": null,
+  "book": [
+   "V3.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_7_1_of_family": {
+  "reading": null,
+  "book": [
+   "V3.88",
+   "G.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

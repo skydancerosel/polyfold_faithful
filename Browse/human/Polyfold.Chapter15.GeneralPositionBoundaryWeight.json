@@ -1,0 +1,88 @@
+{
+ "Polyfold.SBLocalization.bijective_cylEndProj_one": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.bijective_cylEndProj_zero": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryTheta_cyl_one": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryTheta_cyl_zero": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryTheta_eq_of_isInGeneralPositionAt": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_branch_mem_submanifoldBoundary": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasFullBoundaryWeight_cyl": {
+  "reading": null,
+  "book": [
+   "V15.48",
+   "G.190"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasFullBoundaryWeight_of_generalPosition": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPositionAt_of_isBoundaryFaceOnto": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "Polyfold.StrongBundle.IsSurjLinOfIndex.finrank_linKer": {
+  "reading": null,
+  "book": [
+   "V6.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_local_frame_linKer": {
+  "reading": null,
+  "book": [
+   "V6.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_subspaceFamily_linKer": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fderiv_mem_linKer": {
+  "reading": null,
+  "book": [
+   "V6.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasFDerivAt_scDeriv_rn": {
+  "reading": null,
+  "book": [
+   "V6.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

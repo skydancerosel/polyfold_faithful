@@ -1,0 +1,75 @@
+{
+ "Polyfold.PolyfoldClass.PointSuborbifold": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.PointSuborbifold.countEff_eq_of_hasCobordismEff": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.PointSuborbifold.count_eq_of_hasCobordism": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.PointOrientedPerturbation": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_hcob_witness": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_of_model": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_of_model_statement": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_statement": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

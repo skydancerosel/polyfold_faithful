@@ -1,0 +1,111 @@
+{
+ "Polyfold.EpGroupoid.isSaturated_boundary": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_14_3_8": {
+  "reading": null,
+  "book": [
+   "V14.20",
+   "G.169"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CorrExtension.OhatObj": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CorrExtension.OhatObj_of_mem": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CorrExtension.proposition_14_3_8": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.P6Nbhds": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.P6Nbhds.closure_subset": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.P6Nbhds.exists_": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.P6Nbhds.nbhdObj": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.P6Nbhds.nbhdObj_of_mem": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.nbhdObj": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P5Nbhds.nbhdObj_of_mem": {
+  "reading": null,
+  "book": [
+   "V14.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

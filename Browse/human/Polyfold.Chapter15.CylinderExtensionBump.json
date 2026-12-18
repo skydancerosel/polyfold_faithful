@@ -1,0 +1,58 @@
+{
+ "Polyfold.SBLocalization.corollary_15_3_10_3_bump": {
+  "reading": null,
+  "book": [
+   "V15.34",
+   "G.162",
+   "G.180"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_3_collar": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cylExtension": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isStructurable_cylExtension": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.corollary_15_3_10_3_collar_epSEP": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.corollary_15_3_10_3_collar_epSEP_nonempty": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

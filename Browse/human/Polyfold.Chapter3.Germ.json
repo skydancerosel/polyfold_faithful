@@ -1,0 +1,182 @@
+{
+ "Polyfold.IsPartialQuadrant.isQuadrantLike": {
+  "reading": null,
+  "book": [
+   "V3.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsQuadrantLike": {
+  "reading": null,
+  "book": [
+   "V3.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0Germ": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Germ": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1Germ.comp": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1GermWith": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.isScSmoothGerm": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothGerm": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.isSckGerm": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm": {
+  "reading": null,
+  "book": [
+   "V3.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm.comp": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm.congr": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm.mono": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSckGerm.pair": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm": {
+  "reading": null,
+  "book": [
+   "V3.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.MapsToGerm": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.ofSet": {
+  "reading": null,
+  "book": [
+   "V3.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.tangent": {
+  "reading": null,
+  "book": [
+   "V3.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.uniqueDiffWithinAt": {
+  "reading": null,
+  "book": [
+   "V3.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.isScSmoothGerm": {
+  "reading": null,
+  "book": [
+   "V3.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

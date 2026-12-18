@@ -1,0 +1,42 @@
+{
+ "Polyfold.SBLocalization.SDiagram.isInGeneralPosition_iff": {
+  "reading": null,
+  "book": [
+   "V15.58",
+   "V16.80",
+   "G.187"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isInGeneralPosition_pushMult_iff": {
+  "reading": null,
+  "book": [
+   "V15.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_pullback_iff": {
+  "reading": null,
+  "book": [
+   "V15.58",
+   "V16.80",
+   "G.187"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isReducedOntoAtLevel_pullback_iff": {
+  "reading": null,
+  "book": [
+   "V15.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

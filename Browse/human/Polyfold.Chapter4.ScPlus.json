@@ -1,0 +1,290 @@
+{
+ "Polyfold.IsScPlus": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlus.comp_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlus.exists_scPlus_deriv": {
+  "reading": null,
+  "book": [
+   "V4.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlus.iff_exists": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlus.isCompactOperator_deriv": {
+  "reading": null,
+  "book": [
+   "V4.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlus.isScSmooth": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlus.mem_range_succ": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusRetract": {
+  "reading": null,
+  "book": [
+   "V4.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusRetract.isScPlus": {
+  "reading": null,
+  "book": [
+   "V4.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.comp_isScPlus": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScPlusRetractionOn": {
+  "reading": null,
+  "book": [
+   "V4.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_toLevelOne_iff": {
+  "reading": null,
+  "book": [
+   "V4.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelChart_toLevelOne": {
+  "reading": null,
+  "book": [
+   "V4.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_4_1_8_chart": {
+  "reading": null,
+  "book": [
+   "V4.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_1_3_isScDiffeo": {
+  "reading": null,
+  "book": [
+   "V4.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_1_3_levelVal": {
+  "reading": null,
+  "book": [
+   "V4.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.toLevelOne": {
+  "reading": null,
+  "book": [
+   "V4.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.finiteDimensional_lvl": {
+  "reading": null,
+  "book": [
+   "V4.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.liftOne": {
+  "reading": null,
+  "book": [
+   "V4.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.scIsoConst": {
+  "reading": null,
+  "book": [
+   "V4.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.toBase_surjective": {
+  "reading": null,
+  "book": [
+   "V4.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPlus.isScPlus": {
+  "reading": null,
+  "book": [
+   "V4.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus": {
+  "reading": null,
+  "book": [
+   "V4.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus.mem_lvlSet_succ": {
+  "reading": null,
+  "book": [
+   "V4.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finiteDimensional_range_of_isCompactOperator_of_idem": {
+  "reading": null,
+  "book": [
+   "V4.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScPlusRetract_iff_forall": {
+  "reading": null,
+  "book": [
+   "V4.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_1_5": {
+  "reading": null,
+  "book": [
+   "V4.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_1_7_i": {
+  "reading": null,
+  "book": [
+   "V4.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_1_7_ii": {
+  "reading": null,
+  "book": [
+   "V4.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_1_7_ii_tangentSpace": {
+  "reading": null,
+  "book": [
+   "V4.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_4_1_8": {
+  "reading": null,
+  "book": [
+   "V4.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_4_1_3_const": {
+  "reading": null,
+  "book": [
+   "V4.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

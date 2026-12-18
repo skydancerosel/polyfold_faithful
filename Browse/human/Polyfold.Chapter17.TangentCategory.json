@@ -1,0 +1,227 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.TangentCatMor": {
+  "reading": null,
+  "book": [
+   "V17.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.TangentCatObj": {
+  "reading": null,
+  "book": [
+   "V17.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_2_6": {
+  "reading": null,
+  "book": [
+   "V17.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.finite_tangentCatMor": {
+  "reading": null,
+  "book": [
+   "V17.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_10_mor": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_10_of_continuous": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_7": {
+  "reading": null,
+  "book": [
+   "V17.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_9": {
+  "reading": null,
+  "book": [
+   "V17.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflectionTangentUnifFunctor": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_lemma_17_2_10": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remarkMorEquiv": {
+  "reading": null,
+  "book": [
+   "V17.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remark_17_2_8": {
+  "reading": null,
+  "book": [
+   "V17.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentCatGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentCatMorEquiv": {
+  "reading": null,
+  "book": [
+   "V17.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentCatObjEquiv": {
+  "reading": null,
+  "book": [
+   "V17.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentCatProj": {
+  "reading": null,
+  "book": [
+   "V17.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentCategory": {
+  "reading": null,
+  "book": [
+   "V17.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentObj_iff": {
+  "reading": null,
+  "book": [
+   "V17.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTranslation": {
+  "reading": null,
+  "book": [
+   "V17.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentUnifFunctor": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentUnifMor": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentUnifObj": {
+  "reading": null,
+  "book": [
+   "V17.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentUnifObj_spec": {
+  "reading": null,
+  "book": [
+   "V17.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.transMap_hat_of_continuous": {
+  "reading": null,
+  "book": [
+   "V17.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.tangentMulAction": {
+  "reading": null,
+  "book": [
+   "V17.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

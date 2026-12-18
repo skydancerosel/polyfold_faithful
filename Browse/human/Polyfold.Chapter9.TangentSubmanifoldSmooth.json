@@ -1,0 +1,51 @@
+{
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isSmoothSubmanifold_tangentSubmanifold": {
+  "reading": null,
+  "book": [
+   "V9.23",
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isBranchedEpSubgroupoid_tangentTheta_general": {
+  "reading": null,
+  "book": [
+   "V9.23",
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentBranchingHyp": {
+  "reading": null,
+  "book": [
+   "V9.23",
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.isSmoothSubmanifold_tangent": {
+  "reading": null,
+  "book": [
+   "V9.23",
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.isScPlusRetractionOn_tmap": {
+  "reading": null,
+  "book": [
+   "G.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

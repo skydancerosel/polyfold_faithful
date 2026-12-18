@@ -1,0 +1,76 @@
+{
+ "Polyfold.QuadMapData": {
+  "reading": null,
+  "book": [
+   "V3.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.QuadMapData.IsSmoothHomeo": {
+  "reading": null,
+  "book": [
+   "V3.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.QuadMapData.IsSmoothHomeo.tangent": {
+  "reading": null,
+  "book": [
+   "V3.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.QuadMapData.iterTangent": {
+  "reading": null,
+  "book": [
+   "V3.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.QuadMapData.tangent": {
+  "reading": null,
+  "book": [
+   "V3.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.constProdIso": {
+  "reading": null,
+  "book": [
+   "V3.127"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_20": {
+  "reading": null,
+  "book": [
+   "V3.127",
+   "G.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_20_printed": {
+  "reading": null,
+  "book": [
+   "V3.127",
+   "G.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

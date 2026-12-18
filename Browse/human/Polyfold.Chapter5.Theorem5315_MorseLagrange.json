@@ -1,0 +1,47 @@
+{
+ "Polyfold.IsLagrangeNondegenerate": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_levelSet_param": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fderiv_lagrangian_eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.injective_hessian_comp_of_lagrange": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lagrangian": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

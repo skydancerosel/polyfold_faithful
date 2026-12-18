@@ -1,0 +1,79 @@
+{
+ "Polyfold.MPolyfold.relCast_relWedge_relOne": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relD_relWedge": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relGradedD_comp_self": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relGradedD_of_mul_of": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relGradedNonUnitalRing": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relWedge": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relWedge_assoc": {
+  "reading": null,
+  "book": [
+   "V4.91",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.relWedge_relOne": {
+  "reading": null,
+  "book": [
+   "V4.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

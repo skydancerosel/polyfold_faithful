@@ -1,0 +1,48 @@
+{
+ "Polyfold.MPolyfold.evenlyCovered_sigmaMap": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.bijective_hatModel_fibredMap": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatModelFunctor_isProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.141",
+   "G.231"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.isScDiffeo_hatModel_fibredMap": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.z3HatModel_isProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.141"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "Polyfold.MPolyfold.IsDescentMap": {
+  "reading": null,
+  "book": [
+   "V9.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.descend": {
+  "reading": null,
+  "book": [
+   "V9.64",
+   "G.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalScDiffeo_descend": {
+  "reading": null,
+  "book": [
+   "V9.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

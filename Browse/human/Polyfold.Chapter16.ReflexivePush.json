@@ -1,0 +1,49 @@
+{
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.hasReflexiveFibers_iff": {
+  "reading": null,
+  "book": [
+   "V16.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.hasReflexiveFibers_push": {
+  "reading": null,
+  "book": [
+   "V16.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.hasReflexiveFibers_iff": {
+  "reading": null,
+  "book": [
+   "V16.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.hasReflexiveFibers_iff_forall": {
+  "reading": null,
+  "book": [
+   "V16.51",
+   "V16.79",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.hasReflexiveFibers_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

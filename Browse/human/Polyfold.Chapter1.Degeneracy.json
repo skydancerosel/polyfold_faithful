@@ -1,0 +1,74 @@
+{
+ "Polyfold.degIndex": {
+  "reading": null,
+  "book": [
+   "V1.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndexWith": {
+  "reading": null,
+  "book": [
+   "V1.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_eq": {
+  "reading": null,
+  "book": [
+   "V1.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_quadrant": {
+  "reading": null,
+  "book": [
+   "V1.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_1_3_4": {
+  "reading": null,
+  "book": [
+   "V1.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_1_3_4_dim": {
+  "reading": null,
+  "book": [
+   "V1.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadrantDeg": {
+  "reading": null,
+  "book": [
+   "V1.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quadrantDeg_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V1.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

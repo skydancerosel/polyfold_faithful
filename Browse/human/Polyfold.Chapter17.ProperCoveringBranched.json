@@ -1,0 +1,140 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering.isBranchedEpSubgroupoid_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V17.142",
+   "G.233"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isCompactBranched_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isManifoldType_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isProperMap_orbitMap": {
+  "reading": null,
+  "book": [
+   "V17.142",
+   "G.233"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.comp_hat_eq_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.isProperCovering_τ": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.IsBranchedBase": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.IsBranchedHat": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.orbitSupp_comp_eq_preimage": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.proposition_17_8_16": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.proposition_17_8_16_four": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.proposition_17_8_16_one": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.proposition_17_8_16_two": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paracompactSpace_of_isProperMap": {
+  "reading": null,
+  "book": [
+   "V17.142",
+   "G.233"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_17_8_16_reflection": {
+  "reading": null,
+  "book": [
+   "V17.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

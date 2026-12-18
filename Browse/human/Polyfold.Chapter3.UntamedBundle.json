@@ -1,0 +1,95 @@
+{
+ "Polyfold.UntamedCorner.bundle": {
+  "reading": null,
+  "book": [
+   "V3.130",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.chart0": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isEmpty_tangentGermChart": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isGoodPositionGerm_sec_zero": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isScFredholmGerm2021_sec_zero": {
+  "reading": null,
+  "book": [
+   "V3.130",
+   "V3.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.isScSmoothSection_sec": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.not_isSubMPolyfold_zeroSet": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.sec": {
+  "reading": null,
+  "book": [
+   "V3.130",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.solutionSet_sec": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.UntamedCorner.subsingleton_fiber_zero": {
+  "reading": null,
+  "book": [
+   "V3.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

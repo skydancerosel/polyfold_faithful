@@ -1,0 +1,84 @@
+{
+ "Polyfold.BundledStrongBundle.corollary525_of_one_iff": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.corollary525_of_two_iff": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.corollary_5_2_5_family": {
+  "reading": null,
+  "book": [
+   "V5.13",
+   "G.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.corollary_5_2_5_tame_family": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.lift": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.range_baseIncl": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.range_totalIncl": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.sectionLift": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledStrongBundle.solutionSet_sectionLift": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

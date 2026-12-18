@@ -1,0 +1,498 @@
+{
+ "Polyfold.EP": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.comp": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ext": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.id": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ActsTrivially": {
+  "reading": null,
+  "book": [
+   "V7.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.EffIsotropy": {
+  "reading": null,
+  "book": [
+   "V7.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasParacompactOrbitSpace": {
+  "reading": null,
+  "book": [
+   "V7.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasPropernessProperty": {
+  "reading": null,
+  "book": [
+   "V7.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.HasScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V7.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsComponentCompact": {
+  "reading": null,
+  "book": [
+   "V7.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEffective": {
+  "reading": null,
+  "book": [
+   "V7.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEpSubgroupoid": {
+  "reading": null,
+  "book": [
+   "V7.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsProperSubset": {
+  "reading": null,
+  "book": [
+   "V7.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsTame": {
+  "reading": null,
+  "book": [
+   "V7.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalUniformizer": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep": {
+  "reading": null,
+  "book": [
+   "V7.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.mapsTo_Φ": {
+  "reading": null,
+  "book": [
+   "V7.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.translationGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.Φ_one": {
+  "reading": null,
+  "book": [
+   "V7.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRepFinite": {
+  "reading": null,
+  "book": [
+   "V7.25",
+   "V7.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ReducedMor": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ReducedRel": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Sheet": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Sheet.hat": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Sheet.isScDiffeoOn_hat": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.continuous_π": {
+  "reading": null,
+  "book": [
+   "V7.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndexOrbit": {
+  "reading": null,
+  "book": [
+   "V7.7",
+   "V11.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndexOrbit_π": {
+  "reading": null,
+  "book": [
+   "V7.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndex_src": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndex_tgt": {
+  "reading": null,
+  "book": [
+   "V7.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_hasPropernessProperty": {
+  "reading": null,
+  "book": [
+   "V7.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_sheet": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hat": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hat_src": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isEpSubgroupoid_univ": {
+  "reading": null,
+  "book": [
+   "V7.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScDiffeoOn_hat": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothCompSheet": {
+  "reading": null,
+  "book": [
+   "V7.3",
+   "V8.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_src": {
+  "reading": null,
+  "book": [
+   "V7.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_tgt": {
+  "reading": null,
+  "book": [
+   "V7.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_levelSet_src_iff": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_levelSet_tgt_iff": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_sheetAt": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonEffectivePart": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.one_mem_trivialSet": {
+  "reading": null,
+  "book": [
+   "V7.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitLevel": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.sheetAt": {
+  "reading": null,
+  "book": [
+   "V7.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "V8.12",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.trivial": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.trivialSet": {
+  "reading": null,
+  "book": [
+   "V7.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothComp": {
+  "reading": null,
+  "book": [
+   "V7.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothCompSheet": {
+  "reading": null,
+  "book": [
+   "V7.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothComp_iff_sheet": {
+  "reading": null,
+  "book": [
+   "V7.3",
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

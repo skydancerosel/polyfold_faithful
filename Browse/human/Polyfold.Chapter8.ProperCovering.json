@@ -1,0 +1,317 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering.bijective_fibredMap": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_fibredMap": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_mor": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_prod_fibredMap": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_prod_fibredMap_le": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.evenlyCovered_comp": {
+  "reading": null,
+  "book": [
+   "V8.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.eventually_ncard_fiber_eq": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.existsUnique_lift": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.exists_isomorphic_of_isomorphic": {
+  "reading": null,
+  "book": [
+   "V8.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.fiberCardFunctor": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.fiberCardOrbit": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.fiberIndex_eq": {
+  "reading": null,
+  "book": [
+   "V8.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.finite_morOn_fiber": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isLocallyConstant_fiberCardOrbit": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isLocallyConstant_ncard_fiber": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.isScDiffeo_fibredMap_comp": {
+  "reading": null,
+  "book": [
+   "V8.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_8_6_1": {
+  "reading": null,
+  "book": [
+   "V8.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_8_6_2": {
+  "reading": null,
+  "book": [
+   "V8.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_8_6_2_equiv": {
+  "reading": null,
+  "book": [
+   "V8.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_8_6_3": {
+  "reading": null,
+  "book": [
+   "V8.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.morOnClassEquiv": {
+  "reading": null,
+  "book": [
+   "V8.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.morOnFiberEquiv": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.ncard_fiber_eq_of_isomorphic": {
+  "reading": null,
+  "book": [
+   "V8.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.ncard_fiber_eq_sum": {
+  "reading": null,
+  "book": [
+   "V8.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.ncard_morOn_fiber": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.one_le_ncard_fiber": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.proposition_8_5_2": {
+  "reading": null,
+  "book": [
+   "V8.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.proposition_8_6_4": {
+  "reading": null,
+  "book": [
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.fiberClass": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.fiberClasses": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.fiberIndex": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.iUnion_fiberClass": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.morOn_fiberClass_eq": {
+  "reading": null,
+  "book": [
+   "V8.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.nat_card_isotropy_eq_of_mem_fiberClass": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pairwiseDisjoint_fiberClass": {
+  "reading": null,
+  "book": [
+   "V8.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

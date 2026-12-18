@@ -1,0 +1,42 @@
+{
+ "Polyfold.exists_mem_linKer_sliceProj_eq": {
+  "reading": null,
+  "book": [
+   "V6.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_5_isManifold": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_5_isSubmanifoldOfDim": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "G.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_5_submersion": {
+  "reading": null,
+  "book": [
+   "V6.34",
+   "V6.42",
+   "G.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

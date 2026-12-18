@@ -1,0 +1,107 @@
+{
+ "Polyfold.SBLocalization.BoundaryCommData": {
+  "reading": null,
+  "book": [
+   "V14.48",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.IsLocallyFiniteBoundaryFamily": {
+  "reading": null,
+  "book": [
+   "V14.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.Over": {
+  "reading": null,
+  "book": [
+   "V14.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.Over.ofTuple": {
+  "reading": null,
+  "book": [
+   "V14.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.Over.s_eq_of_eqOn": {
+  "reading": null,
+  "book": [
+   "V14.48",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.definition_13_4_5_boundary": {
+  "reading": null,
+  "book": [
+   "V14.48",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.lemma_14_5_2": {
+  "reading": null,
+  "book": [
+   "V14.48",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.lfSum": {
+  "reading": null,
+  "book": [
+   "V14.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.remark_14_5_3": {
+  "reading": null,
+  "book": [
+   "V14.48",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryCommData.smulOver": {
+  "reading": null,
+  "book": [
+   "V14.48",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_sectionSum": {
+  "reading": null,
+  "book": [
+   "V14.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

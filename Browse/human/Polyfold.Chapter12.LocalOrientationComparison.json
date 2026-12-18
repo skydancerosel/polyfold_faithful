@@ -1,0 +1,31 @@
+{
+ "Polyfold.orSpaceLocHomeomorph": {
+  "reading": null,
+  "book": [
+   "V6.75",
+   "V12.24",
+   "G.140"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orxLocEquiv": {
+  "reading": null,
+  "book": [
+   "V12.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orxLocEquiv_transport": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "Polyfold.SubspaceFamily.cont": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.contEquiv": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.cont_comp": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.cont_eq": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.cont_eq_transport": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.cont_self": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.cont_trans": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.detEquivOfSurjective": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.propagate": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.propagate_comp": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.propagate_self": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.propagate_trans": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabRayEquiv": {
+  "reading": null,
+  "book": [
+   "V6.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

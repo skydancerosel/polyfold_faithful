@@ -1,0 +1,182 @@
+{
+ "Polyfold.EpStrongBundle.IsStrongBundleNatTransMap": {
+  "reading": null,
+  "book": [
+   "V10.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleNatTransMap.toNatTrans": {
+  "reading": null,
+  "book": [
+   "V10.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatEquiv": {
+  "reading": null,
+  "book": [
+   "V10.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatEquiv.orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V10.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans": {
+  "reading": null,
+  "book": [
+   "V10.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.T_eq": {
+  "reading": null,
+  "book": [
+   "V10.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.T_val": {
+  "reading": null,
+  "book": [
+   "V10.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.isStrongBundleMap_T": {
+  "reading": null,
+  "book": [
+   "V10.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.isStrongBundleNatTransMap": {
+  "reading": null,
+  "book": [
+   "V10.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.obj_eq": {
+  "reading": null,
+  "book": [
+   "V10.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V10.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.refl": {
+  "reading": null,
+  "book": [
+   "V10.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.unique": {
+  "reading": null,
+  "book": [
+   "V10.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.StrongBundleNatTrans.unique_functor": {
+  "reading": null,
+  "book": [
+   "V10.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isStrongBundleEquivalence_of_inverse": {
+  "reading": null,
+  "book": [
+   "V10.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.Hom": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.equivalences": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.toEP": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.toEP_map_mem_equivalences": {
+  "reading": null,
+  "book": [
+   "V10.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

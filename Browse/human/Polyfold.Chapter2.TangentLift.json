@@ -1,0 +1,459 @@
+{
+ "Polyfold.IsBundleMapOn": {
+  "reading": null,
+  "book": [
+   "V2.92",
+   "G.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsBundleMapOn.fst_eq": {
+  "reading": null,
+  "book": [
+   "V2.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.retractTangentMap_isBundleMapOn": {
+  "reading": null,
+  "book": [
+   "V2.92",
+   "G.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.lower": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.transport_lower": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_shiftLevelInv": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_shiftLevelMap": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelChart_tangentShiftMap": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelLift_levelChart": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelLift_transition": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelOneEquiv": {
+  "reading": null,
+  "book": [
+   "V2.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelOneEquiv_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V2.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shiftLevelHomeomorph": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93",
+   "G.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shiftLevelInv": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shiftLevelMap": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shift_level_eq": {
+  "reading": null,
+  "book": [
+   "V2.16",
+   "V2.93",
+   "G.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.someChart": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_tangentLower": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentLower": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentProjShift": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentProjShiftTwo": {
+  "reading": null,
+  "book": [
+   "V2.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentShiftEquiv": {
+  "reading": null,
+  "book": [
+   "V2.95",
+   "V4.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentShiftEquivTwo": {
+  "reading": null,
+  "book": [
+   "V2.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentShiftEquiv_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentShiftHomeomorph": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentShiftMap": {
+  "reading": null,
+  "book": [
+   "V2.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.ofConst": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsBundleRetractionOver": {
+  "reading": null,
+  "book": [
+   "V2.92",
+   "G.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.tangentRetraction_isBundleRetractionOver": {
+  "reading": null,
+  "book": [
+   "V2.92",
+   "G.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_diagonal_quadrant": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalAverage": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalEmbed": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalEmbed_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalHalfLineChart": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalHalfLineChart_spec": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalModel": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalPolyfold_degIndex": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalProject": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagonalRetraction": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_diagonalRetraction_retract_iff": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_17": {
+  "reading": null,
+  "book": [
+   "V2.95",
+   "V4.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_17_two": {
+  "reading": null,
+  "book": [
+   "V2.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_2_4_2": {
+  "reading": null,
+  "book": [
+   "V2.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangent_shift_of_isScRetract": {
+  "reading": null,
+  "book": [
+   "V2.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentMap_levelMap_one": {
+  "reading": null,
+  "book": [
+   "V2.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_2_3_16": {
+  "reading": null,
+  "book": [
+   "V2.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toBase_retractTangentMap_shift": {
+  "reading": null,
+  "book": [
+   "V2.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toBase_tangentMap_levelMap_one": {
+  "reading": null,
+  "book": [
+   "V2.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

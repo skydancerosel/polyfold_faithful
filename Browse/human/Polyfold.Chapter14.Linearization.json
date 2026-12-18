@@ -1,0 +1,56 @@
+{
+ "Polyfold.SBLocalization.IsLocalRepOn.count_eq": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linSumChart": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearizationIn": {
+  "reading": null,
+  "book": [
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearizationIn_eq": {
+  "reading": null,
+  "book": [
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_1_2": {
+  "reading": null,
+  "book": [
+   "V15.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_1_1": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

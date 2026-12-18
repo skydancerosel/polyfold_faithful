@@ -1,0 +1,93 @@
+{
+ "Polyfold.SBLocalization.PointPerturbation.IsCanonical": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PointPerturbation.canonical": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_index_zero_oriented": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V15.49",
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasOrientedCobordism_of_isCanonical": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_1_cylinder_index_zero": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IndexZeroInput": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.hasOrientedCobordism_of_indexZeroInput": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_canonical": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_polyfold_canonical": {
+  "reading": null,
+  "book": [
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

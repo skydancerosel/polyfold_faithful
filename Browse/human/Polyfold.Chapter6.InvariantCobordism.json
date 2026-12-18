@@ -1,0 +1,39 @@
+{
+ "Polyfold.CobordismOrientation": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CobordismRelativeForms": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.integral_eq_of_cutCobordism": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt_eq_of_cobordism": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

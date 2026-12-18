@@ -1,0 +1,42 @@
+{
+ "Polyfold.EpGroupoid.FacesMeetInUnionsOfFaces": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEpFaceStructured.faceObj_inter_eq_sUnion": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEpFaceStructured.facesMeetInUnions": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_closure_inter_faces": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

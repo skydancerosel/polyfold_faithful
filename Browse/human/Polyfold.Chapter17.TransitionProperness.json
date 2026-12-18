@@ -1,0 +1,65 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.HasPropernessProperty": {
+  "reading": null,
+  "book": [
+   "V17.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_1_12": {
+  "reading": null,
+  "book": [
+   "V17.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.eq_sheet_of_src_mem": {
+  "reading": null,
+  "book": [
+   "V17.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.exists_mor_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V17.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_10": {
+  "reading": null,
+  "book": [
+   "V17.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_1_11": {
+  "reading": null,
+  "book": [
+   "V17.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.exists_subseq_tendsto_smul": {
+  "reading": null,
+  "book": [
+   "V17.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

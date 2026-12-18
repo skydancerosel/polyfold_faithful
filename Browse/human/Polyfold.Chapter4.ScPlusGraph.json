@@ -1,0 +1,308 @@
+{
+ "Polyfold.GraphData": {
+  "reading": null,
+  "book": [
+   "V4.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.A_injective": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd": {
+  "reading": null,
+  "book": [
+   "V4.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.V_isRelOpenInQuadrant": {
+  "reading": null,
+  "book": [
+   "V4.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.contDiffOn_Γ_lvl": {
+  "reading": null,
+  "book": [
+   "V4.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.continuousOn_Γ_lvl": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.hasFDerivWithinAt_Γ_lvl": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.image_V": {
+  "reading": null,
+  "book": [
+   "V4.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.injOn_p": {
+  "reading": null,
+  "book": [
+   "V4.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.isScSmooth_Γ": {
+  "reading": null,
+  "book": [
+   "V4.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.norm_Γ_lvl_one_sub_le": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.p_isScSmoothRetractMap": {
+  "reading": null,
+  "book": [
+   "V4.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.Nbhd.Γ_isScSmoothRetractMap": {
+  "reading": null,
+  "book": [
+   "V4.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.contDiffOn_lvlDeriv_apply": {
+  "reading": null,
+  "book": [
+   "V4.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.eps'": {
+  "reading": null,
+  "book": [
+   "V4.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.eq_of_p_eq": {
+  "reading": null,
+  "book": [
+   "V4.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.eq_zero_of_mem_Y_of_scDeriv_eq": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.exists_contraction_radius": {
+  "reading": null,
+  "book": [
+   "V4.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.exists_graph_point": {
+  "reading": null,
+  "book": [
+   "V4.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.exists_nbhd": {
+  "reading": null,
+  "book": [
+   "V4.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.lvlDeriv_zero_of_mem_N": {
+  "reading": null,
+  "book": [
+   "V4.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.p_mem_C": {
+  "reading": null,
+  "book": [
+   "V4.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.qL_lvlDeriv_zero": {
+  "reading": null,
+  "book": [
+   "V4.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GraphData.scDeriv_sub_frame": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus.continuousOn_lvlDeriv": {
+  "reading": null,
+  "book": [
+   "V4.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus.exists_mvt": {
+  "reading": null,
+  "book": [
+   "V4.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus.hasFDerivWithinAt_lvlMap": {
+  "reading": null,
+  "book": [
+   "V4.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.lvlDeriv": {
+  "reading": null,
+  "book": [
+   "V4.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.lvlMap": {
+  "reading": null,
+  "book": [
+   "V4.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_norm_sub_sub_le_of_hasFDerivWithinAt": {
+  "reading": null,
+  "book": [
+   "V4.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finiteDimensional_tangentSpace_zero": {
+  "reading": null,
+  "book": [
+   "V4.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasFDerivWithinAt_of_projection": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.norm_sub_le_of_projection": {
+  "reading": null,
+  "book": [
+   "V4.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_4_1_9": {
+  "reading": null,
+  "book": [
+   "V4.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

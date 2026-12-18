@@ -1,0 +1,40 @@
+{
+ "Polyfold.RemarkFourThree.isLossFamily_fam": {
+  "reading": null,
+  "book": [
+   "G.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.RemarkFourThree.not_continuousOn_liftOne": {
+  "reading": null,
+  "book": [
+   "G.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_4_1_3_example": {
+  "reading": null,
+  "book": [
+   "V4.6",
+   "G.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_4_1_3_retract_example": {
+  "reading": null,
+  "book": [
+   "V4.6",
+   "G.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

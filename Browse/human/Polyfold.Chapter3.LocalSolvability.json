@@ -1,0 +1,165 @@
+{
+ "Polyfold.ShiftedBasicData": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.Deriv.DH₀_surjective": {
+  "reading": null,
+  "book": [
+   "V3.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.Deriv.ker_Dg_eq": {
+  "reading": null,
+  "book": [
+   "V3.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.Deriv.snd_Dg_inr": {
+  "reading": null,
+  "book": [
+   "V3.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.H_contDiffOn": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.Sol.exists_contDiffOn_level": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.Sol.exists_eq_add_τ": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.Sol.τ": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.lemma_3_5_5": {
+  "reading": null,
+  "book": [
+   "V3.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.scDerivGerm_pushMap₀": {
+  "reading": null,
+  "book": [
+   "V3.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.toShiftedBasicData": {
+  "reading": null,
+  "book": [
+   "V3.37",
+   "V3.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_proj_mem_of_eq_zero": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_5_10": {
+  "reading": null,
+  "book": [
+   "V3.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_5_10_isInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V3.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_11": {
+  "reading": null,
+  "book": [
+   "V3.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_11_sc_smooth": {
+  "reading": null,
+  "book": [
+   "V3.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_6": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_6_sc_smooth": {
+  "reading": null,
+  "book": [
+   "V3.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

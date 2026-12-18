@@ -1,0 +1,43 @@
+{
+ "Polyfold.MPolyfold.exists_mem_tangentConeAt_proj": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lemma_9_4_6_chart": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "V9.44",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.sheetGeometry": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.sheetMeasureGeometry": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.105",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

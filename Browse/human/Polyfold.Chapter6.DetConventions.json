@@ -1,0 +1,163 @@
+{
+ "Polyfold.altFredholmDet": {
+  "reading": null,
+  "book": [
+   "V6.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.altFredholmDetEquiv": {
+  "reading": null,
+  "book": [
+   "V6.78",
+   "G.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.altLinDet": {
+  "reading": null,
+  "book": [
+   "V6.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.altLinDetEquiv": {
+  "reading": null,
+  "book": [
+   "V6.78",
+   "G.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.altLinDetEquiv_tmul_dualBasis": {
+  "reading": null,
+  "book": [
+   "V6.78",
+   "G.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_altFredholmDet": {
+  "reading": null,
+  "book": [
+   "V6.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.iotaDualEquiv": {
+  "reading": null,
+  "book": [
+   "V6.78",
+   "G.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stdLine": {
+  "reading": null,
+  "book": [
+   "V6.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stdLineDual": {
+  "reading": null,
+  "book": [
+   "V6.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stdLineDual_dualVec": {
+  "reading": null,
+  "book": [
+   "V6.79",
+   "G.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stdLine_one": {
+  "reading": null,
+  "book": [
+   "V6.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stdLine_symm_wedge": {
+  "reading": null,
+  "book": [
+   "V6.79",
+   "G.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tensorStdLine": {
+  "reading": null,
+  "book": [
+   "V6.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tensorStdLineDual": {
+  "reading": null,
+  "book": [
+   "V6.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tensorStdLineDual_tmul_dualVec": {
+  "reading": null,
+  "book": [
+   "V6.79",
+   "G.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tensorStdLine_tmul_stdWedge": {
+  "reading": null,
+  "book": [
+   "V6.79",
+   "G.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tensorStdLine_tmul_wedge": {
+  "reading": null,
+  "book": [
+   "V6.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

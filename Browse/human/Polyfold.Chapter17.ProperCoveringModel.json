@@ -1,0 +1,317 @@
+{
+ "Polyfold.ProperCoveringModel": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.Connected": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.baseMor": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.constant_on_component": {
+  "reading": null,
+  "book": [
+   "V17.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.eq_of_mem_morOn_fiber": {
+  "reading": null,
+  "book": [
+   "V17.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.fiber": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.fiberAct": {
+  "reading": null,
+  "book": [
+   "V17.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.fiberAct_comp": {
+  "reading": null,
+  "book": [
+   "V17.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.fiberAct_mem_U": {
+  "reading": null,
+  "book": [
+   "V17.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.fiberAct_unit": {
+  "reading": null,
+  "book": [
+   "V17.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.groupIndex": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.groupIndex_comp": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.groupIndex_unit": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.isLocallyConstant_groupIndex": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.isOpen_U": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.isProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.isScDiffeoOn_fiberAct": {
+  "reading": null,
+  "book": [
+   "V17.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.lemma_17_8_7": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.lemma_17_8_8": {
+  "reading": null,
+  "book": [
+   "V17.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.lemma_17_8_9": {
+  "reading": null,
+  "book": [
+   "V17.133"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.liftMor": {
+  "reading": null,
+  "book": [
+   "V17.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.mem_connectedComponent_baseMor": {
+  "reading": null,
+  "book": [
+   "V17.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.ofIsProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.remark_17_8_5": {
+  "reading": null,
+  "book": [
+   "V17.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.sheetIndex": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetEp": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetFunctor": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetFunctor_isProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel_fiber": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel_int": {
+  "reading": null,
+  "book": [
+   "V17.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel_int_not_isProperCovering": {
+  "reading": null,
+  "book": [
+   "V17.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel_units": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel_units_connected": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetModel_units_nontrivial": {
+  "reading": null,
+  "book": [
+   "V17.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

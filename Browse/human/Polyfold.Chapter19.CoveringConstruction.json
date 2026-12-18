@@ -1,0 +1,191 @@
+{
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction": {
+  "reading": null,
+  "book": [
+   "V19.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.HasClassUniformizers": {
+  "reading": null,
+  "book": [
+   "V19.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.toBasic": {
+  "reading": null,
+  "book": [
+   "V19.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer": {
+  "reading": null,
+  "book": [
+   "V19.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.Trans": {
+  "reading": null,
+  "book": [
+   "V19.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.definition_19_7_4": {
+  "reading": null,
+  "book": [
+   "V19.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.lemma_19_7_10": {
+  "reading": null,
+  "book": [
+   "V19.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.lemma_19_7_9": {
+  "reading": null,
+  "book": [
+   "V19.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.mor_eq": {
+  "reading": null,
+  "book": [
+   "V19.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.obj_eq": {
+  "reading": null,
+  "book": [
+   "V19.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.remark_19_7_6": {
+  "reading": null,
+  "book": [
+   "V19.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.transEquiv": {
+  "reading": null,
+  "book": [
+   "V19.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizer.transMap": {
+  "reading": null,
+  "book": [
+   "V19.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V19.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizerConstruction.remark_19_7_8": {
+  "reading": null,
+  "book": [
+   "V19.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringUniformizerConstruction.toUniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V19.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.IsFiniteToOneCovering": {
+  "reading": null,
+  "book": [
+   "V19.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.IsFiniteToOneCovering.existsUnique_lift": {
+  "reading": null,
+  "book": [
+   "V19.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.IsFiniteToOneCovering.lift": {
+  "reading": null,
+  "book": [
+   "V19.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.lemma_19_7_5": {
+  "reading": null,
+  "book": [
+   "V19.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.remark_19_7_2": {
+  "reading": null,
+  "book": [
+   "V19.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

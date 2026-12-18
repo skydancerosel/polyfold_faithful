@@ -1,0 +1,29 @@
+{
+ "Polyfold.SBLocalization.exists_preSeedRel": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_seeds_of_function_rel": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasLocalParamSeedsRel_of_functions": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

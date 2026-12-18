@@ -1,0 +1,57 @@
+{
+ "Polyfold.EpGroupoid.FormEval.hcov_of_loc": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.tameBranchedIntegral": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.theorem_9_5_4_tame": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.theorem_9_5_5_tame": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hcov_axis": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasTameInducedStructure.inter_isOpen": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

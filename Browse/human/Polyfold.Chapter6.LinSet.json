@@ -1,0 +1,120 @@
+{
+ "Polyfold.ChartPoint": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.IsScPlusOp": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.K": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.T": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.convex_linSet": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.exists_index_linSet": {
+  "reading": null,
+  "book": [
+   "V6.1",
+   "G.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.exists_isScPlusOp_linAt_eq": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.fredholmIndex_of_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.isFredholm_isIndexAt_of_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.isScPlusOp_sub_of_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.linSet": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.linSet_nonempty": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.mem_linSet_iff": {
+  "reading": null,
+  "book": [
+   "V6.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

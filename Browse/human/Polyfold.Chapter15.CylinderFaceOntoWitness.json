@@ -1,0 +1,38 @@
+{
+ "Polyfold.TrivialBundle.corollary_15_3_10_3_regular_epSEP": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.corollary_15_3_10_3_regular_epSEP_nonempty": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.isBoundaryFaceOnto_cubeGlue_diagSection": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.isTransversal_diagSection": {
+  "reading": null,
+  "book": [
+   "V15.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

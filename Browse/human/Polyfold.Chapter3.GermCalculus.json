@@ -1,0 +1,29 @@
+{
+ "Polyfold.IsFillingGerm.add_section": {
+  "reading": null,
+  "book": [
+   "V3.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillingGerm.add_section_germ": {
+  "reading": null,
+  "book": [
+   "V3.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fillDefect_isScSmoothGerm": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

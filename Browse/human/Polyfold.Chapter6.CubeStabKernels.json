@@ -1,0 +1,40 @@
+{
+ "Polyfold.cubeHomeomorphIcc": {
+  "reading": null,
+  "book": [
+   "V6.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isStabKernels_cube": {
+  "reading": null,
+  "book": [
+   "V6.42",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isStabKernels_cube_of_chart": {
+  "reading": null,
+  "book": [
+   "V6.42",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isStabKernels_cube_of_propertyP": {
+  "reading": null,
+  "book": [
+   "V6.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

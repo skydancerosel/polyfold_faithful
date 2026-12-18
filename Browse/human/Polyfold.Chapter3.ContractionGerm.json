@@ -1,0 +1,129 @@
+{
+ "Polyfold.ContractionGerm": {
+  "reading": null,
+  "book": [
+   "V3.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.Aop": {
+  "reading": null,
+  "book": [
+   "V3.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.Lop_Aop": {
+  "reading": null,
+  "book": [
+   "V3.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.continuousOn_Aop": {
+  "reading": null,
+  "book": [
+   "V3.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.eq_sol": {
+  "reading": null,
+  "book": [
+   "V3.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.hasFDerivWithinAt_sol": {
+  "reading": null,
+  "book": [
+   "V3.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.incl_fixLvl": {
+  "reading": null,
+  "book": [
+   "V3.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.isSc1GermWith_sol": {
+  "reading": null,
+  "book": [
+   "V3.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.norm_levelDeriv_snd_le": {
+  "reading": null,
+  "book": [
+   "V3.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.sol": {
+  "reading": null,
+  "book": [
+   "V3.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm": {
+  "reading": null,
+  "book": [
+   "V3.10",
+   "V3.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.contractionMap": {
+  "reading": null,
+  "book": [
+   "V3.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_3_2": {
+  "reading": null,
+  "book": [
+   "V3.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_3_3": {
+  "reading": null,
+  "book": [
+   "V3.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

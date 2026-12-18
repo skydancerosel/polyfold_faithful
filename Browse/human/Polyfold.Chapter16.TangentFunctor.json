@@ -1,0 +1,122 @@
+{
+ "Polyfold.PSCat.tangentFunctor": {
+  "reading": null,
+  "book": [
+   "V16.34",
+   "G.157"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.ofGen'": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.MapRep.tangent": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.MapRep.tangent_equiv": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent_comp": {
+  "reading": null,
+  "book": [
+   "V16.34",
+   "G.157"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent_id": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent_mk": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent_mk_comp": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.tangent_toFun": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangent_isIdIso": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.theorem_16_2_4": {
+  "reading": null,
+  "book": [
+   "V16.34",
+   "G.157"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.tangentSelf": {
+  "reading": null,
+  "book": [
+   "V16.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "Polyfold.EpGroupoid.GoodSystem.biact_congr_of_le": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.biact_congr_of_le": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.IsStructurable": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Compat": {
+  "reading": null,
+  "book": [
+   "V13.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.IsCorrespondence": {
+  "reading": null,
+  "book": [
+   "V13.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau.add": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau.prod": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau.restrict": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau.smul": {
+  "reading": null,
+  "book": [
+   "V13.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau.smulFun": {
+  "reading": null,
+  "book": [
+   "V13.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.restrictTo": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.zeroTau": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.map_cast_rfl": {
+  "reading": null,
+  "book": [
+   "V13.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.map_cast_symm": {
+  "reading": null,
+  "book": [
+   "V13.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.map_cast_trans": {
+  "reading": null,
+  "book": [
+   "V13.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsStructurable": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredMultisection": {
+  "reading": null,
+  "book": [
+   "V13.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredMultisection.forget": {
+  "reading": null,
+  "book": [
+   "V13.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredMultisection.forget_mem_Γs": {
+  "reading": null,
+  "book": [
+   "V13.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredMultisection.range_forget": {
+  "reading": null,
+  "book": [
+   "V13.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredTuple": {
+  "reading": null,
+  "book": [
+   "V13.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredTuple.Equiv": {
+  "reading": null,
+  "book": [
+   "V13.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredTuple.add": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredTuple.add_Λ": {
+  "reading": null,
+  "book": [
+   "V13.36",
+   "V13.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredTuple.equivalence": {
+  "reading": null,
+  "book": [
+   "V13.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.StructuredTuple.setoid": {
+  "reading": null,
+  "book": [
+   "V13.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isStructurable_iff": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isStructurable_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V13.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_3_14": {
+  "reading": null,
+  "book": [
+   "V13.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_3_14_fun": {
+  "reading": null,
+  "book": [
+   "V13.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_13_3_12": {
+  "reading": null,
+  "book": [
+   "V13.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Γm": {
+  "reading": null,
+  "book": [
+   "V13.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Γs": {
+  "reading": null,
+  "book": [
+   "V13.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Γs_subset_Γm": {
+  "reading": null,
+  "book": [
+   "V13.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Γst": {
+  "reading": null,
+  "book": [
+   "V13.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

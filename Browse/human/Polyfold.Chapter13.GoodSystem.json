@@ -1,0 +1,183 @@
+{
+ "Polyfold.EpGroupoid.GoodSystem": {
+  "reading": null,
+  "book": [
+   "V13.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.IsRefinement": {
+  "reading": null,
+  "book": [
+   "V13.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.IsSubordinate": {
+  "reading": null,
+  "book": [
+   "V13.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.exists_refinement_subset": {
+  "reading": null,
+  "book": [
+   "V13.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.isDiffeoComponent_of_subset": {
+  "reading": null,
+  "book": [
+   "V13.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.isRefinement_restrict": {
+  "reading": null,
+  "book": [
+   "V13.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.restrict": {
+  "reading": null,
+  "book": [
+   "V13.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.srcInv": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsDiffeoComponent": {
+  "reading": null,
+  "book": [
+   "V13.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsGoodOn": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatNbhd": {
+  "reading": null,
+  "book": [
+   "V13.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NatNbhd.invariantCore": {
+  "reading": null,
+  "book": [
+   "V13.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.continuousOn_comp_of_continuousOn": {
+  "reading": null,
+  "book": [
+   "V13.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_natNbhd_isProperSubset": {
+  "reading": null,
+  "book": [
+   "V13.1",
+   "V13.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isDiffeoComponent_iff_injOn": {
+  "reading": null,
+  "book": [
+   "V13.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_13_1_1": {
+  "reading": null,
+  "book": [
+   "V13.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_13_1_1_book": {
+  "reading": null,
+  "book": [
+   "V13.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.morBetween": {
+  "reading": null,
+  "book": [
+   "V13.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_13_1_3": {
+  "reading": null,
+  "book": [
+   "V13.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.isScDiffeoOn_invFunOn": {
+  "reading": null,
+  "book": [
+   "V13.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

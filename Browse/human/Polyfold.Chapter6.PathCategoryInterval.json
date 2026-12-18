@@ -1,0 +1,120 @@
+{
+ "Polyfold.PathCatI": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCatI.category": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCatI.groupoid": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCatI.toPathCat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PathCatI.toPathCat_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V6.52",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScHomotopicI": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPathI.concat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPathI.concat_toFun_of_ge": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScPathI.concat_toFun_of_le": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.betaConcat": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_square_of_contDiff": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_toUnitInterval_of_rn": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scHomotopicI_iff": {
+  "reading": null,
+  "book": [
+   "V6.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

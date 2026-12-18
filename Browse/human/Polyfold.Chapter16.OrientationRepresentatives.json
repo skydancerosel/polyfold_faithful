@@ -1,0 +1,21 @@
+{
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_unique_transport": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.transport": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

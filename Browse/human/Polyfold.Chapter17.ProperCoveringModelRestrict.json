@@ -1,0 +1,74 @@
+{
+ "Polyfold.ProperCoveringModel.restrictFunctor": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.restrictModel": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.restrictModel_connected": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.restrictSource": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_connected_restriction": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.invariantComponent": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isConnected_invariantComponent": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_17_8_6": {
+  "reading": null,
+  "book": [
+   "V17.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

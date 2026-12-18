@@ -1,0 +1,111 @@
+{
+ "Polyfold.SBLocalization.corollary_15_4_4_index_zero_exists": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_index_zero_wellDefined": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V15.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsCanonicalSolutionSet": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ModelSolutionSet": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.OrientationRep.exists_isRegularPerturbation": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isControlledBy_of_isRegularPerturbation": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_canonical_exists": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_canonical_solutionSet": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_canonical_solutionSet_of_isStructurable": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_canonical_wellDefined": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_exists": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_6_6_index_zero_wellDefined": {
+  "reading": null,
+  "book": [
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

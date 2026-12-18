@@ -1,0 +1,83 @@
+{
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.constFunctor": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.halfF_controlsCompactness_halfNorm": {
+  "reading": null,
+  "book": [
+   "V18.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.isAuxNormFunctor_halfNorm": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.isBoundaryFaceOntoFunctor_constFunctor": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.isBoundaryStructurableFunctor_constFunctor": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_15_3_9_categorical_witness_constDatum": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_1_12_three_reflexive_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_1_12_three_witness_boundary": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.HalfSpaceReflection.theorem_18_4_4_modelFree_witness_constDatum": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

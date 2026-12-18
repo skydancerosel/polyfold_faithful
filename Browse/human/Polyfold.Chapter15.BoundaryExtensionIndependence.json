@@ -1,0 +1,61 @@
+{
+ "Polyfold.SBLocalization.exists_linearization_eqOn_reduced": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.179"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_scDeriv_eq_on_of_cover": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.179"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryFaceOnto_iff": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.179"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isReducedOntoAtPt_of_eqOn_boundary": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.179"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isReducedOntoAtPt_of_eq_boundary": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_9_of_one_extension": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.179"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

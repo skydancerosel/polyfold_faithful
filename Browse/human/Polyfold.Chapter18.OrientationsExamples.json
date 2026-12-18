@@ -1,0 +1,38 @@
+{
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_orPush_isotropy": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_orientation_hyp": {
+  "reading": null,
+  "book": [
+   "V18.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_two_orientations": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflection_isSmoothObj": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

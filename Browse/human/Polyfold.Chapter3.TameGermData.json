@@ -1,0 +1,30 @@
+{
+ "Polyfold.IsFillingGerm.nonempty_kerEquiv": {
+  "reading": null,
+  "book": [
+   "V3.13",
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.not_isFillingGerm_evenBundleChart": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.tame_atlas_no_germData_in_atlas_chart": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

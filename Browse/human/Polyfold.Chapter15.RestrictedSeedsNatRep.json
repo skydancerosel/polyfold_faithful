@@ -1,0 +1,38 @@
+{
+ "Polyfold.EpGroupoid.OpenInclusion": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OpenInclusion.pullRep": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeRestrInclusion": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_naturalRep_cubeRestr": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

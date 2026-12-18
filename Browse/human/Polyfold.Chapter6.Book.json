@@ -1,0 +1,113 @@
+{
+ "Polyfold.continuous_projIntertwiner": {
+  "reading": null,
+  "book": [
+   "V6.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isCompl_isCompl_of_finrank_eq": {
+  "reading": null,
+  "book": [
+   "V6.66",
+   "V6.67",
+   "V6.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isCompl_isCompl_of_finrank_eq_aux": {
+  "reading": null,
+  "book": [
+   "V6.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_sup_span_singleton_of_notMem": {
+  "reading": null,
+  "book": [
+   "V6.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCompl_sup_span_singleton": {
+  "reading": null,
+  "book": [
+   "V6.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_4_4": {
+  "reading": null,
+  "book": [
+   "V6.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_8": {
+  "reading": null,
+  "book": [
+   "V6.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_9": {
+  "reading": null,
+  "book": [
+   "V6.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projIntertwiner": {
+  "reading": null,
+  "book": [
+   "V6.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projIntertwiner_mul": {
+  "reading": null,
+  "book": [
+   "V6.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projIntertwiner_self": {
+  "reading": null,
+  "book": [
+   "V6.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_4_13": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "G.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

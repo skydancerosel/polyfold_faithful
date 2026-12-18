@@ -1,0 +1,30 @@
+{
+ "Polyfold.theorem_3_1_22_book": {
+  "reading": null,
+  "book": [
+   "V3.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_book": {
+  "reading": null,
+  "book": [
+   "V3.48",
+   "V3.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_tangentGermProperty": {
+  "reading": null,
+  "book": [
+   "V3.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

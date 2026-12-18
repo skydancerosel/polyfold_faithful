@@ -1,0 +1,40 @@
+{
+ "Polyfold.ContractionGerm.exists_radius": {
+  "reading": null,
+  "book": [
+   "V3.122",
+   "G.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ContractionGerm.fixLvl_zero_eq": {
+  "reading": null,
+  "book": [
+   "V3.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_antitone_le": {
+  "reading": null,
+  "book": [
+   "V3.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_3_3_8": {
+  "reading": null,
+  "book": [
+   "V3.122",
+   "G.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

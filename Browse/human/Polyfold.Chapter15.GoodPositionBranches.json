@@ -1,0 +1,39 @@
+{
+ "Polyfold.SBLocalization.exists_reduced_preimage": {
+  "reading": null,
+  "book": [
+   "V15.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isGeneralPositionGerm_branch": {
+  "reading": null,
+  "book": [
+   "V15.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isGeneralPositionGerm_subRestrict": {
+  "reading": null,
+  "book": [
+   "V15.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_3_6_goodPosition_hyp": {
+  "reading": null,
+  "book": [
+   "V15.27",
+   "G.161"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

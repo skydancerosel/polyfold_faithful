@@ -1,0 +1,57 @@
+{
+ "Polyfold.StrongBundle.IsChart.compatible": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsChart.restrict": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isChart_congr": {
+  "reading": null,
+  "book": [
+   "V2.58",
+   "V3.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isChart_iff_exists_equiv": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.maximalAtlas": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.maximalAtlas_equiv": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

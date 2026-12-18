@@ -1,0 +1,218 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.BLift": {
+  "reading": null,
+  "book": [
+   "V17.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.BMor": {
+  "reading": null,
+  "book": [
+   "V17.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.BObj": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.BdryTuple": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.BdryTuple.Equiv": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.BookObj": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd": {
+  "reading": null,
+  "book": [
+   "V17.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.bdry": {
+  "reading": null,
+  "book": [
+   "V17.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.encard_faces": {
+  "reading": null,
+  "book": [
+   "V17.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.faces": {
+  "reading": null,
+  "book": [
+   "V17.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bLift_iff_tuple": {
+  "reading": null,
+  "book": [
+   "V17.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryCategory": {
+  "reading": null,
+  "book": [
+   "V17.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryFunctor": {
+  "reading": null,
+  "book": [
+   "V17.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryFunctorC": {
+  "reading": null,
+  "book": [
+   "V17.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryTupleSetoid": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bookObjEquiv": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_4_1": {
+  "reading": null,
+  "book": [
+   "V17.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_4_2": {
+  "reading": null,
+  "book": [
+   "V17.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_4_3": {
+  "reading": null,
+  "book": [
+   "V17.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_4_4": {
+  "reading": null,
+  "book": [
+   "V17.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.encard_obj_preimage": {
+  "reading": null,
+  "book": [
+   "V17.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.existsUnique_bLift": {
+  "reading": null,
+  "book": [
+   "V17.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.exists_goodNbhd": {
+  "reading": null,
+  "book": [
+   "V17.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

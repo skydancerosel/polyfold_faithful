@@ -1,0 +1,218 @@
+{
+ "Polyfold.StrongBundle.HasReflexiveFibers": {
+  "reading": null,
+  "book": [
+   "V5.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsAuxNorm.comp_mul": {
+  "reading": null,
+  "book": [
+   "V5.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsReflexiveAuxNorm": {
+  "reading": null,
+  "book": [
+   "V5.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsReflexiveAuxNorm.comp_mul": {
+  "reading": null,
+  "book": [
+   "V5.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsReflexiveAuxNorm.le_of_frequently_le": {
+  "reading": null,
+  "book": [
+   "V5.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.MixedTendsto": {
+  "reading": null,
+  "book": [
+   "V5.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.MixedTendsto.tendsto_oneVal": {
+  "reading": null,
+  "book": [
+   "V5.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.MixedTendsto.weakTendsto_of_isChart": {
+  "reading": null,
+  "book": [
+   "V5.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_limit_of_weakTendsto": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_mixedTendsto_subseq": {
+  "reading": null,
+  "book": [
+   "V5.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_reflexiveAuxNorm_sandwich": {
+  "reading": null,
+  "book": [
+   "V5.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.hasReflexiveFibers_of_atlas": {
+  "reading": null,
+  "book": [
+   "V5.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isReflexiveAuxNorm_gluedNorm": {
+  "reading": null,
+  "book": [
+   "V5.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.le_liminf_coe_of_eventually": {
+  "reading": null,
+  "book": [
+   "V5.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.le_liminf_gluedNorm": {
+  "reading": null,
+  "book": [
+   "V5.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.weakTendsto_liftOneSnd_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.weakTendsto_transfer": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.liftOneSnd": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.mem_K_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_1_5": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_1_5_limit": {
+  "reading": null,
+  "book": [
+   "V5.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_1_8": {
+  "reading": null,
+  "book": [
+   "V5.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_1_8_compare": {
+  "reading": null,
+  "book": [
+   "V5.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_1_8_exists": {
+  "reading": null,
+  "book": [
+   "V5.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

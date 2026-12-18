@@ -1,0 +1,39 @@
+{
+ "Polyfold.IsGoodPositionAt": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionIn": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionIn.isInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V3.48",
+   "V4.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_mem_iff_of_inverse": {
+  "reading": null,
+  "book": [
+   "V3.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

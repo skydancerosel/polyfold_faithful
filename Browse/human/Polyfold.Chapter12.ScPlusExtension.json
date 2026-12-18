@@ -1,0 +1,185 @@
+{
+ "Polyfold.EpGroupoid.admitsBumpFunctionsPointwise_of_hasScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSaturated_compl": {
+  "reading": null,
+  "book": [
+   "V14.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSaturated_compl_boundary": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsBoundaryScPlusSection": {
+  "reading": null,
+  "book": [
+   "V12.16",
+   "G.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsBoundaryScPlusSectionFunctor": {
+  "reading": null,
+  "book": [
+   "V12.16",
+   "G.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.exists_equivariant_average_eq": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.exists_extension_bounded_of_tameCharts": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.exists_extension_of_tameCharts": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.exists_local_functor_extension": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isBoundaryScPlusSectionFunctor_fiberZero": {
+  "reading": null,
+  "book": [
+   "V12.16",
+   "G.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isFunctorialSection_glueSection": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isFunctorialSection_sectionSmul": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isScPlusSectionFunctor_fiberZero": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isScPlusSectionFunctor_glueSection": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_3_9": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_3_9_hypotheses_rn": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.glueSection": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.glueSection_eq_of": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScPlusSection_glueSection": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sectionSupport_glueSection_subset": {
+  "reading": null,
+  "book": [
+   "V12.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

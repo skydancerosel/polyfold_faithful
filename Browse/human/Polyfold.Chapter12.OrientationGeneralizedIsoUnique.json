@@ -1,0 +1,30 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_two_cls_unique": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_two_corr_indep": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.orbitOrMap_mk": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

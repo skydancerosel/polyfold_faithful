@@ -1,0 +1,343 @@
+{
+ "Polyfold.AdmitsContDiffPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V5.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GodefroyTroyanskiWhitfieldZizlerStatement": {
+  "reading": null,
+  "book": [
+   "V5.62",
+   "V7.68",
+   "G.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HasContDiffBump": {
+  "reading": null,
+  "book": [
+   "V5.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsCoordinatewiseContDiffEmbedding": {
+  "reading": null,
+  "book": [
+   "V5.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsReflexive": {
+  "reading": null,
+  "book": [
+   "V5.60",
+   "V5.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsWCG": {
+  "reading": null,
+  "book": [
+   "V5.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.HasApproxProperty": {
+  "reading": null,
+  "book": [
+   "V5.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.HasApproxProperty.exists_approx": {
+  "reading": null,
+  "book": [
+   "V5.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.exists_small_nhds": {
+  "reading": null,
+  "book": [
+   "V5.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.isClosed_inter_preimage": {
+  "reading": null,
+  "book": [
+   "V5.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.AdmitsScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V5.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.AdmitsScPartitionsOfUnity.admitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V5.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap.real_add": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap.real_mul": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap.real_sub": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothPartitionOfUnity": {
+  "reading": null,
+  "book": [
+   "V5.47",
+   "V7.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.admitsScPartitionsOfUnity_of_hilbert": {
+  "reading": null,
+  "book": [
+   "V5.63",
+   "V7.57",
+   "V7.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TorunczykStatement": {
+  "reading": null,
+  "book": [
+   "V5.59",
+   "G.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.admitsScPartitionsOfUnity_of_approx": {
+  "reading": null,
+  "book": [
+   "V5.56",
+   "V7.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cZero": {
+  "reading": null,
+  "book": [
+   "V5.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_5_17": {
+  "reading": null,
+  "book": [
+   "V5.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScSmoothMap_urysohn": {
+  "reading": null,
+  "book": [
+   "V5.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasApproxProperty_restrict": {
+  "reading": null,
+  "book": [
+   "V5.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasContDiffBump_of_hilbert": {
+  "reading": null,
+  "book": [
+   "V5.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isReflexive_of_hilbert": {
+  "reading": null,
+  "book": [
+   "V5.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_finsetProd": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_finsetSum": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_finsum": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_of_chart": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_of_eventuallyEq": {
+  "reading": null,
+  "book": [
+   "V5.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_cZero_iff": {
+  "reading": null,
+  "book": [
+   "V5.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.norm_cZero": {
+  "reading": null,
+  "book": [
+   "V5.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_5_11": {
+  "reading": null,
+  "book": [
+   "V5.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_5_15_reflexive": {
+  "reading": null,
+  "book": [
+   "V5.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_5_15_separable": {
+  "reading": null,
+  "book": [
+   "V5.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.span_closedBall_eq_top": {
+  "reading": null,
+  "book": [
+   "V5.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_5_10": {
+  "reading": null,
+  "book": [
+   "V5.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

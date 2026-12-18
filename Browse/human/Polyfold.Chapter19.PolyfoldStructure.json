@@ -1,0 +1,157 @@
+{
+ "Polyfold.GroupoidalCategory.BasicConstruction.corollary_19_5_2": {
+  "reading": null,
+  "book": [
+   "V19.32",
+   "G.258"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_5_1": {
+  "reading": null,
+  "book": [
+   "V19.31",
+   "G.258"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_5_1_natural": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.transPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isLocalScDiffeo_src": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isLocalScDiffeo_tgt": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isScDiffeoOn_hatHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isScDiffeoOn_map": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isScDiffeoOn_of_equiv": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isScSmoothMap_inv": {
+  "reading": null,
+  "book": [
+   "V19.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isScSmoothMap_mul": {
+  "reading": null,
+  "book": [
+   "V19.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isScSmoothMap_unit": {
+  "reading": null,
+  "book": [
+   "V19.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isTame_transPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.sheetPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.transPolyfold": {
+  "reading": null,
+  "book": [
+   "V19.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.of_comp_surjective": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_of_isLocalScDiffeo_comp": {
+  "reading": null,
+  "book": [
+   "V19.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

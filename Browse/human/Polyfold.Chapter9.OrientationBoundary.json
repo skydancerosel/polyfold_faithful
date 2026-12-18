@@ -1,0 +1,139 @@
+{
+ "Polyfold.EpGroupoid.boundaryLift": {
+  "reading": null,
+  "book": [
+   "V9.38",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degreePart": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degreePart_orientedSum": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_3_9": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasSubDegree": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.hasSubDegree_tangent_iff": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryFrames": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryFrames_eq": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOrientedAt_boundaryFrames": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subDegIndex_eq_of_submanifoldTangent_eq": {
+  "reading": null,
+  "book": [
+   "V9.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.det_cons_smul_add": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_basis_orientation_iff_det_pos": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_boundaryFrames_graph": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_boundary_orientation": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.eq_9_11": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

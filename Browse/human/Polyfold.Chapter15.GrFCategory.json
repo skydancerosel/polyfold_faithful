@@ -1,0 +1,187 @@
+{
+ "Polyfold.SBLocalization.GrFHom": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GrFHom.comp": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GrFObj": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GrFObj.instCategory": {
+  "reading": null,
+  "book": [
+   "V15.1",
+   "G.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GrFObj.zero": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.conjOp_comp": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.conjOp_unit": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.grfHomOfMor": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.grfObj_epSEP": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.grfProj": {
+  "reading": null,
+  "book": [
+   "V15.1",
+   "G.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.grfPush_comp": {
+  "reading": null,
+  "book": [
+   "V15.1",
+   "G.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.grfPush_unit": {
+  "reading": null,
+  "book": [
+   "V15.1",
+   "G.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearizationFunctor": {
+  "reading": null,
+  "book": [
+   "V15.2",
+   "G.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearizationFunctor_comp_grfProj_obj": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearizationFunctor_obj": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.muLin_comp": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.muLin_unit": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.nonempty_grfHom_epSEP": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tangentMorCLE_comp_symm_apply": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tangentMorCLE_unit_symm_apply": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

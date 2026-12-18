@@ -1,0 +1,38 @@
+{
+ "Polyfold.extendedKernel": {
+  "reading": null,
+  "book": [
+   "V3.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPosition_extendedKernel": {
+  "reading": null,
+  "book": [
+   "V3.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_lineality_of_goodComplement_prod": {
+  "reading": null,
+  "book": [
+   "V3.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sup_lineality_eq_top_of_goodComplement_prod": {
+  "reading": null,
+  "book": [
+   "V3.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

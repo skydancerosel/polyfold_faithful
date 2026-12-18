@@ -1,0 +1,231 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.HasModelProperty": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.HasModelProperty.forall": {
+  "reading": null,
+  "book": [
+   "V17.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsEffective": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsGenIsoInvariant": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsLR": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsLR.model": {
+  "reading": null,
+  "book": [
+   "V17.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsLUC": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsSLR": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsSLUC": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsZhou": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsZhou.model": {
+  "reading": null,
+  "book": [
+   "V17.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.Proposition_17_1_25": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.Proposition_17_1_25_LR": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.definition_17_1_22": {
+  "reading": null,
+  "book": [
+   "V17.25",
+   "G.201"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasModelProperty_iff": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPolyfoldStructure_equiv": {
+  "reading": null,
+  "book": [
+   "V17.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.orbitMap_eq_comparison": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.polyfoldClass": {
+  "reading": null,
+  "book": [
+   "V17.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.polyfoldClass_eq": {
+  "reading": null,
+  "book": [
+   "V17.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_1_23": {
+  "reading": null,
+  "book": [
+   "V17.26",
+   "G.201"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_1_24": {
+  "reading": null,
+  "book": [
+   "V17.27",
+   "G.201"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_1_25_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_1_25_of_isEffective'": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_1_25_of_isZhou": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_1_26": {
+  "reading": null,
+  "book": [
+   "V17.29",
+   "G.202"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

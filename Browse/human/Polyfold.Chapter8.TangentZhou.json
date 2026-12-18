@@ -1,0 +1,141 @@
+{
+ "Polyfold.EpGroupoid.Examples.proposition_8_1_16_point": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.proposition_8_1_17_one_point": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TangentZhouReflect": {
+  "reading": null,
+  "book": [
+   "V8.44",
+   "G.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOpenMap_tangentProj_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_nonEffectivePart_tangent": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonEffectivePart_tangent_eq": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_8_1_16": {
+  "reading": null,
+  "book": [
+   "V8.44",
+   "G.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_8_1_17_one": {
+  "reading": null,
+  "book": [
+   "V8.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_8_1_17_two": {
+  "reading": null,
+  "book": [
+   "V8.45",
+   "G.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_trivial": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentZhouReflect_trivial": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsLR": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "G.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isLR_trivial": {
+  "reading": null,
+  "book": [
+   "V8.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.natLift": {
+  "reading": null,
+  "book": [
+   "V8.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelVal_tangentProj_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V8.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

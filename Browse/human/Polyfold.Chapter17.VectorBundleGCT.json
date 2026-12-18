@@ -1,0 +1,101 @@
+{
+ "Polyfold.GCT.VectorBundle": {
+  "reading": null,
+  "book": [
+   "V17.118"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.EMor": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.EObj": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.act": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.fiberEquiv": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.finite_mor": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.groupoid": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.morFiberEquiv": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.proj": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BanachFunctor.toGroupoidalCategory": {
+  "reading": null,
+  "book": [
+   "V17.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

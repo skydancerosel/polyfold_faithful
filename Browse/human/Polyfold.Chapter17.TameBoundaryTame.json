@@ -1,0 +1,74 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.hasTameInducedStructure_face": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.hasTameInducedStructure_transFaceSet": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.isTame_ftrPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.lemma_17_4_13": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryConstruction_isTame": {
+  "reading": null,
+  "book": [
+   "V17.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.swap_theorem_17_4_26_tame": {
+  "reading": null,
+  "book": [
+   "V17.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_4_26_tame": {
+  "reading": null,
+  "book": [
+   "V17.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTameInducedStructure_of_isFaceIn": {
+  "reading": null,
+  "book": [
+   "V17.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

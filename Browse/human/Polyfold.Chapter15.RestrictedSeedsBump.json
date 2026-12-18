@@ -1,0 +1,29 @@
+{
+ "Polyfold.LocalPart.exists_bump_near_compact": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.exists_bump_near_compact_cube": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalPart.exists_bump_pos_on_compact_cube": {
+  "reading": null,
+  "book": [
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

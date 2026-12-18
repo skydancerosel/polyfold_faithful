@@ -1,0 +1,38 @@
+{
+ "Polyfold.IsFillerOf.filler_condition_three_sc": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.proposition_3_1_5_sc_converse": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.proposition_3_1_5_sc_iff": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScIso.ofBijective": {
+  "reading": null,
+  "book": [
+   "V1.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

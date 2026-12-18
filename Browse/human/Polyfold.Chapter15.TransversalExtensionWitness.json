@@ -1,0 +1,92 @@
+{
+ "Polyfold.HalfSpaceBundle.hasCompactSolutionSetEp_halfDisc": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.isBoundaryFaceOnto_halfDisc": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.not_isBoundaryFaceOnto_tangentDisc": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_15_3_7_relative_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_15_3_7_relative_hypotheses_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_15_3_9_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_15_3_9_hypotheses_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.corollary_15_3_10_1_epSEP": {
+  "reading": null,
+  "book": [
+   "V15.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.corollary_15_3_10_1_hypotheses_epSEP": {
+  "reading": null,
+  "book": [
+   "V15.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.diagSection": {
+  "reading": null,
+  "book": [
+   "V15.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

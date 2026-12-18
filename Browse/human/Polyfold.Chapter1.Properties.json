@@ -1,0 +1,47 @@
+{
+ "Polyfold.IsSc1With.contDiffOn_base": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.exists_delta_deriv": {
+  "reading": null,
+  "book": [
+   "V1.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.scOperator_deriv": {
+  "reading": null,
+  "book": [
+   "V1.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_1_2_5_zero": {
+  "reading": null,
+  "book": [
+   "V1.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_2_4_zero": {
+  "reading": null,
+  "book": [
+   "V1.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

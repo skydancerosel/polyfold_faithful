@@ -1,0 +1,20 @@
+{
+ "Polyfold.ProductEnd.IsEndProductOrientation": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.modelEnd_isEndProductOrientation": {
+  "reading": null,
+  "book": [
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

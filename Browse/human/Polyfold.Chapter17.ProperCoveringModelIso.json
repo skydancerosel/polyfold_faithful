@@ -1,0 +1,103 @@
+{
+ "Polyfold.ProperCoveringModel.FibD": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.coveringD": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.easy_exercise": {
+  "reading": null,
+  "book": [
+   "V17.134",
+   "G.230"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.isCoveringFunctor_coveringD": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.modelA": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.modelB": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.modelLift": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.modelτ": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.morMap": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringModel.objMap": {
+  "reading": null,
+  "book": [
+   "V17.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.easy_exercise_units": {
+  "reading": null,
+  "book": [
+   "V17.134",
+   "G.230"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

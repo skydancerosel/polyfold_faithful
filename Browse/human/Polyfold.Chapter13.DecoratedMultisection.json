@@ -1,0 +1,375 @@
+{
+ "Polyfold.EpGroupoid.GoodSystem.exists_subset_inter": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.ofSubset": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection": {
+  "reading": null,
+  "book": [
+   "V13.23",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.add": {
+  "reading": null,
+  "book": [
+   "V13.15",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.add_assoc": {
+  "reading": null,
+  "book": [
+   "V13.15",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.add_comm": {
+  "reading": null,
+  "book": [
+   "V13.15",
+   "V13.37",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.forget": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.forget_add": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.isScPlusMultisection_forget": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedMultisection.smul": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedTuple": {
+  "reading": null,
+  "book": [
+   "V13.22",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedTuple.Equiv": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedTuple.equivalence": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.DecoratedTuple.setoid": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration": {
+  "reading": null,
+  "book": [
+   "V13.22",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Rel": {
+  "reading": null,
+  "book": [
+   "V13.23",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Rel.refl": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Rel.symm": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Rel.trans": {
+  "reading": null,
+  "book": [
+   "V13.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add": {
+  "reading": null,
+  "book": [
+   "V13.15",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add_I": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add_U_subset": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add_assoc_rel": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add_comm_rel": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add_rel": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.add_s_apply": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.exists_common": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.lfSum": {
+  "reading": null,
+  "book": [
+   "V13.19",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.smul": {
+  "reading": null,
+  "book": [
+   "V13.16",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.smulFun": {
+  "reading": null,
+  "book": [
+   "V13.17",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.smulFun_rel": {
+  "reading": null,
+  "book": [
+   "V13.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.congr": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.definition_13_2_10_decorated": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.definition_13_2_9_decorated": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.definition_13_2_9_decorated_equiv": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_decoration": {
+  "reading": null,
+  "book": [
+   "V13.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_lfData": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_2_11_decorated": {
+  "reading": null,
+  "book": [
+   "V13.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_2_13_decorated": {
+  "reading": null,
+  "book": [
+   "V13.19",
+   "G.142"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lfSumStructure": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

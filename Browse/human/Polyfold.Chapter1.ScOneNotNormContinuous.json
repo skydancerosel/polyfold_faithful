@@ -1,0 +1,33 @@
+{
+ "Polyfold.ScOneExample.isSc1With": {
+  "reading": null,
+  "book": [
+   "V1.13",
+   "G.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOneExample.not_continuousAt_D": {
+  "reading": null,
+  "book": [
+   "V1.13",
+   "G.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isSc1_not_continuousOn_deriv": {
+  "reading": null,
+  "book": [
+   "V1.13",
+   "V1.34",
+   "G.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

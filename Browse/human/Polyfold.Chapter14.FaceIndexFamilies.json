@@ -1,0 +1,82 @@
+{
+ "Polyfold.FaceCorner.card_familiesWitness_ne": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.theorem_14_6_3_families_witness": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsSecCompatibleAssignment.theorem_14_6_3": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.Equiv.cast_smul": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceData.toFamilies": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceFamilies": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceFamilies.theorem_14_6_3": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceFamilies.theorem_14_6_3_extension": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

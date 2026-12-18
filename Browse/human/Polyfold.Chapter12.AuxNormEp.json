@@ -1,0 +1,182 @@
+{
+ "Polyfold.EpGroupoid.IsContPartitionOfUnity": {
+  "reading": null,
+  "book": [
+   "V12.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsContPartitionOfUnity.IsSubordinate": {
+  "reading": null,
+  "book": [
+   "V12.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsContPartitionOfUnity.descend": {
+  "reading": null,
+  "book": [
+   "V12.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isContPartitionOfUnity_comp_π": {
+  "reading": null,
+  "book": [
+   "V12.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSubordinate_comp_π": {
+  "reading": null,
+  "book": [
+   "V12.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_12_2_5": {
+  "reading": null,
+  "book": [
+   "V12.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.avgNorm": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.avgNorm_actOne": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.glueNorm": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isAuxNorm_glueNorm": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isLocalAuxNorm_avgNorm": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isLocalAuxNorm_transNorm": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_2": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.transNorm": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.transNorm_μ": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.theorem_12_2_2": {
+  "reading": null,
+  "book": [
+   "V12.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsFiberSeminorm": {
+  "reading": null,
+  "book": [
+   "V12.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.TendstoZeroOne": {
+  "reading": null,
+  "book": [
+   "V12.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_norm_liftOne_le_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V12.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isAuxNorm_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V12.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

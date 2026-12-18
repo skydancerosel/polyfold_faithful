@@ -1,0 +1,73 @@
+{
+ "Polyfold.EPLocalization.EPLoc.faceIso": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "V11.8",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.isGeneralizedIso_faceIso": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.orbitMap_faceIso": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.proposition_11_1_6_faceIso": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.proposition_11_1_8_faceIso": {
+  "reading": null,
+  "book": [
+   "V11.8",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.faceEP": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.restrictSub": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

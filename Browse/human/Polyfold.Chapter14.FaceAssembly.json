@@ -1,0 +1,274 @@
+{
+ "Polyfold.EpGroupoid.IsEpFace.tgt_mem": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEpFace.tgt_mem_iff": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEpFace.Φ_mem": {
+  "reading": null,
+  "book": [
+   "V14.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.Adapted": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.S": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.dec": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.exists_adapted": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.faceSel": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.faceSel_spec": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.glue": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.glue_U_inter_subset": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.glue_s": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.glue_Λ": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.glue_τ": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.isBoundaryScPlusMultisection": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.isCompatibleAssignment": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.mem_mor_face": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.sg": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.sg_eq": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.tau": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.theorem_14_6_3_extension_hyp": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.theorem_14_6_3_hyp": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.zero": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.zero_Λg": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.Λg": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.Λg_eq": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.Φ_eq": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.τg": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.τg_eq": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

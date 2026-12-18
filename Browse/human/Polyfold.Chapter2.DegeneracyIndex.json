@@ -1,0 +1,290 @@
+{
+ "Polyfold.IsRelOpenInQuadrant.degIndex_le": {
+  "reading": null,
+  "book": [
+   "V2.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.degIndex_le_degIndex_of_lvl1": {
+  "reading": null,
+  "book": [
+   "V2.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.selfChart_isChart": {
+  "reading": null,
+  "book": [
+   "V2.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.deriv_mem_minimalSubspace_of_lvl1": {
+  "reading": null,
+  "book": [
+   "V2.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.mapsTo_minimalSubspace": {
+  "reading": null,
+  "book": [
+   "V1.23",
+   "V2.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V2.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsWithoutBoundary": {
+  "reading": null,
+  "book": [
+   "V2.29",
+   "V3.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundary": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartDegIndex": {
+  "reading": null,
+  "book": [
+   "V2.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex": {
+  "reading": null,
+  "book": [
+   "V2.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_le": {
+  "reading": null,
+  "book": [
+   "V2.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_le_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V2.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.eventually_chartDegIndex_le": {
+  "reading": null,
+  "book": [
+   "V2.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_isChart_degIndex_eq": {
+  "reading": null,
+  "book": [
+   "V2.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isWithoutBoundary_iff": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.transportChart": {
+  "reading": null,
+  "book": [
+   "V2.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.transportChart_isChart": {
+  "reading": null,
+  "book": [
+   "V2.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.subset_closure_ker_inter_range_toBase": {
+  "reading": null,
+  "book": [
+   "V2.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_2_4_13": {
+  "reading": null,
+  "book": [
+   "V2.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndexWith_le_of_germ": {
+  "reading": null,
+  "book": [
+   "V1.23",
+   "V2.37",
+   "V2.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eventually_add_smul_mem_lvlSet": {
+  "reading": null,
+  "book": [
+   "V2.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eventually_degIndexWith_le": {
+  "reading": null,
+  "book": [
+   "V1.23",
+   "V2.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_tendsto_lvl1_degIndexWith": {
+  "reading": null,
+  "book": [
+   "V1.23",
+   "V2.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_quotient_minimalSubspaceWith": {
+  "reading": null,
+  "book": [
+   "V2.31",
+   "V2.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_minimalSubspaceWith": {
+  "reading": null,
+  "book": [
+   "V2.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_4_3": {
+  "reading": null,
+  "book": [
+   "V2.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_minimalSubspaceWith": {
+  "reading": null,
+  "book": [
+   "V2.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.minimalSubspaceWith": {
+  "reading": null,
+  "book": [
+   "V2.31",
+   "V2.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_4_4": {
+  "reading": null,
+  "book": [
+   "V2.28",
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_1_3_5": {
+  "reading": null,
+  "book": [
+   "V1.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_1_3_5_lvl1": {
+  "reading": null,
+  "book": [
+   "V1.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

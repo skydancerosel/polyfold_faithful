@@ -1,0 +1,623 @@
+{
+ "Polyfold.EpFunctor.fibredSnd": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isScSmoothMap_fibredSnd": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.unitPair": {
+  "reading": null,
+  "book": [
+   "V8.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle": {
+  "reading": null,
+  "book": [
+   "V8.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsFunctorialSection": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsMap": {
+  "reading": null,
+  "book": [
+   "V8.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsMap.isStrongBundleFunctor_liftFunctor": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsMap.liftFunctor": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperStrongBundleCovering": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperStrongBundleCovering.fiberEquiv": {
+  "reading": null,
+  "book": [
+   "V8.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperStrongBundleCovering.mor_val": {
+  "reading": null,
+  "book": [
+   "V8.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsScFredholmSectionFunctor": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsScPlusSectionFunctor": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsScSmoothSectionFunctor": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor": {
+  "reading": null,
+  "book": [
+   "V8.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor.eq_liftFunctor": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor.isMap": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor.mor_val": {
+  "reading": null,
+  "book": [
+   "V8.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor.projFunctor_comp": {
+  "reading": null,
+  "book": [
+   "V8.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleFunctor.μ_comm": {
+  "reading": null,
+  "book": [
+   "V8.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.P_μ": {
+  "reading": null,
+  "book": [
+   "V8.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.continuous_orbitMap_projFunctor": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.continuous_μ": {
+  "reading": null,
+  "book": [
+   "V8.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.exists_isProperMap_tgt": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.exists_isomorphic_of_isomorphic": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fiberMor": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fiberMorEquiv": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fiberMor_apply": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fiberZero_mem_plusSectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fiberZero_mem_sectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fibredBundleEquiv": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fibredBundleEquiv_symm_fibredLift": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fibredLift": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fredholmSectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.fredholmSectionFunctors_subset": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isMap_iff_strongBundleFunctor": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isScSmoothCompSheet_toGroupoidStr": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isStrongBundleMap_src": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isStrongBundleMap_tgt": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.liftMor": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.morComp": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.morComp_val": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.morInv": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.plusSectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.plusSectionFunctors_subset": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.projFunctor": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.pullbackProj_fibredBundleEquiv": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.sectionAdd_mem_plusSectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.sectionAdd_mem_sectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.sectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.sectionSmul_mem_plusSectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.sectionSmul_mem_sectionFunctors": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.section_8_5_2": {
+  "reading": null,
+  "book": [
+   "V8.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.surjective_orbitMap_projFunctor": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.toEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.toGroupoidStr": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.μ_add": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.μ_inv_μ": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.μ_morComp": {
+  "reading": null,
+  "book": [
+   "V8.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.μ_smul": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.μ_μ_inv": {
+  "reading": null,
+  "book": [
+   "V8.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection.sectionAdd_of_isScSmoothSection": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection.sectionSmul_const": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsStrongBundleIsoOn": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsStrongBundleIsoOn.fiberEquiv": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScSmoothMap_to_pullback_one": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScSmoothSection_fiberZero": {
+  "reading": null,
+  "book": [
+   "V8.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.pullbackProj'One": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLinearMap_fiberRestrict_pullbackMap": {
+  "reading": null,
+  "book": [
+   "V8.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "Polyfold.MPolyfold.IsScSmoothMap.exists_rn_reparam": {
+  "reading": null,
+  "book": [
+   "V3.98",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.unitIntervalPolyfold": {
+  "reading": null,
+  "book": [
+   "V3.98",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.unitIntervalPolyfold_isTame": {
+  "reading": null,
+  "book": [
+   "V3.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

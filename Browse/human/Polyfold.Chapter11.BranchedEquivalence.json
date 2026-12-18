@@ -1,0 +1,425 @@
+{
+ "Polyfold.EpFunctor.exists_isomorphic_of_pushforwardTheta_ne_zero": {
+  "reading": null,
+  "book": [
+   "V11.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.exists_localBranchingStructure_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.exists_mem_supp_of_mem_supp_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.exists_pushforwardTheta_eq_apply": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isBranchedEpSubgroupoid_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isBranchedEpSubgroupoid_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isClosedBranched_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isClosedBranched_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isCompactBranched_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isCompactBranched_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isDimDecomposition_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isDimDecomposition_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isFunctorial_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isFunctorial_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isManifoldType_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isManifoldType_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isNDimensional_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isNDimensional_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isOrbifoldType_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isOrbifoldType_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isomorphic_obj": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isomorphic_of_full": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.orbitSupp_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.orbitSupp_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pullbackTheta_apply": {
+  "reading": null,
+  "book": [
+   "V11.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pullbackTheta_comp": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pullbackTheta_eq_of_naturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pullbackTheta_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V11.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_comp": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_eq": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_eq_of_isomorphic": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_eq_of_naturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_id": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_nonneg": {
+  "reading": null,
+  "book": [
+   "V11.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_obj": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_of_not_exists": {
+  "reading": null,
+  "book": [
+   "V11.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushforwardTheta_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsFunctorial.eq_of_isomorphic": {
+  "reading": null,
+  "book": [
+   "V11.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isOfDim_mapDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.mapDiffeo": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.mapU": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.mem_image_iff_of_mem_mapU": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasDimAt.of_image": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSubmanifoldOfDim.image_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasDimAt_image_iff_of_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V11.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

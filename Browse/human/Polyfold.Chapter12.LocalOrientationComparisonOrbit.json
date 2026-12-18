@@ -1,0 +1,65 @@
+{
+ "Polyfold.EpStrongBundle.orbitSection_iff_loc": {
+  "reading": null,
+  "book": [
+   "V12.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.orientable_iff_loc": {
+  "reading": null,
+  "book": [
+   "V12.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_12_5_6_of_loc": {
+  "reading": null,
+  "book": [
+   "V12.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_5_3_iff_loc": {
+  "reading": null,
+  "book": [
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOrientationTopology_iff_loc": {
+  "reading": null,
+  "book": [
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientation_iff_loc": {
+  "reading": null,
+  "book": [
+   "V12.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orSpaceLocEquiv": {
+  "reading": null,
+  "book": [
+   "V12.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

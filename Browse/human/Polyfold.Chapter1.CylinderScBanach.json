@@ -1,0 +1,51 @@
+{
+ "Polyfold.CylinderSobolev.example_1_1_3": {
+  "reading": null,
+  "book": [
+   "V1.42",
+   "G.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CylinderSobolev.example_1_1_3_lvl": {
+  "reading": null,
+  "book": [
+   "V1.42",
+   "G.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CylinderSobolev.level0_isometry": {
+  "reading": null,
+  "book": [
+   "V1.42",
+   "G.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CylinderSobolev.level0_surjective": {
+  "reading": null,
+  "book": [
+   "V1.42",
+   "G.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CylinderSobolev.nonneg_of_strictMono": {
+  "reading": null,
+  "book": [
+   "V1.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.proposition_14_1_8": {
+  "reading": null,
+  "book": [
+   "V14.44",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.proposition_14_1_8_pullMult": {
+  "reading": null,
+  "book": [
+   "V14.44",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.isBoundaryStructurable_pull": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isTame_B_ep": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_localIso_act": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.facePush_hyp_of_equivalence": {
+  "reading": null,
+  "book": [
+   "V14.44",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryStructurable_pushMult": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_8": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_8_pullMult": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_8_pullMult_tame": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_8_tame": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

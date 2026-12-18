@@ -1,0 +1,84 @@
+{
+ "Polyfold.MPolyfold.degIndex_eq_zero_of_isReducedTangentAt": {
+  "reading": null,
+  "book": [
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lemma_9_2_13_iff": {
+  "reading": null,
+  "book": [
+   "V9.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lemma_9_2_13_two_one": {
+  "reading": null,
+  "book": [
+   "V9.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_9_2_14_iff": {
+  "reading": null,
+  "book": [
+   "V9.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_9_2_14_not_isTangentReducedAt": {
+  "reading": null,
+  "book": [
+   "V9.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_9_2_14_not_mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V9.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subDegIndex_eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V9.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus.exists_flat": {
+  "reading": null,
+  "book": [
+   "V9.24",
+   "G.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsScPlus.exists_injOn_proj": {
+  "reading": null,
+  "book": [
+   "V9.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "Polyfold.CylinderSobolev.approx_supp": {
+  "reading": null,
+  "book": [
+   "V1.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CylinderSobolev.dense_test": {
+  "reading": null,
+  "book": [
+   "V1.42",
+   "G.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

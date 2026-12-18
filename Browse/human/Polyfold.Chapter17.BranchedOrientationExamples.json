@@ -1,0 +1,65 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.isOrientationC_pointOrientationC": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrientationC_reflection": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOrientationC_unitTaut": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.pointOrientationC": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.pointOrientationC_ne": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.pointTangentC": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tautConstruction_hasUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

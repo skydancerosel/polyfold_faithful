@@ -1,0 +1,215 @@
+{
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart_topDim_eq": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPartsAgreeNear": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isTopBadPoint_iff_general": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_2_7_2_general": {
+  "reading": null,
+  "book": [
+   "V9.21",
+   "G.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_6_4_general": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.proposition_9_6_5_general": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.sum_class_eq": {
+  "reading": null,
+  "book": [
+   "V9.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.dimComponent_locallyFinite_of_mem_general": {
+  "reading": null,
+  "book": [
+   "V9.9",
+   "G.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.existsUnique_localDimDecomposition_general": {
+  "reading": null,
+  "book": [
+   "V9.9",
+   "G.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums": {
+  "reading": null,
+  "book": [
+   "V9.13",
+   "V9.14",
+   "V9.30",
+   "V11.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasLabelledBranchingAt_general": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "V9.9",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isDimDecomposition_dimComponent_general": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_3_4_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_3_4_of_hasGraphBallAt'": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_11_local_of_le": {
+  "reading": null,
+  "book": [
+   "V9.9",
+   "G.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_11_unique": {
+  "reading": null,
+  "book": [
+   "V9.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_12": {
+  "reading": null,
+  "book": [
+   "V9.10",
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_generic_slice_general": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_slice_of_classGraphChart": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTangentSlicesAt": {
+  "reading": null,
+  "book": [
+   "V9.14",
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.topMultiplicity": {
+  "reading": null,
+  "book": [
+   "V9.10",
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.topMultiplicityAt": {
+  "reading": null,
+  "book": [
+   "V9.10",
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "Polyfold.HNull": {
+  "reading": null,
+  "book": [
+   "V9.43",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsHNull": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "V9.43",
+   "V9.50",
+   "G.105",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_half_approx": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_iUnion": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_of_local": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.not_isHNull_of_hasDimAt": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "V9.43",
+   "V9.50",
+   "G.105",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.sheetNullSets": {
+  "reading": null,
+  "book": [
+   "V9.49",
+   "V9.50",
+   "G.105",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.WTrM": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.metrizableSpace_WTrM": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_6_1_transition": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_whitneyTr_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTrHomeomorph": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTrPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTr_bijective_fiber_src": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTr_isLocalScDiffeo_src": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTr_isLocalScDiffeo_tgt": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTr_isScDiffeoOn_inv": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.whitneyTr_isScSmoothMap_unit": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.metrizableSpace_whitneyOrbit": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.Uniformizer.whitneyMulAction": {
+  "reading": null,
+  "book": [
+   "V17.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

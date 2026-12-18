@@ -1,0 +1,67 @@
+{
+ "Polyfold.SBLocalization.IsLocalRepOn.pointwiseNorm_eq": {
+  "reading": null,
+  "book": [
+   "V16.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsLocalRepOn.univ_nonempty": {
+  "reading": null,
+  "book": [
+   "V16.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.continuous_pointwiseNorm": {
+  "reading": null,
+  "book": [
+   "V16.67",
+   "G.174"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScPlusMultisection.continuous_normLam": {
+  "reading": null,
+  "book": [
+   "V16.67",
+   "G.174"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScPlusMultisection.isGreatest_normLam": {
+  "reading": null,
+  "book": [
+   "V16.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScPlusMultisection.normLam_nonneg": {
+  "reading": null,
+  "book": [
+   "V16.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isQuotientMap_γπ": {
+  "reading": null,
+  "book": [
+   "V16.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

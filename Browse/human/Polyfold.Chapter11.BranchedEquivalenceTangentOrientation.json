@@ -1,0 +1,202 @@
+{
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_5_pull": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_5_push": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_9_pull": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_3_9_push": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched": {
+  "reading": null,
+  "book": [
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.pull": {
+  "reading": null,
+  "book": [
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.pull_comp": {
+  "reading": null,
+  "book": [
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.pull_push": {
+  "reading": null,
+  "book": [
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.push": {
+  "reading": null,
+  "book": [
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.push_comp": {
+  "reading": null,
+  "book": [
+   "V11.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.TransportChart.tangentMor_ψ_tangent_obj": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isOrientation_pullSection": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isOrientation_pushSection": {
+  "reading": null,
+  "book": [
+   "V11.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pullSection_boundaryLift": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.pushSection_boundaryLift": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example935Oriented": {
+  "reading": null,
+  "book": [
+   "V11.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example935Oriented_push": {
+  "reading": null,
+  "book": [
+   "V11.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isBoundaryTransfer_id_rn2": {
+  "reading": null,
+  "book": [
+   "V11.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isGeneralizedIso_id_rn2EP": {
+  "reading": null,
+  "book": [
+   "V11.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.rn2EP": {
+  "reading": null,
+  "book": [
+   "V11.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsBoundaryTransfer": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isBoundaryTransfer_id": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

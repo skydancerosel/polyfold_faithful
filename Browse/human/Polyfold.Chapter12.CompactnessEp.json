@@ -1,0 +1,146 @@
+{
+ "Polyfold.EpGroupoid.isClosed_image_π_of_isSaturated": {
+  "reading": null,
+  "book": [
+   "V12.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_12_4_4_1": {
+  "reading": null,
+  "book": [
+   "V12.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_12_4_4_2": {
+  "reading": null,
+  "book": [
+   "V12.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.HasCompactSolutionSetEp": {
+  "reading": null,
+  "book": [
+   "V12.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperFunctor": {
+  "reading": null,
+  "book": [
+   "V12.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperFunctor.hasCompactSolutionSetEp": {
+  "reading": null,
+  "book": [
+   "V12.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperLtInftyFunctor": {
+  "reading": null,
+  "book": [
+   "V12.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsProperLtInftyFunctor.isProperFunctor": {
+  "reading": null,
+  "book": [
+   "V12.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.auxLe_tgt_of_auxLe_src": {
+  "reading": null,
+  "book": [
+   "V12.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.definition_12_1_1": {
+  "reading": null,
+  "book": [
+   "V12.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isProperLtInftyFunctor_of_hasCompactSolutionSetEp": {
+  "reading": null,
+  "book": [
+   "V12.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.remark_12_1_1_germ": {
+  "reading": null,
+  "book": [
+   "V12.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.remark_12_1_1_regularizing_mor": {
+  "reading": null,
+  "book": [
+   "V12.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.remark_12_1_1_regularizing_obj": {
+  "reading": null,
+  "book": [
+   "V12.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_4_2": {
+  "reading": null,
+  "book": [
+   "V12.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_nhds_isCompact_closure_auxLe": {
+  "reading": null,
+  "book": [
+   "V12.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

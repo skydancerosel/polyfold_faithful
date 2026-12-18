@@ -1,0 +1,245 @@
+{
+ "Polyfold.EpGroupoid.GoodSystem.D": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.biact": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.components": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.eq_one_of_biact_left_mem": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.eq_one_of_biact_right_mem": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.exists_biact_left_of_src": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.exists_biact_right_of_tgt": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.image_biact_comp": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.image_inv_comp": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.isScDiffeoOn_D": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.lemma_13_1_6_one": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.lemma_13_1_6_three_src": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.lemma_13_1_6_three_tgt": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.lemma_13_1_6_two": {
+  "reading": null,
+  "book": [
+   "V13.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.partner": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.partnerHom": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.proposition_13_1_9": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.proposition_13_1_9_D": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.stabSrc": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.stabTgt": {
+  "reading": null,
+  "book": [
+   "V13.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.biact": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.biactMulAction": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.biact_biact": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.biact_mem": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothOn_biact": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.src_biact": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tgt_biact": {
+  "reading": null,
+  "book": [
+   "V13.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

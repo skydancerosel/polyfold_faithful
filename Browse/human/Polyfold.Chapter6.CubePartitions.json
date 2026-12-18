@@ -1,0 +1,30 @@
+{
+ "Polyfold.admitsScPartitionsOfUnity_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.46",
+   "G.181"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.admitsScPartitionsOfUnity_of_urysohn": {
+  "reading": null,
+  "book": [
+   "V15.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_cubeProd_urysohn": {
+  "reading": null,
+  "book": [
+   "V15.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

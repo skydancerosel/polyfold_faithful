@@ -1,0 +1,467 @@
+{
+ "Polyfold.EP.tangent": {
+  "reading": null,
+  "book": [
+   "V8.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.tangent": {
+  "reading": null,
+  "book": [
+   "V8.13",
+   "V10.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_8_1_11": {
+  "reading": null,
+  "book": [
+   "V8.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_tSrc_eq": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_tSrc": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_tTgt": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothCompSheet_tangent": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothComp_tangent": {
+  "reading": null,
+  "book": [
+   "V8.9",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_tInv": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_tUnit": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_2": {
+  "reading": null,
+  "book": [
+   "V8.4",
+   "G.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_3": {
+  "reading": null,
+  "book": [
+   "V8.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_4": {
+  "reading": null,
+  "book": [
+   "V8.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_5": {
+  "reading": null,
+  "book": [
+   "V8.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_6": {
+  "reading": null,
+  "book": [
+   "V8.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_7": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_8_1_8": {
+  "reading": null,
+  "book": [
+   "V8.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_tangentPreimage_tgt": {
+  "reading": null,
+  "book": [
+   "V8.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remarkG": {
+  "reading": null,
+  "book": [
+   "V8.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_8_1_10": {
+  "reading": null,
+  "book": [
+   "V8.12",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.src_tBase_eq": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.surjective_tSrc": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.surjective_tTgt": {
+  "reading": null,
+  "book": [
+   "V8.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tBase_tComp": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tComp_eq": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tComp_eq_tangentMapOn": {
+  "reading": null,
+  "book": [
+   "V8.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tComp_spec": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tComp_tInv": {
+  "reading": null,
+  "book": [
+   "V8.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tComp_tUnit": {
+  "reading": null,
+  "book": [
+   "V8.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tInv_tComp": {
+  "reading": null,
+  "book": [
+   "V8.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tSrc_tComp": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tSrc_tInv": {
+  "reading": null,
+  "book": [
+   "V8.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tSrc_tUnit": {
+  "reading": null,
+  "book": [
+   "V8.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tTgt_tInv": {
+  "reading": null,
+  "book": [
+   "V8.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tTgt_tUnit": {
+  "reading": null,
+  "book": [
+   "V8.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tTgt_tangentMapOn": {
+  "reading": null,
+  "book": [
+   "V8.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tUnit_eq": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tUnit_tComp": {
+  "reading": null,
+  "book": [
+   "V8.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V8.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentGroupoidStr": {
+  "reading": null,
+  "book": [
+   "V8.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMapOn_srcInv_tSrc": {
+  "reading": null,
+  "book": [
+   "V8.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_comp": {
+  "reading": null,
+  "book": [
+   "V8.12",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_tSrc": {
+  "reading": null,
+  "book": [
+   "V8.12",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentProjFunctor": {
+  "reading": null,
+  "book": [
+   "V8.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangent_ext": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_8_1_1": {
+  "reading": null,
+  "book": [
+   "V8.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans.tangent": {
+  "reading": null,
+  "book": [
+   "V8.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentMap_tangentMapOn": {
+  "reading": null,
+  "book": [
+   "V8.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_8_1_14": {
+  "reading": null,
+  "book": [
+   "V8.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentFunctor": {
+  "reading": null,
+  "book": [
+   "V8.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_8_1_12": {
+  "reading": null,
+  "book": [
+   "V8.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

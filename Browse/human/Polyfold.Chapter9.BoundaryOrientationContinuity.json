@@ -1,0 +1,86 @@
+{
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.exists_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.38",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrientationAlong": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrientationAlong.toSubmanifoldOrientation": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.boundaryOp_tangent_eq_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.boundaryOrientation_tame": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.exists_continuous_boundaryFrames": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryStratum": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryStratum_eq_of_tame": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

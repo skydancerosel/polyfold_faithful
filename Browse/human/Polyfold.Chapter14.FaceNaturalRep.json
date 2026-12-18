@@ -1,0 +1,51 @@
+{
+ "Polyfold.EpGroupoid.NatNbhd.sub": {
+  "reading": null,
+  "book": [
+   "V14.47",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.sub": {
+  "reading": null,
+  "book": [
+   "V14.47",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.subIsotropyEquiv": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredMultisection.exists_rep_faceGoodSystem": {
+  "reading": null,
+  "book": [
+   "V14.47",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple.exists_equiv_faceGoodSystem": {
+  "reading": null,
+  "book": [
+   "V14.47",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

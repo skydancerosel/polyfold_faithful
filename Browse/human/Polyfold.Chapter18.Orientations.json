@@ -1,0 +1,333 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.DetOr": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasContinuityProperty": {
+  "reading": null,
+  "book": [
+   "V18.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasContinuityPropertyRep": {
+  "reading": null,
+  "book": [
+   "V18.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsModelContOrOn": {
+  "reading": null,
+  "book": [
+   "V18.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsModelOrientation": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsOrSectionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsOrientable": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsOrientation": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.OrCatMor": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.OrCatObj": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.OrSection": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.catOf": {
+  "reading": null,
+  "book": [
+   "V18.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.definition_18_5_1_hyp": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_two_orientations": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.inclPullOr_pullCat": {
+  "reading": null,
+  "book": [
+   "V18.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isModelOrientation_iff": {
+  "reading": null,
+  "book": [
+   "V18.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isModelOrientation_otherOr": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isOrSectionFunctor_catOf": {
+  "reading": null,
+  "book": [
+   "V18.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelTransport": {
+  "reading": null,
+  "book": [
+   "V18.44",
+   "G.250"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.not_exists_isOrSectionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.orPush": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.orPush_bijective_two": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.orPush_comp": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.orPush_unit": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.proposition_18_5_6_one_hyp": {
+  "reading": null,
+  "book": [
+   "V18.49",
+   "G.252"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.proposition_18_5_6_three_hyp": {
+  "reading": null,
+  "book": [
+   "V18.49",
+   "G.252"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.proposition_18_5_6_two_hyp": {
+  "reading": null,
+  "book": [
+   "V18.49",
+   "G.252"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pullCat": {
+  "reading": null,
+  "book": [
+   "V18.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pullCat_germ": {
+  "reading": null,
+  "book": [
+   "V18.44",
+   "G.250"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.refMor": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.refPt": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_5_3_hyp": {
+  "reading": null,
+  "book": [
+   "V18.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_5_5_mp_hyp": {
+  "reading": null,
+  "book": [
+   "V18.48",
+   "G.251"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_5_5_mpr_hyp": {
+  "reading": null,
+  "book": [
+   "V18.48",
+   "G.251"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.toRef": {
+  "reading": null,
+  "book": [
+   "V18.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.otherOr": {
+  "reading": null,
+  "book": [
+   "V18.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

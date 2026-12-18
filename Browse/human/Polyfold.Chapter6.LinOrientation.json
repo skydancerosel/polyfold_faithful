@@ -1,0 +1,47 @@
+{
+ "Polyfold.ChartPoint.Or": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.detLin": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.exists_two_or": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.isFredholm_of_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orEquivRay": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

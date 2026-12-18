@@ -1,0 +1,426 @@
+{
+ "Polyfold.IsGeneralPositionRetractAt": {
+  "reading": null,
+  "book": [
+   "V4.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGeneralPositionRetractAt.transport": {
+  "reading": null,
+  "book": [
+   "V4.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodPositionRetractAt": {
+  "reading": null,
+  "book": [
+   "V4.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodPositionRetractAt.transport": {
+  "reading": null,
+  "book": [
+   "V4.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGeneralPositionAt": {
+  "reading": null,
+  "book": [
+   "V4.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGeneralPositionAt.isGeneralPositionChart": {
+  "reading": null,
+  "book": [
+   "V4.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGoodPositionAt": {
+  "reading": null,
+  "book": [
+   "V4.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGoodPositionAt.isGoodPositionChart": {
+  "reading": null,
+  "book": [
+   "V4.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGoodPositionAt.isInGoodPosition_of_tame": {
+  "reading": null,
+  "book": [
+   "V4.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold": {
+  "reading": null,
+  "book": [
+   "V4.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V4.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.mem_levelSet_subPolyfold_iff": {
+  "reading": null,
+  "book": [
+   "V4.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.proposition_4_2_3_four": {
+  "reading": null,
+  "book": [
+   "V4.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.proposition_4_2_3_one": {
+  "reading": null,
+  "book": [
+   "V4.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.proposition_4_2_3_three": {
+  "reading": null,
+  "book": [
+   "V4.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.proposition_4_2_3_two": {
+  "reading": null,
+  "book": [
+   "V4.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.subset_smoothSet": {
+  "reading": null,
+  "book": [
+   "V4.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTameSubmanifold": {
+  "reading": null,
+  "book": [
+   "V4.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData": {
+  "reading": null,
+  "book": [
+   "V4.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.IsGeneralPositionChart": {
+  "reading": null,
+  "book": [
+   "V4.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.IsGoodPositionChart": {
+  "reading": null,
+  "book": [
+   "V4.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.apply_mem_smooth": {
+  "reading": null,
+  "book": [
+   "V4.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.exists_chartRetraction": {
+  "reading": null,
+  "book": [
+   "V4.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.isGoodPositionChart_iff": {
+  "reading": null,
+  "book": [
+   "V4.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.isScPlusRetract_image": {
+  "reading": null,
+  "book": [
+   "V4.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.isScSmoothRetractMap_lift": {
+  "reading": null,
+  "book": [
+   "V4.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.remark_4_2_2": {
+  "reading": null,
+  "book": [
+   "V4.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldData.toSubData": {
+  "reading": null,
+  "book": [
+   "V4.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chart_change_of_transport": {
+  "reading": null,
+  "book": [
+   "V4.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerStructure_of_centred_isInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V4.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerStructure_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.32",
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGeneralPositionAt_iff_forall": {
+  "reading": null,
+  "book": [
+   "V4.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGeneralPositionRetractAt_chart_change": {
+  "reading": null,
+  "book": [
+   "V4.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGoodPositionAt_iff_forall": {
+  "reading": null,
+  "book": [
+   "V4.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGoodPositionAt_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGoodPositionRetractAt_chart_change": {
+  "reading": null,
+  "book": [
+   "V4.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isSmoothSubmanifold_iff": {
+  "reading": null,
+  "book": [
+   "V4.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_2_9": {
+  "reading": null,
+  "book": [
+   "V4.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_2_7": {
+  "reading": null,
+  "book": [
+   "V4.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGoodComplement_sup_range": {
+  "reading": null,
+  "book": [
+   "V4.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPosition_univ": {
+  "reading": null,
+  "book": [
+   "V4.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_2_8": {
+  "reading": null,
+  "book": [
+   "V4.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.partialQuadrantAtWith_eq_univ_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_mem_tangentSpace_of_subset": {
+  "reading": null,
+  "book": [
+   "V4.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_eq_range_graph": {
+  "reading": null,
+  "book": [
+   "V4.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_inter_isOpen": {
+  "reading": null,
+  "book": [
+   "V4.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_subset_of_subset": {
+  "reading": null,
+  "book": [
+   "V4.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

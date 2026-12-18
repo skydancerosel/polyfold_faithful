@@ -1,0 +1,53 @@
+{
+ "Polyfold.SBLocalization.corollary_15_3_10_1": {
+  "reading": null,
+  "book": [
+   "V15.33",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_isOpen_isReducedOntoAtPt": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "V16.78",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.relative_local_families_holds": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_relative": {
+  "reading": null,
+  "book": [
+   "V15.45",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_9": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

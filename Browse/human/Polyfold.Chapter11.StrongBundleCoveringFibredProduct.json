@@ -1,0 +1,75 @@
+{
+ "Polyfold.SBPC.NatTrans": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.NaturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.equivalences_iff": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.fibred": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.fibredFst": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.fibredNatTrans": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.fibredSnd": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBPC.theorem_11_6_6": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

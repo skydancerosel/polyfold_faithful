@@ -1,0 +1,20 @@
+{
+ "Polyfold.IsFillingGerm.prod": {
+  "reading": null,
+  "book": [
+   "V15.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScNbhdGerm.prod": {
+  "reading": null,
+  "book": [
+   "V15.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "Polyfold.EpStrongBundle.bundleMulAction": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isOpenEmbedding_bundleOrbitQuotientMap": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.metrizableSpace_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_8_4_1_one_iff_two": {
+  "reading": null,
+  "book": [
+   "V8.47",
+   "G.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_8_4_1_one_imp_two": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.range_bundleOrbitQuotientMap": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.π_eq_π_iff_exists_smul": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.metrizableSpace_orbitRel_quotient_finite": {
+  "reading": null,
+  "book": [
+   "V8.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

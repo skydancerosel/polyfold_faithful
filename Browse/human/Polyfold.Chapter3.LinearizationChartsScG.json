@@ -1,0 +1,61 @@
+{
+ "Polyfold.IsFillingGerm.filler_condition_three_sc": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillingGerm.proposition_3_1_5_sc_converse": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillingGerm.proposition_3_1_5_sc_iff": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.linAt_isScFredholm": {
+  "reading": null,
+  "book": [
+   "V3.46",
+   "V3.68",
+   "V3.96",
+   "V3.98",
+   "G.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.linAt_isScFredholm_of_isSurjLinOfIndex": {
+  "reading": null,
+  "book": [
+   "V3.96",
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_index_locally_constant_sc": {
+  "reading": null,
+  "book": [
+   "V3.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "Polyfold.MPolyfold.IsManifoldWithCornersLoc": {
+  "reading": null,
+  "book": [
+   "V3.70",
+   "V3.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_loc_atlas_equiv": {
+  "reading": null,
+  "book": [
+   "V3.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_loc_isManifoldWithCornersLoc": {
+  "reading": null,
+  "book": [
+   "V3.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_loc_isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V3.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_loc_isTame": {
+  "reading": null,
+  "book": [
+   "V3.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solutionSetDim": {
+  "reading": null,
+  "book": [
+   "V3.51",
+   "V3.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_loc_of_isRegular": {
+  "reading": null,
+  "book": [
+   "V3.51",
+   "V3.72",
+   "V3.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

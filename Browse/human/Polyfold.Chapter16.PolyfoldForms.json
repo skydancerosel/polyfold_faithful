@@ -1,0 +1,119 @@
+{
+ "Polyfold.PolyfoldClass.FormRep": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.FormRep.Rel": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.d": {
+  "reading": null,
+  "book": [
+   "V16.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.d_comp_d": {
+  "reading": null,
+  "book": [
+   "V16.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.d_mk": {
+  "reading": null,
+  "book": [
+   "V16.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.equivStructure": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.equivStructureₗ": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.mk": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.mk_add": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.mk_smul": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScForm.toStructure": {
+  "reading": null,
+  "book": [
+   "V16.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.theorem_16_2_6_complex": {
+  "reading": null,
+  "book": [
+   "V16.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

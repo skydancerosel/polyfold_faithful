@@ -1,0 +1,275 @@
+{
+ "Polyfold.BundledMPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97",
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.incl": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.lemma_4_4_4_all_zero": {
+  "reading": null,
+  "book": [
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.lift": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97",
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.nonempty": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.raiseIndexAll": {
+  "reading": null,
+  "book": [
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.shiftLiftEquiv": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97",
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangent": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentIncl": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentIncl_raiseIndexAll": {
+  "reading": null,
+  "book": [
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentLiftEquiv": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97",
+   "V4.69",
+   "V4.78",
+   "V4.79",
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentLiftEquiv_natural": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentLiftEquiv_one": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentLiftEquiv_raiseIndexAll": {
+  "reading": null,
+  "book": [
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentLiftEquiv_unique": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.tangentProjLift": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.vectorFieldScMap": {
+  "reading": null,
+  "book": [
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.ScEquiv": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.ScEquiv.shift": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.ScMap": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentLower_tangentMap": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentProjScMap": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentShiftScEquiv": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_4_4_all": {
+  "reading": null,
+  "book": [
+   "V4.69",
+   "V4.78",
+   "V4.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_17_all": {
+  "reading": null,
+  "book": [
+   "V2.96",
+   "V2.97",
+   "V4.69",
+   "V4.78",
+   "V4.79",
+   "V8.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

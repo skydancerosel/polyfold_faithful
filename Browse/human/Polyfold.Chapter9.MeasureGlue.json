@@ -1,0 +1,30 @@
+{
+ "Polyfold.EpGroupoid.isCompact_orbitSupp_boundaryTheta": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_9_5_15_of_overlap": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.existsUnique_linearMap_signedMeasure_of_openCover": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

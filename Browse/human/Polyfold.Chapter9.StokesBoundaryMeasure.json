@@ -1,0 +1,86 @@
+{
+ "Polyfold.EP.boundaryBranchedMeasure": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.boundaryBranchedMeasureEff": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.hcovB_of_hcovS": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V9.68",
+   "V11.29",
+   "G.109",
+   "G.110",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.stokes_of_boundaryMeasure": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_17_hyp": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_17_msheets": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_18_hyp": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_9_5_18_msheets": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

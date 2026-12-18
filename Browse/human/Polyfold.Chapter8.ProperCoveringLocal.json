@@ -1,0 +1,110 @@
+{
+ "Polyfold.EpFunctor.ProperCoveringChart": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.connectedComponentIn_U": {
+  "reading": null,
+  "book": [
+   "V8.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringChart.connectedComponentIn_sheet": {
+  "reading": null,
+  "book": [
+   "V8.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringLocal.Data": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringLocal.Data.toChart": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringLocal.exists_data": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.ProperCoveringLocal.isScSmoothOn_of_section": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isotropyMor": {
+  "reading": null,
+  "book": [
+   "V8.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.remark_8_5_4_a": {
+  "reading": null,
+  "book": [
+   "V8.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.remark_8_5_4_b": {
+  "reading": null,
+  "book": [
+   "V8.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_8_5_3": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.theorem_8_5_3_of_naturalRep": {
+  "reading": null,
+  "book": [
+   "V8.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "Polyfold.GCT.VectorBundle.SectionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.SectionFunctor.toFun_eq_act": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.SectionFunctor.toGroupoidFunctor": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.localRep": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.localRep_smul": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.localRep_transAct": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongBundleUniformizerData.obj_localRep": {
+  "reading": null,
+  "book": [
+   "V18.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelFunctor_obj_modelSection": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isFunctorialSection_modelSection": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelSection": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelSection_eq_of": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.orbitMap_modelSection": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pullback_modelSection": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pushforward_modelSection": {
+  "reading": null,
+  "book": [
+   "V18.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

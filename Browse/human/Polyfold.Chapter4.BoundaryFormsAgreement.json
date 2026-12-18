@@ -1,0 +1,59 @@
+{
+ "Polyfold.MPolyfold.CornerChart.exists_tangent": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.bForms_eq_agreeForms": {
+  "reading": null,
+  "book": [
+   "V4.90",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerCover_bdryMap": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isFaceCompatible_extD": {
+  "reading": null,
+  "book": [
+   "V4.90",
+   "G.39",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTangentInjective_bdryMap": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_bForms_iff": {
+  "reading": null,
+  "book": [
+   "V4.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

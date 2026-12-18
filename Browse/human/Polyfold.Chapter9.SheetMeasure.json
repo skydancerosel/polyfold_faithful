@@ -1,0 +1,159 @@
+{
+ "Polyfold.EpGroupoid.IsMeasureZeroH": {
+  "reading": null,
+  "book": [
+   "V9.49",
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isOfDim_of_isNDimensional": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "V9.42",
+   "V9.50",
+   "G.105",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_4_4_of_isNDimensional": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_4_6_of_isNDimensional": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "V9.44",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasTameSheetsIn_of_isNDimensional": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSigmaIdeal_isMeasureZeroH": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lebesgueSigmaH": {
+  "reading": null,
+  "book": [
+   "V9.51",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lebesgueSigmaH_eq": {
+  "reading": null,
+  "book": [
+   "V9.51",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_5_2_of_isNDimensional": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_5_2_tame": {
+  "reading": null,
+  "book": [
+   "V9.49",
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.not_isMeasureZeroH_orbitSupp": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_5_3_H": {
+  "reading": null,
+  "book": [
+   "V9.51",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hNullSets": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hNull_lineH": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isHNull_mixed_dim": {
+  "reading": null,
+  "book": [
+   "V9.50",
+   "G.106"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

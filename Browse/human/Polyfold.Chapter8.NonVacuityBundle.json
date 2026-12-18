@@ -1,0 +1,56 @@
+{
+ "Polyfold.EpFunctor.isProperCovering_id": {
+  "reading": null,
+  "book": [
+   "V8.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isMap_id": {
+  "reading": null,
+  "book": [
+   "V8.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isProperStrongBundleCovering_id": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isStrongBundleFunctor_id": {
+  "reading": null,
+  "book": [
+   "V8.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.trivial": {
+  "reading": null,
+  "book": [
+   "V8.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.epBundle_isProperStrongBundleCovering": {
+  "reading": null,
+  "book": [
+   "V8.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

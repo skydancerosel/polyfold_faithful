@@ -1,0 +1,103 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.ModelW": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelFiber": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelFunctor_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isHomeomorph_bundleModelOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.lemma_17_1_15_bundle": {
+  "reading": null,
+  "book": [
+   "V17.122",
+   "G.227"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelBundle": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelEpStrongBundle": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelMu": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelSEP": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_17_1_14_bundle": {
+  "reading": null,
+  "book": [
+   "V17.122",
+   "G.227"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "Polyfold.StrongBundle.exists_hasRegularFamilyParam": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_isSmoothParam_famZero": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_isSmoothParam_solutionSet": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.hasFamilyParam": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.hasMorseLocalData": {
+  "reading": null,
+  "book": [
+   "V5.71",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isRegularPointOn_of_extremum": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

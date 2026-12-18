@@ -1,0 +1,38 @@
+{
+ "Polyfold.ScRetraction.IsTame.congr": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermTameWholeChart": {
+  "reading": null,
+  "book": [
+   "V3.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsTameChart": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isTameChart_of_eqOn_id": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

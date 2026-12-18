@@ -1,0 +1,164 @@
+{
+ "Polyfold.EpGroupoid.GrHat": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GrHatObj": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grForget": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grForgetFunctor": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grForgetFunctor_comp_grProj": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grHatProj": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.grHatPush": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOrientedAt_push_tangentMor": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsChartOrientation": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsOrientedAt": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsOrientedAt.isChartOrientation": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsOrientedAt.push_tangentMapOn": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrTangent": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrTangent.push": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartFrames": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartVec": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_two_orientations": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOrientedAt_iff_forall": {
+  "reading": null,
+  "book": [
+   "V9.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

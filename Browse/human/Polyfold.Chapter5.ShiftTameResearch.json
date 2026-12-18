@@ -1,0 +1,47 @@
+{
+ "Polyfold.ScRetraction.IsTame.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsTameChart.shift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_2_5_tame": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_5_2_5_tame_two": {
+  "reading": null,
+  "book": [
+   "V5.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholmGermTame_sectionShift": {
+  "reading": null,
+  "book": [
+   "V5.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

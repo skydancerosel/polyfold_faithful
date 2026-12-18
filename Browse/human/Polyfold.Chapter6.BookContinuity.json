@@ -1,0 +1,162 @@
+{
+ "Polyfold.apply_solveOp_of_projRestrict_eq": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cokerTransition": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cokerTransition_apply": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuousAt_solveOp": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.diagram_of_solveOp": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.disjoint_ker_comp_of_projRestrict_eq": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isClosed_isTopCompl_isTopCompl_of_finrank_eq": {
+  "reading": null,
+  "book": [
+   "V6.69",
+   "G.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isCompl_sup_inf_of_isCompl": {
+  "reading": null,
+  "book": [
+   "V6.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isTopCompl_ker_comp_of_projRestrict_eq": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kerTransition": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.kerTransition_apply": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.projCod": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_4_13_continuity": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70",
+   "G.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_4_13_continuity_hyps": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solveOp": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solveOp_mem": {
+  "reading": null,
+  "book": [
+   "V6.67",
+   "V6.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

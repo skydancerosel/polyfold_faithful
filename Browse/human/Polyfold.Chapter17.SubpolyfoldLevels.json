@@ -1,0 +1,101 @@
+{
+ "Polyfold.GCT.LocalUniformizer.isEmbedding_orbitMap_restrict_level": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasRegularity_sub_iff": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isEmbedding_subRegOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_isEmbedding_subRegOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.subRegOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.isOpenEmbedding_levelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isEmbedding_orbitMap_translationMap": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isEmbedding_orbitMap_levelSub": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isEmbedding_orbitMap_levelSub_univ": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isEmbedding_subLevelIncl": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_subPolyfold_levelSet_iff": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

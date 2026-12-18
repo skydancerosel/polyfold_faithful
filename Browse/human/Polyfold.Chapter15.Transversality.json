@@ -1,0 +1,141 @@
+{
+ "Polyfold.SBLocalization.IsOntoAt": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsOntoAtLevel": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusSectionOn.continuousOn": {
+  "reading": null,
+  "book": [
+   "V15.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsTransversal": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsTransversalAt": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_branch_interior": {
+  "reading": null,
+  "book": [
+   "V15.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isOntoAtLevel_iff": {
+  "reading": null,
+  "book": [
+   "V15.11",
+   "V15.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isOpen_sep_ne": {
+  "reading": null,
+  "book": [
+   "V15.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearization_ne_zero": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_smoothSet_of_eq": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_smoothSet_of_pos": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_support_linSumIntr_iff": {
+  "reading": null,
+  "book": [
+   "V15.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_2_3_hyp": {
+  "reading": null,
+  "book": [
+   "V15.13",
+   "G.150",
+   "G.152"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_2_3_isBranchedEpSubgroupoid_hyp": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_2_hyp": {
+  "reading": null,
+  "book": [
+   "V15.12",
+   "V15.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "Polyfold.MPolyfold.CornerCoords.zero_coord_face_along": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.faceAlongData": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.80",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.faceAlongData_formsD": {
+  "reading": null,
+  "book": [
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isChartFaceForm_faceAlongData": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isExtendedBy_faceAlongData_formsPullback": {
+  "reading": null,
+  "book": [
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

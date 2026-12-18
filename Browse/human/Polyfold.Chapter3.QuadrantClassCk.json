@@ -1,0 +1,105 @@
+{
+ "Polyfold.IsClassC1On": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsClassCOn": {
+  "reading": null,
+  "book": [
+   "V3.126",
+   "G.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsClassSmoothOn": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.bookTangentMap": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClassC1On_iff_contDiffOn": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClassC1On_iff_tendsto": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClassCOn_iff_contDiffOn": {
+  "reading": null,
+  "book": [
+   "V3.126",
+   "G.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClassCOn_iff_contDiffOn_of_isRelOpenInQuadrant": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClassSmoothOn_iff_contDiffOn": {
+  "reading": null,
+  "book": [
+   "V3.126"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSc1_iff_isClassC1On": {
+  "reading": null,
+  "book": [
+   "V3.126",
+   "G.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_iff_isClassSmoothOn": {
+  "reading": null,
+  "book": [
+   "V3.126",
+   "G.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

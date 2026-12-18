@@ -1,0 +1,92 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneArc": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneArc_boundaryVia_eq_one": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneArc_isTameOriented": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneArc_properties": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneArc_stokes": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneArc_stokes_eff": {
+  "reading": null,
+  "book": [
+   "V17.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneConstruction": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneFamily": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlaneModel_hasScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.halfPlane_isLUC": {
+  "reading": null,
+  "book": [
+   "V17.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

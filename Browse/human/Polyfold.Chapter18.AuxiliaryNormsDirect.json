@@ -1,0 +1,230 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.EOneOrbit": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.FiberCond": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasMixedLsc": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasMixedLscReps": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasReflexivePieces": {
+  "reading": null,
+  "book": [
+   "V18.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsAuxNormBook": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsAuxNormDirect": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsBoundaryAuxNormIn": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsOneObj": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsReflexiveAuxNormDirect": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsReflexiveAuxNormFunctor.isReflexiveAuxNormDirect": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsReflexiveBoundaryAuxNormIn": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.MixedTendstoOne": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.hasMixedLscReps_iff_hasMixedLsc": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isAuxNormDirect_iff_isAuxNormFunctor": {
+  "reading": null,
+  "book": [
+   "V18.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isOneObj_iff": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isReflexiveAuxNormDirect_iff": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isReflexiveAuxNormDirect_iff_hyp": {
+  "reading": null,
+  "book": [
+   "V18.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.lemma_18_1_8": {
+  "reading": null,
+  "book": [
+   "V18.16",
+   "G.241"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.oneNorm": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.oneTopology_eq": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_1_12_one": {
+  "reading": null,
+  "book": [
+   "V18.21",
+   "G.244"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_1_12_three": {
+  "reading": null,
+  "book": [
+   "V18.21",
+   "V18.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_1_12_three_reflexive": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_1_12_two": {
+  "reading": null,
+  "book": [
+   "V18.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

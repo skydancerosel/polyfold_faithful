@@ -1,0 +1,88 @@
+{
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.Rt₂": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.X₂": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.isLossFamily_piAbs": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.not_isLR": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.piAbs_eq": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.remark_10_1_8": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.ηO": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.ηO_of_nonpos": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouTenSix.ηO_of_pos": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "Polyfold.PolyfoldClass.BranchedRep.rel_of_toFun_eq": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.toFun_injective": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.toFun_mk": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsPerturbedSuborbifold": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.ScSection.IsInGeneralPositionWith": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.exists_functor_rep": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.exists_isPerturbedSuborbifold_hyp": {
+  "reading": null,
+  "book": [
+   "V16.80",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isPerturbedSuborbifold_iff": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isPerturbedSuborbifold_unique": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.lam_f_eq": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.perturbedFun": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.perturbedRep": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.perturbedRep_toFun": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.perturbedRep_toFun_ofFunctor": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.toPolyfoldStructure_mem": {
+  "reading": null,
+  "book": [
+   "V16.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

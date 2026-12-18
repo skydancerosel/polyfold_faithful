@@ -1,0 +1,74 @@
+{
+ "Polyfold.IsFillingGerm.ker_deriv_le_range": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodPositionAtGerm": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.pushforward_linearization": {
+  "reading": null,
+  "book": [
+   "V3.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGerm": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGerm.forall_isGoodPositionAtGerm": {
+  "reading": null,
+  "book": [
+   "V3.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_linear": {
+  "reading": null,
+  "book": [
+   "V3.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_linear_of_isTameWith": {
+  "reading": null,
+  "book": [
+   "V3.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_pushforward": {
+  "reading": null,
+  "book": [
+   "V3.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

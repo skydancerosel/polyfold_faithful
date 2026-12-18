@@ -1,0 +1,38 @@
+{
+ "Polyfold.EpStrongBundle.invLiftFunctor": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isStrongBundleEquivalence_pullbackProjFunctor": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.pullbackAlong": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.transportFunctor": {
+  "reading": null,
+  "book": [
+   "V10.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

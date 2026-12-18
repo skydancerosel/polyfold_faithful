@@ -1,0 +1,67 @@
+{
+ "Polyfold.GCT.VectorBundle.SectionFunctor.zeroIndicator": {
+  "reading": null,
+  "book": [
+   "V18.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundlePull_zeroFunctor": {
+  "reading": null,
+  "book": [
+   "V18.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_1_6": {
+  "reading": null,
+  "book": [
+   "V18.14",
+   "G.240"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_1_6_goodPosition": {
+  "reading": null,
+  "book": [
+   "V18.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.surjective_linearization_iff": {
+  "reading": null,
+  "book": [
+   "V18.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_1_5_model": {
+  "reading": null,
+  "book": [
+   "V18.13",
+   "G.239"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.zeroFunctor": {
+  "reading": null,
+  "book": [
+   "V18.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

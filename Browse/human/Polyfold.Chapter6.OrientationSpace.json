@@ -1,0 +1,321 @@
+{
+ "Polyfold.HasTwoContSections": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsContOrOn": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsContOrOn.eventually_iff": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsContSectionOver": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsOrientationTopology": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPropagationContinuous": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasConnectedSmoothNbhds": {
+  "reading": null,
+  "book": [
+   "V6.74",
+   "G.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasConnectedSmoothNbhds_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V6.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.OrPullback": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.OrSpace": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuousOn_orSec": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuous_orProj": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_orSec_of_mem_orBasic": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_orSec_or_eq_orSec": {
+  "reading": null,
+  "book": [
+   "V6.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_orTopology_of": {
+  "reading": null,
+  "book": [
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eventually_eq_orSec_of_continuousOn": {
+  "reading": null,
+  "book": [
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eventually_exists_scPath_smoothLevel": {
+  "reading": null,
+  "book": [
+   "V6.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.existsUnique_orientationTopology": {
+  "reading": null,
+  "book": [
+   "V6.75",
+   "G.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isContOrOn": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_nhds_scPath_of_isOpen": {
+  "reading": null,
+  "book": [
+   "V6.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasTwoContSections_orTopology": {
+  "reading": null,
+  "book": [
+   "V6.74",
+   "G.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLocalHomeomorph_orProj": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOpen_orBasic": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isPropagationContinuous_orTopology": {
+  "reading": null,
+  "book": [
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_segPath": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orBasic": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orChartHomeo": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orProj": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orSec": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orSec_mem_orBasic": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orTopology": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.rnPolyfold_hasConnectedSmoothNbhds": {
+  "reading": null,
+  "book": [
+   "V6.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.segPath": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.t2Space_orTopology": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_17_hyp": {
+  "reading": null,
+  "book": [
+   "V6.75",
+   "G.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

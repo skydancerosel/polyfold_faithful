@@ -1,0 +1,137 @@
+{
+ "Polyfold.GCT.LocalUniformizer.isOpenEmbedding_orbitMap_restrictFunctor": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.LocalUniformizer.restrict": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isSubMPolyfold_restrictTransSet": {
+  "reading": null,
+  "book": [
+   "V17.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_3_5": {
+  "reading": null,
+  "book": [
+   "V17.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.mem_subF_iff": {
+  "reading": null,
+  "book": [
+   "V17.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_3_6": {
+  "reading": null,
+  "book": [
+   "V17.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_subConstruction": {
+  "reading": null,
+  "book": [
+   "V17.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.restrictTransEquiv": {
+  "reading": null,
+  "book": [
+   "V17.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.restrictTransSet": {
+  "reading": null,
+  "book": [
+   "V17.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.rtrPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.subConstruction": {
+  "reading": null,
+  "book": [
+   "V17.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.subData": {
+  "reading": null,
+  "book": [
+   "V17.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.isEmbedding_subOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.sub": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isEmbedding_orbitMap_translationSub": {
+  "reading": null,
+  "book": [
+   "V17.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

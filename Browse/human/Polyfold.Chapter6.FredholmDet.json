@@ -1,0 +1,65 @@
+{
+ "Polyfold.FredholmOrientation": {
+  "reading": null,
+  "book": [
+   "V6.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_two_fredholmOrientation": {
+  "reading": null,
+  "book": [
+   "V6.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_fredholmDet": {
+  "reading": null,
+  "book": [
+   "V6.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fredholmDet": {
+  "reading": null,
+  "book": [
+   "V6.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linDet": {
+  "reading": null,
+  "book": [
+   "V6.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linDetEquivOfEq": {
+  "reading": null,
+  "book": [
+   "V6.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.nonempty_fredholmOrientation": {
+  "reading": null,
+  "book": [
+   "V6.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "Polyfold.EpGroupoid.Examples.Pruefer.epGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.Pruefer.exists_epGroupoid_not_hasParacompactOrbitSpace": {
+  "reading": null,
+  "book": [
+   "V7.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.Pruefer.not_paracompactSpace_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V7.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.Pruefer.t2Space_orbitSpace_pruefer": {
+  "reading": null,
+  "book": [
+   "V7.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

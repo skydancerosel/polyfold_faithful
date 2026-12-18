@@ -1,0 +1,133 @@
+{
+ "Polyfold.SBLocalization.HasLocalGPFamilies": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.HasParametricGeneralPosition": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_gpFamily_of_compact": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_norm_lt_of_ae": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.fiber_eq_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasLocalGPFamilies_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.hasParametricGeneralPosition_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isTransversal_of_isInGeneralPosition": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.nonempty_goodSystem_epSEP_zero": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.nonempty_gpFamily_biUnion": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.sum_abs_lt_one": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_hyp": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "V15.31",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_of_hyp": {
+  "reading": null,
+  "book": [
+   "V15.29",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_statement_epSEP_zero_of_hyp": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

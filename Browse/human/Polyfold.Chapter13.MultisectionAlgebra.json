@@ -1,0 +1,129 @@
+{
+ "Polyfold.SBLocalization.addAt": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.definition_13_2_10": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.definition_13_2_9": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_2_11": {
+  "reading": null,
+  "book": [
+   "V13.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd_assoc": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd_comm": {
+  "reading": null,
+  "book": [
+   "V13.15",
+   "V13.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd_eq_conv": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionAdd_eq_sum_of_isLocalRepOn": {
+  "reading": null,
+  "book": [
+   "V13.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionSmul": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionSmulFun": {
+  "reading": null,
+  "book": [
+   "V13.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionSmul_eq_sum_of_isLocalRepOn": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionSmul_zero": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.smulAt": {
+  "reading": null,
+  "book": [
+   "V13.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

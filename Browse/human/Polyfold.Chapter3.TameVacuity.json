@@ -1,0 +1,38 @@
+{
+ "Polyfold.ScRetraction.halfLineConst": {
+  "reading": null,
+  "book": [
+   "V3.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.halfLineConst_prod_not_isTame": {
+  "reading": null,
+  "book": [
+   "V3.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.halfLineConst_retract": {
+  "reading": null,
+  "book": [
+   "V3.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.halfLineSc": {
+  "reading": null,
+  "book": [
+   "V3.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

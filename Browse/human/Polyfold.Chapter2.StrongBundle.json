@@ -1,0 +1,399 @@
+{
+ "Polyfold.IsBanachable": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialQuadrant.prod_univ": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.prod_univ": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusSection.isScSmoothSection": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.scPair": {
+  "reading": null,
+  "book": [
+   "V1.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSection": {
+  "reading": null,
+  "book": [
+   "V2.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract.isScRetract": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract.isScRetract_one": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract.isScSmoothRetractMap_fst": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract.isScSmoothRetractMap_fst_one": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract.isScSmoothRetractMap_shiftIncl": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.baseRetraction": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.fiber_idem": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.mem_image_iff": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.toScRetraction": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.toScRetractionOne": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction.toScRetractionOne_retract": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSection": {
+  "reading": null,
+  "book": [
+   "V2.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection": {
+  "reading": null,
+  "book": [
+   "V2.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.atlas0": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.doubleLevel": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScSmoothMap_proj": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.localRepOne": {
+  "reading": null,
+  "book": [
+   "V2.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.toMPolyfold0": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleAtlas": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleAtlas.Equiv": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible.symm": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible.toMChart": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.K": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.continuous_fiber": {
+  "reading": null,
+  "book": [
+   "V2.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.toMChart": {
+  "reading": null,
+  "book": [
+   "V2.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuous_pullbackProj": {
+  "reading": null,
+  "book": [
+   "V2.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_pullbackSpace": {
+  "reading": null,
+  "book": [
+   "V2.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isStrongBundleRetract_pullback": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isStrongBundleRetraction_pullback": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullbackProj": {
+  "reading": null,
+  "book": [
+   "V2.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullbackProj'": {
+  "reading": null,
+  "book": [
+   "V2.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullbackRetraction": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullbackSpace": {
+  "reading": null,
+  "book": [
+   "V2.60",
+   "V8.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullback_comm": {
+  "reading": null,
+  "book": [
+   "V2.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pullback_image": {
+  "reading": null,
+  "book": [
+   "V2.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

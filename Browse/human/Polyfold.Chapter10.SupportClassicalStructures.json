@@ -1,0 +1,49 @@
+{
+ "Polyfold.EpGroupoid.hasCornerStructureOfDim_subObj": {
+  "reading": null,
+  "book": [
+   "V9.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSubmanifoldOfDim_supp": {
+  "reading": null,
+  "book": [
+   "V9.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_1_10_manifold": {
+  "reading": null,
+  "book": [
+   "V9.65",
+   "G.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_1_10_orbifold": {
+  "reading": null,
+  "book": [
+   "V9.65",
+   "G.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasCornerStructureOfDim.of_isLocalScDiffeo_surjective": {
+  "reading": null,
+  "book": [
+   "V9.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

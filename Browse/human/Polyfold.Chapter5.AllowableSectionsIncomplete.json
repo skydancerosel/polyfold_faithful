@@ -1,0 +1,40 @@
+{
+ "Polyfold.TrivialBundle.completeSpace_allowableSections_iff": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "G.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.not_completeSpace_allowableSections_of_mem_interior": {
+  "reading": null,
+  "book": [
+   "V5.21",
+   "G.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.subsingleton_allowableSections_fibre_zero": {
+  "reading": null,
+  "book": [
+   "V5.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.subsingleton_allowableSections_of_interior_eq_empty": {
+  "reading": null,
+  "book": [
+   "V5.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

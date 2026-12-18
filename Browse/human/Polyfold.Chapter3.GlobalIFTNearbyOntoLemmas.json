@@ -1,0 +1,47 @@
+{
+ "Polyfold.StrongRetr.mem_O_of_perturbed_zero": {
+  "reading": null,
+  "book": [
+   "V3.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_curve_of_inward": {
+  "reading": null,
+  "book": [
+   "V3.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_inward_of_isInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V3.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasDerivWithinAt_smul_right_of_continuousWithinAt": {
+  "reading": null,
+  "book": [
+   "V3.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.inward_add_smul": {
+  "reading": null,
+  "book": [
+   "V3.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

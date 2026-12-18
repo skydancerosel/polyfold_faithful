@@ -1,0 +1,77 @@
+{
+ "Polyfold.EpGroupoid.FormEval.absInteg_union": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.absSheetSum_union": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasureEff_eq_setIntegral_mul": {
+  "reading": null,
+  "book": [
+   "V9.69",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasureEff_eq_setIntegral_mul_of_continuous": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasure_eq_jordan": {
+  "reading": null,
+  "book": [
+   "V9.69",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasure_eq_setIntegral_mul": {
+  "reading": null,
+  "book": [
+   "V9.69",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.branchedMeasure_eq_setIntegral_mul_of_continuous": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.eq_setIntegral_of_sheetSum": {
+  "reading": null,
+  "book": [
+   "V9.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

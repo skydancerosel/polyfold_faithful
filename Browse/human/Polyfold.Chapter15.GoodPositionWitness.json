@@ -1,0 +1,30 @@
+{
+ "Polyfold.SBLocalization.theorem_15_2_5_generalPosition_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V15.15",
+   "G.151"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_hyp_applies": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

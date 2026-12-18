@@ -1,0 +1,31 @@
+{
+ "Polyfold.SBLocalization.isReducedOntoAtLevel_localIso_iff": {
+  "reading": null,
+  "book": [
+   "V15.58",
+   "V16.80",
+   "G.187"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.surjective_toIntr_transportChart_iff": {
+  "reading": null,
+  "book": [
+   "V15.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tangentIso": {
+  "reading": null,
+  "book": [
+   "V15.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

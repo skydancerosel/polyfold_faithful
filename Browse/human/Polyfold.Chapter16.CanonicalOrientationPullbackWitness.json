@@ -1,0 +1,34 @@
+{
+ "Polyfold.CanonicalOrientationPullbackExamples.isCanonicalFor_pullSection_halfDisc": {
+  "reading": null,
+  "book": [
+   "V15.51",
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CanonicalOrientationPullbackExamples.isCanonicalFor_pullSection_negSection": {
+  "reading": null,
+  "book": [
+   "V15.51",
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CanonicalOrientationPullbackExamples.toCompact_eq_of_diagram_pullSection_circle": {
+  "reading": null,
+  "book": [
+   "V16.78",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

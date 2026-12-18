@@ -1,0 +1,47 @@
+{
+ "Polyfold.MPolyfold.HasOnlyMorseCriticalPoints": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsMorseOrRegularPoint": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSmoothParam": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ae_isMorseOrRegularPoint_famSlice": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.famShift": {
+  "reading": null,
+  "book": [
+   "V5.72"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

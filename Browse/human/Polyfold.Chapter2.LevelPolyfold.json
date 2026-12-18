@@ -1,0 +1,146 @@
+{
+ "Polyfold.IsPartialQuadrant.shift": {
+  "reading": null,
+  "book": [
+   "V1.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.shift": {
+  "reading": null,
+  "book": [
+   "V1.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract.shift": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.shift": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.shift": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothOn.of_exists_charts": {
+  "reading": null,
+  "book": [
+   "V2.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.Level": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_levelVal": {
+  "reading": null,
+  "book": [
+   "V2.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelAtlas": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelChart": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelChart_compatible": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shift": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shift_isChart": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScIso.shift": {
+  "reading": null,
+  "book": [
+   "V1.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.shift": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.shift_retract": {
+  "reading": null,
+  "book": [
+   "V2.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

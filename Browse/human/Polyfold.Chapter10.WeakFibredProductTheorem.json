@@ -1,0 +1,184 @@
+{
+ "Polyfold.EpFunctor.IsEquivalence.degIndex_obj": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.hasParacompactOrbitSpace": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isTame_of_isTame": {
+  "reading": null,
+  "book": [
+   "V10.19",
+   "V11.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Admissible.of_isEquivalence_left": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Admissible.of_isEquivalence_right": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Examples.remark_10_2_3_negFunctor": {
+  "reading": null,
+  "book": [
+   "V10.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Examples.theorem_10_2_2_pairToPoint": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.degIndex_eq_x": {
+  "reading": null,
+  "book": [
+   "V10.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.degIndex_eq_z": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isEquivalence_projLeft": {
+  "reading": null,
+  "book": [
+   "V10.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isEquivalence_projRight": {
+  "reading": null,
+  "book": [
+   "V10.19",
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.natTrans": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.natTrans_app": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.naturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.projLeft": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.projRight": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.remark_10_2_3": {
+  "reading": null,
+  "book": [
+   "V10.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.theorem_10_2_2": {
+  "reading": null,
+  "book": [
+   "V10.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.theorem_10_2_2_both": {
+  "reading": null,
+  "book": [
+   "V10.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.theorem_10_2_2_right": {
+  "reading": null,
+  "book": [
+   "V10.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

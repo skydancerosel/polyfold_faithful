@@ -1,0 +1,93 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.TTr": {
+  "reading": null,
+  "book": [
+   "V17.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_11": {
+  "reading": null,
+  "book": [
+   "V17.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_11_one": {
+  "reading": null,
+  "book": [
+   "V17.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_2_11_two": {
+  "reading": null,
+  "book": [
+   "V17.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_2_12": {
+  "reading": null,
+  "book": [
+   "V17.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_2_14_src_tgt": {
+  "reading": null,
+  "book": [
+   "V17.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTrChart": {
+  "reading": null,
+  "book": [
+   "V17.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentTrTopology": {
+  "reading": null,
+  "book": [
+   "V17.49",
+   "V17.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.chartTopology": {
+  "reading": null,
+  "book": [
+   "V17.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_chartTopology": {
+  "reading": null,
+  "book": [
+   "V17.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

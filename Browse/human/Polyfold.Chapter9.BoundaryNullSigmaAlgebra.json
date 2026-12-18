@@ -1,0 +1,77 @@
+{
+ "Polyfold.EpGroupoid.isHNull_boundary_of_isMeasureZeroBoundary": {
+  "reading": null,
+  "book": [
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMeasureZeroBoundary_boundaryNullSets_iff": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lebesgueSigmaBoundaryH": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryNullSets": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryNullSets_one_isNull_iff": {
+  "reading": null,
+  "book": [
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_submanifoldBoundary_diff_boundaryStratum": {
+  "reading": null,
+  "book": [
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_two_le_subDegIndex": {
+  "reading": null,
+  "book": [
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tameBoundaries": {
+  "reading": null,
+  "book": [
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "Polyfold.CategoryPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.AdmissibleTriple": {
+  "reading": null,
+  "book": [
+   "V17.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsTame": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.Tr": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.exists_admissibleTriple": {
+  "reading": null,
+  "book": [
+   "V17.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hat": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hatSheet": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isLocalScDiffeo_trSrc": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScSmoothMap_trMul": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_13": {
+  "reading": null,
+  "book": [
+   "V17.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_9_bijective": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_9_decomposition": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_9_of_continuous": {
+  "reading": null,
+  "book": [
+   "V17.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.transPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V17.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.CoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.HasCoveringUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.6",
+   "G.196"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.HasUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.6",
+   "G.196"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.exists_coveringFamily_iff": {
+  "reading": null,
+  "book": [
+   "V17.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.hasCoveringUniformizers_of_hasUniformizers": {
+  "reading": null,
+  "book": [
+   "V17.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothOnFibredProduct": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "Polyfold.SBLocalization.CanonContinuous": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CanonIndependent": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CanonNatural": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCanonicalFor": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.canonSum": {
+  "reading": null,
+  "book": [
+   "V15.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.canonSum_mem": {
+  "reading": null,
+  "book": [
+   "V15.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.grForget_canonSum": {
+  "reading": null,
+  "book": [
+   "V15.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.KernelBranching.isOrientedAt": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.canonicalOrientation": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_1_of_local": {
+  "reading": null,
+  "book": [
+   "V15.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

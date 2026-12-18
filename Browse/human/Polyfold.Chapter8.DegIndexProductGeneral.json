@@ -1,0 +1,110 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_le_degIndex_prod_fibredMap": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_prod_fibredMap_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.two_mul_degIndex_fibredMap_eq_iff": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_le_degIndex_prod_left": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_le_degIndex_prod_right": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_iff_exists_slice": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_degIndex_eq_zero_left": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_degIndex_eq_zero_right": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_exists_slice": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_sliceLeft": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isSubMPolyfold_sliceLeft": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.max_degIndex_le_degIndex_prod": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pullback_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V10.27",
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pullback_sectionSmul": {
+  "reading": null,
+  "book": [
+   "V10.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pushforward_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V10.27",
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.pushforward_sectionSmul": {
+  "reading": null,
+  "book": [
+   "V10.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.plusSectionSpace": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.sectionSpace": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.plusPushforwardEquiv": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pullback_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pullback_sectionSmul": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pushforwardEquiv": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pushforwardEquiv_apply": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pushforwardEquiv_symm_apply": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pushforward_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.pushforward_sectionSmul": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

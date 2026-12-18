@@ -1,0 +1,200 @@
+{
+ "Polyfold.dualVec": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.dualVec_self": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eq_dualVec_of_apply_eq_one": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_maxPow": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.iotaDual": {
+  "reading": null,
+  "book": [
+   "V6.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.iotaDual_ne_zero": {
+  "reading": null,
+  "book": [
+   "V6.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.iotaDual_wedge_dualBasis": {
+  "reading": null,
+  "book": [
+   "V6.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.iotaDual_wedge_wedge": {
+  "reading": null,
+  "book": [
+   "V6.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPow": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPowDual": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPowDualMap": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPowMap": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPowMap_comp": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPowMap_ne_zero_iff": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.maxPowMap_wedge": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_3_2": {
+  "reading": null,
+  "book": [
+   "V6.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wedge": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wedge_append_add_left": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wedge_append_add_right": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wedge_append_basis_left": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wedge_append_basis_right": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.wedge_eq_det_smul": {
+  "reading": null,
+  "book": [
+   "V6.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "Polyfold.HalfSpaceBundle.exists_unique_transport_halfSpace": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.halfOrientationRep": {
+  "reading": null,
+  "book": [
+   "V16.77",
+   "G.176"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.polyfold_hypotheses_halfSpace": {
+  "reading": null,
+  "book": [
+   "V16.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

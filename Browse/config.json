@@ -1,0 +1,11 @@
+{
+ "id": "polyfold",
+ "title": "Polyfold and Fredholm Theory (HWZ), in Lean",
+ "root": "..",
+ "imports": ["Polyfold"],
+ "libs": ["Polyfold"],
+ "repo": "https://github.com/skydancerosel/polyfold_faithful",
+ "comparison": "Exposition/Comparison.json",
+ "roots": "Exposition/checklist/mains.json",
+ "standardAxioms": ["propext", "Classical.choice", "Quot.sound"]
+}

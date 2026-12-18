@@ -1,0 +1,488 @@
+{
+ "Polyfold.CoveringEquivalence.Examples.isEquivalence_pairToPointCovering": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringEquivalence.Examples.naturallyEquivalent_pairToPointCovering": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringEquivalence.Examples.nonempty_fiber_id": {
+  "reading": null,
+  "book": [
+   "V11.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CoveringEquivalence.Examples.pairToPointCovering": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.Fiber": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.Fiber.mk": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.Fiber.val": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.FiberFull": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.Translation": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.bijective_toTranslation_obj": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.bijective_transportFiber": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.eq_lift": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.existsUnique_lift_tgt": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.faithful_toTranslation": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.fiberSMul": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.fiberSMul_val_of": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.full_toTranslation": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.instMulActionFiber": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_11_6_1": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_11_6_2": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lemma_11_6_3": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.lift": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.mor_lift": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.obj_tgt_lift": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.smul_val_of": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.src_lift": {
+  "reading": null,
+  "book": [
+   "V11.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.toTranslation": {
+  "reading": null,
+  "book": [
+   "V11.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.translationMap": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.transportFiber": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.transportFiber_inv_transportFiber": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.transportFiber_smul": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsProperCovering.transportFiber_val_of": {
+  "reading": null,
+  "book": [
+   "V11.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.IsEquivalence": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.IsEquivalence.comp": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.IsEquivalence.id": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.IsFiberBijective": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans.naturality_F": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans.refl": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans.symm": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans.trans": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans.whiskerLeft": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NatTrans.whiskerRight": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NaturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NaturallyEquivalent.comp_left": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.NaturallyEquivalent.comp_right": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.comp": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.ext": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.id": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.isEquivalence_iff": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.isFiberBijective_of_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.mapsTo_fiber": {
+  "reading": null,
+  "book": [
+   "V11.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringHom.naturallyEquivalent_equivalence": {
+  "reading": null,
+  "book": [
+   "V11.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "Polyfold.isContinuous_solOr": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_solKer": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solKerEquiv": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solOr": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solOr_spec": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solReadOr_chartChange": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_oriented": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.54",
+   "G.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

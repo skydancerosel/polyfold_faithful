@@ -1,0 +1,155 @@
+{
+ "Polyfold.Chapter19.isLocalHomeomorph_fibredFst": {
+  "reading": null,
+  "book": [
+   "V19.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Chapter19.isLocalHomeomorph_fibredSnd": {
+  "reading": null,
+  "book": [
+   "V19.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.Fib": {
+  "reading": null,
+  "book": [
+   "V19.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.IsCompatible": {
+  "reading": null,
+  "book": [
+   "V19.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.continuous_unitHat": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.fibHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.invHatHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isLocalHomeomorph_mulHat": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isLocalHomeomorph_srcHat": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.isLocalHomeomorph_tgtHat": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.lemma_19_7_12": {
+  "reading": null,
+  "book": [
+   "V19.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.metrizableSpace_MHat": {
+  "reading": null,
+  "book": [
+   "V19.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.metrizableSpace_fib": {
+  "reading": null,
+  "book": [
+   "V19.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.proposition_19_7_13": {
+  "reading": null,
+  "book": [
+   "V19.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.proposition_19_7_14": {
+  "reading": null,
+  "book": [
+   "V19.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.proposition_19_7_15_hyp": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.CoveringBasicConstruction.proposition_19_7_15_one": {
+  "reading": null,
+  "book": [
+   "V19.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

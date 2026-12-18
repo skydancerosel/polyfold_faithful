@@ -1,0 +1,136 @@
+{
+ "Polyfold.TangentConePaths.hasDerivWithinAt_pathDeriv": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.isScDomain_Ico": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.isScDomain_Ioo": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.lemma_2_4_9_cone": {
+  "reading": null,
+  "book": [
+   "V2.34",
+   "V2.109",
+   "G.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.lemma_2_4_9_reduced": {
+  "reading": null,
+  "book": [
+   "V2.34",
+   "V2.109",
+   "G.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.lemma_2_4_9_tangent": {
+  "reading": null,
+  "book": [
+   "V2.109",
+   "G.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.oneSidedPathDerivs": {
+  "reading": null,
+  "book": [
+   "V2.109",
+   "G.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.partialConeWith_subset_closure": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.pathDeriv": {
+  "reading": null,
+  "book": [
+   "V2.109",
+   "G.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.pathDeriv_mem_minimalSubspaceWith": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.pathDeriv_mem_partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.path_retract_segment": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.scDeriv_pathDeriv": {
+  "reading": null,
+  "book": [
+   "V2.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentConePaths.twoSidedPathDerivs": {
+  "reading": null,
+  "book": [
+   "V2.109",
+   "G.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

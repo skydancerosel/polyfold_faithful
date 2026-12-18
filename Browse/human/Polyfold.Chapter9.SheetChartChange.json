@@ -1,0 +1,43 @@
+{
+ "Polyfold.MPolyfold.exists_hasFDerivWithinAt_transition": {
+  "reading": null,
+  "book": [
+   "V9.39",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isHNull_of_forall_exists_chart": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "V9.43",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isRelTangentFull_of_chart": {
+  "reading": null,
+  "book": [
+   "V9.39",
+   "V9.42",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.hasFDerivWithinAt_of_isSc1": {
+  "reading": null,
+  "book": [
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

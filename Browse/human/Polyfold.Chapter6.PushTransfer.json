@@ -1,0 +1,137 @@
+{
+ "Polyfold.ChartPoint.conj_of_linAt": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.conj_of_principal": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.fiberMap_principal": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HasLocalPropagation.push_compat": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPush.transfer": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.exists_transfer": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.orRay_transfer": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.cont_map": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.conj_stab_key": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuous_baseDeriv": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coprod_conj": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ker_coprod_conj": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabRayEquiv_conjDet": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabSign_conj": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.surjective_coprod_conj": {
+  "reading": null,
+  "book": [
+   "V6.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

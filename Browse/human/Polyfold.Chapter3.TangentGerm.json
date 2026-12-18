@@ -1,0 +1,175 @@
+{
+ "Polyfold.IsScInftyGermAt": {
+  "reading": null,
+  "book": [
+   "V3.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.isScInftyGermAt": {
+  "reading": null,
+  "book": [
+   "V3.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothGerm.isScInftyGermAt": {
+  "reading": null,
+  "book": [
+   "V3.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasTangentGermProperty": {
+  "reading": null,
+  "book": [
+   "V3.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsManifoldWithCorners": {
+  "reading": null,
+  "book": [
+   "V3.24",
+   "V3.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart": {
+  "reading": null,
+  "book": [
+   "V3.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.IsRegular": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.chart": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.transport": {
+  "reading": null,
+  "book": [
+   "V3.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.π": {
+  "reading": null,
+  "book": [
+   "V3.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_degIndex": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_isChart": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_isManifoldWithCorners": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_3_2_3_isTame": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_subtype_val": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_2_2": {
+  "reading": null,
+  "book": [
+   "V3.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_2_2_image": {
+  "reading": null,
+  "book": [
+   "V3.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_isSubMPolyfold": {
+  "reading": null,
+  "book": [
+   "V3.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_2_3_of_isRegular": {
+  "reading": null,
+  "book": [
+   "V3.24",
+   "V3.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

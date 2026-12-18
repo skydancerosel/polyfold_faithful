@@ -1,0 +1,300 @@
+{
+ "Polyfold.IsSection.sectionSmul": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.HasBumpProperty": {
+  "reading": null,
+  "book": [
+   "V5.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.hasBumpProperty_of_quadratic": {
+  "reading": null,
+  "book": [
+   "V5.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.AdmitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V5.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.AdmitsBumpFunctions.weak": {
+  "reading": null,
+  "book": [
+   "V5.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.AdmitsBumpFunctionsWeak": {
+  "reading": null,
+  "book": [
+   "V5.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap.comp_contDiff": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothMap.real_chart": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.admitsBumpFunctions_of_hilbert": {
+  "reading": null,
+  "book": [
+   "V5.16",
+   "V5.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_of_local": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSection.add": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSection.mem_oneSet": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSection.smul_left": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.allowableSections": {
+  "reading": null,
+  "book": [
+   "V5.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.cutoffSection": {
+  "reading": null,
+  "book": [
+   "V5.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScPlusSection_cutoffSection": {
+  "reading": null,
+  "book": [
+   "V5.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScPlusSection_fiberZero": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScPlusSection_sectionSum": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.scPlusSections": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.closure_inter_ball_subset": {
+  "reading": null,
+  "book": [
+   "V5.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isChart_realChart": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_const": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_of_contDiff": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_real_of_local": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_5_3_3": {
+  "reading": null,
+  "book": [
+   "V5.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_3_2": {
+  "reading": null,
+  "book": [
+   "V5.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_5_3": {
+  "reading": null,
+  "book": [
+   "V5.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_5_5_8": {
+  "reading": null,
+  "book": [
+   "V5.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.realChart": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.realPolyfold": {
+  "reading": null,
+  "book": [
+   "V5.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sectionSum": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sectionSupport": {
+  "reading": null,
+  "book": [
+   "V5.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_5_7": {
+  "reading": null,
+  "book": [
+   "V5.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

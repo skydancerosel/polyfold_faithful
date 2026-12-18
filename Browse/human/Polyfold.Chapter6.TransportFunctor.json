@@ -1,0 +1,38 @@
+{
+ "Polyfold.LocalTransport.IsOrientable": {
+  "reading": null,
+  "book": [
+   "V6.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.existsUnique_functorMap": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.isOrientable_iff_exists_isOrientation": {
+  "reading": null,
+  "book": [
+   "V6.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.isOrientation_iff_forall_exists_isContOn": {
+  "reading": null,
+  "book": [
+   "V6.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "Polyfold.HalfSpaceBundle.integral_eq_of_isCanonicalPerturbation_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_15_4_1_of_definition_12_5_4_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_15_4_1_of_index_on_paths_halfSEP": {
+  "reading": null,
+  "book": [
+   "V15.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCanonicalPerturbation.integralEff_eq": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsCanonicalPerturbation.integral_eq": {
+  "reading": null,
+  "book": [
+   "V15.36",
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.integral_canonical_eq": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

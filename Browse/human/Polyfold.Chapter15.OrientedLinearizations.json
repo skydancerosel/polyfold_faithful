@@ -1,0 +1,101 @@
+{
+ "Polyfold.ChartPoint.GrFHat": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.OrLin": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.canonLift": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.canonLift_injective_o": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.canonLift_unique": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.exists_two_orLin": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.forgetOr": {
+  "reading": null,
+  "book": [
+   "V15.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orKer": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orKerEquiv": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orKerOrientation": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.orKerOrientation_injective": {
+  "reading": null,
+  "book": [
+   "V15.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

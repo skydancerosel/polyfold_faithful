@@ -1,0 +1,139 @@
+{
+ "Polyfold.InvDataW": {
+  "reading": null,
+  "book": [
+   "V3.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvDataW.contDiffOn_inv": {
+  "reading": null,
+  "book": [
+   "V3.73",
+   "V3.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvDataW.hasFDerivWithinAt_inv": {
+  "reading": null,
+  "book": [
+   "V3.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvDataW.injOn": {
+  "reading": null,
+  "book": [
+   "V3.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsTameRetract.inter_isOpen": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.isTameRetract_image": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_isRegular_of_locally": {
+  "reading": null,
+  "book": [
+   "V3.74",
+   "V3.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_lift": {
+  "reading": null,
+  "book": [
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_shrinkData": {
+  "reading": null,
+  "book": [
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.shrink": {
+  "reading": null,
+  "book": [
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.shrink_isRegular": {
+  "reading": null,
+  "book": [
+   "V3.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.restrict_isTame": {
+  "reading": null,
+  "book": [
+   "V3.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_contDiffOn_inverse": {
+  "reading": null,
+  "book": [
+   "V3.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_le_of_interior_image_nonempty": {
+  "reading": null,
+  "book": [
+   "V3.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.recentre_contDiffOn_levels": {
+  "reading": null,
+  "book": [
+   "V3.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

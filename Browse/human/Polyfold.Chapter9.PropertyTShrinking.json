@@ -1,0 +1,49 @@
+{
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.lemma_9_4_3": {
+  "reading": null,
+  "book": [
+   "V9.41",
+   "G.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.lemma_9_4_3_propertyT": {
+  "reading": null,
+  "book": [
+   "V9.41",
+   "G.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.restrict": {
+  "reading": null,
+  "book": [
+   "V9.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.exists_isOpen_pairT": {
+  "reading": null,
+  "book": [
+   "G.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_isOpen_submanifoldTangent_ne": {
+  "reading": null,
+  "book": [
+   "G.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

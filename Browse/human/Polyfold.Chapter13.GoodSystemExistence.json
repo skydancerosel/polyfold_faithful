@@ -1,0 +1,74 @@
+{
+ "Polyfold.EpGroupoid.IsTransport": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isOpen_injOn_src_tgt": {
+  "reading": null,
+  "book": [
+   "V13.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_nhds_injOn_of_isProperSubset": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_transport_of_isGoodOn": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.injOn_comp_of_transport": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonempty_goodSystem_trivial": {
+  "reading": null,
+  "book": [
+   "V13.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_13_1_7": {
+  "reading": null,
+  "book": [
+   "V13.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_13_1_8": {
+  "reading": null,
+  "book": [
+   "V13.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

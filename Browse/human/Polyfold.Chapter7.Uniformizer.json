@@ -1,0 +1,128 @@
+{
+ "Polyfold.EpGroupoid.LocalUniformizer.injective_mor": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalUniformizer.injective_obj": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isOpenEmbedding_functor_mor": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isOpenEmbedding_functor_obj": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.isOpenEmbedding_orbitQuotientMap": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.orbitQuotientMap": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.range_orbitQuotientMap": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.toLocalUniformizer": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.π_eq_π_iff_exists_smul": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_localUniformizer": {
+  "reading": null,
+  "book": [
+   "V7.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_19": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_19_fullyFaithful": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_1_19_orbitMap": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.translationOrbitHomeomorph": {
+  "reading": null,
+  "book": [
+   "V7.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

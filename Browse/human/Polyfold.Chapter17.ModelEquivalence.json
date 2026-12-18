@@ -1,0 +1,173 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.IsCoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.hasParacompactOrbitSpace_model": {
+  "reading": null,
+  "book": [
+   "V17.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isHomeomorph_modelOrbitMap": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_15": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_1_15_of_isCovering": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.metrizableSpace_modelOrbitSpace": {
+  "reading": null,
+  "book": [
+   "V17.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelFunctor_essSurj": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelFunctor_faithful": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelFunctor_full": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelOrbitHomeomorph": {
+  "reading": null,
+  "book": [
+   "V17.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelPolyfoldStructure": {
+  "reading": null,
+  "book": [
+   "V17.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.remark_17_1_16": {
+  "reading": null,
+  "book": [
+   "V17.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.weakStructure": {
+  "reading": null,
+  "book": [
+   "V17.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.paracompactSpace_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V17.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.toWeakPolyfoldStructure": {
+  "reading": null,
+  "book": [
+   "V17.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakPolyfoldStructure": {
+  "reading": null,
+  "book": [
+   "V17.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakPolyfoldStructure.metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V17.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakPolyfoldStructure.toOrbitChart": {
+  "reading": null,
+  "book": [
+   "V17.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

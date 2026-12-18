@@ -1,0 +1,88 @@
+{
+ "Polyfold.MPolyfold.chartD": {
+  "reading": null,
+  "book": [
+   "V4.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartD_transition": {
+  "reading": null,
+  "book": [
+   "V4.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartForm_extD": {
+  "reading": null,
+  "book": [
+   "V4.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD": {
+  "reading": null,
+  "book": [
+   "V4.85",
+   "G.39",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_add": {
+  "reading": null,
+  "book": [
+   "V4.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_apply": {
+  "reading": null,
+  "book": [
+   "V4.85",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_mem_scForms": {
+  "reading": null,
+  "book": [
+   "V4.85",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_smul": {
+  "reading": null,
+  "book": [
+   "V4.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extDₗ": {
+  "reading": null,
+  "book": [
+   "V4.85",
+   "G.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

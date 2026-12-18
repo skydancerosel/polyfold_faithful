@@ -1,0 +1,94 @@
+{
+ "Polyfold.EPLocalization.EPLoc.isScSmoothOn_orbitSuppMap": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.orbitSuppMap": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.restrictSupp_orbifold": {
+  "reading": null,
+  "book": [
+   "V17.99",
+   "G.219"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsSuppStructure": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isSuppStructure": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.paracompactSpace_orbitSuppC": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_5_5_one": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_5_5_two": {
+  "reading": null,
+  "book": [
+   "V17.99",
+   "G.219"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.suppHomeomorph": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.suppHomeomorph_orbitSuppMap": {
+  "reading": null,
+  "book": [
+   "V17.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

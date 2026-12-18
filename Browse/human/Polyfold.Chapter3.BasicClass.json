@@ -1,0 +1,92 @@
+{
+ "Polyfold.StabilityData": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.exists_of_scPlus": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.fiber": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.finrank_Cs_eq_finrank_Zs": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.pushB_isSc0ContractionGerm": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.pushMap": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.pushMap_eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.split": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scPlusRemainder_contraction": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_4_2": {
+  "reading": null,
+  "book": [
+   "V3.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

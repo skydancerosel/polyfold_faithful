@@ -1,0 +1,20 @@
+{
+ "Polyfold.IsBasicGerm.prod": {
+  "reading": null,
+  "book": [
+   "V15.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsConjugateToBasicGerm.prod": {
+  "reading": null,
+  "book": [
+   "V15.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

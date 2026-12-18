@@ -1,0 +1,137 @@
+{
+ "Polyfold.InvData": {
+  "reading": null,
+  "book": [
+   "V3.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.ball_inter_subset_image": {
+  "reading": null,
+  "book": [
+   "V3.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.contDiffOn_inv": {
+  "reading": null,
+  "book": [
+   "V3.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.contDiffOn_inverse_deriv": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.half_norm_le": {
+  "reading": null,
+  "book": [
+   "V3.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.hasFDerivWithinAt_inv": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.image_relOpen": {
+  "reading": null,
+  "book": [
+   "V3.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.injOn": {
+  "reading": null,
+  "book": [
+   "V3.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.InvData.norm_sub_le": {
+  "reading": null,
+  "book": [
+   "V3.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_8_19": {
+  "reading": null,
+  "book": [
+   "V3.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V3.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_map_eq": {
+  "reading": null,
+  "book": [
+   "V3.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_8_17": {
+  "reading": null,
+  "book": [
+   "V3.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.surjective_of_image_eq": {
+  "reading": null,
+  "book": [
+   "V3.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_8_15": {
+  "reading": null,
+  "book": [
+   "V3.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

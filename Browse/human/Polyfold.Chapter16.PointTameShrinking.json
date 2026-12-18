@@ -1,0 +1,30 @@
+{
+ "Polyfold.EpGroupoid.isPointTame_iff": {
+  "reading": null,
+  "book": [
+   "V16.83",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.isPointTame_iff_isTameOriented": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.pointIntegralOfTame": {
+  "reading": null,
+  "book": [
+   "V16.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

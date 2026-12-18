@@ -1,0 +1,84 @@
+{
+ "Polyfold.EPLocalization.Diagram.theorem_11_4_1_pull": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.theorem_11_4_1_push": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.integral_pull": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "V11.28",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.integral_push": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "V11.28",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.remark_11_4_3": {
+  "reading": null,
+  "book": [
+   "V11.28",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_4_1_pull": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_4_1_push": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.measure_span_core": {
+  "reading": null,
+  "book": [
+   "V11.27",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

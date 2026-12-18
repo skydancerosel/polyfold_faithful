@@ -1,0 +1,137 @@
+{
+ "Polyfold.IsClosedConvexCone": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsClosedConvexCone.eq_zero": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsExtremeRayGen": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_8_7": {
+  "reading": null,
+  "book": [
+   "V3.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_quadrantEquiv_of_pointed": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_sub_single_mem": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.halfLine_witness": {
+  "reading": null,
+  "book": [
+   "V3.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosedConvexCone_Ici": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isExtremeRayGen_one": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isExtremeRayGen_symm_single": {
+  "reading": null,
+  "book": [
+   "V3.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_4": {
+  "reading": null,
+  "book": [
+   "V3.118"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_5": {
+  "reading": null,
+  "book": [
+   "V3.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_5_not_literal": {
+  "reading": null,
+  "book": [
+   "V3.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_6": {
+  "reading": null,
+  "book": [
+   "V3.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_6_two": {
+  "reading": null,
+  "book": [
+   "V3.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

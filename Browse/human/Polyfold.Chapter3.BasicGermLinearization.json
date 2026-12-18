@@ -1,0 +1,56 @@
+{
+ "Polyfold.IsSc0ContractionGerm.deriv_zero_snd": {
+  "reading": null,
+  "book": [
+   "V3.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1GermWith.isScOperator_deriv_zero": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.projWOp": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.scIndex_projWOp": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_1_10": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_1_10_scPlus": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

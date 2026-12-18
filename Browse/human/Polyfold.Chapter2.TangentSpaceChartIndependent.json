@@ -1,0 +1,105 @@
+{
+ "Polyfold.MPolyfold.definition_2_5_8_scStructure": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.fiberCoordSc": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.fiberCoord_eq_transitionCLM": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_partialConeFiberModel_fiberCoordSc": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberScIso": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberScIso_comp": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberScIso_image_partialConeFiberModel": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.transitionCLM_transitionCLM": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScOperator.toBase_toScOperator": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.restrLvl": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.subspaceIso": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "Polyfold.ChartPoint.linSet_eq_of_sectionAdd": {
+  "reading": null,
+  "book": [
+   "G.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SectionOrientation.sectionAdd": {
+  "reading": null,
+  "book": [
+   "G.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isNaturalSolutionOrientation": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientation_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_perturbation": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_sectionAdd": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

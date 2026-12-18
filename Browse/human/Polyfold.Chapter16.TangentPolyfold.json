@@ -1,0 +1,138 @@
+{
+ "Polyfold.PolyfoldClass.TangentSpace": {
+  "reading": null,
+  "book": [
+   "V16.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.definition_16_2_3": {
+  "reading": null,
+  "book": [
+   "V16.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.isHomeomorph_tangentMap": {
+  "reading": null,
+  "book": [
+   "V16.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.lemma_16_2_2": {
+  "reading": null,
+  "book": [
+   "V16.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangent": {
+  "reading": null,
+  "book": [
+   "V16.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentHomeomorph": {
+  "reading": null,
+  "book": [
+   "V16.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentMap": {
+  "reading": null,
+  "book": [
+   "V16.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentMap_comp": {
+  "reading": null,
+  "book": [
+   "V16.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentMap_eq": {
+  "reading": null,
+  "book": [
+   "V16.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentSpaceTopology": {
+  "reading": null,
+  "book": [
+   "V16.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentStructure": {
+  "reading": null,
+  "book": [
+   "V16.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.tangentStructure_equiv": {
+  "reading": null,
+  "book": [
+   "V16.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V16.14",
+   "G.146"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.tangent_isZhou": {
+  "reading": null,
+  "book": [
+   "V16.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.tangent_paracompact": {
+  "reading": null,
+  "book": [
+   "V16.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

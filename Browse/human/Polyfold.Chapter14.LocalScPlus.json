@@ -1,0 +1,47 @@
+{
+ "Polyfold.SBLocalization.IsScPlusSectionOn.restrictOpen": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScFredholmSectionTame_subRestrict": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSection_subSec": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.subRestrict": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.subSec": {
+  "reading": null,
+  "book": [
+   "V15.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

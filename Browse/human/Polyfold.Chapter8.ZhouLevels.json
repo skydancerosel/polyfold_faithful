@@ -1,0 +1,327 @@
+{
+ "Polyfold.EP.corollary_7_4_11_all": {
+  "reading": null,
+  "book": [
+   "V7.102",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.denseSmooth_lift": {
+  "reading": null,
+  "book": [
+   "V7.103",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.eqOn_of_level_smooth": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isVSLUC_lift": {
+  "reading": null,
+  "book": [
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isVSLUC_of_isSLUC": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.isZhou'_lift": {
+  "reading": null,
+  "book": [
+   "V7.102",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_16_all": {
+  "reading": null,
+  "book": [
+   "V7.103",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_17_all": {
+  "reading": null,
+  "book": [
+   "V7.103",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_18": {
+  "reading": null,
+  "book": [
+   "V7.104",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_7_4_9": {
+  "reading": null,
+  "book": [
+   "V7.102",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_7_4_13_all": {
+  "reading": null,
+  "book": [
+   "V7.102",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_7_4_24_all": {
+  "reading": null,
+  "book": [
+   "V7.102",
+   "G.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.isVSLUC_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.levelConnected_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.proposition_7_4_17_all_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.proposition_7_4_18_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.proposition_7_4_9_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.theorem_7_4_13_all_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.theorem_7_4_24_all_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.LevelConnected": {
+  "reading": null,
+  "book": [
+   "V7.104",
+   "G.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.eqOn_of_liftOneRep": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.levelConnected_liftOneRep": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.liftOneRep": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.NaturalRep.liftOneΦ": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isVSLUC_liftOne": {
+  "reading": null,
+  "book": [
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isZhou'_liftOne": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isotropyLevelMk": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isotropyLevelVal": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.levelVal_Φ_liftOne": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentLower_tangentMor_liftOne": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.DenseSmooth.shift": {
+  "reading": null,
+  "book": [
+   "V7.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_levelDown": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_level_nhds_smooth": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelDownTo": {
+  "reading": null,
+  "book": [
+   "V7.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.shiftSmoothHomeomorph": {
+  "reading": null,
+  "book": [
+   "V7.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

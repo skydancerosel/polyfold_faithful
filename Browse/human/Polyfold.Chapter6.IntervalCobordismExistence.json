@@ -1,0 +1,30 @@
+{
+ "Polyfold.exists_interval_cobordism": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_oriented_interval_cobordism_of_index": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLinOfIndex_interval_of_isIndexAt": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

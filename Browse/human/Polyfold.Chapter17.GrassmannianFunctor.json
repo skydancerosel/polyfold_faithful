@@ -1,0 +1,128 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.grForgetFunctorC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grForgetFunctorC_comp_π": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grForgetNatC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grFunctorC": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.grHatFunctorC": {
+  "reading": null,
+  "book": [
+   "V17.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.orientationSectionC": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.orientationSectionCForgetIso": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.orientationSectionC_comp_π": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.orientationSectionC_forget_obj": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_orientationSectionC": {
+  "reading": null,
+  "book": [
+   "V17.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.smoothMorVal": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.smoothObjVal": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentSectionFunctorC": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentSectionFunctorC_comp_π": {
+  "reading": null,
+  "book": [
+   "V17.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

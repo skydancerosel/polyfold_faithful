@@ -1,0 +1,77 @@
+{
+ "Polyfold.EPLocalization.EPLoc.isLocalization": {
+  "reading": null,
+  "book": [
+   "V10.45",
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.lift": {
+  "reading": null,
+  "book": [
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.liftMap_comp": {
+  "reading": null,
+  "book": [
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.strictUniversalPropertyFixedTarget": {
+  "reading": null,
+  "book": [
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.uniq": {
+  "reading": null,
+  "book": [
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.universal_property": {
+  "reading": null,
+  "book": [
+   "V10.45",
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.map_eq_of_naturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V10.45",
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.secFunctor": {
+  "reading": null,
+  "book": [
+   "G.117"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "Polyfold.EP.epFormsInftyEval_epFormsInftySmul": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftySmul": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.sum_epFormsInftySmul": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

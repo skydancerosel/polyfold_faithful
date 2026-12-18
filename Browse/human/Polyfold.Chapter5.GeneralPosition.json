@@ -1,0 +1,224 @@
+{
+ "Polyfold.HasIndepTangent.transport": {
+  "reading": null,
+  "book": [
+   "V5.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGeneralPositionAt.congr_nhds": {
+  "reading": null,
+  "book": [
+   "V5.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_isScPlusRetractionOn": {
+  "reading": null,
+  "book": [
+   "V5.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_linearIndependent_tangentSpace": {
+  "reading": null,
+  "book": [
+   "V5.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentGermChart.exists_scPlusRetraction": {
+  "reading": null,
+  "book": [
+   "V5.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isSmoothSubmanifold_of_isRegular": {
+  "reading": null,
+  "book": [
+   "V5.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.SolutionSetInGeneralPosition": {
+  "reading": null,
+  "book": [
+   "V5.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isSmoothSubmanifold_solutionSet_inter": {
+  "reading": null,
+  "book": [
+   "V5.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.IsParamGP": {
+  "reading": null,
+  "book": [
+   "V5.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.IsParamGP.comp": {
+  "reading": null,
+  "book": [
+   "V5.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isGeneralPositionGerm_iff": {
+  "reading": null,
+  "book": [
+   "V5.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isOpen_isGeneralPositionGerm": {
+  "reading": null,
+  "book": [
+   "V5.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_sections_isParamGP": {
+  "reading": null,
+  "book": [
+   "V5.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_tangentSpace_eq_linKer": {
+  "reading": null,
+  "book": [
+   "V5.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGeneralPositionGerm_paramSection_of_isParamGP": {
+  "reading": null,
+  "book": [
+   "V5.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGoodPositionGermTame_of_isGeneralPositionAt": {
+  "reading": null,
+  "book": [
+   "V5.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isParamGP_of_isGeneralPositionGerm": {
+  "reading": null,
+  "book": [
+   "V5.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScPlus_of_isScSmooth_const": {
+  "reading": null,
+  "book": [
+   "V5.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_subset_linKer": {
+  "reading": null,
+  "book": [
+   "V5.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_25_preprint": {
+  "reading": null,
+  "book": [
+   "V5.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_10_dense": {
+  "reading": null,
+  "book": [
+   "V5.38",
+   "V5.39",
+   "G.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_10_of_family": {
+  "reading": null,
+  "book": [
+   "V5.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_10_param": {
+  "reading": null,
+  "book": [
+   "V5.38",
+   "G.54",
+   "G.69"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_12_param": {
+  "reading": null,
+  "book": [
+   "V5.40",
+   "G.45",
+   "G.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

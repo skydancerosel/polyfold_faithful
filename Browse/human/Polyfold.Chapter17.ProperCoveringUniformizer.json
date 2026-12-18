@@ -1,0 +1,236 @@
+{
+ "Polyfold.ProperCoveringUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.HatTrans": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.TransFibred": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.exists_fibredTransMap_eq": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.exists_lift": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.fibredTransInv": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.fibredTransMap": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.footprint_toLocalUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.injective_fibredTransMap": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.isCentredAt": {
+  "reading": null,
+  "book": [
+   "V17.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.isotropy": {
+  "reading": null,
+  "book": [
+   "V17.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.lemma_17_8_14": {
+  "reading": null,
+  "book": [
+   "V17.139"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.toLocalUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.transMap": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.transMap_mor": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.transMap_src": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizer.transMap_tgt": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.Unif": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.mem_toUniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperCoveringUniformizerConstruction.toUniformizerConstruction": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.reflectionSheetUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.reflectionSheetUniformizer_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V17.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetConstruction": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetConstruction_nonempty": {
+  "reading": null,
+  "book": [
+   "V17.137"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sheetUniformizer": {
+  "reading": null,
+  "book": [
+   "V17.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

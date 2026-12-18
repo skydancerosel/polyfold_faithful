@@ -1,0 +1,303 @@
+{
+ "Polyfold.IsOrientableSection": {
+  "reading": null,
+  "book": [
+   "V6.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPropagationNbhd": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSectionOrientation.apply_eq_iff": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSectionOrientation.exists_two": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStarProperty": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStarPropertyOn": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.restrict": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.transport_apply_eq_of_local": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.equiv_eq_of_apply_eq_of_two": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isSectionOrientation_iff": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_two_orx": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOrientableSection'_iff_exists": {
+  "reading": null,
+  "book": [
+   "V6.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOrientableSection_iff": {
+  "reading": null,
+  "book": [
+   "V6.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOrientableSection_iff_exists": {
+  "reading": null,
+  "book": [
+   "V6.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientation_iff": {
+  "reading": null,
+  "book": [
+   "V6.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.nonempty_equiv_of_two": {
+  "reading": null,
+  "book": [
+   "V6.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctor": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap_comp": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap_id": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap_isStarProperty": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap_mk": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap_unique": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orFunctorMap_unique_of_cover": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orLocalTransport": {
+  "reading": null,
+  "book": [
+   "V6.57",
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orLocalTransport_transport_eq": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orPush": {
+  "reading": null,
+  "book": [
+   "V6.57",
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orPush_compat": {
+  "reading": null,
+  "book": [
+   "V6.57",
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orPush_eq": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orPush_trans": {
+  "reading": null,
+  "book": [
+   "V6.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scPathSetoid": {
+  "reading": null,
+  "book": [
+   "V6.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_13_hyp": {
+  "reading": null,
+  "book": [
+   "V6.57",
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.toChartOr_trans": {
+  "reading": null,
+  "book": [
+   "V6.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

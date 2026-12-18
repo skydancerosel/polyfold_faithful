@@ -1,0 +1,31 @@
+{
+ "Polyfold.boundaryIntegral_interval_cobordism_lateral": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_localInverse_sliceInclusion": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_boundaryIntegral_interval_lateral": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

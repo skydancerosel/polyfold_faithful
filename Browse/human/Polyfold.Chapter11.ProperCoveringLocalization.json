@@ -1,0 +1,132 @@
+{
+ "Polyfold.PC.Diagram.comp": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Diagram.hasCommonRefinement_assoc": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.Diagram.hasCommonRefinement_comp": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.IsEquivalence.of_comp_left": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.fibredLift": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PC.isEquivalence_fibredLift": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc.Examples.not_isIso_pairToPoint_isIso_I_map": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc.I": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc.homMk_eq": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc.inv_homMk": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc.isIso_I_map": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PCLoc.isIso_homMk": {
+  "reading": null,
+  "book": [
+   "V11.43",
+   "G.134"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

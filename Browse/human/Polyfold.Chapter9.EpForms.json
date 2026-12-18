@@ -1,0 +1,197 @@
+{
+ "Polyfold.EP.epDeRham": {
+  "reading": null,
+  "book": [
+   "V8.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epForms": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInfty": {
+  "reading": null,
+  "book": [
+   "V8.53",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyD": {
+  "reading": null,
+  "book": [
+   "V8.53",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyD_comp_epFormsInftyD": {
+  "reading": null,
+  "book": [
+   "V8.53",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyD_of": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyGraded": {
+  "reading": null,
+  "book": [
+   "V8.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyGradedD": {
+  "reading": null,
+  "book": [
+   "V8.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyGradedD_comp_self": {
+  "reading": null,
+  "book": [
+   "V8.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsInftyOf_eq_iff": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.epFormsMap": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.exists_epFormsInftyOf_eq": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsMorCompatible": {
+  "reading": null,
+  "book": [
+   "V8.53",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.constForm_mem_epForms": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.epForms": {
+  "reading": null,
+  "book": [
+   "V8.53",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.extD_mem_epForms": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.formLower_mem_epForms": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.formPullback_eq_of_natTrans": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.formPullback_mem_epForms": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.formWedge_mem_epForms": {
+  "reading": null,
+  "book": [
+   "V8.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMorCompatible_iff_formPullback": {
+  "reading": null,
+  "book": [
+   "V8.53",
+   "G.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

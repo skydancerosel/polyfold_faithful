@@ -1,0 +1,38 @@
+{
+ "Polyfold.ChartFaceForm.integral": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartFaceForm.integral_d_eq_zero": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ManifoldForm.extDeriv_extDeriv": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_extension": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "Polyfold.LocalTransport.IsOrientationTopology": {
+  "reading": null,
+  "book": [
+   "V6.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.existsUnique_isOrientationTopology": {
+  "reading": null,
+  "book": [
+   "V6.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalTransport.topology": {
+  "reading": null,
+  "book": [
+   "V6.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "Polyfold.EpGroupoid.Examples.ZhouSigma.naturalRep_Φ_eq": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouSigma.not_isLR": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.ZhouSigma.remark_10_1_8": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLossFamily.add": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLossFamily.comp_neg": {
+  "reading": null,
+  "book": [
+   "V10.75",
+   "G.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsLossFamily.sub": {
+  "reading": null,
+  "book": [
+   "V10.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

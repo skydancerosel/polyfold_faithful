@@ -1,0 +1,92 @@
+{
+ "Polyfold.SBLocalization.CriterionData": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CriterionData.Transport": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CriterionData.Transport.isStructurable": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CriterionData.exists_transport": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CriterionData.nonempty_transport": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.biact_compHom": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.ofPerm_compHom": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IndexCorr.sat_forall": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_5_5": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_5_5_of_goodSystem": {
+  "reading": null,
+  "book": [
+   "V14.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

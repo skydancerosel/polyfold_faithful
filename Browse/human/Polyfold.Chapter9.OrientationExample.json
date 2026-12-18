@@ -1,0 +1,146 @@
+{
+ "Polyfold.betaMM": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.betaMP": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.betaPM": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.betaPP": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935Theta": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935Theta_isBranched": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exampleT1": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exampleT2": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exampleT2_ne_orientedLift1": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_cannot_coincide": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_count": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_eq_of_neg": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_eq_origin": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_ne_of_pos": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientedLift1_injective": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

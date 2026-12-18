@@ -1,0 +1,22 @@
+{
+ "Polyfold.MPolyfold.exists_nhds_joinedIn_smooth": {
+  "reading": null,
+  "book": [
+   "G.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isPathConnected_smoothVal_preimage": {
+  "reading": null,
+  "book": [
+   "V6.74",
+   "V7.86",
+   "G.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

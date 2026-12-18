@@ -1,0 +1,110 @@
+{
+ "Polyfold.SBLocalization.IsLocalRepOn.congr_eqOn": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoAt.of_mor": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoAt.of_mor_inv": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoVec": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsParamOntoVec.of_mor": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_linearRep_of_mor": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isParamOntoAt_iff_vec": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.muLin_surjective": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.paramSec_transSec_eqOn": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tangentMorCLE_mem_reducedTangentFiber_transport": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.transSec_eq_muLin": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.transSec_of_eq_tgt": {
+  "reading": null,
+  "book": [
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

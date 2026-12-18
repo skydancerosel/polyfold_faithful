@@ -1,0 +1,489 @@
+{
+ "Polyfold.GroupoidalCategory.BasicConstruction.M": {
+  "reading": null,
+  "book": [
+   "V19.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.continuous_π_obj": {
+  "reading": null,
+  "book": [
+   "V19.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.definition_19_3_2": {
+  "reading": null,
+  "book": [
+   "V19.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isOpen_M_iff": {
+  "reading": null,
+  "book": [
+   "V19.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isOpen_natTop_iff": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.isOrbitChart": {
+  "reading": null,
+  "book": [
+   "V19.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.lemma_19_3_8": {
+  "reading": null,
+  "book": [
+   "V19.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.natTop": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_3_4": {
+  "reading": null,
+  "book": [
+   "V19.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_3_4_topology": {
+  "reading": null,
+  "book": [
+   "V19.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_3_5": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.proposition_19_3_7": {
+  "reading": null,
+  "book": [
+   "V19.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.remark_19_2_4": {
+  "reading": null,
+  "book": [
+   "V19.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.remark_19_3_6_a": {
+  "reading": null,
+  "book": [
+   "V19.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.remark_19_3_6_b": {
+  "reading": null,
+  "book": [
+   "V19.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_2_2_five": {
+  "reading": null,
+  "book": [
+   "V19.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_2_2_four": {
+  "reading": null,
+  "book": [
+   "V19.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_2_2_one": {
+  "reading": null,
+  "book": [
+   "V19.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_2_2_three": {
+  "reading": null,
+  "book": [
+   "V19.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_2_2_two": {
+  "reading": null,
+  "book": [
+   "V19.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.theorem_19_3_3": {
+  "reading": null,
+  "book": [
+   "V19.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.toGCT": {
+  "reading": null,
+  "book": [
+   "V19.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.BasicConstruction.trHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.NatOpen": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionConstruction.topology": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.FibProd": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.IsOpenTr": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.Tr": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.continuousOn_map": {
+  "reading": null,
+  "book": [
+   "V19.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.continuous_mulMap": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.continuous_unit": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.exists_isOpen_metrizableSpace": {
+  "reading": null,
+  "book": [
+   "V19.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.hatHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.21",
+   "G.259"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.hatHomeomorph_apply": {
+  "reading": null,
+  "book": [
+   "V19.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.invHomeomorph": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isLocalHomeomorph_mulMap": {
+  "reading": null,
+  "book": [
+   "V19.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isLocalHomeomorph_src": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isLocalHomeomorph_tgt": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isOpenEmbedding_restrict_map": {
+  "reading": null,
+  "book": [
+   "V19.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isOpenEmbedding_unit": {
+  "reading": null,
+  "book": [
+   "V19.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isOpenTr_of_equiv": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isOpenTr_topology": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isOpen_image_map": {
+  "reading": null,
+  "book": [
+   "V19.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.isOpen_tr_iff": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.lemma_19_3_1": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.mulMap": {
+  "reading": null,
+  "book": [
+   "V19.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.regularSpace": {
+  "reading": null,
+  "book": [
+   "V19.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.sheet": {
+  "reading": null,
+  "book": [
+   "V19.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.t2Space": {
+  "reading": null,
+  "book": [
+   "V19.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.TransitionData.topology": {
+  "reading": null,
+  "book": [
+   "V19.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.natOpen_empty": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.natOpen_inter": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.natOpen_sUnion": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.UniformizerConstruction.natOpen_univ_iff": {
+  "reading": null,
+  "book": [
+   "V19.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

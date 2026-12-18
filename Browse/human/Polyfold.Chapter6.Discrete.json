@@ -1,0 +1,84 @@
+{
+ "Polyfold.IsProperMap.finite_preimage_singleton_of_isLocallyInjective": {
+  "reading": null,
+  "book": [
+   "V7.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.finite_isotropy_of_isLocalScDiffeo": {
+  "reading": null,
+  "book": [
+   "V7.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.discreteChart": {
+  "reading": null,
+  "book": [
+   "V7.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.discreteChart_compatible": {
+  "reading": null,
+  "book": [
+   "V7.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.discretePolyfold": {
+  "reading": null,
+  "book": [
+   "V7.20",
+   "V8.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finite_setOf_mem_of_isProperMap_domRestrict": {
+  "reading": null,
+  "book": [
+   "V7.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_discrete_iff": {
+  "reading": null,
+  "book": [
+   "V7.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothMap_prod_discrete_iff": {
+  "reading": null,
+  "book": [
+   "V7.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothOn_univ_prod_discrete_iff": {
+  "reading": null,
+  "book": [
+   "V7.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

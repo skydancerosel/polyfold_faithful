@@ -1,0 +1,102 @@
+{
+ "Polyfold.EP.StokesWithoutPartitions": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.stokesWithoutPartitions_of_hasScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.stokesWithoutPartitions_witness": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.HasEpStokes": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedRep.theorem_16_4_6_dim1_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedRep.theorem_16_4_6_eff_dim1_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedRep.theorem_16_4_6_eff_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedRep.theorem_16_4_6_of_epStokes": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.hasEpStokes_of_admitsScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.hasEpStokes_witness": {
+  "reading": null,
+  "book": [
+   "V16.28",
+   "G.153"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

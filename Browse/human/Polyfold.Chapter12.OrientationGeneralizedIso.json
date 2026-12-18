@@ -1,0 +1,71 @@
+{
+ "Polyfold.EpStrongBundle.IsStrongBundleEquivalence.hasScPlusSectionsThrough": {
+  "reading": null,
+  "book": [
+   "V12.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.orbitOrMap": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_cls": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.theorem_12_5_7_functorial": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.equivalences_compRight": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.orbitOrMap_comp": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.orbitOrMap_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "G.192"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

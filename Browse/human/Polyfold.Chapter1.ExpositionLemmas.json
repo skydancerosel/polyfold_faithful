@@ -1,0 +1,209 @@
+{
+ "Polyfold.IsSc1With.deriv_uniformOnCompact": {
+  "reading": null,
+  "book": [
+   "V1.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.isTopCompl": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.ker_scProj": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.range_scProj": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.scProj": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.IsScSplitting.scProj_idem": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.exists_smooth_mem_coset": {
+  "reading": null,
+  "book": [
+   "V1.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.isScSplitting_iff_exists_scProj": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.isScSplitting_of_idem": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.isoConstOfFiniteDimensional": {
+  "reading": null,
+  "book": [
+   "V1.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.lvlSet_const": {
+  "reading": null,
+  "book": [
+   "V1.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.mk_mem_quotient_smooth_iff": {
+  "reading": null,
+  "book": [
+   "V1.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.smooth_eq_top_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V1.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.toBase_bijective_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V1.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.idem_lvl": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.levelSub_range_eq": {
+  "reading": null,
+  "book": [
+   "V1.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScScale.finiteDimensional_of_surjective_incl": {
+  "reading": null,
+  "book": [
+   "V1.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuousOn_apply_iff_uniformOnCompact": {
+  "reading": null,
+  "book": [
+   "V1.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSc1_iff_contDiffOn_const": {
+  "reading": null,
+  "book": [
+   "V1.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSc1_iff_contDiffOn_of_isRelOpenInQuadrant": {
+  "reading": null,
+  "book": [
+   "V1.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSc1_iff_fderivWithin_const": {
+  "reading": null,
+  "book": [
+   "V1.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_iff_contDiffOn_const": {
+  "reading": null,
+  "book": [
+   "V1.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_iff_contDiffOn_of_isRelOpenInQuadrant": {
+  "reading": null,
+  "book": [
+   "V1.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "Polyfold.ChartPoint.IsScPlusOp.prodPt": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.existsUnique_prodOr": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.66"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.mem_prodPt_K_iff": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.mem_prodPt_T_iff": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodK": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodLin": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodLin_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodOr": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodOr_apply": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodOr_injective": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodPt": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.prodT": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LineOrientation.extPull": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.constLift": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coord_extDet": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coord_extDetN": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.existsUnique_extConjOr": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extCoker": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extConjDet": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extConjOp": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDet": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDetN": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDetN_eq_of_surjective": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extDet_wedge_tmul": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extE": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.extOp": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.finrank_ker_extOp": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_extOp": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_extPull": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.range_extOp": {
+  "reading": null,
+  "book": [
+   "V6.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

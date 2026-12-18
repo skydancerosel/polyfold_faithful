@@ -1,0 +1,500 @@
+{
+ "Polyfold.IsRelOpenInQuadrant.isScRetract": {
+  "reading": null,
+  "book": [
+   "V2.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1.of_locally": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1.tangentMap_eqOn_of_subset": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract": {
+  "reading": null,
+  "book": [
+   "V2.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.congr": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.of_locally": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.of_subset": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.comp": {
+  "reading": null,
+  "book": [
+   "V2.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.congr": {
+  "reading": null,
+  "book": [
+   "V2.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.continuousOn": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.mem_range_toBase": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.of_locally": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.restrict": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.tangentMap_mapsTo": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.of_locally": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.of_subset": {
+  "reading": null,
+  "book": [
+   "V2.63"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel": {
+  "reading": null,
+  "book": [
+   "V2.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.restrict": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction": {
+  "reading": null,
+  "book": [
+   "V2.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.apply_eq_self_of_mem_retract": {
+  "reading": null,
+  "book": [
+   "V2.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.comp_comp_eqOn": {
+  "reading": null,
+  "book": [
+   "V2.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.comp_eq_self_of_retract_subset": {
+  "reading": null,
+  "book": [
+   "V2.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.id": {
+  "reading": null,
+  "book": [
+   "V2.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.isScRetract": {
+  "reading": null,
+  "book": [
+   "V2.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.isScSmoothRetractMap": {
+  "reading": null,
+  "book": [
+   "V2.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.lvlSet_retract_subset": {
+  "reading": null,
+  "book": [
+   "V2.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.mem_retract_iff": {
+  "reading": null,
+  "book": [
+   "V2.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.mem_tangent_iff": {
+  "reading": null,
+  "book": [
+   "V2.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.mem_tangent_iff_exists": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.mem_tangent_iff_mem_range": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.restrict": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.restrict_retract": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.retract": {
+  "reading": null,
+  "book": [
+   "V2.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.scDeriv_comp_self": {
+  "reading": null,
+  "book": [
+   "V2.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.tangent": {
+  "reading": null,
+  "book": [
+   "V2.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.tangent_subset_of_retract_subset": {
+  "reading": null,
+  "book": [
+   "V2.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothRetractMap_id": {
+  "reading": null,
+  "book": [
+   "V2.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothRetractMap_iff_exists": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_11": {
+  "reading": null,
+  "book": [
+   "V2.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_13_one": {
+  "reading": null,
+  "book": [
+   "V2.5",
+   "V2.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_13_three": {
+  "reading": null,
+  "book": [
+   "V2.5",
+   "V2.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_1_13_two": {
+  "reading": null,
+  "book": [
+   "V2.5",
+   "V2.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_1_one": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_3_1_two": {
+  "reading": null,
+  "book": [
+   "V2.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangent": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangentMap": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangentMap_apply": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangentMap_comp": {
+  "reading": null,
+  "book": [
+   "V2.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangentMap_eqOn": {
+  "reading": null,
+  "book": [
+   "V2.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangent_eq": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_eq_coe_submodule": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_eq_range": {
+  "reading": null,
+  "book": [
+   "V2.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_2_1_15": {
+  "reading": null,
+  "book": [
+   "V2.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

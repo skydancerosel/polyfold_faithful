@@ -1,0 +1,353 @@
+{
+ "Polyfold.EP.isEffective_iff_trivialSet": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLoc.isEffective_iff_of_isGeneralizedIso": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EffPolyfold": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EffPolyfold.point": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.isEffective_iff": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSCat": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Definition_16_1_10": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Equiv": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Equiv.comp_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Equiv.f_eq": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Equiv.refl": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Equiv.symm": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.Equiv.trans": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.IsIdIso": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.IsIdIso.inv": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.comp": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.continuous_f": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.ext": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.f_eq": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PSHom.id": {
+  "reading": null,
+  "book": [
+   "V16.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.IsEffective": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.MapRep": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.MapRep.comp": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.MapRep.comp_equiv": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.MapRep.setoid": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap": {
+  "reading": null,
+  "book": [
+   "V16.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.comp": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.comp_assoc": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.comp_id": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.comp_mk": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.exists_rep": {
+  "reading": null,
+  "book": [
+   "V16.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.id": {
+  "reading": null,
+  "book": [
+   "V16.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.id_comp": {
+  "reading": null,
+  "book": [
+   "V16.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.id_eq": {
+  "reading": null,
+  "book": [
+   "V16.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.mk": {
+  "reading": null,
+  "book": [
+   "V16.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.remark_16_1_9": {
+  "reading": null,
+  "book": [
+   "V16.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.ScMap.toFun": {
+  "reading": null,
+  "book": [
+   "V16.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.isEffective_iff": {
+  "reading": null,
+  "book": [
+   "V16.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

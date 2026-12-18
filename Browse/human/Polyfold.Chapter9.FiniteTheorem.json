@@ -1,0 +1,53 @@
+{
+ "Polyfold.EpGroupoid.FormEval.isNDimensional_of_loc": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.msheets_of_orientedTameStructure": {
+  "reading": null,
+  "book": [
+   "V9.54",
+   "V9.55",
+   "V9.56",
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.theorem_9_5_4_full": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.theorem_9_5_5_full": {
+  "reading": null,
+  "book": [
+   "V9.66",
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isCompact_supp_inter": {
+  "reading": null,
+  "book": [
+   "G.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

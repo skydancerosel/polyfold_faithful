@@ -1,0 +1,83 @@
+{
+ "Polyfold.SBLocalization.IsLocallyFiniteFamily": {
+  "reading": null,
+  "book": [
+   "V13.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsLocallyFiniteFamily.exists_stable": {
+  "reading": null,
+  "book": [
+   "V13.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_13_2_13": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lfSum": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lfSum_eq_conv": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lfSum_eq_conv_of_mem": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.nontrivIdx": {
+  "reading": null,
+  "book": [
+   "V13.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.nontrivIdx_mono": {
+  "reading": null,
+  "book": [
+   "V13.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.trivial_of_not_mem_nontrivIdx": {
+  "reading": null,
+  "book": [
+   "V13.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

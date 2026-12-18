@@ -1,0 +1,129 @@
+{
+ "Polyfold.SBLocalization.IsScPlusSectionOn.continuousOn_normW": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.domSupp_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "V15.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isOpen_pointwiseNorm_lt": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSaturated_boundary": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSaturated_closure": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSaturated_union": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.multisectionSmulFun_of_eq_one": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.normW_le_of_multisectionSmul_pos": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_nonneg": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_smulFun_le": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_src_le_tgt": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_tgt": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_extension_statement": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_14_1_9_hyp": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

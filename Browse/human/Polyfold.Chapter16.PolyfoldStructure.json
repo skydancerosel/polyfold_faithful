@@ -1,0 +1,182 @@
+{
+ "Polyfold.PolyfoldClass": {
+  "reading": null,
+  "book": [
+   "V16.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.IsTame": {
+  "reading": null,
+  "book": [
+   "V16.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.boundary": {
+  "reading": null,
+  "book": [
+   "V16.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.definition_16_1_14": {
+  "reading": null,
+  "book": [
+   "V16.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.definition_16_1_20": {
+  "reading": null,
+  "book": [
+   "V16.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.degIndex": {
+  "reading": null,
+  "book": [
+   "V16.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V16.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure": {
+  "reading": null,
+  "book": [
+   "V16.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.Equiv": {
+  "reading": null,
+  "book": [
+   "V16.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.degIndex": {
+  "reading": null,
+  "book": [
+   "V16.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.degIndex_eq": {
+  "reading": null,
+  "book": [
+   "V16.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.equiv_iff_rel": {
+  "reading": null,
+  "book": [
+   "V16.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.isLR": {
+  "reading": null,
+  "book": [
+   "V16.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.lemma_16_1_13": {
+  "reading": null,
+  "book": [
+   "V16.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.lemma_16_1_19": {
+  "reading": null,
+  "book": [
+   "V16.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.orbitMap_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.remark_16_1_7_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V16.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.setoid": {
+  "reading": null,
+  "book": [
+   "V16.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.toOrbitChart": {
+  "reading": null,
+  "book": [
+   "V16.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.uniqueness_16_1_2_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V16.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

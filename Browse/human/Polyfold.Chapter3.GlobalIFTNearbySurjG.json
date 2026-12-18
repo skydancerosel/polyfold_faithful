@@ -1,0 +1,72 @@
+{
+ "Polyfold.StrongBundle.IsGoodPositionGermFilled": {
+  "reading": null,
+  "book": [
+   "V3.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGermFilled.isGoodPositionGerm": {
+  "reading": null,
+  "book": [
+   "V3.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGermFilled.isGoodPositionGermTame": {
+  "reading": null,
+  "book": [
+   "V3.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGermTame_of_chart_dense": {
+  "reading": null,
+  "book": [
+   "V3.79",
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_range_deriv_eq_ρ_of_normal_injective_germ": {
+  "reading": null,
+  "book": [
+   "V3.82",
+   "V3.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_nearby_kernel": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_one": {
+  "reading": null,
+  "book": [
+   "V3.82",
+   "G.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

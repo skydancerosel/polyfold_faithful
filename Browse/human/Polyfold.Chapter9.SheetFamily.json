@@ -1,0 +1,92 @@
+{
+ "Polyfold.EpGroupoid.IsMorSaturated": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsNaturalOn": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily.lemma_9_5_10": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily.lemma_9_5_11": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily.lemma_9_5_7": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily.lemma_9_5_9": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedSheetFamily.sheetSum": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.toFamily": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isNaturalOn_of_isOrientation": {
+  "reading": null,
+  "book": [
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

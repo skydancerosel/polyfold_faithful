@@ -1,0 +1,42 @@
+{
+ "Polyfold.exists_timeFirst_coordinates_of_bases": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientation_end_iff_of_specs": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentOr_ivFirst_eq_ray_iff_of_end": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "V6.76",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_oriented_end": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "V6.76",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,398 @@
+{
+ "Polyfold.ElemData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.Good": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.Good.derivData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.Good.shiftData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.Good.slotData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.base": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.continuousOn_deriv": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.deriv": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.derivData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.deriv_apply": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.dom": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.hasFDerivWithinAt_level": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.isSc0": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.isSc1Levels": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.isSc1With": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.isSck": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.levelMap_eq": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.map": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.map_toBase": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.shiftData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.slotData": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.tangentMap_eqOn": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ElemData.tangentSet_dom": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsDerivTower": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsDerivTower.eq_of_toBase": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.of_contDiffOn_levels_finiteDimensional_text": {
+  "reading": null,
+  "book": [
+   "V1.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.of_contDiffOn_levels_text": {
+  "reading": null,
+  "book": [
+   "V1.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.add": {
+  "reading": null,
+  "book": [
+   "V1.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.sum": {
+  "reading": null,
+  "book": [
+   "V1.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.zero": {
+  "reading": null,
+  "book": [
+   "V1.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shiftAdd": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shiftAddShiftIso": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.shiftAddZeroIso": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.tangentH": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScOperator.tangentX": {
+  "reading": null,
+  "book": [
+   "V1.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.baseDerivTower": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.baseDerivTower_toBase": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.contDiffOn_levels_min": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_1_2_5_text": {
+  "reading": null,
+  "book": [
+   "V1.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasFDerivAt_cmm_eval": {
+  "reading": null,
+  "book": [
+   "V1.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isDerivTower_of_contDiffOn_levels": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelDerivTower": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelDerivTower_toBase": {
+  "reading": null,
+  "book": [
+   "V1.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_2_4_text": {
+  "reading": null,
+  "book": [
+   "V1.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

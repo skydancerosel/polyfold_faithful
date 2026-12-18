@@ -1,0 +1,84 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.IsInGoodPositionToPartialCone": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isInGoodPositionToPartialCone_iff": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_isInGoodPositionToPartialCone_of_le_reducedTangent": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsKernelInGoodPosition": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isGoodPositionGermTame_localRep_iff": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_1_5": {
+  "reading": null,
+  "book": [
+   "V18.13",
+   "G.239"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsInGoodPositionTop": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGermTame_iff_tangent": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPositionTop_iff_norm": {
+  "reading": null,
+  "book": [
+   "V18.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

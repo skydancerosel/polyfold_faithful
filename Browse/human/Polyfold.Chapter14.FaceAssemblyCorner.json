@@ -1,0 +1,80 @@
+{
+ "Polyfold.FaceCorner.cornerFaceData": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.isCompatibleAssignment_Λt": {
+  "reading": null,
+  "book": [
+   "V14.42",
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.isEpFaceStructured_A": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.not_exists_compatibleFaceData": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.not_isBoundaryScPlusMultisection_of_eq_on_faces": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.not_theorem_14_6_3_class_statement": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.theorem_14_6_3_class_statement": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.theorem_14_6_3_corner_witness": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

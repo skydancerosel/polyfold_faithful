@@ -1,0 +1,299 @@
+{
+ "Polyfold.GroupoidFunctor": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.comp": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.id": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.mor_inv": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.orbitMap": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidFunctor.toFunctor": {
+  "reading": null,
+  "book": [
+   "V7.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.IsRegular": {
+  "reading": null,
+  "book": [
+   "V7.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.IsSaturated": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.Isomorphic": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.Isotropy": {
+  "reading": null,
+  "book": [
+   "V7.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.Isotropy.val_inv": {
+  "reading": null,
+  "book": [
+   "V7.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.Isotropy.val_mul": {
+  "reading": null,
+  "book": [
+   "V7.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.Isotropy.val_one": {
+  "reading": null,
+  "book": [
+   "V7.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.Ob": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.OrbitSpace": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.fullSub": {
+  "reading": null,
+  "book": [
+   "V7.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.instGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isRegular_tgt_iff": {
+  "reading": null,
+  "book": [
+   "V7.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isSaturated_iff": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isotropyConj": {
+  "reading": null,
+  "book": [
+   "V7.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isotropyConj_val": {
+  "reading": null,
+  "book": [
+   "V7.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isotropyEquivAut": {
+  "reading": null,
+  "book": [
+   "V7.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.isotropyEquivVertexGroup": {
+  "reading": null,
+  "book": [
+   "V7.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.mor": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.morOn": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.orbitSetoid": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.orbitSetoid_eq": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.regularSet": {
+  "reading": null,
+  "book": [
+   "V7.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.saturation": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.translation": {
+  "reading": null,
+  "book": [
+   "V7.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.π": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.π_eq_π_iff": {
+  "reading": null,
+  "book": [
+   "V7.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

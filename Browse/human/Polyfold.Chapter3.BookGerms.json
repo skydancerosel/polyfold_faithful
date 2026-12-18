@@ -1,0 +1,364 @@
+{
+ "Polyfold.CornerFilling.Rc": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.gc": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.isFilledVersion_gc": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.isFilling2021_gc": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.isGoodPositionAtGerm_gc": {
+  "reading": null,
+  "book": [
+   "V3.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.not_isFilling2017_gc": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.not_isInGoodPosition_gc": {
+  "reading": null,
+  "book": [
+   "V3.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.not_isTame_r": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.CornerFilling.not_range_le_minimalSubspace": {
+  "reading": null,
+  "book": [
+   "V3.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HasFilling2021": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsBasicGerm.solves": {
+  "reading": null,
+  "book": [
+   "V3.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFilledVersion.isFilling2021": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFilling2017": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFilling2017.isFilling2021": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFilling2021": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFilling2021.isFillingGerm": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillingGerm.isFilling2021": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGerm2017": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGerm2017.isScFredholmGerm2021": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGerm2021": {
+  "reading": null,
+  "book": [
+   "V3.110",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmSection2021": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmGerm2017_iff": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmGerm2021_iff": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmSection2021_iff": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.zero_mem_O_of_chart": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.corollary_3_1_15": {
+  "reading": null,
+  "book": [
+   "V3.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isFilling2021_not_isFilling2017": {
+  "reading": null,
+  "book": [
+   "V3.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFilling2017_id": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFilling2017_iff": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFilling2017_rn": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFilling2021_iff": {
+  "reading": null,
+  "book": [
+   "V3.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholmGerm2017_graphSection": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholmSection2021_graphSection": {
+  "reading": null,
+  "book": [
+   "V3.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_1_5": {
+  "reading": null,
+  "book": [
+   "V3.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_6_5": {
+  "reading": null,
+  "book": [
+   "V3.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_13": {
+  "reading": null,
+  "book": [
+   "V3.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_18": {
+  "reading": null,
+  "book": [
+   "V3.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_21": {
+  "reading": null,
+  "book": [
+   "V3.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_1": {
+  "reading": null,
+  "book": [
+   "V3.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_tame_step": {
+  "reading": null,
+  "book": [
+   "V3.115",
+   "G.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

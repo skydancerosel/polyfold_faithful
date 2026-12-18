@@ -1,0 +1,70 @@
+{
+ "Polyfold.MPolyfold.isScSmoothMap_tangentPullbackProj": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isSubMPolyfold_tangentPullback": {
+  "reading": null,
+  "book": [
+   "V4.72",
+   "V4.76",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lieBracketSection": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentPullbackFiberEquiv": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentPullbackPolyfold": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_5_1_section": {
+  "reading": null,
+  "book": [
+   "V4.77",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_4_4_5_section": {
+  "reading": null,
+  "book": [
+   "V4.72",
+   "V4.76",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

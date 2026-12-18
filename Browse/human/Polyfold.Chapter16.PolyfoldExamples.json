@@ -1,0 +1,47 @@
+{
+ "Polyfold.PolyfoldStructure.z3Polyfold_admitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V16.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.z3Polyfold_admitsScPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V16.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.z3Polyfold_boundary": {
+  "reading": null,
+  "book": [
+   "V16.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.z3Polyfold_degIndex": {
+  "reading": null,
+  "book": [
+   "V16.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.z3Polyfold_isTame": {
+  "reading": null,
+  "book": [
+   "V16.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

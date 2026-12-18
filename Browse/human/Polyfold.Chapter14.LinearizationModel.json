@@ -1,0 +1,56 @@
+{
+ "Polyfold.Linearization15.GrFModel": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.continuousOn_scDeriv_coe": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.mem_support_linSumModel_iff": {
+  "reading": null,
+  "book": [
+   "V15.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.remark_15_1_2_model": {
+  "reading": null,
+  "book": [
+   "V15.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.theorem_15_1_1_model": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Linearization15.wsum_model_eq": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

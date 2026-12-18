@@ -1,0 +1,84 @@
+{
+ "Polyfold.EpGroupoid.IsSaturated.tgt_mem": {
+  "reading": null,
+  "book": [
+   "V14.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_nhds_of_isProperSubset": {
+  "reading": null,
+  "book": [
+   "V14.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isClosed_π_image_of_isSaturated": {
+  "reading": null,
+  "book": [
+   "V14.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOpen_saturation": {
+  "reading": null,
+  "book": [
+   "V14.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSaturated_preimage_π": {
+  "reading": null,
+  "book": [
+   "V14.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_14_3_6": {
+  "reading": null,
+  "book": [
+   "V14.18",
+   "V14.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_14_3_7": {
+  "reading": null,
+  "book": [
+   "V14.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_14_3_7_stab": {
+  "reading": null,
+  "book": [
+   "V14.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_14_5_1": {
+  "reading": null,
+  "book": [
+   "V14.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

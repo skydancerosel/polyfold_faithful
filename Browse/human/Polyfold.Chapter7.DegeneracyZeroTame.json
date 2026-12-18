@@ -1,0 +1,58 @@
+{
+ "Polyfold.EpGroupoid.isTame_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V15.40",
+   "G.183"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTame_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V15.40",
+   "G.183"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndexWith_eq_zero_iff": {
+  "reading": null,
+  "book": [
+   "V15.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_eq_zero_iff_pos": {
+  "reading": null,
+  "book": [
+   "V15.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOpen_setOf_pos_coord": {
+  "reading": null,
+  "book": [
+   "V15.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isTameRetract_inter_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V15.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

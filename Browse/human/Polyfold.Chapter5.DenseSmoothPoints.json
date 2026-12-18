@@ -1,0 +1,41 @@
+{
+ "Polyfold.IsPartialQuadrant.lvlSet_subset_closure_smooth": {
+  "reading": null,
+  "book": [
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.lvlSet_subset_closure_smooth": {
+  "reading": null,
+  "book": [
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract.lvlSet_subset_closure_smooth": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.denseSmooth": {
+  "reading": null,
+  "book": [
+   "V7.6",
+   "V7.86",
+   "G.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

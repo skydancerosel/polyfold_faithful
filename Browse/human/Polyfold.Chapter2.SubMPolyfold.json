@@ -1,0 +1,135 @@
+{
+ "Polyfold.IsScSmoothRetractMap.mono_source": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubData": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubData.image_shrink": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubData.isScRetract_image": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubData.rho_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubData.shrink": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.paracompactSpace_of_isClosed": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subAtlas": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subChart": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subChart_compatible": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.24",
+   "V3.69",
+   "V7.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subPolyfold_inclusion_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subPolyfold_retraction_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_2_4_6": {
+  "reading": null,
+  "book": [
+   "V2.30",
+   "V3.50",
+   "V3.68",
+   "V3.69",
+   "V3.86",
+   "V3.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

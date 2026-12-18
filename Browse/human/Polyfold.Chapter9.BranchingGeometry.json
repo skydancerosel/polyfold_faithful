@@ -1,0 +1,256 @@
+{
+ "Polyfold.EpGroupoid.LocalBranchingStructure.tangentValue_eq_sum": {
+  "reading": null,
+  "book": [
+   "V9.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedBranchingStructure.PropertyT": {
+  "reading": null,
+  "book": [
+   "V9.41",
+   "G.104"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_4_10": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_4_9": {
+  "reading": null,
+  "book": [
+   "V9.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangent_eq_iff_of_mem_ess": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.OrTangent.eq_or_eq_or_eq_of_isOrientedAt": {
+  "reading": null,
+  "book": [
+   "V9.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry": {
+  "reading": null,
+  "book": [
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.IsLink": {
+  "reading": null,
+  "book": [
+   "V9.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.IsNullIn": {
+  "reading": null,
+  "book": [
+   "V9.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.MStar": {
+  "reading": null,
+  "book": [
+   "V9.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.MStarPart": {
+  "reading": null,
+  "book": [
+   "V9.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.YEquiv": {
+  "reading": null,
+  "book": [
+   "V9.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.equivalence_yEquiv": {
+  "reading": null,
+  "book": [
+   "V9.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.isNullIn_diff_MStar": {
+  "reading": null,
+  "book": [
+   "V9.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.lemma_9_4_8": {
+  "reading": null,
+  "book": [
+   "V9.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.numClasses": {
+  "reading": null,
+  "book": [
+   "V9.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.submanifoldTangent_eq_of_yEquiv": {
+  "reading": null,
+  "book": [
+   "V9.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetGeometry.ySetoid": {
+  "reading": null,
+  "book": [
+   "V9.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_ne_isOrientedAt": {
+  "reading": null,
+  "book": [
+   "V9.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935B1": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935B2": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935_MU_eq": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935_hypotheses_9_4_10": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example935_two_le_numClasses": {
+  "reading": null,
+  "book": [
+   "V9.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.graphSheetGeometry": {
+  "reading": null,
+  "book": [
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.graphSheets": {
+  "reading": null,
+  "book": [
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_9_4_4_mixed_dim": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.propertyT_example935B1": {
+  "reading": null,
+  "book": [
+   "V9.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

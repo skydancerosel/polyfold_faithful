@@ -1,0 +1,78 @@
+{
+ "Polyfold.StrongBundle.IsAdmissible": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_isAdmissible": {
+  "reading": null,
+  "book": [
+   "G.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_isAdmissible_nbhd": {
+  "reading": null,
+  "book": [
+   "G.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt_mk": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiAt_mk_zero_eq_sum": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiForms_relD": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.solPartIsOrientedManifold": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

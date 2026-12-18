@@ -1,0 +1,121 @@
+{
+ "Polyfold.SBLocalization.GrF": {
+  "reading": null,
+  "book": [
+   "V15.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.LocalLinData": {
+  "reading": null,
+  "book": [
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.LocalLinData.sum": {
+  "reading": null,
+  "book": [
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linSumIntr": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linSumIntr_chart_independent": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearization": {
+  "reading": null,
+  "book": [
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearization_eq": {
+  "reading": null,
+  "book": [
+   "V15.2",
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.linearization_eq_zero": {
+  "reading": null,
+  "book": [
+   "V15.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.nonempty_localLinData": {
+  "reading": null,
+  "book": [
+   "V15.2",
+   "V15.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.sectionSubOn": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_1_1_intrinsic": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.toIntr": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.toIntr_chart_independent": {
+  "reading": null,
+  "book": [
+   "V15.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

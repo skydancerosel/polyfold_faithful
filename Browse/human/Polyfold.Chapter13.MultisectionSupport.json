@@ -1,0 +1,146 @@
+{
+ "Polyfold.SBLocalization.IsLocalRepOn.suppAt_eq": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.apply_fiberZero_eq_one_iff": {
+  "reading": null,
+  "book": [
+   "V13.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.domSupp_eq_closure_pointwiseNorm": {
+  "reading": null,
+  "book": [
+   "V13.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.finite_suppAt": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.isGreatest_pointwiseNorm": {
+  "reading": null,
+  "book": [
+   "V13.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.isLeast_domSupp": {
+  "reading": null,
+  "book": [
+   "V13.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.sum_suppAt": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.suppAt_nonempty": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsScPlusMultisection.suppAt_subset_oneSet": {
+  "reading": null,
+  "book": [
+   "V13.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsTrivialOn": {
+  "reading": null,
+  "book": [
+   "V13.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.domSupp": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.domSupp_eq_closure_image": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.normW": {
+  "reading": null,
+  "book": [
+   "V13.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm": {
+  "reading": null,
+  "book": [
+   "V13.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.supp": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.suppAt": {
+  "reading": null,
+  "book": [
+   "V13.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

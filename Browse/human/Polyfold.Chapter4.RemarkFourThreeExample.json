@@ -1,0 +1,21 @@
+{
+ "Polyfold.IsLossFamily.isScSmooth": {
+  "reading": null,
+  "book": [
+   "V4.6",
+   "G.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_retract_smooth_not_scPlus_of_data": {
+  "reading": null,
+  "book": [
+   "V4.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

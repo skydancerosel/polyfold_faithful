@@ -1,0 +1,83 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_prod_fibredMap_of_mem_levelSet": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.eventually_zeroCoord_imp_along_cone": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_frequently_levelSet_of_isDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_isDegSharpAt_of_mem_levelSet": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_mem_levelSet_of_isDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_swap": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_prodSwap": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsDiffeoGerm.quotDim_le_card_of_dominated": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndexWith_add_card_le_of_zeroCoord": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

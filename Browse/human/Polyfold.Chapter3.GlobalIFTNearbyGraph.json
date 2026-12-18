@@ -1,0 +1,57 @@
+{
+ "Polyfold.IsInGoodPosition.isInGoodPositionIn_of_le": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V4.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.ker_scDeriv_eq_map": {
+  "reading": null,
+  "book": [
+   "V3.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleIso.scDeriv_pushforward_at": {
+  "reading": null,
+  "book": [
+   "V3.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.graphSpace_eq_ker_Dfs'": {
+  "reading": null,
+  "book": [
+   "V3.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_apply_toBase_deriv_eq_of_fixed": {
+  "reading": null,
+  "book": [
+   "V3.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_mem_partialQuadrantAtWith_iff": {
+  "reading": null,
+  "book": [
+   "V3.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

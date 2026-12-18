@@ -1,0 +1,74 @@
+{
+ "Polyfold.BracketLevel.bracket_not_mem_level_one": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BracketLevel.opS": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BracketLevel.opT": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BracketLevel.xPt": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isRetractVectorField_scOperator": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lieBracket_level_counterexample": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_forall_lieBracket_mem_level_one": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket_scOperator": {
+  "reading": null,
+  "book": [
+   "V4.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

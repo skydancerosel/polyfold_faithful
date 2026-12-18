@@ -1,0 +1,185 @@
+{
+ "Polyfold.MPolyfold.IsTameSubMPolyfold.hasTameInducedStructure": {
+  "reading": null,
+  "book": [
+   "V2.100",
+   "G.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TameSubData.complement_forall_charts": {
+  "reading": null,
+  "book": [
+   "V2.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TameSubData.hasReducedComplementAt_of_isChart": {
+  "reading": null,
+  "book": [
+   "V2.99",
+   "G.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TameSubData.isTameRetract_image": {
+  "reading": null,
+  "book": [
+   "V2.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.mem_smoothSet_iff_of_isChart": {
+  "reading": null,
+  "book": [
+   "V2.99"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.isScSplitting_sup_of_complementIn": {
+  "reading": null,
+  "book": [
+   "V2.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.levelSub_sup_of_le_of_isScSplitting": {
+  "reading": null,
+  "book": [
+   "V2.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.examples_A_B": {
+  "reading": null,
+  "book": [
+   "V2.101",
+   "G.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.fixSet": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.halfLineToB_isScDiffeoOn": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.hasTameInducedStructure_setA": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.hasTameInducedStructure_setB": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.isSubMPolyfold_fixSet": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.isSubMPolyfold_setB": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.isTameSubMPolyfold_fixSet": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.isTameSubMPolyfold_setA": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.not_isTameSubMPolyfold_setB": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.not_mem_tameSubData_setB": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.setA": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TameSubExample.setB": {
+  "reading": null,
+  "book": [
+   "V2.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

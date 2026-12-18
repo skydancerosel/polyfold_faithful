@@ -1,0 +1,47 @@
+{
+ "Polyfold.OrxLoc": {
+  "reading": null,
+  "book": [
+   "V12.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.Dom": {
+  "reading": null,
+  "book": [
+   "V12.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.Dom.compare": {
+  "reading": null,
+  "book": [
+   "V12.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.Dom.linSet_restrictIso": {
+  "reading": null,
+  "book": [
+   "V12.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_two_orxLoc": {
+  "reading": null,
+  "book": [
+   "V12.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

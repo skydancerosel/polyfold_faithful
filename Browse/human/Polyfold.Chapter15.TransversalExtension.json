@@ -1,0 +1,78 @@
+{
+ "Polyfold.SBLocalization.IsBoundaryFaceOnto": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.179"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsInGeneralPosition.isTransversal": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsReducedOntoAtPt": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_iff_forall_reducedOntoAtPt": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.lemma_15_3_9_cutoff_statement": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.177"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_relative_statement": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.178"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_9_hyp": {
+  "reading": null,
+  "book": [
+   "V15.32",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_9_statement": {
+  "reading": null,
+  "book": [
+   "V15.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

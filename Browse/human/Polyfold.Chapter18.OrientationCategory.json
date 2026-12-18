@@ -1,0 +1,69 @@
+{
+ "Polyfold.GCT.VectorBundle.GrFHatCat": {
+  "reading": null,
+  "book": [
+   "V18.42",
+   "G.256"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.GrFMor": {
+  "reading": null,
+  "book": [
+   "V18.42",
+   "G.256"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflection_grFHat": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.linFredOp": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.orFredPush_linOrLift": {
+  "reading": null,
+  "book": [
+   "V18.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.grFHatFunctor": {
+  "reading": null,
+  "book": [
+   "V18.42",
+   "G.256"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.grFHatProj": {
+  "reading": null,
+  "book": [
+   "V18.42",
+   "G.256"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

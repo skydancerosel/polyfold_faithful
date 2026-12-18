@@ -1,0 +1,105 @@
+{
+ "Polyfold.PsiIndepAdmissible": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PsiIndepHomotopy": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.nonempty_admissibleData": {
+  "reading": null,
+  "book": [
+   "G.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiInvariantNoBoundary": {
+  "reading": null,
+  "book": [
+   "V6.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiInvariantNoBoundary_mk": {
+  "reading": null,
+  "book": [
+   "V6.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiInvariantNoBoundary_of_ne": {
+  "reading": null,
+  "book": [
+   "V6.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiInvariant_homotopy": {
+  "reading": null,
+  "book": [
+   "V6.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.psiInvariant_spec": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_7_1_noBoundary_of_indep": {
+  "reading": null,
+  "book": [
+   "V6.77",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_7_1_of_indep": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_7_1_witness": {
+  "reading": null,
+  "book": [
+   "V6.76",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

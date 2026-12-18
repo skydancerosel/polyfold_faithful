@@ -1,0 +1,84 @@
+{
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflPair": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflPair_bundleModel": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflQ": {
+  "reading": null,
+  "book": [
+   "V17.121",
+   "V18.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflUC": {
+  "reading": null,
+  "book": [
+   "V17.120"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflUnif": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflUnif_witness": {
+  "reading": null,
+  "book": [
+   "V17.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflV": {
+  "reading": null,
+  "book": [
+   "V17.118"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflV_map_ne": {
+  "reading": null,
+  "book": [
+   "V17.118"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.refl_bundleComparison": {
+  "reading": null,
+  "book": [
+   "V17.122"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

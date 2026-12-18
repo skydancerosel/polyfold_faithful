@@ -1,0 +1,83 @@
+{
+ "Polyfold.IsPush": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPush.split": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.push_eq_of_eq": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.chartPtOf": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isPush": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_lift_of_smooth": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isPush_reparam": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isZeroAt_sectionAdd_reparamSection": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.pt1_mem_Icc": {
+  "reading": null,
+  "book": [
+   "V6.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

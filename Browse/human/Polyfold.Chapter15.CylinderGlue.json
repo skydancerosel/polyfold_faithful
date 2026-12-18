@@ -1,0 +1,149 @@
+{
+ "Polyfold.SBLocalization.IsRegularPerturbation.of_max_left": {
+  "reading": null,
+  "book": [
+   "V15.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsRegularPerturbation.of_max_right": {
+  "reading": null,
+  "book": [
+   "V15.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P_cubeVal_snd": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryDomSupp_cubeGlue_subset": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.controlsCompactness_max": {
+  "reading": null,
+  "book": [
+   "V15.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_3_glue_hyp": {
+  "reading": null,
+  "book": [
+   "V15.34",
+   "G.162",
+   "G.180"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeGlue": {
+  "reading": null,
+  "book": [
+   "V15.34",
+   "G.180"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeGlue_of_one": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeGlue_of_zero": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeVal_fiberZero": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.cubeVal_snd_ne_fiberZero": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isAuxNorm_max": {
+  "reading": null,
+  "book": [
+   "V15.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.normW_interpAuxNorm_le": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_cubeGlue_le_one": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_cubeGlue_le_zero": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.pointwiseNorm_le_max_left": {
+  "reading": null,
+  "book": [
+   "V15.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

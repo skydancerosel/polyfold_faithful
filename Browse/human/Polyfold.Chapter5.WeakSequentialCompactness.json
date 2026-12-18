@@ -1,0 +1,74 @@
+{
+ "Polyfold.WeakTendsto": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakTendsto.eventually_norm_gt": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakTendsto.exists_bound": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakTendsto.tendsto_of_isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_subseq_weakTendsto": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_subseq_weakTendsto_of_eventually": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isReflexive_of_finiteDimensional": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.weakTendsto_of_bounded_of_tendsto": {
+  "reading": null,
+  "book": [
+   "V5.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

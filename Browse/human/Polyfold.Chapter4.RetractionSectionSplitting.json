@@ -1,0 +1,41 @@
+{
+ "Polyfold.exists_splitData": {
+  "reading": null,
+  "book": [
+   "V4.94",
+   "G.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isConjugateToBasicGerm_qOp": {
+  "reading": null,
+  "book": [
+   "V4.94",
+   "G.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSubspace_splitW": {
+  "reading": null,
+  "book": [
+   "V4.94",
+   "G.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.qOp": {
+  "reading": null,
+  "book": [
+   "V4.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

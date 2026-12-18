@@ -1,0 +1,77 @@
+{
+ "Polyfold.SBLocalization.exists_tame_solutionSet_of_isBranchGoodPosition": {
+  "reading": null,
+  "book": [
+   "V15.43",
+   "G.150"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isGoodPositionAt_of_interior": {
+  "reading": null,
+  "book": [
+   "V15.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_2_3_isTameBranched_hyp": {
+  "reading": null,
+  "book": [
+   "V15.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_2_3_tame_hyp": {
+  "reading": null,
+  "book": [
+   "V15.13",
+   "G.150"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.remark_15_3_6_isTameBranched_hyp": {
+  "reading": null,
+  "book": [
+   "V15.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_isTameBranched_hyp": {
+  "reading": null,
+  "book": [
+   "V15.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_2_5_tame_hyp": {
+  "reading": null,
+  "book": [
+   "V15.15",
+   "G.150"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_3_7_in_particular_tame_hyp": {
+  "reading": null,
+  "book": [
+   "V15.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

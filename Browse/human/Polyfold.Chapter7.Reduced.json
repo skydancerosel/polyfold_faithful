@@ -1,0 +1,416 @@
+{
+ "Polyfold.EpGroupoid.effIsotropyEquivReduced": {
+  "reading": null,
+  "book": [
+   "V7.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_isProperMap_reduced": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.injOn_reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isChart_reducedChart": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isEffective_reducedEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.40",
+   "V7.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_reducedSrc": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_reducedTgt": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isLocalScDiffeo_reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOpenEmbedding_domRestrict_reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOpenMap_reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.39",
+   "V7.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isQuotientMap_reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScDiffeoOn_reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothCompSheet_reduced": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_reducedInv": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScSmoothMap_reducedUnit": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.ker_reducedIsotropyHom": {
+  "reading": null,
+  "book": [
+   "V7.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.mem_nonEffectivePart_iff": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.nonEffectivePart_eq_interior": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.paracompactSpace_reducedMor_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V7.39",
+   "G.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.paracompactSpace_reducedMor_of_t3": {
+  "reading": null,
+  "book": [
+   "V7.39",
+   "G.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_10_2017": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_2_10": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.quotientTrivialSubgroupEquiv": {
+  "reading": null,
+  "book": [
+   "V7.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedAtlas": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedChart": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedChart_compatible": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedCharts": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedComp": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V7.40",
+   "V7.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedGroupoidStr": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedInv": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedIsotropyHom": {
+  "reading": null,
+  "book": [
+   "V7.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedMor_eq_quotient": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedPolyfold": {
+  "reading": null,
+  "book": [
+   "V7.39",
+   "V7.78",
+   "G.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedRel_comp_left": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedRel_iff": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedSetoid": {
+  "reading": null,
+  "book": [
+   "V7.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedSrc": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedTgt": {
+  "reading": null,
+  "book": [
+   "V7.40",
+   "V7.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedUnit": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedπ": {
+  "reading": null,
+  "book": [
+   "V7.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reductionFunctor": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reductionIso": {
+  "reading": null,
+  "book": [
+   "V7.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.surjective_reducedIsotropyHom": {
+  "reading": null,
+  "book": [
+   "V7.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.t2Space_reducedMor_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V7.39",
+   "G.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

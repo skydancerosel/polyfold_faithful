@@ -1,0 +1,374 @@
+{
+ "Polyfold.IsPartialQuadrant.tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.36",
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRelOpenInQuadrant.tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.36",
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract.tangentSet": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.tangent": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalModel.tangent": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.Rel": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.Rel.symm": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.Rel.trans": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.setoid": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.transport": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.transport_mem": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.transport_self": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentPre.transport_transport": {
+  "reading": null,
+  "book": [
+   "V2.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TangentSpace": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_levelVal_tangentProj": {
+  "reading": null,
+  "book": [
+   "V2.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_tangentProj": {
+  "reading": null,
+  "book": [
+   "V2.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpen_tangentChartSet": {
+  "reading": null,
+  "book": [
+   "V2.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothRetractMap_tangent_fst": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentAtlas": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentBasis": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChart": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_injOn": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_mk_ofVec": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_mk_ofVec_of_mem": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_mk_self": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartSet": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChart_compatible": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChart_overlap": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChart_transition": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiber": {
+  "reading": null,
+  "book": [
+   "V2.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentPolyfold": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentProj": {
+  "reading": null,
+  "book": [
+   "V2.19",
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentProj_isScSmooth": {
+  "reading": null,
+  "book": [
+   "V2.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.tangentRetraction": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.tangentRetraction_retract": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangentMap_id": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangentMap_inter_isOpen": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractTangent_inter_isOpen": {
+  "reading": null,
+  "book": [
+   "V2.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentQuadrantIso": {
+  "reading": null,
+  "book": [
+   "V1.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

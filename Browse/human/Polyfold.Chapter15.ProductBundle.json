@@ -1,0 +1,93 @@
+{
+ "Polyfold.IsBanachable.prod": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSection.prodMap": {
+  "reading": null,
+  "book": [
+   "V15.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScPlusSection.prod": {
+  "reading": null,
+  "book": [
+   "V15.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScSmoothSection.prod": {
+  "reading": null,
+  "book": [
+   "V15.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.prod": {
+  "reading": null,
+  "book": [
+   "V15.53",
+   "G.160"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.prodAtlas": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.Compatible.prod": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.prod": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prodFiberCLE": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prodFiberEquiv": {
+  "reading": null,
+  "book": [
+   "V15.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

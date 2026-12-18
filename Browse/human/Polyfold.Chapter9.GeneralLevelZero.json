@@ -1,0 +1,156 @@
+{
+ "Polyfold.MPolyfold.HasClassGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasClassGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasContinuousLevelOneOn": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasDimAt_finrank": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasDomainInvarianceAt": {
+  "reading": null,
+  "book": [
+   "V9.21",
+   "G.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasGraphBallAt_of_mem_interior": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasGraphChartAt_of_mem_interior": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasLocallyConstantDimAt": {
+  "reading": null,
+  "book": [
+   "V9.2",
+   "V9.14",
+   "G.93"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGraphChartAt_goodDirections": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelLift_eq_plusLift": {
+  "reading": null,
+  "book": [
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.eq_of_range_eq": {
+  "reading": null,
+  "book": [
+   "V9.21",
+   "G.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.eventually_finrank_eq": {
+  "reading": null,
+  "book": [
+   "V9.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_cone": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_graph": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_graph_ball": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_graph_unif": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

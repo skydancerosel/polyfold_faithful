@@ -1,0 +1,40 @@
+{
+ "Polyfold.EpGroupoid.lemma_9_3_4_general": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_graph_unif_chart": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_small_cone": {
+  "reading": null,
+  "book": [
+   "V9.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasOrientedGoodPointsAt": {
+  "reading": null,
+  "book": [
+   "V9.32",
+   "G.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

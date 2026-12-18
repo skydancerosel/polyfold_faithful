@@ -1,0 +1,67 @@
+{
+ "Polyfold.EpGroupoid.TameBranchingStructure.hasCornerStructureOfDim": {
+  "reading": null,
+  "book": [
+   "V9.34",
+   "G.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TameBranchingStructure.isManifold": {
+  "reading": null,
+  "book": [
+   "V9.34",
+   "G.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TameBranchingStructure.lemma_9_4_6": {
+  "reading": null,
+  "book": [
+   "V9.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSubmanifoldOfDim.isManifold_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lemma_9_4_6_cornerChartedSpace": {
+  "reading": null,
+  "book": [
+   "V9.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lemma_9_4_6_sheet": {
+  "reading": null,
+  "book": [
+   "V9.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.theorem_4_2_7_isManifold": {
+  "reading": null,
+  "book": [
+   "V4.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

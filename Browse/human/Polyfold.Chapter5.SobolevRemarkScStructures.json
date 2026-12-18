@@ -1,0 +1,59 @@
+{
+ "Polyfold.SobolevRemark.example_1_1_3_scPolyfold": {
+  "reading": null,
+  "book": [
+   "V5.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevRemark.remark_5_5_5_W14": {
+  "reading": null,
+  "book": [
+   "V5.76",
+   "G.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevRemark.remark_5_5_5_W1_3_2": {
+  "reading": null,
+  "book": [
+   "V5.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevRemark.sobolevSc": {
+  "reading": null,
+  "book": [
+   "V5.76",
+   "G.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevRemark.sobolevSc_admitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V5.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SobolevRemark.sobolevSc_hyps_empty": {
+  "reading": null,
+  "book": [
+   "V5.76",
+   "G.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

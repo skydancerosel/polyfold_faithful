@@ -1,0 +1,31 @@
+{
+ "Polyfold.IntegrationData.boundaryIntegral_eq": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ManifoldForm.integral_extDeriv_eq_boundaryIntegral": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ManifoldForm.stokes_of_compactSpace": {
+  "reading": null,
+  "book": [
+   "G.40",
+   "G.80",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

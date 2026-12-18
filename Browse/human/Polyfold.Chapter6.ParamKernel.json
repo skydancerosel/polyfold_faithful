@@ -1,0 +1,137 @@
+{
+ "Polyfold.PullbackChartData.mem_K_ofProd_iff": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.ofProd_mem_tangent_iff": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PullbackChartData.ofProd_scDeriv_r_apply": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.scDeriv_ofProd_slice_apply": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.scDeriv_paramSection_apply": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.scDeriv_paramSection_ofProd_ofProd": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.paramDerivAt": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_sliceKernel": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_sliceOps": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_6_6": {
+  "reading": null,
+  "book": [
+   "V6.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linKer_inf_ker_sliceProj_eq_map": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_linSet_sectionAdd_pullbackSlice": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sliceIncl": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sliceProj": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.surjective_coprod_of_isLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V6.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

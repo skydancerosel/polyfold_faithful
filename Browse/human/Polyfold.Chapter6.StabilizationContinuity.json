@@ -1,0 +1,101 @@
+{
+ "Polyfold.SubspaceFamily.exists_inf_ker": {
+  "reading": null,
+  "book": [
+   "V6.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.exists_map": {
+  "reading": null,
+  "book": [
+   "V6.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.isLineOrientation_map": {
+  "reading": null,
+  "book": [
+   "V6.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuousOn_stabD": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coord_stabIota": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_subspaceFamily_ker": {
+  "reading": null,
+  "book": [
+   "V6.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_stabRay": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_isLineOrientation_stabRay_uncorrected": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabD": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabD_ne_zero": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabSign": {
+  "reading": null,
+  "book": [
+   "V6.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

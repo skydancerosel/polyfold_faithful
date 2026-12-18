@@ -1,0 +1,74 @@
+{
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_hasCompactModuliSpace": {
+  "reading": null,
+  "book": [
+   "V18.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_hasReflexiveLocalCompactness": {
+  "reading": null,
+  "book": [
+   "V18.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_isProper": {
+  "reading": null,
+  "book": [
+   "V18.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_isProperLtInfty": {
+  "reading": null,
+  "book": [
+   "V18.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflDiag_stronglyControlsCompactness": {
+  "reading": null,
+  "book": [
+   "V18.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflection_boundarySet": {
+  "reading": null,
+  "book": [
+   "V18.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.theorem_18_2_6_witness": {
+  "reading": null,
+  "book": [
+   "V18.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.hasReflexiveLocalCompactness_of_locallyCompact": {
+  "reading": null,
+  "book": [
+   "V18.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

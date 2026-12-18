@@ -1,0 +1,93 @@
+{
+ "Polyfold.IsGoodComplement.prod_top_graph": {
+  "reading": null,
+  "book": [
+   "V3.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjectsInto": {
+  "reading": null,
+  "book": [
+   "V3.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjectsInto.mapL": {
+  "reading": null,
+  "book": [
+   "V3.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjectsInto.prod_top_graph": {
+  "reading": null,
+  "book": [
+   "V3.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ShiftedBasicData.exists_sol_of_goodComplement": {
+  "reading": null,
+  "book": [
+   "V3.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_coordSet": {
+  "reading": null,
+  "book": [
+   "V3.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_goodComplement_projectsInto": {
+  "reading": null,
+  "book": [
+   "V3.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_proj_goodComplement": {
+  "reading": null,
+  "book": [
+   "V3.75",
+   "V4.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_proj_quadCone": {
+  "reading": null,
+  "book": [
+   "V3.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_5_6_proj": {
+  "reading": null,
+  "book": [
+   "V3.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

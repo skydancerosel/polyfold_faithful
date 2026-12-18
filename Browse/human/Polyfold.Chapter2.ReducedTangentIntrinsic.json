@@ -1,0 +1,49 @@
+{
+ "Polyfold.MPolyfold.finrank_quotient_reducedTangentFiber_eq_degIndex": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.partialConeFiber": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.partialConeFiber_eq": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.reducedTangentFiber": {
+  "reading": null,
+  "book": [
+   "V2.111",
+   "G.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.reducedTangentFiber_eq": {
+  "reading": null,
+  "book": [
+   "V2.111"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

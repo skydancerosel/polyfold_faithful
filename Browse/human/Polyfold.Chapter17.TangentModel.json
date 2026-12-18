@@ -1,0 +1,75 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.CoveringFamily.union": {
+  "reading": null,
+  "book": [
+   "V17.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.continuous_orbitMap_tangentCatProj": {
+  "reading": null,
+  "book": [
+   "V17.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isHomeomorph_tangentModelOrbitEquiv": {
+  "reading": null,
+  "book": [
+   "V17.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.metrizableSpace_tangentOrbit": {
+  "reading": null,
+  "book": [
+   "V17.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_2_16": {
+  "reading": null,
+  "book": [
+   "V17.53",
+   "G.209"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentGCT": {
+  "reading": null,
+  "book": [
+   "V17.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentModelFunctor": {
+  "reading": null,
+  "book": [
+   "V17.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tangentOrbitTopology": {
+  "reading": null,
+  "book": [
+   "V17.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

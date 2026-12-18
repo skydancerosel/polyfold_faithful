@@ -1,0 +1,166 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering": {
+  "reading": null,
+  "book": [
+   "V8.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.NaturallyEquivalent": {
+  "reading": null,
+  "book": [
+   "V8.15",
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.fibredMap": {
+  "reading": null,
+  "book": [
+   "V8.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tBase": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tComp": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tInv": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tSrc": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tTgt": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tUnit": {
+  "reading": null,
+  "book": [
+   "V8.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpNatTrans": {
+  "reading": null,
+  "book": [
+   "V8.15",
+   "V10.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GeometricLift": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsCoveringFunctor": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfoldCat": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScDiffeo": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScDiffeo.comp": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScDiffeo.ext": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScDiffeo.id": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coveringMap": {
+  "reading": null,
+  "book": [
+   "V8.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "Polyfold.EpGroupoid.HasPropernessProperty.mono": {
+  "reading": null,
+  "book": [
+   "V7.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsProperSubset.isClosed": {
+  "reading": null,
+  "book": [
+   "V7.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsProperSubset.of_subset": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsProperSubset.union": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.exists_hasPropernessProperty_subset": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isClosed_saturation_of_isProperSubset": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_iUnion_of_locallyFinite": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_iff_exists_tendsto_subseq": {
+  "reading": null,
+  "book": [
+   "V7.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_iff_isCompact": {
+  "reading": null,
+  "book": [
+   "V7.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_of_isCompact": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_5_10_one": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_5_10_two": {
+  "reading": null,
+  "book": [
+   "V7.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_7_5_9": {
+  "reading": null,
+  "book": [
+   "V7.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

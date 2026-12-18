@@ -1,0 +1,21 @@
+{
+ "Polyfold.restrictForm": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sum_integral_restrictForm_eq_boundaryIntegral": {
+  "reading": null,
+  "book": [
+   "V4.92",
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

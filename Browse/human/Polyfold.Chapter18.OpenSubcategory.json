@@ -1,0 +1,83 @@
+{
+ "Polyfold.GCT.LocalUniformizer.restrictOver": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isTame_openSubConstruction": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.mem_openSubConstruction_F_iff": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.openSubConstruction": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.openSub_isBranchedSubcategory": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.objOver": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.openSub": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.openSubHomeomorph": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.restrictTheta": {
+  "reading": null,
+  "book": [
+   "V18.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

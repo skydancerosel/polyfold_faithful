@@ -1,0 +1,70 @@
+{
+ "Polyfold.MPolyfold.HasCornerStructureOfDim": {
+  "reading": null,
+  "book": [
+   "V4.1",
+   "G.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSubmanifoldOfDim.hasCornerStructureOfDim_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsSubmanifoldOfDim.hasCornerStructureOfDim_of_tame": {
+  "reading": null,
+  "book": [
+   "V4.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.cornerChartedSpace": {
+  "reading": null,
+  "book": [
+   "V4.1",
+   "V9.34",
+   "G.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.interiorChartedSpace": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isManifold_cornerChartedSpace": {
+  "reading": null,
+  "book": [
+   "V4.1",
+   "V9.34",
+   "G.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isManifold_interiorChartedSpace": {
+  "reading": null,
+  "book": [
+   "V4.1"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

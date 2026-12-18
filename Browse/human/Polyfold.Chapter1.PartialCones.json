@@ -1,0 +1,71 @@
+{
+ "Polyfold.IsPartialCone": {
+  "reading": null,
+  "book": [
+   "V1.43",
+   "G.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialCone.isScDomain": {
+  "reading": null,
+  "book": [
+   "V1.43",
+   "G.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialCone.isScDomain_of_convex": {
+  "reading": null,
+  "book": [
+   "V1.43",
+   "G.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialCone.tangentSet": {
+  "reading": null,
+  "book": [
+   "V1.43",
+   "G.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsPartialQuadrant.isPartialCone": {
+  "reading": null,
+  "book": [
+   "V1.43",
+   "G.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.interior_lvlSet_nonempty_of_interior": {
+  "reading": null,
+  "book": [
+   "V1.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.remark_1_1_17_chainRule": {
+  "reading": null,
+  "book": [
+   "V1.43",
+   "G.2"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

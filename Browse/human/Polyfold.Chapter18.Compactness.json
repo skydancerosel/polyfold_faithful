@@ -1,0 +1,113 @@
+{
+ "Polyfold.GCT.VectorBundle.SectionFunctor.ControlsCompactness": {
+  "reading": null,
+  "book": [
+   "V18.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.SectionFunctor.HasCompactModuliSpace": {
+  "reading": null,
+  "book": [
+   "V18.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.SectionFunctor.StronglyControlsCompactness": {
+  "reading": null,
+  "book": [
+   "V18.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasReflexiveLocalCompactness": {
+  "reading": null,
+  "book": [
+   "V18.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsProper": {
+  "reading": null,
+  "book": [
+   "V18.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsProperLtInfty": {
+  "reading": null,
+  "book": [
+   "V18.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.definition_18_2_3_observation": {
+  "reading": null,
+  "book": [
+   "V18.25",
+   "G.246"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_stronglyControlsCompactness_subset": {
+  "reading": null,
+  "book": [
+   "V18.25",
+   "G.246"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.mem_boundary_model_iff": {
+  "reading": null,
+  "book": [
+   "V18.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.remark_18_2_5": {
+  "reading": null,
+  "book": [
+   "V18.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_2_2": {
+  "reading": null,
+  "book": [
+   "V18.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_2_6": {
+  "reading": null,
+  "book": [
+   "V18.28",
+   "V18.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

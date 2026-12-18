@@ -1,0 +1,173 @@
+{
+ "Polyfold.SBLocalization.AtomicData": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.IsRelated": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.IsRelated.eq_mult": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.IsRelated.nonempty": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.IsRelated.symmetricStructure": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.Reach": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.count": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.count_μ_eq": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.domSupp_mult_subset": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.exists_isLocalRepOn_transport": {
+  "reading": null,
+  "book": [
+   "V13.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.isAtomic_mult": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.isRelated_mult": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.isScPlusMultisection_mult": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.isWFunctor_mult": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.mult": {
+  "reading": null,
+  "book": [
+   "V13.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.reach_iff_mem_saturation": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AtomicData.zero": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsAtomic": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isAtomic_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V13.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

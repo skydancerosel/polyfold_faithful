@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement browser</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="style.css">
+<script>
+  (function(){var t=localStorage.getItem('sb-theme'); if(t) document.documentElement.setAttribute('data-theme',t);})();
+</script>
+</head>
+<body>
+<header class="top">
+  <button class="iconbtn only-phone" id="treeToggle" aria-label="Show the module list">☰</button>
+  <a class="brand" href="#" id="brand"><span class="eyebrow">Statement browser</span><span class="libname" id="libname"></span></a>
+  <nav class="views" aria-label="Views">
+    <a href="#v=book" data-v="book">Book order</a>
+    <a href="#v=roots" data-v="roots">Roots</a>
+    <a href="#v=crucial" data-v="crucial">Crucial nodes</a>
+  </nav>
+  <div class="searchbox">
+    <input type="search" id="q" placeholder="Search names, book numbers, readings" autocomplete="off" spellcheck="false" aria-label="Search">
+    <kbd class="hint">/</kbd>
+    <div id="results" class="results" hidden></div>
+  </div>
+  <button class="iconbtn" id="themeToggle" aria-label="Switch between light and dark">◐</button>
+</header>
+
+<div class="layout" id="layout">
+  <aside class="tree" id="tree" aria-label="Modules"></aside>
+  <section class="source" id="source" aria-label="Lean source"></section>
+  <section class="card" id="card" aria-label="Declaration"></section>
+  <section class="view" id="view" hidden></section>
+</div>
+
+<footer class="foot" id="foot"></footer>
+<script src="lean.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

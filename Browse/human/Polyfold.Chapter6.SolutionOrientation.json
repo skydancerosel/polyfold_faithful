@@ -1,0 +1,202 @@
+{
+ "Polyfold.ChartPoint.linZero": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.linZero_mem_linSet": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.linZero_surjective": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.map_ker_linZero": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.stabRayEquiv_eq_tangentOr": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ChartPoint.tangentOr": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.68"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStabKernels.orRay_eq_tangentOr": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGeneralPositionAt.isGoodPositionAt": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SubspaceFamily.congrL": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.cont_tangentOr": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_tangentFamily": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_tangentOr": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLineOrientation_tangentOr_of_isSectionOrientation": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isStabKernels_zero": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabRayEquiv_zero": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.stabSign_of_surjective": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentFamily": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentFamily_L": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentOrAt": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.tangentSpace_solutionSet_eq_linKer": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_hyp": {
+  "reading": null,
+  "book": [
+   "V6.61",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_6_6_18_solutionSet": {
+  "reading": null,
+  "book": [
+   "V6.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

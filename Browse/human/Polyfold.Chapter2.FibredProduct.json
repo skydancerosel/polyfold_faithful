@@ -1,0 +1,250 @@
+{
+ "Polyfold.IsPartialQuadrant.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScRetract.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.Compatible.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScSmoothOn.prodMk": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_fibredProduct_eq_fst": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_fibredProduct_eq_snd": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_le": {
+  "reading": null,
+  "book": [
+   "V2.52",
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.fibredProduct": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.fibredSubDataL": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_fst_fibredProduct": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScDiffeoOn_snd_fibredProduct": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_fst": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_snd": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isSubMPolyfold_fibredProduct": {
+  "reading": null,
+  "book": [
+   "V2.53",
+   "V7.3",
+   "V8.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTame_fibredProduct": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isTame_prod": {
+  "reading": null,
+  "book": [
+   "V2.52",
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.paracompactSpace_prod": {
+  "reading": null,
+  "book": [
+   "V2.52",
+   "V6.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_5_20": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.proposition_2_5_20_of_isLocalScDiffeo": {
+  "reading": null,
+  "book": [
+   "V2.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsTameWith.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.degIndex_prod": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.minimalSubspaceWith_prodPresentation": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.prod_eq_prodPresentation": {
+  "reading": null,
+  "book": [
+   "V2.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

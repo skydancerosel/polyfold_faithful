@@ -1,0 +1,98 @@
+{
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.chargesBoundary": {
+  "reading": null,
+  "book": [
+   "V14.3",
+   "V14.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundaryStructuredTuple.nonempty_I": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundarySymmetricStructure.nonempty_I": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ChargesBoundary": {
+  "reading": null,
+  "book": [
+   "V14.3",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsBoundaryStructurable.chargesBoundary": {
+  "reading": null,
+  "book": [
+   "V14.3",
+   "V14.8",
+   "V14.46",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.chargesBoundary_of_isBoundaryScPlusMultisection": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.chargesBoundary_of_nonempty": {
+  "reading": null,
+  "book": [
+   "V14.3",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.chargesBoundary_of_structurable_eq": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.chargesBoundary_zeroMultisection": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.not_isBoundaryScPlusMultisection_zeroFun": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

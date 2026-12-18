@@ -1,0 +1,187 @@
+{
+ "Polyfold.GCT.VectorBundle.SectionFunctor.sublevel": {
+  "reading": null,
+  "book": [
+   "V18.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasReflexiveFibers": {
+  "reading": null,
+  "book": [
+   "V18.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasReflexiveFibersIn": {
+  "reading": null,
+  "book": [
+   "V18.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsAuxNormFunctor": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsAuxNormIn": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsAuxNormIn.of_comparison": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsReflexiveAuxNormFunctor": {
+  "reading": null,
+  "book": [
+   "V18.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsReflexiveAuxNormIn": {
+  "reading": null,
+  "book": [
+   "V18.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_isAuxNormFunctor": {
+  "reading": null,
+  "book": [
+   "V18.20",
+   "G.243"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.exists_isReflexiveAuxNormFunctor": {
+  "reading": null,
+  "book": [
+   "V18.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.extendNorm": {
+  "reading": null,
+  "book": [
+   "V18.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.hasParacompactOrbitSpace_model": {
+  "reading": null,
+  "book": [
+   "V18.20",
+   "G.243"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.hasReflexiveFibers_iff_model": {
+  "reading": null,
+  "book": [
+   "V18.17",
+   "G.242"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.image_auxLe_eq": {
+  "reading": null,
+  "book": [
+   "V18.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isAuxNormFunctor_iff_model": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isAuxNormIn_pushNormFun": {
+  "reading": null,
+  "book": [
+   "V18.20",
+   "G.243"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isReflexiveAuxNormFunctor_iff_model": {
+  "reading": null,
+  "book": [
+   "V18.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isReflexiveAuxNormIn_pushNormFun": {
+  "reading": null,
+  "book": [
+   "V18.20",
+   "G.243"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.modelNorm": {
+  "reading": null,
+  "book": [
+   "V18.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.pushNormFun": {
+  "reading": null,
+  "book": [
+   "V18.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

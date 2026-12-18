@@ -1,0 +1,30 @@
+{
+ "Polyfold.TrivialBundle.corollary_15_4_4_index_zero_norm_one": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V16.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.isTransversalPerturbation_unitMulti": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.not_isRegularPerturbation_unitMulti": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "Polyfold.IsFilledVersion.isFillingGerm": {
+  "reading": null,
+  "book": [
+   "V3.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillingGerm.isFilledVersion": {
+  "reading": null,
+  "book": [
+   "V3.9"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGerm": {
+  "reading": null,
+  "book": [
+   "V3.13",
+   "V3.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermWholeChart.isScFredholmGerm": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmGerm_iff_germG_wholeChart": {
+  "reading": null,
+  "book": [
+   "V3.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

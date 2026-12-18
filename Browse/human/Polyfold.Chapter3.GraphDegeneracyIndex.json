@@ -1,0 +1,59 @@
+{
+ "Polyfold.coordCLMOf": {
+  "reading": null,
+  "book": [
+   "V3.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_13_general": {
+  "reading": null,
+  "book": [
+   "V3.128",
+   "G.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_13_local": {
+  "reading": null,
+  "book": [
+   "V3.128",
+   "G.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_lineality_iff": {
+  "reading": null,
+  "book": [
+   "V3.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_nullSpace_coordFun_iff": {
+  "reading": null,
+  "book": [
+   "V3.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_8_12_general": {
+  "reading": null,
+  "book": [
+   "V3.128",
+   "G.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

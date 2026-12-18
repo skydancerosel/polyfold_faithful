@@ -1,0 +1,60 @@
+{
+ "Polyfold.EpStrongBundle.IsLR.isLRGerm": {
+  "reading": null,
+  "book": [
+   "V8.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsLRGerm": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V10.73",
+   "V16.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsLRLocal.isLRGerm": {
+  "reading": null,
+  "book": [
+   "V8.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.proposition_10_4_7_of_isLRGerm": {
+  "reading": null,
+  "book": [
+   "V8.48",
+   "V10.73",
+   "V16.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.LocalRegularityGermExamples.proposition_10_4_7_of_isLRGerm_hypotheses": {
+  "reading": null,
+  "book": [
+   "V10.73"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.HasLocalIsoExtension": {
+  "reading": null,
+  "book": [
+   "V8.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

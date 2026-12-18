@@ -1,0 +1,239 @@
+{
+ "Polyfold.IsScPlusSection": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScPlusSection.mem": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothSection": {
+  "reading": null,
+  "book": [
+   "V2.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleMap": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetract": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsStrongBundleRetraction": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsTameRetract": {
+  "reading": null,
+  "book": [
+   "V2.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsTameRetract.isScRetract": {
+  "reading": null,
+  "book": [
+   "V2.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsFace": {
+  "reading": null,
+  "book": [
+   "V2.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsFace.isClosed": {
+  "reading": null,
+  "book": [
+   "V2.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsFaceStructured": {
+  "reading": null,
+  "book": [
+   "V2.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsTame": {
+  "reading": null,
+  "book": [
+   "V2.43",
+   "V7.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsTame": {
+  "reading": null,
+  "book": [
+   "V2.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsTameWith": {
+  "reading": null,
+  "book": [
+   "V2.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.id_isTame": {
+  "reading": null,
+  "book": [
+   "V2.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.convex_partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V2.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.doubleLevel": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.minimalSubspaceWith_subset_partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V2.31",
+   "V2.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.partialConeWith": {
+  "reading": null,
+  "book": [
+   "V2.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V2.31",
+   "V2.39"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.reducedTangentSpaceWith": {
+  "reading": null,
+  "book": [
+   "V2.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.reducedTangentSpaceWith_subset_partialConeWith": {
+  "reading": null,
+  "book": [
+   "V2.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.shiftFiber": {
+  "reading": null,
+  "book": [
+   "V2.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.strongLevel": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.strongLevelShift": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.strongShiftOne": {
+  "reading": null,
+  "book": [
+   "V2.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

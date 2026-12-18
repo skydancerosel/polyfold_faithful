@@ -1,0 +1,47 @@
+{
+ "Polyfold.EpGroupoid.HasFullBoundaryWeight": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryTheta_eq_self_iff": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.supp_boundaryTheta_eq": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.bijective_cylEndProj": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.boundaryTheta_cyl_eq": {
+  "reading": null,
+  "book": [
+   "V15.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

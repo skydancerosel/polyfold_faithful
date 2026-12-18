@@ -1,0 +1,274 @@
+{
+ "Polyfold.SBLocalization.AssemblyInput": {
+  "reading": null,
+  "book": [
+   "V14.38",
+   "G.171"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.C": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.K": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.K_subset": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.P_tsec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.exists_finite_tsec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.fibAct_ssec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.finite_support": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isClosed_C": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isClosed_sat_K": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isSaturated_C": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isScPlusSectionOn_ssec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isScPlusSectionOn_usec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isSection_ssec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.isSection_usec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.locallyFinite_sat_K": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.ssec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.ssec_compat": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.ssec_eq_zero_of_σ": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.ssec_equivariant": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.sumFib": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.support_subset": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.tsec_eq_zero_of_not_mem_C": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec_boundary": {
+  "reading": null,
+  "book": [
+   "V14.38",
+   "G.172"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec_compat": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec_eq_sectionSum": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec_eq_zero_of_not_mem_C": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec_equivariant": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.AssemblyInput.usec_fibAct": {
+  "reading": null,
+  "book": [
+   "V14.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

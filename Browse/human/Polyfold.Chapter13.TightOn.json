@@ -1,0 +1,92 @@
+{
+ "Polyfold.SBLocalization.Decoration.IsAdapted": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.Tau.tightOn": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.isTight_tightOn": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.tightOn": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.tightOnτ": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.tightOnτ_NN": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.tightOnτ_NT": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.tightOnτ_TN": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.Decoration.tightOnτ_TT": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SymmetricStructureOn.tightRel": {
+  "reading": null,
+  "book": [
+   "V13.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

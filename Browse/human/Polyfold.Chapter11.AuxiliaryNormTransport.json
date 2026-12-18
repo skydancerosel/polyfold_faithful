@@ -1,0 +1,95 @@
+{
+ "Polyfold.SBLocalization.GenSBMap.proposition_11_5_1_book": {
+  "reading": null,
+  "book": [
+   "V11.30",
+   "G.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isAuxNorm_pullNorm": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isAuxNorm_pushNorm": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.isCompleteFiberNorm_pullNorm": {
+  "reading": null,
+  "book": [
+   "V11.30",
+   "G.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.tendsto_zeroOne_pullNorm": {
+  "reading": null,
+  "book": [
+   "V11.30",
+   "G.132"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.oneFiberMor": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.oneFiberObj": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tendsto_zeroOne_of_tendsto_obj": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.tendsto_zeroOne_μ_obj": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsCompleteFiberNorm.of_linearEquiv": {
+  "reading": null,
+  "book": [
+   "V11.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

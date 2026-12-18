@@ -1,0 +1,81 @@
+{
+ "Polyfold.FaceCorner.cornerSectionCompatible": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.FaceCorner.not_exists_sectionCompatibleFaceData": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.CompatibleFaceData.toSectionCompatible": {
+  "reading": null,
+  "book": [
+   "V14.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.SecEquiv": {
+  "reading": null,
+  "book": [
+   "V14.42",
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceData": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceData.theorem_14_6_3": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceData.theorem_14_6_3_extension": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SectionCompatibleFaceData.toCompatible": {
+  "reading": null,
+  "book": [
+   "V14.43",
+   "G.173"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

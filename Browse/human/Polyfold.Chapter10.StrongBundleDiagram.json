@@ -1,0 +1,50 @@
+{
+ "Polyfold.EPLocalization.Diagram.exists_germ_q": {
+  "reading": null,
+  "book": [
+   "V10.54",
+   "G.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isotropyHom_conj": {
+  "reading": null,
+  "book": [
+   "V10.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.GenSBMap.square_10_24": {
+  "reading": null,
+  "book": [
+   "V10.53",
+   "G.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.SDiagram.square_10_24": {
+  "reading": null,
+  "book": [
+   "V10.53",
+   "G.124"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.projEP": {
+  "reading": null,
+  "book": [
+   "V10.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

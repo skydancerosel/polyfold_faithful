@@ -1,0 +1,88 @@
+{
+ "Polyfold.EpStrongBundle.hasReflexiveLocalExtensions_of_isTame": {
+  "reading": null,
+  "book": [
+   "V12.34",
+   "V16.58",
+   "G.147"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_13": {
+  "reading": null,
+  "book": [
+   "V12.34",
+   "G.147"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_norm_chartFibMap_le": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_reflexiveLocalExtension_of_isTame": {
+  "reading": null,
+  "book": [
+   "V12.34",
+   "G.147"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.mixedLscAt_retractNorm": {
+  "reading": null,
+  "book": [
+   "V12.34",
+   "G.147"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.toBase_chartFibMap": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.weakTendsto_chartFibMap": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.theorem_12_2_13_witness": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakTendsto.sub": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

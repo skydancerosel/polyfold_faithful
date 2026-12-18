@@ -1,0 +1,60 @@
+{
+ "Polyfold.EpFunctor.IsEquivalence.bijective_formPullback": {
+  "reading": null,
+  "book": [
+   "V11.10",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.definition_11_2_3": {
+  "reading": null,
+  "book": [
+   "V11.10",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.exists_lift_tangent": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.formPush": {
+  "reading": null,
+  "book": [
+   "V11.10",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.IsEquivalence.lemma_11_2_2": {
+  "reading": null,
+  "book": [
+   "V11.10",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.exists_epForms_formPullback_eq_of_surjective": {
+  "reading": null,
+  "book": [
+   "V11.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

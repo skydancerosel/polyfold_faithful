@@ -1,0 +1,56 @@
+{
+ "Polyfold.EpGroupoid.Remark913Hyp.tangentSum_structureβ_eq_structureγ": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasIndependentTangentSums_of_isOfDim_of_hasGraphChartsAt": {
+  "reading": null,
+  "book": [
+   "V9.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasGraphChartsAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTangentSlicesAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isGraphChartAt_rn": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_mem_graph_of_hasStrictFDerivAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

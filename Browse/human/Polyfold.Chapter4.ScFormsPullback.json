@@ -1,0 +1,120 @@
+{
+ "Polyfold.BundledMPolyfold.formsInftyD_comp_formsInftyPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyPullback": {
+  "reading": null,
+  "book": [
+   "V4.89",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyPullback_comp": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.scDeRhamPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartForm_formPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_formPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formLower_formPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_comp": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_id": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_mem_scForms": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentFiberMap": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

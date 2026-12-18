@@ -1,0 +1,65 @@
+{
+ "Polyfold.StrongPolyfoldBundle.IsAuxNorm.isAuxNormBoundary": {
+  "reading": null,
+  "book": [
+   "V16.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_17_one_witness": {
+  "reading": null,
+  "book": [
+   "V16.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.z3Bundle_exists_auxNorm": {
+  "reading": null,
+  "book": [
+   "V16.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.z3Bundle_exists_reflexiveAuxNorm": {
+  "reading": null,
+  "book": [
+   "V16.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.z3Bundle_hasReflexiveFibers": {
+  "reading": null,
+  "book": [
+   "V16.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.z3Bundle_isTame": {
+  "reading": null,
+  "book": [
+   "V16.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.z3_id_isInvertible": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

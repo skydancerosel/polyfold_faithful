@@ -1,0 +1,148 @@
+{
+ "Polyfold.HasFiniteIndex": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HasFiniteIndex.of_bijective_add_and_linIndex": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFredholm.hasFiniteIndex": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScFredholm.fredholmIndex_lvl": {
+  "reading": null,
+  "book": [
+   "V1.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScBanach.finrank_levelSub_of_le_smooth": {
+  "reading": null,
+  "book": [
+   "V1.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.C_le_smooth": {
+  "reading": null,
+  "book": [
+   "V1.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScFredholmSplitting.fredholmIndex_lvl": {
+  "reading": null,
+  "book": [
+   "V1.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fredholmIndex": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fredholmIndex_add_isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fredholmIndex_add_of_norm_lt": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linIndex": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linIndex_comp": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.linIndex_eq_zero_of_finiteRange_sub_id": {
+  "reading": null,
+  "book": [
+   "V1.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_1_11_index": {
+  "reading": null,
+  "book": [
+   "V1.30",
+   "V1.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_1_1_11_index_lvl": {
+  "reading": null,
+  "book": [
+   "V1.30",
+   "V1.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scIndex_eq_fredholmIndex": {
+  "reading": null,
+  "book": [
+   "V1.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

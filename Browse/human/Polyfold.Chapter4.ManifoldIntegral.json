@@ -1,0 +1,38 @@
+{
+ "Polyfold.IntegrationData.integral_eq": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ManifoldForm.integral": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ManifoldForm.integral_neg_orientation": {
+  "reading": null,
+  "book": [
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_integrationData": {
+  "reading": null,
+  "book": [
+   "G.40"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

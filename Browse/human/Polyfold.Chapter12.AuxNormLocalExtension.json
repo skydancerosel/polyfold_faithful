@@ -1,0 +1,167 @@
+{
+ "Polyfold.EpStrongBundle.hasLocalExtensions_of_isTame": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "G.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_7": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "G.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.tendsto_of_tendsto_apply": {
+  "reading": null,
+  "book": [
+   "V12.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_retraction_boundary": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.41",
+   "G.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.chartFibMap": {
+  "reading": null,
+  "book": [
+   "V12.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_localExtension_of_isTame": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "G.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isLinearMap_chartFibMap": {
+  "reading": null,
+  "book": [
+   "V12.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isLocalAuxNorm_retractNorm": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.42",
+   "G.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.retractNorm": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.retractNorm_eq": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.42",
+   "G.136"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.retractTransport": {
+  "reading": null,
+  "book": [
+   "V12.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryShift": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.boundaryShift_eq_self": {
+  "reading": null,
+  "book": [
+   "V12.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuous_boundaryShift": {
+  "reading": null,
+  "book": [
+   "V12.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.coord_boundaryShift": {
+  "reading": null,
+  "book": [
+   "V12.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.minCoord": {
+  "reading": null,
+  "book": [
+   "V12.9",
+   "V12.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.one_le_degIndexWith_iff": {
+  "reading": null,
+  "book": [
+   "V12.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

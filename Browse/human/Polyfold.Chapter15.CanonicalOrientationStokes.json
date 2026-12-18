@@ -1,0 +1,68 @@
+{
+ "Polyfold.SBLocalization.OrientedRegularPerturbation.canonical": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_4_4_canonical": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isCanonicalPerturbation_canonical": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V16.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isGoodPositionAt_of_transversal": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_1": {
+  "reading": null,
+  "book": [
+   "V15.51",
+   "G.159"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3": {
+  "reading": null,
+  "book": [
+   "V15.36",
+   "G.159"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.theorem_15_4_3_eff": {
+  "reading": null,
+  "book": [
+   "V15.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

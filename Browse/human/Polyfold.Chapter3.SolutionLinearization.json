@@ -1,0 +1,75 @@
+{
+ "Polyfold.HasFiniteIndex.surjective_of_finrank_ker_le": {
+  "reading": null,
+  "book": [
+   "V3.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.exists_norm_deriv_snd_le": {
+  "reading": null,
+  "book": [
+   "V3.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc0ContractionGerm.exists_norm_levelDeriv_snd_le": {
+  "reading": null,
+  "book": [
+   "V3.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.Kop_isCompactOperator": {
+  "reading": null,
+  "book": [
+   "V3.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.corollary_3_5_3": {
+  "reading": null,
+  "book": [
+   "V3.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.exists_isFredholm_Dfs'": {
+  "reading": null,
+  "book": [
+   "V3.12",
+   "V3.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StabilityData.exists_ker_Dfs'_inf_eq_bot": {
+  "reading": null,
+  "book": [
+   "V3.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isFredholm_add_of_norm_lt": {
+  "reading": null,
+  "book": [
+   "V3.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

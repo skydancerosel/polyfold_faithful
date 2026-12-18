@@ -1,0 +1,63 @@
+{
+ "Polyfold.EpGroupoid.IsEpFaceStructured.exists_nhds_eq_face": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsEpFaceStructured.isWeaklyFaceStructured": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degIndex_faceEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.faceEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V11.3",
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isTame_faceEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_11_1_6_faces": {
+  "reading": null,
+  "book": [
+   "V11.6",
+   "G.128"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

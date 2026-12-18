@@ -1,0 +1,48 @@
+{
+ "Polyfold.StrongBundle.IsGeneralPositionAtEnds": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsSubmersiveGenCompactHomotopy.isGeneralPositionGerm_of_mem_boundary": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGeneralPositionGerm_of_restrict": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_15_generalPosition": {
+  "reading": null,
+  "book": [
+   "V5.71",
+   "G.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_15_generalPosition_witness": {
+  "reading": null,
+  "book": [
+   "V5.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

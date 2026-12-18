@@ -1,0 +1,175 @@
+{
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.HasModelMPolyfoldPartitionsOfUnity": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsBoundaryFaceOntoFunctor": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsBoundaryStructurableFunctor": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsBoundaryStructurableIn": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsBoundaryStructurableIn.of_comparison": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsInGeneralPositionFunctor": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.IsTransversalFunctor": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isBoundaryFaceOntoFunctor_iff": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isBoundaryStructurableFunctor_iff": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isInGeneralPositionFunctor_iff_forall": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isInGeneralPositionIn_iff": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isTransversalFunctor_iff_forall": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isTransversalIn_iff": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_15_3_9_categorical": {
+  "reading": null,
+  "book": [
+   "V18.53",
+   "G.254"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_4_4_modelFree": {
+  "reading": null,
+  "book": [
+   "V18.41"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_in_particular_modelFree": {
+  "reading": null,
+  "book": [
+   "V18.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_modelFree": {
+  "reading": null,
+  "book": [
+   "V18.51",
+   "G.253"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.theorem_18_6_1_oriented_modelFree": {
+  "reading": null,
+  "book": [
+   "V18.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryFaceOnto_pullback_iff": {
+  "reading": null,
+  "book": [
+   "V18.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

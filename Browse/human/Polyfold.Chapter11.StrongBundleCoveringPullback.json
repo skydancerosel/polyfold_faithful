@@ -1,0 +1,57 @@
+{
+ "Polyfold.EpStrongBundle.isProperStrongBundleCovering2021_of": {
+  "reading": null,
+  "book": [
+   "V11.42",
+   "G.135"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.isStrongBundleIso_fibredLift_of_isProperCovering": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isProperStrongBundleCovering2021_pullbackCovering": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.isProperStrongBundleCovering2021_pullbackCovering_of_isEquivalence": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SEP.pullbackCovering": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.evenlyCovered_of_isStrongBundleIsoOn": {
+  "reading": null,
+  "book": [
+   "V11.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

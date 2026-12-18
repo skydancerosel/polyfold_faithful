@@ -1,0 +1,74 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.FTr": {
+  "reading": null,
+  "book": [
+   "V17.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.faceSubPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.ftrHomeomorph": {
+  "reading": null,
+  "book": [
+   "V17.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.ftrPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.ftr_isScDiffeoOn_homeomorph": {
+  "reading": null,
+  "book": [
+   "V17.79"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.ftr_isScSmoothMap_mul": {
+  "reading": null,
+  "book": [
+   "V17.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.lemma_17_4_15": {
+  "reading": null,
+  "book": [
+   "V17.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_4_16": {
+  "reading": null,
+  "book": [
+   "V17.81"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

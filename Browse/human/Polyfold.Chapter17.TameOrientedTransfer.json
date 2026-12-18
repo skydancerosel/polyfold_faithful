@@ -1,0 +1,191 @@
+{
+ "Polyfold.EPLocalization.OrientedBranched.exists_tame_pull": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.IsTameOriented": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.boundaryIntegral": {
+  "reading": null,
+  "book": [
+   "V17.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.integral": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.integralEff": {
+  "reading": null,
+  "book": [
+   "V17.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.integral_eq_integralVia": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.isTameOrientedVia_iff": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.isTameOrientedVia_of_family": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.isTameOriented_iff_forall": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_10_book": {
+  "reading": null,
+  "book": [
+   "V17.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_10_book_hyp": {
+  "reading": null,
+  "book": [
+   "V17.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_10_dim1_book": {
+  "reading": null,
+  "book": [
+   "V17.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_4_book": {
+  "reading": null,
+  "book": [
+   "V17.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_6_book": {
+  "reading": null,
+  "book": [
+   "V17.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_6_dim1_book": {
+  "reading": null,
+  "book": [
+   "V17.112"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_book": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_book_hyp": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_7_dim1_book": {
+  "reading": null,
+  "book": [
+   "V17.113"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_8_book": {
+  "reading": null,
+  "book": [
+   "V17.114"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_9_book": {
+  "reading": null,
+  "book": [
+   "V17.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.OrientedSubcategory.theorem_17_6_9_dim1_book": {
+  "reading": null,
+  "book": [
+   "V17.115"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

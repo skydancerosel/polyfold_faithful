@@ -1,0 +1,74 @@
+{
+ "Polyfold.IsSc1With.comp": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.hasFDerivWithinAt_comp": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmooth.comp": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.comp": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.comp_of_isRelOpenInQuadrant": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSck.congr": {
+  "reading": null,
+  "book": [
+   "V1.14"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_1_3_1": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_1_3_1'": {
+  "reading": null,
+  "book": [
+   "V1.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

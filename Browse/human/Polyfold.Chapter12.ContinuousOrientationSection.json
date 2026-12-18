@@ -1,0 +1,31 @@
+{
+ "Polyfold.isContOrOn_univ_iff_continuous": {
+  "reading": null,
+  "book": [
+   "V12.39",
+   "V12.48",
+   "G.158"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isContOrOn_univ_of_continuous_orSec": {
+  "reading": null,
+  "book": [
+   "V12.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOpen_setOf_orSec_eq": {
+  "reading": null,
+  "book": [
+   "V12.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

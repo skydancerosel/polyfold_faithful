@@ -1,0 +1,50 @@
+{
+ "Polyfold.MPolyfold.IsSmoothSubmanifold.hasCornerStructure_of_degIndex_le_one": {
+  "reading": null,
+  "book": [
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasCornerStructure_of_degIndex_le_one": {
+  "reading": null,
+  "book": [
+   "V4.32",
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_2_2_dA_one": {
+  "reading": null,
+  "book": [
+   "V4.32",
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.remark_4_2_2_dA_one_near": {
+  "reading": null,
+  "book": [
+   "V4.32",
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPosition_halfSpace": {
+  "reading": null,
+  "book": [
+   "G.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

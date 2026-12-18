@@ -1,0 +1,56 @@
+{
+ "Polyfold.IsFillerOf.deriv_comp_r_eq_zero": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.exists_kerEquiv": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.proposition_3_1_5": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.remark_3_6_2": {
+  "reading": null,
+  "book": [
+   "V3.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsFillerOf.scDeriv_section_comp_r": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongRetr.scDeriv_fiber_zero": {
+  "reading": null,
+  "book": [
+   "V3.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

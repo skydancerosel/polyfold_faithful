@@ -1,0 +1,69 @@
+{
+ "Polyfold.isEmpty_lineOrientation_det_hilbert": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_ltwo": {
+  "reading": null,
+  "book": [
+   "V6.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_of_equiv": {
+  "reading": null,
+  "book": [
+   "V6.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_of_equiv_ellTwo": {
+  "reading": null,
+  "book": [
+   "V6.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_of_equiv_hilbert": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isEmpty_lineOrientation_det_of_equiv_prod": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.nonempty_lineOrientation_det_iff_of_equiv": {
+  "reading": null,
+  "book": [
+   "V6.80",
+   "G.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

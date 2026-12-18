@@ -1,0 +1,254 @@
+{
+ "Polyfold.IsSc1With.deriv_mem_partialQuadrant_of_lvl1": {
+  "reading": null,
+  "book": [
+   "V2.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSc1With.mapsTo_partialQuadrant": {
+  "reading": null,
+  "book": [
+   "V2.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsScSmoothRetractMap.isDiffeoGerm": {
+  "reading": null,
+  "book": [
+   "V2.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MChart.Compatible.isDiffeoGerm": {
+  "reading": null,
+  "book": [
+   "V2.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsFace.subset_boundary": {
+  "reading": null,
+  "book": [
+   "V2.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.corners": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isClosed_boundary": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isClosed_corners": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isClosed_setOf_le_degIndex": {
+  "reading": null,
+  "book": [
+   "V2.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpen_interior": {
+  "reading": null,
+  "book": [
+   "V2.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOpen_setOf_degIndex_lt": {
+  "reading": null,
+  "book": [
+   "V2.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.quotDim_le_chartDegIndex": {
+  "reading": null,
+  "book": [
+   "V2.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsDiffeoGerm": {
+  "reading": null,
+  "book": [
+   "V2.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsDiffeoGerm.deriv_deriv_inv": {
+  "reading": null,
+  "book": [
+   "V2.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsDiffeoGerm.deriv_inv_deriv": {
+  "reading": null,
+  "book": [
+   "V2.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsDiffeoGerm.quotDim_le": {
+  "reading": null,
+  "book": [
+   "V2.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.scDeriv_restrict": {
+  "reading": null,
+  "book": [
+   "V2.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.eventually_add_smul_mem_lvlSet_of_cone": {
+  "reading": null,
+  "book": [
+   "V2.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_partialQuadrantAtWith": {
+  "reading": null,
+  "book": [
+   "V2.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.partialQuadrantAtWith_subset_closure": {
+  "reading": null,
+  "book": [
+   "V2.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_4_10_cone": {
+  "reading": null,
+  "book": [
+   "V2.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_2_4_10_reduced": {
+  "reading": null,
+  "book": [
+   "V2.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quotDim": {
+  "reading": null,
+  "book": [
+   "V2.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quotDim_inf_minimalSubspace_le": {
+  "reading": null,
+  "book": [
+   "V2.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.quotDim_reducedTangentSpaceWith_le": {
+  "reading": null,
+  "book": [
+   "V2.32"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_2_4_12": {
+  "reading": null,
+  "book": [
+   "V2.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_2_4_12_retract": {
+  "reading": null,
+  "book": [
+   "V2.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

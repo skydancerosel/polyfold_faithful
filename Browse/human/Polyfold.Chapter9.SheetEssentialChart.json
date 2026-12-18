@@ -1,0 +1,59 @@
+{
+ "Polyfold.MPolyfold.chartEssentialSet": {
+  "reading": null,
+  "book": [
+   "V9.39",
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartEssentialSet_self": {
+  "reading": null,
+  "book": [
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartRelTangent": {
+  "reading": null,
+  "book": [
+   "V9.39",
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartRelTangent_le": {
+  "reading": null,
+  "book": [
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lemma_9_4_4_chart": {
+  "reading": null,
+  "book": [
+   "V9.42",
+   "G.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.submanifoldTangent_eq_of_mem_chartEssentialSet": {
+  "reading": null,
+  "book": [
+   "V9.42"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "Polyfold.SBLocalization.extTuple": {
+  "reading": null,
+  "book": [
+   "V13.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusMultisection_extendMult": {
+  "reading": null,
+  "book": [
+   "V13.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_13_4_2": {
+  "reading": null,
+  "book": [
+   "V13.59",
+   "G.163"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_13_4_2_structurable": {
+  "reading": null,
+  "book": [
+   "V13.59",
+   "G.163"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

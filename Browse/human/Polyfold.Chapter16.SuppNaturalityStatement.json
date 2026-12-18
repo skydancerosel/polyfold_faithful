@@ -1,0 +1,86 @@
+{
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.IsInducedSuppStructure": {
+  "reading": null,
+  "book": [
+   "V16.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.proposition_16_4_3_naturality_self": {
+  "reading": null,
+  "book": [
+   "V16.24",
+   "G.155"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.proposition_16_4_3_naturality_statement": {
+  "reading": null,
+  "book": [
+   "V16.24",
+   "G.155"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.suppTransition": {
+  "reading": null,
+  "book": [
+   "V16.24",
+   "G.155"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.suppTransition_eq_iff": {
+  "reading": null,
+  "book": [
+   "V16.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.suppTransition_self": {
+  "reading": null,
+  "book": [
+   "V16.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.suppTransition_symm": {
+  "reading": null,
+  "book": [
+   "V16.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.suppTransition_trans": {
+  "reading": null,
+  "book": [
+   "V16.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.β_suppTransition": {
+  "reading": null,
+  "book": [
+   "V16.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

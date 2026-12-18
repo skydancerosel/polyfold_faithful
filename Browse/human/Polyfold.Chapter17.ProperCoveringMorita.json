@@ -1,0 +1,85 @@
+{
+ "Polyfold.ProperPolyfoldCoveringStructure.CoveringFamily": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatComparison": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatComparison_comp": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatComparison_comp_hatModel": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatComparison_self": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatModel_morita": {
+  "reading": null,
+  "book": [
+   "V17.144",
+   "G.232"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.hatModel_morita_strict": {
+  "reading": null,
+  "book": [
+   "V17.144",
+   "G.232"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.isGeneralizedIso_hatComparison": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProperPolyfoldCoveringStructure.isHomeomorph_orbitMap_hatComparison": {
+  "reading": null,
+  "book": [
+   "V17.144"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

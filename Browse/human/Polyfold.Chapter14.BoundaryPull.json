@@ -1,0 +1,120 @@
+{
+ "Polyfold.SBLocalization.IsFaceScPlusSectionOn.congr_of_eqOn_boundary": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.BdryPullData": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.FacePull_hyp": {
+  "reading": null,
+  "book": [
+   "V14.44",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.bdryPullStructure": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.bdryPullTau": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.bdryPullTuple": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.exists_bdryPullData": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.facePull_hyp_id": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.facePull_hyp_of_boundary_eq_empty": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.isBoundaryStructurable_pull_hyp": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_8_pull_hyp": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.symm_mem_boundary": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

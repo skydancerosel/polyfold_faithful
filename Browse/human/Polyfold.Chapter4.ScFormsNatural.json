@@ -1,0 +1,38 @@
+{
+ "Polyfold.ambientD_comp_whitneyMap": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractD_comp_retractWhitneyMap": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractD_eq_of_subset": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sum_update_symm_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

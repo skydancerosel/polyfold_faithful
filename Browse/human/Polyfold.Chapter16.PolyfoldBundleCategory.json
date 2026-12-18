@@ -1,0 +1,299 @@
+{
+ "Polyfold.SPBS": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.IsInvertible": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.comp": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.comp_inv": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.f_eq_id": {
+  "reading": null,
+  "book": [
+   "V16.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.id": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.inv": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.inv_comp": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.Hom.p_comm": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorEquiv": {
+  "reading": null,
+  "book": [
+   "V16.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorEquiv.F_eq": {
+  "reading": null,
+  "book": [
+   "V16.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorEquiv.f_eq": {
+  "reading": null,
+  "book": [
+   "V16.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorEquiv.refl": {
+  "reading": null,
+  "book": [
+   "V16.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorEquiv.symm": {
+  "reading": null,
+  "book": [
+   "V16.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorEquiv.trans": {
+  "reading": null,
+  "book": [
+   "V16.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorRep": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorRep.Rel": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.MorRep.setoid": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap.baseFun": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap.continuous_toFun": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap.id": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap.p_comm": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap.toFun": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.StrongPolyfoldBundleMap.toFun_id": {
+  "reading": null,
+  "book": [
+   "V16.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.category": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.comp_𝔄": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.exists_isInvertible_iff_equiv": {
+  "reading": null,
+  "book": [
+   "V16.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.id_𝔄": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.inv_F_eq_id": {
+  "reading": null,
+  "book": [
+   "V16.45"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.isIso_iff_isInvertible": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SPBS.mk'": {
+  "reading": null,
+  "book": [
+   "V16.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

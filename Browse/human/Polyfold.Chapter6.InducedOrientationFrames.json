@@ -1,0 +1,29 @@
+{
+ "Polyfold.det_cons_neg_stdFrame_faceEmbedding": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInducedOrientation_neg_of_inward_frames": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInducedOrientation_of_outward_frames": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

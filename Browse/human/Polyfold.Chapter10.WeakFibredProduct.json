@@ -1,0 +1,355 @@
+{
+ "Polyfold.EpGroupoid.isScSmoothOn_comp_of": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tendsto_comp": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsLocalScDiffeo.of_comm": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalScDiffeo_fst_fibredProduct": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isLocalScDiffeo_snd_fibredProduct": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Admissible": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Mor": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.Obj": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.PA": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.PB": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.PMor": {
+  "reading": null,
+  "book": [
+   "V10.18",
+   "G.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.PObj": {
+  "reading": null,
+  "book": [
+   "V10.18",
+   "G.116"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.comp": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.conj": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.conj_comp_mor": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.conj_recover": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.epGroupoid": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.exists_isProperMap": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.groupoid": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.inv": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isLocalScDiffeo_h": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isLocalScDiffeo_k": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isLocalScDiffeo_src": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isLocalScDiffeo_tgt": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isLocalScDiffeo_x": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isLocalScDiffeo_z": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isScSmoothComp": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isScSmoothMap_inv": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isScSmoothMap_unit": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isSubMPolyfold_morSet": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.isSubMPolyfold_objSet": {
+  "reading": null,
+  "book": [
+   "V10.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.morRight": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.morSet": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.objRight": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.objSet": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.src": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.src_eq_tgt_iff": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.tgt": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.WeakFibredProduct.unit": {
+  "reading": null,
+  "book": [
+   "V10.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "Polyfold.SBLocalization.ControlsCompactness": {
+  "reading": null,
+  "book": [
+   "V15.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.ControlsCompactness.mono": {
+  "reading": null,
+  "book": [
+   "V15.20"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsAdmissible": {
+  "reading": null,
+  "book": [
+   "V15.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsInGeneralPosition": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsInGeneralPosition.surjective": {
+  "reading": null,
+  "book": [
+   "V15.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.eq_fiberZero_of_multisectionSmul_pos": {
+  "reading": null,
+  "book": [
+   "V15.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.eq_zero_of_not_mem_domSupp": {
+  "reading": null,
+  "book": [
+   "V15.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_chart_presentation": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_controlsCompactness": {
+  "reading": null,
+  "book": [
+   "V15.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isAdmissible_of_domSupp_subset": {
+  "reading": null,
+  "book": [
+   "V15.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_iff_exists": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_iff_reducedLinearization": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isInGeneralPosition_witness": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.mem_levelSet_one_of_pos": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.reducedLinearization": {
+  "reading": null,
+  "book": [
+   "V15.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

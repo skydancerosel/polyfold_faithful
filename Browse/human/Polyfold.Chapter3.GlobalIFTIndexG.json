@@ -1,0 +1,228 @@
+{
+ "Polyfold.StrongBundle.IsGoodPositionGerm.exists_isSurjLinOfIndex": {
+  "reading": null,
+  "book": [
+   "V3.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGoodPositionGerm.isLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V3.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGerm_iff_isLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V3.100",
+   "G.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGerm_of_isLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V3.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isGoodPositionGerm_of_linAt_surj_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V3.100"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isSurjLinOfIndex_of_conjugationData": {
+  "reading": null,
+  "book": [
+   "V3.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.linAt_index_of_conjugationData": {
+  "reading": null,
+  "book": [
+   "V3.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_range_deriv_eq_ρ_iff_normal_injective_germ": {
+  "reading": null,
+  "book": [
+   "V3.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isGoodPositionGermFilled_of_isGoodPositionGerm": {
+  "reading": null,
+  "book": [
+   "V3.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSurjLinOfIndex_of_forall_dim": {
+  "reading": null,
+  "book": [
+   "V3.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.normal_injective_of_exists_range_deriv_eq_ρ_germ": {
+  "reading": null,
+  "book": [
+   "V3.102"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_22_index": {
+  "reading": null,
+  "book": [
+   "V3.97",
+   "G.17",
+   "G.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_22_linearization_index": {
+  "reading": null,
+  "book": [
+   "V3.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_22_of_surjective": {
+  "reading": null,
+  "book": [
+   "V3.101",
+   "G.17",
+   "G.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_26_index": {
+  "reading": null,
+  "book": [
+   "V3.69",
+   "V3.97",
+   "G.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_10_of_surjective": {
+  "reading": null,
+  "book": [
+   "V3.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_10_tame": {
+  "reading": null,
+  "book": [
+   "V3.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_11_index": {
+  "reading": null,
+  "book": [
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_index": {
+  "reading": null,
+  "book": [
+   "V3.98"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_index_locally_constant": {
+  "reading": null,
+  "book": [
+   "V3.98",
+   "G.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_ker_eq_tangent": {
+  "reading": null,
+  "book": [
+   "V3.68",
+   "V3.99",
+   "G.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_tangentGermChart_index": {
+  "reading": null,
+  "book": [
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_tangentGermChart_solutionSet_index": {
+  "reading": null,
+  "book": [
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_two_index": {
+  "reading": null,
+  "book": [
+   "V3.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

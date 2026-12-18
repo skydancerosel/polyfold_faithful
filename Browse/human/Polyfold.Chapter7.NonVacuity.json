@@ -1,0 +1,29 @@
+{
+ "Polyfold.EpGroupoid.Examples.actionEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V8.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.not_isEffective_trivialZ3": {
+  "reading": null,
+  "book": [
+   "V10.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.remark_definition_7_1_7_counterexample": {
+  "reading": null,
+  "book": [
+   "V7.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

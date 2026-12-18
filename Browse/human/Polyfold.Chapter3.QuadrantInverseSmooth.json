@@ -1,0 +1,66 @@
+{
+ "Polyfold.IsRelOpenInQuadrant.uniqueDiffOn_const": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.contDiffOn_inverse_deriv_comp": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasFDerivWithinAt_inverse_of_isUnit": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_21": {
+  "reading": null,
+  "book": [
+   "V3.62",
+   "G.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_21_contDiffOn": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_21_printed": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_8_21_smooth": {
+  "reading": null,
+  "book": [
+   "V3.62"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

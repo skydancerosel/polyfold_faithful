@@ -1,0 +1,328 @@
+{
+ "Polyfold.StrongPolyfoldBundle.HasReflexiveFibers": {
+  "reading": null,
+  "book": [
+   "V16.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsAuxNorm": {
+  "reading": null,
+  "book": [
+   "V16.48",
+   "V16.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsAuxNorm.nonneg": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsAuxNormBoundary": {
+  "reading": null,
+  "book": [
+   "V16.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.IsReflexiveAuxNorm": {
+  "reading": null,
+  "book": [
+   "V16.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.MixedTendsto": {
+  "reading": null,
+  "book": [
+   "V16.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.MixedTendstoIn": {
+  "reading": null,
+  "book": [
+   "V16.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.Y01": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.Y01_eq": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.definition_16_3_9": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.isAuxNorm_descend": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.mem_boundary_iff": {
+  "reading": null,
+  "book": [
+   "V16.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.proposition_16_3_10": {
+  "reading": null,
+  "book": [
+   "V16.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.proposition_16_3_16_one": {
+  "reading": null,
+  "book": [
+   "V16.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.proposition_16_3_16_two_of_mem": {
+  "reading": null,
+  "book": [
+   "V16.56",
+   "G.166"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_15_one": {
+  "reading": null,
+  "book": [
+   "V16.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_15_two": {
+  "reading": null,
+  "book": [
+   "V16.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_17_one": {
+  "reading": null,
+  "book": [
+   "V16.57"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_17_two": {
+  "reading": null,
+  "book": [
+   "V16.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_17_two_hyp": {
+  "reading": null,
+  "book": [
+   "V16.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundle.theorem_16_3_17_two_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V16.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.IsAuxNormFor": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.Y01": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.Y01_eq_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.Y01_subset_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.continuous_normOrbit": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.descend": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.descend_oneToY": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.isAuxNormFor_of_equiv": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.isOneInvariant_normOf": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.normOf": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.normOf_descend": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.normOf_pull": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.normOrbit": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.oneToY": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongPolyfoldBundleStructure.oneToY_pull": {
+  "reading": null,
+  "book": [
+   "V16.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

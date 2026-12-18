@@ -1,0 +1,188 @@
+{
+ "Polyfold.EpGroupoid.IsTameOrientation": {
+  "reading": null,
+  "book": [
+   "V9.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryLift_boundaryOp_eq_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.38",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.degreePart_eq_reducedCodimPart": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isTameOrientation_of_degIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V9.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isTameOrientation_zero": {
+  "reading": null,
+  "book": [
+   "V9.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_3_9_boundaryOp": {
+  "reading": null,
+  "book": [
+   "V9.37",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_3_9_boundaryOrientation": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsBoundaryAdmissible.exists_outward": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.PresentedChart.exists_clm": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SubmanifoldOrientation.boundaryOp_tangent": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryOp": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.boundaryOp_eq": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartVec_image_boundaryCarrier": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_isBoundaryAdmissible_halfLine": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasSubDegree_iff": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isBoundaryAdmissible_of_submanifold": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOrientedAt_boundaryOp": {
+  "reading": null,
+  "book": [
+   "V9.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isOutward_iff_not_mem_partialCone": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subDegIndex_eq_quotDim_span": {
+  "reading": null,
+  "book": [
+   "V9.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

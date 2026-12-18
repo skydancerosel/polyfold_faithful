@@ -1,0 +1,60 @@
+{
+ "Polyfold.theorem_3_1_22'": {
+  "reading": null,
+  "book": [
+   "V3.69",
+   "V3.95",
+   "G.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_26'": {
+  "reading": null,
+  "book": [
+   "V3.69",
+   "V3.95",
+   "G.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8'": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94",
+   "G.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_chart_onto": {
+  "reading": null,
+  "book": [
+   "V3.93",
+   "G.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_one'": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94",
+   "G.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

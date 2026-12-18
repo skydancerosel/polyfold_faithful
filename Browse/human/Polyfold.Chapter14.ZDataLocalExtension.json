@@ -1,0 +1,31 @@
+{
+ "Polyfold.SBLocalization.ZSections.toLocalExtensionBase": {
+  "reading": null,
+  "book": [
+   "V14.30"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.coherentNbhdSystem_hyp": {
+  "reading": null,
+  "book": [
+   "V14.30",
+   "V14.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_4_14_of_hyp": {
+  "reading": null,
+  "book": [
+   "V14.30",
+   "V14.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

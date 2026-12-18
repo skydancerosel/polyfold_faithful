@@ -1,0 +1,144 @@
+{
+ "Polyfold.ExtendedFaces.add_coordFace": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.connectedComponentIn_eq": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.extendedFaces": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.extendedFaces_eq": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.faceComponents": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.faceComponents_eq": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.facesAt": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.iInter_facesAt": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.isClosed_add_coordFace": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.ncard_extendedFaces": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.ncard_faceComponents": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.ncard_facesAt": {
+  "reading": null,
+  "book": [
+   "V2.110",
+   "G.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.span_faceOpen": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.stratumOne": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ExtendedFaces.subset_add_coordFace": {
+  "reading": null,
+  "book": [
+   "V2.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

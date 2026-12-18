@@ -1,0 +1,103 @@
+{
+ "Polyfold.EpGroupoid.Examples.isZhou_reflection": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_isZhou": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_properties": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflBundleStructure": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.ReflectionBundle.reflBundleStructure_nondegenerate": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelBundle": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelBundle_eq": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelOrbitHomeomorph": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelStructure": {
+  "reading": null,
+  "book": [
+   "V17.123",
+   "G.227"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.bundleModelStructure_equiv": {
+  "reading": null,
+  "book": [
+   "V17.123",
+   "G.227"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.VectorBundle.StrongPolyfoldBundleConstruction.isLRLocal_of_isEffective": {
+  "reading": null,
+  "book": [
+   "V17.123"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

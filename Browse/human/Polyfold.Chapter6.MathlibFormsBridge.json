@@ -1,0 +1,97 @@
+{
+ "Polyfold.MPolyfold.contMDiffForm_formsInftyRestrict": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extDeriv_formsInftyRestrict": {
+  "reading": null,
+  "book": [
+   "V4.92",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formsInftyRestrict": {
+  "reading": null,
+  "book": [
+   "V4.92",
+   "G.80",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.scFormRestrict": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.scFormRestrict_apply_modelDeriv": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.scFormRestrict_formLower": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.stokes_formsInftyRestrict": {
+  "reading": null,
+  "book": [
+   "V4.92",
+   "G.40",
+   "G.54"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.subset_smoothSet_of_hasCornerStructureOfDim": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_hasCornerStructureOfDim_of_tame": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_hasCornerStructureOfDim_solutionSet": {
+  "reading": null,
+  "book": [
+   "V4.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

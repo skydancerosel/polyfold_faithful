@@ -1,0 +1,40 @@
+{
+ "Polyfold.IsScContraction": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScContraction": {
+  "reading": null,
+  "book": [
+   "G.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isScContractionRn": {
+  "reading": null,
+  "book": [
+   "G.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3_one": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "Polyfold.EpFunctor.IsEquivalence.admitsBumpFunctions_iff": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasBumpAt_tgt": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScDiffeoOn.hasBumpAt": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isScSmoothMap_real_of_locally": {
+  "reading": null,
+  "book": [
+   "V16.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.AdmitsBumpFunctions": {
+  "reading": null,
+  "book": [
+   "V16.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.definition_16_1_5_one": {
+  "reading": null,
+  "book": [
+   "V16.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldStructure.proposition_16_1_4_one": {
+  "reading": null,
+  "book": [
+   "V16.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

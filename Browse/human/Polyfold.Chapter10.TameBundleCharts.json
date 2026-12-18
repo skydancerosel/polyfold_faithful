@@ -1,0 +1,39 @@
+{
+ "Polyfold.SEP.exists_isTameChart": {
+  "reading": null,
+  "book": [
+   "V14.4",
+   "V14.8",
+   "V14.46",
+   "V15.41",
+   "G.186",
+   "G.189"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_isTameChart": {
+  "reading": null,
+  "book": [
+   "V14.4",
+   "V14.8",
+   "V14.46",
+   "V15.41",
+   "G.186",
+   "G.189"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.exists_isTameChart_pullback": {
+  "reading": null,
+  "book": [
+   "G.189"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

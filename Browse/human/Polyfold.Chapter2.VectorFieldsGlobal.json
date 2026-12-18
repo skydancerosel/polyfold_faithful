@@ -1,0 +1,296 @@
+{
+ "Polyfold.IsRetractVectorField.diff_related": {
+  "reading": null,
+  "book": [
+   "V4.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.related_shift": {
+  "reading": null,
+  "book": [
+   "V4.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsRetractVectorField.restrict": {
+  "reading": null,
+  "book": [
+   "V4.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScVectorField.chartLieBracket_change": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScVectorField.chartLieBracket_spec": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScVectorField.isRetractVectorField_principalPart": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsScVectorField.principalPart_related": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartLieBracket": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartRetraction": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartRetraction_retract": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.continuous_lieBracket": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelLift_levelChart_spec": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelMap_coord_levelLift": {
+  "reading": null,
+  "book": [
+   "V4.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.levelTwoMap": {
+  "reading": null,
+  "book": [
+   "V4.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lieBracket": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.lieBracketPre": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.liftLevelOneMap": {
+  "reading": null,
+  "book": [
+   "V4.77"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.principalPart": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.raiseIndex": {
+  "reading": null,
+  "book": [
+   "V4.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_change": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_eq_principalPart": {
+  "reading": null,
+  "book": [
+   "V4.75"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_lieBracket": {
+  "reading": null,
+  "book": [
+   "V4.76",
+   "G.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentChartMap_lieBracket_eq": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.tangentProj_lieBracket": {
+  "reading": null,
+  "book": [
+   "V4.76"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.vectorFieldLevelOne": {
+  "reading": null,
+  "book": [
+   "V4.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_4_4": {
+  "reading": null,
+  "book": [
+   "V4.78"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_5_1": {
+  "reading": null,
+  "book": [
+   "V4.77",
+   "G.38",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.levelMap_levelMap_comp_eq": {
+  "reading": null,
+  "book": [
+   "V4.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_4_4_5": {
+  "reading": null,
+  "book": [
+   "V4.76",
+   "G.38",
+   "G.92"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket_natural": {
+  "reading": null,
+  "book": [
+   "V4.74",
+   "G.38"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket_natural_inter": {
+  "reading": null,
+  "book": [
+   "V4.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractLieBracket_restrict": {
+  "reading": null,
+  "book": [
+   "V4.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

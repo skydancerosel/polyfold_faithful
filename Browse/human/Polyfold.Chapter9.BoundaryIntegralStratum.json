@@ -1,0 +1,22 @@
+{
+ "Polyfold.EP.boundaryIntegral_eq_msInteg": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.103",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.FormEval.boundaryIntegral_eq_msInteg": {
+  "reading": null,
+  "book": [
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

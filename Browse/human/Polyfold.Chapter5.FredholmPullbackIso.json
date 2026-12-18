@@ -1,0 +1,59 @@
+{
+ "Polyfold.StrongBundle.LocalIso": {
+  "reading": null,
+  "book": [
+   "V10.27",
+   "G.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.isChart_transportChart": {
+  "reading": null,
+  "book": [
+   "V10.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.isScFredholmGerm": {
+  "reading": null,
+  "book": [
+   "V10.27",
+   "G.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.isScFredholmGermTame": {
+  "reading": null,
+  "book": [
+   "V10.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.LocalIso.transportChart": {
+  "reading": null,
+  "book": [
+   "V10.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.isScFredholmSection_of_forall": {
+  "reading": null,
+  "book": [
+   "V10.27",
+   "G.121"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

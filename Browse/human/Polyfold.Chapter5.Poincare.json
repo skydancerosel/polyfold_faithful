@@ -1,0 +1,86 @@
+{
+ "Polyfold.ambientD_homotopyForm": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasPoincare_relOpen": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasPoincare_relOpen_of_zero_mem": {
+  "reading": null,
+  "book": [
+   "V4.96",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.homotopyForm": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmooth_homotopyForm": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_4_8": {
+  "reading": null,
+  "book": [
+   "V4.95",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_4_5_2": {
+  "reading": null,
+  "book": [
+   "V4.96",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.localPoincare": {
+  "reading": null,
+  "book": [
+   "V4.95"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractD_eq_ambientD": {
+  "reading": null,
+  "book": [
+   "V4.96"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

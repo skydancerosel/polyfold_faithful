@@ -1,0 +1,77 @@
+{
+ "Polyfold.EpGroupoid.cubeOrbitHomeomorph": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.hasParacompactOrbitSpace_cubeProd": {
+  "reading": null,
+  "book": [
+   "V15.34",
+   "G.181"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.injective_cubeOrbitMap": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isOpenMap_cubeOrbitMap": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.surjective_cubeOrbitMap": {
+  "reading": null,
+  "book": [
+   "V15.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.admitsScPartitionsOfUnity_cube_rn": {
+  "reading": null,
+  "book": [
+   "G.181"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_1_of_theorem_15_3_7": {
+  "reading": null,
+  "book": [
+   "V15.33",
+   "G.162"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.corollary_15_3_10_3_of_theorem_15_3_9": {
+  "reading": null,
+  "book": [
+   "V15.34",
+   "G.181"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

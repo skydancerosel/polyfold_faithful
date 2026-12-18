@@ -1,0 +1,139 @@
+{
+ "Polyfold.EPLocalization.EPLoc.exists_diagram_of_isGeneralizedIso": {
+  "reading": null,
+  "book": [
+   "V10.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.iff_of_isGeneralizedIso": {
+  "reading": null,
+  "book": [
+   "V10.47",
+   "V10.64"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.proposition_10_3_17": {
+  "reading": null,
+  "book": [
+   "V10.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_10_3_21": {
+  "reading": null,
+  "book": [
+   "V10.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLocReg": {
+  "reading": null,
+  "book": [
+   "V10.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPreg": {
+  "reading": null,
+  "book": [
+   "V10.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Examples.pointLocReg": {
+  "reading": null,
+  "book": [
+   "V10.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Examples.pointReg": {
+  "reading": null,
+  "book": [
+   "V10.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart": {
+  "reading": null,
+  "book": [
+   "V10.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart.Rel": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "G.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart.Rel.refl": {
+  "reading": null,
+  "book": [
+   "V10.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart.Rel.symm": {
+  "reading": null,
+  "book": [
+   "V10.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart.Rel.trans": {
+  "reading": null,
+  "book": [
+   "V10.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart.rel_pairEP_pointEP": {
+  "reading": null,
+  "book": [
+   "V10.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrbitChart.setoid": {
+  "reading": null,
+  "book": [
+   "V10.48"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

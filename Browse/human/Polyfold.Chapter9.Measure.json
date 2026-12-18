@@ -1,0 +1,553 @@
+{
+ "Polyfold.EpGroupoid.HasTameSheetsIn": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsMeasureZeroBoundary": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.108"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsMeasureZeroBoundaryAll": {
+  "reading": null,
+  "book": [
+   "V9.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsMeasureZeroSupp": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsMeasureZeroSuppAll": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsMeasureZeroSuppAny": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.HasNullPreimages": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.hasNullPreimages_iff_isNullIn": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.boundaryMeasureZeroSets": {
+  "reading": null,
+  "book": [
+   "V9.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMeasureZeroBoundaryAll_of": {
+  "reading": null,
+  "book": [
+   "V9.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMeasureZeroSuppAll_of_any": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isMeasureZeroSuppAny_of_isMeasureZeroSupp": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSigmaIdeal_isMeasureZeroSupp": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSigmaIdeal_isMeasureZeroSuppAll": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isSigmaIdeal_measureZeroSets": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lebesgueSigma": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lebesgueSigmaBoundary": {
+  "reading": null,
+  "book": [
+   "V9.52",
+   "G.109"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.lemma_9_5_2": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.measurableSet_lebesgueSigma_of_isMeasureZeroSupp": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.measureZeroSets": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.not_isMeasureZeroSuppAny_orbitSupp": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.not_isMeasureZeroSupp_orbitSupp": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.orbitSupp_boundaryTheta_subset": {
+  "reading": null,
+  "book": [
+   "V9.52"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.remark_9_5_3": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsSigmaIdeal": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetMeasureGeometry": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.SheetMeasureGeometry.toSheetNullSets": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SheetNullSets": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SheetNullSets.isNull_iUnion_countable": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SheetNullSets.isNull_of_cover": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SheetNullSets.isNull_union": {
+  "reading": null,
+  "book": [
+   "V9.49"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.borelNullCompletion": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.borelNullSigma": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.borel_le_borelNullSigma": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_mem_lebesgueSigma_not_borel_thetaPlane": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_tameBranchingStructure_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.graphNull": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.graphSheetMeasureGeometry": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasTameSheetsIn_theta935": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasTameSheetsIn_thetaPlane": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.hasTameSheetsIn_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.injective_π_trivial_rn": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isBranchedEpSubgroupoid_theta935": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isBranchedEpSubgroupoid_thetaPlane": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZeroSupp_theta935_zero": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZero_image_of_local": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZero_of_subsingleton": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isMeasureZero_rn2_iff": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isNull_transfer_mixed_dim": {
+  "reading": null,
+  "book": [
+   "V9.50"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSmoothSubmanifold_univ_rn2": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lebesgueSigma_theta935": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.measurableSet_borelNullSigma_iff": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.measurableSet_borelNullSigma_of_mem": {
+  "reading": null,
+  "book": [
+   "V9.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.mem_supp_thetaPlane": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.not_isMeasureZeroSupp_theta935": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.planeNull": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.planeSheet": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.planeSheets": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theta935": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.thetaPlane": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.zero_mem_supp_theta935": {
+  "reading": null,
+  "book": [
+   "V9.53"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

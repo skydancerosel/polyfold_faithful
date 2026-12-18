@@ -1,0 +1,49 @@
+{
+ "Polyfold.MPolyfold.extD_extD": {
+  "reading": null,
+  "book": [
+   "V4.86",
+   "G.39",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ambientD_ambientD": {
+  "reading": null,
+  "book": [
+   "V4.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.retractD_shift_retractD": {
+  "reading": null,
+  "book": [
+   "V4.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.scDeriv_ambientD_whitneyMk": {
+  "reading": null,
+  "book": [
+   "V4.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sum_removeNth_symm_eq_zero": {
+  "reading": null,
+  "book": [
+   "V4.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

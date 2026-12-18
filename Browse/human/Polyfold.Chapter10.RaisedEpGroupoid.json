@@ -1,0 +1,104 @@
+{
+ "Polyfold.EP.corollary_7_6_8": {
+  "reading": null,
+  "book": [
+   "V7.83",
+   "G.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.liftOneIso": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.raiseReducedIso": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.reducedOfLUC": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.theorem_7_6_7": {
+  "reading": null,
+  "book": [
+   "V7.83",
+   "G.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.theorem_7_6_7_pointEP": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isScDiffeoOn_reducedRaise": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.raiseReducedFunctor": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.raiseReducedFunctorInv": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.reducedRaise": {
+  "reading": null,
+  "book": [
+   "V7.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_7_6_7_one": {
+  "reading": null,
+  "book": [
+   "V7.83",
+   "G.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

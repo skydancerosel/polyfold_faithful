@@ -1,0 +1,78 @@
+{
+ "Polyfold.StrongBundle.EndIso": {
+  "reading": null,
+  "book": [
+   "V5.74",
+   "G.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGenCompactHomotopyBetween": {
+  "reading": null,
+  "book": [
+   "V5.74",
+   "G.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGenCompactHomotopyBetween.congr_left": {
+  "reading": null,
+  "book": [
+   "V5.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGenCompactHomotopyBetween.congr_right": {
+  "reading": null,
+  "book": [
+   "V5.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGenCompactHomotopyBetween.isCompact_solutionSet_left": {
+  "reading": null,
+  "book": [
+   "V5.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProblemIso": {
+  "reading": null,
+  "book": [
+   "V5.74",
+   "G.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsProblemIso.image_solutionSet": {
+  "reading": null,
+  "book": [
+   "V5.74"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsSubmersiveGenCompactHomotopy.isGenCompactHomotopyBetween": {
+  "reading": null,
+  "book": [
+   "V5.74",
+   "G.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

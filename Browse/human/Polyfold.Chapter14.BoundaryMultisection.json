@@ -1,0 +1,318 @@
+{
+ "Polyfold.EpGroupoid.BoundaryGoodSystem": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.U": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.U_subset_boundary": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.exists_refinement": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.isDiffeoComponent_of_subset": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.mem_U": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.mor": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.BoundaryGoodSystem.mor_subset": {
+  "reading": null,
+  "book": [
+   "V14.5"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.theorem_14_1_6_hyp": {
+  "reading": null,
+  "book": [
+   "V14.6"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundarySymmetricStructure": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundarySymmetricStructure.P_s": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundarySymmetricStructure.exists_ne_zero": {
+  "reading": null,
+  "book": [
+   "V14.3",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.BoundarySymmetricStructure.restrict": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsBoundaryScPlusMultisection": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsBoundaryScPlusMultisection.exists_ne_zero": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsBoundaryWFunctor": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsFaceScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.IsFaceScPlusSectionOn.mono": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.P_avgTerm": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgSection": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgSection_apply": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgSection_eq_of_equivariant": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgSection_equivariant": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgTerm": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgTerm_apply": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.avgTerm_equivariant": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isBoundaryScPlusMultisection_zero": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_fiberZero": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_of_isBoundaryScPlusSection": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusSectionOn_avgSection": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isScPlusSectionOn_avgTerm": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isSection_sumSection": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_4_hyp": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.proposition_14_1_4_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V14.4"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.zeroBoundaryStructure": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

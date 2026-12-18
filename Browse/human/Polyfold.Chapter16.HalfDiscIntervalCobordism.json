@@ -1,0 +1,21 @@
+{
+ "Polyfold.HalfSpaceBundle.interval_cobordism_halfDisc": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.restrictForm_sliceInclusion_halfDisc": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

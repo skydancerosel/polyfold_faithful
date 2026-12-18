@@ -1,0 +1,150 @@
+{
+ "Polyfold.EPLocalization.EPLoc.isTameBranched_pullTheta": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isTameBranched_pullbackTheta": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isTameBranched_pullbackTheta_iff": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.isTameBranched_pushforwardTheta": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TameBranchingStructure.move": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.TameBranchingStructure.restrictRep": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.BranchedSuborbifold.definition_16_4_2_tame": {
+  "reading": null,
+  "book": [
+   "V16.23",
+   "G.154"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedRep.Rel.isTameOriented": {
+  "reading": null,
+  "book": [
+   "V16.23",
+   "G.154"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedRep.Rel.isTameOriented_iff": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.IsTameOriented": {
+  "reading": null,
+  "book": [
+   "V16.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.integral": {
+  "reading": null,
+  "book": [
+   "V16.27",
+   "G.154"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.integralEff": {
+  "reading": null,
+  "book": [
+   "V16.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.integralEff_eq": {
+  "reading": null,
+  "book": [
+   "V16.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.integral_eq": {
+  "reading": null,
+  "book": [
+   "V16.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.isCompactBranched_of_mk": {
+  "reading": null,
+  "book": [
+   "V16.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.PolyfoldClass.OrientedSuborbifold.isTameOriented_iff": {
+  "reading": null,
+  "book": [
+   "V16.23",
+   "G.154"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

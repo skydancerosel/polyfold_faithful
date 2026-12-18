@@ -1,0 +1,273 @@
+{
+ "Polyfold.StrongBundle.IsGeneralPositionGerm": {
+  "reading": null,
+  "book": [
+   "V5.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGeneralPositionGerm.isGoodPositionGerm": {
+  "reading": null,
+  "book": [
+   "V5.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGeneralPositionGerm.isGoodPositionGermTame": {
+  "reading": null,
+  "book": [
+   "V5.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsGeneralPositionGerm.isLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V5.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsTransversal": {
+  "reading": null,
+  "book": [
+   "V5.23"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.SolutionSetIsManifold": {
+  "reading": null,
+  "book": [
+   "V5.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.sectionDistAt": {
+  "reading": null,
+  "book": [
+   "V5.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleChart.linKer": {
+  "reading": null,
+  "book": [
+   "V5.31"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.auxLe_paramSlice": {
+  "reading": null,
+  "book": [
+   "V5.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_fin_mem_of_dense_of_closedComplemented": {
+  "reading": null,
+  "book": [
+   "V5.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isOpen_goodPosition_of_isLinSurjAt": {
+  "reading": null,
+  "book": [
+   "V5.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isOpen_isLinSurjAt_zero_near": {
+  "reading": null,
+  "book": [
+   "V5.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_null_isLinSurjAt_paramSlice_near": {
+  "reading": null,
+  "book": [
+   "V5.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_pos_forall_mem_of_isCompact": {
+  "reading": null,
+  "book": [
+   "V5.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_spanning_sections": {
+  "reading": null,
+  "book": [
+   "V5.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.forall_exists_ker_fst_of_surjective": {
+  "reading": null,
+  "book": [
+   "V5.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isClosed_solutionSet": {
+  "reading": null,
+  "book": [
+   "V5.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isInGoodPositionIn_of_scComplement_le_reduced": {
+  "reading": null,
+  "book": [
+   "V5.46"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLinSurjAt_paramSection_zero_of_comp": {
+  "reading": null,
+  "book": [
+   "V5.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLinSurjAt_paramSection_zero_of_spanning": {
+  "reading": null,
+  "book": [
+   "V5.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isLinSurjAt_paramSlice_of_ker_fst": {
+  "reading": null,
+  "book": [
+   "V5.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScFredholmSection_paramSlice": {
+  "reading": null,
+  "book": [
+   "V5.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScPlusSection_paramSlice": {
+  "reading": null,
+  "book": [
+   "V5.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isWithoutBoundary_prod_rn": {
+  "reading": null,
+  "book": [
+   "V5.27"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isZeroAt_paramSection_iff": {
+  "reading": null,
+  "book": [
+   "V5.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.paramSlice": {
+  "reading": null,
+  "book": [
+   "V5.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.sectionSupport_paramSlice_subset": {
+  "reading": null,
+  "book": [
+   "V5.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.surjective_of_forall_exists_ker_fst": {
+  "reading": null,
+  "book": [
+   "V5.26"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_5_generic": {
+  "reading": null,
+  "book": [
+   "V5.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_5_3_5_preprint": {
+  "reading": null,
+  "book": [
+   "V5.30",
+   "V5.67"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

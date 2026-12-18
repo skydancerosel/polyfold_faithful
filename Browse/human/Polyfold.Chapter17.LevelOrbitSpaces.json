@@ -1,0 +1,102 @@
+{
+ "Polyfold.EP.isZhou_lift": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.metrizableSpace_lift_orbitSpace": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.liftHomLevel": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelFunctorLevel": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3Uniformized_levelOrbit": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.exists_levelModel_comparison": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.isHomeomorph_modelOrbitLevel": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.levelPolyfoldStructure": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.levelPolyfoldStructure_equiv": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.levelTopology_eq_coinduced": {
+  "reading": null,
+  "book": [
+   "V17.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizedPolyfold.theorem_17_1_28_levels": {
+  "reading": null,
+  "book": [
+   "V17.34",
+   "G.204"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

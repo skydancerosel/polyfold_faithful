@@ -1,0 +1,77 @@
+{
+ "Polyfold.EP.epFormsInftyPullback_eq_of_orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V11.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EP.proposition_11_2_8": {
+  "reading": null,
+  "book": [
+   "V11.13",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.formsPullback_eq_of_orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V11.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.proposition_11_2_9": {
+  "reading": null,
+  "book": [
+   "V11.13",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.EPLoc.theorem_11_2_1_four": {
+  "reading": null,
+  "book": [
+   "V11.9",
+   "G.129"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.HasLocalNatIso": {
+  "reading": null,
+  "book": [
+   "V11.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.HasLocalNatIso.formPullback_eq": {
+  "reading": null,
+  "book": [
+   "V11.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpFunctor.hasLocalNatIso_of_orbitMap_eq": {
+  "reading": null,
+  "book": [
+   "V11.13"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "Polyfold.EpStrongBundle.HasReflexiveLocalExtensions": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.HasReflexiveLocalExtensions.hasLocalExtensions": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.IsReflexiveAuxNormOn": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.hasReflexiveLocalExtensions_of_isReflexiveAuxNorm": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_13_hyp": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpStrongBundle.theorem_12_2_13_hyp_witness": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TrivialBundle.epBundle_reflexive_witness": {
+  "reading": null,
+  "book": [
+   "V12.34"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "Polyfold.HalfSpaceBundle.boundaryDomSupp_constMulti_nonempty": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.chargesBoundary_constMulti": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.constMulti": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.constSec": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.constStructure": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.constTau": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.continuous_normW_constSec": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.isBoundaryStructurable_constMulti": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.isScPlusSectionOn_constSec": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.pointwiseNorm_constMulti": {
+  "reading": null,
+  "book": [
+   "V14.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.HalfSpaceBundle.theorem_14_1_9_constSec": {
+  "reading": null,
+  "book": [
+   "V14.8",
+   "G.186"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_of_isScPlusSectionOn": {
+  "reading": null,
+  "book": [
+   "V14.3"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

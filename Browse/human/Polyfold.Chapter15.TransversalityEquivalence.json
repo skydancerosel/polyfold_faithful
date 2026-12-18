@@ -1,0 +1,30 @@
+{
+ "Polyfold.SBLocalization.SDiagram.isTransversal_iff_of_pullback_eq": {
+  "reading": null,
+  "book": [
+   "V15.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isOntoAtLevel_localIso_iff": {
+  "reading": null,
+  "book": [
+   "V15.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isTransversal_pullback_iff": {
+  "reading": null,
+  "book": [
+   "V15.58",
+   "G.175"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

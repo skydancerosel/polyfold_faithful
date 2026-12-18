@@ -1,0 +1,22 @@
+{
+ "Polyfold.ChartPoint.exists_timeFirst_wedge_of_slice": {
+  "reading": null,
+  "book": [
+   "V6.62",
+   "V15.37",
+   "G.182"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_timeFirst_coordinates": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "Polyfold.EPLocalization.OrientedBranched.boundary": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.theorem_11_3_9_pull_pair": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.theorem_11_3_9_push_pair": {
+  "reading": null,
+  "book": [
+   "V11.25",
+   "G.130"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.toPair": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.toPair_pull": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedBranched.toPair_push": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedPair": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedPair.pull": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedPair.push": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedTameBranched": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedTameBranched.boundary_snd_eq_boundaryLift": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedTameBranched.theorem_11_3_9_pull": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.OrientedTameBranched.theorem_11_3_9_push": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.example935OrientedTame": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.Examples.theorem_11_3_9_push_pair_example935": {
+  "reading": null,
+  "book": [
+   "V11.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

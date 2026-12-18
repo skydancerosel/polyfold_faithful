@@ -1,0 +1,75 @@
+{
+ "Polyfold.IsFillerOf": {
+  "reading": null,
+  "book": [
+   "V3.7",
+   "V3.43"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongRetr.apply_eq": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongRetr.r": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongRetr.ρ": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongRetr.ρCLM": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongRetr.ρ_ρ": {
+  "reading": null,
+  "book": [
+   "V3.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_1_19": {
+  "reading": null,
+  "book": [
+   "V3.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_3_1_20": {
+  "reading": null,
+  "book": [
+   "V3.19"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

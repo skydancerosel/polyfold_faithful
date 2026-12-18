@@ -1,0 +1,44 @@
+{
+ "Polyfold.EpGroupoid.definition_7_1_4_linear": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "V8.12",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.definition_7_1_4_sc": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMorCLE": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "V8.12",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.tangentMor_chart_sc": {
+  "reading": null,
+  "book": [
+   "V7.5",
+   "G.70"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

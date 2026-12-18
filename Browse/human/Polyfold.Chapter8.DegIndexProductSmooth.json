@@ -1,0 +1,101 @@
+{
+ "Polyfold.EpFunctor.IsProperCovering.degIndex_prod_fibredMap_of_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_frequently": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_frequently_smooth": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_frequently_smoothSet_of_isDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_isDegSharpAt_of_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_mem_smoothSet_of_isDegSharpAt": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.degIndex_prod_of_mem_smoothSet_of_isTame": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_chartDegIndex_add_le": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isDegSharpAt_of_isTame_of_mem_smoothSet": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.IsDiffeoGerm.quotDim_le_quotDim": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ScRetraction.exists_degIndexWith_add_quotDim_le": {
+  "reading": null,
+  "book": [
+   "V8.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

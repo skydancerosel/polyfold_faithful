@@ -1,0 +1,129 @@
+{
+ "Polyfold.IsGoodLeftProj": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodLeftProj.finiteDimensional_quotient_inf": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodLeftProj.fredholmIndex_comp": {
+  "reading": null,
+  "book": [
+   "V6.10",
+   "V6.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodLeftProj.fredholmIndex_eq_zero": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodLeftProj.isFredholm": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsGoodLeftProj.isFredholm_comp": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjLE": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjLE.antisymm": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjLE.refl": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.ProjLE.trans": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_isGoodLeftProj": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.goodLeftProjs": {
+  "reading": null,
+  "book": [
+   "V6.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_10_preprint": {
+  "reading": null,
+  "book": [
+   "V6.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.lemma_6_10_text_reading_preprint": {
+  "reading": null,
+  "book": [
+   "V6.11"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

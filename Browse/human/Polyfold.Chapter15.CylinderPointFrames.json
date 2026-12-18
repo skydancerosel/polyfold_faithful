@@ -1,0 +1,22 @@
+{
+ "Polyfold.SBLocalization.exists_signed_frame_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.exists_signed_generator_cubeOrientation": {
+  "reading": null,
+  "book": [
+   "V15.37",
+   "V16.82",
+   "G.188"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

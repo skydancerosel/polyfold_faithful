@@ -1,0 +1,76 @@
+{
+ "Polyfold.EpGroupoid.GoodSystem.isDiffeoComponent_face": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.GoodSystem.isProperSubset_face": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isDiffeoComponent_face": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.isProperSubset_face": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredMultisection.exists_rep_faceGood": {
+  "reading": null,
+  "book": [
+   "V14.47",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.FaceStructuredTuple.exists_equiv_faceGood": {
+  "reading": null,
+  "book": [
+   "V14.47",
+   "G.185"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.equiv_shrink": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.RelTuple.exists_equiv_isDiffeoComponent": {
+  "reading": null,
+  "book": [
+   "V14.47"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

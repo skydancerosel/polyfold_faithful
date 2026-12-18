@@ -1,0 +1,26 @@
+{
+ "Polyfold.Hemisphere.hcov": {
+  "reading": null,
+  "book": [
+   "V9.67",
+   "V11.29",
+   "G.109",
+   "G.110",
+   "G.131"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Hemisphere.stokes_hypotheses": {
+  "reading": null,
+  "book": [
+   "V9.68",
+   "G.109",
+   "G.110"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

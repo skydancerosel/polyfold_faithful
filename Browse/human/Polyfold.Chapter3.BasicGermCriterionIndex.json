@@ -1,0 +1,57 @@
+{
+ "Polyfold.CompactnessCondition": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.derivFamOp": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.familyCompactness_derivFamOp": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.fredholmIndex_block": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.surjective_of_fredholmIndex_block": {
+  "reading": null,
+  "book": [
+   "V3.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_7_1": {
+  "reading": null,
+  "book": [
+   "V3.89",
+   "G.24"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

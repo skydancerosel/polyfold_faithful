@@ -1,0 +1,92 @@
+{
+ "Polyfold.GroupoidalCategory.absBasic": {
+  "reading": null,
+  "book": [
+   "V19.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absBasic_hasClassUniformizers": {
+  "reading": null,
+  "book": [
+   "V19.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absBasic_isCompatible": {
+  "reading": null,
+  "book": [
+   "V19.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absBasic_natTopA_eq": {
+  "reading": null,
+  "book": [
+   "V19.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.absCovP_isFiniteToOneCovering": {
+  "reading": null,
+  "book": [
+   "V19.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_corollary_19_7_20_three": {
+  "reading": null,
+  "book": [
+   "V19.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_proposition_19_7_18": {
+  "reading": null,
+  "book": [
+   "V19.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_proposition_19_7_18_natTopA": {
+  "reading": null,
+  "book": [
+   "V19.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_proposition_19_7_18_of_continuous": {
+  "reading": null,
+  "book": [
+   "V19.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidalCategory.not_theorem_19_7_25_four_b": {
+  "reading": null,
+  "book": [
+   "V19.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

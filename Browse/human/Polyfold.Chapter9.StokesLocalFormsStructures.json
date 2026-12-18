@@ -1,0 +1,38 @@
+{
+ "Polyfold.EpGroupoid.IsBoundedBoundary": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsChartBounded": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.IsChartBounded.mem_sheets": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.OrientedTameStructure.exists_restrict_all": {
+  "reading": null,
+  "book": [
+   "V9.71"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

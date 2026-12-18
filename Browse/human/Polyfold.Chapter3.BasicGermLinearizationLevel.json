@@ -1,0 +1,40 @@
+{
+ "Polyfold.IsBasicGerm.levelDeriv_add_eq": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.IsBasicGerm.snd_levelDeriv_add": {
+  "reading": null,
+  "book": [
+   "V3.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_1_10_full": {
+  "reading": null,
+  "book": [
+   "V3.12",
+   "G.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_3_1_10_level": {
+  "reading": null,
+  "book": [
+   "V3.12",
+   "G.21"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

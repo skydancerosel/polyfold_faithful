@@ -1,0 +1,198 @@
+{
+ "Polyfold.EPLocalization.Diagram.Equiv.isotropyRel_iff": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsRefinement.isotropyRel_iff": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.IsotropyRel": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EPLocalization.Diagram.isotropyRel_isotropyHom": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.base_orbitMap_ofHom_z3InvHom": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60",
+   "G.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.bijOn_pushforward_negDiagram": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.cls_foldDiagram": {
+  "reading": null,
+  "book": [
+   "V10.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.foldDiagram": {
+  "reading": null,
+  "book": [
+   "V10.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.isGeneralizedIso_negDiagram": {
+  "reading": null,
+  "book": [
+   "V10.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.isRefinement_foldDiagram": {
+  "reading": null,
+  "book": [
+   "V10.51"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.isotropyRel_id": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.negDiagram": {
+  "reading": null,
+  "book": [
+   "V10.56"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.not_isotropyRel_inv": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.orbitMap_ofHom_z3InvHom": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.pushforward_foldDiagram": {
+  "reading": null,
+  "book": [
+   "V10.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.pushforward_inv_eq_pushforward_id": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.remark_10_5_5": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60",
+   "V10.67",
+   "G.119"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.z3EpBundle": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.z3InvHom": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundleLocalizationExamples.z3InvHom_mem_equivalences": {
+  "reading": null,
+  "book": [
+   "V10.48",
+   "V10.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

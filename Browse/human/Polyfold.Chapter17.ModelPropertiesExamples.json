@@ -1,0 +1,155 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.cornerTautConstruction": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.cornerTaut_boundarySet_nonempty": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.cornerTaut_degIndex_zero": {
+  "reading": null,
+  "book": [
+   "V17.36"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_isEffective_z3Taut": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_proposition_17_1_25": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_proposition_17_1_25_LR": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_isEffective": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.reflection_isLUC": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tautConstruction": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.tautConstruction_hasModelProperty_iff": {
+  "reading": null,
+  "book": [
+   "V17.25"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unitTaut_isLR_isEffective": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.unitTaut_proposition_17_1_25": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3TautConstruction": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3Taut_counterexample": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3Taut_levelOne": {
+  "reading": null,
+  "book": [
+   "V17.35"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3Taut_polyfoldClass": {
+  "reading": null,
+  "book": [
+   "V17.29"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.z3Taut_properties": {
+  "reading": null,
+  "book": [
+   "V17.28"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

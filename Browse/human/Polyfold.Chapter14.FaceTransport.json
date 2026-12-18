@@ -1,0 +1,40 @@
+{
+ "Polyfold.IsScPlusOnFaceNear.of_restrict": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.PullMap.facePull_hyp": {
+  "reading": null,
+  "book": [
+   "V14.44",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_iff_singleton": {
+  "reading": null,
+  "book": [
+   "V14.44"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.SBLocalization.isFaceScPlusSectionOn_of_localIso": {
+  "reading": null,
+  "book": [
+   "V14.44",
+   "G.164"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

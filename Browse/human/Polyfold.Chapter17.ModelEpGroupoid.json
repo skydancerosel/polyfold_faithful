@@ -1,0 +1,156 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.ModelMor": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.ModelObj": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.exists_isProperMap_model": {
+  "reading": null,
+  "book": [
+   "V17.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isLocalScDiffeo_modelSrc": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isLocalScDiffeo_modelTgt": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScDiffeoOn_modelInv": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScSmoothComp_model": {
+  "reading": null,
+  "book": [
+   "V17.15",
+   "G.198"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isScSmoothMap_modelUnit": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isTame_modelEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelEP": {
+  "reading": null,
+  "book": [
+   "V17.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelEpGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelGroupoid": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelMorPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.modelObjPolyfold": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_1_14": {
+  "reading": null,
+  "book": [
+   "V17.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GroupoidStr.pullback": {
+  "reading": null,
+  "book": [
+   "V17.15"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isProperMap_domRestrict_sigmaMap": {
+  "reading": null,
+  "book": [
+   "V17.16"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

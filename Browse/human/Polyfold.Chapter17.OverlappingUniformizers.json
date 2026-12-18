@@ -1,0 +1,103 @@
+{
+ "Polyfold.GCT.LocalUniformizer.TransportData.comp": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.overlapConstruction": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.overlapConstruction_isTame": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.overlap_two_uniformizers": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.sliceConstruction": {
+  "reading": null,
+  "book": [
+   "V17.8"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.sliceConstruction_continuous_hat": {
+  "reading": null,
+  "book": [
+   "V17.9",
+   "V17.55"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.Functorial.TransportSystem": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.Functorial.TransportSystem.Compatible": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.UniformizerConstruction.Functorial.TransportSystem.remark_17_1_7_compatible_iff": {
+  "reading": null,
+  "book": [
+   "V17.7",
+   "G.197"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.not_compatibleSigma_reflectionConst": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.reflectionTransportSystem_compatible": {
+  "reading": null,
+  "book": [
+   "V17.7"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

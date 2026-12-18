@@ -1,0 +1,116 @@
+{
+ "Polyfold.continuous_orSec_iff": {
+  "reading": null,
+  "book": [
+   "V6.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.continuous_orUnitsAct": {
+  "reading": null,
+  "book": [
+   "V6.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.detBundleCore": {
+  "reading": null,
+  "book": [
+   "V6.82",
+   "G.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.detCore": {
+  "reading": null,
+  "book": [
+   "V6.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.detMk_eq_iff": {
+  "reading": null,
+  "book": [
+   "V6.82",
+   "G.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_eq_orSec": {
+  "reading": null,
+  "book": [
+   "V6.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isOrientableSection_iff_exists_continuous_section": {
+  "reading": null,
+  "book": [
+   "V6.82",
+   "G.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isSectionOrientation_iff_continuous": {
+  "reading": null,
+  "book": [
+   "V6.82",
+   "G.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.localTriv_detMk": {
+  "reading": null,
+  "book": [
+   "V6.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orMulAction": {
+  "reading": null,
+  "book": [
+   "V6.82",
+   "G.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orNegHomeomorph": {
+  "reading": null,
+  "book": [
+   "V6.82",
+   "G.91"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orNeg_ne": {
+  "reading": null,
+  "book": [
+   "V6.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

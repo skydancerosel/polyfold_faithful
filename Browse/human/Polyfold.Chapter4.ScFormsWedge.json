@@ -1,0 +1,69 @@
+{
+ "Polyfold.BundledMPolyfold.formsInftyD_formsInftyWedge": {
+  "reading": null,
+  "book": [
+   "V4.87",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyPullback_formsInftyWedge": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.BundledMPolyfold.formsInftyWedge": {
+  "reading": null,
+  "book": [
+   "V4.87",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.extD_formWedge": {
+  "reading": null,
+  "book": [
+   "V4.87",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formPullback_formWedge": {
+  "reading": null,
+  "book": [
+   "V4.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formWedge": {
+  "reading": null,
+  "book": [
+   "V4.87",
+   "G.80"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.formWedge_mem_scForms": {
+  "reading": null,
+  "book": [
+   "V4.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

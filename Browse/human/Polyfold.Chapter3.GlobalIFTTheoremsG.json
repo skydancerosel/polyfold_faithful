@@ -1,0 +1,118 @@
+{
+ "Polyfold.corollary_3_1_27": {
+  "reading": null,
+  "book": [
+   "V3.70",
+   "G.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_22": {
+  "reading": null,
+  "book": [
+   "V3.68",
+   "G.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_22_linearization": {
+  "reading": null,
+  "book": [
+   "V3.68",
+   "G.17"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_26": {
+  "reading": null,
+  "book": [
+   "V3.68",
+   "V3.69",
+   "G.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_26_of_nearby": {
+  "reading": null,
+  "book": [
+   "V3.69",
+   "V3.95",
+   "G.18"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_10": {
+  "reading": null,
+  "book": [
+   "V3.50",
+   "V3.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_11": {
+  "reading": null,
+  "book": [
+   "V3.50",
+   "V3.51",
+   "V3.70",
+   "V3.86",
+   "V3.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_11_dim": {
+  "reading": null,
+  "book": [
+   "V3.51",
+   "V3.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8": {
+  "reading": null,
+  "book": [
+   "V3.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_tangentGermChart_solutionSet": {
+  "reading": null,
+  "book": [
+   "V3.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_6_8_two": {
+  "reading": null,
+  "book": [
+   "V3.69",
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

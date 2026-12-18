@@ -1,0 +1,87 @@
+{
+ "Polyfold.Ex935.classOrient": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Ex935.classOrient_injective": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Ex935.eq_classOrient": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Ex935.exists_transport": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.Ex935.isOrientation_classOrient": {
+  "reading": null,
+  "book": [
+   "V9.33"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_classification": {
+  "reading": null,
+  "book": [
+   "V9.33",
+   "G.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_infinite": {
+  "reading": null,
+  "book": [
+   "V9.33",
+   "G.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_integral": {
+  "reading": null,
+  "book": [
+   "V9.33",
+   "G.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.example_9_3_5_integral_ncard": {
+  "reading": null,
+  "book": [
+   "V9.33",
+   "G.101"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

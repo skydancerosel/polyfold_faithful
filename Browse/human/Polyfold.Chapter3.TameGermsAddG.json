@@ -1,0 +1,33 @@
+{
+ "Polyfold.StrongBundle.IsGoodPositionGerm.toTame": {
+  "reading": null,
+  "book": [
+   "V3.81",
+   "V3.82",
+   "V3.85",
+   "V3.94",
+   "V3.107"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.StrongBundle.IsScFredholmGermTame.sectionAdd": {
+  "reading": null,
+  "book": [
+   "V3.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.theorem_3_1_18_tame": {
+  "reading": null,
+  "book": [
+   "V3.105"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

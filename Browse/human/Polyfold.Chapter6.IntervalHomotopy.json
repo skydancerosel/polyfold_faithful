@@ -1,0 +1,33 @@
+{
+ "Polyfold.exists_isScHomotopyI": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "V6.48",
+   "V6.57",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.isScSmoothOn_chartSegment": {
+  "reading": null,
+  "book": [
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_6_6_3_interval": {
+  "reading": null,
+  "book": [
+   "V6.32",
+   "G.65"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

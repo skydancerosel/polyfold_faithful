@@ -1,0 +1,209 @@
+{
+ "Polyfold.EpGroupoid.LocalBranchingStructure.IsTopBadPoint": {
+  "reading": null,
+  "book": [
+   "V9.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.IsTopGoodPoint": {
+  "reading": null,
+  "book": [
+   "V9.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPart_topDim_eq_of_isTopGoodPoint": {
+  "reading": null,
+  "book": [
+   "V9.60"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.dimPartsAgreeNear_of_topMultiplicity": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.isTopBadPoint_iff": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_6_1": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_6_2": {
+  "reading": null,
+  "book": [
+   "V9.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.lemma_9_6_4": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.mem_topUnion_iff_of_mem": {
+  "reading": null,
+  "book": [
+   "V9.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.topDim": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.LocalBranchingStructure.topUnion": {
+  "reading": null,
+  "book": [
+   "V9.59"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.localTopDim": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.localTopDim_eq": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.localTopDim_eq_bot": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.EpGroupoid.proposition_9_1_12_of_topMultiplicity": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasDimAt.le_of_inter_subset": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.TopMultiplicity": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_mem_forall_notMem": {
+  "reading": null,
+  "book": [
+   "V9.58"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.topMultiplicity_zero": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.exists_mixed_rn_one": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_9_1_12_rn_one": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.proposition_9_1_12_rn_zero": {
+  "reading": null,
+  "book": [
+   "V9.10"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.topMultiplicity_rn_of_le": {
+  "reading": null,
+  "book": [
+   "V9.61"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

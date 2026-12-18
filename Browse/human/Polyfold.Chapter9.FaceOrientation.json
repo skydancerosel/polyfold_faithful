@@ -1,0 +1,95 @@
+{
+ "Polyfold.MPolyfold.IsBoundaryOrientedAt": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.dense_faceStratum": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.faceOrientation_eq_iff_mem_stratumOrientation": {
+  "reading": null,
+  "book": [
+   "V9.36",
+   "V9.38",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.faceOrientation_eq_iff_mem_stratumOrientation_pair": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.figure_9_1_existsUnique_faceOrientation": {
+  "reading": null,
+  "book": [
+   "V9.38",
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTameInducedStructure_of_hasCornerStructureOfDim": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.isBoundaryOrientedAt_faceOrientation": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.TangentOrientation.eq_of_eqOn_dense": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.consFaceBasis": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.orientation_consFaceBasis_eq_iff": {
+  "reading": null,
+  "book": [
+   "G.103"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

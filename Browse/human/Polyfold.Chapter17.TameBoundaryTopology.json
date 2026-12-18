@@ -1,0 +1,246 @@
+{
+ "Polyfold.GCT.PolyfoldConstruction.BOrbit": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.lemma_17_4_20": {
+  "reading": null,
+  "book": [
+   "V17.85",
+   "G.214"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.metrizableSpace_bdrySigma_preimage": {
+  "reading": null,
+  "book": [
+   "V17.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.metrizableSpace_faceOrbitSpace": {
+  "reading": null,
+  "book": [
+   "V17.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.GoodNbhd.range_faceFunctor_orbitMap": {
+  "reading": null,
+  "book": [
+   "V17.85"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsBdryOpen": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsBdryOpen.exists_nhds": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.IsBdryOpenLiteral": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdrySigma": {
+  "reading": null,
+  "book": [
+   "V17.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.bdryTopology": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.continuous_bdrySigma": {
+  "reading": null,
+  "book": [
+   "V17.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.corollary_17_4_21": {
+  "reading": null,
+  "book": [
+   "V17.86"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.faceImageOn": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isClosedMap_bdrySigma": {
+  "reading": null,
+  "book": [
+   "V17.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isEmpty_bdrySigma_preimage_compl": {
+  "reading": null,
+  "book": [
+   "V17.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOpen_bdry_iff": {
+  "reading": null,
+  "book": [
+   "V17.82"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.isOpen_faceImageOn": {
+  "reading": null,
+  "book": [
+   "V17.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_4_18": {
+  "reading": null,
+  "book": [
+   "V17.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_4_18_literal": {
+  "reading": null,
+  "book": [
+   "V17.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.lemma_17_4_22": {
+  "reading": null,
+  "book": [
+   "V17.87"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.metrizableSpace_bdryOrbit": {
+  "reading": null,
+  "book": [
+   "V17.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.not_isBdryOpenLiteral_empty": {
+  "reading": null,
+  "book": [
+   "V17.83"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_4_23": {
+  "reading": null,
+  "book": [
+   "V17.88"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_4_24": {
+  "reading": null,
+  "book": [
+   "V17.89"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.proposition_17_4_25": {
+  "reading": null,
+  "book": [
+   "V17.90"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.GCT.PolyfoldConstruction.theorem_17_4_19": {
+  "reading": null,
+  "book": [
+   "V17.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.metrizableSpace_of_isOpen_cover": {
+  "reading": null,
+  "book": [
+   "V17.84"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}

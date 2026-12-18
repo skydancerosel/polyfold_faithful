@@ -1,0 +1,93 @@
+{
+ "Polyfold.EpGroupoid.LocalBranchingStructure.exists_submodule_of_mem_support": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.HasGraphChartsAt": {
+  "reading": null,
+  "book": [
+   "V9.22",
+   "G.97"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.IsGraphChartAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartTangent": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartTangent_chart_change": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.chartTangent_eq": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_linearEquiv_chartTangent": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.exists_submodule_chartTangent": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.finrank_chartTangent": {
+  "reading": null,
+  "book": [
+   "V9.12"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ },
+ "Polyfold.MPolyfold.hasTangentSlicesAt_of_hasGraphChartsAt": {
+  "reading": null,
+  "book": [
+   "V9.22"
+  ],
+  "faithfulness": null,
+  "status": "unread",
+  "notes": ""
+ }
+}
