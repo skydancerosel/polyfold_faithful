@@ -1479,6 +1479,8 @@ import GWMemoir.NTBundleG2Mob
 import GWMemoir.NTBundleG2Neck
 import GWMemoir.NTBundleG3
 import GWMemoir.NTBundleG3Tree
+import GWMemoir.NTBundleG4Reg
+import GWMemoir.NTBundleG4
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
