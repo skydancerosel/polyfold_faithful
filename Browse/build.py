@@ -437,16 +437,22 @@ def main():
     by_ch = collections.defaultdict(list)
     for it in items:
         by_ch[it['chapter']].append(it)
+    # faithfulness: a value set by hand in human/_items.json wins; otherwise it follows the verdict
+    fmap = cfg.get('faithfulnessFromVerdict') or {}
+    for it in items:
+        hv = (item_h.get(it['id']) or {}).get('faithfulness')
+        it['faith'], it['faithBy'] = (hv, 'hand') if hv else (fmap.get(it['verdict']), 'verdict' if fmap.get(it['verdict']) else None)
     item_rows = []
     for it in sorted(items, key=lambda it: it['key']):
         h = item_h.get(it['id'], {})
         item_rows.append([it['id'], it['chapter'], it['label'], it['title'], it['verdict'],
-                          h.get('status') or 'unread', h.get('faithfulness'),
+                          h.get('status') or 'unread', it['faith'],
                           [x for x in it['decls'] if x]])
     for ch, its in by_ch.items():
         json.dump({it['id']: {'id': it['id'], 'title': it['title'], 'verdict': it['verdict'], 'label': it['label'],
                               'book': it['book'], 'bookNote': it['bookNote'], 'reading': it['reading'],
                               'chips': it['chips'], 'diff': it['diff'], 'decls': it['decls'], 'refs': it['refs'],
+                              'faith': it['faith'], 'faithBy': it['faithBy'],
                               'h': item_h.get(it['id'])} for it in its},
                   open(os.path.join(out, 'item', f'ch{ch:02d}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 

@@ -28,7 +28,7 @@
 |---|---|---|
 | `index.json` | at start | `meta` (library, commit, Lean and Mathlib versions, date, counts), `modules`, `decls` (one row per declaration: `[name, kind, module, in-degree, flags, user name?]`; flags: 1 numbered statement, 2 root, 4 non-standard axiom, 8 has a reading), `items` (one row per V/G item in book order: `[id, chapter, label, title, verdict, status, faithfulness, declarations]`), `roots`, `tiers` |
 | `mod/<Module>.json` | when the module is opened | the file's text at the commit (`src`), a name table `nt`, and per declaration: range `r` = `[start, end, name line, name start column, name end column]`, `pf`/`pe` (line and UTF-16 column where the proof starts, for theorems and instances), `doc`, `ty`, `sd`/`pd`/`ub`/`up` (indices into `nt`: statement dependencies, body or proof dependencies, used by statements, used by proofs only), `nsi` (Mathlib instances left out), `ax` (absent when exactly the three standard axioms), `deg`, `items`, `h` (the human entry) |
-| `item/chNN.json` | when a card or view needs it | the comparison items of a chapter: book passage, reading, verdict, differences, declarations, and the item's human entry |
+| `item/chNN.json` | when a card or view needs it | the comparison items of a chapter: book passage, reading, verdict, differences, declarations, faithfulness with its source (`hand` or `verdict`), and the item's human entry |
 | `cone/<k>.json` | on the leaves page of root `k` | the library declarations the root's statement depends on, by module, and the Mathlib names at the boundary |
 | `search.json` | on first focus of the search box | the words of each item's label, title, reading and book passage, and of each declaration reading |
 

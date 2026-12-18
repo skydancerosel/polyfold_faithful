@@ -7,5 +7,11 @@
  "repo": "https://github.com/skydancerosel/polyfold_faithful",
  "comparison": "Exposition/Comparison.json",
  "roots": "Exposition/checklist/mains.json",
- "standardAxioms": ["propext", "Classical.choice", "Quot.sound"]
+ "standardAxioms": ["propext", "Classical.choice", "Quot.sound"],
+ "faithfulnessFromVerdict": {
+  "same": "literal",
+  "restated": "adapted", "explicit": "adapted", "stronger": "adapted", "narrower": "adapted",
+  "extra": "not a translation", "nothing": "not a translation",
+  "gap": "not a translation", "closed": "not a translation"
+ }
 }

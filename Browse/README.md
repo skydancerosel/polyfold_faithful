@@ -66,7 +66,8 @@ Every card has a "copy link" button; the back and forward buttons follow the has
 
 - `reading`: the plain-language statement of this declaration; Markdown with `$…$` for LaTeX.
 - `book`: the numbered statements (comparison items) it belongs to.
-- `faithfulness`: `literal`, `adapted` or `not a translation` (see `QUESTIONS.md`), or `null`.
+- `faithfulness`: `literal`, `adapted` or `not a translation`, or `null`. Left `null`, it follows
+  the verdict of the item it belongs to (below); a value set here wins.
 - `status`: `unread`, `AI-drafted`, or `checked by YX (YYYY-MM-DD)`.
 - `notes`: free text.
 
@@ -74,6 +75,18 @@ Every card has a "copy link" button; the back and forward buttons follow the has
 (V-items) and each place not translated literally (G-items). The item's reading, book passage,
 verdict and list of differences are **not** copied here: the site reads them from
 `Exposition/Comparison.json` at build time, so there is one source for them.
+
+**Faithfulness from the verdict.** Unless an entry sets `faithfulness` by hand, the build takes it
+from the comparison's verdict, using the map `faithfulnessFromVerdict` in `config.json`:
+
+| verdict | faithfulness |
+|---|---|
+| same | literal |
+| restated, explicit, stronger, narrower | adapted |
+| extra, nothing, and every G-item (gap, closed) | not a translation |
+
+The site marks such a value "(by verdict)", so it is never mistaken for one set by hand. The
+human files keep `null` there; the map is applied at build time.
 
 The build creates missing entries and never changes an existing one. Seeding gave every comparison
 item the status `AI-drafted` (its readings were drafted with a model and nothing has been signed

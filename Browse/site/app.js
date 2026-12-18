@@ -261,10 +261,11 @@
 
     // badges
     const verdicts = [...new Set(items.filter(Boolean).map(it => it.verdict))];
-    const faith = h.faithfulness || items.map(it => it && it.h && it.h.faithfulness).find(Boolean);
+    const fIt = items.find(it => it && it.faith);
+    const faith = h.faithfulness || (fIt && fIt.faith), faithBy = h.faithfulness ? 'hand' : (fIt && fIt.faithBy);
     html += `<div class="badges">${axiomBadge(d.ax)}` +
       verdicts.map(v => `<span class="badge v" data-v="${esc(v)}" title="verdict of the comparison">${esc(VERDICT_TEXT[v] || v)}</span>`).join('') +
-      (items.length || h.faithfulness ? `<span class="badge" title="faithfulness">${esc(faith ? faith : 'faithfulness: not classified')}</span>` : '') +
+      (items.length || h.faithfulness ? faithBadge(faith, faithBy) : '') +
       (h.status || items.length ? statusBadge(h.status || (items[0] && items[0].h && items[0].h.status)) : '') +
       (rowDeg(i) ? `<span class="badge" title="used by this many library declarations">in-degree ${rowDeg(i)}</span>` : '') + `</div>`;
     html += `<div class="tools"><button data-copy>copy link</button><a href="${ghHref(mod.file, a, b)}" target="_blank" rel="noopener">GitHub @ ${esc(META.commit.slice(0, 7))} ↗</a>` +
@@ -292,7 +293,7 @@
       const ih = it.h || {};
       const open = !itemHint || itemHint === it.id;
       html += `<div class="box reading" id="item-${esc(it.id)}"><h2>${it.id.startsWith('G') ? 'Not a literal translation' : 'Numbered statement'} · reading ${statusBadge(ih.status)}</h2><div class="in">
-        <div class="itemhead"><a class="vid" href="#v=item&i=${enc(it.id)}">${esc(it.id)}</a><span class="lbl">${inline(it.label)}</span><span class="badge v" data-v="${esc(it.verdict)}">${esc(VERDICT_TEXT[it.verdict] || it.verdict)}</span></div>
+        <div class="itemhead"><a class="vid" href="#v=item&i=${enc(it.id)}">${esc(it.id)}</a><span class="lbl">${inline(it.label)}</span><span class="badge v" data-v="${esc(it.verdict)}">${esc(VERDICT_TEXT[it.verdict] || it.verdict)}</span>${faithBadge(it.faith, it.faithBy)}</div>
         <div class="prose"><b>${inline(it.title)}</b></div>
         <div class="prose">${md(it.reading)}</div>
         ${it.chips && it.chips.length ? `<div class="chips">${it.chips.map(c => `<span class="chip">${inline(c)}</span>`).join('')}</div>` : ''}
@@ -423,12 +424,18 @@
     $('#view').innerHTML = h;
   }
 
+  function faithBadge(f, by) {
+    if (!f) return '<span class="badge" title="faithfulness">faithfulness: not classified</span>';
+    const t = by === 'verdict' ? 'faithfulness, following the comparison\'s verdict; not set by hand' : 'faithfulness, set by hand';
+    return `<span class="badge" title="${esc(t)}">${esc(f)}${by === 'verdict' ? ' (by verdict)' : ''}</span>`;
+  }
+
   async function viewItem(p) {
     const it = await loadItem(p.i);
     if (!it) { $('#view').innerHTML = '<div class="empty">No such item.</div>'; return; }
     const ih = it.h || {};
     document.title = it.id + ' · ' + META.library;
-    $('#view').innerHTML = `<div class="itemhead"><span class="vid">${esc(it.id)}</span><span class="lbl">${inline(it.label)}</span><span class="badge v" data-v="${esc(it.verdict)}">${esc(VERDICT_TEXT[it.verdict] || it.verdict)}</span>${statusBadge(ih.status)}</div>
+    $('#view').innerHTML = `<div class="itemhead"><span class="vid">${esc(it.id)}</span><span class="lbl">${inline(it.label)}</span><span class="badge v" data-v="${esc(it.verdict)}">${esc(VERDICT_TEXT[it.verdict] || it.verdict)}</span>${faithBadge(it.faith, it.faithBy)}${statusBadge(ih.status)}</div>
       <h1>${inline(it.title)}</h1>
       <div class="box book"><h2>The book</h2><div class="in prose">${md(it.book)}</div></div>
       <div class="box reading"><h2>${it.id.startsWith('G') ? 'How it is formalized' : 'Reading of the Lean statement'} ${statusBadge(ih.status)}</h2><div class="in prose">${md(it.reading)}</div></div>
