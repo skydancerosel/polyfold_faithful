@@ -1419,6 +1419,10 @@ import GWMemoir.P1NSmInv3
 import GWMemoir.P1NSmInv4
 import GWMemoir.P1NSmInv5
 import GWMemoir.P1NSmInv6
+import GWMemoir.P1NSmInv7
+import GWMemoir.P1NSmInv8
+import GWMemoir.P1NSmInv9
+import GWMemoir.P1NSmInv10
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
