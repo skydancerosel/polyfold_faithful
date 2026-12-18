@@ -41,7 +41,7 @@ With `P1g2CRepOn D i S` (every point of `S` off `V_i` is represented at some smo
 ## Witnesses
 
 `p1g2_cChartsOff_sm` (every point of `Ψ_sm` lies in `V_sm`), `p1g2_cNonRepPart_self`,
-`p1g2_cRepOn_empty`; `p1gc_rep_id` (`GWMemoir.P1GlGl4`) for the representation.
+`p1g2_cRepOn_empty`; `p1ggc_rep_id` (`GWMemoir.P1GlGl4`) for the representation.
 -/
 
 set_option maxSynthPendingDepth 3
@@ -63,13 +63,13 @@ variable {nN nT nC : ℕ} (D : P1GData2 nN nT nC)
 
 /-- **The point `q` of `Ψ_i` is represented at some smooth centre.** -/
 def P1g2CRep (i : P1GIdx nN nT nC) (q : (p1g2Psi D i).O) : Prop :=
-  ∃ (C : P1ggCentre) (R : ℝ) (z : p1gcO C.W R), p1gcRep C R ((p1g2Psi D i).obj q).1 z
+  ∃ (C : P1ggCentre) (R : ℝ) (z : p1ggcO C.W R), p1ggcRep C R ((p1g2Psi D i).obj q).1 z
 
 /-- **The per-chart condition**: at every point `q ∉ V_i` and every centre at which `q` is
 represented, `Ψ_i` has a local chart at `q` into the model at that centre. -/
 def P1g2CChartsOff (i : P1GIdx nN nT nC) : Prop :=
-  ∀ q, q ∉ p1g2V D i → ∀ (C : P1ggCentre) (R : ℝ) (z : p1gcO C.W R),
-    p1gcRep C R ((p1g2Psi D i).obj q).1 z → P1gcChartAt C (p1g2Psi D i) q
+  ∀ q, q ∉ p1g2V D i → ∀ (C : P1ggCentre) (R : ℝ) (z : p1ggcO C.W R),
+    p1ggcRep C R ((p1g2Psi D i).obj q).1 z → P1gcChartAt C (p1g2Psi D i) q
 
 /-- **The part of a field at the points represented at no centre.** -/
 def P1g2CNonRepPart (i i' : P1GIdx nN nT nC) : Prop :=
@@ -78,11 +78,11 @@ def P1g2CNonRepPart (i i' : P1GIdx nN nT nC) : Prop :=
 
 /-- **The partner of a point represented at `C` is represented at `C`.** -/
 theorem p1g2_tau_crep {i i' : P1GIdx nN nT nC} {q : (p1g2Psi D i).O}
-    (hq : q ∈ p1nstV (p1g2Psi D i) (p1g2Psi D i')) {C : P1ggCentre} {R : ℝ} {z : p1gcO C.W R}
-    (h : p1gcRep C R ((p1g2Psi D i).obj q).1 z) :
-    p1gcRep C R ((p1g2Psi D i').obj (p1nstTau (p1g2Psi D i) (p1g2Psi D i') q)).1 z := by
+    (hq : q ∈ p1nstV (p1g2Psi D i) (p1g2Psi D i')) {C : P1ggCentre} {R : ℝ} {z : p1ggcO C.W R}
+    (h : p1ggcRep C R ((p1g2Psi D i).obj q).1 z) :
+    p1ggcRep C R ((p1g2Psi D i').obj (p1nstTau (p1g2Psi D i) (p1g2Psi D i') q)).1 z := by
   obtain ⟨f⟩ := p1nstTau_iso hq
-  exact p1gc_rep_of_iso f.symm h
+  exact p1ggc_rep_of_iso f.symm h
 
 /-! ## 2. The reduction -/
 
@@ -92,7 +92,7 @@ theorem p1g2_locAt_of_crep {i i' : P1GIdx nN nT nC} (H : P1g2CChartsOff D i)
     (hq : q ∈ p1nstV (p1g2Psi D i) (p1g2Psi D i')) (hV : q ∉ p1g2V D i) (hr : P1g2CRep D i q) :
     P1g2LocAt D i i' q := by
   obtain ⟨C, R, z, hz⟩ := hr
-  exact p1gc_locAt_of_charts hq (H q hV C R z hz)
+  exact p1ggc_locAt_of_charts hq (H q hV C R z hz)
     (H' _ (p1g2_tau_not_V D hq hV) C R z (p1g2_tau_crep D hq hz))
 
 /-- **`P1gScLocOff Ψ_i Ψ_{i'} V_i` from the per-chart conditions and the part represented at no
