@@ -1519,6 +1519,10 @@ import GWMemoir.P1NN35
 import GWMemoir.P1NN36
 import GWMemoir.P1NN37
 import GWMemoir.P1NN38
+import GWMemoir.P1NN39
+import GWMemoir.P1NN40
+import GWMemoir.P1NN41
+import GWMemoir.P1NN42
 import GWMemoir.P1CptNeck
 import GWMemoir.P1CptNeckCont
 import GWMemoir.P1CptFam
