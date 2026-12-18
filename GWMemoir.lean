@@ -1400,6 +1400,11 @@ import GWMemoir.NTBundle
 import GWMemoir.NTBundleP1
 import GWMemoir.P1BunSm
 import GWMemoir.P1BunN
+import GWMemoir.P1CrSepCr
+import GWMemoir.P1CrSepLoc
+import GWMemoir.P1CrSepCC
+import GWMemoir.P1CrSepN
+import GWMemoir.P1CrSepNN
 
 /-! HWZ, *Applications of Polyfold Theory I: The Polyfolds of Gromov–Witten Theory* (Memoirs AMS
 248, no. 1179, 2017), built on the formalization of *Polyfold and Fredholm Theory* (2021) in
