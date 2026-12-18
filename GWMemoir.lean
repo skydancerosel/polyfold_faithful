@@ -1573,6 +1573,11 @@ import GWMemoir.P1Off2Glob
 import GWMemoir.P1Glob2CovN
 import GWMemoir.P1Glob2CovC
 import GWMemoir.P1Glob2Cov
+import GWMemoir.P1GlGl1
+import GWMemoir.P1GlGl2
+import GWMemoir.P1GlGl3
+import GWMemoir.P1GlGl4
+import GWMemoir.P1GlGl5
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
