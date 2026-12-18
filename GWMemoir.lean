@@ -1562,6 +1562,9 @@ import GWMemoir.P1Glob2Trans
 import GWMemoir.P1Glob2T3
 import GWMemoir.P1Glob2Final
 import GWMemoir.P1Glob2Cover
+import GWMemoir.P1Off2Dom
+import GWMemoir.P1Off2TT
+import GWMemoir.P1Off2Glob
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
