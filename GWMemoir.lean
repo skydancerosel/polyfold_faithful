@@ -1521,6 +1521,10 @@ import GWMemoir.P1OrSm3Chart
 import GWMemoir.P1OrSm3Cont
 import GWMemoir.P1OrSm4Gen
 import GWMemoir.P1OrSm4
+import GWMemoir.P1OrNGen
+import GWMemoir.P1OrNCon
+import GWMemoir.P1OrNChart
+import GWMemoir.P1OrNKer
 import GWMemoir.NTBundle
 import GWMemoir.NTBundleP1
 import GWMemoir.P1BunSm
