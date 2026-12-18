@@ -1394,6 +1394,9 @@ import GWMemoir.P1NSmTo2
 import GWMemoir.P1NSmTo3
 import GWMemoir.P1CptNeck
 import GWMemoir.P1CptNeckCont
+import GWMemoir.P1CptFam
+import GWMemoir.P1CptInv
+import GWMemoir.P1CptCover
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.NTBundle
