@@ -1453,6 +1453,17 @@ import GWMemoir.P1TSmTo9
 import GWMemoir.P1TSmTo10
 import GWMemoir.P1TSmTo11
 import GWMemoir.P1TSmTo12
+import GWMemoir.P1TSmInv1
+import GWMemoir.P1TSmInv2
+import GWMemoir.P1TSmInv3
+import GWMemoir.P1TSmInv4
+import GWMemoir.P1TSmInv5
+import GWMemoir.P1TSmInv6
+import GWMemoir.P1TSmInv7
+import GWMemoir.P1TSmInv8
+import GWMemoir.P1TSmInv9
+import GWMemoir.P1TSmInv10
+import GWMemoir.P1TSmFin1
 import GWMemoir.P1CSmTo1
 import GWMemoir.P1CSmTo2
 import GWMemoir.P1CSmTo3
