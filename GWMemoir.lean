@@ -1550,6 +1550,9 @@ import GWMemoir.NTBundle
 import GWMemoir.NTBundleP1
 import GWMemoir.P1BunSm
 import GWMemoir.P1BunN
+import GWMemoir.P1BunN2Gen
+import GWMemoir.P1BunN2Taut
+import GWMemoir.P1BunN2
 import GWMemoir.P1CrSepCr
 import GWMemoir.P1CrSepLoc
 import GWMemoir.P1CrSepCC
