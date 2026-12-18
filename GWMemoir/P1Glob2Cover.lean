@@ -32,10 +32,9 @@ may meet (`P1gMeet2`), and the transition inputs `offNC` are asked for all of th
 `p1ce_N_obj_ev`, `p1cet_T_obj_ev`, `p1cec_corner` give, for every configuration, a nodal chart
 object with these marked values, at a centre depending on the configuration (`(p_k, e_m, q)` for
 `N_s`, `(e_i, e_j, q)` at `D₁₂₃` and at the corners).  A family with finitely many centres
-covers once each nodal chart at a fixed centre `c` also contains objects isomorphic to the
-centre objects at the centres `c'` near `c` (a Möbius map `g` near the identity fixing the
-stabilization point, read as a section `exp⁻¹(g ∘ u₀)` of the chart); with that, compactness of
-`(S²)³` gives the finite family.  This step is not formalized here.
+covers once each nodal chart at a fixed centre `c` reaches all marked values near those of its
+centre; with that, compactness of `(S²)³` gives the finite family.  This is done in
+`P1Glob2CovN`, `P1Glob2CovC` and `P1Glob2Cov` (`p1g2_exists_cover`).
 -/
 
 set_option maxSynthPendingDepth 3
