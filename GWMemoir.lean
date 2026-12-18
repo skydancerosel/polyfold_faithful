@@ -1407,6 +1407,12 @@ import GWMemoir.P1NSmTo5
 import GWMemoir.P1NSmTo6
 import GWMemoir.P1NSmTo7
 import GWMemoir.P1NSmTo8
+import GWMemoir.P1NSmTo9
+import GWMemoir.P1NSmTo10
+import GWMemoir.P1NSmTo11
+import GWMemoir.P1NSmTo12
+import GWMemoir.P1NSmTo13
+import GWMemoir.P1NSmTo14
 import GWMemoir.P1NSmInv1
 import GWMemoir.P1NSmInv2
 import GWMemoir.P1NSmInv3
