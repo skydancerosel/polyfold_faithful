@@ -1590,6 +1590,10 @@ import GWMemoir.P1BunN2
 import GWMemoir.P1BunN3Pt
 import GWMemoir.P1BunN3Fam
 import GWMemoir.P1BunN3
+import GWMemoir.P1BunN4Fib
+import GWMemoir.P1BunN4Fill
+import GWMemoir.P1BunN4Coord
+import GWMemoir.P1BunN4
 import GWMemoir.P1CrSepCr
 import GWMemoir.P1CrSepLoc
 import GWMemoir.P1CrSepCC
