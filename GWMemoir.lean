@@ -1509,6 +1509,10 @@ import GWMemoir.P1Inp4
 import GWMemoir.P1Inp5
 import GWMemoir.P1Mob1
 import GWMemoir.P1Mob2
+import GWMemoir.P1Mob3
+import GWMemoir.P1Mob4
+import GWMemoir.P1Mob5
+import GWMemoir.P1Mob6
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
