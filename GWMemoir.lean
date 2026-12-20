@@ -1580,6 +1580,7 @@ import GWMemoir.P1Ori12
 import GWMemoir.P1Ori13
 import GWMemoir.P1Ori14
 import GWMemoir.P1Ori15
+import GWMemoir.P1Fin4
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
