@@ -1618,6 +1618,10 @@ import GWMemoir.P1Prop7
 import GWMemoir.P1Prop8
 import GWMemoir.P1Prop9
 import GWMemoir.P1Prop10
+import GWMemoir.P1Prop11
+import GWMemoir.P1Prop11Lim
+import GWMemoir.P1Prop11Inv
+import GWMemoir.P1Prop11Fam
 import GWMemoir.P1GlGl6
 import GWMemoir.P1GlGl7
 import GWMemoir.P1GlGl8
