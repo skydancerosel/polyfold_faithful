@@ -1539,6 +1539,8 @@ import GWMemoir.P1Inp16
 import GWMemoir.P1Inp17
 import GWMemoir.P1Inp18
 import GWMemoir.P1Inp19
+import GWMemoir.P1Inp20
+import GWMemoir.P1Inp21
 import GWMemoir.P1OriC5
 import GWMemoir.P1OriC6
 import GWMemoir.P1OriC7
