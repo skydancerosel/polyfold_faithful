@@ -1498,6 +1498,9 @@ import GWMemoir.P1CSmInv14
 import GWMemoir.P1CSmInv15
 import GWMemoir.P1CSmInv16
 import GWMemoir.P1CSmInv17
+import GWMemoir.P1CSmInv18
+import GWMemoir.P1CSmInv19
+import GWMemoir.P1CSmFin1
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
