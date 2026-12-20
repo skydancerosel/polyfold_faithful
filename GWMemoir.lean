@@ -1517,6 +1517,7 @@ import GWMemoir.P1Inp6
 import GWMemoir.P1Mob7
 import GWMemoir.P1Mob8
 import GWMemoir.P1Mob9
+import GWMemoir.P1Inp7
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
