@@ -1645,6 +1645,14 @@ import GWMemoir.P1GlGl14
 import GWMemoir.P1GlGl15
 import GWMemoir.P1GlGl16
 import GWMemoir.P1GlGl17
+import GWMemoir.P1GlGl18
+import GWMemoir.P1GlGl19
+import GWMemoir.P1GlGl20
+import GWMemoir.P1GlGl21
+import GWMemoir.P1GlGl22
+import GWMemoir.P1GlGl23
+import GWMemoir.P1GlGl24
+import GWMemoir.P1GlGl25
 import GWMemoir.P1OrSign
 import GWMemoir.P1OrEv
 import GWMemoir.P1OrChartCov
