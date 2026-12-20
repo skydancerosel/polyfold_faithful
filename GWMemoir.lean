@@ -1667,6 +1667,8 @@ import GWMemoir.P1BunG5
 import GWMemoir.P1BunG6
 import GWMemoir.P1BunG7
 import GWMemoir.P1BunG8
+import GWMemoir.P1BunT1
+import GWMemoir.P1BunT2
 import GWMemoir.P1CrSepCr
 import GWMemoir.P1CrSepLoc
 import GWMemoir.P1CrSepCC
