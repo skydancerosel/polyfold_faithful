@@ -18,10 +18,9 @@ linear isomorphism, `ι` an sc-isomorphism), a family of sc-projections `Φ` on 
 family `a' ↦ Φ_{ℓ a'}` on `V'` (`p1gtFam`), and:
 
 * **`p1gt_point`**: if the base retractions are conjugated by `L`, the pointwise hypotheses
-  `P1BgPoint` for `g` at `L e'` give `P1BgPoint` for `g ∘ L₀` at `e'`;
-* **`p1gt_fillerIndex`**: on the bundle `p1bgBundle` of `GWMemoir.P1BunN2Gen`, `P1BgPoint` at a
-  smooth point together with the Fredholm index `i` of the linearization of `v ↦ g(v + e)` at `0`
-  gives `Index46FFillerIndex … i` (the filling of the re-centred chart has index `i`).
+  `P1BgPoint` for `g` at `L e'` give `P1BgPoint` for `g ∘ L₀` at `e'`.
+
+The filling index of the re-centred chart (`Index46FFillerIndex`) is not treated in this file.
 -/
 
 set_option maxSynthPendingDepth 3
