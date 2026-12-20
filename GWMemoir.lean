@@ -1547,6 +1547,10 @@ import GWMemoir.P1OriC9
 import GWMemoir.P1Fin1
 import GWMemoir.P1Fin2
 import GWMemoir.P1Fin3
+import GWMemoir.P1Ori6
+import GWMemoir.P1Ori7
+import GWMemoir.P1Ori8
+import GWMemoir.P1Ori9
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
