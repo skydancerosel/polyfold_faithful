@@ -1615,6 +1615,9 @@ import GWMemoir.P1Prop4
 import GWMemoir.P1Prop5
 import GWMemoir.P1Prop6
 import GWMemoir.P1Prop7
+import GWMemoir.P1Prop8
+import GWMemoir.P1Prop9
+import GWMemoir.P1Prop10
 import GWMemoir.P1GlGl6
 import GWMemoir.P1GlGl7
 import GWMemoir.P1GlGl8
