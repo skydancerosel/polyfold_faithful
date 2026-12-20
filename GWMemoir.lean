@@ -1700,6 +1700,9 @@ import GWMemoir.P1BunC1
 import GWMemoir.P1BunC2
 import GWMemoir.P1BunC3
 import GWMemoir.P1BunC4
+import GWMemoir.P1BunW1
+import GWMemoir.P1BunW2
+import GWMemoir.P1BunW3
 import GWMemoir.P1CrSepCr
 import GWMemoir.P1CrSepLoc
 import GWMemoir.P1CrSepCC
