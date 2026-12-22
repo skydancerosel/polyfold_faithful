@@ -312,7 +312,7 @@ theorem p1fb_exists_model
 `W → Z` over stable maps, `∂Z = ∅`, with the Cauchy–Riemann section `∂̄_J` naturally oriented, of
 index `6` and with compact solution set, such that for every control pair `(n, U)` admissible
 perturbations `λ` exist, and for all of them and all closed `2`-forms `αᵢ` of integral `1` supported
-in disjoint discs (`P1DiscData`), `∫_{S(∂̄_J, λ)} ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃ = 1`. -/
+in disjoint discs of a common radius in one chart (`P1DiscData`), `∫_{S(∂̄_J, λ)} ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃ = 1`. -/
 theorem p1fb_invariant_eq_one
     (hNC : P1faSmall fun F => ∀ s j s' j', P1g10NCZero F.D s j s' j')
     (hCC : P1faSmall fun F => ∀ s j s' j', P1g2CLt s j s' j' → P1tcCC10 F.D s j s' j')

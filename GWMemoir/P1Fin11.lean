@@ -40,7 +40,15 @@ section `∂̄_J` is naturally oriented, of index `6`, with compact solution set
 for every control pair `(n, U)` admissible perturbations `λ` exist, and for all of them and all
 smooth `2`-forms `α₁, α₂, α₃` of integral `1`, supported in disjoint closed discs of a common radius
 in the stereographic chart (`P1DiscData`), `∫_{S(∂̄_J, λ)} ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃ = 1`.  Every holomorphic stable map of arithmetic genus
-`0` with three marked points and class `[ℙ¹]` is isomorphic to an object of `Z`. -/
+`0` with three marked points and class `[ℙ¹]` is isomorphic to an object of `Z`.
+
+Readings.  `Z` consists of the stable maps in the images of finitely many charts, not of all stable
+maps of the class.  The integral of `αᵢ` is that of its coefficient in the chart, for the complex
+orientation of `S²` (`GWMemoir.P1OrSign`).  "Naturally oriented" is `P1fbModel.Oriented`: continuous,
+invariant under the morphisms, and complex at the maps `(p, 0)` of the smooth chart.  `J` is the
+standard structure, and one weight sequence is used; independence of these choices is not part of
+the statement.  `p1fb_model_value` gives the same conclusion on every model with such an
+orientation. -/
 theorem memoir_theorem_1_12_p1 :
     ∃ (M : P1fbModel) (h : M.Oriented),
       (M.Z.boundary = ∅ ∧ M.dbar.1.HasCompactSolutionSet ∧ Index_4_6 (M.orient h) 6 ∧
