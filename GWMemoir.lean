@@ -1641,6 +1641,8 @@ import GWMemoir.P1NN115
 import GWMemoir.P1NN116
 import GWMemoir.P1NN117
 import GWMemoir.P1NN118
+import GWMemoir.P1Fin6
+import GWMemoir.P1Fin7
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
