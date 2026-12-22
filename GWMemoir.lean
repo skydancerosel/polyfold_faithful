@@ -1915,6 +1915,7 @@ import GWMemoir.P1UnA5
 import GWMemoir.P1UnA6
 import GWMemoir.P1UnA7
 import GWMemoir.P1UnA8
+import GWMemoir.P1Fin10
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
