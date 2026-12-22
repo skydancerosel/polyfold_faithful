@@ -1756,6 +1756,16 @@ import GWMemoir.P1BunV7
 import GWMemoir.P1BunV8
 import GWMemoir.P1BunV9
 import GWMemoir.P1BunV10
+import GWMemoir.P1Ori24
+import GWMemoir.P1Ori25
+import GWMemoir.P1Ori26
+import GWMemoir.P1Ori27
+import GWMemoir.P1Ori28
+import GWMemoir.P1Ori29
+import GWMemoir.P1Ori30
+import GWMemoir.P1Ori31
+import GWMemoir.P1Ori32
+import GWMemoir.P1Ori33
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
