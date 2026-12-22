@@ -1916,6 +1916,12 @@ import GWMemoir.P1UnA6
 import GWMemoir.P1UnA7
 import GWMemoir.P1UnA8
 import GWMemoir.P1Fin10
+import GWMemoir.P1OrjB1
+import GWMemoir.P1OrjB2
+import GWMemoir.P1OrjB3
+import GWMemoir.P1OrjB4
+import GWMemoir.P1OrjB5
+import GWMemoir.P1OrjB6
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
