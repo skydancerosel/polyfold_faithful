@@ -310,41 +310,51 @@ end P1khInput
 
 /-! ## 6. The theorem -/
 
-/-- **HWZ, Memoirs AMS 1179, Theorem 1.12, for `Z̄_{0,3}(ℙ¹, [ℙ¹])` on the space of all stable maps:
-`Ψ(α₁, α₂, α₃) = ∫α₁ · ∫α₂ · ∫α₃`.**
+/-- **HWZ, Memoirs AMS 1179, Theorem 1.12, the case `g = 0`, `m = 3`, `Q = S²`, `A = [ℙ¹]`,
+evaluated on `2`-forms, on the space of all stable maps:
+`∫ ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃ = ∫α₁ · ∫α₂ · ∫α₃`.**
 
 *The space.*  `Z` is the space of the isomorphism classes of all stable maps `(S, j, M, D, u)` of
-arithmetic genus `0` with three marked points, of class `(3, δ₀)`, in the class `[ℙ¹]`.  Its charts
-are the family `p1hiFam`: the charts at all smooth maps `u`, with all radii, and the charts with
-gluing parameters at the maps with a ghost bubble at a marked point (`N`), at the triple point (`T`)
-and at the maps on a chain of three spheres (`C`), at all centres.  By `P1khSpace` the space on which
-the polyfold structure is built, for a locally finite shrinking `T` of the family, is `Z`.
+arithmetic genus `0` with three marked points, of class `(3, δ₀)`, in the class `[ℙ¹]`, read through
+the area (`P1soClass`).  Its charts are the family `p1hiFam`: the charts at all smooth maps `u`, with
+all radii, and the charts with gluing parameters at the maps with a component of area `0` (on which
+the map need not be constant) at a marked point (`N`), at the triple point (`T`), and at the maps on
+a chain of three spheres (`C`), at all centres.  By `P1khSpace` the space on which the polyfold
+structure is built, for a locally finite shrinking `T` of the family, is `Z`.
 
 *The bundle.*  `W → Z` is the strong bundle `p1hmZW`.  By `P1khMemoir` and `P1khWhole` its points are
-the classes `[β, ξ]` of a stable map `β` in `Z` and a `(0,1)`-form `ξ` of class `(2, δ₀)` along `β`;
-the fibres are linearly the spaces of these forms, the isomorphisms of stable maps act by the
-pull-back of forms, and the section `p1hmZDbar` is `[β] ↦ [β, ∂̄_J β]`.
+the classes `[β, ξ]` of a stable map `β` in `Z` and a `(0,1)`-form `ξ` for `jStd` along `β`, which is
+`H²_loc` and continuous off the nodal points, of class `(2, δ₀)` at them, with the value `0` there by
+convention; the fibres are linearly the spaces of these forms, the isomorphisms of stable maps act by
+the pull-back of forms, and the section `p1hmZDbar` is `[β] ↦ [β, ∂̄ β]` for `jStd`.  The topology and
+the levels of the fibres are not compared here.
 
-*The orientation.*  There is exactly one orientation `o` of `∂̄_J`, continuous and invariant under the
-morphisms, which at every map with domain `S²` is the complex orientation (`P1hpZNat`).
+*The orientation.*  There is exactly one continuous orientation `o` of `∂̄` over the sc-smooth points
+of `Z` which is the complex orientation at every sc-smooth point with domain `S²` (`P1hpZNat`); it is
+invariant under the morphisms (`p1hpZ_inv`).
 
 *The invariant.*  By `P1hqStd`: `∂Z = ∅`, the solution set is compact, the index is `6`, control pairs
 exist, for every control pair there are admissible perturbations with the orientation of `o`, and for
 all of them the integral of `ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃` over the perturbed solution set is the
-product of the `∫_{S²} α_i`, for all smooth `2`-forms `α_i`.  By `P1hqJ` the same holds for every smooth
-almost complex structure `J` on `S²` compatible with `ω`.
+product of the `∫_{S²} α_i`, for all smooth `2`-forms `α_i`; every solution is isomorphic to an object
+of `Z`.  By `P1hqJ` the same conclusions hold for a smooth `J` compatible with `ω` when the objects are
+read as `ψ ∘ u` with `ψ : (S², jStd) → (S², J)` biholomorphic; the section on `Z` and `W` is the same,
+and it is zero at `u` exactly when `ψ ∘ u` is `J`-holomorphic.
 
-*The choices.*  They are the charts `B` around the ghost bubbles, the bounds `Q` of the radii, and the
-shrinking `T`.  For every choice the theorem holds with the same value (`p1kh_value_indep`), the
-points of `W` with their fibres and the section are the same (`p1kh_bundle_indep`); the topology of `Z`
-and its sc-smooth structure do not depend on `Q` (`p1kcTop_eq`, `p1kc_id_chart`) and `T`.  Not
-stated here: that the sc-smooth structure of `Z` is the same for two choices of `B`, and that the
-bijections `p1kh_bundle_indep` are isomorphisms of strong polyfold bundles.
+*The choices.*  They are the tree charts `B`, the bounds `Q` of the radii, and the shrinking `T`.  For
+every `B` and `Q` with `P1khInput B Q` the theorem holds with the same value (`p1kh_value_indep`), and
+the points of `W` with their fibres and the section are the same (`p1kh_bundle_indep`).  The topology
+does not depend on `Q` (`p1kcTop_eq`) or `T` (`P1khSpace`); the charts for two `Q` are related by
+sc-diffeomorphisms (`p1kc_id_chart`); for two `T` the charts are restrictions of the same family.
+`P1khInput` passes to stronger bounds (`P1khInput.mono`); it is proved for `B = p1hiBase0` and
+`Q = p1kdAll` in `p1kr_input` (`GWMemoir.P1Kr1`).
 
-*The centres.*  In the memoir's Definition 3.9 the maps near `u` are `exp_u η`.  This is so for the
-charts at smooth maps.  In the charts of the types `N`, `T`, `C` a map of the class with a nodal
-domain is written `A ∘ u₀` on each component, with `A ∈ PSL(2, ℂ)` and `u₀` a fixed map, and the maps
-near it are `A ∘ exp_{u₀} η`, so that the vector fields are along `u₀`.
+*The centres.*  In the memoir's Definition 3.9 the maps near `u` are `exp_u η`.  At smooth maps the
+charts have this form with the local addition `(q, v) ↦ (q + v)/|q + v|` in place of the exponential
+map.  In the charts of the types `N`, `T`, `C` a map of the class with a nodal domain is written
+`A ∘ u₀` on each component, with `u₀` a fixed map and `A` a family in `PSL(2, ℂ)` depending on the
+point of the domain, constant near the nodes, and the maps near it are `A ∘ ex_{u₀} η` with the local
+addition `p1NLoc`.
 
 The hypothesis `P1khInput B Q` consists of comparisons of bundle charts only. -/
 theorem p1kh_theorem_1_12 {B : P1hiBase} {Q : P1hiExt B} (I : P1khInput B Q) :

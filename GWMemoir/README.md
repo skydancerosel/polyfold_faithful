@@ -37,35 +37,46 @@ every control pair admissible perturbations λ exist, and for all of them
 of genus 0 and class [ℙ¹] with three marked points is isomorphic to an object of Z; for this the
 uniformization theorem in genus 0 is proved (`p1ua_unif`).
 
-The general form is `p1na_theorem_1_12` (`P1Na3.lean`; `memoir_theorem_1_12_p1_general` in
-`P1Fin12.lean` is the statement for one model and a chosen orientation). For every strictly increasing
-sequence of weights 0 < δ₀ < δ₁ < … < 2π there are families of charts of small size whose bundle
-transitions are the pull-back of forms, and for each of them:
+On the space of all stable maps the theorem is `p1kr_theorem_1_12_weights` (`P1Kr1.lean`). For every
+strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π, with no hypotheses:
 
-* for all smooth 2-forms αᵢ on S² the invariant is ∫α₁ · ∫α₂ · ∫α₃; it depends on the cohomology
-  classes only, is linear in each αᵢ and symmetric (`P1Frm7.lean`);
-* it is so for the standard structure and for every smooth J on S² compatible with ω; for J the space,
-  the bundle and the orientation are those for the standard structure read through a biholomorphic
-  map ψ : (S², jStd) → (S², J);
-* the points and the linear fibres of W are those of the bundle of the (0,1)-forms of class (2, δ₀),
-  with the pull-back of forms as transitions and the section [α] ↦ [α, ∂̄_J α];
-* all objects of Z have genus 0 and class [ℙ¹];
-* there is exactly one orientation of ∂̄_J which is complex at every smooth glued map, and the invariant
-  is the one for this orientation;
-* any two such families have a common space, bundle, section, evaluation map and orientation, which
-  contain those of the two families as open parts, and the common part contains all solutions
-  (`P1Zb26.lean`).
+* Z is the space of the isomorphism classes of all stable maps of class (3, δ₀), genus 0, with three
+  marked points and class [ℙ¹], among them all maps with nodes and the maps which are not constant on a
+  component of area 0. It is metrizable, second countable and paracompact, and has a polyfold structure
+  (`p1kh_Z_weights`); the topology and the sc-smooth charts do not depend on the tree charts and the
+  radii used in the construction (`p1kkTop_eq`, `p1kk_id_chart`);
+* W → Z is a strong polyfold bundle whose points are the classes [α, ξ] of a stable map α and a
+  (0,1)-form ξ of class (2, δ₀) along it, with the pull-back of forms as transitions and the section
+  [α] ↦ [α, ∂̄α]; the section vanishes exactly at the holomorphic maps (`p1kf_zero_iff`);
+* there is exactly one continuous orientation of ∂̄ which is complex at every sc-smooth map with domain S²;
+* ∂Z = ∅, the solution set is compact, the index is 6, admissible perturbations exist for every control
+  pair, and for all of them and all smooth 2-forms αᵢ on S² the integral of ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃
+  over the perturbed solution set is ∫α₁ · ∫α₂ · ∫α₃;
+* for a smooth J on S² compatible with ω the same is proved for the maps ψ ∘ u, with
+  ψ : (S², jStd) → (S², J) biholomorphic, on the same Z and W.
 
-It is narrower than the memoir's theorem in the following points:
+This is the case g = 0, m = 3, Q = S², A = [ℙ¹] of the memoir's theorem, evaluated on 2-forms. It is
+narrower than the memoir's text for this case in the following points:
 
-* Z consists of the stable maps in the images of finitely many charts around the solutions, not of all
-  stable maps of the class. It is open among all of these for the topology defined by the charts, in
-  which classes on no chart are isolated points; this is not the natural topology of the memoir there;
-* W is compared with the bundle of the (0,1)-forms as a set with real linear fibres, not in its
-  topology or sc-structure;
-* for J ≠ jStd no charts are built from J, and it is not stated that the transported orientation is the
-  complex one for J;
-* ω is one fixed area form of S².
+* the multilinear map Ψ on cohomology and the map to M̄₀,₃, which is a point, are not part of the
+  statement; the value depends on the cohomology classes only (`P1Frm7.lean`);
+* the class [ℙ¹] is read through the ω-area; ω is one fixed area form of S²;
+* that level m of Z consists of the maps of class (m + 3, δ_m), and the corresponding statement for W, are
+  part of the construction of the charts and not of the statement; the fibres of W are compared with the
+  spaces of forms as vector spaces. The forms have the value 0 at the nodes by convention, and continuity
+  there is not asked for;
+* for J ≠ jStd no charts are built from J, the bundle of the (0,1)-forms for J does not occur, and it is
+  not stated that the transported orientation is the complex one for J;
+* the charts use local additions of S² in place of the exponential map: (u + η)/|u + η| at smooth maps,
+  and at the maps with nodes A ∘ ex_{u₀} η, with a fixed map u₀ and a family A in PSL(2, ℂ) depending on
+  the point of the domain, in place of the exp_u η of Definition 3.9;
+* W is constructed from one choice of tree charts.
+
+Two earlier forms, on spaces around the solutions built from finitely many charts, are
+`memoir_theorem_1_12_p1` (`P1Fin11.lean`, with the value 1) and `p1na_theorem_1_12` (`P1Na3.lean`): any two
+such families of charts have a common space, bundle, section, evaluation map and orientation, which
+contain those of the two families as open parts, and the common part contains all solutions
+(`P1Zb26.lean`).
 
 ## Contents
 
@@ -739,7 +750,7 @@ It is narrower than the memoir's theorem in the following points:
 | `P1Kh1.lean` – `P1Kh6.lean` | Thm 1.12 | The form of Theorem 1.12 on the full space `Z`. `p1kh_memoir`, `p1kh_whole`: the points of `W` are the classes of pairs of a stable map and a `(0,1)`-form of class `(2, δ₀)` along it, the morphisms act by pull-back, and the section is `∂̄_J`; **`p1kh_Z_weights`**: the space `Z` with its polyfold structure for every sequence of weights `0 < δ₀ < δ₁ < … < 2π`; `p1kh_theorem_1_12`, `p1kh_theorem_1_12_weights`: the theorem, given the comparisons of bundle charts collected in `P1khInput`; `p1kh_value_indep`, `p1kh_bundle_indep`: the value and the points, fibres and section of `W` do not depend on the choices of charts. |
 | `P1Kd1.lean` – `P1Kd18.lean` | Thms 1.10, 3.13 | Local comparison of the strong bundles over the families on a chain of three spheres (`P1Hz*`) by the pull-back of `(0,1)`-forms along the unique isomorphism: `p1kd_Csm`: with the smooth charts, `p1kd_CN`, `p1kd_CT`: with the families of the other two nodal types, `p1kd_CC`: with each other; **`p1kd18_loc_all`**: the bundle charts of the family `p1hiFam` are comparable at all pairs of isomorphic objects; `p1kd_all`: the strong bundle `W → Z` with its section and orientation. |
 | `P1Kg1.lean` – `P1Kg6.lean` | Thm 1.12 | **`p1kg_cmp`**: at the solutions the bundle charts of the full space `Z` are comparable to those of the small finite families of `P1Fin*`: the chart with a constant twist is a part of the small chart with the same centre (`p1kg_N`, `p1kg_T`, `p1kg_C`). |
-| `P1Kr1.lean` | Thm 1.12 | **`p1kr_theorem_1_12_weights`: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])` on the space of all stable maps of the class, for every sequence of weights, without hypotheses.** `p1kr_theorem_1_12`: the same for one sequence of weights. |
+| `P1Kr1.lean` | Thm 1.12 | **`p1kr_theorem_1_12_weights`: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])`, evaluated on 2-forms, on the space of all stable maps of the class, for every sequence of weights, without hypotheses.** `p1kr_theorem_1_12`: the same for one sequence of weights. |
 | `P1Ke1.lean` – `P1Ke4.lean` | Thms 1.10, 1.11 | The strong bundle over the charts of the full space `Z`: `p1keBd`: the bundle data for every chart of the family `p1hiFam`, **`p1keBd_ok`**: the section is sc-Fredholm with index `6` on each of them, **`p1keBd_isJ`**: composition with `J` is a complex structure on the fibres, also over the maps with nodes; `p1ke_zh`, `p1ke_all`: the strong bundle over `Z` and its orientation, given the comparison of the bundles over all pairs of charts (`P1keLoc`). |
 | `P1Kf1.lean` – `P1Kf2.lean` | Thm 1.12 | The zeros of the section over the full space `Z`. **`p1kf_zero_iff`**: at every point of every chart the section vanishes exactly when the map is `J`-holomorphic, without a continuity assumption; `p1kf_sol`: the zeros are the solutions of genus `0` and class `[ℙ¹]`, and every solution is isomorphic to an object of a chart. |
 | `P1Jc1.lean`–`P1Jc9.lean` | Thm 1.12 (the almost complex structure) | For every smooth `J` on `S²` there is a biholomorphic map `ψ : (S², jStd) → (S², J)` (`p1jc_exists_unif`); `ψ ∘ u` has the areas of `u` on every component when `J` is compatible with `ω`, so `α ↦ ψ ∘ α` is a bijection of the stable maps, with the same isomorphisms, under which holomorphic maps and the class `[ℙ¹]` correspond (`P1jcUnif.push`, `P1jcUnif.sol_iff`). **`memoir_theorem_1_12_p1_J`**: Theorem 1.12 for `(S², ω, J)`, `J` any smooth almost complex structure compatible with `ω`, with the value `∫α₁ · ∫α₂ · ∫α₃`, and for every sequence of weights (`memoir_theorem_1_12_p1_J_weights`); a `J ≠ jStd` is given (`p1jc_J1_ne`). The space and the bundle for `J` are those of a model for `jStd` read through `ψ` and `dψ`, and `∂̄_J` has the orientation transported from there. |

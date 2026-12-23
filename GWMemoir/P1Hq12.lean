@@ -78,7 +78,9 @@ def P1hqStd (r : OrientationRep (p1hmZDbar h T k' δ')) : Prop :=
   ∀ α : StableMap omS2 3 3 p1zfd, P1soSol α → ∃ a : P1hqObj h T, Nonempty (α.Iso a.1)
 
 /-- **The conclusion of Theorem 1.12 for `J`**, a biholomorphic map `ψ : (S², jStd) → (S², J)` and the
-orientation which corresponds to `r`; the objects of `Z` are read as the maps `ψ ∘ u`.  The section
+orientation which corresponds to `r`; the objects of `Z` are read as the maps `ψ ∘ u`.  The space and
+the bundle are those for `jStd`.  The vector of `∂̄_J (ψ ∘ u)` in the fibre over `u` is by definition
+the vector of `∂̄ u` for `jStd`, which corresponds to it under `dψ` (`P1jcUnif.dbar`).  The section
 vanishes at `ψ ∘ u` exactly when `ψ ∘ u` is `J`-holomorphic. -/
 def P1hqJ (r : OrientationRep (p1hmZDbar h T k' δ')) {J : AlmostComplexStructure E2 S2}
     (U : P1jcUnif J) (hJ : P1jcTame J) : Prop :=

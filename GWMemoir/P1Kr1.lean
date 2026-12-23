@@ -55,29 +55,48 @@ p1wt_translate GWMemoir.p1kr_input
 
 variable (δ : ℕ → ℝ) (hδ : 0 < δ 0 ∧ StrictMono δ ∧ ∀ m, δ m < 2 * Real.pi)
 
-/-- **HWZ, Memoirs AMS 1179, Theorem 1.12, for `Z̄_{0,3}(ℙ¹, [ℙ¹])`, on the space of all stable maps
-and for every sequence of weights: `Ψ(α₁, α₂, α₃) = ∫α₁ · ∫α₂ · ∫α₃`.**
+/-- **HWZ, Memoirs AMS 1179, Theorem 1.12, the case `g = 0`, `m = 3`, `Q = S²`, `A = [ℙ¹]`,
+evaluated on `2`-forms, on the space of all stable maps and for every sequence of weights:
+`∫ ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃ = ∫α₁ · ∫α₂ · ∫α₃`.**
 
 Let `δ` be strictly increasing with `0 < δ₀` and all `δ_m < 2π`.  The regularity is `(3, δ₀)`.  There
 are locally finite shrinkings `T` of the family of charts, and for each of them:
 
-1. the space on which the structure is built is the space `Z` of the isomorphism classes of all stable
-   maps of class `(3, δ₀)`, arithmetic genus `0`, with three marked points, in the class `[ℙ¹]`
-   (`P1khSpace`);
-2. `W → Z` is the strong bundle whose points are the classes `[α, ξ]` of a stable map `α` in `Z` and a
-   `(0,1)`-form `ξ` of class `(2, δ₀)` along `α`, and the section is `[α] ↦ [α, ∂̄_J α]`
-   (`P1khMemoir`, `P1khWhole`);
-3. there is exactly one orientation `o` of `∂̄_J`, continuous and invariant under the morphisms, which
-   at every map with domain `S²` is the complex orientation (`P1hpZNat`);
+1. the space on which the structure is built is the space `Z` of the isomorphism classes of all
+   stable maps of class `(3, δ₀)`, arithmetic genus `0`, with three marked points, in the class
+   `[ℙ¹]`, with its topology (`P1khSpace`).  The class is read through the area: `P1soClass` says
+   that the total `ω`-area of the map is that of the identity.  That level `m` consists of the maps
+   of class `(m + 3, δ_m)` is part of the construction of the charts and is not stated here;
+2. `W → Z` is a strong bundle whose points are the classes `[α, ξ]` of a stable map `α` in `Z` and a
+   `(0,1)`-form `ξ` for `jStd` along `α`, which is `H²_loc` and continuous off the nodal points, of
+   class `(2, δ₀)` at them, with the value `0` there by convention; the section is
+   `[α] ↦ [α, ∂̄ α]` for `jStd` (`P1khMemoir`, `P1khWhole`).  The fibres are identified as vector
+   spaces; their topology and levels are not compared here;
+3. there is exactly one continuous orientation `o` of `∂̄` over the sc-smooth points of `Z` which is
+   the complex orientation at every sc-smooth point with domain `S²` (`P1hpZNat`); it is invariant
+   under the morphisms (`p1hpZ_inv`);
 4. for it `∂Z = ∅`, the solution set is compact, the index is `6`, control pairs exist, for every
-   control pair there are admissible perturbations with the orientation of `o`, and for all of them the
-   integral of `ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃` over the perturbed solution set is the product of the
-   `∫_{S²} α_i`, for all smooth `2`-forms `α_i` (`P1hqStd`); the same holds for every smooth almost
-   complex structure `J` on `S²` compatible with `ω` (`P1hqJ`).
+   control pair there are admissible perturbations with the orientation of `o`, and for all of them
+   the integral of `ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃` over the perturbed solution set is the product of
+   the `∫_{S²} α_i`, for all smooth `2`-forms `α_i`; every solution is isomorphic to an object
+   (`P1hqStd`);
+5. for a smooth `J` on `S²` compatible with `ω` there are biholomorphic maps
+   `ψ : (S², jStd) → (S², J)`.  The objects of `Z` are read as the maps `ψ ∘ u`, and `ev` as
+   `ψ ∘ ev`.  Since `∂̄_J (ψ ∘ u) = dψ ∘ ∂̄ u` (`P1jcUnif.dbar`), `∂̄_J` is represented on the same `Z`
+   and `W` by the same section with the same orientation.  For it the conclusions of 4 hold, the
+   section is zero at `u` exactly when `ψ ∘ u` is `J`-holomorphic, and every `J`-holomorphic stable
+   map of genus `0` and class `[ℙ¹]` is isomorphic to some `ψ ∘ u` (`P1hqJ`).  The bundle of the
+   `(0,1)`-forms for `J`, and the comparison of the polyfold structures under `u ↦ ψ ∘ u`, are not
+   stated here.
 
-There are no hypotheses.  The charts at maps with a nodal domain are written with
-`A ∘ exp_{u₀} η`, `A ∈ PSL(2, ℂ)` depending on the point of the domain, instead of the `exp_u η` of the
-memoir's Definition 3.9; see `p1kh_theorem_1_12` for this and for the choices. -/
+There are no hypotheses besides those on `δ`.  The multilinear map `Ψ` on cohomology and the map to
+`M̄_{0,3}`, which is a point, are not part of the statement.  The charts are those for one choice of
+the tree charts (`p1hiBase0`) and of the bounds of the radii (`p1kdAll`).  They use local additions of
+`S²` in place of the exponential map of the memoir's Definition 3.9: `(u + η)/|u + η|` at smooth maps,
+and `A ∘ ex_{u₀} η` at maps with a nodal domain, where `ex` is the addition in stereographic charts
+(`p1NLoc`) and `A` is a family in `PSL(2, ℂ)` depending on the point of the domain and constant near
+the nodes.  The parameters `k'`, `δ'` are regularity parameters of the auxiliary representation of the
+fibres; `Z`, `W` and the value do not depend on them.  See also `p1kh_theorem_1_12`. -/
 theorem p1kr_theorem_1_12_weights : p1wtT.p1zfd δ hδ = δ 0 ∧
     Nonempty (P1hmShr (p1wtT.p1hiFam δ hδ (B := p1wtT.p1hiBase0 δ hδ)
       (Q := p1wtT.p1kdAll δ hδ (p1wtT.p1hiBase0 δ hδ)))) ∧
