@@ -45,7 +45,7 @@ inductive P1hlKind {O : Type u} [TopologicalSpace O] :
   /-- Smooth domain. -/
   | smooth (K : P1hsCen) (hδ : 0 < K.C.δ 0) (R d : ℝ) (f : O → p1ggcO K.C.W R)
       (hf : Topology.IsOpenEmbedding f) : P1hlKind d (p1hsMap K R d ∘ f)
-  /-- One node, one marked point on the ghost sphere. -/
+  /-- One node, two marked points on the ghost sphere. -/
   | node {A : SectionAtlas (E := E2) twoSpheres (fun _ => (pt 2 : S2))} (hA : IsStdNeck A)
       (δ : ℕ → ℝ) (h0 : 0 ≤ δ 0) (hmono : StrictMono δ) (hD : P1NDense hA δ h0 hmono)
       (hG : GlueCharts A) (hσ : P1NSigDisc A) (hδ0 : 0 < δ 0) {β : ℝ → ℝ} (hβ : IsCutoff β)
