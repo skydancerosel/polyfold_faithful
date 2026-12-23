@@ -1993,6 +1993,7 @@ import GWMemoir.P1WId23
 import GWMemoir.P1WId24
 import GWMemoir.P1WId25
 import GWMemoir.P1WId26
+import GWMemoir.P1Fin12
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
