@@ -1937,6 +1937,13 @@ import GWMemoir.P1Wt2
 import GWMemoir.P1Wt3
 import GWMemoir.P1Wt4
 import GWMemoir.P1Wt5
+import GWMemoir.P1Frm1
+import GWMemoir.P1Frm2
+import GWMemoir.P1Frm3
+import GWMemoir.P1Frm4
+import GWMemoir.P1Frm5
+import GWMemoir.P1Frm6
+import GWMemoir.P1Frm7
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
