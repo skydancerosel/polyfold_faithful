@@ -52,8 +52,11 @@ strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π, with no h
 * ∂Z = ∅, the solution set is compact, the index is 6, admissible perturbations exist for every control
   pair, and for all of them and all smooth 2-forms αᵢ on S² the integral of ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃
   over the perturbed solution set is ∫α₁ · ∫α₂ · ∫α₃;
-* for a smooth J on S² compatible with ω the same is proved for the maps ψ ∘ u, with
-  ψ : (S², jStd) → (S², J) biholomorphic, on the same Z and W.
+* for a smooth J on S² compatible with ω the theorem is `p1ks_theorem_1_12_J_Z_weights` (`P1Ks14.lean`).
+  With ψ : (S², jStd) → (S², J) biholomorphic, u ↦ ψ ∘ u is a bijection of Z, a homeomorphism and an
+  sc-diffeomorphism in the charts; through it the points and linear fibres of W are those of the bundle of
+  the (0,1)-forms for J, with the section ∂̄_J; the orientation is the complex one for J; and the integral
+  has the same value.
 
 This is the case g = 0, m = 3, Q = S², A = [ℙ¹] of the memoir's theorem, evaluated on 2-forms. It is
 narrower than the memoir's text for this case in the following points:
@@ -65,8 +68,8 @@ narrower than the memoir's text for this case in the following points:
   part of the construction of the charts and not of the statement; the fibres of W are compared with the
   spaces of forms as vector spaces. The forms have the value 0 at the nodes by convention, and continuity
   there is not asked for;
-* for J ≠ jStd no charts are built from J, the bundle of the (0,1)-forms for J does not occur, and it is
-  not stated that the transported orientation is the complex one for J;
+* for J ≠ jStd the topology and the sc-smooth structure of W are those for jStd, carried by ψ, and are not
+  compared with a construction from J;
 * the charts use local additions of S² in place of the exponential map: (u + η)/|u + η| at smooth maps,
   and at the maps with nodes A ∘ ex_{u₀} η, with a fixed map u₀ and a family A in PSL(2, ℂ) depending on
   the point of the domain, in place of the exp_u η of Definition 3.9;
@@ -757,6 +760,8 @@ contain those of the two families as open parts, and the common part contains al
 | `P1Kd1.lean` – `P1Kd18.lean` | Thms 1.10, 3.13 | Local comparison of the strong bundles over the families on a chain of three spheres (`P1Hz*`) by the pull-back of `(0,1)`-forms along the unique isomorphism: `p1kd_Csm`: with the smooth charts, `p1kd_CN`, `p1kd_CT`: with the families of the other two nodal types, `p1kd_CC`: with each other; **`p1kd18_loc_all`**: the bundle charts of the family `p1hiFam` are comparable at all pairs of isomorphic objects; `p1kd_all`: the strong bundle `W → Z` with its section and orientation. |
 | `P1Kg1.lean` – `P1Kg6.lean` | Thm 1.12 | **`p1kg_cmp`**: at the solutions the bundle charts of the full space `Z` are comparable to those of the small finite families of `P1Fin*`: the chart with a constant twist is a part of the small chart with the same centre (`p1kg_N`, `p1kg_T`, `p1kg_C`). |
 | `P1Kr1.lean` | Thm 1.12 | **`p1kr_theorem_1_12_weights`: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])`, evaluated on 2-forms, on the space of all stable maps of the class, for every sequence of weights, without hypotheses.** `p1kr_theorem_1_12`: the same for one sequence of weights. |
+| `P1Kt1.lean` – `P1Kt5.lean` | Thm 1.7 | The levels of the space `Z` of all stable maps: **`p1kt_fam_level`**: at every point of every chart, with any gluing parameters, the point is on level `m` if and only if its map is of class `(m + 3, δ_m)`; **`p1kt_orbit_level`**: the same for the classes in `Z`. |
+| `P1Ks1.lean` – `P1Ks14.lean` | Thms 1.6, 1.12 | Theorem 1.12 for every smooth `J` on `S²` compatible with `ω`, in terms of `J`. `p1ks_diff`: for a biholomorphic `ψ : (S², jStd) → (S², J)` the bijection `[α] ↦ [ψ ∘ α]` of `Z` is a homeomorphism and an sc-diffeomorphism in the charts; `p1ks_theorem_1_12_J`: through it `W` is, as a set with linear fibres, the bundle of the `(0,1)`-forms for `J` with the section `∂̄_J`, the orientation is the complex one for `J`, and the integrals are `∫α₁ · ∫α₂ · ∫α₃`; **`p1ks_theorem_1_12_J_Z_weights`**: both together, for every sequence of weights. |
 | `P1Kk6.lean` – `P1Kk15.lean` | Thms 1.10, 1.12 | The bundle `W` and Theorem 1.12 do not depend on the choices of charts. **`p1kk_bd_loc`**: the bundle charts for two choices of the tree charts are comparable at all pairs of isomorphic objects; `p1kk_input`: the comparisons needed for Theorem 1.12 hold for every choice; **`p1kk_theorem_1_12_weights`**: the theorem for every choice and every sequence of weights; **`p1kk_indep_weights`**: for two choices the spaces, the bundles with their forms and sections, and the values are identified (`P1kkZIso`, `P1kkIso`, `P1khSame`), also for two shrinkings. |
 | `P1Kk16.lean` | Thm 1.11 | The natural orientation does not depend on the choices of charts: `p1kk_or_iso`: the identification of the bundles for two choices carries the orientation which is complex at the sc-smooth maps with domain `S²` to the one of the same kind; **`p1kk_indep_or_weights`**: the independence of the choices with the orientation, for every sequence of weights. |
 | `P1Ke1.lean` – `P1Ke4.lean` | Thms 1.10, 1.11 | The strong bundle over the charts of the full space `Z`: `p1keBd`: the bundle data for every chart of the family `p1hiFam`, **`p1keBd_ok`**: the section is sc-Fredholm with index `6` on each of them, **`p1keBd_isJ`**: composition with `J` is a complex structure on the fibres, also over the maps with nodes; `p1ke_zh`, `p1ke_all`: the strong bundle over `Z` and its orientation, given the comparison of the bundles over all pairs of charts (`P1keLoc`). |
