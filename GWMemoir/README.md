@@ -119,6 +119,28 @@ such families of charts have a common space, bundle, section, evaluation map and
 contain those of the two families as open parts, and the common part contains all solutions
 (`P1Zb26.lean`).
 
+## A finite-dimensional model with isotropy: genus 1, class 0
+
+For constant maps of genus 1 with one marked point into a flat torus T², the linearized operator is not
+onto; its cokernels form the dual of the Hodge bundle, tensored with the tangent space of T². The files
+`G1W*.lean` treat a finite-dimensional model of this situation with the book's definitions. It is a model:
+the space of stable maps of genus 1 into T², its polyfold structure and the invariant itself are not
+treated here.
+
+The curves are y² = x³ + ax + b, so the base is the weighted projective line P(4,6), as an ep-groupoid with
+two slices (`g1wX`), times a space M. The isotropy at w = 0 is {±1} at a general curve, and of order 4 and 6
+at the two special ones. The bundle has fibre ℂ², and the section is (z, w, m) ↦ (0, w), of index dim M. It
+is not transversal, so a perturbation is needed. One is given by 24 branches of weight 1/24, one for each
+pair of a fourth root of a and a sixth root of b (`g1wT`). For the orientation given by the complex structure
+(`existsUnique_isG1wComplex`) and every admissible perturbation with the canonical orientation:
+
+* M a point: the count is −1/24 (`g1wOrRepPt_count_one`);
+* M = T²: ∫ pr^*α = −(1/24) ∫_{T²} α for every smooth 2-form α (`g1wOrRepT2_integral`), and −1/24 for
+  dx ∧ dy (`g1wOrRepT2_integral_dxDy`).
+
+Such perturbations exist (`g1wOrRepPt_exists`, `g1wOrRepT2_exists`). The groupoid is effective, and the
+integral with the effective isotropy groups has the same value.
+
 ## Contents
 
 | file | memoir | what is proved |
@@ -792,6 +814,7 @@ contain those of the two families as open parts, and the common part contains al
 | `P1Kx1.lean` – `P1Kx6.lean` | (3.9), Thm 1.10 | The memoir's strong bundle charts of `W` at normalized maps with one node and three marked points on the ghost sphere, the modulus being the position of a marked point, for small radii: **`p1kxT_all`**, `p1kxT_loc`: the charts exist and are strongly compatible with `W`, with the section `∂̄`; `p1kxT_J`: the same with data for a compatible `J`. |
 | `P1Ky1.lean` – `P1Ky18.lean` | (3.9), Thm 1.10 | The memoir's strong bundle charts of `W` at normalized maps on the chain of three spheres, with two gluing parameters, for small radii: **`p1kyC_all`**, `p1kyC_loc`: the charts exist and are strongly compatible with `W`, with the section `∂̄`; `p1kyC_J`: the same with data for a compatible `J`. |
 | `P1Kz1.lean` – `P1Kz5.lean` | (3.9), Thm 1.10 | All of the memoir's bundle charts together, for every sequence of weights. **`p1kzZ_bundles_weights`**: the family of the bundle charts of `W` and the memoir's bundle charts at smooth centres of all four types, for radii up to a positive bound, is strongly compatible, with the section `∂̄`; **`p1kz_exists_weights`**: every stable map which is smooth on each sphere is isomorphic to the centre of one of them; **`p1kzZ_bundles_J_weights`**, **`p1kz_exists_J_weights`**: the same for every compatible `J`, with charts built from `J`. |
+| `G1WA1.lean` – `G1WF8.lean` | Thm 1.12 (a finite-dimensional model: genus 1, class 0) | The model described above. `G1WA*`: the ep-groupoid of P(4,6) × M, the bundle, the section, compactness, index (`g1wPt_summary`, `g1wT2_summary`). `G1WB*`: the 24 branches and their zeros. `G1WC*`: the sc⁺-multisection and general position. `G1WD*`: the complex orientation, its existence and uniqueness, and the signs. `G1WE*`: the count for M a point. `G1WF*`: the integral for M = T², with ∫_{T²} dx ∧ dy = 1 (`g1wTInt_g1wDxDy`). |
 | `P1Hm1.lean` – `P1Hm9.lean` | Def. 3.26, Thms 1.6, 3.13, 3.22, §3.5 | Families of uniformizers with any index type, with trivial groups. **`p1hmZ_structure`**: if countably many charts cover the category of all stable maps of the class (`P1hmCount`), the charts are locally compatible (`P1hmLoc`) and each point of a chart has one neighbourhood for the closure condition with all charts (`P1hmClosed`), then Theorems 3.13 and 3.22 hold, the topology is metrizable, and there is a polyfold structure. `p1hm_exists_shr`: a locally finite shrinking with the same topology; `p1hmZ_bundle`, `p1hmZ_index`: the strong bundle, the section `∂̄_J` and its index under conditions on the charts (`P1hmZH`); `p1hmZ_emb`: the space of two families as an open part. The conditions are shown to hold together on finite families (`p1hmZH_exists`). |
 | `P1Hl1.lean` – `P1Hl9.lean` | Thm 3.22, Lemmas 3.28–3.34 | The closure condition `P1hmClosed` with one neighbourhood for all charts. `P1hlLim`: limits of sequences of stable maps without nodes, defined without charts, with **`p1hlLim_unique`**: they are unique up to isomorphism; `p1hl_closed`: if in every chart convergent sequences without nodes have the object of the limit point as limit in this sense (`P1hlChart`) and the charts are locally compatible, then `P1hmClosed`; `p1hl_hs`, `p1hl_hf_map`, `p1hl_hg_map`, `p1hl_hh_map`: `P1hlChart` for the smooth charts and the three nodal types; **`p1hl_closed_kinds`**, `p1hlZ_structure`: the conclusions for families of these charts with any index type. |
 | `P1Hp1.lean` – `P1Hp9.lean` | Thm 1.11 | The natural orientation of `∂̄_J` for families of charts with any index type. Under the conditions of `P1hmZH` and one condition on each chart (`P1hpOr`: the points with nodal domain are thin, and at smooth points with smooth domain the bundle chart is compared with a smooth one by the pull-back of forms): **`p1hpZ_exists`**, `p1hpZ_unique`: exactly one orientation is complex at every smooth glued map; `p1hpZ_inv`: it is invariant; `p1hpZ_shr_agree`: it does not depend on the shrinking. `p1hp_loc_all`: the bundle charts of the finite families are compared with those of `P1Hs*`; `p1hpZH_exists`: the conditions hold together on finite families, and there the orientation is the one of `P1Zb18` (`p1hpZ_rd_zb`). |
