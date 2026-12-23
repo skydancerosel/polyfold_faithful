@@ -1958,6 +1958,15 @@ import GWMemoir.P1Zf11
 import GWMemoir.P1Zf12
 import GWMemoir.P1Zf13
 import GWMemoir.P1Zf14
+import GWMemoir.P1Jc1
+import GWMemoir.P1Jc2
+import GWMemoir.P1Jc3
+import GWMemoir.P1Jc4
+import GWMemoir.P1Jc5
+import GWMemoir.P1Jc6
+import GWMemoir.P1Jc7
+import GWMemoir.P1Jc8
+import GWMemoir.P1Jc9
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
