@@ -73,8 +73,8 @@ text for this case in the following points:
   vector spaces, not in their topologies. The forms have the value 0 at the nodes by convention, and
   continuity there is not asked for;
 * for J ≠ jStd the topology and the sc-smooth structure of W are those for jStd, carried by ψ. They
-  are compared with bundle charts built from J only at the smooth maps and the maps with one node named
-  in the last point (`p1kwZ_bundles_J_weights`, `p1kwS_J`, `p1kwN_J`); so the perturbations for J are those for jStd, carried by dψ;
+  are strongly compatible with the memoir's bundle charts built from J at the maps which are C^∞ on each
+  sphere (`p1kzZ_bundles_J_weights`, `p1kz_exists_J_weights`), with the limits named in the last point; so the perturbations for J are those for jStd, carried by dψ;
 * the charts use local additions of S² in place of the exponential map: (u + η)/|u + η| at smooth maps,
   and at the maps with nodes A ∘ ex_{u₀} η, with a fixed map u₀ and a family A in PSL(2, ℂ) depending on
   the point of the domain. At every centre u which is C^∞ on each sphere, after an
@@ -88,13 +88,13 @@ text for this case in the following points:
   `p1kvZ_structure_weights`, `P1Kv21.lean`); the local addition used near a stable map depends on it, and
   that it is the exponential map of a metric is not stated. For the round metric the exponential map is a
   local addition (`p1kvRound`), which gives charts at smooth maps. For W, the bundle charts
-  (a, η, ξ) ↦ Γ(⊕_a u, ⊕_a exp_u η) ⊕̂_a ξ over these charts are strongly compatible with W at smooth maps
-  and at normalized maps with one node and two marked points on the ghost sphere, for small radii
-  (`p1kwZ_bundles_weights`, `P1Kw24.lean`); Γ is any smooth complex linear trivialisation, for instance the
-  parallel transport of the round metric, and that the parallel transport of every complex connection is
-  one is not stated. At maps with three marked points on
-  the ghost sphere and at maps with two nodes the same is `p1kxT_all` (`P1Kx5.lean`) and `p1kyC_all`
-  (`P1Ky16.lean`), for the weights π − 1/(m+2);
+  (a, η, ξ) ↦ Γ(⊕_a u, ⊕_a exp_u η) ⊕̂_a ξ over these charts are strongly compatible with W and carry the
+  section ∂̄, for all radii up to a positive bound which depends on the centre and the other data
+  (`p1kzZ_bundles_weights`, `P1Kz5.lean`); every stable map which is C^∞ on each sphere is isomorphic to the
+  centre of one of them (`p1kz_exists_weights`). That these bundle charts alone cover W is not stated. Γ is
+  any smooth complex linear trivialisation, for instance the parallel transport of the round metric; that
+  the parallel transport of every complex connection is one is not stated. The Fredholm property is stated
+  for the charts of W and not for the added ones;
 
 The theorem holds for every choice of the tree charts from which the charts are built (`P1hiBase`: the
 section atlases and gluing data; the local addition, the fixed maps u₀ and the cut-off are the same for all)
@@ -781,6 +781,7 @@ contain those of the two families as open parts, and the common part contains al
 | `P1Kw1.lean` – `P1Kw24.lean` | (3.9), Thm 1.10 | The memoir's strong bundle charts of `W` over the charts of Definition 3.9, at smooth maps and at normalized maps with one node and two marked points on the ghost sphere, for small radii. **`p1kw_exists_neck`**: multiplication of glued forms on the neck by a coefficient of class `(3, δ)` which varies near the node; `p1kwS_exists`, `p1kwS_loc`, `p1kwN_all`, `p1kwN_loc`: the charts and their comparison with `W`; **`p1kwZ_bundles_weights`**: the family of the bundle charts of `W` and all of these is strongly compatible, with the section `∂̄`, for every sequence of weights; **`p1kwZ_bundles_J_weights`**, `p1kwS_J`, `p1kwN_J`: the same for every compatible `J`, with charts built from `J`. |
 | `P1Kx1.lean` – `P1Kx6.lean` | (3.9), Thm 1.10 | The memoir's strong bundle charts of `W` at normalized maps with one node and three marked points on the ghost sphere, the modulus being the position of a marked point, for small radii: **`p1kxT_all`**, `p1kxT_loc`: the charts exist and are strongly compatible with `W`, with the section `∂̄`; `p1kxT_J`: the same with data for a compatible `J`. |
 | `P1Ky1.lean` – `P1Ky18.lean` | (3.9), Thm 1.10 | The memoir's strong bundle charts of `W` at normalized maps on the chain of three spheres, with two gluing parameters, for small radii: **`p1kyC_all`**, `p1kyC_loc`: the charts exist and are strongly compatible with `W`, with the section `∂̄`; `p1kyC_J`: the same with data for a compatible `J`. |
+| `P1Kz1.lean` – `P1Kz5.lean` | (3.9), Thm 1.10 | All of the memoir's bundle charts together, for every sequence of weights. **`p1kzZ_bundles_weights`**: the family of the bundle charts of `W` and the memoir's bundle charts at smooth centres of all four types is strongly compatible, with the section `∂̄`; **`p1kz_exists_weights`**: every stable map which is smooth on each sphere is isomorphic to the centre of one of them; **`p1kzZ_bundles_J_weights`**, **`p1kz_exists_J_weights`**: the same for every compatible `J`, with charts built from `J`. |
 | `P1Hm1.lean` – `P1Hm9.lean` | Def. 3.26, Thms 1.6, 3.13, 3.22, §3.5 | Families of uniformizers with any index type, with trivial groups. **`p1hmZ_structure`**: if countably many charts cover the category of all stable maps of the class (`P1hmCount`), the charts are locally compatible (`P1hmLoc`) and each point of a chart has one neighbourhood for the closure condition with all charts (`P1hmClosed`), then Theorems 3.13 and 3.22 hold, the topology is metrizable, and there is a polyfold structure. `p1hm_exists_shr`: a locally finite shrinking with the same topology; `p1hmZ_bundle`, `p1hmZ_index`: the strong bundle, the section `∂̄_J` and its index under conditions on the charts (`P1hmZH`); `p1hmZ_emb`: the space of two families as an open part. The conditions are shown to hold together on finite families (`p1hmZH_exists`). |
 | `P1Hl1.lean` – `P1Hl9.lean` | Thm 3.22, Lemmas 3.28–3.34 | The closure condition `P1hmClosed` with one neighbourhood for all charts. `P1hlLim`: limits of sequences of stable maps without nodes, defined without charts, with **`p1hlLim_unique`**: they are unique up to isomorphism; `p1hl_closed`: if in every chart convergent sequences without nodes have the object of the limit point as limit in this sense (`P1hlChart`) and the charts are locally compatible, then `P1hmClosed`; `p1hl_hs`, `p1hl_hf_map`, `p1hl_hg_map`, `p1hl_hh_map`: `P1hlChart` for the smooth charts and the three nodal types; **`p1hl_closed_kinds`**, `p1hlZ_structure`: the conclusions for families of these charts with any index type. |
 | `P1Hp1.lean` – `P1Hp9.lean` | Thm 1.11 | The natural orientation of `∂̄_J` for families of charts with any index type. Under the conditions of `P1hmZH` and one condition on each chart (`P1hpOr`: the points with nodal domain are thin, and at smooth points with smooth domain the bundle chart is compared with a smooth one by the pull-back of forms): **`p1hpZ_exists`**, `p1hpZ_unique`: exactly one orientation is complex at every smooth glued map; `p1hpZ_inv`: it is invariant; `p1hpZ_shr_agree`: it does not depend on the shrinking. `p1hp_loc_all`: the bundle charts of the finite families are compared with those of `P1Hs*`; `p1hpZH_exists`: the conditions hold together on finite families, and there the orientation is the one of `P1Zb18` (`p1hpZ_rd_zb`). |
