@@ -2258,6 +2258,11 @@ import GWMemoir.P1Kh3
 import GWMemoir.P1Kh4
 import GWMemoir.P1Kh5
 import GWMemoir.P1Kh6
+import GWMemoir.P1Kk1
+import GWMemoir.P1Kk2
+import GWMemoir.P1Kk3
+import GWMemoir.P1Kk4
+import GWMemoir.P1Kk5
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
