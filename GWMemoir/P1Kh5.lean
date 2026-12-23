@@ -346,8 +346,9 @@ every `B` and `Q` with `P1khInput B Q` the theorem holds with the same value (`p
 the points of `W` with their fibres and the section are the same (`p1kh_bundle_indep`).  The topology
 does not depend on `Q` (`p1kcTop_eq`) or `T` (`P1khSpace`); the charts for two `Q` are related by
 sc-diffeomorphisms (`p1kc_id_chart`); for two `T` the charts are restrictions of the same family.
-`P1khInput` passes to stronger bounds (`P1khInput.mono`); it is proved for `B = p1hiBase0` and
-`Q = p1kdAll` in `p1kr_input` (`GWMemoir.P1Kr1`).
+`P1khInput` passes to stronger bounds (`P1khInput.mono`); it is proved for every `B` with `Q = p1kdAll`
+in `p1kk_input` (`GWMemoir.P1Kk13`), where also the bundles for two choices are compared in their
+topology and in the charts (`p1kk_W_iso_all`, `GWMemoir.P1Kk14`).
 
 *The centres.*  In the memoir's Definition 3.9 the maps near `u` are `exp_u η`.  At smooth maps the
 charts have this form with the local addition `(q, v) ↦ (q + v)/|q + v|` in place of the exponential

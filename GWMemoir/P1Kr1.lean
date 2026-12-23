@@ -91,7 +91,8 @@ are locally finite shrinkings `T` of the family of charts, and for each of them:
 
 There are no hypotheses besides those on `δ`.  The multilinear map `Ψ` on cohomology and the map to
 `M̄_{0,3}`, which is a point, are not part of the statement.  The charts are those for one choice of
-the tree charts (`p1hiBase0`) and of the bounds of the radii (`p1kdAll`).  They use local additions of
+the tree charts (`p1hiBase0`) and of the bounds of the radii (`p1kdAll`); for every choice of the tree
+charts, and for the independence of it, see `p1kk_theorem_1_12_weights` and `p1kk_indep_weights`.  They use local additions of
 `S²` in place of the exponential map of the memoir's Definition 3.9: `(u + η)/|u + η|` at smooth maps,
 and `A ∘ ex_{u₀} η` at maps with a nodal domain, where `ex` is the addition in stereographic charts
 (`p1NLoc`) and `A` is a family in `PSL(2, ℂ)` depending on the point of the domain and constant near
