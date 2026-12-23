@@ -2088,6 +2088,14 @@ import GWMemoir.P1Hg2
 import GWMemoir.P1Hg3
 import GWMemoir.P1Hg4
 import GWMemoir.P1Hg5
+import GWMemoir.P1Hh1
+import GWMemoir.P1Hh2
+import GWMemoir.P1Hh3
+import GWMemoir.P1Hh4
+import GWMemoir.P1Hh5
+import GWMemoir.P1Hh6
+import GWMemoir.P1Hh7
+import GWMemoir.P1Hh8
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
