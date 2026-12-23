@@ -2150,6 +2150,17 @@ import GWMemoir.P1Hu6
 import GWMemoir.P1Hu7
 import GWMemoir.P1Hu8
 import GWMemoir.P1Hu9
+import GWMemoir.P1Hi1
+import GWMemoir.P1Hi2
+import GWMemoir.P1Hi3
+import GWMemoir.P1Hi4
+import GWMemoir.P1Hi5
+import GWMemoir.P1Hi6
+import GWMemoir.P1Hi7
+import GWMemoir.P1Hi8
+import GWMemoir.P1Hi9
+import GWMemoir.P1Hi10
+import GWMemoir.P1Hi11
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
