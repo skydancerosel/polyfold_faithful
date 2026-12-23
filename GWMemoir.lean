@@ -2288,6 +2288,16 @@ import GWMemoir.P1Kg4
 import GWMemoir.P1Kg5
 import GWMemoir.P1Kg6
 import GWMemoir.P1Kr1
+import GWMemoir.P1Kk6
+import GWMemoir.P1Kk7
+import GWMemoir.P1Kk8
+import GWMemoir.P1Kk9
+import GWMemoir.P1Kk10
+import GWMemoir.P1Kk11
+import GWMemoir.P1Kk12
+import GWMemoir.P1Kk13
+import GWMemoir.P1Kk14
+import GWMemoir.P1Kk15
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
