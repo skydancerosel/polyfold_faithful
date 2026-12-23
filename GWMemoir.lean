@@ -2033,6 +2033,15 @@ import GWMemoir.P1Hd3
 import GWMemoir.P1Hd4
 import GWMemoir.P1Hd5
 import GWMemoir.P1Hd6
+import GWMemoir.P1Hm1
+import GWMemoir.P1Hm2
+import GWMemoir.P1Hm3
+import GWMemoir.P1Hm4
+import GWMemoir.P1Hm5
+import GWMemoir.P1Hm6
+import GWMemoir.P1Hm7
+import GWMemoir.P1Hm8
+import GWMemoir.P1Hm9
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
