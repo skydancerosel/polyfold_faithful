@@ -44,7 +44,7 @@ strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π, with no h
   marked points and class [ℙ¹], among them all maps with nodes and the maps which are not constant on a
   component of area 0. It is metrizable, second countable and paracompact, and has a polyfold structure
   (`p1kh_Z_weights`); the topology and the sc-smooth charts do not depend on the tree charts and the
-  radii used in the construction (`p1kkTop_eq`, `p1kk_id_chart`);
+  radii used in the construction (`p1kkTop_eq`, `p1kk_id_chart`; for all weights in `P1Ku1.lean`);
 * W → Z is a strong polyfold bundle whose points are the classes [α, ξ] of a stable map α and a
   (0,1)-form ξ of class (2, δ₀) along it, with the pull-back of forms as transitions and the section
   [α] ↦ [α, ∂̄α]; the section vanishes exactly at the holomorphic maps (`p1kf_zero_iff`);
@@ -58,11 +58,11 @@ strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π, with no h
   the (0,1)-forms for J, with the section ∂̄_J; the orientation is the complex one for J; and the integral
   has the same value.
 
-Level m of Z consists of the maps of class (m + 3, δ_m) (`p1kt_levels`, `P1Kt6.lean`), and level (m, k) of W
-of the classes [α, ξ] with α of class (m + 3, δ_m) and ξ of class (k + 2, δ_k) (`p1kt_wlevels`,
-`P1Kt14.lean`). On cohomology the theorem is `p1kt_theorem_1_12_coh` (`P1Kt7.lean`): the integrals define a
-multilinear map Ψ : H*(S²)^{⊗3} → ℝ on de Rham cohomology, the only one with this property; it is
-super-symmetric and Ψ(c₁, c₂, c₃) = ∏ ∫cᵢ on classes of degree 2.
+Level m of Z consists of the maps of class (m + 3, δ_m) (`p1kt_levels`, `P1Kt6.lean`), and level (m, k) of W,
+0 ≤ k ≤ m + 1, of the classes [α, ξ] with α of class (m + 3, δ_m) and ξ of class (k + 2, δ_k) (`p1kt_wlevels`,
+`P1Kt14.lean`). On cohomology the theorem is `p1kt_theorem_1_12_coh` (`P1Kt7.lean`): there is exactly
+one multilinear map Ψ : H*(S²)^{⊗3} → ℝ on de Rham cohomology which is given by the integrals in total
+degree 6, the index, and is zero in the other total degrees; it is super-symmetric and Ψ(c₁, c₂, c₃) = ∏ ∫cᵢ on classes of degree 2.
 
 This is the case g = 0, m = 3, Q = S², A = [ℙ¹] of the memoir's theorem. It is narrower than the memoir's
 text for this case in the following points:
@@ -73,15 +73,21 @@ text for this case in the following points:
   vector spaces, not in their topologies. The forms have the value 0 at the nodes by convention, and
   continuity there is not asked for;
 * for J ≠ jStd the topology and the sc-smooth structure of W are those for jStd, carried by ψ, and are not
-  compared with a construction from J;
+  compared with a construction from J; so the perturbations for J are those for jStd, carried by dψ;
 * the charts use local additions of S² in place of the exponential map: (u + η)/|u + η| at smooth maps,
   and at the maps with nodes A ∘ ex_{u₀} η, with a fixed map u₀ and a family A in PSL(2, ℂ) depending on
-  the point of the domain. The charts (a, η) ↦ ⊕_a exp_u η of Definition 3.9 at all smooth centres u, for
-  every local addition which is addition in charts near the nodal values, are compatible with these, and
-  adding them changes neither the topology of Z nor its sc-smooth structure (`p1kjZ_memoir_weights`,
-  `P1Kj24.lean`), for one choice of the slice points. The bundle charts of W over them are not compared;
+  the point of the domain. At every centre u which is C^∞ on each sphere, after an
+  isomorphism of the domain, and for every local addition which is addition in charts near the nodal
+  values, the charts (a, η) ↦ ⊕_a exp_u η of Definition 3.9 exist for all small radii and are compatible
+  with these (`p1kjS_exists`, `p1kjN_all`, `p1kjT_all`, `p1kjC_all`); adding them changes neither the
+  topology of Z nor its sc-smooth structure (`p1kjZ_memoir_weights`, `P1Kj24.lean`). This is for one choice
+  of the slice points at each centre, in place of all stabilizations Σ, and with three marked points on the
+  ghost sphere the modulus is the position of a marked point, in place of j(v). It is not stated that these
+  charts alone cover Z, nor, for two different nodal values, that such a local addition exists. The bundle
+  charts of W over them are not compared;
 
-The theorem holds for every choice of the tree charts from which the charts are built
+The theorem holds for every choice of the tree charts from which the charts are built (`P1hiBase`: the
+section atlases and gluing data; the local addition, the fixed maps u₀ and the cut-off are the same for all)
 (`p1kk_theorem_1_12_weights`), and the choices do not matter (`p1kk_indep_weights`): for two of them, and
 for two locally finite shrinkings of the families, the identity of Z is a homeomorphism and an
 sc-diffeomorphism in the charts, it is covered by a homeomorphism of the bundles which is the identity on
@@ -759,7 +765,8 @@ contain those of the two families as open parts, and the common part contains al
 | `P1Ka1.lean` – `P1Ka8.lean` | Thms 1.10, 3.13 | Local comparison of the strong bundles over the families at twisted centres with one node (`P1Ht*`) at all pairs of isomorphic objects, by the pull-back of `(0,1)`-forms along the unique isomorphism: **`p1ka_Nsm`**: with the bundle over the smooth charts, **`p1ka_NN`**: with each other; `p1ka8_NN`, `p1ka8_Nsm`: for the charts of the family `p1hiFam`. A bound on the radius is used which holds for all small radii (`P1kaRd`); `p1ka_exists_all`: the conditions hold together at every twisted centre. |
 | `P1Kc1.lean` – `P1Kc3.lean` | Thms 1.6, 3.13, 3.22 | **The space `Z` of all stable maps of genus `0` with three marked points and class `[ℙ¹]`.** `p1kc_loc`: the charts of the family `p1hiFam` are compatible at all pairs of isomorphic objects; **`p1kcZ0_structure`**, **`p1kcZ0_polyfold`**: the natural topology is metrizable, second countable and paracompact, the charts are open embeddings, and the orbit space has a polyfold structure, without hypotheses; `p1kc_thin_Z`: the maps with a nodal domain form a thin set; `p1kc_ev`: the evaluation maps are sc-smooth on every chart. |
 | `P1Kj1.lean` – `P1Kj13.lean` | Defs 3.6, 3.9, Prop. 2.51 | The memoir's charts `(a, η) ↦ ⊕_a exp_u(η)` at the maps with one node, for local additions which are addition in a chart near the nodal value. `p1kjN_all`, `p1kjT_all`: they exist, after an automorphism of the domain, at every stable map of the class with one node which is smooth on both spheres, for all small radii; **`p1kjZ_memoir`**: adding all of them to the charts of the space `Z` changes neither its topology nor the compatibility of the charts, and each of them is an open embedding. `p1kjC_sub`: the same compatibility for charts at maps with two nodes; that these exist at all such maps is the statement `P1kjCAll`, proved in `P1Kj14.lean` – `P1Kj24.lean`. |
-| `P1Kj14.lean` – `P1Kj24.lean` | Def. 3.9 | All charts of the memoir's Definition 3.9 for this class, for one choice of the slice points. `p1kjC_all`: they exist at every map with two nodes which is smooth on the three spheres; `p1kjS_exists`: at every smooth map, for every local addition of `S²`; `p1kjZ_memoirAll`, **`p1kjZ_memoir_weights`**: adding all of them to the charts of the space `Z` changes neither its topology nor the compatibility of the charts, and each of them is an open embedding, for every sequence of weights. |
+| `P1Kj14.lean` – `P1Kj24.lean` | Def. 3.9 | The charts of the memoir's Definition 3.9 for this class, for small radii and one choice of the slice points. `p1kjC_all`: they exist at every map with two nodes which is smooth on the three spheres; `p1kjS_exists`: at every smooth map, for every local addition of `S²`; `p1kjZ_memoirAll`, **`p1kjZ_memoir_weights`**: adding all of them to the charts of the space `Z` changes neither its topology nor the compatibility of the charts, and each of them is an open embedding, for every sequence of weights. |
+| `P1Ku1.lean` | Thms 1.6, 1.12 | For every sequence of weights: the topology of `Z` and its sc-smooth charts do not depend on the tree charts and the bounds of the radii (`p1kcTop_eq`, `p1kkTop_eq`, `p1kk_id_chart`), and in every chart the section vanishes exactly at the maps with `∂̄u = 0` (`p1kf_zero_iff`). |
 | `P1Hm1.lean` – `P1Hm9.lean` | Def. 3.26, Thms 1.6, 3.13, 3.22, §3.5 | Families of uniformizers with any index type, with trivial groups. **`p1hmZ_structure`**: if countably many charts cover the category of all stable maps of the class (`P1hmCount`), the charts are locally compatible (`P1hmLoc`) and each point of a chart has one neighbourhood for the closure condition with all charts (`P1hmClosed`), then Theorems 3.13 and 3.22 hold, the topology is metrizable, and there is a polyfold structure. `p1hm_exists_shr`: a locally finite shrinking with the same topology; `p1hmZ_bundle`, `p1hmZ_index`: the strong bundle, the section `∂̄_J` and its index under conditions on the charts (`P1hmZH`); `p1hmZ_emb`: the space of two families as an open part. The conditions are shown to hold together on finite families (`p1hmZH_exists`). |
 | `P1Hl1.lean` – `P1Hl9.lean` | Thm 3.22, Lemmas 3.28–3.34 | The closure condition `P1hmClosed` with one neighbourhood for all charts. `P1hlLim`: limits of sequences of stable maps without nodes, defined without charts, with **`p1hlLim_unique`**: they are unique up to isomorphism; `p1hl_closed`: if in every chart convergent sequences without nodes have the object of the limit point as limit in this sense (`P1hlChart`) and the charts are locally compatible, then `P1hmClosed`; `p1hl_hs`, `p1hl_hf_map`, `p1hl_hg_map`, `p1hl_hh_map`: `P1hlChart` for the smooth charts and the three nodal types; **`p1hl_closed_kinds`**, `p1hlZ_structure`: the conclusions for families of these charts with any index type. |
 | `P1Hp1.lean` – `P1Hp9.lean` | Thm 1.11 | The natural orientation of `∂̄_J` for families of charts with any index type. Under the conditions of `P1hmZH` and one condition on each chart (`P1hpOr`: the points with nodal domain are thin, and at smooth points with smooth domain the bundle chart is compared with a smooth one by the pull-back of forms): **`p1hpZ_exists`**, `p1hpZ_unique`: exactly one orientation is complex at every smooth glued map; `p1hpZ_inv`: it is invariant; `p1hpZ_shr_agree`: it does not depend on the shrinking. `p1hp_loc_all`: the bundle charts of the finite families are compared with those of `P1Hs*`; `p1hpZH_exists`: the conditions hold together on finite families, and there the orientation is the one of `P1Zb18` (`p1hpZ_rd_zb`). |
@@ -768,7 +775,7 @@ contain those of the two families as open parts, and the common part contains al
 | `P1Kd1.lean` – `P1Kd18.lean` | Thms 1.10, 3.13 | Local comparison of the strong bundles over the families on a chain of three spheres (`P1Hz*`) by the pull-back of `(0,1)`-forms along the unique isomorphism: `p1kd_Csm`: with the smooth charts, `p1kd_CN`, `p1kd_CT`: with the families of the other two nodal types, `p1kd_CC`: with each other; **`p1kd18_loc_all`**: the bundle charts of the family `p1hiFam` are comparable at all pairs of isomorphic objects; `p1kd_all`: the strong bundle `W → Z` with its section and orientation. |
 | `P1Kg1.lean` – `P1Kg6.lean` | Thm 1.12 | **`p1kg_cmp`**: at the solutions the bundle charts of the full space `Z` are comparable to those of the small finite families of `P1Fin*`: the chart with a constant twist is a part of the small chart with the same centre (`p1kg_N`, `p1kg_T`, `p1kg_C`). |
 | `P1Kr1.lean` | Thm 1.12 | **`p1kr_theorem_1_12_weights`: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])`, evaluated on 2-forms, on the space of all stable maps of the class, for every sequence of weights, without hypotheses.** `p1kr_theorem_1_12`: the same for one sequence of weights. |
-| `P1Kt6.lean` – `P1Kt14.lean` | Thms 1.7, 1.10, 1.12 | **`p1kt_levels`**: level `m` of `Z` consists of the maps of class `(m + 3, δ_m)`, for every sequence of weights and for the shrunk families; **`p1kt_wlevels`**: level `(m, k)` of `W`, `k ≤ m + 1`, consists of the classes `[α, ξ]` with `α` of class `(m + 3, δ_m)` and `ξ` of class `(k + 2, δ_k)`; **`p1kt_theorem_1_12_coh`**: Theorem 1.12 on the de Rham cohomology of `S²`: the integrals define the multilinear map `Ψ : H*(S²)^{⊗3} → ℝ`, the only one with this property, also for every compatible `J`; `p1ktPsi_symm`: it is super-symmetric. |
+| `P1Kt6.lean` – `P1Kt14.lean` | Thms 1.7, 1.10, 1.12 | **`p1kt_levels`**: level `m` of `Z` consists of the maps of class `(m + 3, δ_m)`, for every sequence of weights and for the shrunk families; **`p1kt_wlevels`**: level `(m, k)` of `W`, `k ≤ m + 1`, consists of the classes `[α, ξ]` with `α` of class `(m + 3, δ_m)` and `ξ` of class `(k + 2, δ_k)`; **`p1kt_theorem_1_12_coh`**: Theorem 1.12 on the de Rham cohomology of `S²`: there is exactly one multilinear map `Ψ : H*(S²)^{⊗3} → ℝ` which is given by the integrals in total degree `6`, the index, and is zero in the other total degrees, also for every compatible `J`; `p1ktPsi_symm`: it is super-symmetric. |
 | `P1Kt1.lean` – `P1Kt5.lean` | Thm 1.7 | The levels of the space `Z` of all stable maps: **`p1kt_fam_level`**: at every point of every chart, with any gluing parameters, the point is on level `m` if and only if its map is of class `(m + 3, δ_m)`; **`p1kt_orbit_level`**: the same for the classes in `Z`. |
 | `P1Ks1.lean` – `P1Ks14.lean` | Thms 1.6, 1.12 | Theorem 1.12 for every smooth `J` on `S²` compatible with `ω`, in terms of `J`. `p1ks_diff`: for a biholomorphic `ψ : (S², jStd) → (S², J)` the bijection `[α] ↦ [ψ ∘ α]` of `Z` is a homeomorphism and an sc-diffeomorphism in the charts; `p1ks_theorem_1_12_J`: through it `W` is, as a set with linear fibres, the bundle of the `(0,1)`-forms for `J` with the section `∂̄_J`, the orientation is the complex one for `J`, and the integrals are `∫α₁ · ∫α₂ · ∫α₃`; **`p1ks_theorem_1_12_J_Z_weights`**: both together, for every sequence of weights. |
 | `P1Kk6.lean` – `P1Kk15.lean` | Thms 1.10, 1.12 | The bundle `W` and Theorem 1.12 do not depend on the choices of charts. **`p1kk_bd_loc`**: the bundle charts for two choices of the tree charts are comparable at all pairs of isomorphic objects; `p1kk_input`: the comparisons needed for Theorem 1.12 hold for every choice; **`p1kk_theorem_1_12_weights`**: the theorem for every choice and every sequence of weights; **`p1kk_indep_weights`**: for two choices the spaces, the bundles with their forms and sections, and the values are identified (`P1kkZIso`, `P1kkIso`, `P1khSame`), also for two shrinkings. |
