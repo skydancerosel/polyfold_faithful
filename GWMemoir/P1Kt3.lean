@@ -13,10 +13,7 @@ Theorem 1.7 and §3.1 (p. 66), for `Q = S²`.
 * **`p1kt_act_iff`**: a twist by a smooth family of Möbius maps which is constant near the nodal
   points preserves and reflects the class `(k, δ)`;
 * **`p1kt_lvl_iff`**: a tuple of blocks representing `ξ` lies in level `m` of the block space if and
-  only if all representatives of `ξ` lie in `H^{3+m,δ_m}(ℝ × S¹)`;
-* **`p1kt_sm_iff`**: for the local addition `ncM_localAddition` of the smooth stratum and a smooth
-  centre `u` on `S²`, the map `ex(u, η)` is of class `H^k_loc` if and only if the representatives of
-  `η` lie in `H^{k,δ}(ℝ × S¹)`.
+  only if all representatives of `ξ` lie in `H^{3+m,δ_m}(ℝ × S¹)`.
 -/
 
 set_option maxSynthPendingDepth 3

@@ -66,12 +66,12 @@ are locally finite shrinkings `T` of the family of charts, and for each of them:
    stable maps of class `(3, δ₀)`, arithmetic genus `0`, with three marked points, in the class
    `[ℙ¹]`, with its topology (`P1khSpace`).  The class is read through the area: `P1soClass` says
    that the total `ω`-area of the map is that of the identity.  That level `m` consists of the maps
-   of class `(m + 3, δ_m)` is part of the construction of the charts and is not stated here;
+   of class `(m + 3, δ_m)` is `p1kt_levels` (`GWMemoir.P1Kt6`);
 2. `W → Z` is a strong bundle whose points are the classes `[α, ξ]` of a stable map `α` in `Z` and a
    `(0,1)`-form `ξ` for `jStd` along `α`, which is `H²_loc` and continuous off the nodal points, of
    class `(2, δ₀)` at them, with the value `0` there by convention; the section is
    `[α] ↦ [α, ∂̄ α]` for `jStd` (`P1khMemoir`, `P1khWhole`).  The fibres are identified as vector
-   spaces; their topology and levels are not compared here;
+   spaces; for the levels see `p1kt_wlevels` (`GWMemoir.P1Kt14`);
 3. there is exactly one continuous orientation `o` of `∂̄` over the sc-smooth points of `Z` which is
    the complex orientation at every sc-smooth point with domain `S²` (`P1hpZNat`); it is invariant
    under the morphisms (`p1hpZ_inv`);
@@ -90,8 +90,9 @@ are locally finite shrinkings `T` of the family of charts, and for each of them:
    structures under `u ↦ ψ ∘ u` are the subject of `p1ks_theorem_1_12_J_Z_weights`
    (`GWMemoir.P1Ks14`) and not stated here.
 
-There are no hypotheses besides those on `δ`.  The multilinear map `Ψ` on cohomology and the map to
-`M̄_{0,3}`, which is a point, are not part of the statement.  The charts are those for one choice of
+There are no hypotheses besides those on `δ`.  For the multilinear map `Ψ` on cohomology
+see `p1kt_theorem_1_12_coh` (`GWMemoir.P1Kt7`); `M̄_{0,3}`, which is a point, and the map to it are not
+part of the statement.  The charts are those for one choice of
 the tree charts (`p1hiBase0`) and of the bounds of the radii (`p1kdAll`); for every choice of the tree
 charts, and for the independence of it, see `p1kk_theorem_1_12_weights` and `p1kk_indep_weights`.  They use local additions of
 `S²` in place of the exponential map of the memoir's Definition 3.9: `(u + η)/|u + η|` at smooth maps,
