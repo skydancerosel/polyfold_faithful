@@ -37,8 +37,10 @@ every control pair admissible perturbations λ exist, and for all of them
 of genus 0 and class [ℙ¹] with three marked points is isomorphic to an object of Z; for this the
 uniformization theorem in genus 0 is proved (`p1ua_unif`).
 
-The general form is `memoir_theorem_1_12_p1_general` (`P1Fin12.lean`), on one model for every
-strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π:
+The general form is `p1na_theorem_1_12` (`P1Na3.lean`; `memoir_theorem_1_12_p1_general` in
+`P1Fin12.lean` is the statement for one model and a chosen orientation). For every strictly increasing
+sequence of weights 0 < δ₀ < δ₁ < … < 2π there are families of charts of small size whose bundle
+transitions are the pull-back of forms, and for each of them:
 
 * for all smooth 2-forms αᵢ on S² the invariant is ∫α₁ · ∫α₂ · ∫α₃; it depends on the cohomology
   classes only, is linear in each αᵢ and symmetric (`P1Frm7.lean`);
@@ -47,8 +49,12 @@ strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π:
   map ψ : (S², jStd) → (S², J);
 * the points and the linear fibres of W are those of the bundle of the (0,1)-forms of class (2, δ₀),
   with the pull-back of forms as transitions and the section [α] ↦ [α, ∂̄_J α];
-* all objects of Z have genus 0 and class [ℙ¹], and two families of charts of small size give the same
-  space and the same evaluation map near the solutions (`P1Zf14.lean`).
+* all objects of Z have genus 0 and class [ℙ¹];
+* there is exactly one orientation of ∂̄_J which is complex at every smooth glued map, and the invariant
+  is the one for this orientation;
+* any two such families have a common space, bundle, section, evaluation map and orientation, which
+  contain those of the two families as open parts, and the common part contains all solutions
+  (`P1Zb26.lean`).
 
 It is narrower than the memoir's theorem in the following points:
 
@@ -702,6 +708,7 @@ It is narrower than the memoir's theorem in the following points:
 | `P1Fin10.lean` | Thm 1.10, Thm 1.12 | `p1fc_exists_transitions`: the strong polyfold bundle `W → Z` over a covering family of charts, with complex linear transitions, with no hypotheses; `p1fc_model_solutions`: its `Z` contains every solution of genus `0` and class `[ℙ¹]`. **`p1fc_invariant_eq_one`**, `memoir_theorem_1_12_p1_main9`: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])` with the value `1`, from one property of families with small sizes, the orientation over the glued points of the nodal charts (`P1fbOri`). |
 | `P1Fin11.lean` | Thm 1.12 | **`memoir_theorem_1_12_p1`**: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])` with the value `1`, with no hypotheses: a strong polyfold bundle `W → Z`, `∂Z = ∅`, `∂̄_J` naturally oriented, of index `6`, with compact solution set; for every control pair admissible perturbations exist and for all of them the integral of `ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃` is `1`, for `αᵢ` of integral `1` supported in disjoint discs of a common radius in one chart (`P1DiscData`); `Z` contains every solution of genus `0` and class `[ℙ¹]`. `memoir_theorem_1_12_p1_all`: the same for all complex linear bundle transitions. |
 | `P1Fin12.lean` | Thms 1.7, 1.10, 1.11, 1.12 | **`memoir_theorem_1_12_p1_general`**: for every sequence of weights `0 < δ₀ < δ₁ < … < 2π` one model `W → Z` with a natural orientation of `∂̄_J` such that all objects of `Z` have genus `0` and class `[ℙ¹]` and `Z` is open among all such stable maps for the topology defined by the charts (`P1feOpen`), the points and the linear fibres of `W` are those of the bundle of the `(0,1)`-forms of class `(2, δ₀)`, and the invariant is `∫α₁ · ∫α₂ · ∫α₃` for all smooth `2`-forms, for the standard structure and for every `J` compatible with `ω`. |
+| `P1Na1.lean` – `P1Na3.lean` | Thms 1.7, 1.10, 1.11, 1.12 | **`p1na_theorem_1_12`**: Theorem 1.12 for the natural orientation, for every sequence of weights: for all families of charts of small size whose bundle transitions are the pull-back of forms there is exactly one orientation of `∂̄_J` which is complex at every smooth glued map, all clauses of `memoir_theorem_1_12_p1_general` hold for it, and any two such families have a common Fredholm problem near the solutions. `p1na_inv`: the invariant for every orientation with the conditions of `P1OriModel`, on every model; `p1na_std_concl`, `p1na_j_concl`: the conclusions for the natural orientation, for the standard structure and for `J`. |
 | `P1Jc1.lean`–`P1Jc9.lean` | Thm 1.12 (the almost complex structure) | For every smooth `J` on `S²` there is a biholomorphic map `ψ : (S², jStd) → (S², J)` (`p1jc_exists_unif`); `ψ ∘ u` has the areas of `u` on every component when `J` is compatible with `ω`, so `α ↦ ψ ∘ α` is a bijection of the stable maps, with the same isomorphisms, under which holomorphic maps and the class `[ℙ¹]` correspond (`P1jcUnif.push`, `P1jcUnif.sol_iff`). **`memoir_theorem_1_12_p1_J`**: Theorem 1.12 for `(S², ω, J)`, `J` any smooth almost complex structure compatible with `ω`, with the value `∫α₁ · ∫α₂ · ∫α₃`, and for every sequence of weights (`memoir_theorem_1_12_p1_J_weights`); a `J ≠ jStd` is given (`p1jc_J1_ne`). The space and the bundle for `J` are those of a model for `jStd` read through `ψ` and `dψ`, and `∂̄_J` has the orientation transported from there. |
 | `P1Zf1.lean`–`P1Zf14.lean` | Def 3.26, Thms 1.6, 3.13, 3.22, Thm 1.12 (the space `Z`) | Every object of every chart has arithmetic genus `0` (`p1zf_genus`), and class `[ℙ¹]` for families with small sizes (`p1zf_small_class`). Two families `F`, `F'` below one size: their charts are locally sc-diffeomorphic over isomorphic objects (`p1zf_cross`), the union is a polyfold (`p1zfU_theorem_3_22`, `p1zfU_polyfold`) on which `ev` is sc-smooth (`p1zfU_evaluation`), and both spaces are open in it and contain all solutions (**`p1zf_independence`**, **`p1zf_models`**). On the isomorphism classes of all stable maps of genus `0` and class `[ℙ¹]` with three marked points there is a Hausdorff topology, defined by all charts of the four kinds, in which every `Z_F` of small size is open with the induced topology (**`p1zf_family_open`**, `p1zfM_t2`); classes on no chart are isolated points of it. |
 | `P1Zb1.lean` – `P1Zb26.lean` | Thms 1.10, 1.11, 1.12 | The bundle, the section and the orientation for two families of charts. `p1zb_loc_two`: bundle charts of two families are locally compared by the pull-back of forms; `p1zbUBundle`, `p1zbUDbar`: a common strong bundle `W_{X,Y} → Z_{X,Y}` with its section, which contains `W_X` and `W_Y` as open parts by `[α, ξ] ↦ [α, ξ]` (`p1zb_points_W`); `p1zbNat_exists`, `p1zbNat_unique`: exactly one orientation of `∂̄_J` is complex at all smooth glued maps. **`p1zb_models`**: for models of small size whose transitions are the pull-back of forms, any two have a common space, bundle, section, evaluation and natural orientation, and the common part contains all solutions. `p1zb_orient`: the orientation `M.orient h` agrees with the natural one over an open and closed part which contains the smooth chart. |
