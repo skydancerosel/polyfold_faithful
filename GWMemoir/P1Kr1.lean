@@ -86,8 +86,9 @@ are locally finite shrinkings `T` of the family of charts, and for each of them:
    and `W` by the same section with the same orientation.  For it the conclusions of 4 hold, the
    section is zero at `u` exactly when `ψ ∘ u` is `J`-holomorphic, and every `J`-holomorphic stable
    map of genus `0` and class `[ℙ¹]` is isomorphic to some `ψ ∘ u` (`P1hqJ`).  The bundle of the
-   `(0,1)`-forms for `J`, and the comparison of the polyfold structures under `u ↦ ψ ∘ u`, are not
-   stated here.
+   `(0,1)`-forms for `J`, the complex orientation for `J`, and the comparison of the polyfold
+   structures under `u ↦ ψ ∘ u` are the subject of `p1ks_theorem_1_12_J_Z_weights`
+   (`GWMemoir.P1Ks14`) and not stated here.
 
 There are no hypotheses besides those on `δ`.  The multilinear map `Ψ` on cohomology and the map to
 `M̄_{0,3}`, which is a point, are not part of the statement.  The charts are those for one choice of
