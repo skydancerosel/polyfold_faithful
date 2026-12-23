@@ -49,7 +49,10 @@ variable (δ : ℕ → ℝ) (hδ : 0 < δ 0 ∧ StrictMono δ ∧ ∀ m, δ m < 
 weights** and every choice `B` of the tree charts.  The family `p1hiFam` is the one of
 `p1kk_theorem_1_12_weights`; `p1kjFamA` is the family of the charts `(a, η) ↦ ⊕_a exp_u(Θη)` at all
 centres `u` smooth on the components, for all local additions, all charts at the nodal values in
-which `exp` is affine, all frames `Θ`, and all radii for which these are charts.
+which `exp` is affine, all frames `Θ`, and all radii for which the chart is the composition of an
+sc-diffeomorphism onto an open set with one chart of `p1hiFam` (this is part of `P1kjChartS`,
+`P1kjChartN`, `P1kjChartT`, `P1kjChartC`).  That this holds for all small radii at every centre is
+`p1kjS_exists`, `p1kjN_all`, `p1kjT_all`, `p1kjC_all`; larger radii are not treated.
 
 1. the regularity of the objects is `(3, δ₀)`;
 2. the topology of `Z` is the same for the enlarged family;

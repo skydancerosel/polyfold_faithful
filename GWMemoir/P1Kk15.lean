@@ -37,7 +37,7 @@ p1wt_translate GWMemoir.p1kk_value_indep
 variable (δ : ℕ → ℝ) (hδ : 0 < δ 0 ∧ StrictMono δ ∧ ∀ m, δ m < 2 * Real.pi)
 
 /-- **Theorem 1.12 on the space of all stable maps, for every sequence of weights and every
-choice of the tree charts**, without hypotheses.  The statement is described at
+choice of the tree charts**, with no hypotheses besides the conditions in `P1hiBase`.  The statement is described at
 `p1kh_theorem_1_12_weights`. -/
 theorem p1kk_theorem_1_12_weights (B : p1wtT.P1hiBase δ hδ) : p1wtT.p1zfd δ hδ = δ 0 ∧
     Nonempty (P1hmShr (p1wtT.p1hiFam δ hδ (B := B) (Q := p1wtT.p1kdAll δ hδ B))) ∧

@@ -87,7 +87,7 @@ are locally finite shrinkings `T` of the family of charts, and for each of them:
    section is zero at `u` exactly when `ψ ∘ u` is `J`-holomorphic, and every `J`-holomorphic stable
    map of genus `0` and class `[ℙ¹]` is isomorphic to some `ψ ∘ u` (`P1hqJ`).  The bundle of the
    `(0,1)`-forms for `J`, the complex orientation for `J`, and the comparison of the polyfold
-   structures under `u ↦ ψ ∘ u` are the subject of `p1ks_theorem_1_12_J_Z_weights`
+   structures of `Z` under `u ↦ ψ ∘ u` are the subject of `p1ks_theorem_1_12_J_Z_weights`
    (`GWMemoir.P1Ks14`) and not stated here.
 
 There are no hypotheses besides those on `δ`.  For the multilinear map `Ψ` on cohomology
@@ -98,8 +98,9 @@ charts, and for the independence of it, see `p1kk_theorem_1_12_weights` and `p1k
 `S²` in place of the exponential map of the memoir's Definition 3.9: `(u + η)/|u + η|` at smooth maps,
 and `A ∘ ex_{u₀} η` at maps with a nodal domain, where `ex` is the addition in stereographic charts
 (`p1NLoc`) and `A` is a family in `PSL(2, ℂ)` depending on the point of the domain and constant near
-the nodes.  That the charts `⊕_a exp_u η` of Definition 3.9 are compatible with these is
-`p1kjZ_memoir_weights` (`GWMemoir.P1Kj24`).  The parameters `k'`, `δ'` are regularity parameters of the auxiliary representation of the
+the nodes.  For small radii the charts `⊕_a exp_u η` of Definition 3.9 are compatible with
+these: `p1kjS_exists`, `p1kjN_all`, `p1kjT_all`, `p1kjC_all` and `p1kjZ_memoir_weights`
+(`GWMemoir.P1Kj24`).  The parameters `k'`, `δ'` are regularity parameters of the auxiliary representation of the
 fibres; `Z`, `W` and the value do not depend on them.  See also `p1kh_theorem_1_12`. -/
 theorem p1kr_theorem_1_12_weights : p1wtT.p1zfd δ hδ = δ 0 ∧
     Nonempty (P1hmShr (p1wtT.p1hiFam δ hδ (B := p1wtT.p1hiBase0 δ hδ)

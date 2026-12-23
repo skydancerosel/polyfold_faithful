@@ -69,7 +69,9 @@ theorem p1kjc_fold_smooth (B : P1hiBase) (m : Fin 3) :
 /-- **All the memoir's charts**: for the types `N`, `T` as in `GWMemoir.P1kjIdx`; for the type `C`
 the centre `u` on the chain, the local addition `L`, affine in the charts `ψ₁`, `ψ₂` at the two
 nodal values, the frame `Θ`, the marked points and the radii; for the type `S` the local addition
-`L`, the smooth map `u` and the radius. -/
+`L`, the smooth map `u` and the radius.  The radii are those for which the chart is the composition of
+an sc-diffeomorphism onto an open set with one chart of `p1hiFam`; this holds for all small radii
+(`p1kjS_exists`, `p1kjN_all`, `p1kjT_all`, `p1kjC_all`). -/
 inductive P1kjIdxA (B : P1hiBase) (Q : P1hiExt B) : Type
   | NT (j : P1kjIdx B Q)
   | C (L : LocalAddition E2 S2) (u : chain3.X.S → S2) (Θ : chain3.X.S → E2 →L[ℝ] E2)
