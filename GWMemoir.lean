@@ -2105,6 +2105,8 @@ import GWMemoir.P1Hp6
 import GWMemoir.P1Hp7
 import GWMemoir.P1Hp8
 import GWMemoir.P1Hp9
+import GWMemoir.P1Hx1
+import GWMemoir.P1Hx2
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
