@@ -37,17 +37,29 @@ every control pair admissible perturbations λ exist, and for all of them
 of genus 0 and class [ℙ¹] with three marked points is isomorphic to an object of Z; for this the
 uniformization theorem in genus 0 is proved (`p1ua_unif`).
 
-This statement is narrower than the memoir's theorem in the following points:
+The general form is `memoir_theorem_1_12_p1_general` (`P1Fin12.lean`), on one model for every
+strictly increasing sequence of weights 0 < δ₀ < δ₁ < … < 2π:
 
-* Z consists of the stable maps in the images of finitely many charts, not of all stable maps of the
-  class; the value is 1 for every such model with the orientation above (`p1fb_model_value`), and no
-  comparison of two models is stated;
-* the αᵢ are smooth 2-forms of integral 1 supported in disjoint discs of a common radius in one
-  chart; that the integral depends only on the cohomology classes is not stated here;
-* W is given by its charts and complex linear transitions; it is not identified in the statement
-  with the bundle of all (0,1)-forms;
-* J is the standard structure and one weight sequence is used; independence of J and of the weights
-  is not stated here.
+* for all smooth 2-forms αᵢ on S² the invariant is ∫α₁ · ∫α₂ · ∫α₃; it depends on the cohomology
+  classes only, is linear in each αᵢ and symmetric (`P1Frm7.lean`);
+* it is so for the standard structure and for every smooth J on S² compatible with ω; for J the space,
+  the bundle and the orientation are those for the standard structure read through a biholomorphic
+  map ψ : (S², jStd) → (S², J);
+* the points and the linear fibres of W are those of the bundle of the (0,1)-forms of class (2, δ₀),
+  with the pull-back of forms as transitions and the section [α] ↦ [α, ∂̄_J α];
+* all objects of Z have genus 0 and class [ℙ¹], and two families of charts of small size give the same
+  space and the same evaluation map near the solutions (`P1Zf14.lean`).
+
+It is narrower than the memoir's theorem in the following points:
+
+* Z consists of the stable maps in the images of finitely many charts around the solutions, not of all
+  stable maps of the class. It is open among all of these for the topology defined by the charts, in
+  which classes on no chart are isolated points; this is not the natural topology of the memoir there;
+* W is compared with the bundle of the (0,1)-forms as a set with real linear fibres, not in its
+  topology or sc-structure;
+* for J ≠ jStd no charts are built from J, and it is not stated that the transported orientation is the
+  complex one for J;
+* ω is one fixed area form of S².
 
 ## Contents
 
@@ -689,7 +701,7 @@ This statement is narrower than the memoir's theorem in the following points:
 | `P1Fin8.lean`, `P1Fin9.lean` | Thm 1.12, Thm 1.11, Thm 1.10 | Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])` with no family, sizes or other data in the hypotheses. **`memoir_theorem_1_12_p1_main8`**: for every size there is a covering family below it with complex linear bundle transitions, and the conclusion of `memoir_theorem_1_12_p1_main7` holds, from four properties of families with small sizes: the transitions `N`–`C` and `C`–`C` (both proved, `P1NCa21.lean`), the pull-backs of forms at the pairs with a corner chart (`P1bx27HalvesC`), and the orientation over the glued points (`P1fbOri`). **`p1fb_invariant_eq_one`**: the plain form, with `∂Z = ∅`, compact solution set, index `6` and `∫ ev^*τ = 1` over every admissible perturbed solution set for every control pair; `p1fb_model_value`. Here `Z` is the space of stable maps on the images of the finitely many charts of the family; that these charts contain every solution is not part of the statement. |
 | `P1Fin10.lean` | Thm 1.10, Thm 1.12 | `p1fc_exists_transitions`: the strong polyfold bundle `W → Z` over a covering family of charts, with complex linear transitions, with no hypotheses; `p1fc_model_solutions`: its `Z` contains every solution of genus `0` and class `[ℙ¹]`. **`p1fc_invariant_eq_one`**, `memoir_theorem_1_12_p1_main9`: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])` with the value `1`, from one property of families with small sizes, the orientation over the glued points of the nodal charts (`P1fbOri`). |
 | `P1Fin11.lean` | Thm 1.12 | **`memoir_theorem_1_12_p1`**: Theorem 1.12 for `Z̄_{0,3}(ℙ¹, [ℙ¹])` with the value `1`, with no hypotheses: a strong polyfold bundle `W → Z`, `∂Z = ∅`, `∂̄_J` naturally oriented, of index `6`, with compact solution set; for every control pair admissible perturbations exist and for all of them the integral of `ev₁^*α₁ ∧ ev₂^*α₂ ∧ ev₃^*α₃` is `1`, for `αᵢ` of integral `1` supported in disjoint discs of a common radius in one chart (`P1DiscData`); `Z` contains every solution of genus `0` and class `[ℙ¹]`. `memoir_theorem_1_12_p1_all`: the same for all complex linear bundle transitions. |
-| `P1Fin12.lean` | Thms 1.7, 1.10, 1.11, 1.12 | **`memoir_theorem_1_12_p1_general`**: for every sequence of weights `0 < δ₀ < δ₁ < … < 2π` one model `W → Z` with a natural orientation of `∂̄_J` such that all objects of `Z` have genus `0` and class `[ℙ¹]` and `Z` is open among all such stable maps (`P1feOpen`), `W` is the bundle of the `(0,1)`-forms of class `(2, δ₀)`, and the invariant is `∫α₁ · ∫α₂ · ∫α₃` for all smooth `2`-forms, for the standard structure and for every `J` compatible with `ω`. |
+| `P1Fin12.lean` | Thms 1.7, 1.10, 1.11, 1.12 | **`memoir_theorem_1_12_p1_general`**: for every sequence of weights `0 < δ₀ < δ₁ < … < 2π` one model `W → Z` with a natural orientation of `∂̄_J` such that all objects of `Z` have genus `0` and class `[ℙ¹]` and `Z` is open among all such stable maps for the topology defined by the charts (`P1feOpen`), the points and the linear fibres of `W` are those of the bundle of the `(0,1)`-forms of class `(2, δ₀)`, and the invariant is `∫α₁ · ∫α₂ · ∫α₃` for all smooth `2`-forms, for the standard structure and for every `J` compatible with `ω`. |
 | `P1Jc1.lean`–`P1Jc9.lean` | Thm 1.12 (the almost complex structure) | For every smooth `J` on `S²` there is a biholomorphic map `ψ : (S², jStd) → (S², J)` (`p1jc_exists_unif`); `ψ ∘ u` has the areas of `u` on every component when `J` is compatible with `ω`, so `α ↦ ψ ∘ α` is a bijection of the stable maps, with the same isomorphisms, under which holomorphic maps and the class `[ℙ¹]` correspond (`P1jcUnif.push`, `P1jcUnif.sol_iff`). **`memoir_theorem_1_12_p1_J`**: Theorem 1.12 for `(S², ω, J)`, `J` any smooth almost complex structure compatible with `ω`, with the value `∫α₁ · ∫α₂ · ∫α₃`, and for every sequence of weights (`memoir_theorem_1_12_p1_J_weights`); a `J ≠ jStd` is given (`p1jc_J1_ne`). The space and the bundle for `J` are those of a model for `jStd` read through `ψ` and `dψ`, and `∂̄_J` has the orientation transported from there. |
 | `P1Zf1.lean`–`P1Zf14.lean` | Def 3.26, Thms 1.6, 3.13, 3.22, Thm 1.12 (the space `Z`) | Every object of every chart has arithmetic genus `0` (`p1zf_genus`), and class `[ℙ¹]` for families with small sizes (`p1zf_small_class`). Two families `F`, `F'` below one size: their charts are locally sc-diffeomorphic over isomorphic objects (`p1zf_cross`), the union is a polyfold (`p1zfU_theorem_3_22`, `p1zfU_polyfold`) on which `ev` is sc-smooth (`p1zfU_evaluation`), and both spaces are open in it and contain all solutions (**`p1zf_independence`**, **`p1zf_models`**). On the isomorphism classes of all stable maps of genus `0` and class `[ℙ¹]` with three marked points there is a Hausdorff topology, defined by all charts of the four kinds, in which every `Z_F` of small size is open with the induced topology (**`p1zf_family_open`**, `p1zfM_t2`); classes on no chart are isolated points of it. |
 | `P1Frm1.lean`–`P1Frm7.lean` | Thm 1.12 (the classes `αᵢ`) | The integral of a `2`-form over `S²` (`p1fmInt`): the same in all positive charts (`p1fmInt_eq_chart`), by partitions of unity, and as `∫ f dμ` for `α = f · ω`. A smooth `2`-form on `S²` is exact if and only if its integral is `0` (**`p1fmInt_eq_zero_iff`**). `pr₁^*α₁ ∧ pr₂^*α₂ ∧ pr₃^*α₃` for all smooth `2`-forms (`p1fmTau`, `p1fm_form_eq_wedge`). **`p1fm_model_value`**, **`memoir_theorem_1_12_p1_forms`**: on every model the invariant is `∫α₁ · ∫α₂ · ∫α₃`; it depends on the cohomology classes only (`p1fm_model_value_cohomologous`), is multilinear and symmetric; in total degree `6` only the degrees `(2, 2, 2)` occur (`p1fm_degrees`). |

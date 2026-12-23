@@ -11,8 +11,9 @@ HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Theorems 1.
 
 The statement of `GWMemoir.P1Fin11` with the extensions of `GWMemoir.P1Frm7` (all smooth `2`-forms),
 `GWMemoir.P1Wt5` (all sequences of weights), `GWMemoir.P1Jc9` (all compatible almost complex
-structures), `GWMemoir.P1WId26` (the bundle of the `(0,1)`-forms) and `GWMemoir.P1Zf4` (genus and
-class of all objects), on one model.
+structures), `GWMemoir.P1WId26` (the points and the linear fibres of `W` are those of the bundle of
+the `(0,1)`-forms), `GWMemoir.P1Zf4` (genus and class of all objects) and `GWMemoir.P1Zf14`
+(`Z` among all stable maps, for the topology defined by the charts), on one model.
 
 * `P1fbModel.StdConcl`: the conclusion for the standard structure `jStd`;
 * **`memoir_theorem_1_12_p1_general`**: for every sequence of weights there is a model `M` with all
@@ -65,11 +66,13 @@ theorem std_concl (h : M.Oriented) : M.StdConcl h := by
 
 end P1fbModel
 
-/-- **`Z_F` is open in the space of all stable maps**: `[α] ↦ [α]` is an open embedding `ι` of `|Z_F|`
-into the space of the isomorphism classes of all stable maps of arithmetic genus `0` and class
-`[ℙ¹]` with three marked points, and its range contains all solutions.  The topology of that space
-is defined by the charts of the four kinds of all families of small size (`GWMemoir.P1Zf11`);
-classes on no chart are isolated points of it. -/
+/-- **`Z_F` is open among all stable maps, for the topology defined by the charts**: `[α] ↦ [α]` is an
+open embedding `ι` of `|Z_F|` into the set of the isomorphism classes of all stable maps of class
+`(3, δ₀)`, of arithmetic genus `0` and class `[ℙ¹]`, with three marked points, and its range
+contains all solutions.  The topology of that set is defined by the charts of the four kinds of all
+families on the three chosen centre charts with radii below a chosen system (`GWMemoir.P1Zf11`).
+Classes on no such chart are isolated points of it; it is not the natural topology of the memoir
+there. -/
 def P1feOpen (δ : ℕ → ℝ) (hδ : 0 < δ 0 ∧ StrictMono δ ∧ ∀ m, δ m < 2 * Real.pi) (F : P1FinFam) :
     Prop :=
   ∀ T : (p1g2UC F.D).TransitionData,
@@ -87,16 +90,23 @@ There is a strong polyfold bundle `W → Z` over stable maps of class `(3, δ₀
 charts have the weights `δ`, with a natural orientation `h` of `∂̄_J`, such that
 
 1. every object of `Z` is a stable map of arithmetic genus `0`, with three marked points, of the
-   class `[ℙ¹]`, and `|Z|` is open in the space of all of these, in the topology of `P1feOpen`;
-2. `W` is the bundle of the `(0,1)`-forms of class `(2, δ₀)`: its transitions are the pull-back of
-   forms, its points are the classes `[α, ξ]`, and the section is `[α] ↦ [α, ∂̄_J α]`;
+   class `[ℙ¹]`, and `|Z|` is open in the set of all of these for the topology of `P1feOpen`;
+2. the points and the linear fibres of `W` are those of the bundle of the `(0,1)`-forms of class
+   `(2, δ₀)`: its transitions are the pull-back of forms, its points are the classes `[α, ξ]`, and
+   the section is `[α] ↦ [α, ∂̄_J α]`; the forms are continuous off the nodal points and have the
+   value `0` there;
 3. the conclusion of Theorem 1.12 holds for the standard structure `jStd` (`P1fbModel.StdConcl`);
 4. it holds for every smooth almost complex structure `J` on `S²` compatible with `ω`, for the
    objects `ψ ∘ u`, with `ψ : (S², jStd) → (S², J)` any biholomorphic map (`P1fbModel.JConcl`), and
-   such maps `ψ` exist.
+   such maps `ψ` exist.  Items 1 and 2 are stated for `jStd` only.
 
 Readings.  `Z` consists of the stable maps in the images of finitely many charts, not of all stable
-maps of the class. -/
+maps of the class.  The bundle of item 2 is compared as a set with real linear fibres, not in its
+topology or sc-structure.  For `J` the space, the bundle and the orientation are those for `jStd`
+read through `ψ` and `dψ`; `∂̄_J(ψ ∘ u) = dψ ∘ ∂̄u` is proved in `GWMemoir.P1Jc5`.  The value is a
+product of integrals for each triple of forms (`GWMemoir.P1Frm7` for the dependence on the
+cohomology classes, linearity and symmetry); the class `γ^*(PD τ)` of the memoir does not occur, since
+`M̄_{0,3}` is a point.  `ω` is one fixed area form of `S²`. -/
 theorem memoir_theorem_1_12_p1_general (δ : ℕ → ℝ)
     (hδ : 0 < δ 0 ∧ StrictMono δ ∧ ∀ m, δ m < 2 * Real.pi) :
     ∃ (M : P1fbModel) (h : M.Oriented),
