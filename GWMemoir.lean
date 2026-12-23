@@ -1932,6 +1932,11 @@ import GWMemoir.P1OrjL7
 import GWMemoir.P1OrjL8
 import GWMemoir.P1OrjL9
 import GWMemoir.P1Fin11
+import GWMemoir.P1Wt1
+import GWMemoir.P1Wt2
+import GWMemoir.P1Wt3
+import GWMemoir.P1Wt4
+import GWMemoir.P1Wt5
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
