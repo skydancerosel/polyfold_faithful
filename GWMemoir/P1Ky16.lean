@@ -143,7 +143,9 @@ variable (Q h hc X L u Θ ψ₁ ψ₂ y₀ S₁ S₂) in
 /-- **The memoir's bundle chart at a centre with two nodes**, with the radii `r`, `s`: the chart
 `(a₁, a₂, η) ↦ ⊕_a exp_u(Θη)` of Definition 3.9 (`GWMemoir.P1kjChartC`) together with the strong
 bundle in which a vector over `(a₁, a₂, η)` represents the form
-`Γ(⊕_a u, ⊕_a exp_u(Θη)) ⊕̂_a ξ`. -/
+`Γ(⊕_a u, ⊕_a exp_u(Θη)) ⊕̂_a ξ`.  The vector `ξ` is given by its coordinate in the fibre of `W`, and the fibre over `a` is the
+image of the projection `ρ_a` in this coordinate; that this is the memoir's condition `ρ_a ξ = ξ`, with
+`ρ_a` formed along `u` in the charts at the nodal values, is not stated. -/
 def P1kyChartC (r s : ℝ) (Y : Σ Ψ : p1hmZCat.Uniformizer, P1hmBd Ψ) : Prop :=
   ∃ (hl : ∃ m, D.lab = p1cdTau m) (hq : Q.QC D) (hr : 0 < r) (hs : 0 < s) (hle : r ≤ D.r)
     (τ : p1kjOC B (D.cut hr hs) → (p1hiFam (Q := Q) (.C D h hl hc hq)).O) (hτ : Injective τ),

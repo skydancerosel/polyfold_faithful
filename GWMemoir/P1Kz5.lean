@@ -60,7 +60,7 @@ bundle charts of `W` over all charts of Theorem 1.12 and of the bundle charts
 `(a, η, ξ) ↦ Γ(⊕_a u, ⊕_a exp_u(Θη)) ⊕̂_a ξ` over the charts of Definition 3.9 at smooth centres `u`
 on `S²` and at normalized smooth centres with one or two nodes, for all local additions `exp`
 which are affine in charts at the nodal values, all complex linear trivialisations `Γ`, and all
-radii up to a positive bound which depends on the other data.  That such charts exist at every
+radii up to a positive bound which depends on the other data.  That the added charts have this form is `p1wtT.p1kzFam_memoir`.  That such charts exist at every
 smooth stable map is `GWMemoir.p1kz_exists_weights`.
 
 * The charts of the bases define the topology of `Z`, countably many cover it (those of Theorem 1.12

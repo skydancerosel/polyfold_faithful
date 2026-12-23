@@ -100,7 +100,9 @@ and `A ∘ ex_{u₀} η` at maps with a nodal domain, where `ex` is the addition
 (`p1NLoc`) and `A` is a family in `PSL(2, ℂ)` depending on the point of the domain and constant near
 the nodes.  For small radii the charts `⊕_a exp_u η` of Definition 3.9 are compatible with
 these: `p1kjS_exists`, `p1kjN_all`, `p1kjT_all`, `p1kjC_all` and `p1kjZ_memoir_weights`
-(`GWMemoir.P1Kj24`).  The parameters `k'`, `δ'` are regularity parameters of the auxiliary representation of the
+(`GWMemoir.P1Kj24`).  These charts alone cover `Z` and give its topology (`p1kvZ_memoir_weights`,
+`GWMemoir.P1Kv21`), and the bundle charts of formula (3.9) over them are, for small radii, strongly
+compatible with `W` (`p1kzZ_bundles_weights`, `GWMemoir.P1Kz5`).  The parameters `k'`, `δ'` are regularity parameters of the auxiliary representation of the
 fibres; `Z`, `W` and the value do not depend on them.  See also `p1kh_theorem_1_12`. -/
 theorem p1kr_theorem_1_12_weights : p1wtT.p1zfd δ hδ = δ 0 ∧
     Nonempty (P1hmShr (p1wtT.p1hiFam δ hδ (B := p1wtT.p1hiBase0 δ hδ)

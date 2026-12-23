@@ -241,7 +241,9 @@ theorem p1kwN_fam (hq : Q.QN D) (hR : P1kaNb B D.r) (hC : P1kjCen L u Θ ψ)
 variable (Q h hc X L u Θ ψ y₀ S) in
 /-- **The memoir's bundle chart at a centre with one node**, with the radii `r`, `s`: the chart
 `(a, η) ↦ ⊕_a exp_u(Θη)` of Definition 3.9 (`GWMemoir.P1kjChartN`) together with the strong bundle in
-which a vector over `(a, η)` represents the form `Γ(⊕_a u, ⊕_a exp_u(Θη)) ⊕̂_a ξ`. -/
+which a vector over `(a, η)` represents the form `Γ(⊕_a u, ⊕_a exp_u(Θη)) ⊕̂_a ξ`.  The vector `ξ` is given by its coordinate in the fibre of `W`, and the fibre over `a` is the
+image of the projection `ρ_a` in this coordinate; that this is the memoir's condition `ρ_a ξ = ξ`, with
+`ρ_a` formed along `u` in the charts at the nodal values, is not stated. -/
 def P1kwChartN (r s : ℝ) (Y : Σ Ψ : p1hmZCat.Uniformizer, P1hmBd Ψ) : Prop :=
   ∃ (hq : Q.QN D) (hr : 0 < r) (hs : 0 < s) (hle : r ≤ D.r)
     (τ : p1kjON B (D.cut hr hs) → (p1hiFam (Q := Q) (.N D h hc hq)).O) (hτ : Injective τ),

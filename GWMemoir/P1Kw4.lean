@@ -207,7 +207,8 @@ variable {f : NN → NN → (Fin N → ℝ) → ℝ} (hf : ∀ i j, ContDiff ℝ
 
 include hC1 hf in
 /-- **The neck lemma.**  Multiplication of the hat glued form by a smooth function `f(⊕_b h)` of the
-glued sections, near the node, as a family of fibre maps over `(b, h)`, across `b = 0`. -/
+glued sections, near the node, as a family of fibre maps over `(b, h)`, across `b = 0`.  The result is prescribed on the
+two sides of the neck, multiplied by the cut-off `p1bxTh S`. -/
 theorem p1kw_exists_neck {S : ℝ} (hS : 2 ≤ S) (hdisc : P1bx9Disc (p1bvA0 C) S) {G : Set QQ}
     (hG : IsOpen G) {b : QQ → ℂ} (hb : IsScSmooth (E := parDom V W) (F := ScBanach.const ℂ) G b)
     (hb2 : ∀ q ∈ G, ‖b q‖ < 1 / 2) {ξ : QQ → (p1bxPr C.δ C.h0 C.hmono N) 0}

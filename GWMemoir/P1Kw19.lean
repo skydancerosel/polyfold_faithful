@@ -9,7 +9,7 @@ HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Definition 
 and §4.4, for genus `0`, three marked points, `Q = S²` and the class `[ℙ¹]`, over the stable maps
 with domain `S²` (type `S`) and with one node, two marked points on the ghost sphere and one on the
 main sphere (type `N`).  The types with three marked points on the ghost sphere and with two nodes
-are not treated.
+are treated in `GWMemoir.P1Kx6` and `GWMemoir.P1Ky18`.
 
 * `P1kwOver`: a bundle chart is strongly compatible with the bundle family of `W`: it is comparable,
   with forms, at every point with one of its charts, and its section represents `∂̄`;

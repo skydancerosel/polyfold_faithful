@@ -8,7 +8,7 @@ HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Definition 
 and §4.4, for genus `0`, three marked points, `Q = S²` and the class `[ℙ¹]`, over the stable maps
 with domain `S²` (type `S`) and with one node, two marked points on the ghost sphere and one on the
 main sphere (type `N`).  The types with three marked points on the ghost sphere and with two nodes
-are not treated.  Let `δ` be strictly increasing with `0 < δ₀` and all `δ_m < 2π`; `p1wtT.c δ hδ` is the constant `c` with the weights `δ`
+are treated in `GWMemoir.P1Kx6` and `GWMemoir.P1Ky18`.  Let `δ` be strictly increasing with `0 < δ₀` and all `δ_m < 2π`; `p1wtT.c δ hδ` is the constant `c` with the weights `δ`
 (`GWMemoir.P1Wt3`).
 
 * **`p1kwZ_bundles_weights`**: the bundle family of `W` with the memoir's bundle charts of the types
