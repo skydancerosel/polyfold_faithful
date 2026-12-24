@@ -2950,6 +2950,7 @@ import GWMemoir.General.GluedLinearPatching
 import GWMemoir.General.GluedLinearCutoffs
 import GWMemoir.General.GluedLinearNodes
 import GWMemoir.General.GluedLinearAdditive
+import GWMemoir.General.NeckOps
 import GWMemoir.General.GluedLinearReadings
 import GWMemoir.General.GluedLinearAssembly
 import GWMemoir.General.GluedLinearFamily

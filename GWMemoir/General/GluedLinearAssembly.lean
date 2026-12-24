@@ -5,7 +5,7 @@ import GWMemoir.General.GluedLinearReadings
 
 HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, §4.3: for a family of operators
 `T_b : H^{3+n,δ_n}_c(u^*TQ) → H^{2+n,δ_n}(Λ)`, `b ∈ B`, which on the necks are the filled operators of
-a `NeckFamily`, the parametrix near the nodal points, with bounds independent of `b`, at all the nodal
+a `NeckOps`, the parametrix near the nodal points, with bounds independent of `b`, at all the nodal
 points at once.
 
 * `IsCentre.IsNeckRep Z T`: `T_b` is given on the necks by the filled operator `Z.op b`, and is local
@@ -31,38 +31,6 @@ namespace GWMemoir.General
 
 open HolAtlas P1soHolChart
 
-/-! ## 1. Differentiability of the parametrix -/
-
-section Diff
-
-variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {ι : Type*}
-  {k : ℕ} {δ : ℝ}
-
-lemma NeckData.differentiable_par {D : NeckData E ι} {ξ : ι → ℝ × ℝ → E} (h0 : 0 < δ) (h1 : δ < 2 * π)
-    (hk : 2 ≤ k) (hξ : UniCyl k δ ξ) (i : ι) : Differentiable ℝ (D.par ξ i) := by
-  have d1 : Differentiable ℝ (D.q ξ i) := (((D.uniSmooth_Φ).smooth i).differentiable (by simp)).clm_apply
-    (NeckData.differentiable_two (D := D) h0 h1 hk (NeckData.uni_rhs h0.le hξ) i)
-  have d2 : Differentiable ℝ (D.antSol ξ i).2 :=
-    (dbarSol_spec D.J_sq h0 h1 hk (NeckData.antC_class (D := D) i h0.le hξ)).2.differentiable
-  have d3 : Differentiable ℝ (D.P ξ i) :=
-    (d2.comp (differentiable_id.sub_const _)).add_const _
-  have d4 : ∀ {φ : ℝ → ℝ}, ContDiff ℝ ∞ φ → Differentiable ℝ fun x => φ (D.b i x) := fun hφ =>
-    ((D.uniSmooth_phi hφ).smooth i).differentiable (by simp)
-  exact ((((d4 Neck.contDiff_F3).smul (d1.sub_const _)).const_add _)).sub
-    ((d4 Neck.contDiff_F4).smul d3)
-
-lemma NeckFamily.differentiable_par {m : ℕ} {X : NodalSurface m} {B : Type*} (Z : NeckFamily X E B)
-    {f : nodalPts X → ℝ × ℝ → E} (h0 : 0 < δ) (h1 : δ < 2 * π) (hk : 2 ≤ k) (hf : UniCyl k δ f)
-    (b : B) (x : nodalPts X) : Differentiable ℝ (Z.par b f x) := by
-  rw [NeckFamily.par]
-  split_ifs with hx
-  · exact NeckData.differentiable_par h0 h1 hk
-      (hf.reindex fun j : Z.Glued (fun _ : Unit => b) (nodeOf x) => j.1.2) _
-  · exact LinCoeff.differentiable_par _ h0 h1 hk
-      (hf.reindex fun j : Z.Free (fun _ : Unit => b) (nodeOf x) => j.1.2) _
-
-end Diff
-
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
   {m : ℕ} {X : NodalSurface m} {u : X.S → Q} {JJ : ComplexAlong (E := E) u}
@@ -72,7 +40,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 
 /-- **The operators near the nodal points**: on the necks `T_b` is the filled operator `Z.op b`, and
 `T_b η` vanishes at the points off the necks near which `η` vanishes. -/
-structure IsCentre.IsNeckRep (h : IsCentre A δ) (Z : NeckFamily X E B)
+structure IsCentre.IsNeckRep (h : IsCentre A δ) (Z : NeckOps X E B)
     (T : B → ScOperator h.sections (h.forms JJ)) : Prop where
   neck : ∀ b v x p, 0 < p.1 → (A.neckPatch h.sep x).formFun (h.form JJ (T b 0 v)) (A.neckPt x p) =
     Z.op b (A.nv (h.sec v)) x p
@@ -137,12 +105,15 @@ theorem IsCentre.exists_cutPair (h : IsCentre A δ) (hD : A.DisjointNecks) :
 
 namespace IsCentre
 
-variable {h : IsCentre A δ} (hD : A.DisjointNecks) {Z : NeckFamily X E B}
+variable {h : IsCentre A δ} (hD : A.DisjointNecks) {Z : NeckOps X E B}
   {T : B → ScOperator h.sections (h.forms JJ)} (hT : h.IsNeckRep Z T) {C : CutPair h.sections (h.forms JJ)}
   (hC : h.IsCutPair C) {n : ℕ} {ι : Type*}
 
 include h in
 lemma pos' (n : ℕ) : 0 < δ n := h.pos.trans_le (h.mono.monotone (Nat.zero_le n))
+
+include h in
+lemma lt_of_succ {r : ℝ} (hρ : δ (n + 1) < r) : δ n < r := (h.mono n.lt_succ_self).trans hρ
 
 lemma _root_.GWMemoir.General.UniHalf.castk {k k' : ℕ} {d : ℝ} {ι : Type*} {q : ι → ℝ × ℝ → E}
     (hq : UniHalf k d q) (e : k = k') : UniHalf k' d q := e ▸ hq
@@ -151,18 +122,18 @@ lemma _root_.GWMemoir.General.UniCyl.castk {k k' : ℕ} {d : ℝ} {ι : Type*} {
     (hq : UniCyl k d q) (e : k = k') : UniCyl k' d q := e ▸ hq
 
 /-- **The parametrix of a bounded family of forms.** -/
-theorem exists_parSec {w : ι → h.forms JJ n} {K : ℝ} (hw : ∀ i, ‖w i‖ ≤ K) (b : ι → B) :
+theorem exists_parSec (hρ : δ n < Z.ρ) {w : ι → h.forms JJ n} {K : ℝ} (hw : ∀ i, ‖w i‖ ≤ K) (b : ι → B) :
     ∃ (s : ι → h.sections n) (K' : ℝ), (∀ i, ‖s i‖ ≤ K') ∧
       ∀ i, h.secL n (s i) = A.parSec h.sep Z (b i) (h.formL JJ n (w i)) := by
   have hf := h.uniCyl_formReads hw
-  obtain ⟨⟨K₁, h1⟩, h2⟩ := NeckFamily.par_bound (Z := Z) (b := b)
-    (f := fun i => A.formReads h.sep (h.formL JJ n (w i))) (h.pos' n) (h.lt n) (by omega) hf
+  obtain ⟨⟨K₁, h1⟩, h2⟩ := NeckOps.par_bound (Z := Z) (b := b)
+    (f := fun i => A.formReads h.sep (h.formL JJ n (w i))) (h.pos' n) (h.lt n) hρ (by omega) hf
   exact h.exists_sumSec theta3 ((h2.castk (by omega : 2 + n + 1 = 3 + n)) _ uniSmooth_halfCut)
-    (fun i x => NeckFamily.cst_partner (Z := Z) (b := b)
-      (f := fun i => A.formReads h.sep (h.formL JJ n (w i))) (h.pos' n) (h.lt n) (by omega) hf i x)
+    (fun i x => NeckOps.cst_partner (Z := Z) (b := b)
+      (f := fun i => A.formReads h.sep (h.formL JJ n (w i))) (h.pos' n) (h.lt n) hρ (by omega) hf i x)
     (fun i x => h1 (i, x))
 
-lemma parSec_lin (b : B) (r : ℝ) (v w : h.forms JJ n) :
+lemma parSec_lin (hρ : δ n < Z.ρ) (b : B) (r : ℝ) (v w : h.forms JJ n) :
     A.parSec h.sep Z b (h.formL JJ n (r • v + w)) =
       r • A.parSec h.sep Z b (h.formL JJ n v) + A.parSec h.sep Z b (h.formL JJ n w) := by
   have hv := (h.uniCyl_formReads (w := fun _ : Unit => v) (fun _ => le_rfl)).reindex
@@ -174,19 +145,19 @@ lemma parSec_lin (b : B) (r : ℝ) (v w : h.forms JJ n) :
     rw [map_add, map_smul]; exact formReads_lin _ _ _
   rw [parSec, parSec, parSec, ← sumSec_lin, e]
   congr 1
-  · exact funext fun x => NeckFamily.cst_lin (h.pos' n) (h.lt n) (by omega) hv hw r b x
+  · exact funext fun x => Z.cst_lin (h.pos' n) (h.lt n) hρ (by omega) hv hw r b x
   · funext x p
-    rw [NeckFamily.cst_lin (h.pos' n) (h.lt n) (by omega) hv hw r b x,
-      NeckFamily.par_lin (h.pos' n) (h.lt n) (by omega) hv hw r b x p]
+    rw [Z.cst_lin (h.pos' n) (h.lt n) hρ (by omega) hv hw r b x,
+      Z.par_lin (h.pos' n) (h.lt n) hρ (by omega) hv hw r b x p]
     simp only [Pi.add_apply, Pi.smul_apply]
     module
 
 variable (h Z) in
 /-- **The parametrix on a level**, bounded independently of the parameter. -/
-theorem exists_par (n : ℕ) : ∃ N : B → h.forms JJ n →L[ℝ] h.sections n, (∃ K, ∀ b, ‖N b‖ ≤ K) ∧
+theorem exists_par (n : ℕ) (hρ : δ n < Z.ρ) : ∃ N : B → h.forms JJ n →L[ℝ] h.sections n, (∃ K, ∀ b, ‖N b‖ ≤ K) ∧
     ∀ b w, h.secL n (N b w) = A.parSec h.sep Z b (h.formL JJ n w) :=
-  h.exists_secOp n (fun b r v w => parSec_lin b r v w)
-    (exists_parSec (w := fun i : B × {v : h.forms JJ n // ‖v‖ ≤ 1} => i.2.1) (fun i => i.2.2) fun i => i.1)
+  h.exists_secOp n (fun b r v w => parSec_lin hρ b r v w)
+    (exists_parSec hρ (w := fun i : B × {v : h.forms JJ n // ‖v‖ ≤ 1} => i.2.1) (fun i => i.2.2) fun i => i.1)
 
 /-! ## 4. The left remainder -/
 
@@ -275,13 +246,13 @@ theorem exists_left (hρ : δ (n + 1) < Z.ρ) {N : B → h.forms JJ n →L[ℝ] 
       rw [h1, capCut_zero (by linarith), zero_smul, zero_smul, sub_zero]
   have hop : UniCyl (2 + n) (δ n) fun q : ι × nodalPts X => Z.op (b q.1) (H q.1) q.2 :=
     (h.uniCyl_formReads hξ).congr fun q p => congrFun (congrFun (e1 q.1) q.2) p
-  obtain ⟨⟨K₁, h1⟩, h2⟩ := NeckFamily.left_bound (Z := Z) (b := b) (h := H) (c₀ := c₀) (by omega)
-    (h.pos' n) (h.lt n) (h.pos' (n + 1)) (h.lt (n + 1)) hρ
+  obtain ⟨⟨K₁, h1⟩, h2⟩ := NeckOps.left_bound (Z := Z) (b := b) (h := H) (c₀ := c₀) (by omega)
+    (h.pos' n) (h.lt n) (h.lt_of_succ hρ) (h.pos' (n + 1)) (h.lt (n + 1)) hρ
     (fun i x p hp => by change cutAt 4 p.1 • _ = _; rw [cutAt_zero (by linarith), zero_smul])
     (fun i x => nodeVal_partner _ x) hh hK₀ hop
   have hs : ∀ i x, Z.cst (b i) (Z.op (b i) (H i)) (partner x) = Z.cst (b i) (Z.op (b i) (H i)) x :=
-    fun i x => NeckFamily.cst_partner (Z := Z) (b := b) (f := fun i => Z.op (b i) (H i)) (h.pos' n)
-      (h.lt n) (by omega) hop i x
+    fun i x => NeckOps.cst_partner (Z := Z) (b := b) (f := fun i => Z.op (b i) (H i)) (h.pos' n)
+      (h.lt n) (h.lt_of_succ hρ) (by omega) hop i x
   obtain ⟨s, K₂, h3, h4⟩ := h.exists_sumSec (n := n + 1) theta3
     (g := fun i x p => halfCut p.1 • (Z.par (b i) (Z.op (b i) (H i)) x p - H i x p -
       (Z.cst (b i) (Z.op (b i) (H i)) x - c₀ i x)))
@@ -297,7 +268,7 @@ theorem exists_left (hρ : δ (n + 1) < Z.ρ) {N : B → h.forms JJ n →L[ℝ] 
   have gper' : ∀ x s t, halfCut (s, t + 1).1 • (Z.par (b i) (Z.op (b i) (H i)) x (s, t + 1) -
       Z.cst (b i) (Z.op (b i) (H i)) x) = halfCut (s, t).1 •
         (Z.par (b i) (Z.op (b i) (H i)) x (s, t) - Z.cst (b i) (Z.op (b i) (H i)) x) := fun x s t =>
-    ((NeckFamily.par_bound (Z := Z) (b := b) (f := fun i => Z.op (b i) (H i)) (h.pos' n) (h.lt n)
+    ((NeckOps.par_bound (Z := Z) (b := b) (f := fun i => Z.op (b i) (H i)) (h.pos' n) (h.lt n) (h.lt_of_succ hρ)
       (by omega) hop).2 _ uniSmooth_halfCut).per (i, x) s t
   rw [h4, map_sub, hN, parSec, e1]
   refine section_ext (A := A) (fun x => ?_) (fun x p hp => ?_) fun y hy => ?_
@@ -375,10 +346,10 @@ lemma uniCyl_right (hρ : δ (n + 1) < Z.ρ) {f : ι → nodalPts X → ℝ × �
     UniCyl (2 + (n + 1)) (δ (n + 1)) fun (q : ι × nodalPts X) p =>
       cutAt 3 p.1 • (Z.op (b q.1) (Z.par (b q.1) (f q.1)) q.2 p - f q.1 q.2 p) +
         (1 / 2 * deriv (cutAt 3) p.1) • Z.par (b q.1) (f q.1) q.2 p := by
-  obtain ⟨⟨K₁, h1⟩, h2⟩ := NeckFamily.par_bound (Z := Z) (b := b) (f := f) (h.pos' n) (h.lt n)
+  obtain ⟨⟨K₁, h1⟩, h2⟩ := NeckOps.par_bound (Z := Z) (b := b) (f := f) (h.pos' n) (h.lt n) (h.lt_of_succ hρ)
     (by omega) hf
-  have h3 := NeckFamily.right_bound (Z := Z) (b := b) (f := f) (h.pos' n) (h.lt n) (by omega) hf
-    (h.nonneg (n + 1)) (by linarith [h.pos' n])
+  have h3 := NeckOps.right_bound (Z := Z) (b := b) (f := f) (h.pos' n) (h.lt n) (h.lt_of_succ hρ) (by omega) hf
+    (h.nonneg (n + 1)) hρ
   have hd := h.nonneg (n + 1)
   have g1 := (h3.castk (by omega : 2 + n + 1 = 2 + (n + 1))).cut hd theta3
   have g2 := (h2.castk (by omega : 2 + n + 1 = 2 + (n + 1))).raise (h.nonneg n) hd (contDiff_half_deriv 3)
@@ -390,12 +361,12 @@ lemma uniCyl_right (hρ : δ (n + 1) < Z.ρ) {f : ι → nodalPts X → ℝ × �
 
 include hD hC in
 /-- The readings of the parametrix of `σ ξ`. -/
-lemma nv_parSec (b : B) (v : h.forms JJ n) {s : h.sections n}
+lemma nv_parSec (hρ : δ n < Z.ρ) (b : B) (v : h.forms JJ n) {s : h.sections n}
     (hs : h.secL n s = A.parSec h.sep Z b (h.formL JJ n v)) (x : nodalPts X) {p : ℝ × ℝ} (hp : 0 < p.1) :
     A.nv (h.secL n s) x p = cutAt 3 p.1 • Z.par b (A.formReads h.sep (h.formL JJ n v)) x p := by
   have hv := (h.uniCyl_formReads (w := fun _ : Unit => v) (fun _ => le_rfl))
-  have h2 := (NeckFamily.par_bound (Z := Z) (b := fun _ : Unit => b)
-    (f := fun _ => A.formReads h.sep (h.formL JJ n v)) (h.pos' n) (h.lt n) (by omega) hv).2
+  have h2 := (NeckOps.par_bound (Z := Z) (b := fun _ : Unit => b)
+    (f := fun _ => A.formReads h.sep (h.formL JJ n v)) (h.pos' n) (h.lt n) hρ (by omega) hv).2
   rw [hs, parSec, nv_sumSec hD theta3 (fun x s t => (h2 _ uniSmooth_halfCut).per ((), x) s t) hp]
   rcases le_total p.1 2 with hp2 | hp2
   · rw [cutAt_zero (a := 3) (by linarith), zero_smul, zero_smul]
@@ -403,7 +374,7 @@ lemma nv_parSec (b : B) (v : h.forms JJ n) {s : h.sections n}
 
 include hD hT hC in
 /-- The readings of `T_b N_b σ ξ - σ ξ`. -/
-lemma formFun_right (b : B) (v : h.forms JJ n) {s : h.sections n}
+lemma formFun_right (hρ : δ n < Z.ρ) (b : B) (v : h.forms JJ n) {s : h.sections n}
     (hs : h.secL n s = A.parSec h.sep Z b (h.formL JJ n (C.σF n v))) (x : nodalPts X) {p : ℝ × ℝ}
     (hp : 0 < p.1) :
     (A.neckPatch h.sep x).formFun (h.formL JJ n (T b n s)) (A.neckPt x p) -
@@ -417,12 +388,12 @@ lemma formFun_right (b : B) (v : h.forms JJ n) {s : h.sections n}
   have e5 := formFun_cutF hD hC v x hp
   set f := A.formReads h.sep (h.formL JJ n (C.σF n v)) with hfd
   have e1 : ∀ x p, 0 < p.1 → A.nv (h.secL n s) x p = cutAt 3 p.1 • Z.par b f x p :=
-    fun x p hp => nv_parSec hD hC b _ hs x hp
+    fun x p hp => nv_parSec hD hC hρ b _ hs x hp
   have e3 : cutAt 3 p.1 • f x p = f x p := by
     rw [e4, smul_smul,
       cut_mul (a := 4) (fun s hs => cutAt_one' hs (by norm_num)) (fun s hs => cutAt_zero hs)]
   have e6 := Z.op_mul (contDiff_cutAt 3) (fun s hs => cutAt_one' hs (by norm_num)) b
-    (h := Z.par b f) (fun x p _ => Z.differentiable_par (h.pos' n) (h.lt n) (by omega) hf b x p) e1 x hp
+    (h := Z.par b f) (fun x p _ => Z.differentiable_par (h.pos' n) (h.lt n) hρ (by omega) hf b x p) e1 x hp
   rw [neck_level hT _ _ x hp, e5, ← e4, e6, smul_sub, e3]
   rcases lt_or_ge p.1 3 with h6 | h6
   · have e7 : f x p = 0 := by rw [← e3, cutAt_zero (a := 3) h6.le, zero_smul]
@@ -431,7 +402,7 @@ lemma formFun_right (b : B) (v : h.forms JJ n) {s : h.sections n}
 
 include hD hT hC in
 /-- `T_b N_b σ ξ - σ ξ` has the readings of `uniCyl_right`. -/
-lemma form_right (b : B) (v : h.forms JJ n) {s : h.sections n}
+lemma form_right (hρ : δ n < Z.ρ) (b : B) (v : h.forms JJ n) {s : h.sections n}
     (hs : h.secL n s = A.parSec h.sep Z b (h.formL JJ n (C.σF n v))) {s' : h.forms JJ (n + 1)}
     {G : nodalPts X → ℝ × ℝ → E} (hG : ∀ x s t, G x (s, t + 1) = G x (s, t))
     (hGe : ∀ x p, G x p = cutAt 3 p.1 • (Z.op b (Z.par b (A.formReads h.sep
@@ -444,7 +415,7 @@ lemma form_right (b : B) (v : h.forms JJ n) {s : h.sections n}
     fun y hy => ?_
   · refine (formFun_sumForm hD neckTheta_capCut hG hp).trans ?_
     rw [hGe]
-    refine (formFun_right hD hT hC b v hs x hp).symm.trans ?_
+    refine (formFun_right hD hT hC hρ b v hs x hp).symm.trans ?_
     rw [← formFun_sub, ← map_sub]
   · rw [sumForm_off neckTheta_capCut hy, map_sub]
     refine (Eq.symm (sub_eq_zero.2 ?_))
@@ -476,7 +447,7 @@ theorem exists_right (hρ : δ (n + 1) < Z.ρ) {N : B → h.forms JJ n →L[ℝ]
     (uniCyl_right (h := h) hρ hf1 b).congr fun q p => (hg _ _ _).symm
   obtain ⟨s, K₂, h4, h5⟩ := h.exists_sumForm (JJ := JJ) (n := n + 1) hg1
   refine ⟨s, K₂, h4, fun i => ?_⟩
-  refine form_right hD hT hC (b i) (w i) (hN _ _) (fun x => hg1.per (i, x)) (fun x p => ?_) (h5 i)
+  refine form_right hD hT hC (h.lt_of_succ hρ) (b i) (w i) (hN _ _) (fun x => hg1.per (i, x)) (fun x p => ?_) (h5 i)
   rw [hg, hf]
 
 include hD hT hC in
@@ -549,7 +520,7 @@ private lemma extend_bdd {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V
   exact ⟨K, by filter_upwards [hU] with p hp; rw [extend_mem hp]; exact hK _⟩
 
 variable {h : IsCentre A δ} (hD : A.DisjointNecks) {U : Set P}
-  (hU : U ∈ 𝓝 p₀) {Z : NeckFamily X E U} {T : P → ScOperator h.sections (h.forms JJ)}
+  (hU : U ∈ 𝓝 p₀) {Z : NeckOps X E U} {T : P → ScOperator h.sections (h.forms JJ)}
   (hT : h.IsNeckRep Z fun b : U => T b) {C : CutPair h.sections (h.forms JJ)} (hC : h.IsCutPair C)
 
 include hD hU hT hC in
@@ -561,8 +532,8 @@ theorem exists_neckParametrix (n : ℕ) (hρ : δ (n + 1) < Z.ρ) (hb : BddNear 
   let V : Set P := {p | p ∈ U ∧ ‖T p n‖ ≤ K}
   have hV : V ∈ 𝓝 p₀ := by filter_upwards [hU, hK] with p h1 h2 using ⟨h1, h2⟩
   let j : V → U := fun p => ⟨p.1, p.2.1⟩
-  obtain ⟨N, hN, hN1⟩ := IsCentre.exists_par (JJ := JJ) h Z n
-  obtain ⟨N', hN', hN1'⟩ := IsCentre.exists_par (JJ := JJ) h Z (n + 1)
+  obtain ⟨N, hN, hN1⟩ := IsCentre.exists_par (JJ := JJ) h Z n (h.lt_of_succ hρ)
+  obtain ⟨N', hN', hN1'⟩ := IsCentre.exists_par (JJ := JJ) h Z (n + 1) hρ
   obtain ⟨KL, hKL, hKL1⟩ := h.exists_secOp (n + 1) (P := V)
     (Φ := fun p v => h.secL n (N (j p) (T p n (C.σE n v)) - C.σE n v))
     (fun p r v w => by rw [← map_smul, ← map_add]; congr 1; simp only [map_add, map_smul]; module)

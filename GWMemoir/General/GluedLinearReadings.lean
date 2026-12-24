@@ -1,4 +1,4 @@
-import GWMemoir.General.GluedLinearAdditive
+import GWMemoir.General.NeckOps
 import GWMemoir.General.GluedLinearPatching
 import GWMemoir.General.CRSectionLocalCharts
 
@@ -304,7 +304,7 @@ lemma formReads_lin (r : ℝ) (ξ ξ' : Form E X) :
 
 variable (A hA) in
 /-- **The parametrix on the necks**, as a section over `S`. -/
-def parSec {B : Type*} (Z : NeckFamily X E B) (b : B) (ξ : Form E X) : Section E X :=
+def parSec {B : Type*} (Z : NeckOps X E B) (b : B) (ξ : Form E X) : Section E X :=
   A.sumSec hA (cutAt 3) (Z.cst b (A.formReads hA ξ)) fun x p =>
     halfCut p.1 • (Z.par b (A.formReads hA ξ) x p - Z.cst b (A.formReads hA ξ) x)
 

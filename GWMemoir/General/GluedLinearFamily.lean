@@ -78,7 +78,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
   {m : ℕ} {X : NodalSurface m} {u : X.S → Q} {JJ : ComplexAlong (E := E) u}
   {A : HolAtlas (E := E) X u} {δ : ℕ → ℝ} {P : Type*} [TopologicalSpace P] {h : IsCentre A δ}
-  (hD : A.DisjointNecks) {p₀ : P} {U : Set P} (hU : U ∈ 𝓝 p₀) {Z : NeckFamily X E U}
+  (hD : A.DisjointNecks) {p₀ : P} {U : Set P} (hU : U ∈ 𝓝 p₀) {Z : NeckOps X E U}
   {T : P → ScOperator h.sections (h.forms JJ)} (hT : h.IsNeckRep Z fun b : U => T b)
   {C : CutPair h.sections (h.forms JJ)} (hC : h.IsCutPair C)
 
@@ -104,7 +104,7 @@ theorem exists_uniform_estimate (n : ℕ) (hρ : δ (n + 1) < Z.ρ)
 include hD hC in
 /-- **The operators are sc-Fredholm.**  The neighbourhood and the rate of the coefficients may depend on
 the level: a smooth section decays faster than `e^{-δ_n s}` for every `n`. -/
-theorem isScFredholm_of_neckRep {U : ℕ → Set P} (hU : ∀ n, U n ∈ 𝓝 p₀) {Z : ∀ n, NeckFamily X E (U n)}
+theorem isScFredholm_of_neckRep {U : ℕ → Set P} (hU : ∀ n, U n ∈ 𝓝 p₀) {Z : ∀ n, NeckOps X E (U n)}
     (hT : ∀ n, h.IsNeckRep (Z n) fun b : U n => T b) (hρ : ∀ n, δ (n + 1) < (Z n).ρ)
     (hs : ∀ n, StronglyContAt (fun p => T p n) p₀) (Co : ∀ n, CoreParametrix T p₀ n C) :
     IsScFredholm (T p₀) ∧
