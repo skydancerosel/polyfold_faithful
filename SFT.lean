@@ -1,4 +1,10 @@
 import SFT.Orbit.CircleDegree
+import SFT.Orbit.CutoffGlue
+import SFT.Orbit.ImprintingTame
 import SFT.Orbit.OrbitProfile
 import SFT.Orbit.ParamComposition
 import SFT.Orbit.ProperRetraction
+import SFT.Orbit.RankOneTerms
+import SFT.Orbit.RotationTerms
+import SFT.Orbit.StrongImprintingPullback
+import SFT.Orbit.FiniteProduct
