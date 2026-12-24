@@ -34,8 +34,11 @@ import SFT.Fredholm.NeckInverse
 import SFT.Fredholm.NeckPatching
 import SFT.Fredholm.NegativeWeight
 import SFT.Fredholm.OneSided
+import SFT.Fredholm.OrbitFiller
+import SFT.Fredholm.OrbitFillerExample
 import SFT.Fredholm.OrbitFrame
 import SFT.Fredholm.OrbitModel
+import SFT.Fredholm.OrbitTube
 import SFT.Fredholm.PatchedOperators
 import SFT.Fredholm.SmallGrowth
 import SFT.Fredholm.TwoEnds
