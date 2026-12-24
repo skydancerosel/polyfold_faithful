@@ -2659,6 +2659,11 @@ import GWMemoir.General.JFamilyOrientationLines
 import GWMemoir.General.JFamilyOrientationGerms
 import GWMemoir.General.JFamilyOrientationComplex
 import GWMemoir.General.JFamilyOrientationCylinder
+import GWMemoir.General.StabilizationComplexLinearity
+import GWMemoir.General.StabilizationProposition218
+import GWMemoir.General.IndependenceCharts
+import GWMemoir.General.IndependenceCovers
+import GWMemoir.General.IndependenceInvariants
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy

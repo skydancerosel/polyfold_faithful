@@ -90,8 +90,8 @@ def ForgetsAll : List L → Moduli L → Moduli L → Prop
 variable (L) in
 /-- **Memoir Proposition 2.18**: the map `forget_ℓ` is defined on the classes with one marked point
 of the label `ℓ` for which `2g + m ≥ 3` holds without this point, it has one value, and it is
-holomorphic: between good complex uniformizing families for the logarithmic gluing profile it is
-represented by germs of holomorphic maps. -/
+holomorphic: between short good complex uniformizing families for the logarithmic gluing profile it
+is represented by germs of holomorphic maps.  It is proved in `StabilizationProposition218`. -/
 structure Prop_2_18 : Prop where
   exists_forgets : ∀ (ℓ : L) (α : MarkedSurface L) (h : α.Admissible) (h' : α.IsStable),
     (∃ z, α.P ℓ = {z}) → 4 ≤ 2 * α.X.arithGenus + α.marks.ncard →
@@ -99,6 +99,7 @@ structure Prop_2_18 : Prop where
   unique : ∀ (ℓ : L) (q q' q'' : Moduli L), Forgets ℓ q q' → Forgets ℓ q q'' → q' = q''
   holomorphic : ∀ (ℓ : L) (α β : MarkedSurface L) (F : LocalFamily α) (F' : LocalFamily β)
     (h : IsUniformizing .logarithmic F) (h' : IsUniformizing .logarithmic F'),
+    F.Short .logarithmic → F'.Short .logarithmic →
     F.𝔡.IsComplex → F'.𝔡.IsComplex → ∀ (o₀ : F.O) (o₀' : F'.O),
     Forgets ℓ (F.cls _ h.adm h.stable o₀) (F'.cls _ h'.adm h'.stable o₀') →
       ∃ (μ : F.O → F'.O) (m : F.Param → F'.Param), μ o₀ = o₀' ∧ ContDiffAt ℂ ∞ m o₀.1 ∧
@@ -207,7 +208,7 @@ theorem exists_smooth_forgetsAll (hc : ContinuousClasses L .logarithmic) (h218 :
     · filter_upwards [hνc.eventually h3] with w ⟨φ⟩
       exact Moduli.mk_eq_iff.2 ⟨φ⟩
   | cons ℓ ls ih =>
-    intro α β F F' h h' _ hs' hF hF' ν w₀ hν o₀' h0
+    intro α β F F' h h' hs hs' hF hF' ν w₀ hν o₀' h0
     have hνc : ContinuousAt ν w₀ :=
       Topology.IsInducing.subtypeVal.continuousAt_iff.2 hν.continuousAt
     obtain ⟨q, h1, h2⟩ := h0
@@ -219,7 +220,7 @@ theorem exists_smooth_forgetsAll (hc : ContinuousClasses L .logarithmic) (h218 :
       have e : F₁.𝔡 = 𝔡 := (congrArg GluingData.𝔡 hF₁).trans hG
       rw [e]; exact h𝔡.isComplex
     rw [← k.cls_zero] at h1 h2
-    obtain ⟨μ, m, a1, a2, a3⟩ := h218.holomorphic ℓ α γ F F₁ h k hF hF₁c (ν w₀) 0 h1
+    obtain ⟨μ, m, a1, a2, a3⟩ := h218.holomorphic ℓ α γ F F₁ h k hs hs₁ hF hF₁c (ν w₀) 0 h1
     have a4 : ContDiffAt ℝ ∞ (fun w => (μ (ν w)).1) w₀ :=
       (ContDiffAt.comp w₀ (g := m) (a2.restrict_scalars ℝ) hν).congr_of_eventuallyEq
         ((hνc.eventually a3).mono fun w hw => hw.1)
