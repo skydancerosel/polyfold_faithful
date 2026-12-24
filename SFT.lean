@@ -7,6 +7,7 @@ import SFT.Building.AreaTarget
 import SFT.Building.Building
 import SFT.Building.BuildingAut
 import SFT.Building.BuildingForms
+import SFT.Building.BuildingGlue
 import SFT.Building.BuildingIso
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
@@ -29,6 +30,7 @@ import SFT.Building.EndCylinder
 import SFT.Building.EndCylinderIndex
 import SFT.Building.EndForms
 import SFT.Building.EndLocalization
+import SFT.Building.EndReading
 import SFT.Building.EndSections
 import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
