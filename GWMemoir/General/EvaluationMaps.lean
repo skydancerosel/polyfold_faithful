@@ -245,7 +245,7 @@ construction. -/
 theorem isScSmoothMap_ev_of_mem {a : (stableMaps om m δ).Obj} {Ψ : (stableMaps om m δ).Uniformizer}
     (h : Ψ ∈ (goodUniformizers om m δ).F a) : Ψ.P.IsScSmoothMap (powMPolyfold E Q m)
       fun x => ULift.up (evObj (stableMapsLabel om m δ) (Ψ.obj x)) := by
-  obtain ⟨-, α, D, o, β, hβ, hT, V, rfl⟩ := h
+  obtain ⟨-, α, D, -, o, β, hβ, hT, V, rfl⟩ := h
   exact GoodData.isScSmoothMap_ev V
 
 variable {CS : CSPred (goodUniformizers om m δ)}

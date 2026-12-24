@@ -401,10 +401,10 @@ theorem exists_nbhd_source_limit {α : StableMap om m 3 (δ 0)} {D : GoodData α
 /-- **Theorem 3.22**: every point of `O` has a neighbourhood `N` such that the closure of `{[α_q] | q ∈ N}` in `Z` lies in
 `{[α_q] | q ∈ O}`. -/
 theorem imageClosed_goodUniformizers : ImageClosed (goodUniformizers om m δ) := by
-  rintro ⟨_, a, -, α, D, o, β, hβ, hT, V, rfl⟩ x₀
+  rintro ⟨_, a, -, α, D, -, o, β, hβ, hT, V, rfl⟩ x₀
   obtain ⟨N, hN, hx, h⟩ := exists_nbhd_source_limit V x₀
   refine ⟨N, hN, hx, ?_⟩
-  rintro ⟨_, a', -, α', D', o', β', hβ', hT', V', rfl⟩
+  rintro ⟨_, a', -, α', D', -, o', β', hβ', hT', V', rfl⟩
   intro y y' z' hy hy' e
   obtain ⟨z, hz⟩ := h V' y y' z' hy hy' fun k => (namedCategory_π_eq_iff le_rfl _ _).1 (e k)
   exact ⟨z, (namedCategory_π_eq_iff le_rfl _ _).2 hz⟩

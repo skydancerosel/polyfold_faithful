@@ -40,7 +40,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 /-! ## 1. A good family about a stable map, with prescribed slices -/
 
 /-- **A good uniformizing family with prescribed slices which contains the stable map `α`** (Theorem 3.8, Proposition
-3.10): `α` is its member at a parameter `(0, 0, η₀)`. -/
+3.10): `α` is its member at a parameter `(0, 0, η₀)`.  The sections are within the radius of the exponential map. -/
 theorem exists_uniformizingDomain_of_slices (h213 : Theorem_2_13 Unit .exponential)
     (α : StableMap om m 3 (δ 0)) (h0 : 0 < δ 0) (hmono : StrictMono δ) (hlt : ∀ n, δ n < 2 * Real.pi)
     (hT : SmallDiskStructure.TorusConstituents α.dom) {A : Set α.dom.S} (hA : IsStabilization α A) {W : Type*}
@@ -49,23 +49,31 @@ theorem exists_uniformizingDomain_of_slices (h213 : Theorem_2_13 Unit .exponenti
     {Λ : Q → E →L[ℝ] E2} (s : IsSliceChoice α A e Λ) :
     ∃ (c : C(α.dom.S, Q)) (h : IsStableMapOn α c) (D : GoodData (replaceMap α c h)) (o : NodeOrder α.dom)
       (β : ℝ → ℝ) (hβ : IsCutoff β) (V : D.UniformizingDomain o hβ hT) (w₀ : D.Eu 0),
-      D.stabSet = A ∧ D.family.𝔡.Contains J ∧ D.T.HasSlices e Λ ∧ (∀ z ∈ A, c z = α.u z) ∧ D.incE w₀ ∈ D.U ∧
+      D.IsWithinExpRadius ∧ D.stabSet = A ∧ D.family.𝔡.Contains J ∧ D.T.HasSlices e Λ ∧ (∀ z ∈ A, c z = α.u z) ∧ D.incE w₀ ∈ D.U ∧
       expMap D.L c (D.sec w₀) = α.u ∧ (∃ ρ : ExpRadius D.L D.g, ∀ z, (c z, α.u z) ∈ ρ.pair.target) ∧
       ((0, (0, w₀)) : D.ParSp 0) ∈ V.W := by
   obtain ⟨o⟩ : Nonempty (NodeOrder α.dom) := inferInstance
   by_cases hs : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E) ∞ α.u
-  · obtain ⟨D, h1, h2, h3⟩ := exists_goodData_of_slices h213 α hs h0 hmono hlt hA 𝔡₀ hJ s
+  · obtain ⟨D₀, h1, h2, h3⟩ := exists_goodData_of_slices h213 α hs h0 hmono hlt hA 𝔡₀ hJ s
+    obtain ⟨U', a1, a2, a3, a4, hR⟩ := D₀.exists_restrict_zero_isWithinExpRadius
+    let D := D₀.restrict U' a1 a2 a3 a4
     obtain ⟨V⟩ := D.nonempty_uniformizingDomain (o := o) (hβ := isCutoff_stdCutoff) (hT := hT)
     obtain ⟨ε₀, hε₀, hρ⟩ := exists_expRadius D.L D.g
     obtain ⟨ρ, -⟩ := hρ ε₀ hε₀ le_rfl
     refine ⟨⟨α.u, α.continuous⟩, ⟨α.nodal, α.regular, α.matching, α.area_nonneg, α.stable⟩, D, o, _,
-      isCutoff_stdCutoff, V, 0, h1, h2, h3, fun _ _ => rfl, ?_, ?_, ⟨ρ, fun z => ρ.diag_mem _⟩, V.zero_mem⟩
+      isCutoff_stdCutoff, V, 0, hR, h1, h2, h3, fun _ _ => rfl, ?_, ?_, ⟨ρ, fun z => ρ.diag_mem _⟩, V.zero_mem⟩
     · rw [map_zero]; exact D.zero_mem_U
     · have h4 : D.sec 0 = 0 := by
         change D.centre.sec (D.incE 0) = 0; rw [map_zero, map_zero]
       rw [h4]; exact expMap_zero
-  · obtain ⟨c, h, D, t, h1, h2, h3, h4, htU, he, hρ, hinv, haut⟩ :=
+  · obtain ⟨c, h, D₀, t, h1, h2, h3, h4, htU₀, he, hρ, hinv, haut⟩ :=
       exists_goodData_near_of_slices h213 α h0 hmono hlt hA 𝔡₀ hJ s
+    obtain ⟨U', a1, a2, a3, a4, hR, htU⟩ := let ⟨ρ, hρ⟩ := hρ
+      D₀.exists_restrict_isWithinExpRadius ρ htU₀ hinv (D₀.metricNorm_sec_lt ρ htU₀ fun z => by
+        have h5 : expMap D₀.L c (D₀.centre.sec t) z = α.u z := congrFun he z
+        change (c z, expMap D₀.L c (D₀.centre.sec t) z) ∈ _
+        rw [h5]; exact hρ z)
+    let D := D₀.restrict U' a1 a2 a3 a4
     obtain ⟨w, rfl⟩ := D.exists_sec_eq (v := t) fun z hz => by
       refine D.mem_tangent_of_slice hz ?_
       have h5 : expMap D.L c (D.centre.sec t) z = c z := (congrFun he z).trans (h4 z (h1 ▸ hz)).symm
@@ -82,7 +90,7 @@ theorem exists_uniformizingDomain_of_slices (h213 : Theorem_2_13 Unit .exponenti
         change expMap D.L c (D.sec w) (F.φ p) = expMap D.L c (D.sec w) p at h1
         rwa [he'] at h1)
       (by change ¬ ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E) ∞ (expMap D.L c (D.sec w)); rwa [he'])
-    exact ⟨c, h, D, o, _, isCutoff_stdCutoff, V, w, h1, h2, h3, h4, htU, he', hρ, hV⟩
+    exact ⟨c, h, D, o, _, isCutoff_stdCutoff, V, w, hR, h1, h2, h3, h4, htU, he', hρ, hV⟩
 
 /-! ## 2. Stable maps on the surfaces of a stratum -/
 
@@ -204,9 +212,9 @@ theorem exists_unif_eventually_framed (h213 : Theorem_2_13 Unit .exponential) (h
       have h1 := (h₀.slice ⟨z, hz⟩).2.2
       rw [← hlab ⟨z, hz⟩] at h1
       exact h1
-  obtain ⟨c, h, D, o, β, hβ, V, w₀, k1, ⟨θ, hθ, hθ0, hθJ⟩, k3, k4, k5, k6, ⟨ρ, hρ⟩, k7⟩ :=
+  obtain ⟨c, h, D, o, β, hβ, V, w₀, hR, k1, ⟨θ, hθ, hθ0, hθJ⟩, k3, k4, k5, k6, ⟨ρ, hρ⟩, k7⟩ :=
     exists_uniformizingDomain_of_slices h213 α h0 hmono hlt (hT α) hst 𝔡₀ hJ hslice
-  refine ⟨⟨GoodData.uniformizer V, _, GoodData.uniformizer_isAt (GoodData.centrePt V), _, D, o, β, hβ, hT α, V,
+  refine ⟨⟨GoodData.uniformizer V, _, GoodData.uniformizer_isAt (GoodData.centrePt V), _, D, hR, o, β, hβ, hT α, V,
     rfl⟩, ?_⟩
   rw [hu₀] at k4 k6 hρ
   have hAf : A.Finite := hst.finite

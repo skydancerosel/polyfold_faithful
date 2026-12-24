@@ -2911,6 +2911,7 @@ import GWMemoir.General.CoreParametrixOperator
 import GWMemoir.General.CoreParametrixSmall
 import GWMemoir.General.CoreParametrix
 import GWMemoir.General.BubbleTreeUnstable
+import GWMemoir.General.GoodDataWithinRadius
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3

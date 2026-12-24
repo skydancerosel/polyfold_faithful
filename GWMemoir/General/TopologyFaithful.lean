@@ -345,7 +345,7 @@ end GoodData
 theorem isTangentFaithfulAt_goodUniformizers [T2Space Q] [Nontrivial E] {om : SymplecticForm E Q}
     {δ : ℕ → ℝ} (Ψ : (goodUniformizers om m δ).Unif) (y : Ψ.1.P.SmoothLevel) :
     IsTangentFaithfulAt Ψ.1 y := by
-  obtain ⟨_, a, -, α, D, o, β, hβ, hT, V, rfl⟩ := Ψ
+  obtain ⟨_, a, -, α, D, -, o, β, hβ, hT, V, rfl⟩ := Ψ
   exact GoodData.isTangentFaithfulAt_uniformizer V y
 
 end GWMemoir.General

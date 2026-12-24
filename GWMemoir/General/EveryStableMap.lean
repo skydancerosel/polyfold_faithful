@@ -1,4 +1,4 @@
-import GWMemoir.General.GoodDataNear
+import GWMemoir.General.GoodDataWithinRadius
 import GWMemoir.General.GoodFamilyOpen
 
 /-!
@@ -9,7 +9,7 @@ Proposition 3.10: every stable map of class `(3, δ₀)` is isomorphic to a memb
 uniformizing family centred at a smooth stable map.
 
 Let `α = (S, j, M, D, u)`.  If `u` is smooth, `α` is the member with `q = 0`.  Otherwise
-`GWMemoir.General.exists_goodData_near` gives good data centred at `(S, j, M, D, u')` with
+`GWMemoir.General.exists_goodData_near_isWithinExpRadius` gives good data centred at `(S, j, M, D, u')` with
 `u = exp_{u'}(η)`, and `α ≅ α_q` for `q = (0, 0, η)`.  It remains to choose the parameter set such that all
 isomorphisms between members are canonical (Definition 3.6 (9), (10)).  This holds near `(0, 0)` by
 Proposition 3.12, and at `(q, q)` since `u` and `u'` have the same automorphisms; there is no isomorphism
@@ -168,10 +168,10 @@ end GoodData
 
 /-- A stable map which is isomorphic to a member over the parameter set belongs to the family. -/
 lemma inGoodFamily_of_mem {D : GoodData α} {o : NodeOrder α.dom} {β : ℝ → ℝ} {hβ : IsCutoff β}
-    {hT : SmallDiskStructure.TorusConstituents α.dom} (V : D.UniformizingDomain o hβ hT)
+    {hT : SmallDiskStructure.TorusConstituents α.dom} (hR : D.IsWithinExpRadius) (V : D.UniformizingDomain o hβ hT)
     {γ : StableMap om m 3 (δ 0)} {q : D.params o hβ} (F : StableMap.Iso γ (GoodData.fam hT q))
     (hq : q.1 ∈ V.W) : InGoodFamily γ :=
-  ⟨α, D, o, β, hβ, hT, V, ULift.up ⟨q.1, q.2, hq⟩, ⟨F⟩⟩
+  ⟨α, D, hR, o, β, hβ, hT, V, ULift.up ⟨q.1, q.2, hq⟩, ⟨F⟩⟩
 
 /-- **Every stable map of class `(3, δ₀)` belongs to a good uniformizing family** (Theorem 3.8 and
 Proposition 3.10), for a closed symplectic manifold `Q` and `0 < δ₀ < δ₁ < ⋯ < 2π`.  The hypothesis
@@ -184,10 +184,13 @@ theorem inGoodFamily [CompactSpace Q] [T2Space Q] (h213 : Theorem_2_13 Unit .exp
   obtain ⟨A, hA⟩ := exists_isStabilization le_rfl γ
   obtain ⟨o⟩ : Nonempty (NodeOrder γ.dom) := inferInstance
   by_cases hs : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E) ∞ γ.u
-  · obtain ⟨D, -⟩ := exists_goodData_of_stab (prop_2_7 Unit) h213 γ hs h0 hmono hlt hA
+  · obtain ⟨D₀, -⟩ := exists_goodData_of_stab (prop_2_7 Unit) h213 γ hs h0 hmono hlt hA
+    obtain ⟨U', a1, a2, a3, a4, hR⟩ := D₀.exists_restrict_zero_isWithinExpRadius
+    let D := D₀.restrict U' a1 a2 a3 a4
     obtain ⟨V⟩ := D.nonempty_uniformizingDomain (o := o) (hβ := isCutoff_stdCutoff) (hT := hT)
-    exact ⟨γ, D, o, _, isCutoff_stdCutoff, hT, V, GoodData.centrePt V, ⟨GoodData.isoZero hT⟩⟩
-  · obtain ⟨v, h, D, t, -, htU, he, hinv, htan, haut⟩ := exists_goodData_near h213 γ h0 hmono hlt hA
+    exact ⟨γ, D, hR, o, _, isCutoff_stdCutoff, hT, V, GoodData.centrePt V, ⟨GoodData.isoZero hT⟩⟩
+  · obtain ⟨v, h, D, t, hR, -, htU, he, hinv, htan, haut⟩ :=
+      exists_goodData_near_isWithinExpRadius h213 γ h0 hmono hlt hA
     obtain ⟨w, rfl⟩ := D.exists_sec_eq htan
     have he' : expMap D.L v (D.sec w) = γ.u := he
     have hinv' : ∀ g : StableMap.Iso (replaceMap γ v h) (replaceMap γ v h),
@@ -202,7 +205,7 @@ theorem inGoodFamily [CompactSpace Q] [T2Space Q] (h213 : Theorem_2_13 Unit .exp
     have e1 : ∀ p, expMap D.L (replaceMap γ v h).u (D.sec w) p = γ.u p := fun p => congrFun he' p
     have e2 : γ.dom = (replaceMap γ v h).dom := rfl
     have F := GoodData.sectionStableIso (D := D) (w := w) o isCutoff_stdCutoff hT htU γ e2 e1
-    have r1 := inGoodFamily_of_mem V F
+    have r1 := inGoodFamily_of_mem hR V F
     exact r1 hV
 
 /-- **Proposition 3.10**: every class of stable maps has a uniformizer, among the good uniformizing

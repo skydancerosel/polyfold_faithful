@@ -43,7 +43,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDime
 /-- The parameter set `O` of a good uniformizing family is second countable. -/
 theorem secondCountable_goodUniformizer (Ψ : (goodUniformizers om m δ).Unif) :
     SecondCountableTopology Ψ.1.O := by
-  obtain ⟨_, a, -, α, D, o, β, hβ, hT, V, rfl⟩ := Ψ
+  obtain ⟨_, a, -, α, D, -, o, β, hβ, hT, V, rfl⟩ := Ψ
   have : SecondCountableTopology (D.ParSp 0) := p1hi_secondCountable _
   exact (Homeomorph.ulift (X := V.dom)).isInducing.secondCountableTopology
 
@@ -104,7 +104,7 @@ theorem hasInvariants_unif_iff (h22 : Theorem_2_2 Unit) (h213 : Theorem_2_13 Uni
     (h219 : Theorem_2_19 Unit .exponential) {h0 : 0 < δ 0} {h1 : δ 0 < 2 * Real.pi} {g : ℤ}
     {A : Module.Dual ℝ (DeRhamH2 E Q)} (Ψ : (goodUniformizers om m δ).Unif) (q q' : Ψ.1.O) :
     HasInvariants h0 h1 g A (Ψ.1.obj q).1 ↔ HasInvariants h0 h1 g A (Ψ.1.obj q').1 := by
-  obtain ⟨_, a, -, α, D, o, β, hβ, hT, V, rfl⟩ := Ψ
+  obtain ⟨_, a, -, α, D, -, o, β, hβ, hT, V, rfl⟩ := Ψ
   exact (GoodData.hasInvariants_fam hT _ h22 h213 h219).trans
     (GoodData.hasInvariants_fam hT _ h22 h213 h219).symm
 

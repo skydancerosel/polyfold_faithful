@@ -1,5 +1,6 @@
 import GWMemoir.General.GoodFamilyFull
 import GWMemoir.General.StableMapCategory
+import GWMemoir.General.RegularityExponential
 import GWMemoir.SaCoreShrink
 
 /-!
@@ -18,7 +19,8 @@ Let `D` be good data centred at the stable map `α`, `G` its automorphism group.
   finite group `G` acts by sc-smooth maps, and the functor `G ⋉ O → C` is injective on objects, full
   and faithful.  `GoodData.uniformizer_isAt`: it is a uniformizer at every `α_q`.
 * `StableMapName`: the names of the objects of the families, `(α, D, q)`.
-* **`goodUniformizers`**: the uniformizer construction of the good uniformizing families;
+* **`goodUniformizers`**: the uniformizer construction of the good uniformizing families, for good data with sections
+  within the radius of the exponential map (`GoodData.IsWithinExpRadius`);
   `hasClassUniformizers_iff`: every isomorphism class has a uniformizer if and only if every stable
   map is isomorphic to a member of a good uniformizing family (Proposition 3.10).
 -/
@@ -166,23 +168,25 @@ lemma namedMor_famIso {g : StableMap.Iso α α} {q q' q'' : D.params o hβ} (h :
 /-- **The functor `G ⋉ O → C`**, `q ↦ α_q`, `(g, q) ↦ (α_q → α_{g ∗ q})`. -/
 def famFunctor : GroupoidFunctor (GroupoidStr.translation V.Grp V.Space)
     (stableMaps om m δ).toGroupoidStr where
-  obj x := (fam hT (par x), name (par x))
-  mor p := famMor hT p.1.down (par p.2)
+  obj x := (fam hT (UniformizingDomain.par x), name (UniformizingDomain.par x))
+  mor p := famMor hT p.1.down (UniformizingDomain.par p.2)
   src_mor _ := rfl
   tgt_mor _ := rfl
   mor_comp := by
     rintro ⟨g, x⟩ ⟨h, y⟩ (e : x = h • y)
     subst e
-    have e1 : (g * h).down • par y = g.down • (h.down • par y) := mul_smul g.down h.down (par y)
-    refine (namedMor_famIso (hT := hT) (rfl : (g * h).down • par y = _) e1
+    have e1 : (g * h).down • UniformizingDomain.par y = g.down • (h.down • UniformizingDomain.par y) :=
+      mul_smul g.down h.down (UniformizingDomain.par y)
+    refine (namedMor_famIso (hT := hT) (rfl : (g * h).down • UniformizingDomain.par y = _) e1
       ((famIso hT h.down rfl).trans (famIso hT g.down rfl)) fun ζ => ?_).trans ?_
     · exact (famIso_mul hT h.down g.down rfl rfl e1.symm ζ).symm
     · refine Prod.ext ?_ rfl
-      exact (GWMor.comp_mk (famIso hT g.down (rfl : g.down • (h.down • par y) = _))
-        (famIso hT h.down (rfl : h.down • par y = _))).symm
+      exact (GWMor.comp_mk (famIso hT g.down (rfl : g.down • (h.down • UniformizingDomain.par y) = _))
+        (famIso hT h.down (rfl : h.down • UniformizingDomain.par y = _))).symm
   mor_unit x := by
-    have e1 : (1 : V.Grp).down • par x = par x := one_smul _ (par x)
-    exact namedMor_famIso (hT := hT) (rfl : (1 : V.Grp).down • par x = _) e1 (StableMap.Iso.refl _)
+    have e1 : (1 : V.Grp).down • UniformizingDomain.par x = UniformizingDomain.par x :=
+      one_smul _ (UniformizingDomain.par x)
+    exact namedMor_famIso (hT := hT) (rfl : (1 : V.Grp).down • UniformizingDomain.par x = _) e1 (StableMap.Iso.refl _)
       fun ζ => (famIso_one hT e1.symm ζ).symm
 
 variable (V) in
@@ -199,7 +203,7 @@ def uniformizer : (stableMaps om m δ).Uniformizer where
     obtain ⟨⟨γ, γ', F⟩, n, n'⟩ := φ
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hs
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 ht
-    obtain ⟨g, h, hF⟩ := V.canonical (par x) (par x') x.down.2.2 x'.down.2.2 F
+    obtain ⟨g, h, hF⟩ := V.canonical (UniformizingDomain.par x) (UniformizingDomain.par x') x.down.2.2 x'.down.2.2 F
     refine ⟨(ULift.up g, x), rfl, par_injective h.symm, ?_⟩
     exact namedMor_famIso (hT := hT) rfl h.symm F hF
   faithful := by
@@ -208,8 +212,9 @@ def uniformizer : (stableMaps om m δ).Uniformizer where
     obtain ⟨g', x'⟩ := p'
     change x = x' at hs
     subst hs
-    have e1 : g.down • par x = g'.down • par x := congrArg par ht
-    have e2 := (namedMor_famIso (hT := hT) (rfl : g.down • par x = _) e1
+    have e1 : g.down • UniformizingDomain.par x = g'.down • UniformizingDomain.par x :=
+      congrArg UniformizingDomain.par ht
+    have e2 := (namedMor_famIso (hT := hT) (rfl : g.down • UniformizingDomain.par x = _) e1
       ((famIso hT g.down e1.symm)) fun _ => rfl).symm.trans he
     have e3 : famIso hT g.down e1.symm = famIso hT g'.down rfl := by
       have h1 := congrArg Prod.fst e2
@@ -222,10 +227,11 @@ def uniformizer : (stableMaps om m δ).Uniformizer where
     rw [e3]
 
 @[simp] lemma uniformizer_obj (x : V.Space) :
-    (uniformizer V).obj x = (fam hT (par x), name (par x)) := rfl
+    (uniformizer V).obj x = (fam hT (UniformizingDomain.par x), name (UniformizingDomain.par x)) := rfl
 
 /-- It is a uniformizer at each of its objects. -/
-lemma uniformizer_isAt (x : V.Space) : (uniformizer V).IsAt (fam hT (par x), name (par x)) := ⟨x, rfl⟩
+lemma uniformizer_isAt (x : V.Space) : (uniformizer V).IsAt
+    (fam hT (UniformizingDomain.par x), name (UniformizingDomain.par x)) := ⟨x, rfl⟩
 
 variable (V) in
 /-- The centre of `O`. -/
@@ -242,16 +248,17 @@ end GoodData
 
 variable (om m δ) in
 /-- **The uniformizer construction of the good uniformizing families** (Definition 19.1.3 of the book):
-to the object `a` belong the good uniformizing families which have `a` as a member. -/
+to the object `a` belong the good uniformizing families which have `a` as a member.  The sections in `U` are within the
+radius of the exponential map (Definition 3.6: the maps `exp_p` are embeddings). -/
 def goodUniformizers : (stableMaps om m δ).UniformizerConstruction where
-  F a := {Ψ | Ψ.IsAt a ∧ ∃ (α : StableMap om m 3 (δ 0)) (D : GoodData α) (o : NodeOrder α.dom)
-    (β : ℝ → ℝ) (hβ : IsCutoff β) (hT : SmallDiskStructure.TorusConstituents α.dom)
+  F a := {Ψ | Ψ.IsAt a ∧ ∃ (α : StableMap om m 3 (δ 0)) (D : GoodData α) (_ : D.IsWithinExpRadius)
+    (o : NodeOrder α.dom) (β : ℝ → ℝ) (hβ : IsCutoff β) (hT : SmallDiskStructure.TorusConstituents α.dom)
     (V : D.UniformizingDomain o hβ hT), Ψ = GoodData.uniformizer V}
   isAt _ _ h := h.1
 
 /-- `γ` is isomorphic to a member of a good uniformizing family. -/
 def InGoodFamily (γ : StableMap om m 3 (δ 0)) : Prop :=
-  ∃ (α : StableMap om m 3 (δ 0)) (D : GoodData α) (o : NodeOrder α.dom) (β : ℝ → ℝ)
+  ∃ (α : StableMap om m 3 (δ 0)) (D : GoodData α) (_ : D.IsWithinExpRadius) (o : NodeOrder α.dom) (β : ℝ → ℝ)
     (hβ : IsCutoff β) (hT : SmallDiskStructure.TorusConstituents α.dom)
     (V : D.UniformizingDomain o hβ hT) (x : V.Space),
     Nonempty (StableMap.Iso γ (GoodData.fam hT (GoodData.UniformizingDomain.par x)))
@@ -262,18 +269,18 @@ theorem hasClassUniformizers_iff :
     (goodUniformizers om m δ).HasClassUniformizers ↔ ∀ γ : StableMap om m 3 (δ 0), InGoodFamily γ := by
   constructor
   · intro h γ
-    obtain ⟨a, ha, Ψ, ⟨x, hx⟩, α, D, o, β, hβ, hT, V, rfl⟩ := h ((stableMaps om m δ).π (γ, none))
+    obtain ⟨a, ha, Ψ, ⟨x, hx⟩, α, D, hR, o, β, hβ, hT, V, rfl⟩ := h ((stableMaps om m δ).π (γ, none))
     obtain ⟨F⟩ := (namedCategory_π_eq_iff le_rfl _ _).1 ha
     have hx' : (GoodData.fam hT (GoodData.UniformizingDomain.par x),
       GoodData.name (GoodData.UniformizingDomain.par x)) = a := hx
     subst hx'
-    exact ⟨α, D, o, β, hβ, hT, V, x, ⟨F.symm⟩⟩
+    exact ⟨α, D, hR, o, β, hβ, hT, V, x, ⟨F.symm⟩⟩
   · intro h z
     obtain ⟨⟨γ, n⟩, rfl⟩ := (stableMaps om m δ).toGroupoidStr.surjective_π z
-    obtain ⟨α, D, o, β, hβ, hT, V, x, ⟨F⟩⟩ := h γ
+    obtain ⟨α, D, hR, o, β, hβ, hT, V, x, ⟨F⟩⟩ := h γ
     exact ⟨(GoodData.fam hT (GoodData.UniformizingDomain.par x),
         GoodData.name (GoodData.UniformizingDomain.par x)),
       (namedCategory_π_eq_iff le_rfl _ _).2 ⟨F.symm⟩, _, GoodData.uniformizer_isAt x,
-      α, D, o, β, hβ, hT, V, rfl⟩
+      α, D, hR, o, β, hβ, hT, V, rfl⟩
 
 end GWMemoir.General

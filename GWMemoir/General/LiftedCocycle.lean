@@ -81,6 +81,7 @@ structure LiftedChart (J : AlmostComplexStructure E Q) where
   α : StableMap om m 3 (δ 0)
   D : GoodData α
   short : D.IsShort J
+  within : D.IsWithinExpRadius
   o : NodeOrder α.dom
   β : ℝ → ℝ
   hβ : IsCutoff β
@@ -103,7 +104,7 @@ abbrev data : GwIsoBunData A.unif A.F := A.V.bundleData J
 /-- It is a member of the uniformizer construction of the good uniformizing families. -/
 theorem unif_mem (q : A.V.Space) :
     A.unif ∈ (goodUniformizers om m δ).F (A.unif.obj q) :=
-  ⟨⟨q, rfl⟩, A.α, A.D, A.o, A.β, A.hβ, A.hT, A.V, rfl⟩
+  ⟨⟨q, rfl⟩, A.α, A.D, A.within, A.o, A.β, A.hβ, A.hT, A.V, rfl⟩
 
 /-- The fibre `L(q)` and the fibre of `K̂` over `q`. -/
 def fibreEquiv (q : A.V.Space) : A.data.rep.L q ≃L[ℝ] hatFibre J (par q) 0 :=
