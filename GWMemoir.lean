@@ -2717,6 +2717,10 @@ import GWMemoir.General.RenumberingFamilies
 import GWMemoir.General.RenumberingSection
 import GWMemoir.General.Theorem112StabilizationAll
 import GWMemoir.General.Theorem112StabilizationUnique
+import GWMemoir.General.GromovWittenMap
+import GWMemoir.General.SymplecticCompatible
+import GWMemoir.General.GromovWittenTheorem
+import GWMemoir.General.Theorem112Symmetry
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy
