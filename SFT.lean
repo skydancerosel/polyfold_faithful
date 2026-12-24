@@ -10,6 +10,8 @@ import SFT.Building.ComponentSurface
 import SFT.Building.CylinderDegree
 import SFT.Building.Decoration
 import SFT.Building.EndClass
+import SFT.Building.EndCoefficients
+import SFT.Building.EndForms
 import SFT.Building.EndLocalization
 import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
