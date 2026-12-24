@@ -3026,6 +3026,16 @@ import GWMemoir.General.DomainCompactnessGluing
 import GWMemoir.General.GhostSphere
 import GWMemoir.General.GhostType
 import GWMemoir.General.CompactnessGromov
+import GWMemoir.General.TransitionLaurent
+import GWMemoir.General.TransitionNormalForm
+import GWMemoir.General.TransitionNeckMap
+import GWMemoir.General.TransitionNeckFactor
+import GWMemoir.General.TransitionSmoothIso
+import GWMemoir.General.CoreSmoothGerms
+import GWMemoir.General.CoreSmoothGermsClosed
+import GWMemoir.General.LiftedGermTheorem
+import GWMemoir.General.TransitionDomain
+import GWMemoir.General.TransitionInverse
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
