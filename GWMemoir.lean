@@ -2876,6 +2876,11 @@ import GWMemoir.General.TopologyFaithful
 import GWMemoir.General.TopologyStableMaps
 import GWMemoir.General.TopologyCountableCover
 import GWMemoir.General.TopologyAssembly
+import GWMemoir.General.RegularityCylinder
+import GWMemoir.General.RegularityEquation
+import GWMemoir.General.RegularityMaps
+import GWMemoir.General.RegularityExponential
+import GWMemoir.General.RegularityFilled
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
