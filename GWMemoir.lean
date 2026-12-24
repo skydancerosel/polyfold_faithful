@@ -2741,6 +2741,16 @@ import GWMemoir.General.ConstantTransversalChart
 import GWMemoir.General.ConstantTransversalZeros
 import GWMemoir.General.ConstantTransversalPosition
 import GWMemoir.General.GromovWittenConstant
+import GWMemoir.General.TransversalDeformationDerivative
+import GWMemoir.General.TransversalCentre
+import GWMemoir.General.SphereDegreeOneIndex
+import GWMemoir.General.SphereDegreeOneKernel
+import GWMemoir.General.LocalIntegralSection
+import GWMemoir.General.SphereProductIntegral
+import GWMemoir.General.SphereDegreeOneTransversal
+import GWMemoir.General.SphereDegreeOneSolutions
+import GWMemoir.General.SphereDegreeOneOrientation
+import GWMemoir.General.SphereDegreeOneValue
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy

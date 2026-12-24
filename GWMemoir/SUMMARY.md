@@ -15,7 +15,8 @@ We formalized the book in the proof assistant Lean 4, and then asked: with the d
 Theorem 1.12 go through, and does it give the known numbers? In short:
 
 - Theorem 1.12 is proved in general, for every closed symplectic manifold of positive dimension.
-- For constant spheres with three marked points the general invariant is computed, in every such manifold. It is not zero.
+- For spheres of degree 1 in $\mathbb{P}^1$ with three marked points the general invariant is computed: it is 1, the classical number.
+- For constant spheres with three marked points it is computed in every such manifold. It is not zero.
 - In two further cases the number is computed with separate, more explicit constructions.
 
 ## The general theorem
@@ -37,9 +38,18 @@ forgets the map and stabilizes the domain. The integral is over the oriented sol
 There is no unproved hypothesis. The points where this statement differs from the memoir's wording are listed below,
 under "What is not proved".
 
-## A value of the general invariant
+## Two values of the general invariant
 
-Take $A=0$, $g=0$, $m=3$, and forms with $\deg\alpha_1+\deg\alpha_2+\deg\alpha_3=\dim Q$. For every closed symplectic
+**Spheres of degree 1 in $\mathbb{P}^1$.** Take $Q=\mathbb{P}^1=S^2$, the class $A$ of the identity, $g=0$ and $m=3$. The index is 6.
+The map $\Psi$ of the general theorem satisfies
+$$\Psi([\alpha_1],[\alpha_2],[\alpha_3])([1])=\int\alpha_1\cdot\int\alpha_2\cdot\int\alpha_3$$
+for all closed 2-forms. For forms of integral 1 the value is 1: there is exactly one map of degree 1 which takes three given
+points to three given points.
+
+The solutions include maps with nodes, which appear when marked points come together. The equation is proved to be transversal at every
+solution, so no perturbation is needed. The orientation of the solution set is proved to be the complex one; it is not a choice.
+
+**Constant spheres.** Take $A=0$, $g=0$, $m=3$, and forms with $\deg\alpha_1+\deg\alpha_2+\deg\alpha_3=\dim Q$. For every closed symplectic
 manifold $(Q,\omega)$ of positive dimension, the map $\Psi$ of the general theorem satisfies
 $$\Psi([\alpha_1],[\alpha_2],[\alpha_3])([1])=\int_Q\alpha_1\wedge\alpha_2\wedge\alpha_3 ,$$
 where $Q$ is oriented by $\omega$. This is the classical value. In particular
@@ -123,7 +133,8 @@ multivalued perturbations.
   $\Psi$ for different weights are not compared. For general $\beta$, super-symmetry includes the permutation of the marked
   points on $\overline{M}_{g,m}$. The memoir uses the exponential map of a metric; the general construction here allows
   other local additions as well.
-- **Other values.** The general invariant is computed only for class 0, genus 0 and three marked points. It is not
+- **Other values.** The general invariant is computed only for genus 0 and three marked points, for class 0 and for
+  degree 1 in $\mathbb{P}^1$, and there only with the class $[1]$ on $\overline{M}_{0,3}$, which is a point. It is not
   proved in Lean that cases 1 and 2 are special cases of the general theorem.
 - **The space in case 2.** $Z$ is defined by the domains listed above and by null-homotopic maps. It is not proved that
   every stable map of genus 1 and class 0 with a smooth or once-noded domain has such a domain. Maps of degree 0
@@ -153,6 +164,7 @@ The full list of statements and limits is in `GWMemoir/README.md`.
 | With homology classes | `gromovWitten_theorem_1_12_homology` | `General/GromovWittenHomology.lean` |
 | Super-symmetry | `IsGromovWittenMap.perm` | `General/GromovWittenPermutation.lean` |
 | **Constant spheres** | `IsGromovWittenMap.constant_eq_integral` | `General/GromovWittenConstant.lean` |
+| **Degree 1 in $\mathbb{P}^1$** | `existsUnique_gromovWittenMap_sphereClass` | `General/SphereDegreeOneValue.lean` |
 | $\Psi$ is not zero | `IsGromovWittenMap.constant_ne_zero` | `General/GromovWittenConstant.lean` |
 | Case 1, standard $J$ | `p1kr_theorem_1_12_weights` | `P1Kr1.lean` |
 | Case 1, any $J$ | `p1ks_theorem_1_12_J_Z_weights` | `P1Ks14.lean` |
