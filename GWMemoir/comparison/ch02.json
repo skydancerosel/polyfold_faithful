@@ -1,0 +1,865 @@
+{
+ "items": [
+  {
+   "id": "V2.1",
+   "title": "Noded Riemann surfaces, isomorphisms, stability",
+   "book": {
+    "label": "§2.1, p. 12",
+    "page": 12,
+    "statement": "A noded Riemann surface $(S,j,M,D)$ is a closed Riemann surface with a finite set $M$ of marked points and a finite set $D$ of unordered nodal pairs $\\{x,y\\}$, $x\\neq y$, which are pairwise disjoint and disjoint from $M$. It is connected if the space obtained by identifying the points of each pair is. An isomorphism is a biholomorphic map which respects $M$ and $D$. It is stable if every component $C$ satisfies $2g(C)+\\#(C\\cap(M\\cup|D|))\\geq 3$; this holds exactly if the group $G$ of automorphisms is finite."
+   },
+   "lean": {
+    "statement": "A marked surface consists of a closed smooth surface with an almost complex structure, a finite set of nodal pairs with connected quotient, and for each label $\\ell$ in a set $L$ a set $P(\\ell)$ of marked points; *admissible* means that the marked points are finitely many, and disjoint for different labels and from the nodal points. One label gives unordered points, labels $1,\\dots,m$ with one point each give ordered points. Stable is defined as: the group of automorphisms is finite. For admissible surfaces this is equivalent to: no component is a sphere with at most two special points or a torus without special points.",
+    "decls": [
+     "General/DeformationFamily · MarkedSurface",
+     "General/DeformationFamily · MarkedSurface.Admissible",
+     "General/DeformationFamily · MarkedSurface.IsStable",
+     "General/DomainFamilyStableComponents · isStable_iff_hasStableComponents",
+     "Skeleton · NodalSurface",
+     "Skeleton · NodalSurface.Iso"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "marked points with labels",
+    "stable: finite automorphism group"
+   ],
+   "diff": [
+    "Ordered and unordered marked points are the two cases of one definition with labels.",
+    "Finiteness of $G$ is the definition and the condition on the components is the theorem. The condition is written with the topology of the component (simply connected, abelian fundamental group), not with the number $2g(C)+\\#$."
+   ]
+  },
+  {
+   "id": "V2.2",
+   "title": "Arithmetic genus",
+   "book": {
+    "label": "§2.1, p. 12",
+    "page": 12,
+    "statement": "For a connected noded surface the arithmetic genus is $g_a=1+\\#D+\\sum_C\\,(g(C)-1)$, the sum over the components $C$ of $S$."
+   },
+   "lean": {
+    "statement": "The arithmetic genus is defined by this formula, where $g(C)$ is half the rank of the abelianized fundamental group of $C$. It is invariant under isomorphisms. For every small disk structure, all gluing constants $|c_x|<1$ and every complex structure which agrees with $j$ on the discs, the glued surface has the arithmetic genus of $S$.",
+    "decls": [
+     "Skeleton · NodalSurface.arithGenus",
+     "Skeleton · NodalSurface.genusOf",
+     "General/ArithmeticGenus · arithGenus_iso",
+     "General/GenusInvariance · SmallDiskStructure.arithGenus_gluedC"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "invariance under gluing proved"
+   ],
+   "diff": [
+    "The memoir uses without comment that gluing does not change $g_a$; here it is a theorem."
+   ]
+  },
+  {
+   "id": "V2.3",
+   "title": "Definition 2.1: gluing profiles",
+   "book": {
+    "label": "§2.1, Definition 2.1, p. 11",
+    "page": 11,
+    "statement": "A gluing profile is a diffeomorphism $\\varphi:(0,1]\\to[0,\\infty)$. The memoir uses the exponential profile $\\varphi(r)=e^{1/r}-e$ and the logarithmic profile $\\varphi(r)=-\\frac{1}{2\\pi}\\ln r$."
+   },
+   "lean": {
+    "statement": "There are two gluing profiles, the exponential and the logarithmic one. Each is given by its gluing constant $c(a)=e^{-2\\pi(\\varphi(|a|)+i\\vartheta)}$ for $a=|a|e^{-2\\pi i\\vartheta}$, with $c(0)=0$; for the logarithmic profile $c(a)=a$. Both are smooth functions of $a\\in\\mathbb C$.",
+    "decls": [
+     "General/MarkedGluing · GluingProfile",
+     "General/DiskStructure · gluingConstOf",
+     "Gluing · expProfile"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "the two profiles used in the memoir"
+   ],
+   "diff": [
+    "There is no notion of a general gluing profile. All other statements of the memoir use one of these two."
+   ]
+  },
+  {
+   "id": "V2.4",
+   "title": "Definition 2.3: small disk structures",
+   "book": {
+    "label": "§2.1, Definition 2.3, pp. 12–13",
+    "page": 12,
+    "statement": "A small disk structure of a stable noded surface assigns to every nodal point $x$ a disc $D_x$ around $x$ with smooth boundary, such that the discs are pairwise disjoint, do not meet $M$, and their union is invariant under the automorphism group. One may take them in any given neighbourhood of the nodal points."
+   },
+   "lean": {
+    "statement": "A small disk structure is a holomorphic coordinate $z_x$ at every nodal point, with $z_x(x)=0$ and image containing the closed unit disc, such that the discs $D_x=\\{|z_x|\\leq 1\\}$ are pairwise disjoint and contain no marked point. Every stable surface has one in every open neighbourhood of the nodal points whose union of discs is mapped to itself by all automorphisms; the same holds for an arbitrary finite group of automorphisms.",
+    "decls": [
+     "General/DiskStructure · SmallDiskStructure",
+     "General/DiskStructureExists · exists_smallDiskStructure_of_isStable",
+     "General/DiskStructureExists · exists_smallDiskStructure_invariant"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "discs with coordinates",
+    "existence proved"
+   ],
+   "diff": [
+    "The coordinates (equivalently, the decorations of the discs which the gluing needs) are part of the data."
+   ]
+  },
+  {
+   "id": "V2.5",
+   "title": "The glued surface $S_a$",
+   "book": {
+    "label": "§2.1, pp. 13–15",
+    "page": 13,
+    "statement": "For a gluing parameter $a_{\\{x,y\\}}$ with $|a|<\\frac12$ remove from $D_x$ and $D_y$ the points beyond $s=\\varphi(|a|)$ in holomorphic polar coordinates and identify $(s,t)\\sim(s',t')$ if $s=s'+\\varphi(|a|)$, $t=t'+\\vartheta$. Doing this at all nodal pairs with $a\\neq 0$ gives a noded surface $(S_a,j_a,M_a,D_a)$, where $D_a$ consists of the pairs with $a=0$."
+   },
+   "lean": {
+    "statement": "For constants $|c_x|<1$ the glued surface is the quotient of an open part of $S$ by the relation $z_x\\cdot z_y=c_x$. It is proved to be a closed smooth surface with a complex structure for which the projection is holomorphic, with connected nodal quotient, with the marked points of $S$ and the pairs with $c_x=0$ as nodal pairs. For $c_x=c(a_x)$ with the exponential profile the relation is the one in polar coordinates, $s=s'+\\varphi(|a|)$, $t=t'+\\vartheta$. For $a=0$ it is isomorphic to $S$.",
+    "decls": [
+     "General/GluedSurface · SmallDiskStructure.glue",
+     "General/GluedSurface · SmallDiskStructure.glueC",
+     "General/GluedNecks · SmallDiskStructure.proj_pos_eq_proj_neg",
+     "General/GluedSurface · SmallDiskStructure.glueZeroIso",
+     "General/DiskStructure · GluingPar"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "the relation z·w = c"
+   ],
+   "diff": [
+    "The construction is by the plumbing relation $z_xz_y=c$; that it is the memoir's identification is a theorem."
+   ]
+  },
+  {
+   "id": "V2.6",
+   "title": "Proposition 2.4: the DM-topology",
+   "book": {
+    "label": "§2.1, Proposition 2.4, p. 15",
+    "page": 15,
+    "statement": "Let $V(\\alpha,U,\\mathcal D,\\varepsilon)$ be the set of the classes of $(S_a,k_a,M_a,D_a)$ with $|a|<\\varepsilon$ and $k\\in U$, $U$ a $C^\\infty$-neighbourhood of $j$, $k=j$ on the discs. These sets, for all stable $\\alpha$, are a basis of the topology of $\\mathcal N$. The topology does not depend on the gluing profile."
+   },
+   "lean": {
+    "statement": "The topology of $\\mathcal N$ is defined as the one generated by the sets $V(\\alpha,U,\\mathcal D,\\varepsilon)$ of the exponential profile, $0<\\varepsilon<\\frac12$. The statement that they are a basis has three hypotheses, the statements of Proposition 2.7 and of Theorems 2.13 and 2.19 for the exponential profile; all three are proved for every label set (rows V2.11, V2.15, V2.20). For each $\\alpha,U,\\mathcal D$ the set of the exponential profile for $\\varepsilon\\leq\\frac12$ equals the set of the logarithmic profile for $e^{-2\\pi\\varphi(\\varepsilon)}$.",
+    "decls": [
+     "General/DeligneMumfordTopology · isTopologicalBasis_dmBasis",
+     "General/DeligneMumfordTopology · basicSet_exponential",
+     "General/DeligneMumford · basicSet",
+     "General/DeligneMumford · dmTopology",
+     "General/DeligneMumford · Moduli"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "basis for the exponential profile",
+    "hypotheses proved elsewhere"
+   ],
+   "diff": [
+    "The combination of the statement with the proofs of its three hypotheses is not written down as a separate theorem.",
+    "Independence of the profile is stated for the sets, for the two profiles of the memoir; that the sets of the logarithmic profile are a basis is not a separate statement."
+   ]
+  },
+  {
+   "id": "V2.7",
+   "title": "Theorem 2.2: the space of stable noded surfaces",
+   "book": {
+    "label": "§2.1, Theorem 2.2, p. 12",
+    "page": 12,
+    "statement": "The space $\\mathcal N$ of classes of connected stable noded surfaces has a natural second countable paracompact Hausdorff topology with compact components. For $2g+m\\geq 3$ the set $\\mathcal N_{g,m}$ of the classes with arithmetic genus $g$ and $m$ marked points is compact and is a connected component."
+   },
+   "lean": {
+    "statement": "For the topology of the preceding row: $\\mathcal N$ is a Hausdorff space; for finitely many labels it is second countable. For $g\\in\\mathbb Z$ and numbers $m(\\ell)$ of marked points with label $\\ell$ the set $\\mathcal N_{g,m}$ is open and closed, and compact for finitely many labels. It is not empty if $g\\geq 0$ and $2g+\\sum m(\\ell)\\geq 3$.",
+    "decls": [
+     "General/StableCurvesTopology · t2Space_moduli",
+     "General/StableCurvesTopology · secondCountable_moduli",
+     "General/StableCurvesTopology · isOpen_typeSet_moduli",
+     "General/StableCurvesTopology · isClosed_typeSet_moduli",
+     "General/StableCurvesCompact · isCompact_typeSet_moduli",
+     "General/GromovWittenHomology · nonempty_typeSet"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "connectedness not proved",
+    "proved, not cited"
+   ],
+   "diff": [
+    "That $\\mathcal N_{g,m}$ is connected is not proved. The clause occurs only in the structure `Theorem_2_2`, a statement which is not proved as a whole.",
+    "So $\\mathcal N_{g,m}$ is a union of components, with the same $g$ and $m$. The connectedness is not used for Theorem 1.12.",
+    "Paracompactness is not stated separately; it follows, since $\\mathcal N$ is the disjoint union of the compact open sets $\\mathcal N_{g,m}$.",
+    "The memoir cites the theorem from the literature; the parts named here are proved."
+   ]
+  },
+  {
+   "id": "V2.8",
+   "title": "Necks, core, and finite distance to the core",
+   "book": {
+    "label": "§2.1, Definitions 2.9, 2.11, Remark 2.10, pp. 18–20",
+    "page": 18,
+    "statement": "The neck $Z_a^{\\{x,y\\}}(-h)$ is the part $h\\leq s\\leq\\varphi(|a|)-h$ of the glued cylinder, and the core is the complement of the necks. A point of $S_a$ outside the necks has one preimage in $S$, a point of a neck has two. A sequence of points $z_k\\in S_{a_k}$ stays in finite distance to the core if for some $h$ the $z_k$ are not in the necks $Z(-h)$ for large $k$."
+   },
+   "lean": {
+    "statement": "The sub-neck of radius $r$ at $x$ is the image of $\\{|z_x|\\leq r\\}\\cup\\{|z_y|\\leq r\\}$; for $a\\neq 0$ and $r=e^{-2\\pi h}$ it is the image of $h\\leq s\\leq\\varphi(|a|)-h$. The core is the image of the complement of the open discs, and is homeomorphic to it. The preimages of a point of the glued surface are determined, and finite distance to the core is characterized by a preimage outside the discs of radius $e^{-2\\pi h}$ for some $h>0$ and all large $k$.",
+    "decls": [
+     "General/GluedNecks · SmallDiskStructure.neck",
+     "General/GluedNecks · SmallDiskStructure.neck_glue",
+     "General/GluedNecks · SmallDiskStructure.core",
+     "General/GluedNecks · SmallDiskStructure.lifts_eq",
+     "General/GluedNecks · SmallDiskStructure.FiniteDistToCore",
+     "General/GluedNecks · SmallDiskStructure.finiteDistToCore_iff"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "radii of discs in place of lengths"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V2.9",
+   "title": "Proposition 2.5: the operator $\\bar\\partial$ and $H^1(\\alpha)$",
+   "book": {
+    "label": "§2.1, Proposition 2.5, p. 15",
+    "page": 15,
+    "statement": "Let $\\alpha$ be stable and connected, $\\Gamma_0(\\alpha)$ the smooth vector fields on $S$ which vanish at the points of $M\\cup|D|$, and $\\Omega^{0,1}(\\alpha)$ the smooth complex antilinear bundle maps $TS\\to TS$. Then $\\bar\\partial:\\Gamma_0(\\alpha)\\to\\Omega^{0,1}(\\alpha)$ is complex linear, injective and Fredholm with index $-(3g_a+\\#M-\\#D-3)$. So the cokernel $H^1(\\alpha)$ has complex dimension $3g_a+\\#M-\\#D-3$."
+   },
+   "lean": {
+    "statement": "For every admissible stable $\\alpha$ with labelled marked points: a field in $\\Gamma_0(\\alpha)$ with $\\bar\\partial\\xi=0$ is zero, $H^1(\\alpha)=\\Omega^{0,1}(\\alpha)/\\bar\\partial\\Gamma_0(\\alpha)$ has finite dimension over $\\mathbb C$, and the dimension is $3g_a+\\#M-\\#D-3$. There are no further hypotheses.",
+    "decls": [
+     "General/IndexVectorFields · prop_2_5",
+     "General/DeligneMumford · Prop_2_5",
+     "General/DbarCohomology · H1",
+     "General/DbarCohomology · exists_isDbar"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "index as kernel and cokernel"
+   ],
+   "diff": [
+    "The Fredholm property and the index are expressed by the kernel, which is $0$, and the dimension of the cokernel, on smooth fields."
+   ]
+  },
+  {
+   "id": "V2.10",
+   "title": "Definition 2.6: good deformations",
+   "book": {
+    "label": "§2.1, Definition 2.6, p. 16",
+    "page": 16,
+    "statement": "Let $v\\mapsto j(v)$ be a smooth family of complex structures with $j(0)=j$, with parameter $v$ in an open neighbourhood of $0$ in a complex vector space $E$ on which $G$ acts, the action being the natural one on $H^1(\\alpha)$. The Kodaira differential sends $\\delta v$ to the class of $Dj(v)\\delta v$ in $H^1$. The family is effective if all Kodaira differentials are isomorphisms, symmetric if each $g:(S,j(v))\\to(S,j(g*v))$ is biholomorphic, complex if the differentials are complex linear; it is good if it is effective, symmetric, and constant near $M\\cup|D|$."
+   },
+   "lean": {
+    "statement": "A good deformation of $\\alpha$ consists of a finite-dimensional complex vector space $E$ with a complex linear action of the automorphism group which is isomorphic to the natural one on $H^1(\\alpha)$, an open invariant set $V\\ni 0$, and almost complex structures $j(v)$, smooth in $(v,x)$ for $v\\in V$, with $j(0)=j$; the three conditions are fields of the structure: symmetric, equal to $j$ on a neighbourhood of $M\\cup|D|$ which is independent of $v$, and Kodaira differential bijective for all $v\\in V$. *Complex* is the additional property that the differentials are complex linear.",
+    "decls": [
+     "General/DeformationFamily · GoodDeformation",
+     "General/DeformationFamily · ks",
+     "General/DeformationFamily · MarkedSurface.act",
+     "General/DeformationFamily · GoodDeformation.IsComplex"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "one structure for all conditions"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V2.11",
+   "title": "Proposition 2.7: existence of good complex deformations",
+   "book": {
+    "label": "§2.1, Proposition 2.7, p. 16",
+    "page": 16,
+    "statement": "Every stable noded Riemann surface has a good complex deformation $j(v)$, and it can be chosen with $Dj(v)(i\\,\\delta v)=j(v)\\circ Dj(v)\\delta v$."
+   },
+   "lean": {
+    "statement": "Every admissible stable surface with labelled marked points has a good deformation with $Dj(v)(i\\,\\delta v)=j(v)\\circ Dj(v)\\delta v$ for all $v\\in V$ and $\\delta v\\in E$. This identity implies that the Kodaira differentials are complex linear.",
+    "decls": [
+     "General/DeformationStable · prop_2_7",
+     "General/DeligneMumford · Prop_2_7",
+     "General/DeformationFamily · GoodDeformation.IsStronglyComplex",
+     "General/DeformationFamily · GoodDeformation"
+    ]
+   },
+   "verdict": "same",
+   "chips": [
+    "proved, not cited"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V2.12",
+   "title": "Proposition 2.8: small disk structures on which $j(v)$ is constant",
+   "book": {
+    "label": "§2.1, Proposition 2.8, p. 16",
+    "page": 16,
+    "statement": "Let $j(v)$ be a good deformation of a stable $\\alpha$ and $U$ a neighbourhood of the nodal points on which it is constant. Then there is a small disk structure with all discs in $U$."
+   },
+   "lean": {
+    "statement": "For every admissible stable $\\alpha$, every good deformation of $\\alpha$ and every open neighbourhood $N$ of the nodal points there is a small disk structure whose discs lie in $N$, whose union is mapped to itself by the automorphisms, which does not meet $M$, and on which $j(v)=j$ for all $v\\in V$. A pair of this kind is called gluing data.",
+    "decls": [
+     "General/MarkedGluing · exists_gluingData",
+     "General/MarkedGluing · GluingData",
+     "General/DeformationStable · prop_2_8"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V2.13",
+   "title": "The families $\\alpha_{(a,v)}$ and the action of $G$",
+   "book": {
+    "label": "§2.1, pp. 17–18",
+    "page": 17,
+    "statement": "From $\\alpha$, a good deformation and a small disk structure one obtains the surfaces $\\alpha_{(a,v)}=(S_a,j(a,v),M_a,D_a)$. The group $G$ acts on the gluing parameters by $(g*a)_{\\{g(x),g(y)\\}}=\\sigma_{\\{x,y\\}}(g)\\,a_{\\{x,y\\}}$, with numbers $|\\sigma|=1$ determined by the differentials of $g$ at the nodal points, and $g$ induces isomorphisms $g_a:\\alpha_{(a,v)}\\to\\alpha_{(g*a,g*v)}$."
+   },
+   "lean": {
+    "statement": "The family is defined for the parameters in an open invariant set $O$ of gluing parameters and deformation parameters. The number $\\sigma_{\\{x,y\\}}(g)$ is defined in the coordinates of the discs, is independent of the order of the pair, satisfies $\\sigma(hg)=\\sigma(h)\\sigma(g)$ at the corresponding pairs, and is the factor of the composition of differentials in the memoir. The isomorphism $g_a$ is the map induced by $g$ on the glued surfaces.",
+    "decls": [
+     "General/MarkedGluing · LocalFamily",
+     "General/MarkedGluing · LocalFamily.surf",
+     "General/MarkedGluing · GluingData.act",
+     "General/DiskSymmetry · twist",
+     "General/DiskSymmetry · twist_spec",
+     "General/MarkedGluing · LocalFamily.canon"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V2.14",
+   "title": "Definition 2.12: good uniformizing families",
+   "book": {
+    "label": "§2.1, Definition 2.12, pp. 20–21, and p. 19",
+    "page": 20,
+    "statement": "A family $(a,v)\\mapsto\\alpha_{(a,v)}$, $(a,v)\\in O$, is a good uniformizing family if the classes form an open set $U\\subset\\mathcal N$; the map $O\\to U$ induces a homeomorphism $G\\backslash O\\to U$; every isomorphism between two members is one of the maps $g_a$; and at every $(a,v)\\in O$ the partial Kodaira differential, obtained by freezing the nonzero gluing parameters into a family of complex structures on the single surface $S_a$, is an isomorphism, complex linear for the logarithmic profile and a complex deformation."
+   },
+   "lean": {
+    "statement": "For a gluing profile and a family over $O$: the centre is admissible and all members are stable; $(a,v)\\mapsto[\\alpha_{(a,v)}]$ is a continuous and open map into $\\mathcal N$; every isomorphism $\\alpha_o\\to\\alpha_{o'}$ is $g_a$ for an automorphism $g$ with $o'=g*o$; at every $o_0\\in O$ there is a frozen family, that is a smooth family of complex structures on $S_{a_0}$ with a core-smooth family of isomorphisms to the members near $o_0$ which is the natural identification on the core, with bijective Kodaira differential, complex linear in the case named. The homeomorphism $G\\backslash O\\cong U$ is derived.",
+    "decls": [
+     "General/DeligneMumford · IsUniformizing",
+     "General/DeligneMumford · IsUniformizing.homeo",
+     "General/DeligneMumford · LocalFamily.FrozenFamily",
+     "General/DeligneMumford · LocalFamily.FrozenFamily.pks"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "continuous and open map for the quotient",
+    "existence of one frozen family"
+   ],
+   "diff": [
+    "The construction of the frozen family, which the memoir describes on p. 19, enters as the existence of a family with the listed properties."
+   ]
+  },
+  {
+   "id": "V2.15",
+   "title": "Theorem 2.13: existence of good uniformizing families",
+   "book": {
+    "label": "§2.1, Theorem 2.13, p. 21",
+    "page": 21,
+    "statement": "For every stable connected noded Riemann surface $\\alpha$ there is a good uniformizing family with centre $\\alpha$."
+   },
+   "lean": {
+    "statement": "Exponential profile: for every admissible stable $\\alpha$, every good deformation and every small disk structure as in Proposition 2.8 there is an open invariant $O\\ni 0$ for which the family of these data is a good uniformizing family. Both profiles: the same if $Dj(v)(i\\,\\delta v)=j(v)\\circ Dj(v)\\delta v$, with $O$ so small that all gluing constants are below $\\frac14$; such deformations exist by Proposition 2.7.",
+    "decls": [
+     "General/DomainFamilyUniformizing · theorem_2_13",
+     "General/DomainFamilyUniformizing · theorem_2_13_of_isStronglyComplex",
+     "General/DeligneMumford · Theorem_2_13",
+     "General/DeligneMumford · IsUniformizing"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "for all choices of the data",
+    "proved, not cited"
+   ],
+   "diff": [
+    "The memoir asserts one family for each $\\alpha$; here every choice of the deformation and the discs gives one, for the exponential profile without further conditions."
+   ]
+  },
+  {
+   "id": "V2.16",
+   "title": "Theorem 2.14: the isomorphisms between two families",
+   "book": {
+    "label": "§2.1, Theorem 2.14, pp. 21–22",
+    "page": 21,
+    "statement": "Let $\\mathcal G,\\mathcal G'$ be good uniformizing families for the logarithmic profile. The set $M(\\mathcal G,\\mathcal G')$ of the isomorphisms between members has a natural structure of a complex manifold for which the source and target maps are locally biholomorphic and $s\\times t$ is proper; inversion, unit and composition are holomorphic. This gives a holomorphic orbifold structure on $\\mathcal N_{g,m}$."
+   },
+   "lean": {
+    "statement": "For each of the two profiles, consider the good uniformizing families with short gluing constants (below $\\frac14$). Through every isomorphism $\\varphi_0:\\alpha_{o_0}\\to\\alpha'_{o'_0}$ there is a germ $o\\mapsto(o,\\varphi_o,f(o))$ of isomorphisms, where $f$ is a local diffeomorphism of the parameters and the $\\varphi_o$ are core-smooth in $o$; the germ is unique, and germs may be composed, inverted and translated by the groups. These are the axioms from which the polyfold structure of the next row is built.",
+    "decls": [
+     "General/StableCurvesTransitions · stableCurves_thm313",
+     "General/StableCurvesTransitions · exists_curveGerm",
+     "General/StableCurvesTransitions · exists_familyTransition",
+     "General/StableCurvesTransitions · stableCurveUniformizers"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "smooth germs, not a complex manifold",
+    "short families"
+   ],
+   "diff": [
+    "The structure on $M(\\mathcal G,\\mathcal G')$ is smooth, by germs of transitions; that the source and target maps are locally biholomorphic is not stated. Holomorphic germs are proved for the map which forgets a point (row V2.19).",
+    "The topology and the smooth structure of the space of all isomorphisms, with proper $s\\times t$, come from the general construction of a polyfold structure from such germs, not from a statement about $M(\\mathcal G,\\mathcal G')$."
+   ]
+  },
+  {
+   "id": "V2.17",
+   "title": "Theorem 2.16 and Remark 2.15: the orbifolds $\\mathcal N$ and $\\overline{\\mathcal M}_{g,m}$",
+   "book": {
+    "label": "§2.1, Remark 2.15 and Theorem 2.16, pp. 23–24",
+    "page": 24,
+    "statement": "The same constructions with the exponential gluing profile give naturally oriented smooth orbifold structures on $\\mathcal N$ and on the space $\\overline{\\mathcal M}_{g,m}$ of stable surfaces with ordered marked points."
+   },
+   "lean": {
+    "statement": "For each of the two profiles and finitely many labels, the good uniformizing families define a polyfold structure on the space of classes, all of whose local models are open sets of finite-dimensional vector spaces; its topology is that of $\\mathcal N$. $\\overline{\\mathcal M}_{g,m}$ is the open set of the classes of genus $g$ with exactly one marked point for each label $1,\\dots,m$, with the induced structure; it is a compact Hausdorff space.",
+    "decls": [
+     "General/StableCurvesOrbifold · stableCurves_orbifoldData",
+     "General/StableCurvesOrbifold · isHomeomorph_stableCurvesOrbitEquiv",
+     "General/OrbifoldFromTransitions · OrbifoldData",
+     "General/StableCurvesType · moduliBarClass",
+     "General/StableCurvesType · ModuliBar",
+     "General/StableCurvesCompact · compactSpace_moduliBar"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "no orientation of the orbifold",
+    "orbifold as a finite-dimensional polyfold"
+   ],
+   "diff": [
+    "The natural orientation of $\\mathcal N$ and $\\overline{\\mathcal M}_{g,m}$ is not formalized. Theorem 1.12 is stated with a class $[\\beta]\\in H^*(\\overline{\\mathcal M}_{g,m};\\mathbb R)$ in the place of a Poincaré dual, and does not use it.",
+    "The structure contains all uniformizing families at once instead of a countable choice of them."
+   ]
+  },
+  {
+   "id": "V2.18",
+   "title": "Lemma 2.17: the stabilized surfaces depend smoothly on $(b,w)$",
+   "book": {
+    "label": "§2.1, Lemma 2.17, p. 25",
+    "page": 25,
+    "statement": "Let $\\alpha$ be connected, not necessarily stable, with $2g+m\\geq 3$, with discs at the nodal points invariant under a finite group, and $j(w)$ a deformation with $j(w)=j$ on the discs. Then $(b,w)\\mapsto[(S_b,j(b,w),M_b,D_b)_{\\mathrm{stable}}]$, with the exponential profile, is a smooth map from an open neighbourhood of $0$ into the Deligne–Mumford space with the smooth structure of the logarithmic profile."
+   },
+   "lean": {
+    "statement": "Let $w\\mapsto(b,k,\\sigma)(w)$ be a smooth family, with parameter in a finite-dimensional real space, of gluing parameters, complex structures equal to $j$ on the discs, and positions of finitely many labelled points on a noded surface, for the exponential profile. Suppose that the surface at $w_0$ with all points is stable, and that forgetting the points with labels in a list, removing unstable components, gives the class of a member $\\alpha'_{o'_0}$ of a good uniformizing family for the logarithmic profile, short and with complex deformation. Then there is a smooth germ $\\mu$ with $\\mu(w_0)=o'_0$ such that forgetting these points at $w$ gives the class of $\\alpha'_{\\mu(w)}$ for all $w$ near $w_0$.",
+    "decls": [
+     "General/StabilizationProposition218 · lemma_2_17_smooth",
+     "General/ForgetfulMap · ForgetsAll",
+     "General/ForgetfulMap · Forgets",
+     "General/DeligneMumford · IsUniformizing"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "added marked points are data",
+    "statement on germs"
+   ],
+   "diff": [
+    "The stabilization is the result of adding points and forgetting them, as in the memoir's proof; the added points are part of the hypotheses. No finite group enters.",
+    "The points may move with the parameter and the statement holds near every $w_0$."
+   ]
+  },
+  {
+   "id": "V2.19",
+   "title": "Proposition 2.18: the map which forgets a marked point",
+   "book": {
+    "label": "§2.1, Proposition 2.18, p. 25",
+    "page": 25,
+    "statement": "The map $\\overline{\\mathcal M}_{g,m}\\to\\overline{\\mathcal M}_{g,m-1}$ which forgets the $l$-th marked point and removes a component which becomes unstable is holomorphic."
+   },
+   "lean": {
+    "statement": "For a label $\\ell$: if $\\alpha$ has exactly one marked point with label $\\ell$ and $2g_a+\\#M\\geq 4$, the class obtained by forgetting it exists; it is unique in all cases. If two good uniformizing families for the logarithmic profile have short gluing constants and complex deformations, and the class of $\\alpha_{o_0}$ is sent to that of $\\alpha'_{o'_0}$, there is a map $\\mu$ of the parameters, complex differentiable of class $C^\\infty$ at $o_0$, with $\\mu(o_0)=o'_0$, such that $[\\alpha_o]$ is sent to $[\\alpha'_{\\mu(o)}]$ for all $o$ near $o_0$.",
+    "decls": [
+     "General/StabilizationProposition218 · proposition_2_18",
+     "General/StabilizationProposition218 · Proposition_2_18",
+     "General/ForgetfulMap · Forgets",
+     "General/ForgetfulMap · IsContraction"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "holomorphic in uniformizing families",
+    "short families",
+    "proved, not cited"
+   ],
+   "diff": [
+    "Holomorphic is meant in the parameters of good complex uniformizing families; a complex structure on $\\overline{\\mathcal M}_{g,m}$ is not a separate object (row V2.16).",
+    "*Short* means that all gluing constants are below $\\frac14$. Such families exist around every stable surface, so they cover the space."
+   ]
+  },
+  {
+   "id": "V2.20",
+   "title": "Theorem 2.19: the universal property",
+   "book": {
+    "label": "§2.1, Theorem 2.19, p. 26",
+    "page": 26,
+    "statement": "Let $\\alpha_{(a,v)}$ be a good uniformizing family for the exponential profile, $\\beta_{(b,k,\\sigma)}$ the surfaces obtained from another noded surface by gluing, with complex structures $k$ equal to the given one on the discs and marked points $\\sigma$, and $\\psi$ an isomorphism of $\\beta$ at a parameter $(0,j',\\sigma_0)$ with a member $\\alpha_{(a_0,v_0)}$. (1) There is a unique germ of a continuous map $\\mu$ with $\\mu(0,j',\\sigma_0)=(a_0,v_0)$ and a core-continuous germ of isomorphisms $\\beta_t\\to\\alpha_{\\mu(t)}$ which extends $\\psi$. (2) Along finite-dimensional smooth families $w\\mapsto(b,k,\\sigma)(w)$ the germs are smooth and core-smooth."
+   },
+   "lean": {
+    "statement": "For every good uniformizing family of the exponential profile (all label sets): for every parameter $t_0=(b_0,k_0,\\sigma_0)$, also with $b_0\\neq 0$, and every isomorphism $\\psi:\\beta_{t_0}\\to\\alpha_{o_0}$ there are $\\mu$ and maps $f_t:\\beta_t\\to\\alpha_{\\mu(t)}$, defined for all $t$, with $\\mu(t_0)=o_0$, $f_{t_0}=\\psi$, which for $t$ near $t_0$ are isomorphisms and are continuous and core-continuous in $t$; along smooth families with parameter in a finite-dimensional space they are smooth and core-smooth. Uniqueness: two such core-continuous germs with the same value at $t_0$ agree near $t_0$; this is a separate theorem, for both profiles.",
+    "decls": [
+     "General/DomainFamilyPksUnique · theorem_2_19",
+     "General/DeligneMumford · Theorem_2_19",
+     "General/DeligneMumford · UniversalProperty",
+     "General/UniversalFamilies · IsUniformizing.germ_unique"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "at every parameter, not only b = 0",
+    "proved, not cited"
+   ],
+   "diff": [
+    "The base parameter is arbitrary, and the marked points may lie in the discs.",
+    "For the logarithmic profile the property is proved for parameters with gluing constants below $\\frac14$ (`shortUniversalProperty_of_isUniformizing`)."
+   ]
+  },
+  {
+   "id": "V2.21",
+   "title": "Section 2.2: sc-smooth maps, retracts, M-polyfolds",
+   "book": {
+    "label": "§2.2, Definitions 2.20–2.27, pp. 29–32, and Proposition 2.53, p. 55",
+    "page": 29,
+    "statement": "Definitions of sc-smooth maps between open sets of partial quadrants in sc-Banach spaces, sc-smooth retractions and their images, local M-polyfold models (2.22: with a condition on the kernel of $1-Dr(x)$ at smooth points and an approximation condition for the degeneracy index), sc-smooth maps between retracts, splicings, and M-polyfolds. Proposition 2.53: an $sc^0$-map $f:U\\to F$ for which all induced maps $U_{m+k}\\to F_m$ are of class $C^{k+1}$ is sc-smooth."
+   },
+   "lean": {
+    "statement": "The notions are those of the formalization of the later book by the same authors. For Definition 2.22 the memoir's three conditions are written out; if the partial quadrant is the whole space, a set satisfies them exactly if it is an sc-smooth retract. For Definition 2.24 it suffices to test with one retraction. Proposition 2.53 is stated as in the memoir, for $U$ relatively open in a partial quadrant.",
+    "decls": [
+     "Recollections · IsScSmoothMemoir",
+     "Recollections · IsLocalMPolyfoldModel",
+     "Recollections · memoir_definition_2_22_univ_iff",
+     "Recollections · MPolyfoldMemoir",
+     "Recollections · memoir_proposition_2_53"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "definitions of the 2021 book"
+   ],
+   "diff": [
+    "M-polyfolds are modelled on sc-smooth retracts. The memoir's local models are a special class of them, and agree with them in the case without boundary, the only one which occurs for stable maps."
+   ]
+  },
+  {
+   "id": "V2.22",
+   "title": "Section 2.2: ep-groupoids, polyfolds, strong bundles",
+   "book": {
+    "label": "§2.2, Definitions 2.28–2.38 and Lemma 2.35, pp. 33–38",
+    "page": 33,
+    "statement": "An ep-groupoid is a groupoid with M-polyfold structures on objects and morphisms for which source and target are local sc-diffeomorphisms, the structure maps are sc-smooth, and every object has a neighbourhood $V(x)$ with $t:s^{-1}(V(x))\\to X$ proper. A polyfold is a paracompact Hausdorff space with an equivalence class of homeomorphisms from orbit spaces. Strong bundles over M-polyfolds, over ep-groupoids, and over polyfolds are defined similarly. Lemma 2.35: the fibred product of a local sc-diffeomorphism $f:X\\to Y$ and an sc-smooth $g:Z\\to Y$ is an M-polyfold, and its projection to $Z$ is a local sc-diffeomorphism."
+   },
+   "lean": {
+    "statement": "The memoir's properness implies the condition of the later book on the closure of a neighbourhood; the memoir's equivalence relation of polyfold structures, by a third structure and two equivalences, is the relation by generalized isomorphisms. A polyfold structure of the memoir is one of the book if in addition its groupoid satisfies the condition called (ZHOU), that an automorphism of a smooth object which acts trivially on the tangent space acts trivially near the object; an example shows that this does not follow. A bundle over an ep-groupoid as in Definition 2.37 is one of the book. Lemma 2.35 is proved as stated, the fibred product being a sub-M-polyfold of $X\\times Z$.",
+    "decls": [
+     "PolyfoldStructures · MemoirProper",
+     "PolyfoldStructures · memoirEquiv_iff",
+     "PolyfoldStructures · MemoirPolyfoldStructure",
+     "PolyfoldStructures · epStrongBundleOfMemoir",
+     "PolyfoldStructures · MemoirStrongPolyfoldBundleStructure",
+     "Recollections · memoir_lemma_2_35"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "one additional condition, (ZHOU)",
+    "definitions of the 2021 book"
+   ],
+   "diff": [
+    "The polyfolds constructed for stable maps and stable surfaces satisfy (ZHOU), so they are polyfolds in both senses.",
+    "In Definition 2.37 the condition for the composition is read as $s(g)=p(e)$. That the first condition there follows from the other two is not formalized, and neither is the part of the first condition on level 1."
+   ]
+  },
+  {
+   "id": "V2.23",
+   "title": "Regularizing sections and fillings, Propositions 2.41 and 2.42",
+   "book": {
+    "label": "§2.2, Definitions 2.39, 2.40, Propositions 2.41, 2.42, pp. 39–41",
+    "page": 39,
+    "statement": "A section $f$ of a strong bundle is regularizing if $f(x)\\in Y_{m,m+1}$ and $x\\in X_m$ imply $x\\in X_{m+1}$. A filling of a section over a retract is a section over an open set which extends it, with the same zeros, and whose linearization at $0$ is an isomorphism between the complements. Proposition 2.41: $f'(0)$ is surjective if and only if $g'(0)$ is, with the same kernel, and one is Fredholm if and only if the other is, with equal index. Proposition 2.42: if $g$ fills $f$ and $s$ is an $sc^+$-section, then $g+s\\circ r$ fills $f+s$."
+   },
+   "lean": {
+    "statement": "The definitions are written for sections of strong bundles over M-polyfolds and for germs at $0$ with $r(0)=0$. Proposition 2.41 is proved for $f(0)=0$, with all its parts: surjectivity, equality of kernels, Fredholm property, index. Proposition 2.42 is proved for every section $s$ of the bundle over the retract with $s\\circ r$ sc-smooth into $F$.",
+    "decls": [
+     "RecollectionsFredholm · IsRegularizingMemoir",
+     "RecollectionsFredholm · IsFillingMemoir",
+     "RecollectionsFredholm · memoir_proposition_2_41",
+     "RecollectionsFredholm · memoir_proposition_2_42"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "f(0) = 0 and r(0) = 0 written out"
+   ],
+   "diff": [
+    "The filling is that of the later book, in the version for germs, with $r(0)=0$ as a hypothesis."
+   ]
+  },
+  {
+   "id": "V2.24",
+   "title": "Theorem 2.46: Fredholm sections and the implicit function theorem",
+   "book": {
+    "label": "§2.2, Definitions 2.43–2.45, Theorem 2.46, pp. 42–43",
+    "page": 42,
+    "statement": "A Fredholm section is an sc-smooth regularizing section which near every smooth point becomes, after subtraction of an $sc^+$-section, filling and a change of coordinates, a contraction germ $(a,w)\\mapsto(\\,\\cdot\\,,w-B(a,w))$. Theorem 2.46: if $f(x)=0$ and $f'(x)$ is surjective, the solution set near $x$ is a smooth finite-dimensional manifold contained in $X_\\infty$, and the linearizations at its points are surjective."
+   },
+   "lean": {
+    "statement": "The definitions follow the memoir's order of operations. Let $f$ be a Fredholm section in this sense, $f(x_0)=0$ and $f'(x_0)$ surjective. Then there are an open $U\\ni x_0$ and $d\\in\\mathbb N$ such that all zeros of $f$ in $U$ are smooth points at which the linearization is surjective of index $d$, and the zero set in $U$ is a sub-M-polyfold whose induced structure is that of a $d$-dimensional manifold without boundary.",
+    "decls": [
+     "RecollectionsFredholm · memoir_theorem_2_46",
+     "RecollectionsFredholm · IsFredholmSectionMemoir",
+     "RecollectionsFredholm · IsFredholmGermMemoir",
+     "RecollectionsFredholm · IsBasicGermMemoir"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": [
+    "This row is a general theorem. For the Cauchy–Riemann section the Fredholm property is proved in the sense of the later book (Chapter 4), and that it is a Fredholm section in the sense of this row is not stated."
+   ]
+  },
+  {
+   "id": "V2.25",
+   "title": "Gluing and anti-gluing, Lemma 2.48",
+   "book": {
+    "label": "§2.4, pp. 43–49, Lemma 2.48, p. 47",
+    "page": 47,
+    "statement": "On $E$, the pairs $(h^+,h^-)$ on the half-cylinders with a common asymptotic constant, the gluing $\\oplus_a$ interpolates by the cut-off $\\beta(s-\\frac R2)$, $R=\\varphi(|a|)$, and the anti-gluing $\\ominus_a$ is the complementary combination. The total gluing $(\\oplus_a,\\ominus_a)$ is a linear isomorphism, with explicit inverse, and gives the projections $\\pi_a$."
+   },
+   "lean": {
+    "statement": "For the exponential profile, $0<|a|<\\frac12$, and every cut-off $\\beta$ as in the memoir, the total gluing map on pairs of continuous functions on the closed half-cylinders with values in a real vector space and equal limits is bijective, with the memoir's formulas for the inverse and for $\\pi_a$. For a noded surface with several nodes, $\\oplus_a$ is a linear bijection from the continuous sections $\\eta$ along $u$ with $\\pi_a\\eta=\\eta$ onto the continuous sections over $S_a$, provided the gluing parameters are small.",
+    "decls": [
+     "GluingSplicing · memoir_lemma_2_48",
+     "GluingSplicing · memoir_eq_2_10",
+     "Gluing · glue",
+     "Gluing · anti",
+     "General/TotalGluing · totalGlueEquiv"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "exponential profile",
+    "all nodes at once"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V2.26",
+   "title": "Theorem 2.49: the splicing of the maps",
+   "book": {
+    "label": "§2.4, Theorem 2.49, p. 50",
+    "page": 50,
+    "statement": "Let $E_m=\\{(h^+,h^-)\\}$ with $h^\\pm-c\\in H^{3+m,\\delta_m}$, $0<\\delta_0<\\delta_1<\\cdots<2\\pi$, and the exponential profile. (1) For every $a$ with $|a|<\\frac12$ the total gluing is an sc-isomorphism $E\\to G^a$. (2) The map $(a,h)\\mapsto\\pi_a h$ is sc-smooth on $\\{|a|<\\frac12\\}\\oplus E$."
+   },
+   "lean": {
+    "statement": "In the coordinates $h^\\pm=c+r^\\pm$, for real-valued functions, every cut-off and strictly increasing weights: (1) for $0<|a|<\\frac12$ and $\\delta_0\\geq 0$ the total gluing is an sc-isomorphism onto $G^a$; (2) for $\\delta_0>0$ the map $(a,h)\\mapsto\\pi_ah$ is sc-smooth for $|a|<\\frac12$. For a noded surface with a finite number of nodes and values in a finite-dimensional space, $(a,\\eta)\\mapsto\\pi_a\\eta$ with one parameter for each node is sc-smooth on the product of the discs $|a|<\\frac12$.",
+    "decls": [
+     "ScSmoothGlue249 · memoir_theorem_2_49_two",
+     "GluingIso · memoir_theorem_2_49_one",
+     "General/Splicing · memoir_theorem_2_49_nodes",
+     "General/Splicing · splicingProj_eq_self_iff"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "no upper bound on the weights",
+    "all nodes at once"
+   ],
+   "diff": [
+    "The functions are real-valued; maps into $\\mathbb R^{2n}$ are treated coordinate by coordinate, which is done in the version for all nodes.",
+    "For $a=0$, where the total gluing is $(\\mathrm{id},0)$, part (1) has no separate statement."
+   ]
+  },
+  {
+   "id": "V2.27",
+   "title": "Theorem 2.50: the splicing of the forms",
+   "book": {
+    "label": "§2.4, Theorem 2.50, p. 52",
+    "page": 52,
+    "statement": "The same two statements for the hat gluing $\\hat\\oplus_a$, $\\hat\\ominus_a$ on the pairs in $F_m=H^{2+m,\\delta_m}$ without asymptotic constants: the total hat gluing is an sc-isomorphism onto $\\hat G^a$, and $(a,\\xi)\\mapsto\\hat\\pi_a\\xi$ is sc-smooth."
+   },
+   "lean": {
+    "statement": "For real-valued functions, every cut-off, $0\\leq\\delta_0$ and strictly increasing weights: for $0<|a|<\\frac12$ the total hat gluing is an sc-isomorphism $F\\to\\hat G^a$, and $(a,\\xi)\\mapsto\\hat\\pi_a\\xi$ is sc-smooth for $|a|<\\frac12$. For a noded surface the same is proved with one gluing parameter for each node, and $\\hat\\oplus_a$ is a bijection from the forms with $\\rho_a\\xi=\\xi$ onto the forms over $S_a$ for small parameters.",
+    "decls": [
+     "ScSmoothHatAll · memoir_theorem_2_50_two",
+     "Scales · memoir_theorem_2_50_one",
+     "General/HatSplicing · memoir_theorem_2_50_nodes",
+     "General/HatTotalGluing · hatTotalGlueEquiv"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "weights from δ₀ = 0",
+    "all nodes at once"
+   ],
+   "diff": [
+    "The memoir prints the space of the maps as the domain; it is read as the space $F$ of the forms."
+   ]
+  },
+  {
+   "id": "V2.28",
+   "title": "Proposition 2.51: gluing and the exponential map",
+   "book": {
+    "label": "§2.5, Proposition 2.51, p. 53",
+    "page": 53,
+    "statement": "If the exponential map is flat in a chart near the nodal value $q$, $u$ takes values there on the discs, and $\\eta$ is small, then $\\exp_{\\oplus_au}(\\oplus_a\\eta)=\\oplus_a(\\exp_u\\eta)$."
+   },
+   "lean": {
+    "statement": "For a continuous section $\\eta$ along $u$ with equal values at the nodal pairs which is small on the discs, in charts at the nodal values in which $\\exp$ is flat, the glued map of $\\exp_u(\\eta)$ is $\\exp_{\\oplus_au}(\\oplus_a\\eta)$ on all of $S_a$. For one neck and a global chart $\\psi$ the bounds are written out: $|\\psi\\circ u|<2$ and $|d\\psi\\,\\eta|\\leq 2$ on both half-cylinders.",
+    "decls": [
+     "General/GluedMapSymmetry · gluedMap_expMap_eq",
+     "GluingSplicing · memoir_proposition_2_51"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "on the whole glued surface"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V2.29",
+   "title": "Proposition 2.54: transversal constraints",
+   "book": {
+    "label": "§2.6, Proposition 2.54, p. 56",
+    "page": 56,
+    "statement": "Let $u$ be a smooth map on the disc with $u(0)=0$, with injective differential at $0$, and $H$ a complement of its image. For $v$ in a small $C^1$-neighbourhood of $u$ the map $v$ meets $H$ in exactly one point $z_v$, transversally, and $v\\mapsto z_v$ is sc-smooth for the levels $H^{3+m}$. The same follows for a submanifold of $Q$ which is transversal to $u$ at a point."
+   },
+   "lean": {
+    "statement": "Let $\\Phi(v,z)$ be a family of maps on a disc, $v$ in an open set of an sc-Banach space, of class $C^{m+1}$ on level $m$, and $f$ of class $C^1$ at $0$ with $f(0)=0$, injective derivative and $H$ a complement of the image. For small $r$ and $0<r'<r$ there is an open $C^1$-neighbourhood of $f$ in which $\\Phi(v,\\cdot)$ is injective on the disc of radius $r$, transversal to $H$, and meets $H$ in exactly one point $z_v$, $|z_v|<r'$; $v\\mapsto z_v$ and $v\\mapsto\\Phi(v,z_v)$ are sc-smooth. The version for $Q$ is stated for the maps $\\exp_u(\\eta)$, $\\eta$ near $0$ in the space of sections along a smooth $u$.",
+    "decls": [
+     "General/TransversalConstraint · memoir_proposition_2_54",
+     "General/TransversalSections · exists_transversalConstraint"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "for families of maps",
+    "version for exp_u(η) in Q"
+   ],
+   "diff": [
+    "The memoir's case is $\\Phi(v,z)=v(z)$. The second statement contains the case of the maps into $Q$ used in Chapter 3."
+   ]
+  },
+  {
+   "id": "V2.30",
+   "title": "Theorem 2.55: composition with families of diffeomorphisms",
+   "book": {
+    "label": "§2.6, Theorem 2.55, p. 56, and the corollary on p. 57",
+    "page": 56,
+    "statement": "Let $\\varphi_v$, $v\\in V\\subset\\mathbb R^N$ open, be a smooth family of diffeomorphisms of the closed disc $D$ with compact supports in the interior. Then $(v,u)\\mapsto u\\circ\\varphi_v$ is sc-smooth on $V\\oplus E$, $E_m=H^{3+m}(D,\\mathbb R^n)$. A corollary treats smooth families of embeddings between pieces of Riemann surfaces and the restriction to a compact part."
+   },
+   "lean": {
+    "statement": "The theorem is proved for $E_m=H^{\\ell+m}(D,\\mathbb R^n)$ with any $\\ell$ and $n$, for a family which is jointly smooth and for which one compact subset of the interior contains the supports of all $\\varphi_v$, $v\\in V$. The corollary is used as a local statement: if $F(x)$ is a family of maps, sc-smooth near $(x_0,z_1)$, and $G(\\theta,\\cdot)$ a smooth family of local diffeomorphisms of the plane with $G(\\theta(x_0),z_0)=z_1$, $\\theta$ sc-smooth, then $F(x)\\circ G(\\theta(x),\\cdot)$ is sc-smooth near $(x_0,z_0)$.",
+    "decls": [
+     "Reparam255Disc · memoir_theorem_2_55_disc",
+     "Reparam255Disc · rpD_DiscFamily",
+     "General/TransitionLocal · ScAt.comp"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "one compact set for all supports",
+    "all orders ℓ"
+   ],
+   "diff": [
+    "A common compact set for the supports is a hypothesis; locally in $v$ it is no loss if the supports vary in a compact set of the interior."
+   ]
+  },
+  {
+   "id": "V2.31",
+   "title": "Theorem 2.57: composition with embeddings of the necks",
+   "book": {
+    "label": "§2.6, Theorem 2.57, p. 58",
+    "page": 58,
+    "statement": "Let $b(a,v)$ be smooth with $b(0,v)=0$, and let $\\varphi_{(a,v)}:Z_a(-h)\\to Z'_{b(a,v)}$ be, for large $h$, a core-smooth family of holomorphic embeddings whose images contain a sub-cylinder $Z'_b(-H)$. Let $\\eta=\\Phi(a,v,\\xi)$ be the solution of $\\oplus_a\\eta=\\oplus'_b(\\xi)\\circ\\varphi_{(a,v)}$, $\\ominus_a\\eta=0$. Then $\\Phi$ is sc-smooth."
+   },
+   "lean": {
+    "statement": "For data as in the memoir, written in cylinder coordinates, for the exponential profile, $\\delta_0>0$: suppose in addition that near every $(0,v_0)$ and for every $\\Delta>1$ the maps have the normal form (5.4)–(5.5) of the appendix, $\\mathrm{id}+d^\\pm(a,v)+r^\\pm(a,v,\\cdot)$, with invertible derivative at $(0,v_0)$ on the closed half-cylinders. Then $\\Phi$ is sc-smooth on $O\\oplus E$ for some open $O$ containing all $(0,v)$. The same for $h>0$ and for one family restricted to $Z_a(-h)$. The full statement is only written down as a proposition.",
+    "decls": [
+     "Glue257Germ · memoir_theorem_2_57_germ_det",
+     "Glue257Germ · glue257_DetGerm",
+     "Germ257Thm · memoir_theorem_2_57_h_germ",
+     "Glue257HFam · memoir_theorem_2_57_family_det",
+     "Trans257Data · MemoirTheorem257",
+     "General/TransitionNeckFactor · NeckFactorAt.exists_polar"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "normal form is a hypothesis",
+    "near the parameters a = 0"
+   ],
+   "diff": [
+    "The normal form is a hypothesis of the theorem, not derived from the data (1)–(3); the conclusion holds near $\\{0\\}\\times V$.",
+    "For the isomorphisms which occur in Theorem 3.13 and in the construction of the bundle, the normal form is proved (`NeckFactorAt.exists_polar`), and the sc-smoothness follows from Theorem 5.1. The proof of Theorem 1.12 therefore does not use this row as a hypothesis."
+   ]
+  },
+  {
+   "id": "V2.32",
+   "title": "Proposition 2.59: limits of embeddings of necks",
+   "book": {
+    "label": "§2.6, Proposition 2.59, p. 58",
+    "page": 58,
+    "statement": "Let $a_k,a'_k\\to 0$ and let $\\varphi_k:Z_{a_k}\\to Z'_{a'_k}$ be holomorphic embeddings which converge in $C^\\infty$ near the two boundary circles, as maps into the discs. Then they converge in $C^\\infty$, in finite distance to the boundaries, to holomorphic embeddings $\\varphi^\\pm$ of the discs which send nodal points to nodal points. If $\\xi_k\\to(\\xi^+,\\xi^-)$ on level $0$ and $\\eta_k$ solves $\\oplus_{a_k}\\eta_k=\\oplus_{a'_k}(\\xi_k)\\circ\\varphi_k$, $\\ominus_{a_k}\\eta_k=0$, then $\\eta_k\\to(\\xi^+\\circ\\varphi^+,\\xi^-\\circ\\varphi^-)$ on level $0$."
+   },
+   "lean": {
+    "statement": "Exponential profile, $\\delta_0>0$; all $a_k$ and $a'_k$ are nonzero, of absolute value below $\\frac12$, and $a_k\\to 0$. The embeddings converge near the two boundary circles in the coordinates of the cylinder, with limits which are embeddings there. Then all derivatives converge uniformly on strips of finite width from each end to those of holomorphic embeddings of the half-cylinders; for $\\xi_k\\to\\xi_0$ on level $0$ the equations have solutions $\\eta_k$ for large $k$, the limit equation has a solution $\\eta_0$, and $\\eta_k\\to\\eta_0$ on level $0$.",
+    "decls": [
+     "General/NeckConvergence · NeckSequence.proposition_2_59",
+     "General/NeckConvergence · NeckSequence",
+     "General/NeckConvergence · NeckSequence.length_bdd",
+     "General/NeckConvergence · drifting_translations"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "limit near the boundary is an embedding",
+    "nonzero gluing parameters"
+   ],
+   "diff": [
+    "With convergence near the boundary only as maps into the discs, the statement does not hold as we read it: embeddings $w\\mapsto e^{-2\\pi k}w$ converge to a constant. The hypothesis on the limit excludes this.",
+    "That $a'_k\\to 0$ need not be assumed: the lengths of the two cylinders differ by a bounded amount."
+   ]
+  }
+ ],
+ "notFormalized": [
+  {
+   "title": "Connectedness of $\\mathcal N_{g,m}$",
+   "label": "§2.1, Theorem 2.2, p. 12",
+   "page": 12,
+   "book": "For $2g+m\\geq 3$ the space $\\mathcal N_{g,m}$ of stable noded surfaces of arithmetic genus $g$ with $m$ marked points is connected.",
+   "instead": "Not formalized. The proved parts of Theorem 2.2 (open, closed, compact, not empty) suffice for Theorem 1.12, which never uses that the space is connected."
+  },
+  {
+   "title": "The complex manifolds $M(\\mathcal G,\\mathcal G')$ and the holomorphic orbifold structure",
+   "label": "§2.1, Theorem 2.14, pp. 21–22",
+   "page": 21,
+   "book": "For the logarithmic profile the spaces of isomorphisms between uniformizing families are complex manifolds with locally biholomorphic source and target maps, so that $\\mathcal N_{g,m}$ is a holomorphic orbifold.",
+   "instead": "Not formalized. The transitions are proved to be smooth, which gives the smooth structure of $\\overline{\\mathcal M}_{g,m}$; the holomorphic dependence is proved for the map which forgets a marked point."
+  },
+  {
+   "title": "The natural orientation of $\\mathcal N$ and $\\overline{\\mathcal M}_{g,m}$",
+   "label": "§2.1, Theorem 2.16, p. 24",
+   "page": 24,
+   "book": "The smooth orbifold structures of the exponential profile are naturally oriented, by the complex structures of the logarithmic profile.",
+   "instead": "Not formalized. Theorem 1.12 is stated with cohomology classes of $\\overline{\\mathcal M}_{g,m}$, and only the solution sets of the perturbed Cauchy–Riemann section are oriented."
+  },
+  {
+   "title": "Theorem 2.57 for arbitrary data",
+   "label": "§2.6, Theorem 2.57, p. 58",
+   "page": 58,
+   "book": "The substitution operator $\\Phi$ of a core-smooth family of holomorphic embeddings of necks is sc-smooth, with no condition except the memoir's (1)–(3).",
+   "instead": "Not formalized. It is proved under a normal form near $a=0$ (row V2.31), and the constructions of Chapter 3 use Theorem 5.1 for the isomorphisms between good families, for which the normal form is proved."
+  },
+  {
+   "title": "General gluing profiles",
+   "label": "§2.1, Definition 2.1, p. 11",
+   "page": 11,
+   "book": "A gluing profile is an arbitrary diffeomorphism $(0,1]\\to[0,\\infty)$.",
+   "instead": "Not formalized. Only the exponential and the logarithmic profile are defined; the memoir uses no other."
+  }
+ ]
+}

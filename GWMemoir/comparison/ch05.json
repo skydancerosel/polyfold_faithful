@@ -1,0 +1,471 @@
+{
+ "items": [
+  {
+   "id": "V5.1",
+   "title": "Theorem 5.1: composition with a family of diffeomorphisms of the half cylinder",
+   "book": {
+    "label": "§5.1, Theorem 5.1, p. 137; Lemmas 5.2, 5.3, pp. 142–145",
+    "page": 137,
+    "statement": "Let $\\varphi_{a,v}$ be diffeomorphisms of $\\mathbb R^+ \\times S^1$ of the form identity plus $d(a,v) + r(a,v)$, where the constant $d$ is smooth in $(a, v)$ and $r$ is smooth as a map into every $H^{m,\\varepsilon}$, $m \\ge 3$, $0 < \\varepsilon < 2\\pi$. Then $(a, v, u) \\mapsto u \\circ \\varphi_{a,v}$ is well defined and sc-smooth on $B_\\delta \\oplus V \\oplus H^{3,\\delta_0}(\\mathbb R^+ \\times S^1)$."
+   },
+   "lean": {
+    "statement": "Let $p$ vary in an open subset of a finite-dimensional space and let $\\varphi_p$ be maps of the whole cylinder $\\mathbb R \\times S^1$, given by periodic lifts $x \\mapsto x + d_p + r_p(x)$, injective, with invertible derivative and mapping the positive half into itself. Let $d$, $r$ be smooth in $(p, x)$, with all derivatives of $r$ bounded and $D_xr_p(x) \\to 0$ for $|s| \\to \\infty$, locally uniformly in $p$. Then $(p, u) \\mapsto u \\circ \\varphi_p$ is sc-smooth for real functions $u$ on the half cylinder, for all strictly increasing weights $\\delta_m \\ge 0$ and every order at level $0$.",
+    "decls": [
+     "Comp51 · memoir_theorem_5_1",
+     "Comp51 · memoir_theorem_5_1_nf",
+     "Comp51 · memoir_theorem_5_1_cyl",
+     "Comp51NF · c51_NormalForm",
+     "Comp51Fam · c51_famC",
+     "Comp51Deriv · c51_famD"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "bounds in place of $r\\in H^{m,\\varepsilon}$",
+    "maps given on the whole cylinder"
+   ],
+   "diff": [
+    "The memoir's condition that $r$ is smooth into the weighted spaces is replaced by bounds on the derivatives of $r$ and decay of $D_xr$.",
+    "The diffeomorphisms are assumed to be given on the whole cylinder and to map the half cylinder into itself.",
+    "The two last declarations are the steps corresponding to Lemmas 5.2 and 5.3."
+   ]
+  },
+  {
+   "id": "V5.2",
+   "title": "Theorem 5.7: products of weighted Sobolev functions",
+   "book": {
+    "label": "§5.6, Theorem 5.7, p. 164",
+    "page": 164,
+    "statement": "On $\\mathbb R^+ \\times S^1$, for $m \\ge 3$, $2 \\le k \\le m$ and $0 \\le \\sigma \\le \\delta$: $\\|fg\\|_{k,\\delta} \\le C\\,\\|f\\|_{m,\\delta}\\,\\|g\\|_{k,\\sigma}$. Moreover multiplication is continuous (1) $H_c^{m,\\delta} \\times H^{k,\\delta} \\to H^{k,\\delta}$, and (2) for $k \\ge 3$ and $0 \\le \\sigma < \\delta$, $H_c^{k,\\sigma} \\times H^{k,\\delta} \\to H^{k,\\delta}$."
+   },
+   "lean": {
+    "statement": "On $\\mathbb R \\times S^1$, for real functions, $m \\ge 3$, $2 \\le k \\le m$ and all $\\delta, \\sigma \\ge 0$: if $f \\in H^{m,\\delta}$ and $g \\in H^{k,\\sigma}$, then $fg \\in H^{k,\\delta+\\sigma}$ and $\\|fg\\|_{k,\\delta} \\le C\\,\\|f\\|_{m,\\delta}\\,\\|g\\|_{k,\\sigma}$. The two statements on functions with asymptotic constants hold with the same bounds, (2) for all $\\delta, \\sigma \\ge 0$.",
+    "decls": [
+     "SobolevAlgebraH · memoir_theorem_5_7",
+     "SobolevAlgebraH · memoir_theorem_5_7_one",
+     "SobolevAlgebraH · memoir_theorem_5_7_two"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "on the whole cylinder",
+    "no relation between the weights"
+   ],
+   "diff": [
+    "The domain is the cylinder $\\mathbb R \\times S^1$ in place of the half cylinder.",
+    "The conditions $\\sigma \\le \\delta$ and $\\sigma < \\delta$ are not needed."
+   ]
+  },
+  {
+   "id": "V5.3",
+   "title": "Definitions 5.8–5.10 and Lemma 5.11: the determinant and exact sequences",
+   "book": {
+    "label": "§5.10, Definitions 5.8–5.10, Lemma 5.11, pp. 173–175",
+    "page": 173,
+    "statement": "For a Fredholm operator $T$ let $\\det T = \\Lambda^{\\max}\\ker T \\otimes \\Lambda^{\\max}(\\operatorname{coker} T)^*$. An exact sequence $0 \\to A \\to B \\to C \\to D \\to 0$ of finite-dimensional spaces defines isomorphisms $\\Phi : \\Lambda^{\\max}A \\otimes \\Lambda^{\\max}D^* \\to \\Lambda^{\\max}B \\otimes \\Lambda^{\\max}C^*$ and the corresponding $\\Psi$ for the alternating forms. They do not depend on the chosen bases and complements."
+   },
+   "lean": {
+    "statement": "The same definitions, with explicit formulas: $\\Phi$ is computed from any basis of $A$ completed to a basis of $B$, and from a basis of $D$ lifted to $C$. The formula is proved for all choices, and $\\Phi$ and $\\Psi$ are linear isomorphisms.",
+    "decls": [
+     "Orientation · memoirDet",
+     "Orientation · memoir_definition_5_8_equiv",
+     "Orientation · memoirPhi",
+     "Orientation · memoir_definition_5_9",
+     "Orientation · memoir_definition_5_10",
+     "Orientation · memoir_lemma_5_11"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V5.4",
+   "title": "Theorem 5.16: the determinant line bundle over the Fredholm operators",
+   "book": {
+    "label": "§5.10, Lemmas 5.12–5.15, pp. 176–180; Theorem 5.16, p. 181",
+    "page": 181,
+    "statement": "Let $E$, $F$ be Hilbert spaces. The union $\\mathrm{DET}(E, F)$ of the lines $\\{T\\} \\times \\det T$ is in a natural way a topological line bundle over the space of Fredholm operators. The charts come from the orthogonal projections $P$ of finite corank for which $R(PT) = R(P)$, by the exact sequence $0 \\to \\ker T \\to \\ker PT \\to F/R(P) \\to \\operatorname{coker} T \\to 0$."
+   },
+   "lean": {
+    "statement": "For Hilbert spaces $E$, $F$ the family $T \\mapsto \\det T$ over $\\mathrm{Fred}(E, F)$ is a topological vector bundle with fibre $\\mathbb R$, and the sets given by the memoir's charts, with orthogonal projections and orthogonal complements, are a basis of its topology. Lemma 5.12 (a common smaller projection), 5.13 (the exact sequence), 5.14 (compatibility of the isomorphisms) and 5.15 (local trivializations) are stated separately.",
+    "decls": [
+     "Orientation · memoir_theorem_5_16",
+     "Orientation · memoir_lemma_5_12",
+     "Orientation · memoir_lemma_5_13",
+     "Orientation · memoir_lemma_5_14",
+     "Orientation · memoir_lemma_5_15"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V5.5",
+   "title": "Definition 5.17, Proposition 5.18: orientations at a smooth point",
+   "book": {
+    "label": "§5.10, Definitions 5.17, 5.19, Proposition 5.18, pp. 181–182",
+    "page": 181,
+    "statement": "For an sc-Fredholm section $f$ and a smooth point $x_0$ the set $\\mathrm{Lin}(f, x_0)$ consists of the operators $(f-s)'(x_0) + a$, where $s$ is an sc$^+$-section with $s(x_0) = f(x_0)$ and $a$ an sc$^+$-operator. The determinants form a line bundle over this convex set, which has two orientations. An orientation of $f$ at $x_0$ is one of them."
+   },
+   "lean": {
+    "statement": "The same, read in a chart at $x_0$: $\\mathrm{Lin}(f, x_0)$ is convex, its operators are Fredholm, the restriction of the determinant bundle to it is a line bundle, and it has exactly two orientations. The hypothesis is that there is an sc$^+$-section through $-f(x_0)$, which follows from sc-smooth bump functions.",
+    "decls": [
+     "OrientationHomotopy · memoir_proposition_5_18",
+     "OrientationHomotopy · memoirLin",
+     "OrientationHomotopy · memoirDET",
+     "OrientationHomotopy · memoirOr"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "sc$^+$-sections through given points"
+   ],
+   "diff": [
+    "The existence of sc$^+$-sections with a given value is a hypothesis of the abstract statement. For the Cauchy–Riemann section it is proved."
+   ]
+  },
+  {
+   "id": "V5.6",
+   "title": "Lemmas 5.20–5.24, Definition 5.25: propagation of orientations along paths",
+   "book": {
+    "label": "§5.10, Lemmas 5.20–5.24, Definition 5.25, pp. 182–184",
+    "page": 182,
+    "statement": "Along an sc-smooth path $\\varphi : [0,1] \\to X$ there are sc$^+$-sections $s(t, \\cdot)$ with $s(t, \\varphi(t)) = f(\\varphi(t))$ and finitely many $s_i$ which make the linearizations onto. They define a continuation of the orientation from $\\varphi(0)$ to $\\varphi(1)$ which depends only on the homotopy class of the path. An orientation of $f$ is a choice $o_x$ at every smooth point which is preserved by the continuation."
+   },
+   "lean": {
+    "statement": "For $X$ with sc-smooth bump functions there is an sc$^+$-section over $[0,1] \\times X$ with $s(t, \\varphi(t)) = f(\\varphi(t))$. If $X$ has no boundary, the finitely many $s_i$ exist, the continuation is independent of the choices, and it is a functor on homotopy classes of sc-smooth paths, unique with the property that describes it by the solution sets. Definition 5.25 is as in the memoir and is equivalent to the definition of the 2021 book.",
+    "decls": [
+     "App520 · memoir_lemma_5_20",
+     "OrientationHomotopy · memoir_lemma_5_21",
+     "OrientationHomotopy · memoir_lemma_5_24",
+     "Def525 · IsMemoirSectionOrientation",
+     "Def525 · isMemoirSectionOrientation_iff"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "bump functions written out"
+   ],
+   "diff": [
+    "The memoir also assumes here that $X$ has no boundary. The bump functions replace its partitions of unity."
+   ]
+  },
+  {
+   "id": "V5.7",
+   "title": "Proposition 5.26: the solution set is an oriented manifold",
+   "book": {
+    "label": "§5.10, Proposition 5.26, p. 184",
+    "page": 184,
+    "statement": "Let $f$ be an oriented proper sc-Fredholm section of a strong bundle over an M-polyfold $X$ without boundary, whose linearization is onto at every solution. Then $f^{-1}(0)$ is a smooth compact manifold with a natural orientation from the one of $f$."
+   },
+   "lean": {
+    "statement": "Let $X$ be without boundary and $f$ a proper tame sc-Fredholm section in general position at every zero, with an orientation. Then the solution set is compact and an oriented smooth submanifold, and at every point the orientation of its tangent space, the kernel of $f'(x)$, is the one given by $o_x$.",
+    "decls": [
+     "OrientationHomotopy · memoir_proposition_5_26"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "general position written out"
+   ],
+   "diff": [
+    "On a space without boundary general position means that the linearization is onto."
+   ]
+  },
+  {
+   "id": "V5.8",
+   "title": "Definitions 5.27–5.32: orientations over ep-groupoids and polyfolds",
+   "book": {
+    "label": "§5.10, Definitions 5.27–5.32, pp. 185–187",
+    "page": 185,
+    "statement": "A morphism $\\phi : x \\to y$ carries $\\mathrm{Lin}(F, x)$, the determinant bundle and its orientations to those at $y$. An orientation of a section functor $F$ over an ep-groupoid is an orientation over the object space which is preserved by all morphisms. Equivalences of bundles carry orientations to orientations, in both directions. A section of a strong polyfold bundle is orientable if a representative in one model is, and this does not depend on the model."
+   },
+   "lean": {
+    "statement": "For every morphism between smooth points the push-forward is a bijection of $\\mathrm{Lin}$ and of the two orientations, compatible with composition, and it commutes with bundle equivalences. The definitions of orientations over ep-groupoids and polyfolds are those of the memoir and are equivalent to those of the 2021 book. If one model of the section is orientable, every model given by a covering family is.",
+    "decls": [
+     "Def525 · memoir_lemma_5_28",
+     "Def525 · memoir_lemma_5_30",
+     "Def525 · IsMemoirEpOrientation",
+     "Def525 · isMemoirEpOrientation_iff",
+     "Def525 · IsMemoirOrientable",
+     "Def525 · IsMemoirOrientable.forall_model"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "bump functions, tameness"
+   ],
+   "diff": [
+    "The spaces are tame and have sc-smooth bump functions in these statements; both are proved for the spaces of stable maps."
+   ]
+  },
+  {
+   "id": "V5.9",
+   "title": "Definition 5.35, Lemma 5.37: the class of Cauchy–Riemann type operators",
+   "book": {
+    "label": "§5.11, Definition 5.35, Lemma 5.37, p. 188",
+    "page": 188,
+    "statement": "On a closed surface $S$ without nodes the class $\\mathcal F(S, M)$ consists of the operators $L(\\eta) = \\nabla\\eta + J(u)\\circ\\nabla\\eta\\circ j + A(\\eta)$ for smooth $u : S \\to Q$, almost complex structures $J$, complex structures $j$, and compact $A$. For fixed $u$, $j$, $J$ this is a contractible space of Fredholm operators."
+   },
+   "lean": {
+    "statement": "For a Fredholm operator $L_0$ the class of all $L_0 + K$, $K$ compact, is convex, hence contractible, consists of Fredholm operators, and the determinant bundle over it has exactly two orientations. In good data at a map without nodes the class at a parameter $q$ is $\\{D\\hat f(q) + K\\}$ on the full tangent space $E \\oplus H^3$; it contains $L_q$ of (5.88)–(5.91).",
+    "decls": [
+     "Orientation · memoir_lemma_5_37",
+     "General/MemoirOrientation · GoodData.crClass",
+     "General/MemoirOrientation · compactClass",
+     "General/MemoirOrientation · exists_orientation_compactClass",
+     "General/MemoirOrientation · orientation_compactClass_unique",
+     "General/MemoirOrientationTheorem · GoodData.linearizedAt_mem_crClass"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "one $u$, $j$, $J$ at a time"
+   ],
+   "diff": [
+    "The space of all operators with varying $u$, $j$, $J$ is not formed as one topological space.",
+    "The deformation space $E$ is included in the domain from the start."
+   ]
+  },
+  {
+   "id": "V5.10",
+   "title": "Proposition 5.39: the natural orientation of the operators",
+   "book": {
+    "label": "§5.11, Proposition 5.39, p. 189; Proposition 5.42, p. 191",
+    "page": 189,
+    "statement": "The operators $L$ in $\\mathcal F(S, M)$ have orientations $o_L$ of $\\det L$ which are characterized by two properties: they are continued into each other along smooth paths of operators, where $u$, $j$ and $J$ may vary, and $o_L$ is the complex orientation if $L$ is complex linear. Isomorphisms of the underlying data carry $o_L$ to the orientation of the transported operator (5.42)."
+   },
+   "lean": {
+    "statement": "Let $T_0$ be a Fredholm operator between Banach spaces with complex structures $J_1$, $J_F$, and $C$ the set of all $T_0 + K$, $K$ compact. If $T_0 + J_F T_0 J_1$ is compact, then $C$ contains complex linear operators. There is exactly one orientation of the determinants over $C$ which is the complex orientation at one of them, and it is then the complex orientation at all of them. The dependence on $u$ and $j$ is part of the statement on the whole section (V5.12): the orientation is continuous and preserved by all morphisms.",
+    "decls": [
+     "General/MemoirOrientation · exists_complexLinear_mem",
+     "General/MemoirOrientation · IsComplexOrientation",
+     "General/MemoirOrientation · IsComplexOrientation.of_apply",
+     "General/MemoirOrientation · exists_orientation_compactClass",
+     "General/MemoirOrientation · orientation_compactClass_unique"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "no paths with varying $J$"
+   ],
+   "diff": [
+    "Paths in which $u$, $j$ and $J$ vary are not considered at this level. Continuity in $u$ and $j$ is proved for the orientation of $\\bar\\partial_J$; $J$ is fixed.",
+    "Proposition 5.42 has no separate statement; it is contained in the invariance under morphisms."
+   ]
+  },
+  {
+   "id": "V5.11",
+   "title": "Definition 5.43, Proposition 5.45: orientation with constraints",
+   "book": {
+    "label": "§5.11, Definitions 5.43, 5.44, Proposition 5.45, pp. 191–192",
+    "page": 191,
+    "statement": "Let $\\Xi \\subset S$ be a finite set at whose points the image of $Tu$ is a symplectic plane with the orientation of $T_zS$, and let $H_z$ be complements of these planes in $T_{u(z)}Q$. The operators on the sections with $\\eta(z) \\in H_z$ for $z \\in \\Xi$ have natural orientations, characterized by continuation along paths, in which $J$ and $H$ may vary, and by being complex if $H$ is invariant under $J$ and the operator is complex linear."
+   },
+   "lean": {
+    "statement": "Let $q$ be a smooth parameter in good data centred at a map without nodes, close to the centre, for which $D\\hat f(q)$ is Fredholm, and suppose there are $J$-invariant complements $H'_z$ of the images of $T_zw$ such that $H'_z \\oplus T_zS \\to T_{w(z)}Q$ preserves the orientations. There is exactly one orientation of the determinants over $\\{D\\hat f(q) + K\\}$ which is complex for all such $H'$ and all subspaces $N$ of V5.13. Such $H'$ exist if the constraint points are a stabilization set for $w$, and always at the centre.",
+    "decls": [
+     "General/MemoirOrientation · GoodData.existsUnique_memoirOr",
+     "General/MemoirConstraints · GoodData.PosConstraints",
+     "General/MemoirConstraints · GoodData.nonempty_posConstraints_of_symplectic",
+     "General/MemoirConstraints · GoodData.nonempty_posConstraints_zero",
+     "General/MemoirOrientation · GoodData.memoirOr",
+     "General/MemoirConstraints · invariantComplement_reverses"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "orientation condition on $H'$",
+    "$u$, $J$ and $H$ do not vary"
+   ],
+   "diff": [
+    "The second property for every invariant complement does not hold as we read it. In $\\mathbb C^2$ the plane $\\{(z, c\\bar z)\\}$, $0 < c < 1$, is symplectic and has the invariant complement $\\mathbb C \\times 0$, but the sum reverses the orientation; this example is proved.",
+    "With the condition that $H'_z \\oplus T_zS \\to T_{w(z)}Q$ preserves orientations, which is the convention of Proposition 5.53, it holds. The condition is automatic if the image of $T_zw$ is a complex line with its orientation.",
+    "The characterization by paths in $J$ and $H$ is replaced by uniqueness over the convex class at one parameter."
+   ]
+  },
+  {
+   "id": "V5.12",
+   "title": "Theorem 5.34: the complex orientation of the Cauchy–Riemann section",
+   "book": {
+    "label": "§5.11, Theorem 5.34, p. 187; proof pp. 206–208",
+    "page": 187,
+    "statement": "The Cauchy–Riemann section $\\bar\\partial_J$ of $W \\to Z$ is orientable and has a natural orientation, called the complex orientation. At smooth maps without nodes it is the orientation of the operator $L_q$, and it is extended to maps with nodes by continuity."
+   },
+   "lean": {
+    "statement": "Let $Q$ be closed, symplectic, of positive dimension, $J$ compatible, $0 < \\delta_0 < 2\\pi$, and take a covering by lifted families with estimates, in which also the smooth maps without nodes are covered by families centred at such maps with complex deformation spaces. An orientation $o$ of $\\bar\\partial_J$ is the one used in Theorem 1.12 if and only if it is continuous, preserved by all morphisms, and equal to $o_{L_q}$ of V5.11 at the smooth maps without nodes near the centres of these families which have constraints. In particular there is exactly one such orientation. Countable coverings of this kind exist for $\\delta_0 < \\delta_1 < \\cdots < 2\\pi$.",
+    "decls": [
+     "General/MemoirOrientationTheorem · isMemoirOrientation_iff_eq_gwOrientation",
+     "General/Theorem112Final · gwOrientation",
+     "General/MemoirOrientation · IsMemoirOrientation",
+     "General/MemoirOrientationTheorem · gwOrientation_isInvariantOrientation",
+     "General/OrientationTypeAtlas · exists_orientationRep_of_coversSmoothPart",
+     "General/OrientationTypeCover · exists_countable_coversSmoothPart"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "values near the centres of the families"
+   ],
+   "diff": [
+    "The orientation is constructed from complex structures on the tangent spaces near the centres of the families. The theorem identifies it with the memoir's orientation.",
+    "The values are prescribed only at the maps without nodes in the open sets where these complex structures are defined and constraints exist. These maps are dense enough to determine the orientation."
+   ]
+  },
+  {
+   "id": "V5.13",
+   "title": "Proposition 5.53: change of the constraints",
+   "book": {
+    "label": "§5.11, Definitions 5.47–5.52, Proposition 5.53, pp. 192–194",
+    "page": 194,
+    "statement": "Let $\\Xi_0 \\subset \\Xi$ and let $N$ be a finite-dimensional complement of the sections with constraints on $\\Xi$ in those with constraints on $\\Xi_0$, oriented by its values at $\\Xi \\setminus \\Xi_0$. For an operator $L$ with restriction $L'$ and the projection $P$ along $N$, the natural orientation of $L$, continued to $L' \\circ P$, is the product of the orientations of $N$ and $L'$."
+   },
+   "lean": {
+    "statement": "For $\\Xi_0 = \\emptyset$ the subspaces $N$ with $H^3 = N \\oplus H^3_{H'}$ exist, together with the projection along $N$. For every $H'$ as in V5.11 the complex structure on the finite-dimensional quotient obtained from $N$ and $H'$ defines the same orientation as the one of the chart, and the orientation of V5.11 is complex for all $N$.",
+    "decls": [
+     "General/MemoirConstraints · GoodData.XiSubspace",
+     "General/MemoirConstraints · GoodData.nonempty_xiSubspace",
+     "General/MemoirConstraints · GoodData.XiSubspace.proj",
+     "General/MemoirConstraints · GoodData.PosConstraints.preservesRay_partJ",
+     "General/MemoirOrientation · GoodData.existsUnique_memoirOr"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "only $\\Xi_0=\\emptyset$",
+    "no product formula"
+   ],
+   "diff": [
+    "The formula for the orientation of $L' \\circ P$ as a product is not a separate statement. Its convention enters through the orientation condition on $H'$ and the independence of $N$.",
+    "Two nonempty sets $\\Xi_0 \\subset \\Xi$ are not compared in this form; changes of the constraint points are treated in V5.15."
+   ]
+  },
+  {
+   "id": "V5.14",
+   "title": "Proposition 5.54: operators with a finite-dimensional summand",
+   "book": {
+    "label": "§5.11, Proposition 5.54, p. 195",
+    "page": 195,
+    "statement": "The orientations of Propositions 5.45 and 5.53 extend to operators on $E \\oplus H^3_H$, where $E$ is an oriented finite-dimensional space, with the same characterization."
+   },
+   "lean": {
+    "statement": "The orientation of V5.11 is from the start one for operators on $E \\oplus H^3$, where $E$ is the complex deformation space of the marked surface. The complex structure is multiplication by $i$ on $E$ and $J(w)$ on the sections with values in $H'$, extended along $N$.",
+    "decls": [
+     "General/MemoirOrientation · GoodData.existsUnique_memoirOr",
+     "General/MemoirConstraints · GoodData.PosConstraints.tangentJ"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "$E$ is the deformation space"
+   ],
+   "diff": [
+    "A general oriented space $E$ is not treated. Theorem 5.34 uses only the deformation space, which is complex."
+   ]
+  },
+  {
+   "id": "V5.15",
+   "title": "Theorem 5.63, Proposition 5.64, Lemma 5.65: change of the stabilization",
+   "book": {
+    "label": "§5.11, Theorem 5.63, Proposition 5.64, p. 200; Lemma 5.65, p. 201",
+    "page": 200,
+    "statement": "A morphism between two un-noded local models of the same map, with different stabilization points, constraints and deformations, carries the complex orientation of one operator to that of the other (5.63). The case of additional points is treated first (5.64), and it rests on the fact that the Kodaira–Spencer map for additional marked points is compatible with the complex orientations (5.65)."
+   },
+   "lean": {
+    "statement": "For complex-linear effective deformations, adding marked points gives an isomorphism $V \\times \\prod T_{z_i}S \\to H^1(S, Z \\cup \\{z_i\\})$ which preserves the orientations. For two good families and smooth points $q$, $q'$ without nodes in the sets where the complex structures are defined, with isomorphic maps, the derivative of the transition from one family to the other is complex linear on the vectors whose finite part and values at the constraint points vanish, and it preserves the orientations of the finite-dimensional quotients.",
+    "decls": [
+     "General/OrientationTangentSlices · GoodData.exists_tangentChange",
+     "General/OrientationTransitionRay · exists_stabilizationChange",
+     "General/OrientationStabilizationSlices · exists_kodairaSlice",
+     "General/OrientationStabilizationSlices · StabSlice.exists_slice",
+     "General/OrientationStabilizationSlices · StabSlice.change_aux"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "tangent maps in place of push-forwards"
+   ],
+   "diff": [
+    "The memoir compares orientations of operators under a morphism. Here the tangent map of the transition is compared with the complex structures; the statement on operators follows from it.",
+    "The category of deformation germs and general morphisms is not formed."
+   ]
+  },
+  {
+   "id": "V5.16",
+   "title": "Theorem 5.66, Proposition 5.68: invariance under isomorphisms",
+   "book": {
+    "label": "§5.11, Theorem 5.66, p. 204; Proposition 5.68, p. 206",
+    "page": 204,
+    "statement": "In every un-noded local situation there is a preferred orientation, which is continued along paths and preserved by morphisms (5.66). Isomorphisms between the un-noded local models of the space of stable maps preserve the orientations of the linearizations (5.68)."
+   },
+   "lean": {
+    "statement": "The orientation of $\\bar\\partial_J$ is continuous on the smooth points of the object space and is preserved by every morphism between smooth objects, with or without nodes. At the smooth maps without nodes of V5.12 its value is the orientation of $L_q$.",
+    "decls": [
+     "General/MemoirOrientationTheorem · gwOrientation_isInvariantOrientation",
+     "General/MemoirOrientation · gwOrientation_eq_memoirOr",
+     "General/MemoirOrientation · gwOrientation_hasMemoirValues",
+     "General/OrientationTangentSlices · GoodData.exists_tangentChange"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "stated for the whole section"
+   ],
+   "diff": [
+    "The two statements are read off from the orientation over the whole ep-groupoid; they are not stated for isolated local models."
+   ]
+  },
+  {
+   "id": "V5.17",
+   "title": "Proposition 5.67: the linearization in the local model",
+   "book": {
+    "label": "§5.11, (5.88)–(5.91), Proposition 5.67, p. 206",
+    "page": 206,
+    "statement": "At a smooth point $q$ over a map $w$ without nodes the linearization of the local representative of $\\bar\\partial_J$ is, after the natural isomorphisms, an operator $L_q$ of the Cauchy–Riemann type on $E \\oplus H^3_H$ up to compact terms, so it receives the natural orientation of $L_q$."
+   },
+   "lean": {
+    "statement": "For good data at a map without nodes, a smooth parameter $q$ and isomorphisms $\\Theta_q$, $\\tilde\\Phi_q$ given by the exponential map: $\\Theta_q \\circ D\\hat f(q) = L_q \\circ \\tilde\\Phi_q + K \\circ D_2\\exp$, where $L_q$ is the linearized Cauchy–Riemann operator at $w$ with its deformation term and $K$ is an operator of order zero, which is an sc$^+$-operator. So the difference is compact and $L_q$, carried to the chart, lies in the class $\\{D\\hat f(q) + K\\}$.",
+    "decls": [
+     "General/MemoirLinearization · GoodData.exists_scPlus_thetaOp_comp",
+     "General/MemoirLinearization · GoodData.isCompactOperator_scDeriv_sub",
+     "General/MemoirLinearization · GoodData.exists_scPlus_linearization",
+     "General/MemoirLinearization · GoodData.linearizedAt",
+     "General/MemoirOrientationTheorem · GoodData.linearizedAt_mem_crClass",
+     "General/MemoirOrientation · memoirValue"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "the compact term written out"
+   ],
+   "diff": [
+    "The point $q$ need not be a solution; the term $K$ comes from $\\bar\\partial_Jw$ and the derivative of the identifications."
+   ]
+  }
+ ],
+ "notFormalized": [
+  {
+   "title": "Propositions 5.4 and 5.5: compactness for sequences of operators",
+   "label": "§5.4, Proposition 5.4, p. 151; §5.5, Proposition 5.5, p. 152",
+   "page": 151,
+   "book": "Bounded sequences on the disc, or on glued necks of growing length, whose images under converging Cauchy–Riemann operators are a null sequence plus a sequence bounded one level higher, have convergent subsequences on smaller domains.",
+   "instead": "Not formalized. Parametrices of the linearized filled section with bounds uniform in the parameters give the compactness for the whole surface (V4.14)."
+  },
+  {
+   "title": "Lemma 5.6: operators with small coefficients",
+   "label": "§5.5, Lemma 5.6, p. 157",
+   "page": 157,
+   "book": "An estimate for zero-order terms with small coefficients on the glued necks, and the surjectivity of the perturbed operators there, uniformly in the length of the neck.",
+   "instead": "Not formalized. It is a step for Proposition 5.5; the uniform parametrices take its place."
+  },
+  {
+   "title": "Definitions 5.56, 5.57, Lemmas 5.58–5.61: deformation germs and morphisms",
+   "label": "§5.11, Definitions 5.56, 5.57, Lemmas 5.58–5.61, pp. 196–199",
+   "page": 196,
+   "book": "Un-noded local situations, with a surface, constraints and a deformation germ, and the morphisms between them, which consist of an isomorphism and a linear map of the finite-dimensional parts.",
+   "instead": "Not formalized as a category. The transition maps between good families are compared directly (V5.15)."
+  }
+ ]
+}

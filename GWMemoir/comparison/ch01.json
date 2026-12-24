@@ -1,0 +1,477 @@
+{
+ "items": [
+  {
+   "id": "V1.1",
+   "title": "Definition 1.1: maps of class $(m,\\delta)$ at a nodal point",
+   "book": {
+    "label": "§1.1, Definition 1.1, p. 2",
+    "page": 2,
+    "statement": "Let $m\\ge 2$, $\\delta\\ge 0$, let $u$ be a continuous map from a neighbourhood of $x$ in $S$ to $Q$. Take a chart of $Q$ centred at $u(x)$ and positive holomorphic polar coordinates $\\sigma(s,t)$ at $x$. The map is of class $(m,\\delta)$ near $x$ if the weak derivatives up to order $m$ of $u\\circ\\sigma$, read in the chart and multiplied by $e^{\\delta s}$, belong to $L^2([s_0,\\infty)\\times S^1)$ for large $s_0$. It is of class $m$ near a point if it is of class $H^m_{loc}$ there. The notions do not depend on the choices."
+   },
+   "lean": {
+    "statement": "`IsClassNear k δ u x`: for some holomorphic chart of $S$ at $x$ and some $s_0$, the function $u(\\sigma(s,t))-u(x)$, read in the preferred chart of $Q$ at $u(x)$ and multiplied by a cut-off function in $s$, has all its components in the weighted space $H^{k,\\delta}(\\mathbb R\\times S^1)$. `IsHlocNear k u x` is the local condition, also with a cut-off function. `mapClass_iff`: for $k\\ge 3$, $\\delta\\ge 0$, a map is continuous with these two conditions at all nodal and at all other points if and only if the conditions hold for all charts (`MapClass`).",
+    "decls": [
+     "Skeleton · NodalSurface.IsClassNear",
+     "Skeleton · NodalSurface.IsHlocNear",
+     "General/MapRegularity · mapClass_iff",
+     "General/SectionClass · MapClass.mono"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "weighted Sobolev space of the cylinder"
+   ],
+   "diff": [
+    "The chart of $Q$ is centred by subtraction of $u(x)$, and the half-cylinder is replaced by the whole cylinder with a cut-off function.",
+    "The independence of the choices is proved for $k\\ge 3$, which is the range used for stable maps."
+   ]
+  },
+  {
+   "id": "V1.2",
+   "title": "Definition 1.2: noded Riemann surfaces, isomorphisms, arithmetic genus",
+   "book": {
+    "label": "§1.1, Definition 1.2 and p. 3",
+    "page": 2,
+    "statement": "A noded Riemann surface with marked points is $(S,j,M,D)$: a closed oriented Riemann surface, not necessarily connected, a finite set $M$ of marked points, ordered or un-ordered, and a finite set $D$ of un-ordered nodal pairs $\\{x,y\\}$, $x\\ne y$, which are mutually disjoint and disjoint from $M$. It is connected if the space with $x$ and $y$ identified for $\\{x,y\\}\\in D$ is connected; then $g_a=1+\\#D+\\sum_C(g(C)-1)$. An isomorphism is a biholomorphic map which preserves $M$ (with its order, if there is one) and $D$."
+   },
+   "lean": {
+    "statement": "`NodalSurface m`: a compact Hausdorff smooth surface with a smooth almost complex structure $j$, an injective list of $m$ marked points, and a finite set of un-ordered pairs of different points, two of which are equal or disjoint, disjoint from the marked points; the quotient space is connected. `NodalSurface.Iso`: a diffeomorphism with $T\\varphi\\circ j=j'\\circ T\\varphi$ which preserves the list and the set of pairs. `arithGenus` is $1+\\#D+\\sum_C(g(C)-1)$, with the genus of a component defined by its first homology.",
+    "decls": [
+     "Skeleton · NodalSurface",
+     "Skeleton · NodalSurface.Iso",
+     "Skeleton · NodalSurface.arithGenus",
+     "Skeleton · NodalSurface.genusOf"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "connected quotient is part of the data"
+   ],
+   "diff": [
+    "The structure has ordered marked points and a connected quotient. Un-ordered sets of points, as they occur in the stabilizations of Chapter 3, are treated by a second structure, `MarkedSurface`.",
+    "The complex structure is an almost complex structure, integrable in dimension two; holomorphic charts are obtained from it."
+   ]
+  },
+  {
+   "id": "V1.3",
+   "title": "Definition 1.3: stable noded surfaces",
+   "book": {
+    "label": "§1.1, Definition 1.3, p. 3",
+    "page": 3,
+    "statement": "A connected noded Riemann surface with marked points is stable if its group of automorphisms is finite. This is so if and only if $2g(C)+\\#\\Sigma_C\\ge 3$ for every component $C$ of $S$, where $\\Sigma_C$ is the set of marked and nodal points on $C$."
+   },
+   "lean": {
+    "statement": "`IsStable`: the group of automorphisms is finite. `isStable_iff_hasStableComponents`: for a noded surface with finite sets of marked points off the nodal points, labelled or un-ordered, the group of automorphisms is finite if and only if no component is unstable. A component is called unstable if it is simply connected with at most two special points, or if its fundamental group is abelian and it has no special points.",
+    "decls": [
+     "Skeleton · NodalSurface.IsStable",
+     "General/DomainFamilyStableComponents · isStable_iff_hasStableComponents",
+     "Skeleton · NodalSurface.IsUnstableComponent"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "components described by $\\pi_1$"
+   ],
+   "diff": [
+    "The numerical condition is replaced by a topological one: spheres with at most two special points and tori without special points."
+   ]
+  },
+  {
+   "id": "V1.4",
+   "title": "Definition 1.4: stable maps and their equivalence",
+   "book": {
+    "label": "§1.1, Definition 1.4, pp. 3–4",
+    "page": 3,
+    "statement": "Let $m\\ge 3$ and $\\delta\\ge 0$. A stable map of class $(m,\\delta)$ is $(S,j,M,D,u)$ with a connected noded Riemann surface and a continuous $u:S\\to Q$ which is of class $(m,\\delta)$ near the nodal points and of class $m$ near all other points, with $u(x)=u(y)$ for $\\{x,y\\}\\in D$, with $\\int_C u^*\\omega\\ge 0$ for every component $C$, and $\\int_C u^*\\omega>0$ if $2g(C)+\\#\\Sigma_C<3$. Two of them are equivalent if there is an isomorphism $\\varphi$ of the noded surfaces with $u'\\circ\\varphi=u$."
+   },
+   "lean": {
+    "statement": "`StableMap om m k δ` has exactly these fields, for $m$ ordered marked points, and `StableMap.Iso` is an isomorphism $\\varphi$ of the domains with $u'\\circ\\varphi=u$. The components with $2g(C)+\\#\\Sigma_C<3$ are described as in V1.3. The structure is defined for all $k$ and $\\delta$; the theorems use $k\\ge 3$ and $0<\\delta<2\\pi$. `finite_stableMap_automorphisms`: for $k\\ge 3$ the group of automorphisms is finite.",
+    "decls": [
+     "Skeleton · StableMap",
+     "Skeleton · StableMap.Iso",
+     "Skeleton · NodalSurface.area",
+     "Skeleton · NodalSurface.IsUnstableComponent",
+     "General/FiniteAutStableMap · finite_stableMap_automorphisms"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "ordered marked points",
+    "unstable components described by $\\pi_1$"
+   ],
+   "diff": [
+    "The marked points of stable maps are ordered; the memoir allows this and uses it for the evaluation maps."
+   ]
+  },
+  {
+   "id": "V1.5",
+   "title": "Definition 1.5: the space $Z$",
+   "book": {
+    "label": "§1.1, Definition 1.5, p. 4",
+    "page": 4,
+    "statement": "For $\\delta_0\\in(0,2\\pi)$ the space $Z=Z^{3,\\delta_0}(Q,\\omega)$ is the set of equivalence classes $[\\alpha]$ of stable maps $\\alpha=(S,j,M,D,u)$ of class $(3,\\delta_0)$ into $(Q,\\omega)$."
+   },
+   "lean": {
+    "statement": "`SpaceZ om m δ₀` is the quotient of the stable maps of class $(3,\\delta_0)$ with $m$ ordered marked points by isomorphism. The same set occurs as the orbit space of the category `stableMaps om m δ`, whose objects are the stable maps of class $(3,\\delta_0)$ and whose morphisms are the isomorphisms.",
+    "decls": [
+     "General/BundleOverStableMaps · SpaceZ",
+     "General/GoodUniformizer · stableMaps",
+     "Skeleton · StableMap"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "one space for each $m$"
+   ],
+   "diff": [
+    "The number $m$ of marked points is fixed; the space of the memoir is the disjoint union over $m$.",
+    "The objects of the category carry an additional name, so that the category has the form which the book on polyfolds asks for. This does not change the isomorphism classes."
+   ]
+  },
+  {
+   "id": "V1.6",
+   "title": "Theorem 1.6: the topology of $Z$",
+   "book": {
+    "label": "§1.1, Theorem 1.6, p. 4",
+    "page": 4,
+    "statement": "Let $(Q,\\omega)$ be a closed symplectic manifold and $\\delta_0\\in(0,2\\pi)$. The space $Z^{3,\\delta_0}(Q,\\omega)$ has a natural topology, which is second countable, paracompact and Hausdorff."
+   },
+   "lean": {
+    "statement": "Let $Q$ be a closed manifold of positive dimension with a symplectic form, $m\\ge 0$, and $0<\\delta_0<\\delta_1<\\dots<2\\pi$. The natural topology on the set of isomorphism classes of stable maps of class $(3,\\delta_0)$, defined by the good uniformizing families (V3.17), is metrizable and second countable.",
+    "decls": [
+     "General/Theorem112Unconditional · gwPolyfoldData",
+     "General/TopologyPolyfold · PolyfoldData.metrizable",
+     "General/TopologyPolyfold · PolyfoldData.secondCountable",
+     "General/TopologyFromTransitions · natTop_eq_orbitTop"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "metrizable",
+    "$\\dim Q>0$"
+   ],
+   "diff": [
+    "Metrizable spaces are paracompact and Hausdorff, so the statement contains the one of the memoir.",
+    "The topology is defined with a sequence of weights $\\delta_0<\\delta_1<\\dots$ given; topologies for different sequences are not compared."
+   ]
+  },
+  {
+   "id": "V1.7",
+   "title": "Theorem 1.7: the polyfold structure of $Z$",
+   "book": {
+    "label": "§1.1, Theorem 1.7, p. 5",
+    "page": 5,
+    "statement": "Let $(\\delta_m)$ be a strictly increasing sequence starting at $\\delta_0$ with $0<\\delta_m<2\\pi$, and let $\\varphi(r)=e^{1/r}-e$ be the gluing profile. Then $Z$ has a natural polyfold structure whose $m$-th level consists of the classes of the stable maps of class $(m+3,\\delta_m)$."
+   },
+   "lean": {
+    "statement": "Under the hypotheses of V1.6 the good uniformizing families, with the exponential gluing profile, define a polyfold class on $Z$ which is canonical for the construction. It is effective, and the isotropy group of a model at a point is the automorphism group of the stable map. About the levels: if a parameter $(a,v,\\eta)$ has level $n$, then the stable map which it represents is of class $(n+3,\\delta_n)$.",
+    "decls": [
+     "General/TopologyPolyfold · PolyfoldData.polyfold",
+     "General/Theorem112Unconditional · gwPolyfoldData",
+     "General/TopologyAssemblyFamilies · stableMaps_polyfold_of_families",
+     "General/LiftedFamily · GoodData.mapClass_fam",
+     "General/IndependenceForms · gwBase_eq"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "levels: one inclusion",
+    "$\\dim Q>0$"
+   ],
+   "diff": [
+    "For the levels one inclusion is stated: points of level $n$ are represented by maps of class $(n+3,\\delta_n)$. The converse is not stated in the general construction.",
+    "That the group acts effectively and that the isotropy groups are the automorphism groups is stated in addition."
+   ]
+  },
+  {
+   "id": "V1.8",
+   "title": "The subsets $Z_{g,m}$ and $Z_{A,g,m}$ and the class $A$",
+   "book": {
+    "label": "§1.1, p. 5",
+    "page": 5,
+    "statement": "For $g,m\\ge 0$ let $Z_{g,m}$ be the set of classes of stable maps with arithmetic genus $g$ and $m$ marked points, and for $A\\in H_2(Q;\\mathbb Z)$ let $Z_{A,g,m}$ be the subset of the maps which represent $A$. These subsets are open in $Z$, so they have an induced polyfold structure."
+   },
+   "lean": {
+    "statement": "The class of a stable map is the functional $[u](\\theta)=\\int_S u^*\\theta$ on $H^2(Q;\\mathbb R)$, for $k\\ge 3$ and $0<\\delta\\le 2\\pi$. For an integer $g$ and a functional $A$ on $H^2(Q;\\mathbb R)$ let $Z_{A,g,m}$ be the set of classes of stable maps with arithmetic genus $g$ and class $A$. These sets are open and closed in $Z$, mutually disjoint, and their union is $Z$. The polyfold $Z_{A,g,m}$ is `gwBase`.",
+    "decls": [
+     "General/HomologyClass · StableMap.homologyClass",
+     "General/GoodFamilyClass · HasInvariants",
+     "General/TopologyAssemblyFamilies · isClopen_typeClasses_of_families",
+     "General/TopologyStableMaps · iUnion_typeClasses",
+     "General/Theorem112Stabilization · gwBase"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "$A$ is a real class"
+   ],
+   "diff": [
+    "Integral homology is not used. Classes which differ by torsion are not separated: the set $Z_{A,g,m}$ here is the union of the sets of the memoir for all integral classes with the same real image.",
+    "Open and closed is proved, not only open."
+   ]
+  },
+  {
+   "id": "V1.9",
+   "title": "Forgetting the map and weeding out unstable components",
+   "book": {
+    "label": "§1.1, pp. 5–6",
+    "page": 5,
+    "statement": "Let $2g+m\\ge 3$. For $[S,j,M,D,u]\\in Z_{g,m}$ forget $u$. If the noded surface is not stable, remove an unstable sphere: with one node and at most one marked point, the point at the other end of the node becomes marked if there was a marked point; with two nodes, the two points at their other ends form a new nodal pair. After finitely many steps the surface is stable, and its class in $\\overline{\\mathcal M}_{g,m}$ does not depend on the order of the steps."
+   },
+   "lean": {
+    "statement": "`IsContraction` is one step: a component is removed which is unstable, the nodal pairs and the marked points change as in the memoir. `StabilizesTo` is a finite sequence of steps up to isomorphism. `exists_stabilizesTo`: if $2g_a+\\#M\\ge 3$, then finitely many steps lead to a stable surface. `StabilizesTo.existsUnique_iso`: two stable surfaces obtained from isomorphic surfaces are isomorphic, by exactly one isomorphism which is compatible with the inclusions into the given surfaces.",
+    "decls": [
+     "General/ForgetfulMap · IsContraction",
+     "General/StabilizationMap · StabilizesTo",
+     "General/StabilizationMapExists · exists_stabilizesTo",
+     "General/StabilizationMap · StabilizesTo.existsUnique_iso"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "existence and uniqueness are theorems"
+   ],
+   "diff": [
+    "The three cases of the memoir are one definition by formulas for the new nodal pairs and marked points.",
+    "The marked points carry labels from an arbitrary set of labels, so the statement also holds for un-ordered points."
+   ]
+  },
+  {
+   "id": "V1.10",
+   "title": "Theorem 1.8: $ev_i$ and $\\gamma$ are sc-smooth",
+   "book": {
+    "label": "§1.1, Theorem 1.8, p. 6",
+    "page": 6,
+    "statement": "Let $2g+m\\ge 3$. The evaluation maps $ev_i:Z_{g,m}\\to Q$, $[S,j,M,D,u]\\mapsto u(m_i)$, $1\\le i\\le m$, and the forgetful map $\\gamma:Z_{g,m}\\to\\overline{\\mathcal M}_{g,m}$ are sc-smooth."
+   },
+   "lean": {
+    "statement": "On the polyfold $Z_{A,g,m}$ there is an sc-smooth map $ev$ to $Q^m$ with the value $(u(m_1),\\dots,u(m_m))$ at the class of $(S,j,M,D,u)$, for all $g$ and $m$. If $2g+m\\ge 3$ there is an sc-smooth map $\\gamma$ from $Z_{A,g,m}$ to $\\overline{\\mathcal M}_{g,m}$, with the orbifold structure for the logarithmic gluing profile; its value is the class of every stable surface to which $(S,j,M,D)$ stabilizes.",
+    "decls": [
+     "General/Theorem112Section · typeEv",
+     "General/Theorem112Section · toFun_typeEv",
+     "General/Theorem112Stabilization · gwGamma",
+     "General/Theorem112Stabilization · toFun_gwGamma"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "logarithmic profile on the target",
+    "on each $Z_{A,g,m}$"
+   ],
+   "diff": [
+    "The smooth structure on the target is named: $\\overline{\\mathcal M}_{g,m}$ carries the structure for the logarithmic gluing profile.",
+    "The maps are given on every $Z_{A,g,m}$, which are open and closed in $Z_{g,m}$. For the evaluation maps no condition on $2g+m$ is needed."
+   ]
+  },
+  {
+   "id": "V1.11",
+   "title": "The space $W$ of complex anti-linear forms and its bi-levels",
+   "book": {
+    "label": "§1.2, pp. 6–7",
+    "page": 6,
+    "statement": "The elements of $W$ are the classes $[S,j,M,D,u,\\xi]$, where $[S,j,M,D,u]\\in Z$ and $\\xi(z):T_zS\\to T_{u(z)}Q$ is complex anti-linear, of class $H^2_{loc}$ off the nodal points and of class $(2,\\delta_0)$ at them. An isomorphism also carries $\\xi$ to $\\xi'$. The element has bi-regularity $((m+3,\\delta_m),(k+2,\\delta_k))$, $0\\le k\\le m+1$, if $u$ and $\\xi$ have these classes."
+   },
+   "lean": {
+    "statement": "`FormedMap` is a stable map of class $(3,\\delta_0)$ with a complex anti-linear form along it of class $(2,\\delta_0)$, and `BundleW` is the set of classes; `proj` is the map to $Z$. `liftOrbitEquiv`: over the classes represented by a good uniformizing family, the quotient of the local model $\\hat K$ by the group $G$ is mapped bijectively onto the part of $W$. `liftFibreEquiv`: over a parameter of level $n$, the vectors of level $i\\le n+1$ correspond bijectively to the forms of class $(i+2,\\delta_i)$.",
+    "decls": [
+     "General/BundleOverStableMaps · BundleW",
+     "General/BundleOverStableMaps · FormedMap",
+     "General/BundleOverStableMaps · BundleW.proj",
+     "General/LiftedUniformizer · liftOrbitEquiv",
+     "General/LiftedFamily · GoodData.liftFibreEquiv"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "local comparison with the bundle"
+   ],
+   "diff": [
+    "The polyfold bundle of V1.13 is built from the local models $\\hat K$. The bijection of its total space with the set `BundleW` is stated over each good uniformizing family, not for all of $W$ at once.",
+    "For the second index $k$ the description is an equivalence; for the level of the base point only the inclusion of V1.7 is stated.",
+    "The value of a form at a nodal point is put equal to $0$ by convention; the forms have no condition there."
+   ]
+  },
+  {
+   "id": "V1.12",
+   "title": "Theorem 1.9: the topology of $W$",
+   "book": {
+    "label": "§1.2, Theorem 1.9, p. 7",
+    "page": 7,
+    "statement": "The space $W$ has a natural topology which is second countable, paracompact and Hausdorff, and the projection $p:W\\to Z$ is continuous."
+   },
+   "lean": {
+    "statement": "The total space of the bundle over $Z$, whose fibre over $\\alpha_q$ is the fibre of $\\hat K$ over $q$, has the finest topology for which all maps $\\hat K\\to W$ of a covering by lifted families are continuous. This topology is metrizable. The projection to $Z$ is continuous, open and surjective; this is part of the definition of a vector bundle over such a category.",
+    "decls": [
+     "General/LiftedProposition339 · lifted_metrizable",
+     "General/LiftedProposition339 · liftedBundle",
+     "General/LiftedGermTheorem · PolyfoldData.liftedTransitionsSmooth",
+     "General/Theorem112Unconditional · gwPolyfoldData"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "second countability not stated"
+   ],
+   "diff": [
+    "Metrizability gives paracompact and Hausdorff. That the topology of $W$ is second countable is not stated.",
+    "The total space is the one made of the local models, see V1.11.",
+    "`lifted_metrizable` has hypotheses on transitions and on the covering; they are theorems, by the other declarations named here."
+   ]
+  },
+  {
+   "id": "V1.13",
+   "title": "Theorem 1.10: the strong polyfold bundle",
+   "book": {
+    "label": "§1.2, Theorem 1.10, p. 8",
+    "page": 8,
+    "statement": "Let the sequence $(\\delta_m)$ and the exponential gluing profile be given. The bundle $p:W\\to Z$ has the structure of a strong polyfold bundle, in a natural way, with the bi-levels $(m,k)$, $0\\le k\\le m+1$, given by the bi-regularity $((m+3,\\delta_m),(k+2,\\delta_k))$."
+   },
+   "lean": {
+    "statement": "For every covering of the space of stable maps by lifted good uniformizing families, $W\\to Z$ has a strong polyfold bundle structure over the polyfold class of V1.7. The structure is the same for every covering family of strong bundle uniformizers of the construction. The same holds over each $Z_{A,g,m}$. The covering is assumed to meet every isomorphism class; coverings exist and may be chosen countable.",
+    "decls": [
+     "General/TopologyLiftedCharts · PolyfoldData.lifted_theorem_1_10",
+     "General/LiftedProposition339 · lifted_theorem_1_10",
+     "General/Theorem112Section · typePolyfoldBundle",
+     "General/Theorem112Unconditional · exists_gwCovering",
+     "General/LiftedFamily · GoodData.liftFibreEquiv"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "bi-levels in charts"
+   ],
+   "diff": [
+    "The bi-levels are described in the charts, by V1.11, and not by a statement on the subsets $W_{m,k}$ of $W$.",
+    "The bundle is constructed from a covering by lifted families. The base polyfold does not depend on the covering (`gwBase_eq`)."
+   ]
+  },
+  {
+   "id": "V1.14",
+   "title": "Theorem 1.11: the Cauchy–Riemann section",
+   "book": {
+    "label": "§1.3, Theorem 1.11, p. 8",
+    "page": 8,
+    "statement": "Let $J$ be an almost complex structure compatible with $\\omega$. The section $\\bar\\partial_J([S,j,M,D,u])=[S,j,M,D,u,\\tfrac12(Tu+J(u)\\circ Tu\\circ j)]$ of $p:W\\to Z$ is sc-smooth, component-proper and an sc-Fredholm section for which sc-smooth means regularizing, and it is naturally oriented."
+   },
+   "lean": {
+    "statement": "Let $J$ be compatible with $\\omega$, and let a covering by lifted good uniformizing families with the estimates of Chapter 4 be given (it exists). `gwSection` is an sc-Fredholm section of $W\\to Z_{A,g,m}$. In each family its value at a parameter $q$ is the vector which represents the form $\\tfrac12(Tw+J\\circ Tw\\circ j)$ of the stable map at $q$. The solution set consists of the classes of the stable maps for which this form vanishes off the nodal points, and it is compact. If the covering is adapted to the maps on surfaces without nodes, `gwOrientation` is an orientation given by complex structures.",
+    "decls": [
+     "General/Theorem112Final · gwSection",
+     "General/FredholmCRSection · LiftedChart.liftForm_crVal",
+     "General/Theorem112Section · solutionSet_typeCRSection",
+     "General/Theorem112Unconditional · gwSection_hasCompactSolutionSet",
+     "General/Theorem112Final · gwOrientation"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "compact on all of $Z_{A,g,m}$"
+   ],
+   "diff": [
+    "Compactness is proved for the whole solution set in $Z_{A,g,m}$, not only on each component.",
+    "The formula for the section is stated in the lifted families; on the orbit space the set of its zeros is stated.",
+    "The orientation is compared with the one of the memoir's appendix in `isMemoirOrientation_iff_eq_gwOrientation`."
+   ]
+  },
+  {
+   "id": "V1.15",
+   "title": "Theorem 1.11: the index",
+   "book": {
+    "label": "§1.3, Theorem 1.11, p. 8",
+    "page": 8,
+    "statement": "On the component $Z_{A,g,m}$ the Fredholm index of $\\bar\\partial_J$ is $2c_1(A)+(2n-6)(1-g)+2m$, where $\\dim Q=2n$ and $c_1$ is the first Chern class of $(TQ,J)$."
+   },
+   "lean": {
+    "statement": "Let $d$ be an integer with $d=2c_1(A)+(\\dim_{\\mathbb R}Q-6)(1-g)+2m$ as real numbers, where $A$ is a real class and $c_1(A)$ the value of the first Chern class of $(TQ,J)$ on it. Then at every smooth point of $Z_{A,g,m}$ the Fredholm index of $\\bar\\partial_J$ is $d$.",
+    "decls": [
+     "General/Theorem112Unconditional · gwSection_isIndexAt",
+     "General/FilledIndexCentre · IsExpectedIndex"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "the index is assumed to be an integer"
+   ],
+   "diff": [
+    "That the number is an integer is a hypothesis on $A$. It is not proved that $c_1(A)$ is an integer for the classes of stable maps.",
+    "The index is stated at smooth points, as in the general theory of sc-Fredholm sections."
+   ]
+  },
+  {
+   "id": "V1.16",
+   "title": "Theorem 1.12: the Gromov–Witten invariants",
+   "book": {
+    "label": "§1.4, Theorem 1.12, p. 9",
+    "page": 9,
+    "statement": "Let $(Q,\\omega)$ be a closed symplectic manifold of dimension $2n$, $A\\in H_2(Q;\\mathbb Z)$ and $2g+m\\ge 3$. For a small generic $sc^+$-multisection $\\lambda$ the solution set $S(\\bar\\partial_J,\\lambda)$ with its weight $\\vartheta$ is a compact oriented branched suborbifold. There is a multilinear super-symmetric map $\\Psi:H^*(Q;\\mathbb R)^{\\otimes m}\\to H^*(\\overline{\\mathcal M}_{g,m};\\mathbb R)$, uniquely characterized by $\\langle\\Psi([\\alpha_1],\\dots,[\\alpha_m]),[\\tau]\\rangle=\\int_{(S(\\bar\\partial_J,\\lambda),\\vartheta)}\\gamma^*(PD(\\tau))\\wedge ev_1^*\\alpha_1\\wedge\\dots\\wedge ev_m^*\\alpha_m$. The integral over the empty set is $0$."
+   },
+   "lean": {
+    "statement": "Let $Q$ be a closed symplectic manifold of positive dimension, $0<\\delta_0<\\delta_1<\\dots<2\\pi$, $2g+m\\ge 3$, and $A$ a real class for which the index $d$ is an integer. Compatible $J$ and admissible coverings exist. There is exactly one multilinear map $\\Psi$ from $H^*(Q;\\mathbb R)^m$ to the dual of $H^*(\\overline{\\mathcal M}_{g,m};\\mathbb R)$ such that $\\Psi([\\alpha_1],\\dots,[\\alpha_m])([\\beta])$ is the integral of $\\gamma^*\\beta\\wedge ev_1^*\\alpha_1\\wedge\\dots\\wedge ev_m^*\\alpha_m$ over $(S(\\bar\\partial_J,\\lambda),\\vartheta)$, for all compatible $J$, all admissible coverings and all small $\\lambda$ in general position. For $d=0$ the integral is a weighted signed count; for $d<0$ such perturbations exist, all their solution sets are empty, and $\\Psi=0$. The map is super-symmetric.",
+    "decls": [
+     "General/GromovWittenTheorem · gromovWitten_theorem_1_12",
+     "General/GromovWittenMap · IsGromovWittenMap",
+     "General/GromovWittenMap · existsUnique_isGromovWittenMap",
+     "General/GromovWittenHomology · gromovWitten_theorem_1_12_homology",
+     "General/GromovWittenPermutation · IsGromovWittenMap.perm"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "$[\\beta]$ in place of $PD(\\tau)$",
+    "$A$ is a real class",
+    "weights fixed"
+   ],
+   "diff": [
+    "The class $[\\beta]$ takes the place of $PD(\\tau)$. For every linear map $PD$ from a space of homology classes to $H^*(\\overline{\\mathcal M}_{g,m};\\mathbb R)$ the form with $\\tau$ is also proved; that the duality map is an isomorphism is not proved.",
+    "The cohomology of $\\overline{\\mathcal M}_{g,m}$ is the one of sc-differential forms; it is not compared with the ordinary one.",
+    "Super-symmetry is read with the marked points on $\\overline{\\mathcal M}_{g,m}$ exchanged together with the classes. The theorem has the exchange of two neighbours; `IsGromovWittenMap.perm` has all permutations.",
+    "The value does not depend on $J$, the covering or $\\lambda$. Different sequences of weights are not compared."
+   ]
+  },
+  {
+   "id": "V1.17",
+   "title": "After Theorem 1.12: the invariant vanishes off the index",
+   "book": {
+    "label": "§1.4, p. 10",
+    "page": 10,
+    "statement": "The integral is zero if the degrees of the forms do not add up to the Fredholm index of the section on $Z_{A,g,m}$."
+   },
+   "lean": {
+    "statement": "Let $\\Psi$ be the map of V1.16 and $d$ the index. If $\\deg\\beta+\\sum_i\\deg\\alpha_i\\ne d$, then $\\Psi([\\alpha_1],\\dots,[\\alpha_m])([\\beta])=0$. The same holds with $\\deg PD(\\tau)$ for the form with homology classes.",
+    "decls": [
+     "General/GromovWittenMap · IsGromovWittenMap.eq_zero",
+     "General/GromovWittenTheorem · gromovWitten_theorem_1_12",
+     "General/GromovWittenHomology · gromovWitten_theorem_1_12_homology"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": [
+    "Here it is part of the theorem."
+   ]
+  }
+ ],
+ "notFormalized": [
+  {
+   "title": "Invariance under deformations of the symplectic form",
+   "label": "§1.4, p. 10",
+   "page": 10,
+   "book": "The invariants do not change if $\\omega$ is deformed through symplectic forms; the memoir indicates the argument with arcs of sections.",
+   "instead": "Not formalized. Independence of the compatible $J$ for a fixed $\\omega$ is part of `gromovWitten_theorem_1_12`; a deformation of $\\omega$ is not considered."
+  },
+  {
+   "title": "Rationality of the invariants",
+   "label": "§1.4, p. 10",
+   "page": 10,
+   "book": "For integral classes the invariants are rational numbers; the memoir says that this needs additional work.",
+   "instead": "Not formalized. The map $\\Psi$ is defined on real cohomology, and nothing is stated about integral or rational classes."
+  },
+  {
+   "title": "Remark 1.13: reference for the orientation and the integration theory",
+   "label": "§1.4, Remark 1.13, p. 10",
+   "page": 10,
+   "book": "A remark on the definitions of orientation and integration for branched suborbifolds which are used in Theorem 1.12, with a reference to the general theory.",
+   "instead": "Not formalized as a statement, since it is a reference. The integration theory of the book on polyfolds is formalized in the library `Polyfold`, and Theorem 1.12 uses it."
+  }
+ ]
+}

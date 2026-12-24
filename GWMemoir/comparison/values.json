@@ -1,0 +1,191 @@
+{
+ "items": [
+  {
+   "id": "V6.1",
+   "title": "Constant spheres with three marked points: the triple intersection",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 1.12, p. 9",
+    "page": 9,
+    "statement": "The memoir computes no values. In the literature the invariant of the class $A = 0$, of genus $0$ and with three marked points, is the integral of the product of the three classes."
+   },
+   "lean": {
+    "statement": "Let $Q$ be a closed symplectic manifold of dimension $2d > 0$, $\\Psi$ the map of Theorem 1.12 for $A = 0$, $g = 0$, $m = 3$, and $\\alpha_1, \\alpha_2, \\alpha_3$ closed forms with $\\sum\\deg\\alpha_i = 2d$. Then $\\Psi([\\alpha_1], [\\alpha_2], [\\alpha_3])([1]) = \\int_Q\\alpha_1 \\wedge \\alpha_2 \\wedge \\alpha_3$, with the orientation of $Q$ given by $\\omega$. The index is $2d$. In particular $\\Psi([1], [1], [\\tau])([1]) = \\int_Q\\tau$.",
+    "decls": [
+     "General/GromovWittenConstant · IsGromovWittenMap.constant_eq_integral",
+     "General/GromovWittenConstant · isGromovWittenIndex_constant",
+     "General/GromovWittenConstant · IsGromovWittenMap.constant_one_one"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "every closed symplectic target"
+   ],
+   "diff": [
+    "This holds for every weight sequence $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$ and does not depend on the choices, since $\\Psi$ is unique."
+   ]
+  },
+  {
+   "id": "V6.2",
+   "title": "A criterion for transversality without perturbation",
+   "book": {
+    "label": "Not in the memoir; cf. §1.4, p. 8",
+    "page": 8,
+    "statement": "The memoir remarks that in some cases the section $\\bar\\partial_J$ is already transversal for a suitable $J$, and that the classical theory then applies."
+   },
+   "lean": {
+    "statement": "Call the type $(g, m, A)$ regular for $J$ if the linearized operator $D_u$ is onto at every $J$-holomorphic stable map $u$ of this type, on surfaces with or without nodes. Then for $J$ compatible the linearization of $\\bar\\partial_J$ is onto at every zero in the model of every covering. If the index is at least $1$, the multisection $\\lambda = 0$ is an admissible perturbation with the canonical orientation.",
+    "decls": [
+     "General/SphereDegreeOneTransversal · isLinSurjAt_of_isRegularType",
+     "General/SphereDegreeOneTransversal · IsRegularType",
+     "General/SphereDegreeOneTransversal · isInGeneralPosition_of_isRegularType",
+     "General/SphereDegreeOneTransversal · exists_canonicalPerturbation_of_isRegularType",
+     "General/TransversalCentre · GoodData.surjective_scDeriv_fill"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "nodes allowed"
+   ],
+   "diff": [
+    "The gluing parameters do not enter the condition: it concerns only maps with the given nodes."
+   ]
+  },
+  {
+   "id": "V6.3",
+   "title": "Spheres of degree one in $\\mathbb P^1$: the index",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 1.11, p. 8",
+    "page": 8,
+    "statement": "By the formula of Theorem 1.11 with $2n = 2$, $c_1(A) = 2$, $g = 0$ and $m = 3$ the index is $4 - 4 + 6 = 6$."
+   },
+   "lean": {
+    "statement": "Let $Q = S^2 = \\mathbb P^1$ with its area form and $A$ the class of the identity. For every compatible $J$ one has $c_1(A) = 2$, and the index for genus $0$ and three marked points is $6$.",
+    "decls": [
+     "General/SphereDegreeOneIndex · isGromovWittenIndex_sphereClass",
+     "General/SphereDegreeOneIndex · chernNumber_sphereClass",
+     "General/SphereDegreeOneIndex · sphereClass"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V6.4",
+   "title": "Spheres of degree one in $\\mathbb P^1$: regularity",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 1.12, p. 9",
+    "page": 9,
+    "statement": "In the classical theory the standard structure on $\\mathbb P^1$ is regular for spheres of degree one."
+   },
+   "lean": {
+    "statement": "For the standard complex structure of $S^2$ the type of genus $0$, three marked points and the class of the identity is regular: $D_u$ is onto at every holomorphic stable map of this type, also when a marked point lies on a constant component. So the linearization of $\\bar\\partial_J$ is onto at every zero, for every covering, and no perturbation is needed.",
+    "decls": [
+     "General/SphereDegreeOneTransversal · isRegularType_sphereClass",
+     "General/SphereDegreeOneTransversal · isLinSurjAt_sphereClass",
+     "General/SphereDegreeOneKernel · GoodData.surjective_op_of_sphereClass"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "standard complex structure"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V6.5",
+   "title": "Spheres of degree one in $\\mathbb P^1$: the solutions",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 1.12, p. 9",
+    "page": 9,
+    "statement": "The holomorphic maps $\\mathbb P^1 \\to \\mathbb P^1$ of degree one are the Möbius transformations, and such a map with three marked points is determined by the three values."
+   },
+   "lean": {
+    "statement": "For the standard structure every triple of different points $(w_0, w_1, w_2)$ of $S^2$ is the value of $\\mathrm{ev}$ at a solution, given by the identity map with these marked points. Solutions with three different values have no nodes and trivial isotropy, and two of them with the same values are isomorphic. So $\\mathrm{ev}$ is a bijection over the triples of different points.",
+    "decls": [
+     "General/SphereDegreeOneSolutions · exists_solution_modelEv_eq",
+     "General/SphereDegreeOneSolutions · γ_eq_of_modelEv_eq",
+     "General/SphereDegreeOneSolutions · nodes_modelStableMap_eq_empty",
+     "General/SphereDegreeOneSolutions · subsingleton_isotropy_of_injective_ev",
+     "General/SphereDegreeOneSolutions · mobiusClass_mem_solutionSet"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V6.6",
+   "title": "Spheres of degree one in $\\mathbb P^1$: the orientation",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 5.34, p. 187",
+    "page": 187,
+    "statement": "The orientation of the solution set comes from the complex orientation of Theorem 5.34. One expects that $\\mathrm{ev}$ carries it to the orientation of $(\\mathbb P^1)^3$."
+   },
+   "lean": {
+    "statement": "Let $y$ be a solution with three different marked values, on a sheet of the unperturbed solution set with the orientation of Theorem 1.12. Six vectors $v_1, \\ldots, v_6$ tangent to the sheet at $y$ form a positive frame if and only if $d\\,\\mathrm{ev}(v_1), \\ldots, d\\,\\mathrm{ev}(v_6)$ is a positive basis of $T_w(S^2)^3$, with the product of the complex orientations.",
+    "decls": [
+     "General/SphereDegreeOneOrientation · isPos_orTangent_sphere_iff"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "three different marked values"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V6.7",
+   "title": "Spheres of degree one in $\\mathbb P^1$: the value one",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 1.12, p. 9",
+    "page": 9,
+    "statement": "The memoir computes no values. In the literature there is exactly one sphere of degree one in $\\mathbb P^1$ through three given points, so the invariant for three point classes is $1$."
+   },
+   "lean": {
+    "statement": "Let $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$. For $S^2$, the class of the identity, $g = 0$ and $m = 3$ there is exactly one map $\\Psi$ with the integral formula of Theorem 1.12, and $\\Psi([\\alpha_1], [\\alpha_2], [\\alpha_3])([1]) = \\int\\alpha_1 \\cdot \\int\\alpha_2 \\cdot \\int\\alpha_3$ for all closed $2$-forms on $S^2$. The value is $1$ if the three integrals are $1$, and such forms exist.",
+    "decls": [
+     "General/SphereDegreeOneValue · existsUnique_gromovWittenMap_sphereClass",
+     "General/SphereDegreeOneValue · IsGromovWittenMap.sphereClass_eq_prod",
+     "General/SphereDegreeOneValue · IsGromovWittenMap.sphereClass_eq_one",
+     "General/SphereDegreeOneValue · exists_closedForm_integral_one"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "a value of the general theorem"
+   ],
+   "diff": [
+    "The value belongs to the map $\\Psi$ of the general theorem. The standard structure and $\\lambda = 0$ are used only to compute it."
+   ]
+  },
+  {
+   "id": "V6.8",
+   "title": "Genus one, class zero, in a flat torus: the value $-1/24$",
+   "book": {
+    "label": "Not in the memoir; cf. Theorem 1.12, p. 9",
+    "page": 9,
+    "statement": "The memoir computes no values. In the literature the invariant of genus $1$, class $0$ and one marked point is $-\\frac{1}{24}\\int c_{n-1}(Q) \\cup \\alpha$, which for a torus of real dimension two is $-\\frac{1}{24}\\int\\alpha$."
+   },
+   "lean": {
+    "statement": "Let $Q = E/\\Lambda$ be a flat torus, $\\dim_{\\mathbb R}E = 2$, with a constant compatible structure $J_0$, and take an explicitly constructed polyfold of null-homotopic maps on tori and on the sphere with one pair of nodal points, with one marked point. For every pair which controls compactness there are admissible perturbations of $\\bar\\partial_{J_0}$ with the natural orientation, and for each of them $\\int\\mathrm{ev}^*\\alpha = -\\frac{1}{24}\\int_{E/\\Lambda}\\alpha$ for every smooth $2$-form $\\alpha$. For $\\mathbb R^2/\\mathbb Z^2$ and $dx \\wedge dy$ the value is $-\\frac{1}{24}$.",
+    "decls": [
+     "G3E6 · g3g_main",
+     "G3E6 · g3g_main_std",
+     "G3G1 · G3gValue"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "a separate, explicit polyfold",
+    "constant $J_0$, target of dimension 2"
+   ],
+   "diff": [
+    "The polyfold is constructed for this case. It is not proved that it agrees with the space of the general theory, so the value is not stated for the map $\\Psi$ of Theorem 1.12.",
+    "The domains are the tori $\\mathbb C/(i\\mathbb Z + \\tau\\mathbb Z)$ and the sphere with one node. That these are all domains is not proved.",
+    "The factor from the space of stable curves $\\overline{\\mathcal M}_{1,1}$ is not included."
+   ]
+  }
+ ],
+ "notFormalized": []
+}

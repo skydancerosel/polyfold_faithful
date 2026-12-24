@@ -29,7 +29,7 @@ factor.
 [`gw-polyfolds-lean.pdf`](GWMemoir/paper/gw-polyfolds-lean.pdf)). Theorem 1.12 of the authors' memoir *The Polyfolds of
 Gromov–Witten Theory* is proved on top of the book for every closed symplectic manifold of positive dimension, with no
 input assumed. The invariant of ℙ¹ for the class of the identity with three marked points, computed from the general
-theorem, is 1.
+theorem, is 1. [The statements of the memoir beside the formal ones](https://skydancerosel.github.io/polyfold_faithful/GWMemoir/comparison/gw-beside-lean.html).
 
 **The classical case** of the worked example (same documents, last section): for a finite group G acting linearly on an
 oriented vector space, a proper equivariant map φ and a regular value c, the invariant of

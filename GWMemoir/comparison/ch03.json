@@ -1,0 +1,666 @@
+{
+ "items": [
+  {
+   "id": "V3.1",
+   "title": "Definition 3.1: stabilizations",
+   "book": {
+    "label": "§3.1, Definition 3.1, pp. 61–62",
+    "page": 61,
+    "statement": "A stabilization of a stable map $\\alpha=(S,j,M,D,u)$ is a finite set $\\Sigma\\subset S$ such that (1) $\\Sigma$ is disjoint from $M\\cup|D|$; (2) automorphisms of $\\alpha$ map $\\Sigma$ onto itself; (3) $(S,j,M\\cup\\Sigma,D)$, with $M\\cup\\Sigma$ un-ordered, is stable; (4) points of $\\Sigma$ with the same image under $u$ lie in one orbit of the automorphism group; (5) $u(\\Sigma)$ is disjoint from $u(|D|\\cup M)$; (6) at $z\\in\\Sigma$ the map $Tu(z)$ is injective and $u^*\\omega$ is non-degenerate and defines the orientation of $j$."
+   },
+   "lean": {
+    "statement": "`IsStabilization α A` has the clauses (1), (2), (4), (5), (6) for a finite set $A\\subset S$, and clause (3) in the form: no component of $S$ is unstable for the special points $M\\cup A\\cup|D|$. By V1.3 this is the same as a finite group of automorphisms.",
+    "decls": [
+     "General/Stabilization · IsStabilization",
+     "General/Stabilization · IsPartialStabilization",
+     "General/DomainFamilyStableComponents · isStable_iff_hasStableComponents"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "(3) read on the components"
+   ],
+   "diff": []
+  },
+  {
+   "id": "V3.2",
+   "title": "Lemma 3.2: stabilizations exist; the groups $G\\subset G^*$",
+   "book": {
+    "label": "§3.1, Lemma 3.2, p. 62",
+    "page": 62,
+    "statement": "Every stable map has a stabilization. If $G$ is the automorphism group of $\\alpha$ and $G^*$ the one of the stable noded surface $(S,j,M\\cup\\Sigma,D)$, then $G$ is a subgroup of $G^*$, and both groups are finite."
+   },
+   "lean": {
+    "statement": "Every stable map of class $(k,\\delta)$, $k\\ge 3$, into a Hausdorff symplectic manifold has a stabilization. For a stabilization the map $G\\to G^*$ is injective, and $G^*$ is finite.",
+    "decls": [
+     "General/FiniteAutStableMap · exists_isStabilization",
+     "General/FiniteAutStableMap · finite_stableMap_automorphisms",
+     "General/Stabilization · IsPartialStabilization.toMarkedAut_injective",
+     "General/Stabilization · IsStabilization.finite_markedAut"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": [
+    "It is proved first that the automorphism group of a stable map is finite; no compactness of $Q$ is needed."
+   ]
+  },
+  {
+   "id": "V3.3",
+   "title": "Propositions 3.3 and 3.5: isomorphisms near the centre",
+   "book": {
+    "label": "§3.1, Propositions 3.3, 3.5, pp. 64–65",
+    "page": 64,
+    "statement": "Let $h>0$. There are a $G^*$-invariant neighbourhood of $(0,0)$ in the parameters $(a,v)$ and a $C^0$-neighbourhood of $u$ such that every isomorphism between two glued stable maps from them sends $Z_a^{\\{x,y\\}}(-h)$ into the full neck $Z_b^{\\{g(x),g(y)\\}}$ and $D_z(-h)$ into $D_{g(z)}$, for some $g\\in G$. Moreover, for given $h$ there is $H$ such that $D_z(-H)$ is sent into $D_{g(z)}(-h)$ and $Z_a^{\\{x,y\\}}(-H)$ into $Z_b^{\\{g(x),g(y)\\}}(-h)$."
+   },
+   "lean": {
+    "statement": "Let discs and charts as in Definition 3.6 (1)–(4), (6), (7) be given at $\\alpha$. For radii $s<r$ and $\\rho<1$ and for all pairs of triples (gluing parameter, complex structure, continuous map) near $(0,j,u)$, every isomorphism of the glued surfaces with maps sends the part $\\{|\\kappa_z|\\le s\\}$ of $D_z$ into $D_{g(z)}$ and the neck of radius $\\rho$ at $x$ into the neck at $g(x)$, for some automorphism $g$ of $\\alpha$. For given $s',\\rho'>0$ there are $s,\\rho>0$ such that the discs $\\{|\\kappa_z|\\le s\\}$ go into $\\{|\\kappa_{g(z)}|\\le s'\\}$ and the necks of radius $\\rho$ into those of radius $\\rho'$.",
+    "decls": [
+     "General/IsomorphismsNearCentre · proposition_3_3",
+     "General/IsomorphismsNearCentre · proposition_3_5",
+     "General/GoodDiscs · GoodDiscs"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "radii in place of $h$ and $H$"
+   ],
+   "diff": [
+    "The neighbourhood is a neighbourhood of $(0,j,u)$ in the space of gluing parameters, complex structures and continuous maps. That it can be taken $G^*$-invariant is not part of the statement.",
+    "Smaller radii take the place of the shortened necks $Z(-h)$ and discs $D(-h)$."
+   ]
+  },
+  {
+   "id": "V3.4",
+   "title": "Lemma 3.4: limits of isomorphisms",
+   "book": {
+    "label": "§3.1, Lemma 3.4, p. 64",
+    "page": 64,
+    "statement": "Let $(a_k,v_k)\\to 0$, $(b_k,w_k)\\to 0$, and let continuous maps $u_k$, $u'_k$ converge to $u$ in $C^0$. Isomorphisms between the glued stable maps have a subsequence which converges in $C^\\infty_{loc}$ off the nodal points to an automorphism of $\\alpha$."
+   },
+   "lean": {
+    "statement": "Isomorphisms $\\Phi_n$ between glued surfaces with maps, whose data converge to $(0,j,u)$ along an ultrafilter, have a limit along it: there is an automorphism $g$ of $(S,j,M,D,u)$ such that $\\Phi_n\\to g$ uniformly near every point which is not nodal, and small necks are sent into small necks. For two good uniformizing families and parameters $q_n\\to q$, $q'_n\\to q'$, isomorphisms $\\alpha_{q_n}\\to\\alpha'_{q'_n}$ have a limit isomorphism $\\alpha_q\\to\\alpha'_{q'}$ in the same sense.",
+    "decls": [
+     "General/IsomorphismsNearCentre · exists_limit_aut_of_near",
+     "General/GoodFamilyIsomorphisms · exists_limit_iso_fam",
+     "General/GoodFamilyIsomorphisms · exists_limit_aut"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "$C^0$ convergence, ultrafilters"
+   ],
+   "diff": [
+    "The convergence is locally uniform and along an ultrafilter in place of a subsequence. Convergence of the derivatives is not part of the statement.",
+    "The second form, at arbitrary parameters of two families, is used for Theorem 3.22."
+   ]
+  },
+  {
+   "id": "V3.5",
+   "title": "Definition 3.6: good data, as used in the construction",
+   "book": {
+    "label": "§3.1, Definition 3.6, pp. 65–66",
+    "page": 65,
+    "statement": "Good data centred at $\\alpha=(S,j,M,D,u)$ consist of: (1) a stabilization $\\Sigma$, a good uniformizing family $(a,v)\\mapsto(S_a,j(a,v),(M\\cup\\Sigma)_a,D_a)$ with small disk structure, and mutually disjoint discs, whose union is $G^*$-invariant; (2) charts $\\psi_w$ of $Q$ onto $\\mathbb R^{2n}$ around the points of $u(|D|\\cup\\Sigma)$ with $u(D_z)\\subset R_1$; (3) a metric which is flat over $R_4(w)$, with an exponential map on a neighbourhood $\\tilde{\\mathcal O}$ of the zero section; (4) submanifolds $M_w$ of codimension two, linear in $\\psi_w$, transversal to $u$ at $\\Sigma$; (5) an open $G$-invariant set $U$ of sections in $H_c^{3,\\delta_0}(S,u^*TQ)$ with values in $\\tilde{\\mathcal O}$; (6) concentric subdiscs $SD_z$; (7), (8) $u$ and $\\exp_u(\\eta)$, $\\eta\\in U$, embed $D_z$ transversally to $M_{u(z)}$ and meet it in one point; (9), (10) isomorphisms between members map $SD_z$ into $D_{g(z)}$, and are canonical, $\\varphi=g_a$, if they preserve $M\\cup\\Sigma$."
+   },
+   "lean": {
+    "statement": "`GoodDiscs` and `GoodData` have the clauses (1)–(8), for a map $u$ of class $C^\\infty$ on all of $S$. In place of the exponential map there is a local addition $L$, which is the addition in the chart $\\psi_w$ over $R_4(w)$. The clauses (9) and (10) belong to `UniformizingDomain`: an open $G$-invariant neighbourhood $O$ of $0$ in the parameter set such that every isomorphism between members of the family over $O$ is $g_a$ for some $g\\in G$, with $q'=g*q$.",
+    "decls": [
+     "General/GoodData · GoodData",
+     "General/GoodDiscs · GoodDiscs",
+     "General/TargetCharts · TargetCharts",
+     "General/GoodUniformizer · GoodData.UniformizingDomain"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "$u$ smooth also at the nodes",
+    "local addition in place of $\\exp$",
+    "(9), (10) in a second structure"
+   ],
+   "diff": [
+    "The centre $u$ is smooth at the nodal points as well; the memoir asks for class $(m+3,\\delta_m)$ for all $m$.",
+    "The local addition need not be the exponential map of the metric in the data. The case of an exponential map is compared in V3.6.",
+    "The discs around $\\Sigma$ are mapped to each other by those $g\\in G^*$ which map their centres into $\\Sigma$; a $G^*$-invariant union does not exist for every $\\Sigma$ as we read it, and invariance under $G$ is what the proofs use.",
+    "A few conditions of smallness are added, for example that maps $C^1$-close to $u$ on $D_z$ also satisfy (8)."
+   ]
+  },
+  {
+   "id": "V3.6",
+   "title": "Definitions 3.6, 3.9 with the exponential map of a metric",
+   "book": {
+    "label": "§3.1, Definitions 3.6, 3.9, pp. 65–68",
+    "page": 65,
+    "statement": "The good data of Definition 3.6 with the exponential map of a Riemannian metric $g$, and the family $(a,v,\\eta)\\mapsto(S_a,j(a,v),M_a,D_a,\\oplus_a\\exp_u(\\eta))$ which they define."
+   },
+   "lean": {
+    "statement": "`MemoirData` has the clauses (1)–(10) with the exponential map of $g$, described by the geodesic equation (`IsExpOf`). Let such data be given at a stable map with $u$ of class $C^\\infty$ on $S$, $Q$ closed. Then there are good data in the sense of V3.5 and an open neighbourhood $N$ of $0$ in the parameter set of the memoir with a homeomorphism from one of our parameter sets onto the part in $N$, such that the noded surfaces and the maps are equal, $a$ and $\\eta$ are unchanged, $v$ changes by a linear isomorphism with the same $j(v)$, and the action of $G$ is respected. The family over $N$ is one of the uniformizers of the construction.",
+    "decls": [
+     "General/MemoirCharts · MemoirData.exists_goodUniformizer",
+     "General/MemoirChartData · MemoirData",
+     "General/MemoirChartData · MemoirDiscs",
+     "General/MemoirChartData · IsExpOf",
+     "General/MemoirCharts · IsShrinking.secIso"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "$\\exp$ is given, its existence not proved",
+    "over a smaller neighbourhood"
+   ],
+   "diff": [
+    "That a metric has an exponential map with these properties is not proved; it is part of the data.",
+    "The centre is smooth at the nodal points, and the coordinates of the discs at the nodal points extend beyond the closed discs.",
+    "It is not proved that the families of this kind alone cover the space of stable maps."
+   ]
+  },
+  {
+   "id": "V3.7",
+   "title": "Proposition 3.7: good data exist",
+   "book": {
+    "label": "§3.1, Proposition 3.7, p. 66",
+    "page": 66,
+    "statement": "For every $[\\alpha]\\in Z$ there are good data centred at a stable map which represents $[\\alpha]$."
+   },
+   "lean": {
+    "statement": "Let $\\alpha$ be a stable map of class $(3,\\delta_0)$ into a closed manifold with $u$ of class $C^\\infty$ on $S$. Data with the clauses (1)–(4), (6), (7) can be completed to good data with (5) and (8) (`exists_goodData`), and the clauses (9) and (10) hold on a neighbourhood of $0$ (`nonempty_uniformizingDomain`). For an arbitrary $\\alpha$ good data exist at a smooth map near $u$, see V3.8.",
+    "decls": [
+     "General/GoodData · exists_goodData",
+     "General/GoodUniformizer · GoodData.nonempty_uniformizingDomain",
+     "General/GoodDataNear · exists_goodData_near"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "at smooth centres only"
+   ],
+   "diff": [
+    "Good data at a stable map which is only of class $(3,\\delta_0)$ are not defined here. Every class is reached by a family with a smooth centre (V3.10), which is what the construction uses."
+   ]
+  },
+  {
+   "id": "V3.8",
+   "title": "Theorem 3.8: good data at a smooth map",
+   "book": {
+    "label": "§3.1, Theorem 3.8, p. 67",
+    "page": 67,
+    "statement": "For every stable map $\\alpha=(S,j,M,D,u)$ which represents an element of $Z$ there are good data centred at a smooth stable map $\\alpha'=(S,j,M,D,u')$ with $u=\\exp_{u'}(\\eta)$, where $\\eta\\in U$ is arbitrarily small. The maps $\\alpha$ and $\\alpha'$ have the same automorphism group."
+   },
+   "lean": {
+    "statement": "Let $\\alpha$ be a stable map of class $(3,\\delta_0)$ into a closed manifold and $A$ a stabilization of $\\alpha$. There are a map $v$ and good data centred at $(S,j,M,D,v)$ with the stabilization $A$, and a $G$-invariant element of $U$ whose section $\\eta$ satisfies $u=\\exp_v(\\eta)$ and $\\eta(z)\\in H_{v(z)}$ for $z\\in A$. An automorphism of $(S,j,M,D)$ preserves $v$ if and only if it preserves $u$. All sections in $U$ may be taken shorter than a radius given in advance for the metric and the local addition. The hypothesis `Theorem_2_13` is proved in the project (`theorem_2_13`).",
+    "decls": [
+     "General/GoodDataNear · exists_goodData_near",
+     "General/GoodDataWithinRadius · exists_goodData_near_short",
+     "General/SmoothCentre · exists_smooth_stableMap",
+     "General/DomainFamilyUniformizing · theorem_2_13"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "$\\eta$ short in the metric",
+    "local addition in place of $\\exp$"
+   ],
+   "diff": [
+    "The smallness of $\\eta$ is stated for its length in the metric. Smallness in $H^{3,\\delta_0}_c$ is stated in `exists_smooth_stableMap`.",
+    "The section $\\eta$ is invariant and satisfies the linear constraints; the memoir obtains this in the proof of Proposition 3.10."
+   ]
+  },
+  {
+   "id": "V3.9",
+   "title": "The parameter set (3.1) and Definition 3.9: good uniformizing families",
+   "book": {
+    "label": "§3.1, (3.1) and Definition 3.9, p. 68",
+    "page": 68,
+    "statement": "Given smooth good data, let $E_u$ be the sc-Banach space of the sections $\\eta\\in H_c^{3,\\delta_0}(S,u^*TQ)$ with $\\eta(z)\\in H_{u(z)}$, $z\\in\\Sigma$, and let $O$ be the set of $(a,v,\\eta)$ in the splicing core, $\\pi_a\\eta=\\eta$, with $(a,v)\\in O$ and $\\eta\\in U\\cap E_u$. The good uniformizing family is $(a,v,\\eta)\\mapsto\\alpha_{(a,v,\\eta)}=(S_a,j(a,v),M_a,D_a,\\oplus_a\\exp_u(\\eta))$."
+   },
+   "lean": {
+    "statement": "`params` is the set of triples with $(a,v)$ in the parameter set of the domains, $|a|$ smaller than a radius given by the data, $\\eta\\in U$ with the linear constraints, and $\\pi_a\\eta=\\eta$. For such $q$ the member `fam q` is a stable map of class $(3,\\delta_0)$ on $(S_a,j(a,v),M_a,D_a)$, and its map is $\\exp$ applied to $\\oplus_a\\eta$ along $\\oplus_a u$.",
+    "decls": [
+     "General/GoodFamily · GoodData.fam",
+     "General/GoodParameters · GoodData.params",
+     "General/GoodParameters · GoodData.mem_params_iff",
+     "General/GoodFamily · GoodData.fam_u_eq"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "bound on the gluing parameter"
+   ],
+   "diff": [
+    "A bound on $|a|$ is added, so that the necks are long.",
+    "In the flat region of the charts, $\\oplus_a\\exp_u(\\eta)$ and $\\exp_{\\oplus_a u}(\\oplus_a\\eta)$ are the same map."
+   ]
+  },
+  {
+   "id": "V3.10",
+   "title": "Proposition 3.10: every class is in a good family",
+   "book": {
+    "label": "§3.1, Proposition 3.10, p. 69",
+    "page": 69,
+    "statement": "Every element of $Z$ is represented by a member $\\alpha_{(a,v,\\eta)}$ of a good uniformizing family."
+   },
+   "lean": {
+    "statement": "Let $Q$ be closed and $0<\\delta_0<\\delta_1<\\dots<2\\pi$. Every stable map of class $(3,\\delta_0)$, for every number of marked points and every genus, is isomorphic to a member of a good uniformizing family over a uniformizing domain whose sections are within the radius on which the local addition embeds the fibres. In terms of the construction: every class has a uniformizer. The hypothesis `Theorem_2_13` of the first form is proved in the project, and `gwPolyfoldData` has no such hypothesis.",
+    "decls": [
+     "General/GenusFamily · inGoodFamily_all",
+     "General/GenusFamily · hasClassUniformizers_all",
+     "General/GoodUniformizer · InGoodFamily",
+     "General/GoodUniformizer · goodUniformizers",
+     "General/Theorem112Unconditional · gwPolyfoldData"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V3.11",
+   "title": "Definition 3.11 and Proposition 3.12: the action of $G$",
+   "book": {
+    "label": "§3.1, Definition 3.11, Proposition 3.12, p. 69",
+    "page": 69,
+    "statement": "The group $G$ acts on $O$ by $g*(a,v,\\eta)=(g*(a,v),\\eta\\circ g^{-1})$, by sc-diffeomorphisms. If $\\varphi:\\alpha_q\\to\\alpha_{q'}$ is an isomorphism between members of a good uniformizing family, then there is $g\\in G$ with $q'=g*q$ and $\\varphi=g_a$, the canonical isomorphism."
+   },
+   "lean": {
+    "statement": "`act` is this action; it is sc-smooth. If $q'=g*q$, then `famIso` is the canonical isomorphism $\\alpha_q\\to\\alpha_{q'}$. There is an open $G$-invariant neighbourhood of $0$ in the parameter set such that for $q$, $q'$ in it every isomorphism $\\alpha_q\\to\\alpha_{q'}$ is the canonical one of some $g\\in G$ with $q'=g*q$. Over such a neighbourhood the functor from $G\\ltimes O$ to the category of stable maps is injective on objects, full and faithful.",
+    "decls": [
+     "General/GoodFamilyFull · exists_open_full",
+     "General/GoodParameters · GoodData.act",
+     "General/GoodParameters · GoodData.isScSmooth_act",
+     "General/GoodFamily · GoodData.famIso",
+     "General/GoodUniformizer · GoodData.uniformizer"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "on a neighbourhood of the centre"
+   ],
+   "diff": [
+    "The memoir has this property by the clauses (9), (10) of the definition of good data. Here the domain $O$ is made smaller, and the property is the condition in `UniformizingDomain`."
+   ]
+  },
+  {
+   "id": "V3.12",
+   "title": "Theorem 3.13: transitions between good families",
+   "book": {
+    "label": "§3.1, Theorem 3.13, p. 70",
+    "page": 70,
+    "statement": "Let two good uniformizing families over $O$ and $O'$ be given, and an isomorphism $\\varphi_0:\\alpha_{q_0}\\to\\alpha'_{q'_0}$. There is a unique germ of sc-diffeomorphisms $f:(O,q_0)\\to(O',q'_0)$ with a core-smooth germ of isomorphisms $\\varphi_q:\\alpha_q\\to\\alpha'_{f(q)}$ with $\\varphi_{q_0}=\\varphi_0$."
+   },
+   "lean": {
+    "statement": "For any two good uniformizing families and every isomorphism $h$ from a member of the first to a member of the second there are an open neighbourhood $V$ of its source and a family $\\Phi(q)$, $q\\in V$, of isomorphisms $\\alpha_q\\to\\alpha'_{f(q)}$ with $\\Phi(q_0)=h$, such that $f$ is an sc-diffeomorphism onto an open set and $\\Phi$ is core-smooth. Two such families agree near $q_0$. Core-smooth families are closed under composition, inversion and the group actions. The hypothesis `Theorem_2_19` of `thm313_good` is proved in the project (`theorem_2_19`).",
+    "decls": [
+     "General/CoreSmoothExistence · thm313_good",
+     "Reductions · Thm313",
+     "General/CoreSmoothGerms · goodCS",
+     "General/CoreSmoothUniqueness · transGerm_unique",
+     "General/CoreSmoothGermsClosed · csClosed_good",
+     "General/DomainFamilyPksUnique · theorem_2_19"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "a stronger notion of core-smooth"
+   ],
+   "diff": [
+    "Core-smooth means here that the isomorphisms and their inverses are smooth families in finitely many sc-smooth parameters, also on the necks. So the existence says more. The uniqueness is stated among families with this property."
+   ]
+  },
+  {
+   "id": "V3.13",
+   "title": "Lemmas 3.14–3.16: the parameters $(a',v')(q)$",
+   "book": {
+    "label": "§3.1, Lemmas 3.14–3.16, pp. 70–72",
+    "page": 70,
+    "statement": "In the situation of Theorem 3.13, for $q$ near $q_0$ there are unique points near $\\varphi_0^{-1}(\\Sigma')$ at which the glued map meets the submanifolds of the second family, and they depend sc-smoothly on $q$. The surface with these points added is a stable surface near a member of the second family of domains, so there are sc-smooth parameters $(a',v')(q)$ and a core-smooth family of isomorphisms of the domains which extends $\\varphi_0$."
+   },
+   "lean": {
+    "statement": "`ScAt.exists_zero`: a transversal zero of an sc-smooth family of maps from $\\mathbb C$ to a finite-dimensional space continues to a unique sc-smooth family of zeros. `exists_domainTransition`: if the family of domains of the second good data has the universal property of Chapter 2 (this is proved), then near $q_0$ there are finitely many sc-smooth coordinates $\\theta(q)$, which contain the intersection points with the submanifolds and determine them uniquely, and a smooth family $w\\mapsto(\\mu(w),f_w)$ of isomorphisms onto the surfaces with parameters $(a',v')=\\mu(\\theta(q))$, which starts at $\\varphi_0$.",
+    "decls": [
+     "General/TransitionDomain · exists_domainTransition",
+     "General/TransitionDomain · DomainTransition",
+     "General/TransitionZeros · ScAt.exists_zero",
+     "General/TransitionDomain · exists_markedGerm"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "one structure for three lemmas"
+   ],
+   "diff": [
+    "The three lemmas are the existence of the structure `DomainTransition`, whose fields are the properties used later."
+   ]
+  },
+  {
+   "id": "V3.14",
+   "title": "Lemma 3.17: the section $\\eta'(q)$",
+   "book": {
+    "label": "§3.1, Lemma 3.17, p. 72",
+    "page": 72,
+    "statement": "For $q=(a,v,\\eta)$ near $q_0$ there is a unique section $\\eta'(q)$ near $\\eta'_0$ in the splicing core with $\\oplus_{a'}\\exp_{u'}(\\eta'(q))\\circ\\varphi_q=\\oplus_a\\exp_u(\\eta)$. It satisfies the linear constraints, and $q\\mapsto\\eta'(q)$ is sc-smooth."
+   },
+   "lean": {
+    "statement": "Let the data of V3.13 be given, and let the sections of the second good data be within the radius of the local addition. There are an open neighbourhood $N$ of $q_0$ in the sc-Banach space of all $(a,v,\\eta)$ and an sc-smooth map $F$ on $N$ with $F(q_0)=q'_0$ such that for parameters $q\\in N$ the value $F(q)=(a',v',\\eta')$ lies in the parameter set of the second family, $(a',v')$ is the one of V3.13, and the isomorphism $f_{\\theta(q)}$ carries $\\oplus_a\\exp_u(\\eta)$ to $\\oplus_{a'}\\exp_{u'}(\\eta')$.",
+    "decls": [
+     "General/TransitionParameterMap · exists_transitionMap",
+     "General/TransitionDomain · DomainTransition",
+     "General/CoreSmoothUniqueness · transGerm_unique"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "defined on an open set of the sc-space"
+   ],
+   "diff": [
+    "That $\\eta'(q)$ is unique is not in this statement; it is contained in the uniqueness of the transitions, `transGerm_unique`.",
+    "The linear constraints on $\\eta'$ are part of the condition that $F(q)$ lies in the parameter set."
+   ]
+  },
+  {
+   "id": "V3.15",
+   "title": "§3.2: the morphism sets $\\mathbf M(\\mathcal G,\\mathcal G')$",
+   "book": {
+    "label": "§3.2, Lemma 3.18, Propositions 3.19–3.21, pp. 74–77",
+    "page": 74,
+    "statement": "For two good uniformizing families let $\\mathbf M$ be the set of triples $(q,\\varphi,q')$ with an isomorphism $\\varphi:\\alpha_q\\to\\alpha'_{q'}$. The germs of Theorem 3.13 give a basis of a topology, which is Hausdorff (3.18). With it $\\mathbf M$ is an M-polyfold and the source and target maps are local sc-diffeomorphisms (3.19). The unit and inversion maps (3.20) and the multiplication on the fibred product (3.21) are sc-smooth."
+   },
+   "lean": {
+    "statement": "From the core-smooth germs of V3.12 one gets transition data for the good uniformizing families, that is, a choice of germs with the properties of the book on polyfolds (`PolyfoldData.T`). For every category with such data the library `Polyfold` has the topology on the sets of triples, that it is Hausdorff, the M-polyfold structure (`TransitionData.transPolyfold` in `Chapter19/PolyfoldStructure`), and the structure maps of the resulting groupoid. These statements are applied to the category of stable maps; they are not repeated for it.",
+    "decls": [
+     "General/TopologyPolyfold · PolyfoldData.T",
+     "General/TopologyPolyfold · PolyfoldData.T_germ",
+     "General/CoreSmoothGermsClosed · csClosed_good",
+     "General/Theorem112Unconditional · gwPolyfoldData"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "by the general theory of the book"
+   ],
+   "diff": [
+    "The memoir proves the four statements for stable maps. Here they are instances of theorems on categories with uniformizers, for which the good families are shown to satisfy the hypotheses."
+   ]
+  },
+  {
+   "id": "V3.16",
+   "title": "Theorem 3.22: the compactness property",
+   "book": {
+    "label": "§3.3, Theorem 3.22, p. 78",
+    "page": 78,
+    "statement": "Every point $q$ of a good uniformizing family $\\mathcal G$ over $O$ has an open neighbourhood $U^{\\mathcal G}(q)$ with the following property. For every good uniformizing family $\\mathcal G'$ and every sequence $\\Phi_k\\in\\mathbf M(\\mathcal G,\\mathcal G')$ with $s(\\Phi_k)\\in U^{\\mathcal G}(q)$ and $t(\\Phi_k)$ convergent in $O'$, a subsequence of $\\Phi_k$ converges in $\\mathbf M(\\mathcal G,\\mathcal G')$."
+   },
+   "lean": {
+    "statement": "The same statement, for the good uniformizing families of the construction and the topology on $\\mathbf M$ given by the transition data. In the part on objects: for $q_k\\in V$, $q'_k\\to q'$ and $\\alpha_{q_k}\\cong\\alpha'_{q'_k}$, a subsequence of $q_k$ converges to a point $q$ with $\\alpha_q\\cong\\alpha'_{q'}$.",
+    "decls": [
+     "General/TopologyPolyfold · PolyfoldData.theorem_3_22",
+     "Skeleton · Theorem_3_22",
+     "General/TopologyClosure · objectsConverge_goodUniformizers",
+     "General/Theorem112Unconditional · gwPolyfoldData"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": [
+    "The proof does not use metrics on the surfaces $S_a$; it uses V3.4 and the description of the morphisms by germs."
+   ]
+  },
+  {
+   "id": "V3.17",
+   "title": "Definition 3.26 and Lemma 3.28: the topology on $Z$",
+   "book": {
+    "label": "§3.4, Definition 3.26, Lemma 3.28, p. 83",
+    "page": 83,
+    "statement": "A subset $W$ of $Z$ belongs to $\\mathcal T$ if for every $z\\in W$ there are a good uniformizing family and a parameter $q$ with $[\\alpha_q]=z$, and an open neighbourhood $V$ of $q$ in $O$, such that $[\\alpha_p]\\in W$ for all $p\\in V$. The collection $\\mathcal T$ is a topology on $Z$."
+   },
+   "lean": {
+    "statement": "`orbitTop` is the collection of the sets with this property, as a topology on the orbit space of the category of stable maps. That it is one uses that every class has a uniformizer and the transitions of V3.12. It is the natural topology of the book for any choice of transition data.",
+    "decls": [
+     "General/TopologyFromTransitions · orbitTop",
+     "General/TopologyFromTransitions · natTop_eq_orbitTop",
+     "General/GoodUniformizer · goodUniformizers"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V3.18",
+   "title": "Theorem 3.27 with Lemmas 3.29–3.31 and 3.34: properties of $\\mathcal T$",
+   "book": {
+    "label": "§3.4, Theorem 3.27, pp. 83–88",
+    "page": 83,
+    "statement": "The topology $\\mathcal T$ on $Z$ is second countable, paracompact, Hausdorff, completely regular and metrizable. The set of un-noded elements is open and dense, and there is a sequence of smooth un-noded elements which is dense; so $Z$ is separable. The lemmas give countable neighbourhood bases (3.29), Hausdorff (3.30), completely regular (3.31) and second countable (3.34)."
+   },
+   "lean": {
+    "statement": "For a closed manifold $Q$ of positive dimension and weights $0<\\delta_0<\\delta_1<\\dots<2\\pi$ the topology on $Z$ is metrizable and second countable. For every covering by lifted families the parameters whose surface has no nodes are an open set in the model of $Z_{A,g,m}$, and every point has arbitrarily small neighbourhoods in which this set is connected and not empty. In particular the set is dense.",
+    "decls": [
+     "General/TopologyPolyfold · PolyfoldData.metrizable",
+     "General/TopologyPolyfold · PolyfoldData.secondCountable",
+     "General/Theorem112Unconditional · gwPolyfoldData",
+     "General/Theorem112Orientation · isThin_typeSmoothPart"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "dense sequence not stated",
+    "un-noded part stated in the charts"
+   ],
+   "diff": [
+    "That the un-noded part is open and dense is stated for the parameters in the charts, not for the subset of $Z$. There it says more: the noded part does not separate locally.",
+    "A dense sequence of smooth un-noded elements is not stated. Separability follows from second countability.",
+    "The other properties follow from metrizability. The order of the proof differs: first metrizable, by V3.16, then the rest."
+   ]
+  },
+  {
+   "id": "V3.19",
+   "title": "Lemmas 3.32–3.34: countably many types",
+   "book": {
+    "label": "§3.4, Lemmas 3.32–3.34, pp. 87–88",
+    "page": 87,
+    "statement": "For every type $d$ of domains let $Z_d$ be the set of the classes with domain of this type. The map $\\Phi_d:\\mathcal J_d\\times\\mathcal H_d\\to Z_d$ from pairs of a complex structure and a map is continuous, open and surjective (3.32), $Z_d$ is second countable (3.33), and there are countably many types, so $\\mathcal T$ is second countable (3.34)."
+   },
+   "lean": {
+    "statement": "`countableStrata`: countably many deformations $v\\mapsto(S,j(v),M,D)$ contain all stable noded surfaces with finitely many labels, up to isomorphism (the hypothesis `Theorem_2_13` is proved). `exists_countable_unif_stratum`: for one such deformation and a separable space of maps, countably many good uniformizing families contain all stable maps over it which are described by its data. Together countably many families cover $Z$, and this gives the second countability.",
+    "decls": [
+     "General/TopologyCountableTypes · countableStrata",
+     "General/TopologyCountableCover · exists_countable_unif_stratum",
+     "General/TopologyPolyfold · PolyfoldData.secondCountable"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "countable covering by families"
+   ],
+   "diff": [
+    "The map $\\Phi_d$ and its properties are not stated. The countable covering is obtained directly from the separability of the spaces of maps."
+   ]
+  },
+  {
+   "id": "V3.20",
+   "title": "Theorems 3.35 and 3.36: the ep-groupoid and the polyfold $Z$",
+   "book": {
+    "label": "§3.5, Theorems 3.35, 3.36, p. 90",
+    "page": 90,
+    "statement": "Choose a family of good uniformizing families whose images form a locally finite covering of $Z$, with suitably shrunken domains. The disjoint union $X$ of their parameter sets, with the disjoint union of the sets $\\mathbf M(\\mathcal G,\\mathcal G')$ as morphisms, is an ep-groupoid (3.35). With the map $|p|:|X|\\to Z$, $[q]\\mapsto[\\alpha_q]$, which is a homeomorphism, it is a polyfold structure on $Z$ (3.36)."
+   },
+   "lean": {
+    "statement": "For the uniformizer construction of the good uniformizing families the conditions of the book are proved: every class has a uniformizer, the transitions exist, are unique and closed under composition, the images satisfy the closure condition, countably many families cover, and the groups act faithfully on tangent spaces. Then every covering family of uniformizers has a model which is an ep-groupoid, its orbit space is homeomorphic to $Z$, and $Z$ has a polyfold class.",
+    "decls": [
+     "General/TopologyPolyfold · PolyfoldData.polyfold",
+     "General/TopologyPolyfold · PolyfoldData",
+     "General/Theorem112Unconditional · gwPolyfoldData",
+     "General/TopologyAssemblyFamilies · stableMaps_polyfold_of_families"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "any covering family",
+    "by the general theory of the book"
+   ],
+   "diff": [
+    "The covering need not be locally finite, and no shrunken domains are chosen: V3.16 is used in the form that each point has a neighbourhood whose image has its closure in the image of the family.",
+    "The construction of the ep-groupoid from uniformizers is a theorem of the library `Polyfold`."
+   ]
+  },
+  {
+   "id": "V3.21",
+   "title": "Theorem 3.37 and Remark 3.38: independence of the choices",
+   "book": {
+    "label": "§3.5, Theorem 3.37, Remark 3.38, p. 91",
+    "page": 91,
+    "statement": "For a fixed sequence $(\\delta_m)$ and the exponential gluing profile, any two of the polyfold structures of Theorem 3.36 are equivalent, so $Z$ has a natural equivalence class of polyfold structures. By the remark it depends neither on the choices in the construction nor on the cut-off function $\\beta$."
+   },
+   "lean": {
+    "statement": "The construction contains the good uniformizing families for all choices, among them all cut-off functions $\\beta$, all local additions and all metrics, and the polyfold class is the one of the whole construction. For $Z_{A,g,m}$: the polyfold classes of the base for two coverings by lifted families, also for two almost complex structures $J$, $J'$, are equal.",
+    "decls": [
+     "General/IndependenceForms · gwBase_eq",
+     "General/GoodUniformizer · goodUniformizers",
+     "General/TopologyPolyfold · PolyfoldData.polyfold"
+    ]
+   },
+   "verdict": "same",
+   "chips": [
+    "weights fixed"
+   ],
+   "diff": [
+    "As in the memoir the sequence of weights is fixed. Nothing is stated about two sequences."
+   ]
+  },
+  {
+   "id": "V3.22",
+   "title": "§3.6, (3.7)–(3.9): the lifted families",
+   "book": {
+    "label": "§3.6, pp. 91–94",
+    "page": 91,
+    "statement": "Let smooth good data at $(S,j,M,D,u)$ and a complex connection on $(TQ,J)$ be given, with parallel transport $\\Gamma$ along the paths $t\\mapsto\\exp_p(tv)$. For $(a,v,\\eta)\\in O$ and $\\xi$ in the fibre $\\rho_a\\xi=\\xi$ of the hat splicing let $\\delta(a,v)=\\tfrac12(id-j(a,0)\\circ j(a,v))$ and $\\Xi(a,v,\\eta,\\xi)=\\Gamma[\\oplus_a\\exp_u(\\eta),\\oplus_a u]\\circ\\hat\\oplus_a(\\xi)\\circ\\delta(a,v)$. The lifted family $(a,v,\\eta,\\xi)\\mapsto(\\alpha_{(a,v,\\eta)},\\Xi(a,v,\\eta,\\xi))$ is $G$-equivariant and is a bijection from the fibres onto the spaces of forms, for all bi-levels."
+   },
+   "lean": {
+    "statement": "`liftForm` is the form $\\Xi(a,v,\\eta,\\xi)$ of (3.9), where $\\Gamma$ is the complex linear part $\\tfrac12(T-JTJ)$ of the derivative of the local addition. If the sections are short for $J$, then over a parameter of level $n$ the map $\\xi\\mapsto\\Xi$ is a linear bijection from the vectors of level $i\\le n+1$ with $\\rho_a\\xi=\\xi$ onto the anti-linear forms of class $(i+2,\\delta_i)$ along $\\alpha_q$. The group acts by strong bundle maps, and $\\Xi(g*(q,\\xi))\\circ Tg_a=\\Xi(q,\\xi)$.",
+    "decls": [
+     "General/LiftedFamily · GoodData.liftForm",
+     "General/LiftedFamily · GoodData.liftFibreEquiv",
+     "General/LiftedFamily · GoodData.isStrongBundleMap_act",
+     "General/LiftedFamily · GoodData.pullbackForm_liftForm"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "another family $\\Gamma$"
+   ],
+   "diff": [
+    "The maps $\\Gamma$ are complex linear and the identity for $\\eta=0$, but they are not a parallel transport. The two choices are compared in V3.23.",
+    "The condition that sections are short is satisfied after $U$ is made smaller. It ensures that the maps $\\Gamma$ are invertible."
+   ]
+  },
+  {
+   "id": "V3.23",
+   "title": "The lifted families for two transports",
+   "book": {
+    "label": "§3.6, (3.9), p. 93",
+    "page": 93,
+    "statement": "The parallel transport $\\Gamma$ of a complex connection along $t\\mapsto\\exp_p(tv)$ is complex linear, depends smoothly on $(p,v)$ and is the identity for $v=0$. It is used in (3.9)."
+   },
+   "lean": {
+    "statement": "Let $Q$ be closed, and let $\\Gamma(p,v):T_pQ\\to T_{L(p,v)}Q$ be any smooth family of complex linear maps near the zero section with $\\Gamma(p,0)=id$, for the local addition $L$ of the good data. After $U$ is replaced by a smaller $G$-invariant neighbourhood of $0$, there is a strong bundle isomorphism over the identity from the lifted family for $\\Gamma$ to the lifted family of V3.22. It preserves the forms on the glued surfaces, carries $\\bar\\partial_J$ to $\\bar\\partial_J$ and commutes with $G$.",
+    "decls": [
+     "General/MemoirTransportIso · exists_isLiftedFamilyIso",
+     "General/MemoirTransportIso · IsLiftedFamilyIso",
+     "General/MemoirTransport · ComplexTrivialization"
+    ]
+   },
+   "verdict": "extra",
+   "chips": [
+    "comparison with the memoir's choice",
+    "existence of transport not proved"
+   ],
+   "diff": [
+    "The parallel transport of a complex connection is such a family by the classical theory of linear differential equations. This is not proved in Lean.",
+    "The statement is for good data as in V3.5. With V3.6 it applies to the families with the exponential map of a metric."
+   ]
+  },
+  {
+   "id": "V3.24",
+   "title": "Proposition 3.39: the strong bundle maps $\\mu$",
+   "book": {
+    "label": "§3.6, Proposition 3.39, p. 95",
+    "page": 95,
+    "statement": "Let $E\\to X$ be the bundle of the lifted families over the ep-groupoid $X$. The map $\\mu:\\mathbf X\\,{}_s\\times_p E\\to E$, $(\\Phi,\\xi)\\mapsto\\xi'$, where $\\Xi'(q',\\xi')\\circ T\\varphi=\\Xi(q,\\xi)$ for $\\Phi=(q,\\varphi,q')$, is a strong bundle map covering the target map $t$. (1) It is a surjective local sc-diffeomorphism which is linear in the fibres. (2) Units act as the identity. (3) $\\mu(\\Phi\\circ\\Psi,\\xi)=\\mu(\\Phi,\\mu(\\Psi,\\xi))$."
+   },
+   "lean": {
+    "statement": "For every covering of the stable maps by lifted families, and any two of them, the transition map from the pull-back by $s$ of the first bundle to the second is a strong bundle map which covers $t$, and near every transition it is a strong bundle isomorphism between open sets. The hypotheses of `lifted_proposition_3_39` are that the transitions exist, that $Z$ is metrizable, that the covering meets every class, and that $\\xi'$ depends sc-smoothly on $(q,\\xi)$; they are proved for the good uniformizing families.",
+    "decls": [
+     "General/LiftedProposition339 · lifted_proposition_3_39",
+     "Bundle · Proposition_3_39",
+     "General/LiftedGermTheorem · PolyfoldData.liftedTransitionsSmooth",
+     "General/LiftedCocycle · LiftedChart.trans",
+     "General/LiftedProposition339 · liftedBundle"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "(2), (3) are part of the functor"
+   ],
+   "diff": [
+    "The structure `Proposition_3_39` contains (1). The properties (2) and (3) say that the fibres form a functor on the category of stable maps, and this is part of the definition of `liftedBundle`.",
+    "The statement is about each pair of families; the ep-groupoid of a covering is the disjoint union of these pieces."
+   ]
+  },
+  {
+   "id": "V3.25",
+   "title": "End of §3.6: $W\\to Z$ is a strong polyfold bundle",
+   "book": {
+    "label": "§3.6, pp. 97–98",
+    "page": 97,
+    "statement": "The bundle $P:E\\to X$ with $\\mu$ is a strong bundle over the ep-groupoid $X$. The map $|\\Gamma|:|E|\\to W$ induced by the lifted families is a bijection which covers $|p|:|X|\\to Z$; with the topology carried over to $W$ it is a homeomorphism, and $(E\\to X,|\\Gamma|,|p|)$ is a strong polyfold bundle structure on $p:W\\to Z$. This proves Theorem 1.10."
+   },
+   "lean": {
+    "statement": "The total space of `liftedBundle` over the orbit space $Z$ has a strong polyfold bundle structure over the polyfold class of the good uniformizing families, and the structure given by any covering family of strong bundle uniformizers is the same one. Its topology is metrizable. Over the image of one family, the quotient of $\\hat K$ by $G$ is in bijection with the set of the classes $[\\alpha,\\xi]$.",
+    "decls": [
+     "General/TopologyLiftedCharts · PolyfoldData.lifted_theorem_1_10",
+     "General/LiftedProposition339 · liftedBundle",
+     "General/LiftedProposition339 · lifted_metrizable",
+     "General/LiftedUniformizer · liftOrbitEquiv",
+     "Bundle · bundleOf"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "$W$ is the total space of the functor"
+   ],
+   "diff": [
+    "The statement on $W$ as the set of all classes $[\\alpha,\\xi]$ is made over each good uniformizing family. A bijection $|E|\\to W$ for the whole set is not stated."
+   ]
+  }
+ ],
+ "notFormalized": [
+  {
+   "title": "Definition 3.24 and Lemma 3.25: metrics on the glued surfaces",
+   "label": "§3.3, Definition 3.24, Lemma 3.25, pp. 79–81",
+   "page": 79,
+   "book": "The surfaces $S_a$ without their nodal points carry metrics $g_a$ which are standard on the necks and equal on the cores. For the isomorphisms $\\varphi_k$ in the proof of Theorem 3.22 the gradients, measured in these metrics, are uniformly bounded.",
+   "instead": "Not formalized. These statements are used in the memoir inside the proof of Theorem 3.22; here the limit of the isomorphisms is obtained from `exists_limit_iso_fam` (V3.4), without metrics on $S_a$."
+  },
+  {
+   "title": "Remark 3.23: on the compactness property",
+   "label": "§3.3, Remark 3.23, p. 78",
+   "page": 78,
+   "book": "The remark announces that Theorem 3.22 will give the Hausdorff property and the complete regularity of $Z$, and says what is needed for the first of them alone.",
+   "instead": "Not formalized. It is a comment and is not used; the consequences for the topology and for ep-groupoids are V3.18 and V3.20."
+  },
+  {
+   "title": "Lemma 3.32: the maps $\\Phi_d$",
+   "label": "§3.4, Lemma 3.32, p. 87",
+   "page": 87,
+   "book": "For every type $d$ the map $\\Phi_d:\\mathcal J_d\\times\\mathcal H_d\\to Z_d$, which sends a complex structure and a map on a fixed noded surface to the class of the stable map, is continuous, open and surjective.",
+   "instead": "Not formalized. Second countability is proved with countably many good uniformizing families, see V3.19."
+  },
+  {
+   "title": "Theorem 3.27: a dense sequence of smooth un-noded elements",
+   "label": "§3.4, Theorem 3.27, p. 83",
+   "page": 83,
+   "book": "There is a sequence of smooth elements of $Z$ without nodes which is dense in $Z$.",
+   "instead": "Not formalized. It is not used; the un-noded points are dense in the charts by `isThin_typeSmoothPart`, and $Z$ is second countable."
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "items": [
+  {
+   "id": "V4.1",
+   "title": "Definitions 4.1–4.4: sc-Fredholm and proper sections of a strong polyfold bundle",
+   "book": {
+    "label": "§4.1, Definitions 4.1–4.4, pp. 99–100",
+    "page": 99,
+    "statement": "A section of a strong polyfold bundle $p : W \\to Z$ is sc-smooth, sc$^+$ or sc-Fredholm if it is represented in a model $P : E \\to X$ over an ep-groupoid by a section functor with this property. A Fredholm section is proper if its solution set is compact, and component-proper if this holds on every connected component of $Z$."
+   },
+   "lean": {
+    "statement": "The section functors of a strong bundle over an ep-groupoid are the sections compatible with the morphisms. A section of the polyfold bundle is Fredholm exactly if some representative is an sc-Fredholm section functor. *Proper* is compactness of the solution set; for a Fredholm section this is equivalent to properness in the sense of the book *Polyfold and Fredholm Theory*. *Component-proper* is compactness of the solution set in the connected component of every point; proper sections are component-proper.",
+    "decls": [
+     "FredholmSections · memoir_definition_4_1",
+     "FredholmSections · memoir_definition_4_4_fredholm_iff",
+     "FredholmSections · memoir_definition_4_4_proper_iff",
+     "FredholmSections · IsComponentProper",
+     "FredholmSections · IsMemoirProper.isComponentProper"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "the notion of the 2021 book"
+   ],
+   "diff": [
+    "The local condition behind sc-Fredholm is the one of the 2021 book: regularizing, and near every smooth point a filling which after an sc$^+$-correction is conjugate to a basic germ."
+   ]
+  },
+  {
+   "id": "V4.2",
+   "title": "Theorem 4.6: the Cauchy–Riemann section is Fredholm, component-proper, with its index",
+   "book": {
+    "label": "§4.2, Theorem 4.6, p. 101",
+    "page": 101,
+    "statement": "Let $(Q, \\omega)$ be closed and $J$ compatible. The Cauchy–Riemann section $\\bar\\partial_J$ of $W \\to Z$ is an sc-smooth, component-proper Fredholm section. On the part of $Z$ of genus $g$, with $k$ marked points and class $A$, its index is $2n(1-g) + 2c_1(A) + 6g - 6 + 2k$, where $\\dim Q = 2n$. It has a natural orientation."
+   },
+   "lean": {
+    "statement": "Let $Q$ be closed, symplectic, of positive dimension, $J$ compatible, $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$, $A$ a real class. For every covering of the space of stable maps by lifted families with the estimates of Chapter 4 (countable ones exist) $\\bar\\partial_J$ is a Fredholm section of $W \\to Z_{g,m,A}$. Its solution set consists of the classes of the stable maps with $\\bar\\partial_J w = 0$, and it is compact. If $d = 2c_1(A) + (\\dim_{\\mathbb R} Q - 6)(1-g) + 2m$ is an integer, the index at every smooth point is $d$. The orientation is in V5.12.",
+    "decls": [
+     "General/Theorem112Section · typeCRSection",
+     "General/Theorem112Section · solutionSet_typeCRSection",
+     "General/Theorem112Unconditional · gwSection_hasCompactSolutionSet",
+     "General/Theorem112Unconditional · gwSection_isIndexAt",
+     "General/Theorem112Unconditional · exists_gwCovering",
+     "General/FilledIndexCentre · IsExpectedIndex"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "A is a real class",
+    "compact on all of $Z_{g,m,A}$"
+   ],
+   "diff": [
+    "The class $A$ is a functional on $H^2(Q;\\mathbb R)$, so $Z_{g,m,A}$ is the union of the spaces of all integral classes with this real image, and the solution set in this union is compact.",
+    "The index is stated for an integer $d$ which equals the real number of the formula. That $c_1(A)$ is an integer is not proved.",
+    "The target has positive dimension; the memoir does not mention a point as target."
+   ]
+  },
+  {
+   "id": "V4.3",
+   "title": "Proposition 4.7: sc-smooth and regularizing",
+   "book": {
+    "label": "§4.2, Proposition 4.7, p. 102",
+    "page": 102,
+    "statement": "The section $\\bar\\partial_J$ is sc-smooth and regularizing. In the local coordinates $(a, v, \\eta) \\mapsto (a, v, \\eta, \\xi)$ over the parameter set $O$ of a good uniformizing family all expressions are sc-smooth, and if $\\xi$ is of level $m+1$ over a point of level $m$, then this point is of level $m+1$."
+   },
+   "lean": {
+    "statement": "Let $D$ be good data at a stable map, with sections so short that the local formulas for $J$ hold and which stay within the radius of the exponential map. The filled section $\\hat f$ is sc-smooth on every open part of the domain of the retraction, and if $\\hat f(q)$ is of level $m+1$ for $q$ of level $m$, then $q$ is of level $m+1$. The section $q \\mapsto (q, \\hat f(q))$ over the parameter set $O$ has the same two properties, for families with the estimates of Chapter 4.",
+    "decls": [
+     "General/RegularityFilled · GoodData.prop_4_7_fill",
+     "General/FredholmCRSectionSmoothPoints · GoodData.UniformizingDomain.prop_4_7_section",
+     "FilledSection · Prop_4_7"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "good data with short sections"
+   ],
+   "diff": [
+    "The conditions on the good data are written out; every stable map is a member of a family with such data (V4.6).",
+    "The statement holds for the filled section, not only on the splicing core."
+   ]
+  },
+  {
+   "id": "V4.4",
+   "title": "Proposition 4.8: the filled section and the contraction germ",
+   "book": {
+    "label": "§4.2, Proposition 4.8, p. 104",
+    "page": 104,
+    "statement": "The map $\\hat f$ defined by the equations (4.4), without the condition that $(a, v, \\eta)$ lies in the splicing core, is an sc-smooth filled version of the Cauchy–Riemann section near $(0,0,0)$. If $s$ is an sc$^+$-section with $s(0) = \\hat f(0)$, then $\\hat f - s$ is conjugate near $0$ to an sc$^0$-contraction germ."
+   },
+   "lean": {
+    "statement": "For a lifted family with the estimates of Chapter 4 and every smooth point $e$ of the parameter set $O$ there is an open $N \\ni e$ in the domain such that $v \\mapsto \\hat f(v + e)$ is sc-smooth and $v \\mapsto \\hat f(v+e) - \\hat f(e)$ is conjugate near $0$ to a basic germ. For $e = 0$ this is the form of the memoir. That $\\hat f$ is a filled version at $0$ is a separate theorem (V4.5).",
+    "decls": [
+     "General/ContractionFormGerm · GoodData.UniformizingDomain.prop_4_8_fill",
+     "General/ContractionFormGerm · GoodData.UniformizingDomain.prop_4_8_fill_zero",
+     "FilledSection · Prop_4_8",
+     "General/FredholmCRSectionSmoothPoints · CRSectionEstimates",
+     "General/CRSectionLifted · GoodData.isFilledVersion_of_liftForm"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "at every smooth point",
+    "$s$ constant"
+   ],
+   "diff": [
+    "The germ is studied at every smooth point of the parameter set and not only at the centre. The Fredholm property at all smooth points is read off from this.",
+    "The section $s$ is the constant $\\hat f(e)$. Other sc$^+$-sections with the same value are not treated in this statement.",
+    "The clause on the filled version is not part of the definition `Prop_4_8`; it is proved separately."
+   ]
+  },
+  {
+   "id": "V4.5",
+   "title": "Propositions 4.20–4.22: the filled section is sc-smooth and a filling",
+   "book": {
+    "label": "§4.5, (4.3)–(4.4), Propositions 4.20, 4.21, 4.22, pp. 102–103, 115–117",
+    "page": 115,
+    "statement": "Near a node the map $(a, h) \\mapsto \\xi$ defined by the glued equation and by the linear equation on the complementary cylinder is sc-smooth (4.20). The whole filled section $\\hat f(a, v, \\eta)$ is sc-smooth on an open neighbourhood of $(0,0,0)$ (4.21), and it is a filled version of the Cauchy–Riemann section (4.22)."
+   },
+   "lean": {
+    "statement": "For every noded surface, all nodes at once, all structures $j(v)$ and good data with short sections, $\\hat f$ is sc-smooth on its whole domain, an open set of parameters $(a, v, \\eta)$. If $f$ is the principal part of $\\bar\\partial_J$ in the lifted family, then $\\hat f$ is a filled version of $f$ at $0$. The linearization of the filler at every point of the parameter set restricts to an isomorphism between the complements. An abstract form of the step from the first two conditions to the third is stated separately.",
+    "decls": [
+     "General/FilledCRSection · GoodData.isScSmooth_fill",
+     "General/FilledCRSection · GoodData.fill",
+     "General/CRSectionLifted · GoodData.isFilledVersion_of_liftForm",
+     "General/FredholmCRSectionFiller · GoodData.exists_fillComplement_equiv",
+     "FredholmSections · memoir_proposition_4_22"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "all nodes at once"
+   ],
+   "diff": [
+    "The local statement 4.20 for one node is not stated by itself; it is a part of the proof for the whole surface.",
+    "The Lean comments call the filling Proposition 4.12. In the memoir this number belongs to the statement on bundle maps in V4.10."
+   ]
+  },
+  {
+   "id": "V4.6",
+   "title": "Every stable map lies in a family with the estimates of Chapter 4",
+   "book": {
+    "label": "§4.2, after Proposition 4.8, p. 104",
+    "page": 104,
+    "statement": "The Propositions 4.7 and 4.8 are proved in a good uniformizing family around a smooth stable map, near the centre $(0,0,0)$. Together they give the Fredholm property of $\\bar\\partial_J$ everywhere, since such families cover $Z$."
+   },
+   "lean": {
+    "statement": "Let $Q$ be closed and $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$. Every stable map of class $(3, \\delta_0)$ is isomorphic to a member of a lifted family for which $\\hat f$ is regularizing and has the properties 4.23 and 4.25 at all smooth points of the parameter set. For given good data with short sections, every parameter with $a = 0$ which is fixed by the automorphisms has such a smaller parameter set around it.",
+    "decls": [
+     "General/CoreJoinConclusion · exists_liftedChart_estimates",
+     "General/CoreJoinConclusion · GoodData.UniformizingDomain.exists_subset_crSectionEstimates"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "smaller parameter sets"
+   ],
+   "diff": [
+    "The memoir uses this without a separate statement. In Lean the first theorem has Theorem 2.13 as a hypothesis, which is proved elsewhere in the library."
+   ]
+  },
+  {
+   "id": "V4.7",
+   "title": "Proposition 4.9 and Remark 4.10: component-proper, Gromov compactness",
+   "book": {
+    "label": "§4.2, Proposition 4.9, Remark 4.10, p. 104",
+    "page": 104,
+    "statement": "The section $\\bar\\partial_J$ is component-proper. This is essentially Gromov compactness, sharpened at the nodes so that it holds in the topology of $Z$; the details are left to the reader."
+   },
+   "lean": {
+    "statement": "Let $Q$ be closed, $J$ compatible, $0 < \\delta < 2\\pi$. A sequence of $J$-holomorphic stable maps of class $(3,\\delta)$ with $m$ marked points, genus $g$ and real class $A$ has a subsequence which converges geometrically to a $J$-holomorphic stable map. For $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$ the classes of the $J$-holomorphic maps of type $(g, m, A)$ form a compact subset of $Z$ with its polyfold topology, so the solution set in $Z_{g,m,A}$ is compact.",
+    "decls": [
+     "General/CompactnessTheorem · gromovCompactness",
+     "General/CompactnessStatement · GromovCompactness",
+     "General/CompactnessTheorem · isCompact_holomorphicClasses_of_thm213",
+     "General/Theorem112Unconditional · gwSection_hasCompactSolutionSet"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "proved in full"
+   ],
+   "diff": [
+    "Compactness holds for the whole of $Z_{g,m,A}$, which contains all components with this real class.",
+    "The proof, including the behaviour at the nodes, is carried out and not taken from the literature."
+   ]
+  },
+  {
+   "id": "V4.8",
+   "title": "Proposition 4.11: derivatives of glued and anti-glued maps",
+   "book": {
+    "label": "§4.3, Proposition 4.11, p. 106",
+    "page": 106,
+    "statement": "With the hat gluing $\\hat\\Phi_a$ let $D^a\\eta$ be the pair whose hat gluing is $(\\partial(\\oplus_a\\eta), 0)$ and $C^a\\eta$ the one whose hat gluing is $(0, \\partial(\\ominus_a\\eta))$, for $\\partial = \\partial_s$ or $\\partial_t$. The four maps $B_{1/2} \\oplus E \\to F$ are sc-smooth, for fixed $a$ they are sc-operators, and on every level they are bounded uniformly in $a$."
+   },
+   "lean": {
+    "statement": "For every strictly increasing sequence of weights $\\delta_m \\ge 0$ and every cut-off function: the four maps $(a, \\eta) \\mapsto D^a_s\\eta, D^a_t\\eta, C^a_s\\eta, C^a_t\\eta$ are sc-smooth on $\\{|a| < 1/2\\} \\oplus E$. For every $a$ they are sc-operators, and for every $m$ there is $C_m$ which bounds all four on level $m$ for $|a| < 1/2$. For $a = 0$ one has $D^0 = \\partial$ and $C^0 = 0$.",
+    "decls": [
+     "Prop411Main · memoir_proposition_4_11",
+     "Prop411Main · MemoirProposition411"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V4.9",
+   "title": "Propositions 4.13 and 4.14: uniform estimates for the total gluing",
+   "book": {
+    "label": "§4.3, Propositions 4.13, 4.14, p. 108",
+    "page": 108,
+    "statement": "For $0 < |a| < 1/2$ the total hat gluing $F \\to \\hat G^a$ and the total gluing $E \\to G^a$, with the weighted norms (4.7) and (4.8) on the glued cylinders, are isomorphisms on every level $m$, and the norms are equivalent with constants which do not depend on $a$."
+   },
+   "lean": {
+    "statement": "For every $m$ there is $C$ such that for all $0 < |a| < 1/2$ and all pairs $\\xi$ on the half cylinders $|\\xi|^2_{F_m} \\le C\\,|\\hat\\Phi_a\\xi|^2_{\\hat G^a_m}$ and $|\\hat\\Phi_a\\xi|^2_{\\hat G^a_m} \\le C\\,|\\xi|^2_{F_m}$. The same holds for $\\Phi_a$ on pairs with a common asymptotic constant. The norms are the weighted integral norms of the memoir on the half cylinders, on $Z_a$ and on $C_a$.",
+    "decls": [
+     "HalfNormProps · memoir_proposition_4_13_intrinsic_full",
+     "HalfNormProps · memoir_proposition_4_14_intrinsic_full"
+    ]
+   },
+   "verdict": "same",
+   "chips": [
+    "squares of the norms"
+   ],
+   "diff": [
+    "The estimates are written for the squares of the norms, so the constant is the square of the memoir's constant."
+   ]
+  },
+  {
+   "id": "V4.10",
+   "title": "Proposition 4.12: superposition with a smooth matrix function",
+   "book": {
+    "label": "§4.3, Proposition 4.12, p. 107; Appendix 5.7, p. 165",
+    "page": 107,
+    "statement": "Let $A : \\mathbb R^N \\to L(\\mathbb R^K, \\mathbb R^M)$ be smooth, and let $\\hat A(a, u, \\eta)$ be the pair whose hat gluing is $(A(\\oplus_a u)\\,\\hat\\oplus_a\\eta, 0)$. Then (1) $\\hat A$ is an sc-smooth bundle map, close to $\\hat A(a, u_0, \\cdot)$ in the operator norm on the levels $m$ and $m+1$ for $u$ near $u_0$ on level $m$, uniformly in $a$; (2) $u \\mapsto \\hat A(a, u, \\cdot)$ is $C^1$ on every level, and the derivative is of class sc$^\\infty$ in all variables; (3) the derivative is continuous in $u$, uniformly in $a$."
+   },
+   "lean": {
+    "statement": "For smooth functions $\\alpha_i$ on $\\mathbb R^N$ and strictly increasing weights $\\delta_m \\ge 0$ the map $(c, r, g) \\mapsto \\sum_i \\alpha_i(c + r)\\,g_i$, with $c \\in \\mathbb R^N$, $r_l \\in H^{3+m,\\delta_m}$ and $g_i \\in H^{2+m,\\delta_m}$ on the cylinder, is $C^\\infty$ on every level and sc-smooth. For $k \\ge 3$ and $G$ smooth, $(c, r) \\mapsto G(c + r) - G(c)$ is $C^\\infty$ on $\\mathbb R^n \\times (H^{k,\\delta})^n$. There is no gluing parameter in these statements; for a special case with it see below.",
+    "decls": [
+     "General/FilledCRSectionSubstitution · substMap_isScSmooth",
+     "General/FilledCRSectionSubstitution · isScSmooth_of_val",
+     "SobolevCompNCk · sobCompNCk_shift_contDiff",
+     "SaQFredJVEOne · saQJVE_prop412_one_disk"
+    ]
+   },
+   "verdict": "narrower",
+   "chips": [
+    "no gluing parameter",
+    "uniform estimates not stated"
+   ],
+   "diff": [
+    "The bundle map $\\hat A(a, u, \\eta)$ of the memoir and its three clauses are not stated for a general matrix function $A$.",
+    "The dependence on $a$ and the uniform estimates enter where they are needed: in the sc-smoothness of $\\hat f$ (V4.5) and in the estimate 4.25 (V4.14).",
+    "For one matrix function, the one which comes from $J$ in a chart of the target, and a surface of two spheres, the three clauses are proved with the gluing parameter, $a = 0$ included, in the files `SaQFredJV*.lean`."
+   ]
+  },
+  {
+   "id": "V4.11",
+   "title": "Proposition 4.15: the Cauchy–Riemann operator on the infinite cylinder",
+   "book": {
+    "label": "§4.3, Proposition 4.15, p. 109",
+    "page": 109,
+    "statement": "For the weights $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$ and $0 < |a| < 1/2$ the operator $\\partial_s + J(0)\\partial_t$ from the maps on $C_a$ with antipodal asymptotic constants, of class $(3, \\delta_0)$, to the maps of class $(2, \\delta_0)$ is an sc-isomorphism. On every level the norms of the operator and its inverse are bounded independently of $a$."
+   },
+   "lean": {
+    "statement": "Let $J \\in \\mathbb R^{n\\times n}$, $J^2 = -1$, and $0 < \\delta_0 < \\delta_1 < \\cdots < 2\\pi$. For every $m$ the operator $\\partial_s + J\\partial_t$ from the maps of class $(3+m, \\delta_m)$ on $\\mathbb R \\times S^1$ with antipodal asymptotic constants to those of class $(2+m,\\delta_m)$ is bijective, and there is $C_m$ with $C_m^{-1}|\\xi| \\le |(\\partial_s + J\\partial_t)\\xi| \\le C_m|\\xi|$.",
+    "decls": [
+     "NeckModels · memoir_proposition_4_15"
+    ]
+   },
+   "verdict": "restated",
+   "chips": [
+    "on $\\mathbb R\\times S^1$, no parameter $a$"
+   ],
+   "diff": [
+    "The gluing parameter does not occur in the formal statement. The norms on $C_a$ are centred at the middle, so the translation by half the gluing length identifies all $C_a$ with $\\mathbb R \\times S^1$; this step is explained in the file but is not part of the theorem."
+   ]
+  },
+  {
+   "id": "V4.12",
+   "title": "Proposition 4.16: the operator with negative weights",
+   "book": {
+    "label": "§4.3, Proposition 4.16 and (4.9), p. 110",
+    "page": 110,
+    "statement": "On the cylinder $Z_a^*$ with the negative weight $-\\delta_m$ the operator $\\partial_s + J(0)\\partial_t$ is a surjective Fredholm operator from class $m+3$ to class $m+2$, whose kernel consists of the constant maps and has dimension $2n$. After subtracting the average over the middle circle its norm is bounded from above and below with constants which do not depend on $a$."
+   },
+   "lean": {
+    "statement": "Let $J \\in \\mathbb R^{n\\times n}$, $J^2 = -1$, $0 < \\delta < 2\\pi$. For every $k$ and every $a \\in \\mathbb C$ the operator from class $(k+1, -\\delta)$ to class $(k, -\\delta)$ on $Z_a^*$ is onto, its kernel is the space of constant maps and has dimension $n$, and there is one $C$ for all $a$ and all $u$ with $C^{-1}\\|u - [u]_a\\| \\le \\|\\bar\\partial_0(u - [u]_a)\\| \\le C\\|u - [u]_a\\|$. For the sequence of weights this is (4.9).",
+    "decls": [
+     "NegWeightProp · memoir_proposition_4_16_Za",
+     "NegWeightProp · memoir_equation_4_9"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "every order $k$ and every $a$"
+   ],
+   "diff": [
+    "The memoir states this for the levels of the sc-structure and small gluing parameters; here $n$ is the real dimension."
+   ]
+  },
+  {
+   "id": "V4.13",
+   "title": "Theorem 4.17 and Proposition 4.18: regularity",
+   "book": {
+    "label": "§4.4, Theorem 4.17, p. 110; Proposition 4.18, p. 111",
+    "page": 110,
+    "statement": "If a stable map $\\zeta$ is of level $m$ and $\\bar\\partial_J\\zeta$ is of bi-level $(m, m+1)$, then $\\zeta$ is of level $m+1$ (4.17). The step at a node: if $v$ is of class $(m+3, \\delta_m)$ on the half cylinder and $v_s + J(v)v_t = g$ with $g$ of class $(m+3, \\delta_{m+1})$, then $v$ is of class $(m+4, \\delta_{m+1})$ on a smaller half cylinder (4.18)."
+   },
+   "lean": {
+    "statement": "Let $u : S \\to Q$ be a map on a noded surface and $J$ an almost complex structure. If $u$ is of class $(k, \\delta)$, $k \\ge 3$, and $\\bar\\partial_J u$ is of class $(k, \\delta')$ with $0 < \\delta \\le \\delta' < 2\\pi$, then $u$ is of class $(k+1, \\delta')$. The step at a node is stated separately: if $v \\to c$ is of class $(k, \\delta)$ near the end $s = \\infty$ and $v_s + J(v)v_t = g$ there with $g$ of class $(k, \\delta')$, then $v$ is of class $(k+1, \\delta')$ near the end. The first statement holds in particular for stable maps, and a stable map with $\\bar\\partial_J u = 0$ is of every class $(k, \\delta')$, $0 \\le \\delta' < 2\\pi$.",
+    "decls": [
+     "General/RegularityMaps · MapClass.regularity",
+     "General/RegularityMaps · StableMap.regularity",
+     "General/RegularityMaps · StableMap.mapClass_of_stableCR_eq_zero",
+     "General/RegularityEquation · EndClass.regularity"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "$J$ need not be compatible",
+    "all weights below $2\\pi$"
+   ],
+   "diff": [
+    "The step at the node gives the class for large $s$; the regularity at finite points is the interior regularity, a separate step of the proof."
+   ]
+  },
+  {
+   "id": "V4.14",
+   "title": "Propositions 4.23 and 4.25: the linearizations of the filled section",
+   "book": {
+    "label": "§4.5, Proposition 4.23, p. 118; Proposition 4.25, p. 121",
+    "page": 118,
+    "statement": "Near $(0,0,0)$ the filled section has these properties. At smooth points $D\\hat f$ is sc-Fredholm, always of the same index. For small $(a, v)$ the map $\\eta \\mapsto \\hat f(a, v, \\eta)$ is $C^1$ on every level. If $k_j$ converges in a finite-dimensional space of smooth sections, $h_j$ is bounded on level $m$ and $D_3\\hat f(a_j, v_j, k_j)h_j$ is the sum of a null sequence on level $m$ and a bounded sequence on level $m+1$, then $h_j$ has a convergent subsequence. Finally $|[D_3\\hat f(a, v, 0) - D_3\\hat f(a, v, \\eta)]h|_m \\le \\lambda|h|_m$ for $(a, v, \\eta)$ small on level $m$ (4.25)."
+   },
+   "lean": {
+    "statement": "Every point $e_0$ of the domain of the filled section near which there are uniform parametrices has an open neighbourhood $N$, the same for all levels, such that the four properties hold at every smooth $e \\in N$, for $\\hat f(e + \\cdot)$ in place of $\\hat f$. In the last estimate $\\eta$ is of level $m+1$ and small on level $m$. The parametrices exist for the families of V4.6, so these families have the four properties at all smooth points.",
+    "decls": [
+     "General/CoreJoinEstimates · GoodData.filledEstimates_of_parametrices",
+     "General/FredholmCRSectionTranslation · FilledEstimates",
+     "General/CoreJoinEstimates · GoodData.exists_subseq_fill",
+     "General/ContractionFormGoodData · GoodData.contDiffOn_fill",
+     "General/ContractionFormGoodData · GoodData.contraction_fill",
+     "General/CoreJoinConclusion · exists_liftedChart_estimates"
+    ]
+   },
+   "verdict": "stronger",
+   "chips": [
+    "at all smooth points"
+   ],
+   "diff": [
+    "The memoir proves the statement at the centre. Here it holds at all nearby smooth points, with nonzero gluing parameters as well.",
+    "The words *small on level* $m$ are read as: $(a, v)$ small, $\\eta$ of level $m+1$ and small on level $m$."
+   ]
+  },
+  {
+   "id": "V4.15",
+   "title": "Proposition 4.24: the inverse of an sc-smooth family of isomorphisms",
+   "book": {
+    "label": "§4.5, Proposition 4.24, p. 119",
+    "page": 119,
+    "statement": "Let $L(v) : E \\to F$, $v$ in an open set $V$ of a finite-dimensional space, be sc-isomorphisms such that $(v, h) \\mapsto L(v)h$ is sc-smooth and, for every $m$, $|L(v)h|_m \\ge C_m|h|_m$ with $C_m > 0$ independent of $v$. Then $(v, k) \\mapsto L(v)^{-1}k$ is sc-smooth."
+   },
+   "lean": {
+    "statement": "Let $V$ be an open subset of a finite-dimensional normed space and $L(v) : X \\to Y$, sc-isomorphisms for which $(v, h) \\mapsto L(v)h$ is sc-smooth on $V \\oplus X$. If for every $m$ there is $c > 0$ with $c|h|_m \\le |L(v)h|_m$ for all $v \\in V$ and $h \\in X_m$, then $(v, k) \\mapsto L(v)^{-1}k$ is sc-smooth on $V \\oplus Y$.",
+    "decls": [
+     "FredholmSections · memoir_proposition_4_24"
+    ]
+   },
+   "verdict": "same",
+   "chips": [],
+   "diff": []
+  },
+  {
+   "id": "V4.16",
+   "title": "Proposition 4.26: a criterion for contraction germs",
+   "book": {
+    "label": "§4.5, Proposition 4.26, p. 122",
+    "page": 122,
+    "statement": "Let $f : U \\to F$ be sc-smooth on an open $U \\ni 0$. Suppose that $Df(x)$ is sc-Fredholm of constant index at smooth points, that $E = B \\oplus X$ is an sc-splitting with $B$ finite-dimensional and $\\ker Df(0) \\subset B$ for which the compactness property holds along $B$, and that $|[D_2f(b, 0) - D_2f(b, x)]h|_m \\le \\varepsilon|h|_m$ for $b$, $x$ small on level $m$. Then $f - f(0)$ is conjugate near $0$ to an sc$^0$-contraction germ."
+   },
+   "lean": {
+    "statement": "The same hypotheses, with $x \\in X_{m+1}$ small on level $m$ in the last one, give an open $V \\ni 0$ such that $f - f(0)$ on $U \\cap V$ is conjugate to a basic germ.",
+    "decls": [
+     "FredholmSections · memoir_proposition_4_26"
+    ]
+   },
+   "verdict": "explicit",
+   "chips": [
+    "levels written out"
+   ],
+   "diff": [
+    "The name *basic germ* is that of the 2021 book for the memoir's sc$^0$-contraction germ with a finite-dimensional part."
+   ]
+  }
+ ],
+ "notFormalized": [
+  {
+   "title": "Remark 4.5: sc-plus multisections which vanish near the nodes",
+   "label": "§4.1, Remark 4.5, p. 100",
+   "page": 100,
+   "book": "A remark on the choice of perturbations: one may use sc$^+$-multisections which are supported away from the nodes of the maps.",
+   "instead": "Not formalized. The remark is not used for Theorem 1.12: the perturbations come from the general transversality theorem, without a condition near the nodes."
+  },
+  {
+   "title": "Lemma 4.19: the difference of the structures near the end",
+   "label": "§4.4, Lemma 4.19, p. 112",
+   "page": 112,
+   "book": "For $\\varepsilon > 0$ there is $R_\\varepsilon$ such that the term of order one with coefficient $J(v) - J(0)$, cut off to $s \\ge R$, has norm at most $\\varepsilon$ on the two levels used, for all $R \\ge R_\\varepsilon$.",
+   "instead": "Not formalized. The regularity at a node (V4.13) is proved by another argument: first the weight is improved, then the order."
+  },
+  {
+   "title": "Remark 4.27: centres which are not smooth",
+   "label": "§4.5, Remark 4.27, p. 122",
+   "page": 122,
+   "book": "A variant of the scheme in which the centre of the chart is a map of level $0$ only, useful for compactness in symplectic field theory.",
+   "instead": "Not formalized. All families are centred at smooth maps, and every stable map lies in such a family."
+  },
+  {
+   "title": "Lemma 4.28: compactness on a disc",
+   "label": "§4.6, Lemma 4.28, p. 126 (Proposition 5.4, p. 151)",
+   "page": 126,
+   "book": "A bounded sequence in $H^{m+3}$ on the disc whose images under converging Cauchy–Riemann operators are the sum of a null sequence and a sequence bounded one level higher has, on a smaller disc, a convergent subsequence.",
+   "instead": "Not formalized. The compactness property 4.23 is proved for the whole surface at once, from parametrices which are uniform in the parameters (V4.14)."
+  }
+ ]
+}
