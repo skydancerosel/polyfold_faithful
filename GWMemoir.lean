@@ -3067,6 +3067,9 @@ import GWMemoir.General.TransitionParameters
 import GWMemoir.General.TransitionPullback
 import GWMemoir.General.TransitionPullbackNeck
 import GWMemoir.General.TransitionParameterMap
+import GWMemoir.General.CoreSmoothUniqueness
+import GWMemoir.General.TransitionIsomorphisms
+import GWMemoir.General.CoreSmoothExistence
 import GWMemoir.General.ContractionFormGerm
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
