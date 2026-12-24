@@ -19,6 +19,12 @@ import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
 import SFT.Building.InterfaceTransitionLift
 import SFT.Building.InterfaceTransitionPair
+import SFT.Building.MapSpace
+import SFT.Building.MapSpaceCenter
+import SFT.Building.MapSpaceFamily
+import SFT.Building.MapSpaceGroup
+import SFT.Building.MapSpaceShift
+import SFT.Building.MapSpaceTransition
 import SFT.Building.MultiSurface
 import SFT.Building.NodeCoretraction
 import SFT.Building.OrbitsCountable
