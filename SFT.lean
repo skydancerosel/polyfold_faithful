@@ -49,8 +49,10 @@ import SFT.Building.PunctureTransition
 import SFT.Building.SliceChart
 import SFT.Building.SmoothLevels
 import SFT.Building.SphereSurface
+import SFT.Building.StabilizingPoints
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
+import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
 import SFT.Building.VisiblePoints
 import SFT.CoordinateChange

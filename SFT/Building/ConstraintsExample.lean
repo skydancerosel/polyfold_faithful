@@ -428,7 +428,7 @@ theorem exists_constraints_ellipsoid (hb : 1 ≤ b) (hirr : Irrational b) :
   let type : (NodedSurface.sigma Y).S → ConstraintType (E := R3) L.emb ℛ := fun x => if (α.data.pull e).IsTrivialCyl x then D₁ else D₂
   have hty1 : type z₁ = D₁ := if_pos c1'
   have hty2 : type z₂ = D₂ := if_neg c2'
-  obtain ⟨𝔅, K, v₀, k1, k2, k3, k4, k5, k6, k7⟩ := exists_constraints_of_points hB L A hA {z₁, z₂}
+  obtain ⟨𝔅, K, v₀, k1, k2, k3, k4, k5, k6, k7, -⟩ := exists_constraints_of_points hB L A hA {z₁, z₂}
     (fun w hw => by
       have h1 : w ∈ ({z₁, z₂} : Set (NodedSurface.sigma Y).S) := by simpa using hw
       refine ⟨?_, fun i h => (hA' i w h).2.2 h1⟩

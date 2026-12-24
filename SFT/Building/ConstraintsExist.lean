@@ -14,7 +14,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
   cut-off functions which are invariant under the automorphisms, with supports in given neighbourhoods. The building itself lies in the domain of `κ`
   and is a fixed point of `κ`, and `κ` commutes with the action of the automorphisms.
 * `ConstraintAt.iso`, **`exists_constraints_of_points`**: the conditions are transported by the automorphisms, and constraints at finitely many given
-  points extend to invariant constraints at the points of their orbits.
+  points extend to invariant constraints at the points of their orbits. The discs can be chosen off these points and off the anchors.
 * `ConstraintType.ofFirst`, `ConstraintType.ofSecond`: the constraint types of a submanifold.
 -/
 
@@ -199,7 +199,8 @@ theorem exists_constraints_of_points [T2Space Q] (hB : B.IsBuilding 3 (δ.δ 0).
     (htype : ∀ (f : Building.Iso (bld hB) (bld hB)) z, type (f.φ.φ z) = type z) (hat : ∀ z ∈ P, ConstraintAt A hB (type z) z) :
     ∃ (𝔅 : BuildingDisks B) (K : Constraints (E := E) 𝔅 A L.emb ℛ) (v₀ : (ZSp δ hB N) 0), IsCenter 𝔅 L v₀ ∧ P ⊆ K.pts ∧ K.type = type ∧
       (∀ z ∈ K.pts, z ∉ B.special ∧ ConstraintAt A hB (K.type z) z) ∧ (∀ f : Building.Iso (bld hB) (bld hB), K.IsInv f.φ) ∧ v₀ ∈ K.dom L hB ∧
-      K.kap L hB v₀ = v₀ := by
+      K.kap L hB v₀ = v₀ ∧ (∀ y ∈ K.pts, ∃ f : Building.Iso (bld hB) (bld hB), ∃ z ∈ P, f.φ.φ z = y) ∧
+      ∀ i, ∀ y ∈ A.Υ i, ∀ x ∈ B.punct ∪ (NodedSurface.sigma Y).nodalPts, y ∈ (𝔅.chart x).symm '' closedBall 0 1 → y = x := by
   classical
   have := Building.finite_aut le_rfl (fun o => ((δ.δ 0).pos o).le) (δ.δ 0).lt (bld hB)
   let _ := Fintype.ofFinite (Building.Iso (bld hB) (bld hB))
@@ -214,9 +215,9 @@ theorem exists_constraints_of_points [T2Space Q] (hB : B.IsBuilding 3 (δ.δ 0).
   have hsub : B.punct ∪ (NodedSurface.sigma Y).nodalPts ⊆ B.special :=
     union_subset BuildingData.punct_subset_special subset_union_right
   have hsp : ∀ y ∈ pts, y ∉ B.punct ∪ (NodedSurface.sigma Y).nodalPts := fun y hy h => hsp' y hy (hsub h)
-  obtain ⟨𝔅, h𝔅⟩ := exists_buildingDisks hB (U := fun x => {y | y ∈ pts → y = x}) fun x => by
-    have h1 : ((pts : Set (NodedSurface.sigma Y).S) \ {x})ᶜ ∈ 𝓝 x :=
-      (pts.finite_toSet.subset sdiff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
+  obtain ⟨𝔅, h𝔅⟩ := exists_buildingDisks hB (U := fun x => {y | y ∈ (pts : Set (NodedSurface.sigma Y).S) ∪ ⋃ i, A.Υ i → y = x}) fun x => by
+    have h1 : (((pts : Set (NodedSurface.sigma Y).S) ∪ ⋃ i, A.Υ i) \ {x})ᶜ ∈ 𝓝 x :=
+      ((pts.finite_toSet.union (finite_iUnion fun i => (A.Υ i).finite_toSet)).subset sdiff_subset).isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl
     filter_upwards [h1] with y hy hy'
     by_contra hne
     exact hy ⟨hy', hne⟩
@@ -228,13 +229,14 @@ theorem exists_constraints_of_points [T2Space Q] (hB : B.IsBuilding 3 (δ.δ 0).
   obtain ⟨K, h1, h2, -, h4, h5, h6⟩ := exists_constraints hB 𝔅 L A hA pts (fun f y hy => by
       obtain ⟨g, z, hz, rfl⟩ := (hpts y).1 hy
       exact (hpts _).2 ⟨g.trans f, z, hz, rfl⟩)
-    (fun z hz x hx h => hsp z hz ((h𝔅 x hx h hz) ▸ hx))
+    (fun z hz x hx h => hsp z hz ((h𝔅 x hx h (Or.inl hz)) ▸ hx))
     (fun y hy i hi => by
       obtain ⟨f, z, hz, rfl⟩ := (hpts y).1 hy
       obtain ⟨z', hz', he⟩ := (hA f i).symm.subset hi
       exact (hP z hz).2 i (f.φ.injective he ▸ hz'))
     type (fun f z _ => htype f z) hat' (U := fun _ => univ) (fun _ _ => univ_mem) hv₀
-  refine ⟨𝔅, K, v₀, hv₀, fun z hz => ?_, h2, fun z hz => ?_, h4, h5, h6⟩
+  refine ⟨𝔅, K, v₀, hv₀, fun z hz => ?_, h2, fun z hz => ?_, h4, h5, h6, fun y hy => (hpts y).1 (h1 ▸ hy),
+    fun i y hy x hx h => h𝔅 x hx h (Or.inr (mem_iUnion.2 ⟨i, hy⟩))⟩
   · rw [h1]; exact (hpts z).2 ⟨Building.Iso.refl _, z, hz, rfl⟩
   · rw [h2]; exact ⟨hsp' z (h1 ▸ hz), hat' z (h1 ▸ hz)⟩
 
