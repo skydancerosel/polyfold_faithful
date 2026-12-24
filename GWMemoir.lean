@@ -2712,6 +2712,15 @@ import GWMemoir.General.GluedPrimitives
 import GWMemoir.General.GluedStability
 import GWMemoir.General.ArithmeticGenus
 import GWMemoir.General.ForgetfulMap
+import GWMemoir.General.ExponentialSection
+import GWMemoir.General.NearbySections
+import GWMemoir.General.SectionComposition
+import GWMemoir.General.SmallDifference
+import GWMemoir.General.SmoothApproximation
+import GWMemoir.General.SmoothCentre
+import GWMemoir.General.SobolevEvaluation
+import GWMemoir.General.TransversalConstraint
+import GWMemoir.General.TransversalSections
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
