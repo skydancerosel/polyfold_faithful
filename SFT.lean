@@ -6,6 +6,8 @@ import SFT.Building.AreaLocal
 import SFT.Building.AreaTarget
 import SFT.Building.Building
 import SFT.Building.BuildingAut
+import SFT.Building.BuildingFamily
+import SFT.Building.BuildingFamilyExample
 import SFT.Building.BuildingForms
 import SFT.Building.BuildingGlue
 import SFT.Building.BuildingIso
@@ -38,6 +40,7 @@ import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
 import SFT.Building.EndStokes
 import SFT.Building.ExponentialTerms
+import SFT.Building.FamilyPull
 import SFT.Building.FloorSlice
 import SFT.Building.FormEndOps
 import SFT.Building.FormsAlong
@@ -59,8 +62,12 @@ import SFT.Building.MapSpaceGroup
 import SFT.Building.MapSpaceShift
 import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
+import SFT.Building.MovingPoints
+import SFT.Building.MultiFamily
 import SFT.Building.MultiGlue
+import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
+import SFT.Building.MultiUniversal
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
