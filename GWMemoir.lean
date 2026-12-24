@@ -2902,6 +2902,14 @@ import GWMemoir.General.CompactnessConvergence
 import GWMemoir.General.BubbleTreeCompactness
 import GWMemoir.General.BubbleTreeEnergy
 import GWMemoir.General.BubbleTreeEnergyBound
+import GWMemoir.General.CoreParametrixAbstract
+import GWMemoir.General.CoreParametrixDerivative
+import GWMemoir.General.CoreParametrixCoefficients
+import GWMemoir.General.CoreParametrixSuperposition
+import GWMemoir.General.CoreParametrixStructure
+import GWMemoir.General.CoreParametrixOperator
+import GWMemoir.General.CoreParametrixSmall
+import GWMemoir.General.CoreParametrix
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
