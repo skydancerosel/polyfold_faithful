@@ -2,8 +2,8 @@
 
 Usage: python3 GWMemoir/comparison/build.py [outdir]
 
-The Lean statements are cut out of the sources by excerpts.py; binders.json, written by binders.py, tells which
-variables each of them uses.
+The Lean statements are cut out of the sources by Exposition/excerpts.py. For the declarations whose variables cannot be
+read off the text, binders.json, written by Exposition/binders.py, has the names Lean recorded.
 
 Reads the rows in GWMemoir/comparison/ch*.json and values.json, checks that every declaration named there
 exists in the Lean sources, and writes gw-beside-lean.html and Comparison.md (default: into this folder).
@@ -152,20 +152,6 @@ def with_lean(render_item, binders):
     return render
 
 
-STYLE = """.leansrc{margin:12px 0 0;min-width:0}
-.leansrc>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--lean-label);padding:4px 0}
-.lx{margin:8px 0 0;border:1px solid var(--lean-rule);border-radius:4px;background:var(--lean-bg);min-width:0}
-.lcap{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;margin:0;padding:7px 13px;
-  border-bottom:1px solid var(--lean-rule);font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
-.lcap b{color:var(--ink);font-weight:600;overflow-wrap:anywhere} .lcap a{overflow-wrap:anywhere}
-.lx pre{margin:0;padding:11px 13px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  font-size:12.5px;line-height:1.55;color:var(--code-ink);tab-size:2}
-.lx.fold pre{max-height:22em;overflow-y:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
-.lx .ctx{color:var(--muted)} .lx .lk{color:var(--accent);font-weight:600} .lx .ctx .lk{font-weight:400}
-.lx .ls{color:var(--v-stronger)} .lx .lc{color:var(--muted);font-style:italic}
-button.more,button.alllean{font:inherit;font-size:12px;cursor:pointer;color:var(--accent);background:none;border:0;padding:6px 13px 9px}
-button.alllean{border:1px solid var(--rule);border-radius:4px;padding:4px 10px}
-"""
 SCRIPT = """<script>
 document.addEventListener('click',function(e){
   var m=e.target.closest('button.more');
@@ -192,7 +178,7 @@ def main(outdir):
     binders = HERE / 'binders.json'
     B.render_item = with_lean(B.render_item, json.loads(binders.read_text()) if binders.exists() else {})
     page = B.render(items)
-    page = page.replace('</style>', STYLE + '</style>', 1) + SCRIPT
+    page = page.replace('</style>', excerpts.STYLE + '</style>', 1) + SCRIPT
     page = page.replace('<span class="shown" id="shown"',
                         '<button class="alllean" type="button" aria-pressed="false">Hide the Lean</button><span class="shown" id="shown"', 1)
     page = re.sub(r'The grey buttons are the declarations: click one to see\s+its exact statement in the source, with its file and line\.',

@@ -2414,7 +2414,7 @@
     "decls": [
      "Chapter19/CoveringContent · GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_content",
      "Chapter19/CoveringContent · GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_functor",
-     "Chapter19/CoveringContent · GroupoidalCategory.CoveringBasicConstruction.absBasic_theorem_19_7_29_content",
+     "Chapter19/CoveringContent · GroupoidalCategory.absBasic_theorem_19_7_29_content",
      "Chapter19/CoveringPolyfold · GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_hyp",
      "Chapter19/CoveringPolyfold · GroupoidalCategory.CoveringBasicConstruction.fibredMorP",
      "Chapter19/CoveringPolyfold · GroupoidalCategory.CoveringBasicConstruction.gammaHat",
@@ -2623,7 +2623,7 @@
     "decls": [
      "Chapter19/CoveringContent · GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_five_hyp",
      "Chapter19/CoveringContent · GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopPull",
-     "Chapter19/CoveringContent · GroupoidalCategory.PullbackUniformizerConstruction.absFt_theorem_19_8_6_five",
+     "Chapter19/CoveringContent · GroupoidalCategory.absFt_theorem_19_8_6_five",
      "Chapter19/CoveringPullbackTheorem · GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_one_four",
      "Chapter19/CoveringPullbackTheorem · GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_hyp",
      "Chapter19/CoveringPullbackTheorem · GroupoidalCategory.PullbackUniformizerConstruction.bundleG",
@@ -3284,7 +3284,7 @@
    "decls": [
     "Chapter19/CoveringContent · GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_five_hyp",
     "Chapter19/CoveringContent · GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopPull",
-    "Chapter19/CoveringContent · GroupoidalCategory.PullbackUniformizerConstruction.absFt_theorem_19_8_6_five",
+    "Chapter19/CoveringContent · GroupoidalCategory.absFt_theorem_19_8_6_five",
     "Chapter19/CoveringPullbackTheorem · GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_hyp",
     "Chapter19/CoveringSquareTopology · GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopEB",
     "Chapter19/CoveringSquare · GroupoidalCategory.BundleCoveringSquare.ofPull",

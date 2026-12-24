@@ -80,7 +80,7 @@ the scripts in `Exposition/`, run from the project folder:
 ```bash
 python3 Exposition/check_names.py Exposition/Verification.md Exposition/Comparison.md   # every cited name exists
 python3 Exposition/check_trace.py Exposition/ProofByProof.md                           # every trace tag resolves
-python3 Exposition/build_comparison.py      # Comparison.json, Comparison.md, polyfold-beside-lean.html
+python3 Exposition/build_comparison.py      # Comparison.json, Comparison.md, polyfold-beside-lean.html, lean-statements/
 python3 Exposition/build_verification.py    # Verification.md, Verification.pdf
 python3 Exposition/build_signoff.py         # polyfold-signoff.html
 ```
@@ -95,7 +95,7 @@ Where `lake` cannot run `git`, put a working `git` first on `PATH` before any `l
 | `Exposition/ReviewerChecklist.md` | **Start here.** The statements and definitions a person has to check (Lean checks the rest), in tiers. |
 | `Exposition/Path-16.6.6.md` | Checking one theorem: what a reader checks to trust Theorem 16.6.6, the statement first and then the definitions it uses, leaves first. |
 | `Exposition/ConstructionCheatsheet.md` | The authors' guide to the constructions (Appendix A, "Construction Cheatsheet", pp. 959–972) in four layers: basic construction, strong bundle, finite-to-one covering, covering square. For each layer: the data, the checks, what you get, and the Lean statement (`theorem_A_1_2`, `theorem_A_1_4`, `theorem_A_2_1`, `theorem_A_3_1`, `summary_A_4_3` in `Polyfold/Chapter19/ConstructionCheatsheet*.lean`). |
-| `Exposition/polyfold-beside-lean.html`, `Exposition/Comparison.md` | The comparison: every statement of the book beside its formal version, with the verdict (same, hypotheses explicit, stronger, narrower, restated, …) and every difference. |
+| `Exposition/polyfold-beside-lean.html`, `Exposition/Comparison.md` | The comparison: every statement of the book beside its formal version, with the Lean statements in full, with the verdict (same, hypotheses explicit, stronger, narrower, restated, …) and every difference. |
 | `Exposition/Verification.pdf` | The verified edition: the same items as a document, each ending in the sentence to confirm. |
 | `Exposition/ProofByProof.pdf` | Every formal proof retold as mathematics, each step tagged with the Lean declaration that checks it. |
 | `Exposition/Findings.md` | Points the text leaves implicit, hypotheses we made explicit, the readings chosen (branching points) and the examples behind them, with what was done about each. |

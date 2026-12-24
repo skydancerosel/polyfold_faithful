@@ -4,8 +4,9 @@ Usage: python3 Exposition/build_comparison.py [outdir]
 
 Assembles Exposition/Comparison.json from the per-part files Exposition/cmp/*.json (in file-name
 order; a new part is picked up by its file name alone), checks every declaration tag against the Lean
-sources, and writes Comparison.md and the web page polyfold-beside-lean.html (default: into
-Exposition/). Source paths are printed relative to the project folder (`Polyfold/Chapter1/….lean`).
+sources, and writes Comparison.md, the web page polyfold-beside-lean.html and the Lean statements it shows,
+lean-statements/ch*.js (default: into Exposition/). The statements are cut out of the sources by excerpts.py;
+binders.json, written by binders.py, has the variables of those where the text does not tell them. Source paths are printed relative to the project folder (`Polyfold/Chapter1/….lean`).
 
 Data format (one row per result; see cmp/ch01.json):
   {"id": "V1.5", "title": …, "verdict": one of VERDICTS,
@@ -25,6 +26,7 @@ import re, sys, json, html, pathlib, collections
 EXDIR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(EXDIR))
 import check_trace as T
+import excerpts
 
 # ---- project configuration -------------------------------------------------------------------
 PROJECT = 'Polyfold'                       # the Lean library root and module prefix
@@ -39,11 +41,14 @@ DEK = ('Every result of the book beside the statement the machine actually check
        '(2021), followed in parentheses by those of the 2014 preprint (arXiv 1407.3185) for Part I and of the '
        'book’s arXiv version (1707.08941, “2017”) for Parts II–IV, from Chapter 7 on, which have no preprint; the '
        'correspondence is in Exposition/BookConcordance.md. The right column is the '
-       'formal statement, with the hypotheses the text leaves to the reader written out. Click a declaration '
-       'to see the Lean it names.')
+       'formal statement, with the hypotheses the text leaves to the reader written out. Below them stands the '
+       'Lean itself.')
 OUT_HTML = 'polyfold-beside-lean.html'
 OUT_PREVIEW = 'preview-cmp.html'
 OUT_MD = 'Comparison.md'
+OUT_LEAN = 'lean-statements'                # the Lean statements, one script per chapter, loaded by the page
+SOURCE = 'https://github.com/skydancerosel/polyfold_faithful/blob/main/'
+SHOWN, FOLD = 3, 24                        # excerpts open at first in a row; lines before an excerpt is folded
 FOOT = ('Left column: H. Hofer, K. Wysocki, E. Zehnder, <em>Polyfold and Fredholm Theory</em>, Part I '
         '(Springer 2021), paraphrased, with its numbers and pages, followed in parentheses by those of the 2014 '
         'preprint arXiv 1407.3185 (Part I) or of the book’s arXiv version 1707.08941 (Parts II–IV, Chapters 7–19, '
@@ -320,8 +325,9 @@ def render(items):
 <div class="howto"><b>How to read a row.</b> The left panel states the result as the book states it,
 with the page. The right panel states what Lean proves, and every hypothesis in it is one the formal
 proof really uses. Where the two differ, the strip underneath says how, and the label on the right of
-the title says what kind of difference it is. The grey buttons are the declarations: click one to see
-its exact statement in the source, with its file and line.</div>
+the title says what kind of difference it is. Underneath stand the Lean statements, cut out of the
+source: definitions in full, theorems up to their proof, with the variables they use in grey. Where a row
+names many declarations, the first are open and a click opens the others. The link leads to the file.</div>
 </header>"""
 
     ctrl = ['<div class="controls" role="search">',
@@ -331,7 +337,7 @@ its exact statement in the source, with its file and line.</div>
     for k, n, tip in VERDICTS:
         ctrl.append(f'<button class="vb" type="button" data-v="{k}" aria-pressed="true" title="{html.escape(tip)}">'
                     f'<span class="sw" style="background:var(--v-{k})"></span>{html.escape(n)}</button>')
-    ctrl.append('</div><span class="shown" id="shown" aria-live="polite"></span></div>')
+    ctrl.append('</div><button class="alllean" type="button" aria-pressed="false">Hide the Lean</button><span class="shown" id="shown" aria-live="polite"></span></div>')
 
     nav = ['<nav class="chap" aria-label="Chapters">']
     body = []
@@ -372,12 +378,6 @@ its exact statement in the source, with its file and line.</div>
     });
   });
   q.addEventListener('input',apply);
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('button.decl'); if(!b) return;
-    var open=b.getAttribute('aria-expanded')==='true';
-    b.setAttribute('aria-expanded',open?'false':'true');
-    document.getElementById(b.getAttribute('aria-controls')).hidden=open;
-  });
   var typed=new Set();
   function typeset(sec){
     if(!sec||typed.has(sec.id)) return; typed.add(sec.id);
@@ -394,16 +394,118 @@ its exact statement in the source, with its file and line.</div>
     } else { chaps.forEach(typeset); }
   }catch(e){ chaps.forEach(typeset); }
   apply();
-  if(location.hash){ var el=document.querySelector(location.hash);
+  if(location.hash){ var el=document.getElementById(location.hash.slice(1));
     if(el){ typeset(el.closest('section.chapter')); el.scrollIntoView(); } }
 })();
 </script>"""
 
+    head = head.replace('</style>', excerpts.STYLE + '</style>', 1)
+    script += LEAN_SCRIPT.replace('FOLDLINES', str(FOLD)).replace('LEANDIR', OUT_LEAN)
     page = (head + '<div class="wrap"><main>' + mast + ''.join(ctrl) + ''.join(nav) + ''.join(body)
             + '<p class="empty" id="none" hidden>Nothing matches. Clear the search, or switch a label back on.</p>'
             + f'<p class="foot">{FOOT}</p>'
             + '</main></div>' + script)
     return page
+
+
+def attach_lean(items):
+    """Cut the Lean statement of every declaration out of its file; return the list of failures."""
+    f = EXDIR / 'binders.json'
+    binders = json.loads(f.read_text()) if f.exists() else {}
+    cache, bad = {}, []
+    for it in items:
+        for d in it['_decls']:
+            if d['full'] not in cache:
+                try:
+                    context, text, _ = excerpts.excerpt(T.source_file(d['path']), d['line'], binders.get(d['full']))
+                    cache[d['full']] = (context.strip(), text)
+                except LookupError as err:
+                    bad.append(f'{it["id"]}: {err}')
+                    cache[d['full']] = ('', d['header'])
+            d['context'], d['text'] = cache[d['full']]
+    return bad
+
+
+def lean_panel(it):
+    """The Lean statements of a row: their names and files; the page fills in the text from lean-statements/."""
+    if not it['_decls']:
+        return ''
+    out, height, n = [], 0, len(it['_decls'])
+    for k, d in enumerate(it['_decls']):
+        lines = (d['context'] + '\n\n' + d['text']).strip().count('\n') + 1
+        name = html.escape(d['full'].removeprefix(PROJECT + '.'))
+        px = round(min(lines, FOLD) * 19.4) + 24
+        out.append(f'<details class="lx"{" open" if k < SHOWN else ""}><summary class="lcap"><b>{name}</b>'
+                   f'<a href="{SOURCE}{lean_file(d["path"])}#L{d["line"]}">{html.escape(lean_file(d["path"]))}, line {d["line"]}</a></summary>'
+                   f'<pre data-n="{html.escape(d["full"])}" style="min-height:{px}px"></pre></details>')
+    return (f'<details class="leansrc" open data-c="{item_id(it["id"])}"><summary>The Lean statement{"s" if n > 1 else ""}'
+            f'{f" ({n})" if n > 1 else ""}</summary>{"".join(out)}</details>')
+
+
+def write_statements(items, outdir):
+    """One script per chapter with the Lean text of its declarations."""
+    outdir.mkdir(exist_ok=True)
+    total = 0
+    for prefix, _, _ in CHAPTERS:
+        contexts, decls = {}, {}
+        for it in items:
+            if chapter_of(it['id']) == prefix:
+                for d in it['_decls']:
+                    decls[d['full']] = [contexts.setdefault(d['context'], len(contexts)), d['text']]
+        if decls:
+            data = json.dumps({'c': list(contexts), 'd': decls}, ensure_ascii=False, separators=(',', ':')).replace('],"', '],\n"')
+            total += (outdir / f'ch{prefix}.js').write_text(f'leanStatements("ch-{prefix}",{data});\n')
+    print('statements', total, 'chars ->', outdir)
+
+
+LEAN_SCRIPT = r"""<script>
+(function(){
+  var store={}, wait={};
+  var words=new Set(('theorem lemma def abbrev structure class inductive instance noncomputable private protected variable '
+    +'where extends fun let have if then else match with by open in').split(' ')), sorts=new Set(['Prop','Type','Sort']);
+  var rx=/\/-[\s\S]*?-\/|--[^\n]*|[^\s()\[\]{}⟨⟩,:;]+/g;
+  function put(node,text){           // the text, with comments, keywords and sorts marked
+    var at=0, m; rx.lastIndex=0;
+    while((m=rx.exec(text))){
+      var t=m[0], k=/^(\/-|--)/.test(t)?'lc':words.has(t)?'lk':sorts.has(t)?'ls':''; if(!k) continue;
+      node.append(text.slice(at,m.index)); var s=document.createElement('span'); s.className=k; s.textContent=t; node.append(s);
+      at=m.index+t.length;
+    }
+    node.append(text.slice(at));
+  }
+  function show(pre,data){
+    if(pre.dataset.done||!data) return; var d=data.d[pre.dataset.n]; if(!d) return;
+    pre.dataset.done='1'; pre.style.minHeight='';
+    var ctx=data.c[d[0]], lines=((ctx?ctx+'\n\n':'')+d[1]).split('\n').length;
+    if(ctx){ var c=document.createElement('span'); c.className='ctx'; put(c,ctx); pre.append(c,'\n\n'); }
+    put(pre,d[1]);
+    if(lines>FOLDLINES){ var box=pre.parentNode; box.classList.add('fold');
+      var b=document.createElement('button'); b.className='more'; b.type='button'; b.textContent='Show all '+lines+' lines'; box.append(b); }
+  }
+  function fill(panel){
+    var ch=panel.closest('section.chapter').id;
+    function go(){ panel.querySelectorAll('details.lx[open]>pre').forEach(function(p){ show(p,store[ch]); }); }
+    if(store[ch]) return go();
+    if(wait[ch]) return wait[ch].push(go);
+    wait[ch]=[go]; var s=document.createElement('script'); s.charset='utf-8'; s.src='LEANDIR/'+ch.replace('ch-','ch')+'.js';
+    s.onerror=function(){ document.querySelectorAll('#'+ch+' details.lx>pre').forEach(function(p){
+      p.style.minHeight=''; p.textContent='The text of this statement is in the file named above.'; }); };
+    document.head.append(s);
+  }
+  window.leanStatements=function(ch,data){ store[ch]=data; (wait[ch]||[]).forEach(function(f){f();}); wait[ch]=[]; };
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); fill(e.target); } }); },
+    {rootMargin:'1200px 0px 1200px 0px'});
+  document.querySelectorAll('details.leansrc').forEach(function(p){ io.observe(p); });
+  document.addEventListener('toggle',function(e){ if(e.target.matches&&e.target.matches('details.lx')&&e.target.open) fill(e.target.closest('details.leansrc')); },true);
+  document.addEventListener('click',function(e){
+    var m=e.target.closest('button.more'); if(m){ m.parentNode.classList.remove('fold'); m.remove(); return; }
+    var a=e.target.closest('button.alllean'); if(!a) return;
+    var hide=a.getAttribute('aria-pressed')!=='true';
+    a.setAttribute('aria-pressed',hide?'true':'false'); a.textContent=hide?'Show the Lean':'Hide the Lean';
+    document.querySelectorAll('details.leansrc').forEach(function(d){ d.open=!hide; });
+  });
+})();
+</script>"""
 
 
 def render_item(it):
@@ -417,17 +519,7 @@ def render_item(it):
                                  f'p.&nbsp;{page}' if page and not label_has_page else ''] if x)
     chips = ''.join(f'<span class="chip">{md(c)[3:-4] if md(c).startswith("<p>") else html.escape(c)}</span>'
                     for c in it.get('chips', []))
-    decl_html, code_html = [], []
-    for k, d in enumerate(it['_decls']):
-        panel = f'{item_id(vid)}-d{k}'
-        decl_html.append(
-            f'<button class="decl" type="button" aria-expanded="false" aria-controls="{panel}">'
-            f'<span class="f">{html.escape(d["path"])}&nbsp;·&nbsp;</span>'
-            f'{html.escape(d["full"].removeprefix(PROJECT + "."))}</button>')
-        code_html.append(
-            f'<div class="code" id="{panel}" hidden><p class="where">{html.escape(lean_file(d["path"]))}, '
-            f'line {d["line"]} &nbsp;·&nbsp; {html.escape(d["full"])}</p>'
-            f'<pre>{html.escape(d["header"])}</pre></div>')
+    panel = lean_panel(it)
     diff = it.get('diff') or []
     diff_html = ('<div class="diff"><p class="dlabel">What differs</p><ul>'
                  + ''.join('<li>' + (md(d)[3:-4] if md(d).startswith('<p>') else md(d)) + '</li>' for d in diff)
@@ -445,8 +537,8 @@ def render_item(it):
 <div class="cols">
 <div class="col book"><p class="clabel">{BOOK_SHORT} <span class="src">{src}</span></p>{md(book['statement'])}{note}</div>
 <div class="col lean"><p class="clabel">{'In the formalization' if v in ('gap', 'closed', 'nothing') else 'Proved in Lean'}</p>{md(lean['statement'])}
-{f'<div class="decls">{"".join(decl_html)}</div>' if decl_html else ''}{''.join(code_html)}</div>
-</div>{diff_html}</article>"""
+</div>
+</div>{diff_html}{panel}</article>"""
 
 
 def markdown_source(items):
@@ -488,16 +580,17 @@ def main(outdir):
     print(f'{len(items)} items')
     bad = validate(items)
     bad += resolve_decls(items)
+    bad += attach_lean(items)
     for b in bad:
         print('  PROBLEM', b)
     counts = collections.Counter(it['verdict'] for it in items)
     print('verdicts:', dict(counts))
-    page = render(items)
+    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+            '</head><body>' + render(items) + '</body></html>')
     (outdir / OUT_HTML).write_text(page)
-    (outdir / OUT_PREVIEW).write_text(
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-        '</head><body>' + page + '</body></html>')
+    (outdir / OUT_PREVIEW).write_text(page)
+    write_statements(items, outdir / OUT_LEAN)
     print('html', (outdir / OUT_HTML).stat().st_size, 'bytes')
     text = markdown_source(items)
     (outdir / OUT_MD).write_text(text)

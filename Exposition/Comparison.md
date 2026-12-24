@@ -1,6 +1,6 @@
 # Polyfold Theory beside Lean
 
-*Every result of the book beside the statement the machine actually checked. The left column is Hofer, Wysocki and Zehnder, in their own terms, with the numbering and pages of the Springer edition (2021), followed in parentheses by those of the 2014 preprint (arXiv 1407.3185) for Part I and of the book’s arXiv version (1707.08941, “2017”) for Parts II–IV, from Chapter 7 on, which have no preprint; the correspondence is in Exposition/BookConcordance.md. The right column is the formal statement, with the hypotheses the text leaves to the reader written out. Click a declaration to see the Lean it names.*
+*Every result of the book beside the statement the machine actually checked. The left column is Hofer, Wysocki and Zehnder, in their own terms, with the numbering and pages of the Springer edition (2021), followed in parentheses by those of the 2014 preprint (arXiv 1407.3185) for Part I and of the book’s arXiv version (1707.08941, “2017”) for Parts II–IV, from Chapter 7 on, which have no preprint; the correspondence is in Exposition/BookConcordance.md. The right column is the formal statement, with the hypotheses the text leaves to the reader written out. Below them stands the Lean itself.*
 
 Left: the statement as the book states it. Right: the statement proved in Lean, with the hypotheses written out. Each declaration is given with its file and line.
 
@@ -32147,6 +32147,7 @@ In a covering model: `exists_atomicData`; `proposition_18_4_3 (c hbump hx hw he)
 
 - `Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_content` — Polyfold/Chapter19/CoveringContent.lean, line 103
 - `Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_functor` — Polyfold/Chapter19/CoveringContent.lean, line 87
+- `Polyfold.GroupoidalCategory.absBasic_theorem_19_7_29_content` — Polyfold/Chapter19/CoveringContent.lean, line 126
 - `Polyfold.GroupoidalCategory.CoveringBasicConstruction.theorem_19_7_29_hyp` — Polyfold/Chapter19/CoveringPolyfold.lean, line 753
 - `Polyfold.GroupoidalCategory.CoveringBasicConstruction.fibredMorP` — Polyfold/Chapter19/CoveringPolyfold.lean, line 731
 - `Polyfold.GroupoidalCategory.CoveringBasicConstruction.gammaHat` — Polyfold/Chapter19/CoveringPolyfold.lean, line 735
@@ -32275,6 +32276,7 @@ In a covering model: `exists_atomicData`; `proposition_18_4_3 (c hbump hx hw he)
 
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_five_hyp` — Polyfold/Chapter19/CoveringContent.lean, line 233
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopPull` — Polyfold/Chapter19/CoveringContent.lean, line 223
+- `Polyfold.GroupoidalCategory.absFt_theorem_19_8_6_five` — Polyfold/Chapter19/CoveringContent.lean, line 257
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_one_four` — Polyfold/Chapter19/CoveringPullbackTheorem.lean, line 552
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_hyp` — Polyfold/Chapter19/CoveringPullbackTheorem.lean, line 598
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.bundleG` — Polyfold/Chapter19/CoveringPullbackTheorem.lean, line 338
@@ -37224,6 +37226,7 @@ Theorem 15.3.9 (V15.32, V15.45; `Chapter15/RelativeLocalFamilies`, `BoundaryExte
 
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_five_hyp` — Polyfold/Chapter19/CoveringContent.lean, line 233
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopPull` — Polyfold/Chapter19/CoveringContent.lean, line 223
+- `Polyfold.GroupoidalCategory.absFt_theorem_19_8_6_five` — Polyfold/Chapter19/CoveringContent.lean, line 257
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.theorem_19_8_6_hyp` — Polyfold/Chapter19/CoveringPullbackTheorem.lean, line 598
 - `Polyfold.GroupoidalCategory.PullbackUniformizerConstruction.metrizableSpace_natTopEB` — Polyfold/Chapter19/CoveringSquareTopology.lean, line 460
 - `Polyfold.GroupoidalCategory.BundleCoveringSquare.ofPull` — Polyfold/Chapter19/CoveringSquare.lean, line 176

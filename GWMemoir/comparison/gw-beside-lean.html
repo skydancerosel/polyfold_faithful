@@ -129,6 +129,7 @@ button.decl[aria-expanded="true"]{background:var(--hl);color:var(--ink)}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:-0.2em}
 mjx-container>svg{max-width:100%}
 mjx-container[display="true"]{margin:.4em 0 !important}
+.item code,.ihead h3,.col p,.diff li,.chip{overflow-wrap:anywhere} .ihead h3{min-width:0}
 code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.85em;background:var(--mono-bg);
   padding:.05em .3em;border-radius:3px}
 .empty{padding:26px 0;color:var(--muted);font-style:italic}
@@ -157,6 +158,25 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.85em;ba
 .lx .ctx{color:var(--muted)} .lx .lk{color:var(--accent);font-weight:600} .lx .ctx .lk{font-weight:400}
 .lx .ls{color:var(--v-stronger)} .lx .lc{color:var(--muted);font-style:italic}
 button.more,button.alllean{font:inherit;font-size:12px;cursor:pointer;color:var(--accent);background:none;border:0;padding:6px 13px 9px}
+details.lx>summary{cursor:pointer;list-style:none} details.lx>summary::-webkit-details-marker{display:none}
+details.lx:not([open])>summary{border-bottom:0} details.lx>summary b::before{content:"\25B8\00A0";color:var(--muted)}
+details.lx[open]>summary b::before{content:"\25BE\00A0"}
+button.alllean{border:1px solid var(--rule);border-radius:4px;padding:4px 10px}
+.leansrc{margin:12px 0 0;min-width:0}
+.leansrc>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--lean-label);padding:4px 0}
+.lx{margin:8px 0 0;border:1px solid var(--lean-rule);border-radius:4px;background:var(--lean-bg);min-width:0}
+.lcap{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;margin:0;padding:7px 13px;
+  border-bottom:1px solid var(--lean-rule);font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.lcap b{color:var(--ink);font-weight:600;overflow-wrap:anywhere} .lcap a{overflow-wrap:anywhere}
+.lx pre{margin:0;padding:11px 13px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font-size:12.5px;line-height:1.55;color:var(--code-ink);tab-size:2}
+.lx.fold pre{max-height:22em;overflow-y:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.lx .ctx{color:var(--muted)} .lx .lk{color:var(--accent);font-weight:600} .lx .ctx .lk{font-weight:400}
+.lx .ls{color:var(--v-stronger)} .lx .lc{color:var(--muted);font-style:italic}
+button.more,button.alllean{font:inherit;font-size:12px;cursor:pointer;color:var(--accent);background:none;border:0;padding:6px 13px 9px}
+details.lx>summary{cursor:pointer;list-style:none} details.lx>summary::-webkit-details-marker{display:none}
+details.lx:not([open])>summary{border-bottom:0} details.lx>summary b::before{content:"\25B8\00A0";color:var(--muted)}
+details.lx[open]>summary b::before{content:"\25BE\00A0"}
 button.alllean{border:1px solid var(--rule);border-radius:4px;padding:4px 10px}
 math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}.col p,.diff ul{overflow-x:auto;overflow-y:hidden}
 </style>
@@ -170,8 +190,10 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}.col p,
 <div class="howto"><b>How to read a row.</b> The left panel states the result of the memoir in our words,
 with the page. The right panel states what Lean proves, and every hypothesis in it is one the formal
 proof really uses. Where the two differ, the strip underneath says how, and the label on the right of
-the title says what kind of difference it is. Underneath stand the Lean statements, cut out of the source: definitions in full, theorems up to their proof, with the variables they use in grey. The link opens the file at that line.</div>
-</header><div class="controls" role="search"><input type="search" id="q" placeholder="Search, e.g. compact, orientation, gluing" aria-label="Search the statements"><div class="vset" role="group" aria-label="Filter by kind of difference"><button class="vb" type="button" data-v="same" aria-pressed="true" title="The formal statement is the memoir’s, hypothesis for hypothesis."><span class="sw" style="background:var(--v-same)"></span>as in the memoir</button><button class="vb" type="button" data-v="explicit" aria-pressed="true" title="Same mathematics; the formal statement names what the memoir leaves implicit."><span class="sw" style="background:var(--v-explicit)"></span>hypotheses explicit</button><button class="vb" type="button" data-v="stronger" aria-pressed="true" title="The formal statement proves more than the memoir’s."><span class="sw" style="background:var(--v-stronger)"></span>stronger</button><button class="vb" type="button" data-v="narrower" aria-pressed="true" title="The formal statement assumes more, or covers fewer cases."><span class="sw" style="background:var(--v-narrower)"></span>narrower</button><button class="vb" type="button" data-v="restated" aria-pressed="true" title="Same mathematics in a different formulation."><span class="sw" style="background:var(--v-restated)"></span>restated</button><button class="vb" type="button" data-v="extra" aria-pressed="true" title="A definition or a tool built for the formalization."><span class="sw" style="background:var(--v-extra)"></span>not in the memoir</button><button class="vb" type="button" data-v="gap" aria-pressed="true" title="The memoir states it; the formalization does not prove it."><span class="sw" style="background:var(--v-gap)"></span>not formalized</button></div><button class="alllean" type="button" aria-pressed="false">Hide the Lean</button><span class="shown" id="shown" aria-live="polite"></span></div><nav class="chap" aria-label="Chapters"><a href="#ch-V1">Chapter 1</a><a href="#ch-V2">Chapter 2</a><a href="#ch-V3">Chapter 3</a><a href="#ch-V4">Chapter 4</a><a href="#ch-V5">Chapter 5</a><a href="#ch-V6">Values of the invariant</a><a href="#ch-G">Not formalized</a></nav><section class="chapter" id="ch-V1" data-n="17"><h2>Chapter 1</h2><p class="csub">Stable maps, the space Z, and the main results, Theorems 1.6–1.12</p><article class="item" id="item-V1.1" data-v="restated" data-s="v1.1 definition 1.1: maps of class $(m,\delta)$ at a nodal point let m ge 2 , delta ge 0 , let u be a continuous map from a neighbourhood of x in s to q . take a chart of q centred at u(x) and positive holomorphic polar coordinates sigma(s,t) at x . the map is of class (m, delta) near x if the weak derivatives up to order m of u circ sigma , read in the chart and multiplied by e^{ delta s} , belong to l^2([s_0, infty) times s^1) for large s_0 . it is of class m near a point if it is of class h^m_{loc} there. the notions do not depend on the choices.  isclassnear k δ u x : for some holomorphic chart of s at x and some s_0 , the function u( sigma(s,t))-u(x) , read in the preferred chart of q at u(x) and multiplied by a cut-off function in s , has all its components in the weighted space h^{k, delta}( mathbb r times s^1) . ishlocnear k u x is the local condition, also with a cut-off function. mapclass_iff : for k ge 3 , delta ge 0 , a map is continuous with these two conditions at all nodal and at all other points if and only if the conditions hold for all charts ( mapclass ). weighted sobolev space of the cylinder the chart of q is centred by subtraction of u(x) , and the half-cylinder is replaced by the whole cylinder with a cut-off function. the independence of the choices is proved for k ge 3 , which is the range used for stable maps. ">
+the title says what kind of difference it is. Underneath stand the Lean statements, cut out of the
+source: definitions in full, theorems up to their proof, with the variables they use in grey. Where a row
+names many declarations, the first are open and a click opens the others. The link leads to the file.</div>
+</header><div class="controls" role="search"><input type="search" id="q" placeholder="Search, e.g. compact, orientation, gluing" aria-label="Search the statements"><div class="vset" role="group" aria-label="Filter by kind of difference"><button class="vb" type="button" data-v="same" aria-pressed="true" title="The formal statement is the memoir’s, hypothesis for hypothesis."><span class="sw" style="background:var(--v-same)"></span>as in the memoir</button><button class="vb" type="button" data-v="explicit" aria-pressed="true" title="Same mathematics; the formal statement names what the memoir leaves implicit."><span class="sw" style="background:var(--v-explicit)"></span>hypotheses explicit</button><button class="vb" type="button" data-v="stronger" aria-pressed="true" title="The formal statement proves more than the memoir’s."><span class="sw" style="background:var(--v-stronger)"></span>stronger</button><button class="vb" type="button" data-v="narrower" aria-pressed="true" title="The formal statement assumes more, or covers fewer cases."><span class="sw" style="background:var(--v-narrower)"></span>narrower</button><button class="vb" type="button" data-v="restated" aria-pressed="true" title="Same mathematics in a different formulation."><span class="sw" style="background:var(--v-restated)"></span>restated</button><button class="vb" type="button" data-v="extra" aria-pressed="true" title="A definition or a tool built for the formalization."><span class="sw" style="background:var(--v-extra)"></span>not in the memoir</button><button class="vb" type="button" data-v="gap" aria-pressed="true" title="The memoir states it; the formalization does not prove it."><span class="sw" style="background:var(--v-gap)"></span>not formalized</button></div><button class="alllean" type="button" aria-pressed="false">Hide the Lean</button><button class="alllean" type="button" aria-pressed="false">Hide the Lean</button><span class="shown" id="shown" aria-live="polite"></span></div><nav class="chap" aria-label="Chapters"><a href="#ch-V1">Chapter 1</a><a href="#ch-V2">Chapter 2</a><a href="#ch-V3">Chapter 3</a><a href="#ch-V4">Chapter 4</a><a href="#ch-V5">Chapter 5</a><a href="#ch-V6">Values of the invariant</a><a href="#ch-G">Not formalized</a></nav><section class="chapter" id="ch-V1" data-n="17"><h2>Chapter 1</h2><p class="csub">Stable maps, the space Z, and the main results, Theorems 1.6–1.12</p><article class="item" id="item-V1.1" data-v="restated" data-s="v1.1 definition 1.1: maps of class $(m,\delta)$ at a nodal point let m ge 2 , delta ge 0 , let u be a continuous map from a neighbourhood of x in s to q . take a chart of q centred at u(x) and positive holomorphic polar coordinates sigma(s,t) at x . the map is of class (m, delta) near x if the weak derivatives up to order m of u circ sigma , read in the chart and multiplied by e^{ delta s} , belong to l^2([s_0, infty) times s^1) for large s_0 . it is of class m near a point if it is of class h^m_{loc} there. the notions do not depend on the choices.  isclassnear k δ u x : for some holomorphic chart of s at x and some s_0 , the function u( sigma(s,t))-u(x) , read in the preferred chart of q at u(x) and multiplied by a cut-off function in s , has all its components in the weighted space h^{k, delta}( mathbb r times s^1) . ishlocnear k u x is the local condition, also with a cut-off function. mapclass_iff : for k ge 3 , delta ge 0 , a map is continuous with these two conditions at all nodal and at all other points if and only if the conditions hold for all charts ( mapclass ). weighted sobolev space of the cylinder the chart of q is centred by subtraction of u(x) , and the half-cylinder is replaced by the whole cylinder with a cut-off function. the independence of the choices is proved for k ge 3 , which is the range used for stable maps. ">
 <div class="ihead"><a class="vid" href="#item-V1.1">V1.1</a><h3>Definition 1.1: maps of class <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>m</mi><mo separator="true">,</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(m,\delta)</annotation></semantics></math></span> at a nodal point</h3>
 <span class="verdict">restated</span></div>
 <div class="chips"><span class="chip">weighted Sobolev space of the cylinder</span></div>
@@ -5588,12 +5610,6 @@ local notation "OR" =&gt; g2fOr L hsq hskew hδ0 hδ X k' δ'
     });
   });
   q.addEventListener('input',apply);
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('button.decl'); if(!b) return;
-    var open=b.getAttribute('aria-expanded')==='true';
-    b.setAttribute('aria-expanded',open?'false':'true');
-    document.getElementById(b.getAttribute('aria-controls')).hidden=open;
-  });
   var typed=new Set();
   function typeset(sec){
     if(!sec||typed.has(sec.id)) return; typed.add(sec.id);
@@ -5612,6 +5628,53 @@ local notation "OR" =&gt; g2fOr L hsq hskew hδ0 hδ X k' δ'
   apply();
   if(location.hash){ var el=document.getElementById(location.hash.slice(1));
     if(el){ typeset(el.closest('section.chapter')); el.scrollIntoView(); } }
+})();
+</script><script>
+(function(){
+  var store={}, wait={};
+  var words=new Set(('theorem lemma def abbrev structure class inductive instance noncomputable private protected variable '
+    +'where extends fun let have if then else match with by open in').split(' ')), sorts=new Set(['Prop','Type','Sort']);
+  var rx=/\/-[\s\S]*?-\/|--[^\n]*|[^\s()\[\]{}⟨⟩,:;]+/g;
+  function put(node,text){           // the text, with comments, keywords and sorts marked
+    var at=0, m; rx.lastIndex=0;
+    while((m=rx.exec(text))){
+      var t=m[0], k=/^(\/-|--)/.test(t)?'lc':words.has(t)?'lk':sorts.has(t)?'ls':''; if(!k) continue;
+      node.append(text.slice(at,m.index)); var s=document.createElement('span'); s.className=k; s.textContent=t; node.append(s);
+      at=m.index+t.length;
+    }
+    node.append(text.slice(at));
+  }
+  function show(pre,data){
+    if(pre.dataset.done||!data) return; var d=data.d[pre.dataset.n]; if(!d) return;
+    pre.dataset.done='1'; pre.style.minHeight='';
+    var ctx=data.c[d[0]], lines=((ctx?ctx+'\n\n':'')+d[1]).split('\n').length;
+    if(ctx){ var c=document.createElement('span'); c.className='ctx'; put(c,ctx); pre.append(c,'\n\n'); }
+    put(pre,d[1]);
+    if(lines>24){ var box=pre.parentNode; box.classList.add('fold');
+      var b=document.createElement('button'); b.className='more'; b.type='button'; b.textContent='Show all '+lines+' lines'; box.append(b); }
+  }
+  function fill(panel){
+    var ch=panel.closest('section.chapter').id;
+    function go(){ panel.querySelectorAll('details.lx[open]>pre').forEach(function(p){ show(p,store[ch]); }); }
+    if(store[ch]) return go();
+    if(wait[ch]) return wait[ch].push(go);
+    wait[ch]=[go]; var s=document.createElement('script'); s.charset='utf-8'; s.src='lean-statements/'+ch.replace('ch-','ch')+'.js';
+    s.onerror=function(){ document.querySelectorAll('#'+ch+' details.lx>pre').forEach(function(p){
+      p.style.minHeight=''; p.textContent='The text of this statement is in the file named above.'; }); };
+    document.head.append(s);
+  }
+  window.leanStatements=function(ch,data){ store[ch]=data; (wait[ch]||[]).forEach(function(f){f();}); wait[ch]=[]; };
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); fill(e.target); } }); },
+    {rootMargin:'1200px 0px 1200px 0px'});
+  document.querySelectorAll('details.leansrc').forEach(function(p){ io.observe(p); });
+  document.addEventListener('toggle',function(e){ if(e.target.matches&&e.target.matches('details.lx')&&e.target.open) fill(e.target.closest('details.leansrc')); },true);
+  document.addEventListener('click',function(e){
+    var m=e.target.closest('button.more'); if(m){ m.parentNode.classList.remove('fold'); m.remove(); return; }
+    var a=e.target.closest('button.alllean'); if(!a) return;
+    var hide=a.getAttribute('aria-pressed')!=='true';
+    a.setAttribute('aria-pressed',hide?'true':'false'); a.textContent=hide?'Show the Lean':'Hide the Lean';
+    document.querySelectorAll('details.leansrc').forEach(function(d){ d.open=!hide; });
+  });
 })();
 </script><script>
 document.addEventListener('click',function(e){
