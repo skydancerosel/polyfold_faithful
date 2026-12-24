@@ -2837,6 +2837,16 @@ import GWMemoir.General.FredholmCRSectionPoint
 import GWMemoir.General.FredholmCRSectionSmoothPoints
 import GWMemoir.General.EvaluationMaps
 import GWMemoir.General.FredholmCRSection
+import GWMemoir.General.OrientationContinuity
+import GWMemoir.General.OrientationFullCharts
+import GWMemoir.General.OrientationComplexChange
+import GWMemoir.General.OrientationThinLocus
+import GWMemoir.General.OrientationSection
+import GWMemoir.General.OrientationOperatorBall
+import GWMemoir.General.OrientationCRSection
+import GWMemoir.General.OrientationLinearized
+import GWMemoir.General.OrientationSlices
+import GWMemoir.General.OrientationTangent
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
