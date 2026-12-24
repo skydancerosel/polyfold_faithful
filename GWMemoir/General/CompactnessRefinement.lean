@@ -19,6 +19,8 @@ into `M_{u(z)}`.
 * `GluedPresentation.ConvTo`: the maps converge off the nodal points, and no energy is lost in the necks.
 * `ChangesPresentations`: every presentation is changed into a presentation in a given effective family.
 * `GluedPresentation.ConvTo.adjust`: convergence after an adjustment by diffeomorphisms.
+* **`exists_familyConvergence_of_lift`**: the same step for maps `u_n = π ∘ U_n`, where `U_n` is holomorphic for a structure on a
+  second manifold.
 * **`exists_familyConvergence`**, **`refinesInFamilies`**: geometric convergence implies convergence in the family of `D`.
 -/
 
@@ -147,6 +149,20 @@ lemma exists_iso_of_eq {X Y : NodalSurface m} {𝒟 : SmallDiskStructure X} {c c
 
 variable {δ : ℕ → ℝ}
 
+namespace FamilyConvergence
+
+variable {α : StableMap om m 3 (δ 0)} {D : GoodData α} {αs : ℕ → StableMap om m 3 (δ 0)} (C : FamilyConvergence J D αs)
+
+/-- The point of the domain of `α_n` given by a point of `S`. -/
+def pt (n : ℕ) (p : α.dom.S) : (αs n).dom.S := (C.iso n).φ (D.𝒟.proj (C.a n).toPlumbing p)
+
+/-- The presentation of the domains of the `α_n` in the family. -/
+def presentation : GluedPresentation α.dom fun n => (αs n).dom :=
+  let G := C.toGeometric
+  ⟨G.𝒟, G.c, G.k, G.agrees, G.iso, G.c_lim, G.k_lim⟩
+
+end FamilyConvergence
+
 namespace GoodData
 
 variable {α : StableMap om m 3 (δ 0)} (D : GoodData α)
@@ -162,7 +178,8 @@ theorem exists_familyConvergence_of_presentation {αs : ℕ → StableMap om m 3
     (P : GluedPresentation α.dom fun n => (αs n).dom) (h𝒟 : P.𝒟 = D.𝒟) {v : ℕ → D.family.𝔡.E}
     (hk : ∀ n, P.k n = D.family.𝔡.j (v n)) (hv : Tendsto v atTop (𝓝 0)) (h : P.ConvTo om J (fun n => (αs n).u) α.u)
     (hs : ∀ z ∈ D.stabSet, ∀ᶠ n in atTop, (αs n).u (P.toY n z) ∈ D.T.slice (α.u z)) :
-    ∃ N : ℕ, Nonempty (FamilyConvergence J D fun n => αs (n + N)) := by
+    ∃ (N : ℕ) (C : FamilyConvergence J D fun n => αs (n + N)), ∀ n, (C.a n).toPlumbing = P.c (n + N) ∧
+      ∀ p, C.pt n p = P.toY (n + N) p := by
   obtain ⟨𝒟, c, k, ag, iso, c_lim, k_lim⟩ := P
   obtain rfl : 𝒟 = D.𝒟 := h𝒟
   have hc : Tendsto c atTop (𝓝 0) := by
@@ -183,7 +200,8 @@ theorem exists_familyConvergence_of_presentation {αs : ℕ → StableMap om m 3
     Subtype.ext (funext fun e => (hN _ (Nat.le_add_left _ _)).1 e)
   choose Φ hΦ using fun n => exists_iso_of_eq (hk := ag (n + N)) (D.agreesOn_par (hmem n)) (hpar n) (hk (n + N)).symm (iso (n + N))
   have hΦ' : ∀ n p, (Φ n).φ (D.𝒟.proj (D.gluePar (hmem n)).toPlumbing p) = (iso (n + N)).φ (D.𝒟.proj (c (n + N)) p) := hΦ
-  refine ⟨N, ⟨⟨fun n => b (n + N), hmem, hbl.comp hsh, Φ, fun p hp => ?_, fun x => ?_, fun z hz => ?_⟩⟩⟩
+  refine ⟨N, ⟨fun n => b (n + N), hmem, hbl.comp hsh, Φ, fun p hp => ?_, fun x => ?_, fun z hz => ?_⟩,
+    fun n => ⟨hpar n, hΦ' n⟩⟩
   · simp only [hΦ']
     exact (h.conv p hp).comp_index hsh
   · simp only [hΦ', hpar]
@@ -193,19 +211,35 @@ theorem exists_familyConvergence_of_presentation {αs : ℕ → StableMap om m 3
 
 end GoodData
 
-/-- **Geometric convergence implies convergence in the family of `D`**, for a subsequence. -/
-theorem exists_familyConvergence [T2Space Q] (hch : ChangesPresentations om J m) {αs : ℕ → StableMap om m 3 (δ 0)}
-    {α : StableMap om m 3 (δ 0)} {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K) (G : GeometricConvergence J αs α)
-    (D : GoodData α) : ∃ φ : ℕ → ℕ, StrictMono φ ∧ Nonempty (FamilyConvergence J D fun n => αs (φ n)) := by
-  classical
-  have hshift : ∀ N : ℕ, StrictMono fun n : ℕ => n + N := fun N a b h => Nat.add_lt_add_right h N
-  -- the first presentation
-  set P : GluedPresentation α.dom fun n => (αs n).dom := ⟨G.𝒟, G.c, G.k, G.agrees, G.iso, G.c_lim, G.k_lim⟩ with hP
-  have hP0 : P.ConvTo om J (fun n => (αs n).u) α.u := ⟨G.conv, fun x => by
+/-- The presentation of the domains of a geometrically convergent sequence. -/
+def GeometricConvergence.presentation {αs : ℕ → StableMap om m 3 (δ 0)} {α : StableMap om m 3 (δ 0)}
+    (G : GeometricConvergence J αs α) : GluedPresentation α.dom fun n => (αs n).dom :=
+  ⟨G.𝒟, G.c, G.k, G.agrees, G.iso, G.c_lim, G.k_lim⟩
+
+lemma GeometricConvergence.convTo {αs : ℕ → StableMap om m 3 (δ 0)} {α : StableMap om m 3 (δ 0)}
+    (G : GeometricConvergence J αs α) : G.presentation.ConvTo om J (fun n => (αs n).u) α.u :=
+  ⟨G.conv, fun x => by
     have := G.neck x
     have h1 : ∀ n, parAt x.1 (G.c n) = (G.c n).at' x := fun n => parAt_of_eq x.1 _ rfl
     simp only [h1] at this
     exact this⟩
+
+/-- **Convergence in the family of `D` for the images of holomorphic maps.**  Let the domains of `α_n` be presented by glued
+surfaces of the domain of `α`, and let `u_n = π ∘ U_n`, where the maps `U_n` into `Q₁` are `J₁`-holomorphic and converge to `V`
+in the presentation, and `π : Q₁ → Q` preserves the convergence of holomorphic maps.  Then a subsequence of `α_n` converges in the family of `D`,
+and the maps `U_n` converge to `V` in the presentation given by the family. -/
+theorem exists_familyConvergence_of_lift [T2Space Q] {E₁ : Type} [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁]
+    [FiniteDimensional ℝ E₁] {Q₁ : Type} [TopologicalSpace Q₁] [ChartedSpace E₁ Q₁] [IsManifold 𝓘(ℝ, E₁) ∞ Q₁]
+    {om₁ : SymplecticForm E₁ Q₁} {J₁ : AlmostComplexStructure E₁ Q₁} (hch : ChangesPresentations om₁ J₁ m)
+    {αs : ℕ → StableMap om m 3 (δ 0)} {α : StableMap om m 3 (δ 0)} {U : ∀ n, (αs n).dom.S → Q₁} {V : α.dom.S → Q₁} {K : ℝ≥0∞}
+    (hU : IsHolSeq om₁ J₁ U K) (P : GluedPresentation α.dom fun n => (αs n).dom) (hP0 : P.ConvTo om₁ J₁ U V) {π : Q₁ → Q}
+    (hπ : ∀ {Y : ℕ → NodalSurface m} (P' : GluedPresentation α.dom Y) {W : ∀ n, (Y n).S → Q₁}, IsHolSeq om₁ J₁ W K →
+      P'.ConvTo om₁ J₁ W V → P'.ConvTo om J (fun n y => π (W n y)) α.u) (hu : ∀ n y, (αs n).u y = π (U n y)) (D : GoodData α) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ C : FamilyConvergence J D fun n => αs (φ n),
+      C.presentation.ConvTo om₁ J₁ (fun n => U (φ n)) V := by
+  classical
+  have hu' : ∀ n, (αs n).u = fun y => π (U n y) := fun n => funext (hu n)
+  have hshift : ∀ N : ℕ, StrictMono fun n : ℕ => n + N := fun N a b h => Nat.add_lt_add_right h N
   -- the family
   set Z : Set α.dom.S := (stabSurface α D.stabSet).Z with hZ
   have hadm := admissible_stabSurface D.stab.toIsPartialStabilization
@@ -224,11 +258,12 @@ theorem exists_familyConvergence [T2Space Q] (hch : ChangesPresentations om J m)
   obtain ⟨N₁, v₁, P₁, e₁, k₁, l₁, -, c₁⟩ := hch P D.𝒟 D.family.𝔡.j hZf hnod hmk hJ0 hJs hrep hag
   have hU₁ := hU.comp fun n => n + N₁
   have hP₁ := c₁ _ _ _ hU hP0
+  have hQ₁ : P₁.ConvTo om J (fun n => (αs (n + N₁)).u) α.u := by simp only [hu']; exact hπ P₁ hU₁ hP₁
   -- the points of `Σ`
   have hσ : ∀ z : α.dom.S, ∃ σ : ℕ → α.dom.S, z ∈ D.stabSet → Tendsto σ atTop (𝓝 z) ∧
       ∀ᶠ n in atTop, (αs (n + N₁)).u (P₁.toY n (σ n)) ∈ D.T.slice (α.u z) := fun z => by
     by_cases hz : z ∈ D.stabSet
-    · obtain ⟨σ, h1, h2⟩ := D.toGoodDiscs.exists_slicePoints D.centre.smooth hP₁.conv hz
+    · obtain ⟨σ, h1, h2⟩ := D.toGoodDiscs.exists_slicePoints D.centre.smooth hQ₁.conv hz
       exact ⟨σ, fun _ => ⟨h1, h2⟩⟩
     · exact ⟨fun _ => z, fun h => absurd h hz⟩
   choose σ hσ using hσ
@@ -247,10 +282,11 @@ theorem exists_familyConvergence [T2Space Q] (hch : ChangesPresentations om J m)
   have g1 : ∀ n, ∀ q ∈ P₁.𝒟.union, f n =ᶠ[𝓝 q] fun q => q := fun n q hq => f1 n q (Or.inl (by rwa [e₁] at hq))
   have g2 : ∀ n i, f n (α.dom.marked i) = α.dom.marked i := fun n i => (f1 n _ (Or.inr ⟨i, rfl⟩)).eq_of_nhds
   set P₂ := P₁.adjust f k' g1 g2 f4 f5 with hP₂
-  have hP₂c : P₂.ConvTo om J (fun n => (αs (n + N₁)).u) α.u := hP₁.adjust g1 g2 f4 f5 f3
+  have hP₂c : P₂.ConvTo om₁ J₁ (fun n => U (n + N₁)) V := hP₁.adjust g1 g2 f4 f5 f3
   -- the second change of the presentation
   obtain ⟨N₂, v₂, P₃, e₃, k₃, l₃, x₃, c₃⟩ := hch P₂ D.𝒟 D.family.𝔡.j hZf hnod hmk hJ0 hJs hrep hag
   have hP₃ := c₃ _ _ _ hU₁ hP₂c
+  have hQ₃ : P₃.ConvTo om J (fun n => (αs (n + N₂ + N₁)).u) α.u := by simp only [hu']; exact hπ P₃ (hU₁.comp fun n => n + N₂) hP₃
   have hs : ∀ z ∈ D.stabSet, ∀ᶠ n in atTop, (αs (n + N₂ + N₁)).u (P₃.toY n z) ∈ D.T.slice (α.u z) := fun z hz => by
     have hsh : Tendsto (fun n => n + N₂) atTop atTop := tendsto_add_atTop_nat N₂
     have hz2 : z ∉ P₂.𝒟.union := by
@@ -263,8 +299,27 @@ theorem exists_familyConvergence [T2Space Q] (hch : ChangesPresentations om J m)
     have h4 : P₂.toY (n + N₂) z = P₁.toY (n + N₂) (σ z (n + N₂)) :=
       (GluedPresentation.toY_adjust g1 g2 f4 f5 hdom).trans (by rw [h3])
     rw [h1, h4]; exact h2
-  obtain ⟨N₃, hF⟩ := D.exists_familyConvergence_of_presentation (J := J) (αs := fun n => αs (n + N₂ + N₁)) P₃ e₃ k₃ l₃ hP₃ hs
-  exact ⟨fun n => n + N₃ + N₂ + N₁, (hshift N₁).comp ((hshift N₂).comp (hshift N₃)), hF⟩
+  obtain ⟨N₃, C, hC⟩ := D.exists_familyConvergence_of_presentation (J := J) (αs := fun n => αs (n + N₂ + N₁)) P₃ e₃ k₃ l₃ hQ₃ hs
+  have hsh₃ : Tendsto (fun n => n + N₃) atTop atTop := tendsto_add_atTop_nat N₃
+  refine ⟨fun n => n + N₃ + N₂ + N₁, (hshift N₁).comp ((hshift N₂).comp (hshift N₃)), C, fun p hp => ?_, fun x => ?_⟩
+  · exact ((hP₃.conv p hp).comp_index hsh₃).congr (.of_forall fun q => congrArg (U _) ((hC q.1).2 q.2)) .rfl
+  · have h1 := (hP₃.neck x).comp hsh₃
+    have e1 : ∀ n z, C.presentation.toY n z = P₃.toY (n + N₃) z := fun n => (hC n).2
+    have e2 : ∀ n, (C.presentation.c n).at' x = (P₃.c (n + N₃)).at' x := fun n => by
+      change (C.a n).toPlumbing.at' x = _
+      rw [(hC n).1]
+    simp only [e1, e2]
+    have e3 : ∀ z, (C.presentation.𝒟.chart x).symm z = (P₃.𝒟.chart x).symm z := fun z => by rw [e₃]; rfl
+    simp only [e3]
+    exact h1
+
+/-- **Geometric convergence implies convergence in the family of `D`**, for a subsequence. -/
+theorem exists_familyConvergence [T2Space Q] (hch : ChangesPresentations om J m) {αs : ℕ → StableMap om m 3 (δ 0)}
+    {α : StableMap om m 3 (δ 0)} {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K) (G : GeometricConvergence J αs α)
+    (D : GoodData α) : ∃ φ : ℕ → ℕ, StrictMono φ ∧ Nonempty (FamilyConvergence J D fun n => αs (φ n)) := by
+  obtain ⟨φ, h1, C, -⟩ := exists_familyConvergence_of_lift (J := J) (V := α.u) (π := id) hch hU G.presentation G.convTo
+    (fun _ _ _ h => h) (fun _ _ => rfl) D
+  exact ⟨φ, h1, ⟨C⟩⟩
 
 /-- **Geometric convergence implies convergence in good families.**  The hypotheses are the change of the presentation and the
 memoir's Theorem 2.13. -/

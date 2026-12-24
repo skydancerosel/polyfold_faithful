@@ -1,4 +1,4 @@
-import GWMemoir.General.CompactnessNeckReadings
+import GWMemoir.General.CompactnessNeckEstimates
 import GWMemoir.General.CompactnessGluedInverse
 import GWMemoir.General.GoodFamilyLimits
 
@@ -150,6 +150,14 @@ theorem neckMaps {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K) (x
       (C.conv _ (hA.notMem_nodalPts (mem_unit_disc _ hz1) (hA.symm_ne hz1 h0)))
   smooth z hz := D.centre.smooth.contMDiffAt.comp z ((D.𝒟.hol x).smooth_symm z (D.𝒟.target x hz))
 
+/-- **The maps `u_n` satisfy the estimates on the necks.** -/
+def Estimates : Prop := ∀ x : nodalPts α.dom, NeckEstimates E (fun n => (C.a n).toPlumbing.at' x)
+  (fun n z => C.pull n ((D.𝒟.chart x).symm z)) (fun z => α.u ((D.𝒟.chart x).symm z))
+
+/-- `J`-holomorphic maps satisfy the estimates on the necks. -/
+theorem estimates [CompactSpace Q] [T2Space Q] (hJ : IsCompatible om J) {K : ℝ≥0∞}
+    (hU : IsHolSeq om J (fun n => (αs n).u) K) : C.Estimates := fun x => (C.neckMaps hU x).estimates hJ
+
 lemma chart_symm_zero (x : nodalPts α.dom) : (D.𝒟.chart x).symm 0 = x.1 := (attachDisk_nodal x).symm_zero
 
 lemma sliceValues_nodal (x : nodalPts α.dom) : α.u x.1 ∈ sliceValues α D.stabSet :=
@@ -210,12 +218,10 @@ lemma continuous_map (n : ℕ) : Continuous (C.map n) := (αs n).continuous.comp
 variable [CompactSpace Q] [T2Space Q]
 
 /-- **The first halves of the necks are mapped near `u(x)`.** -/
-theorem eventually_neck (hJ : IsCompatible om J) {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K)
-    (x : nodalPts α.dom) {V : Set Q} (hV : V ∈ 𝓝 (α.u x.1)) :
+theorem eventually_neck (he : C.Estimates) (x : nodalPts α.dom) {V : Set Q} (hV : V ∈ 𝓝 (α.u x.1)) :
     ∀ᶠ q : ℕ × α.dom.S in atTop ×ˢ 𝓝 x.1, C.Half q.1 q.2 → C.pull q.1 q.2 ∈ V := by
   obtain ⟨V', hV', hVc, hVV⟩ := exists_mem_nhds_isClosed_subset hV
-  have hN := C.neckMaps hU x
-  obtain ⟨S, hS, h1⟩ := hN.exists_values hJ (O := V') (by simpa only [chart_symm_zero] using hV')
+  obtain ⟨S, hS, h1⟩ := (he x).exists_values (O := V') (by simpa only [chart_symm_zero] using hV')
   have h2 : D.𝒟.disk x (Real.exp (-(2 * Real.pi) * S)) ∈ 𝓝 x.1 :=
     (SmallDiskStructure.isOpen_disk x _).mem_nhds (SmallDiskStructure.self_mem_disk x (Real.exp_pos _))
   refine Filter.mem_of_superset (prod_mem_prod h1 h2) ?_
@@ -338,15 +344,14 @@ theorem eventually_neck_glued (x : nodalPts α.dom) {V : Set Q} (hV : V ∈ 𝓝
 
 include hβ in
 /-- **The maps `u_n` are uniformly close to the glued maps `⊕_{a_n} u`.** -/
-theorem eventually_close (hJ : IsCompatible om J) {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K)
-    {N : Set (Q × Q)} (hN : ∀ q : Q, N ∈ 𝓝 (q, q)) : ∀ᶠ n in atTop, ∀ ζ : D.𝒟.Glued (C.a n).toPlumbing,
+theorem eventually_close (he : C.Estimates) {N : Set (Q × Q)} (hN : ∀ q : Q, N ∈ 𝓝 (q, q)) : ∀ᶠ n in atTop, ∀ ζ : D.𝒟.Glued (C.a n).toPlumbing,
       (D.𝒟.gluedMap (C.a n).toPlumbing β D.A.neckQ α.u ζ, C.map n ζ) ∈ N := by
   have key : ∀ p₀ : α.dom.S, ∀ᶠ q : ℕ × α.dom.S in atTop ×ˢ 𝓝 p₀, C.Half q.1 q.2 →
       (D.𝒟.gluedMap (C.a q.1).toPlumbing β D.A.neckQ α.u (D.𝒟.proj (C.a q.1).toPlumbing q.2), C.pull q.1 q.2) ∈ N := by
     intro p₀
     obtain ⟨V, hV, V', hV', hVV⟩ := mem_nhds_prod_iff.1 (hN (α.u p₀))
     by_cases hp : p₀ ∈ nodalPts α.dom
-    · filter_upwards [C.eventually_neck hJ hU ⟨p₀, hp⟩ hV', C.eventually_neck_glued hβ ⟨p₀, hp⟩ hV] with q h1 h2 h3
+    · filter_upwards [C.eventually_neck he ⟨p₀, hp⟩ hV', C.eventually_neck_glued hβ ⟨p₀, hp⟩ hV] with q h1 h2 h3
       exact hVV ⟨h2 h3, h1 h3⟩
     · have hd : p₀ ∈ D.𝒟.dom (0 : PlumbingPar α.dom) := fun x hx => absurd rfl hx
       have h0 : LongNecks (0 : PlumbingPar α.dom) := fun x hx => absurd rfl hx

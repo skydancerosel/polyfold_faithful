@@ -153,13 +153,13 @@ lemma addsIn_neckQ (x : nodalPts α.dom) : AddsIn D.L (D.A.neckQ x) := fun v h1 
   rw [D.neckQ_eq] at h1 h2 ⊢
   exact D.ex_eq _ (sliceValues_nodal x) v h1 h2
 
-variable [CompactSpace Q] [T2Space Q] (hJ : IsCompatible om J) {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K)
+variable [CompactSpace Q] [T2Space Q] (he : C.Estimates)
 
-include hJ hU in
+include he in
 /-- **Existence of the sections `η_n`** for all large `n`. -/
 theorem eventually_exists_inverseSection (hβ : IsCutoff β) : ∀ᶠ n in atTop, ∃ η, C.InverseSection β ρ n η := by
   have hN : ∀ q : Q, ρ.pair.target ∈ 𝓝 (q, q) := fun q => ρ.pair.open_target.mem_nhds (ρ.diag_mem q)
-  filter_upwards [C.eventually_close hβ hJ hU hN, C.eventually_smallFor] with n h1 h2
+  filter_upwards [C.eventually_close hβ he hN, C.eventually_smallFor] with n h1 h2
   have hw : MapClass (X := D.𝒟.glue (C.a n) (D.family.𝔡.j (C.b n).2) (D.agreesOn_par (C.mem n))) (E := E) 3 (δ 0) (C.map n) :=
     (StableMap.mapClass le_rfl D.centre.pos.le (αs n)).comp_iso (C.iso n)
   have hwn : ∀ x y, s(x, y) ∈ (D.𝒟.glue (C.a n) (D.family.𝔡.j (C.b n).2) (D.agreesOn_par (C.mem n))).nodes →
@@ -311,7 +311,7 @@ lemma tendsto_neckPt (x : nodalPts α.dom) (t : ℝ) : Tendsto (fun s : ℝ => D
   rw [chart_symm_zero] at h9
   exact h9.congr fun s => (neckPt_eq x _).symm
 
-include hJ hU in
+include he in
 /-- **The neck representatives and the asymptotic constants of `η_n` tend to zero.** -/
 theorem eventually_neck_lt (hβ : IsCutoff β) {η : ℕ → Section E α.dom} (hη : ∀ᶠ n in atTop, C.InverseSection β ρ n (η n))
     (x : nodalPts α.dom) (l : Fin (finrank ℝ E)) {d : ℝ} (hd : 0 ≤ d) (hd' : d < 2 * Real.pi) (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
@@ -323,7 +323,7 @@ theorem eventually_neck_lt (hβ : IsCutoff β) {η : ℕ → Section E α.dom} (
   have hν0 : 0 < ν := hd.trans_lt hν
   set ψ := D.A.neckQ x with hψ
   have hψm := D.A.neckQ_mem x
-  have hN := C.neckMaps hU x
+  have hN := he x
   have hF := mapsTo_source (D := D) x
   set gl : ℕ → Prop := fun n => (C.a n).toPlumbing.at' x ≠ 0 with hgl
   set R : ℕ → ℝ := fun n => HolAtlas.lenAt (C.a n).1 x with hR
@@ -336,7 +336,7 @@ theorem eventually_neck_lt (hβ : IsCutoff β) {η : ℕ → Section E α.dom} (
     · have := h h0; rwa [C.radLog_at h0] at this
     · simp only; rw [C.radLog_at h0]; exact h h0
   have hUr : ∀ y : nodalPts α.dom, NeckReading μ (D.A.neckU y) (0 : E) := fun y => by
-    have h1 := (C.neckMaps hU y).reading (D.A.neckQ_mem y) (mapsTo_source y) hμ'.le
+    have h1 := (he y).reading (D.A.neckQ_mem y) (mapsTo_source y) hμ'.le
     simp only [chart_symm_zero, neckQ_center] at h1
     have h2 : (fun p => D.A.neckQ y (α.u ((D.𝒟.chart y).symm (expPolar p)))) = D.A.neckU y := by
       funext p; rw [HolAtlas.neckU, neckPt_eq]
@@ -351,11 +351,11 @@ theorem eventually_neck_lt (hβ : IsCutoff β) {η : ℕ → Section E α.dom} (
   obtain ⟨hM0, hsm⟩ := neckSmall_unglue (gl := gl) (R := R) (ϑ := ϑ) (W := W) (M := M) hβ hν0 hμ
     (fun K => C.eventually_lt_lenAt x K) (hUr x) (hUr (partner x))
     (by
-      filter_upwards [hN.eventually_source hψm hF hJ] with n h1 p hp
+      filter_upwards [hN.eventually_source hψm hF] with n h1 p hp
       rw [hWe]; exact (h1 p (by rw [hrange]; exact hp)).2)
     (fun n s t => by simp only [hW, neckPt_period])
     (fun k ε hε => by
-      filter_upwards [hN.small hψm hF hJ hν0.le hν' k ε hε] with n h1 p hp
+      filter_upwards [hN.small hψm hF hν0.le hν' k ε hε] with n h1 p hp
       have h2 := h1 p (by rw [hrange]; exact hp)
       simp only [hWe, hUe]; exact h2)
     (by
@@ -440,12 +440,12 @@ theorem eventually_neck_lt (hβ : IsCutoff β) {η : ℕ → Section E α.dom} (
 
 /-! ## 5. The convergence `η_n → 0` -/
 
-include hJ hU in
+include he in
 /-- **`η_n → 0` in `H^{3,δ₀}_c(S, u^*TQ)`.** -/
 theorem eventually_sec_lt (hβ : IsCutoff β) {η : ℕ → Section E α.dom} (hη : ∀ᶠ n in atTop, C.InverseSection β ρ n (η n))
     {ε : ℝ} (hε : 0 < ε) : ∀ᶠ n in atTop, ∀ v : D.centre.sections 0, D.centre.sec v = η n → ‖v‖ < ε := by
   have h1 := eventually_all.2 fun i => eventually_all.2 fun l => C.eventually_disc_lt hη i l D.centre.pos.le 3 hε
-  have h2 := eventually_all.2 fun x => eventually_all.2 fun l => C.eventually_neck_lt hJ hU hβ hη x l D.centre.pos.le
+  have h2 := eventually_all.2 fun x => eventually_all.2 fun l => C.eventually_neck_lt he hβ hη x l D.centre.pos.le
     (D.centre.lt 0) 3 hε
   filter_upwards [h1, h2] with n h1 h2 v hv
   have h3 := D.centre.isRep_sec v
@@ -483,7 +483,7 @@ lemma eventually_tangent {η : ℕ → Section E α.dom} (hη : ∀ᶠ n in atTo
   rw [h7.2]
   exact (h3 z hz).2
 
-include C hJ hU in
+include he in
 /-- **Convergence in the coordinates of the family is convergence of the parameters.**  For all large `n` the stable map `α_n`
 is isomorphic to the member `α_{q_n}` of the good family, and `q_n = (a_n, v_n, η_n) → 0`. -/
 theorem exists_params (o : NodeOrder α.dom) (hβ : IsCutoff β) (hT : SmallDiskStructure.TorusConstituents α.dom) :
@@ -494,11 +494,11 @@ theorem exists_params (o : NodeOrder α.dom) (hβ : IsCutoff β) (hT : SmallDisk
   obtain ⟨ρ, -⟩ := h ε₀ hε₀ le_rfl
   set η : ℕ → Section E α.dom := fun n => if h : ∃ η, C.InverseSection β ρ n η then h.choose else 0 with hηd
   have hη : ∀ᶠ n in atTop, C.InverseSection β ρ n (η n) := by
-    filter_upwards [C.eventually_exists_inverseSection (ρ := ρ) hJ hU hβ] with n h
+    filter_upwards [C.eventually_exists_inverseSection (ρ := ρ) he hβ] with n h
     simp only [hηd, dif_pos h]; exact h.choose_spec
   obtain ⟨r, hr, hrU⟩ := Metric.isOpen_iff.1 D.isOpen_U 0 D.zero_mem_U
   have key : ∀ᶠ n in atTop, ∃ p : D.params o hβ, D.surfPar p.1 = C.b n ∧ D.secOf p.1 = η n := by
-    filter_upwards [hη, C.eventually_tangent hη, C.eventually_sec_lt hJ hU hβ hη hr, C.eventually_smallFor] with n h1 h2 h3 h4
+    filter_upwards [hη, C.eventually_tangent hη, C.eventually_sec_lt he hβ hη hr, C.eventually_smallFor] with n h1 h2 h3 h4
     obtain ⟨v, hv⟩ := D.centre.exists_sec_eq h1.matching h1.cls
     obtain ⟨p, h5, h6, h7⟩ := D.exists_mem_params o hβ (C.mem n) h4 (hrU (mem_ball_zero_iff.2 (h3 v hv)))
       (by rw [hv]; exact h2) (by rw [hv]; exact h1.proj)
@@ -515,7 +515,7 @@ theorem exists_params (o : NodeOrder α.dom) (hβ : IsCutoff β) (hT : SmallDisk
     have h2 : Tendsto (fun n => (q n).1.2.2) atTop (𝓝 0) := by
       rw [Metric.tendsto_nhds]
       intro ε hε
-      filter_upwards [C.eventually_sec_lt hJ hU hβ hη hε, hq] with n h3 h4
+      filter_upwards [C.eventually_sec_lt he hβ hη hε, hq] with n h3 h4
       rw [dist_zero_right]
       exact h3 (D.incE (q n).1.2.2) h4.2
     exact ((continuous_fst.tendsto _).comp h1).prodMk_nhds (((continuous_snd.tendsto _).comp h1).prodMk_nhds h2)

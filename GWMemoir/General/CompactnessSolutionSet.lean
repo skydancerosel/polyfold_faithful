@@ -10,7 +10,7 @@ import GWMemoir.General.TopologyPolyfold
 HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, p. 9, Proposition 4.9 and Remark 4.10.
 
 * **`FamilyConvergence.tendsto_orbitTop`**: convergence in the coordinates of a good family is convergence of the classes in
-  the natural topology of `Z`.
+  the natural topology of `Z`; `FamilyConvergence.tendsto_orbitTop_of_estimates` from the estimates on the necks only.
 * `RefinesInFamilies`: a geometrically convergent sequence of `J`-holomorphic stable maps has a subsequence which converges in
   the coordinates of a good family; `GeometricConvergence.exists_tendsto_orbitTop`.
 * **`isCompact_holomorphicClasses`**: with Gromov compactness, the classes of the `J`-holomorphic stable maps of arithmetic
@@ -43,8 +43,8 @@ lemma stableClass_eq {γ γ' : StableMap om m 3 (δ 0)} (h : Nonempty (StableMap
     stableClass (δ := δ) γ = (stableMaps om m δ).π (γ', n) := (namedCategory_π_eq_iff le_rfl _ _).2 h
 
 /-- **Convergence in the coordinates of a good family is convergence in the natural topology of `Z`.** -/
-theorem FamilyConvergence.tendsto_orbitTop {α : StableMap om m 3 (δ 0)} {D : GoodData α} {αs : ℕ → StableMap om m 3 (δ 0)}
-    (C : FamilyConvergence J D αs) (hR : D.IsWithinExpRadius) (hJ : IsCompatible om J) {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K)
+theorem FamilyConvergence.tendsto_orbitTop_of_estimates {α : StableMap om m 3 (δ 0)} {D : GoodData α} {αs : ℕ → StableMap om m 3 (δ 0)}
+    (C : FamilyConvergence J D αs) (hR : D.IsWithinExpRadius) (he : C.Estimates)
     {CS : CSPred (goodUniformizers om m δ)} (hB : (goodUniformizers om m δ).HasClassUniformizers)
     (H : Thm313 (goodUniformizers om m δ) CS) :
     Tendsto (fun n => stableClass (αs n)) atTop (@nhds _ (orbitTop H hB) (stableClass α)) := by
@@ -53,7 +53,7 @@ theorem FamilyConvergence.tendsto_orbitTop {α : StableMap om m 3 (δ 0)} {D : G
   obtain ⟨β, hβ⟩ : ∃ β, IsCutoff β := ⟨_, Neck.isCutoff_stdCutoff⟩
   have hT := SmallDiskStructure.torusConstituents α.dom
   obtain ⟨V⟩ := GoodData.nonempty_uniformizingDomain (D := D) (o := o) (hβ := hβ) hT
-  obtain ⟨q, h1, h2⟩ := C.exists_params hJ hU o hβ hT
+  obtain ⟨q, h1, h2⟩ := C.exists_params he o hβ hT
   let Ψ : (goodUniformizers om m δ).Unif := ⟨GoodData.uniformizer V, _,
     GoodData.uniformizer_isAt (GoodData.centrePt V), α, D, hR, o, β, hβ, hT, V, rfl⟩
   classical
@@ -74,6 +74,14 @@ theorem FamilyConvergence.tendsto_orbitTop {α : StableMap om m 3 (δ 0)} {D : G
   refine (stableClass_eq ⟨?_⟩ _).symm
   have e2 : GoodData.UniformizingDomain.par (x n) = q n := by simp only [x, dif_pos h]; rfl
   rw [e2]; exact F.symm
+
+/-- The same for `J`-holomorphic stable maps. -/
+theorem FamilyConvergence.tendsto_orbitTop {α : StableMap om m 3 (δ 0)} {D : GoodData α} {αs : ℕ → StableMap om m 3 (δ 0)}
+    (C : FamilyConvergence J D αs) (hR : D.IsWithinExpRadius) (hJ : IsCompatible om J) {K : ℝ≥0∞} (hU : IsHolSeq om J (fun n => (αs n).u) K)
+    {CS : CSPred (goodUniformizers om m δ)} (hB : (goodUniformizers om m δ).HasClassUniformizers)
+    (H : Thm313 (goodUniformizers om m δ) CS) :
+    Tendsto (fun n => stableClass (αs n)) atTop (@nhds _ (orbitTop H hB) (stableClass α)) :=
+  C.tendsto_orbitTop_of_estimates hR (C.estimates hJ hU) hB H
 
 /-- **From geometric convergence to convergence in a good family**: a geometrically convergent sequence of `J`-holomorphic
 stable maps of a fixed class has a subsequence which converges in the coordinates of a good family at the limit. -/
