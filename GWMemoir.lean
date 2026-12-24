@@ -2684,6 +2684,12 @@ import GWMemoir.General.JFamilyHomotopyCount
 import GWMemoir.General.JFamilyHomotopyPolyfold
 import GWMemoir.General.JFamilyModelPullback
 import GWMemoir.General.JFamilyComplexEnds
+import GWMemoir.General.JFamilyChernNumber
+import GWMemoir.General.JFamilyArcs
+import GWMemoir.General.JFamilyEvaluation
+import GWMemoir.General.JFamilyInvariants
+import GWMemoir.General.JFamilyPathArcs
+import GWMemoir.General.JFamilyJoinedByArcs
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy
