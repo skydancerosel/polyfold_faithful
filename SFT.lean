@@ -80,6 +80,8 @@ import SFT.Filler.CurvesInQ
 import SFT.Filler.FilledCauchyRiemann
 import SFT.Filler.FilledVersion
 import SFT.Filler.Filler
+import SFT.Filler.GluedLinearization
+import SFT.Filler.GluedLinearizationCases
 import SFT.Filler.GluedOperator
 import SFT.Filler.GluedPullback
 import SFT.Filler.LinearAverage
@@ -102,6 +104,7 @@ import SFT.Filler.PhaseLoops
 import SFT.Filler.RetractChart
 import SFT.Filler.RetractTransport
 import SFT.Filler.ScImplicit
+import SFT.Filler.SmoothDecay
 import SFT.Filler.SplitBundleChart
 import SFT.Filler.TubeMaps
 import SFT.Filler.Witness
