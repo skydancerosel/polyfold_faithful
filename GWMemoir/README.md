@@ -213,6 +213,16 @@ zero the derivative of the branches in the shape of the torus is complex antilin
 Limits: the target has dimension 2, J is constant, and Z is the space of null-homotopic maps on the standard
 domains, as above. The factor M̄₁,₁ of the memoir's map Ψ is not included.
 
+## The general case, in the order of the memoir
+
+The files in `General/` treat every closed symplectic manifold `(Q, ω)`, every compatible `J`, and
+every genus and number of marked points, following the memoir from Section 2.1 on. Results which the
+memoir takes from the literature appear as named hypotheses.
+
+| File | Memoir | Content |
+|---|---|---|
+| `General/Stabilization`, `SymplecticPoints`, `UnorderedMarkedPoints`, `TargetCharts`, `TransversalDisc`, `Charts` | Definitions 3.1, 3.6, Lemma 3.2 | Every stable map with a finite automorphism group has a stabilization (`exists_stabilization`), and `G ⊆ G*`. The charts of `Q` at the stabilizing points with their transversal submanifolds of codimension 2, and discs on which clauses (7) and (8) hold for all maps close in `C¹`. That a noded surface with stable components has a finite automorphism group is a named hypothesis (`FiniteAutOfStableComponents`), used for the finiteness of `G` and `G*`. |
+
 ## Contents
 
 | file | memoir | what is proved |

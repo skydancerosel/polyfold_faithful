@@ -2605,6 +2605,12 @@ import GWMemoir.G3D6
 import GWMemoir.G3D7
 import GWMemoir.G3G1
 import GWMemoir.G3E6
+import GWMemoir.General.TransversalDisc
+import GWMemoir.General.Charts
+import GWMemoir.General.SymplecticPoints
+import GWMemoir.General.UnorderedMarkedPoints
+import GWMemoir.General.Stabilization
+import GWMemoir.General.TargetCharts
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
