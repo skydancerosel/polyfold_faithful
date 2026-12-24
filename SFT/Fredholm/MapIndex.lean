@@ -21,7 +21,8 @@ Proposition 1.7.1 (for a cylinder).  Let `ũ = (a, v) : ℝ × S¹ → ℝ × Q`
 
 The Lectures treat `H^{3+m,δ_m}`; this is `k = 2 + m`.  `EGH` count the maps up to the automorphisms of the cylinder, which lowers the dimension by `2`, and their
 term `2 c₁` is `2 (μ_M(β₋) - μ_M(β₊))`.  The map `ũ` need not solve the Cauchy–Riemann equation; in general `D_u` depends on the projections `𝐏`, its index does
-not.  The Lectures have a weight `δ_m(γ)` for each orbit `γ`; here the same `δ_m` is used at both ends, so it has to be admissible for `P₊` and for `P₋`.
+not.  The Lectures have a weight `δ_m(γ)` for each orbit `γ`; here the same `δ_m` is used at both ends, so it has to be admissible for `P₊` and for
+`P₋`; the index with a weight for each orbit is in `SFT.Fredholm.MapIndexWeights`.
 The formulation with a proper embedding of `Q` and pointwise decay is ours.
 -/
 

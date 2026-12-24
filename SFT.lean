@@ -100,6 +100,7 @@ import SFT.Fredholm.LoopPairs
 import SFT.Fredholm.LoopSolutions
 import SFT.Fredholm.MapFrames
 import SFT.Fredholm.MapIndex
+import SFT.Fredholm.MapIndexWeights
 import SFT.Fredholm.MiddleLoop
 import SFT.Fredholm.NeckInverse
 import SFT.Fredholm.NeckPatching
@@ -118,8 +119,10 @@ import SFT.Fredholm.PiecePatching
 import SFT.Fredholm.SmallGrowth
 import SFT.Fredholm.TangentOperator
 import SFT.Fredholm.TrivialCylinder
+import SFT.Fredholm.TwistedCylinder
 import SFT.Fredholm.TwistedEnd
 import SFT.Fredholm.TwoEnds
+import SFT.Fredholm.TwoWeights
 import SFT.Fredholm.WeakUniqueness
 import SFT.Index.CirclePaths
 import SFT.Index.ComplexDet
