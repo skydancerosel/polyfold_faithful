@@ -12,8 +12,10 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory*, §11 and §18
   periodic orbit with an admissible weight `ρ ≤ 2π`, in the frame `ℂ ⊕ F` of special coordinates.
 * `PairPar X`: for every pair whether it is glued, the length, the twist and the phase of the loop.
 * **`frozenFamily`**: the operators `½ (∂_s + J ∂_t + S(t + θ))` at the pairs of `X` for all these parameters, as a `LoopFamily`.
-* **`exists_orbitOps`**: pairs of nodes and of non-degenerate orbits, in any combination: there is one bound `ρ > 0` for the weights, and with it an instance of
-  `NeckOps` whose bounds are uniform in the lengths, the twists and the phases; `exists_orbitOps_hyp`: an example.
+* **`exists_orbitPairs`**: pairs of nodes and of non-degenerate orbits, in any combination, for every weight sequence of Definition 18.21: every pair has a bound
+  which is larger than all its weights `δ_m(γ)`; `exists_orbitPairs_hyp`: an example.
+* **`exists_orbitOps`**: if the weights of all pairs agree, an instance of `NeckOps` whose bounds are uniform in the lengths, the twists and the phases; its bound is
+  larger than all `δ_m`.
 -/
 
 set_option autoImplicit false
@@ -77,12 +79,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace V Q] [IsManifold 𝓘(ℝ, V) ∞ Q] [T2Space Q] {n : ℕ}
   {H : StableHamiltonian V Q n} {J : H.CompatibleJ} {φ : StdCoord J} {P : PeriodicOrbit V Q}
 
-/-- **A periodic orbit** with an admissible weight `ρ ≤ 2π`: the loop is that of the asymptotic operator, and the constants are those in `ℂ ⊕ 0`. -/
-def orbit (hP : IsReebOrbit H P) (hφ : φ.IsFor P) (hρ : IsAdmissibleWeight J P ρ) (h1 : ρ ≤ 2 * π) : PairLoop (SumV (StdE (n - 1))) ρ where
+/-- **A periodic orbit** with `|μ| ≥ ρ` on its spectrum, `ρ ≤ 2π`: the loop is that of the asymptotic operator, and the constants are those in `ℂ ⊕ 0`. -/
+def orbit (hP : IsReebOrbit H P) (hφ : φ.IsFor P) (h0 : 0 < ρ)
+    (h : ∀ μ ∈ jSpectrum J P, ρ ≤ |μ|) (h1 : ρ ≤ 2 * π) : PairLoop (SumV (StdE (n - 1))) ρ where
   J := (sumCS (stdCS (n - 1))).J
   pr := prC (StdE (n - 1))
   loops := loopRot (asymS φ P) ∪ reflSet (loopRot (asymS φ P))
-  cls := loopClass_orbit hP hφ hρ h1
+  cls := loopClass_orbit_of_spec hP hφ h0 h h1
   refl := by
     rintro S (hS | hS)
     · refine Or.inr ?_
@@ -144,12 +147,12 @@ lemma uniSmooth_zero {ι : Type*} {F : Type*} [NormedAddCommGroup F] [NormedSpac
     exact (norm_le_zero_iff.2 (congrFun (iteratedFDeriv_fun_zero (𝕜 := ℝ) (E := ℝ × ℝ) (F := F)) x)).trans le_rfl⟩⟩
 
 /-- **The operators `½ (∂_s + J ∂_t + S(t + θ))` at the pairs**, for all lengths, twists and phases. -/
-def frozenFamily {ρ : ℝ} (P : X.nodes → PairLoop E ρ) : LoopFamily X E (PairPar X) where
+def frozenFamily {ρ : ℝ} (h0 : 0 < ρ) (P : X.nodes → PairLoop E ρ) : LoopFamily X E (PairPar X) where
   gl b := b.gl
   β := stdCutoff
   isCutoff := isCutoff_stdCutoff
-  ρ := 1
-  ρ_pos := one_pos
+  ρ := ρ
+  ρ_pos := h0
   J₀ n := (P n).J
   J₀_sq n := (P n).cls.J_sq
   R b x := b.R (nodeOf x)
@@ -187,10 +190,10 @@ def frozenFamily {ρ : ℝ} (P : X.nodes → PairLoop E ρ) : LoopFamily X E (Pa
   J₁_pr b x v := by rw [(P (nodeOf x)).cls.J_sq, map_neg, (P (nodeOf x)).cls.pr_pr]
 
 /-- The operator at a pair which is not glued. -/
-theorem frozenFamily_core_free {ρ : ℝ} (P : X.nodes → PairLoop E ρ) (b : PairPar X) {x : nodalPts X} (hx : ¬b.gl (nodeOf x))
+theorem frozenFamily_core_free {ρ : ℝ} (h0 : 0 < ρ) (P : X.nodes → PairLoop E ρ) (b : PairPar X) {x : nodalPts X} (hx : ¬b.gl (nodeOf x))
     (h : nodalPts X → ℝ × ℝ → E) (p : ℝ × ℝ) :
-    (frozenFamily P).core b h x p = dbarS (P (nodeOf x)).J (pairS P b x) (h x) p := by
-  rw [LoopFamily.core, dif_neg (show ¬(frozenFamily P).gl b (nodeOf x) from hx)]
+    (frozenFamily h0 P).core b h x p = dbarS (P (nodeOf x)).J (pairS P b x) (h x) p := by
+  rw [LoopFamily.core, dif_neg (show ¬(frozenFamily h0 P).gl b (nodeOf x) from hx)]
   change (1 / 2 : ℝ) • (_ + _) + (0 : E →L[ℝ] E) _ + _ = _
   rw [zero_apply, add_zero]
   rfl
@@ -217,35 +220,62 @@ def kindPr : PairKind J → SumV (StdE (n - 1)) →L[ℝ] SumV (StdE (n - 1))
   | none => 1
   | some _ => prC (StdE (n - 1))
 
-theorem exists_pairLoop (o : PairKind J) : ∃ (ρ : ℝ) (P : PairLoop (SumV (StdE (n - 1))) ρ), 0 < ρ ∧
-    P.J = (sumCS (stdCS (n - 1))).J ∧ P.pr = kindPr o ∧ P.S = kindS o := by
-  rcases o with - | ⟨⟨P, φ⟩, hP, hn, hφ⟩
-  · exact ⟨_, PairLoop.node (sumCS (stdCS (n - 1))).sq, by positivity, rfl, rfl, rfl⟩
-  · obtain ⟨ρ, h1, h2⟩ := exists_admissibleWeight (J := J) hP hn (show 0 < 2 * π by positivity)
-    exact ⟨ρ, PairLoop.orbit hP hφ h2 h1.le, h2.1, rfl, rfl, rfl⟩
+/-- The element of `P*` of a pair: `∅` for a node. -/
+def kindStar : PairKind J → OrbitsStar H
+  | none => none
+  | some q => some ⟨q.1.1, q.2.1⟩
 
-/-- **Nodes and non-degenerate periodic orbits in any combination**: there are a bound `ρ > 0` and an instance of `NeckOps` with the weights below `min(1, ρ)`
-which consists of the filled operators `½ (∂_s + J ∂_t + S(t + θ))`, for all lengths, twists and phases. -/
-theorem exists_orbitOps (o : X.nodes → PairKind J) : ∃ (ρ : ℝ) (P : X.nodes → PairLoop (SumV (StdE (n - 1))) ρ), 0 < ρ ∧
-    (∀ x, (P x).J = (sumCS (stdCS (n - 1))).J ∧ (P x).pr = kindPr (o x) ∧ (P x).S = kindS (o x)) ∧
-    (frozenFamily P).toOps.ρ = min 1 ρ := by
-  choose ρ P h0 h1 using fun x => exists_pairLoop (o x)
-  obtain ⟨r, hr, hr'⟩ : ∃ r, 0 < r ∧ ∀ x, r ≤ ρ x := by
-    have := Fintype.ofFinite X.nodes
-    rcases isEmpty_or_nonempty X.nodes with h | h
-    · exact ⟨1, one_pos, fun x => h.elim x⟩
-    · exact ⟨Finset.univ.inf' Finset.univ_nonempty ρ, (Finset.lt_inf'_iff _).2 fun x _ => h0 x, fun x => Finset.inf'_le _ (Finset.mem_univ x)⟩
-  exact ⟨r, fun x => (P x).mono hr (hr' x), hr, h1, rfl⟩
+/-- The loop and the constants at a pair are those of the kind `o`. -/
+def PairLoop.IsKind {ρ : ℝ} (P : PairLoop (SumV (StdE (n - 1))) ρ) (o : PairKind J) : Prop :=
+  P.J = (sumCS (stdCS (n - 1))).J ∧ P.pr = kindPr o ∧ P.S = kindS o
+
+/-- **A pair with given weights**: for every weight sequence there is a bound `ρ` which is larger than all the weights `δ_m(γ)` of the pair. -/
+theorem exists_pairLoop (w : WeightSequence J) (o : PairKind J) : ∃ (ρ : ℝ) (P : PairLoop (SumV (StdE (n - 1))) ρ), 0 < ρ ∧ ρ ≤ 2 * π ∧
+    (∀ m, (w.δ m).δ (kindStar o) < ρ) ∧ (∀ c, (∀ m, (w.δ m).δ (kindStar o) ≤ c) → ρ ≤ c) ∧ P.IsKind o := by
+  obtain ⟨ρ, h0, h1, h2, h3⟩ := exists_sup_weight ((w.δ 0).pos (kindStar o)) (w.strictMono (kindStar o)) fun m => (w.δ m).lt _
+  rcases o with - | ⟨⟨P, φ⟩, hP, hn, hφ⟩
+  · exact ⟨ρ, (PairLoop.node (sumCS (stdCS (n - 1))).sq).mono h0 h1, h0, h1, h2, h3, rfl, rfl, rfl⟩
+  · exact ⟨ρ, PairLoop.orbit hP hφ h0 (fun μ hμ => h3 _ fun m => ((w.δ m).admissible ⟨P, hP⟩).le_abs hμ) h1, h0, h1, h2, h3, rfl, rfl, rfl⟩
+
+/-- **Nodes and non-degenerate periodic orbits in any combination, for every weight sequence** `w`: every pair `x` has a bound `ρ_x` for its weights,
+`δ_m(γ_x) < ρ_x` for all `m`, and data with this bound.  The weights of different pairs are independent of each other. -/
+theorem exists_orbitPairs (w : WeightSequence J) (o : X.nodes → PairKind J) :
+    ∃ (ρ : X.nodes → ℝ) (P : ∀ x, PairLoop (SumV (StdE (n - 1))) (ρ x)), ∀ x, 0 < ρ x ∧ ρ x ≤ 2 * π ∧
+      (∀ m, (w.δ m).δ (kindStar (o x)) < ρ x) ∧ (P x).IsKind (o x) := by
+  choose ρ P h0 h1 h2 h3 h4 using fun x => exists_pairLoop w (o x)
+  exact ⟨ρ, P, fun x => ⟨h0 x, h1 x, h2 x, h4 x⟩⟩
+
+/-- **The instance of `NeckOps`** for pairs with common weights `δ_m`: it consists of the filled operators `½ (∂_s + J ∂_t + S(t + θ))`, for all lengths, twists
+and phases, and its bound is larger than all `δ_m`. -/
+theorem exists_orbitOps (w : WeightSequence J) (o : X.nodes → PairKind J) {δ : ℕ → ℝ} (hδ : ∀ m x, (w.δ m).δ (kindStar (o x)) = δ m)
+    (h0 : 0 < δ 0) (hm : StrictMono δ) (h1 : ∀ m, δ m < 2 * π) :
+    ∃ (ρ : ℝ) (hρ : 0 < ρ) (P : X.nodes → PairLoop (SumV (StdE (n - 1))) ρ), (∀ x, (P x).IsKind (o x)) ∧
+      ∀ m, δ m < (frozenFamily hρ P).toOps.ρ := by
+  obtain ⟨ρ, hρ, -, h2, h3⟩ := exists_sup_weight h0 hm h1
+  choose r P hr hr1 hr2 hr3 hr4 using fun x => exists_pairLoop w (o x)
+  refine ⟨ρ, hρ, fun x => (P x).mono hρ (h3 _ fun m => ?_), hr4, fun m => ?_⟩
+  · rw [← hδ m x]; exact (hr2 x m).le
+  · exact (h2 m).trans_eq (min_self ρ).symm
 
 end Orbits
 
-/-- **Example**: every pair of `X` is a node or one of the hyperbolic orbits `([γ], k, k)`, `k ≥ 1`, of `hypSH j`. -/
-theorem exists_orbitOps_hyp (j : ℤ) (o : X.nodes → ℕ) : ∃ (K : X.nodes → PairKind (hypCJ j)) (ρ : ℝ) (P : X.nodes → PairLoop (SumV (StdE 1)) ρ), 0 < ρ ∧
-    (∀ x, o x = 0 → K x = none) ∧ (∀ (x) (h : 1 ≤ o x), ∃ q, K x = some q ∧ q.1.1 = LoopData.orb 1 (o x) h) ∧
-    (∀ x, (P x).pr = kindPr (K x) ∧ (P x).S = kindS (K x)) ∧ (frozenFamily P).toOps.ρ = min 1 ρ := by
+/-- **Example**: every pair of `X` is a node or one of the hyperbolic orbits `([γ], k, k)`, `k ≥ 1`, of `hypSH j`; there are weight sequences. -/
+theorem exists_orbitPairs_hyp (j : ℤ) (o : X.nodes → ℕ) : ∃ (w : WeightSequence (hypCJ j)) (K : X.nodes → PairKind (hypCJ j)) (ρ : X.nodes → ℝ)
+    (P : ∀ x, PairLoop (SumV (StdE 1)) (ρ x)), (∀ x, o x = 0 → K x = none) ∧ (∀ (x) (h : 1 ≤ o x), ∃ q, K x = some q ∧ q.1.1 = LoopData.orb 1 (o x) h) ∧
+      ∀ x, 0 < ρ x ∧ ρ x ≤ 2 * π ∧ (∀ m, (w.δ m).δ (kindStar (K x)) < ρ x) ∧ (P x).IsKind (K x) := by
+  obtain ⟨w⟩ := (exists_weightSequence_hyp j).1
   let K : X.nodes → PairKind (hypCJ j) := fun x => if h : 1 ≤ o x then
     some ⟨(LoopData.orb 1 (o x) h, (hypData j).coord), (hypData j).isReebOrbit_orb _ h, isNondegenerate_orb j _ h, (hypData j).coord_isFor _ h⟩ else none
-  obtain ⟨ρ, P, h0, h1, h2⟩ := exists_orbitOps K
-  exact ⟨K, ρ, P, h0, fun x hx => dif_neg (by omega), fun x h => ⟨_, dif_pos h, rfl⟩, fun x => (h1 x).2, h2⟩
+  obtain ⟨ρ, P, h⟩ := exists_orbitPairs w K
+  exact ⟨w, K, ρ, P, fun x hx => dif_neg (by omega), fun x h => ⟨_, dif_pos h, rfl⟩, h⟩
+
+/-- **Example** for `exists_orbitOps`: all pairs lie over the same orbit `([γ], k, k)` of `hypSH j`; then the weights of all pairs agree for every weight sequence. -/
+theorem exists_orbitOps_hyp (j : ℤ) (k : ℕ) (hk : 1 ≤ k) (w : WeightSequence (hypCJ j)) :
+    ∃ (ρ : ℝ) (hρ : 0 < ρ) (P : X.nodes → PairLoop (SumV (StdE 1)) ρ),
+      ∀ m, (w.δ m).δ (some ⟨_, (hypData j).isReebOrbit_orb k hk⟩) < (frozenFamily hρ P).toOps.ρ := by
+  obtain ⟨ρ, hρ, P, -, h⟩ := exists_orbitOps (X := X) w
+    (fun _ => some ⟨(LoopData.orb 1 k hk, (hypData j).coord), (hypData j).isReebOrbit_orb _ hk, isNondegenerate_orb j _ hk, (hypData j).coord_isFor _ hk⟩)
+    (δ := fun m => (w.δ m).δ (some ⟨_, (hypData j).isReebOrbit_orb k hk⟩)) (fun _ _ => rfl) ((w.δ 0).pos _) (w.strictMono _) fun m => (w.δ m).lt _
+  exact ⟨ρ, hρ, P, h⟩
 
 end SFT.Fredholm

@@ -444,13 +444,28 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ} {H : StableHamiltonian E Q n} {J : H.CompatibleJ} {φ : StdCoord J} {P : PeriodicOrbit E Q}
 
 /-- **The loops over a non-degenerate periodic orbit** `P`, in special coordinates: the rotations of `0 ⊕ (-k J₀ B(k t))`, and their reflections. The kernel is
-`ℂ ⊕ 0`; `ρ ≤ 2π` is an admissible weight.  The bounds hold for all phases. -/
+`ℂ ⊕ 0`; `ρ ≤ 2π`, and `|μ| ≥ ρ` on the spectrum of the asymptotic operator.  The bounds hold for all phases. -/
+theorem loopClass_orbit_of_spec (hP : IsReebOrbit H P) (hφ : φ.IsFor P) {ρ : ℝ} (h0 : 0 < ρ) (h : ∀ μ ∈ jSpectrum J P, ρ ≤ |μ|) (h1 : ρ ≤ 2 * π) :
+    LoopClass (sumCS (stdCS (n - 1))).J (prC (StdE (n - 1))) ρ (loopRot (asymS φ P) ∪ reflSet (loopRot (asymS φ P))) :=
+  loopClass_sum (isSymm_skewLoop (isSymmLoop_asymLoop hP hφ)) (isLoopSmooth_skewLoop φ P) h0 h1 fun μ hμ => by
+    rw [asymOp_skewLoop, ← jSpectrum_eq hP hφ] at hμ
+    exact h μ hμ
+
+theorem _root_.SFT.IsAdmissibleWeight.le_abs {ρ : ℝ} (hρ : IsAdmissibleWeight J P ρ) {μ : ℝ} (hμ : μ ∈ jSpectrum J P) : ρ ≤ |μ| := by
+  by_contra hle
+  exact (eq_empty_iff_forall_notMem.1 hρ.2) μ ⟨hμ, abs_le.1 (not_le.1 hle).le⟩
+
+/-- The same for an admissible weight `ρ ≤ 2π`. -/
 theorem loopClass_orbit (hP : IsReebOrbit H P) (hφ : φ.IsFor P) {ρ : ℝ} (hρ : IsAdmissibleWeight J P ρ) (h1 : ρ ≤ 2 * π) :
     LoopClass (sumCS (stdCS (n - 1))).J (prC (StdE (n - 1))) ρ (loopRot (asymS φ P) ∪ reflSet (loopRot (asymS φ P))) :=
-  loopClass_sum (isSymm_skewLoop (isSymmLoop_asymLoop hP hφ)) (isLoopSmooth_skewLoop φ P) hρ.1 h1 fun μ hμ => by
-    rw [asymOp_skewLoop, ← jSpectrum_eq hP hφ] at hμ
-    by_contra hle
-    exact (eq_empty_iff_forall_notMem.1 hρ.2) μ ⟨hμ, abs_le.1 (not_le.1 hle).le⟩
+  loopClass_orbit_of_spec hP hφ hρ.1 (fun _ => hρ.le_abs) h1
+
+/-- **The supremum of a sequence of admissible weights**: it bounds the spectrum from below, and it is larger than all the weights. -/
+theorem exists_sup_weight {δ : ℕ → ℝ} (h0 : 0 < δ 0) (hm : StrictMono δ) (h1 : ∀ m, δ m < 2 * π) :
+    ∃ ρ, 0 < ρ ∧ ρ ≤ 2 * π ∧ (∀ m, δ m < ρ) ∧ ∀ c, (∀ m, δ m ≤ c) → ρ ≤ c := by
+  have hb : BddAbove (range δ) := ⟨2 * π, by rintro _ ⟨m, rfl⟩; exact (h1 m).le⟩
+  have h2 : ∀ m, δ m < ⨆ m, δ m := fun m => (hm (Nat.lt_succ_self m)).trans_le (le_ciSup hb (m + 1))
+  exact ⟨⨆ m, δ m, h0.trans (h2 0), ciSup_le fun m => (h1 m).le, h2, fun c hc => ciSup_le hc⟩
 
 end Orbit
 
