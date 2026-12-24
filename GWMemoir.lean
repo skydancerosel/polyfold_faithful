@@ -3164,6 +3164,13 @@ import GWMemoir.General.DomainFamilyTheoremLogarithmic
 import GWMemoir.General.DomainFamilyUniformizing
 import GWMemoir.General.Theorem112Final
 import GWMemoir.General.Theorem112Integral
+import GWMemoir.General.JFamilyComplexIso
+import GWMemoir.General.JFamilyFilledForms
+import GWMemoir.General.JFamilyFilledIso
+import GWMemoir.General.JFamilyCayley
+import GWMemoir.General.JFamilySections
+import GWMemoir.General.JFamilyBundleIso
+import GWMemoir.General.JFamilyCovers
 import GWMemoir.General.CompactnessContractionFamily
 import GWMemoir.General.CompactnessContractionGluing
 import GWMemoir.General.CompactnessContractionDetach
