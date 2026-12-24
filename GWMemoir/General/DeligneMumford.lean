@@ -239,7 +239,9 @@ variable (L) in
 /-- **Memoir Theorem 2.13**, for the gluing profile `κ`: for every stable `α`, every good
 deformation
 of `α` and every small disk structure on which it is constant, the family `(a, v) ↦ α_{(a, v)}` is
-uniformizing on some `O`. -/
+uniformizing on some `O`.  It is used for the exponential profile; for the logarithmic profile the clause on complex
+linearity is used for strongly complex deformations, which Proposition 2.7 supplies
+(`exists_isUniformizing_logarithmic`). -/
 def Theorem_2_13 (κ : GluingProfile) : Prop := ∀ α : MarkedSurface L, α.Admissible → α.IsStable →
   ∀ G : GluingData α, ∃ F : LocalFamily α, F.toGluingData = G ∧ IsUniformizing κ F
 
