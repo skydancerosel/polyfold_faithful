@@ -3070,6 +3070,9 @@ import GWMemoir.General.TransitionParameterMap
 import GWMemoir.General.CoreSmoothUniqueness
 import GWMemoir.General.TransitionIsomorphisms
 import GWMemoir.General.CoreSmoothExistence
+import GWMemoir.General.FilledIndexDensity
+import GWMemoir.General.FilledIndex
+import GWMemoir.General.Theorem112Reduced
 import GWMemoir.General.ContractionFormGerm
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
