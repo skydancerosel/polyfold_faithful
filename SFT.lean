@@ -9,6 +9,7 @@ import SFT.Building.ClassCongr
 import SFT.Building.ComponentSurface
 import SFT.Building.Constraints
 import SFT.Building.CylinderDegree
+import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
 import SFT.Building.EndClass
 import SFT.Building.EndCoefficients
@@ -32,7 +33,9 @@ import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
 import SFT.Building.MultiSurface
 import SFT.Building.NodeCoretraction
+import SFT.Building.NodeTransition
 import SFT.Building.OrbitsCountable
+import SFT.Building.PunctureTransition
 import SFT.Building.SliceChart
 import SFT.Building.SphereSurface
 import SFT.Building.SurfaceClasses

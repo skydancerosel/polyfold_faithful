@@ -215,15 +215,18 @@ section Transition
 
 variable {N : ℕ}
 
-/-- **The data of a transition at one interface**: sc-smooth functions `r`, `(c^x, c^y, m, ϑ)`, `h` (the old element), a parameter `θ` of the
-domain isomorphism, the shifts `d₋`, `d₊`, and the functions `A^x`, `A^y`, `U` of the normal form of the domain isomorphism on the neck. -/
-structure TransData (o : WOrbitRN N) (X : ScBanach) (W : Type) [NormedAddCommGroup W] [NormedSpace ℝ W] where
+/-- Functions `r`, `P = (c^x, c^y, m, ϑ)`, `h` (the old element), a parameter `θ` of the domain isomorphism, and the shifts `d₋`, `d₊`. -/
+structure InterfaceData (o : WOrbitRN N) (X : ScBanach) (W : Type) where
   r : X 0 → ℝ
   P : X 0 → W4
   h : X 0 → (WeightedOrbit.sc o) 0
   θ : X 0 → W
   dm : X 0 → ℝ
   dp : X 0 → ℝ
+
+/-- **The data of a transition at one interface**: the old element, a parameter `θ` of the domain isomorphism, the shifts `d₋`, `d₊`, and the
+functions `A^x`, `A^y`, `U` of the normal form of the domain isomorphism on the neck. -/
+structure TransData (o : WOrbitRN N) (X : ScBanach) (W : Type) [NormedAddCommGroup W] [NormedSpace ℝ W] extends InterfaceData o X W where
   Ax : W → ℂ
   Ay : W → ℂ
   U : W × (ℂ × ℂ) → ℂ
@@ -327,15 +330,15 @@ include hβ in
 /-- **The lift at one interface** (12.2).  Let the data be sc-smooth near `z₀`, `r(z₀) = 0`.  Then there is a number `T₁` such that for every
 `S ≥ T₁` there is a neighbourhood `O₁` of `z₀` with the following properties.
 1. `r'` and `(c̃^x, c̃^y, m̃, ϑ̃)` are sc-smooth on `O₁`, and for `r ≥ 0` the elements `(r, u)` and `(r', u')` belong to `𝒱`, with `r' = 0` iff `r = 0`.
-2. For every sc-smooth function `g` with values in `H^{3,δ}` (the remainder near the boundary of the disks) there is an sc-smooth `h'` such that
+2. For every sc-smooth function `g` on an open `O' ⊆ O₁` with values in `H^{3,δ}` (the remainder near the boundary of the disks) there is an sc-smooth `h'` such that
    `⊕̄'(r', Ξ(c̃^x, c̃^y, m̃, ϑ̃) + h')` is the transformed element on the necks `s̃ ≥ S + 1` and has the remainder `g` for `s̃ ≤ S`, and
 3. every element which is the transformed element on the necks `s̃ ≥ S` and has the remainder `g` for `s̃ ≤ S + 1` is this element. -/
 theorem exists_interfaceLift (hδ : ∀ m, o.δ m < 2 * Real.pi) (hd : d.SmoothAt O z₀) :
     ∃ T₁ : ℝ, 1 ≤ T₁ ∧ ∀ S, T₁ ≤ S → ∃ O₁ : Set (X 0), IsOpen O₁ ∧ z₀ ∈ O₁ ∧ O₁ ⊆ O ∧
       IsScSmooth (F := ScBanach.const ℝ) O₁ d.r' ∧ IsScSmooth (F := ScBanach.const W4) O₁ d.P' ∧
       (∀ x ∈ O₁, 0 ≤ d.r x → d.r x < 1 ∧ 0 ≤ d.r' x ∧ d.r' x < 1 ∧ (d.r' x = 0 ↔ d.r x = 0) ∧ oldPt hγ₀ x₀ y₀ d x ∈ vSet D o) ∧
-      ∀ g : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O g → ∃ h' : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O₁ h' ∧
-        ∀ x ∈ O₁, 0 ≤ d.r x → newPt hγ₀ x₀' y₀' d x (h' x) ∈ vSet D' o ∧
+      ∀ O' ⊆ O₁, IsOpen O' → ∀ g : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O' g → ∃ h' : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O' h' ∧
+        ∀ x ∈ O', 0 ≤ d.r x → newPt hγ₀ x₀' y₀' d x (h' x) ∈ vSet D' o ∧
           IsTransition β hβ' hγ₀ x₀ y₀ x₀' y₀' d (S + 1) S (g x) x (glueBar hβ' (newPt hγ₀ x₀' y₀' d x (h' x))) ∧
           ∀ y' : YD D' o hβ', IsTransition β hβ' hγ₀ x₀ y₀ x₀' y₀' d S (S + 1) (g x) x y' → y' = glueBar hβ' (newPt hγ₀ x₀' y₀' d x (h' x)) := by
   obtain ⟨O₂, hO₂, hz₂, hs₂, hr', hP', T₁, H₁, H₂, hT₁, hH₁, hH₂, key⟩ := exists_neckFamily (N := N) (h0 := o.δ_pos.le) (hmono := o.δ_mono)
@@ -359,31 +362,34 @@ theorem exists_interfaceLift (hδ : ∀ m, o.δ m < 2 * Real.pi) (hd : d.SmoothA
       exact ⟨e.ge, i4, fun _ => h.symm, fun _ => e⟩
     · have e : 0 < d.r' x := orbitRho_pos h i2
       exact ⟨e.le, i4, fun h' => absurd h' e.ne', fun h' => absurd h' h.ne'⟩
-  refine ⟨O₁, hO₁, hz₁, k₁.trans hs₂, IsScSmooth.of_subset hd₁ k₁ hr', IsScSmooth.of_subset hd₁ k₁ hP', fun x hx h0 => ?_, fun g hg => ?_⟩
+  refine ⟨O₁, hO₁, hz₁, k₁.trans hs₂, IsScSmooth.of_subset hd₁ k₁ hr', IsScSmooth.of_subset hd₁ k₁ hP', fun x hx h0 => ?_, fun O' hs' hO' g hg => ?_⟩
   · obtain ⟨j1, j2, j3, j4⟩ := pos x hx h0
     exact ⟨j1, j2, j3, j4, toI_mem_vSet hγ₀ x₀ y₀ h0 j1 (key x (k₁ hx)).2.1.1⟩
-  obtain ⟨h', hh', hv⟩ := exists_collar hd₁ (hH₁.mono hd₁ k₁ (IsScSmooth.of_subset hd₁ k₁)) (hH₂.mono hd₁ k₁ (IsScSmooth.of_subset hd₁ k₁))
-    (fun x hx => (key x (k₁ hx)).1.1) (fun x hx => (key x (k₁ hx)).1.2.1) (fun x hx => (key x (k₁ hx)).1.2.2.1)
-    (fun x hx => (key x (k₁ hx)).1.2.2.2) (IsScSmooth.of_subset hd₁ (k₁.trans hs₂) hg) S
-  refine ⟨h', hh', fun x hx h0 => ?_⟩
+  have hd' := isScDomain_open (X := X) hO'
+  have k' : O' ⊆ O₂ := hs'.trans k₁
+  obtain ⟨h', hh', hv⟩ := exists_collar hd' (hH₁.mono hd' k' (IsScSmooth.of_subset hd' k')) (hH₂.mono hd' k' (IsScSmooth.of_subset hd' k'))
+    (fun x hx => (key x (k' hx)).1.1) (fun x hx => (key x (k' hx)).1.2.1) (fun x hx => (key x (k' hx)).1.2.2.1)
+    (fun x hx => (key x (k' hx)).1.2.2.2) hg S
+  refine ⟨h', hh', fun x hx' h0 => ?_⟩
+  have hx : x ∈ O₁ := hs' hx'
   obtain ⟨-, ⟨i1, i2, i3, i4, i5⟩, kp, kn⟩ := key x (k₁ hx)
   obtain ⟨-, j2, -, j4⟩ := pos x hx h0
   have hmem : newPt hγ₀ x₀' y₀' d x (h' x) ∈ vSet D' o := toI_mem_vSet hγ₀ x₀' y₀' j2 i4 i5
   have hS1 : 1 ≤ S := hT₁.trans hS
   -- the values of `h'`
   have vL : ∀ p : ℝ × ℝ, 0 ≤ p.1 → p.1 ≤ S → valP (h' x) (upP p) = valP (g x) (upP p) ∧ valN (h' x) (dnP p) = valN (g x) (dnP p) := fun p h1 h2 => by
-    obtain ⟨u1, u2⟩ := hv x hx p h1
+    obtain ⟨u1, u2⟩ := hv x hx' p h1
     rw [edge_zero (by linarith), zero_smul, add_zero] at u1 u2
     exact ⟨u1, u2⟩
   have vR : ∀ p : ℝ × ℝ, S + 1 ≤ p.1 → valP (h' x) (upP p) = H₁ x p ∧ valN (h' x) (dnP p) = H₂ x p := fun p h1 => by
-    obtain ⟨u1, u2⟩ := hv x hx p (by linarith)
+    obtain ⟨u1, u2⟩ := hv x hx' p (by linarith)
     rw [edge_one (by linarith), one_smul] at u1 u2
     rw [cylX_eq _ (by linarith)] at u1
     rw [cylY_eq _ (by linarith)] at u2
     exact ⟨u1.trans (by abel), u2.trans (by abel)⟩
   have vM : ∀ p : ℝ × ℝ, S ≤ p.1 → (valP (g x) (upP p) = H₁ x p → valP (h' x) (upP p) = valP (g x) (upP p)) ∧
       (valN (g x) (dnP p) = H₂ x p → valN (h' x) (dnP p) = valN (g x) (dnP p)) := fun p h1 => by
-    obtain ⟨u1, u2⟩ := hv x hx p (by linarith)
+    obtain ⟨u1, u2⟩ := hv x hx' p (by linarith)
     rw [cylX_eq _ (by linarith)] at u1
     rw [cylY_eq _ (by linarith)] at u2
     exact ⟨fun h => by rw [u1, ← h, sub_self, smul_zero, add_zero], fun h => by rw [u2, ← h, sub_self, smul_zero, add_zero]⟩
@@ -543,17 +549,17 @@ universe u
 
 include hβ in
 /-- **The transition at one interface is sc-smooth** (12.2, 12.3 for one interface).  Let the data be sc-smooth near `z₀`, `r(z₀) = 0`, and
-`T₁`, `S`, `O₁` as in `exists_interfaceLift`.  Let `f : Z → X` be sc-smooth on an open subset `U'` of an M-polyfold, with values in `O₁ ∩ {r ≥ 0}`, let `g` be
-sc-smooth, and let `y'(z) ∈ Y_{D'}` be the transformed element for `f(z)`: on the necks `s̃ ≥ S` it is given by the domain isomorphism and the shifts, and
+`T₁`, `S`, `O₁` as in `exists_interfaceLift`.  Let `f : Z → X` be sc-smooth on an open subset `U'` of an M-polyfold, with values in `O' ∩ {r ≥ 0}`, `O' ⊆ O₁` open, let `g` be
+sc-smooth on `O'`, and let `y'(z) ∈ Y_{D'}` be the transformed element for `f(z)`: on the necks `s̃ ≥ S` it is given by the domain isomorphism and the shifts, and
 on the collars `s̃ ≤ S + 1` of the disks it has the remainder `g(f(z))`.  Then
 1. `y' : U' → Y_{D'}` is sc-smooth;
 2. on the open set `U' ∩ y'⁻¹(𝒲)`, which contains the points with `r = 0`, the coretraction `K(y'(z)) ∈ 𝒱'` is sc-smooth in `z`, `⊕̄'(K(y'(z))) = y'(z)`, and
    `K(y'(z))` is the image of the lift `(r', Ξ(c̃^x, c̃^y, m̃, ϑ̃) + h')` under the retraction `K ∘ ⊕̄'`. -/
 theorem interface_transition (hδ : ∀ m, o.δ m < 2 * Real.pi) (hd : d.SmoothAt O z₀) (A : AveragingCoordinate (orbitLoop hγ₀)) :
     ∃ T₁ : ℝ, 1 ≤ T₁ ∧ ∀ S, T₁ ≤ S → ∃ O₁ : Set (X 0), IsOpen O₁ ∧ z₀ ∈ O₁ ∧ O₁ ⊆ O ∧
-      ∀ g : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O g → ∃ h' : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O₁ h' ∧
+      ∀ O' ⊆ O₁, IsOpen O' → ∀ g : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O' g → ∃ h' : X 0 → (WeightedOrbit.sc o) 0, IsScSmooth O' h' ∧
         ∀ {Z : Type u} [TopologicalSpace Z] [T2Space Z] [ParacompactSpace Z] (R : MPolyfold Z) (f : Z → X 0) (U' : Set Z),
-          R.IsScSmoothOn (scPolyfold X) f U' → (∀ z ∈ U', f z ∈ O₁ ∧ 0 ≤ d.r (f z)) → ∀ y' : Z → YD D' o hβ',
+          R.IsScSmoothOn (scPolyfold X) f U' → (∀ z ∈ U', f z ∈ O' ∧ 0 ≤ d.r (f z)) → ∀ y' : Z → YD D' o hβ',
           (∀ z ∈ U', IsTransition β hβ' hγ₀ x₀ y₀ x₀' y₀' d S (S + 1) (g (f z)) (f z) (y' z)) →
           R.IsScSmoothOn (yPolyfold D' o hβ') y' U' ∧
           R.IsScSmoothOn (izPolyfold D' o) (fun z => corK hβ' hγ₀ A (y' z)) (U' ∩ y' ⁻¹' wSet hβ' hγ₀ A) ∧
@@ -563,20 +569,21 @@ theorem interface_transition (hδ : ∀ m, o.δ m < 2 * Real.pi) (hd : d.SmoothA
   obtain ⟨T₁, hT₁, key⟩ := exists_interfaceLift hβ hβ' hγ₀ x₀ y₀ x₀' y₀' d hδ hd
   refine ⟨T₁, hT₁, fun S hS => ?_⟩
   obtain ⟨O₁, hO₁, hz₁, hs₁, hr', hP', hpos, hg⟩ := key S hS
-  refine ⟨O₁, hO₁, hz₁, hs₁, fun g hgs => ?_⟩
-  obtain ⟨h', hh', hv⟩ := hg g hgs
+  refine ⟨O₁, hO₁, hz₁, hs₁, fun O' hs' hO' g hgs => ?_⟩
+  obtain ⟨h', hh', hv⟩ := hg O' hs' hO' g hgs
   refine ⟨h', hh', fun {Z} _ _ _ R f U' hf hfO y' hy' => ?_⟩
   have e : ∀ z ∈ U', y' z = glueBar hβ' (newPt hγ₀ x₀' y₀' d (f z) (h' (f z))) := fun z hz =>
     (hv (f z) (hfO z hz).1 (hfO z hz).2).2.2 _ (hy' z hz)
-  have hm : MapsTo f U' O₁ := fun z hz => (hfO z hz).1
+  have hm' : MapsTo f U' O' := fun z hz => (hfO z hz).1
+  have hm : MapsTo f U' O₁ := fun z hz => hs' (hfO z hz).1
   have s1 : R.IsScSmoothOn icoPolyfold (fun z => toI (d.r' (f z))) U' := isScSmoothOn_ico_iff.2
     ((IsScSmoothOn.comp (isScSmoothOn_sc hO₁ hr') hf hm).congr fun z hz => by
-      obtain ⟨-, j1, j2, -⟩ := hpos (f z) (hfO z hz).1 (hfO z hz).2
+      obtain ⟨-, j1, j2, -⟩ := hpos (f z) (hs' (hfO z hz).1) (hfO z hz).2
       exact (coe_toI j1 j2).symm)
   have s2 : R.IsScSmoothOn (zdPolyfold D' o) (fun z => zdLift hγ₀ x₀' y₀' ((d.P' (f z), h' (f z)) : (zdSc o) 0)) U' :=
     IsScSmoothOn.comp (g := zdLift hγ₀ x₀' y₀') (f := fun z => ((d.P' (f z), h' (f z)) : (zdSc o) 0)) (isScSmoothMap_zdLift hγ₀ x₀' y₀')
       (isScSmoothOn_sc_pair (IsScSmoothOn.comp (isScSmoothOn_sc hO₁ hP') hf hm)
-      (IsScSmoothOn.comp (isScSmoothOn_sc hO₁ hh') hf hm)) (mapsTo_univ _ _)
+      (IsScSmoothOn.comp (isScSmoothOn_sc hO' hh') hf hm')) (mapsTo_univ _ _)
   have s3 : R.IsScSmoothOn (yPolyfold D' o hβ') y' U' := (IsScSmoothOn.comp (isScSmoothOn_glueBar hβ') (IsScSmoothOn.prodMk s1 s2)
     fun z hz => (hv (f z) (hfO z hz).1 (hfO z hz).2).1).congr fun z hz => (e z hz).symm
   have hW := s3.continuousOn.isOpen_inter_preimage hf.isOpen (isOpen_wSet hβ' hγ₀ A)
@@ -633,7 +640,7 @@ example (x₀ : stdPair.X.Dec) (y₀ : stdPair.Y.Dec) (γ₀ : S1 → RN 2) (hγ
     (exampleTransData_smoothAt doubleCircle (z₀ := ((0, (1, 1, 0, 0)), 0)) rfl)
   refine ⟨T₁, hT₁, fun S hS ε hε => ?_⟩
   obtain ⟨O₁, hO₁, hz₁, -, -, -, -, hg⟩ := key S hS
-  obtain ⟨h', -, hv⟩ := hg (fun _ => 0) ((ScOperator.zeroOp _ _).isScSmooth (isScDomain_univ _))
+  obtain ⟨h', -, hv⟩ := hg O₁ subset_rfl hO₁ (fun _ => 0) ((ScOperator.zeroOp _ _).isScSmooth (isScDomain_open hO₁))
   have hc : Continuous fun r : ℝ => (((r, (1, 1, 0, 0)), 0) : (rParSc doubleCircle) 0) := by
     change Continuous fun r : ℝ => (((r, (1, 1, 0, 0)), 0) : (ℝ × W4) × (WeightedOrbit.sc doubleCircle) 0)
     fun_prop
