@@ -56,6 +56,7 @@ import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
 import SFT.Building.OrbitsCountable
+import SFT.Building.PlaneExample
 import SFT.Building.PunctureTransition
 import SFT.Building.RelativePrimitive
 import SFT.Building.SliceChart
