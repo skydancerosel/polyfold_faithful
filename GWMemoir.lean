@@ -2615,6 +2615,14 @@ import GWMemoir.General.ExponentialCharts
 import GWMemoir.General.ExponentialData
 import GWMemoir.General.ExponentialNeighbourhoods
 import GWMemoir.General.ComplexTransport
+import GWMemoir.General.HolAtlas
+import GWMemoir.General.LocalGluing
+import GWMemoir.General.DiskStructure
+import GWMemoir.General.GluedSurface
+import GWMemoir.General.GluedNecks
+import GWMemoir.General.GluedCharts
+import GWMemoir.General.DiskSymmetry
+import GWMemoir.General.DiskStructureExists
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
