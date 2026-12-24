@@ -6,6 +6,10 @@ import SFT.Building.BuildingAut
 import SFT.Building.BuildingIso
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
+import SFT.Building.CRCoreNodes
+import SFT.Building.CRFirstOrder
+import SFT.Building.CRNodeSurface
+import SFT.Building.CRNodes
 import SFT.Building.ClassCongr
 import SFT.Building.ComponentSurface
 import SFT.Building.Constraints
@@ -43,6 +47,7 @@ import SFT.Building.NodeTransition
 import SFT.Building.OrbitsCountable
 import SFT.Building.PunctureTransition
 import SFT.Building.SliceChart
+import SFT.Building.SmoothLevels
 import SFT.Building.SphereSurface
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
