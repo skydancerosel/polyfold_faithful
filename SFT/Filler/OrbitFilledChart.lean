@@ -332,6 +332,7 @@ theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (
           (F : YD D (orbitRN P c hi h0 hmono) hβ → ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0)
           (h : RetractData (yPolyfold D (orbitRN P c hi h0 hmono) hβ) ({v : ℝ × Par4 | 0 ≤ v.1} ×ˢ univ) Ω R (glueO P c hi h0 hmono D hβ p₀ h₀) W F)
           (V : Set ((ℝ × Par4) × (pairSc 3 δ h0.le hmono (Option (Fin n))) 0)) (hV : IsOpen V) (hm : ((0 : ℝ × Par4), h₀) ∈ V),
+          (∀ x ∈ V, x.1.1 < 1) ∧
           (yPolyfold D (orbitRN P c hi h0 hmono) hβ).IsChart h.chart ∧
           YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀) ∈ W ∧ F (YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀)) = 0 ∧
           (∀ x, x ∈ h.chart.model.O ↔ x ∈ S.cdom V h₀ ∧ StrongRetr.r (S.retr h₀) x = x) ∧
@@ -365,7 +366,7 @@ theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (
         ⟨x.1.1, hr⟩ x.1.2 (swapSc n δ h0.le hmono 0 (h₀ + x.2)) :=
       congrArg (glueBar hβ) (Prod.ext (Subtype.ext (toIco_coe hr)) rfl)
     rw [e]; exact h3
-  refine ⟨Ω, R, W, F, h, V, hV, hm, h.isChart, hnode, hF0, hO', hCR, hfill hV hh hm, fun x hx => ⟨fun h3 => ?_, fun ⟨h3, h4⟩ => ?_⟩⟩
+  refine ⟨Ω, R, W, F, h, V, hV, hm, hV1, h.isChart, hnode, hF0, hO', hCR, hfill hV hh hm, fun x hx => ⟨fun h3 => ?_, fun ⟨h3, h4⟩ => ?_⟩⟩
   · have hxD : x.1 ∈ S.D ∩ S.C := ⟨hx.2.1, hx.1⟩
     have g1 : S.ρ x.1 0 (orbCR P c h0 hmono hA p₀ hβ (S.base (SpliceFiller.tr h₀ x))) = orbCR P c h0 hmono hA p₀ hβ (S.base (SpliceFiller.tr h₀ x)) :=
       rhoOp_idem hβ (N.lt_half hxD) 0 _
