@@ -6,6 +6,7 @@ import SFT.Building.AreaLocal
 import SFT.Building.AreaTarget
 import SFT.Building.Building
 import SFT.Building.BuildingAut
+import SFT.Building.BuildingForms
 import SFT.Building.BuildingIso
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
@@ -31,6 +32,7 @@ import SFT.Building.EndSpacesExample
 import SFT.Building.EndStokes
 import SFT.Building.ExponentialTerms
 import SFT.Building.FloorSlice
+import SFT.Building.FormsAlong
 import SFT.Building.GluedFloors
 import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
