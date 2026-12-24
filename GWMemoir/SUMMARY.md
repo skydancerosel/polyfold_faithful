@@ -12,10 +12,11 @@ The Polyfolds of Gromov–Witten Theory* (Memoirs AMS 1179, 2017). Its main resu
 invariants exist as integrals over perturbed solution sets.
 
 We formalized the book in the proof assistant Lean 4, and then asked: with the definitions as we read them, does
-Theorem 1.12 go through, and does it give the known numbers? The answer has two parts:
+Theorem 1.12 go through, and does it give the known numbers? In short:
 
 - Theorem 1.12 is proved in general, for every closed symplectic manifold of positive dimension.
-- In two cases the number is computed. These have their own, more explicit constructions.
+- For constant spheres with three marked points the general invariant is computed, in every such manifold. It is not zero.
+- In two further cases the number is computed with separate, more explicit constructions.
 
 ## The general theorem
 
@@ -36,7 +37,19 @@ forgets the map and stabilizes the domain. The integral is over the oriented sol
 There is no unproved hypothesis. The points where this statement differs from the memoir's wording are listed below,
 under "What is not proved".
 
-## Two computed cases
+## A value of the general invariant
+
+Take $A=0$, $g=0$, $m=3$, and forms with $\deg\alpha_1+\deg\alpha_2+\deg\alpha_3=\dim Q$. For every closed symplectic
+manifold $(Q,\omega)$ of positive dimension, the map $\Psi$ of the general theorem satisfies
+$$\Psi([\alpha_1],[\alpha_2],[\alpha_3])([1])=\int_Q\alpha_1\wedge\alpha_2\wedge\alpha_3 ,$$
+where $Q$ is oriented by $\omega$. This is the classical value. In particular
+$\Psi([1],[1],[\omega^d])([1])=\int_Q\omega^d>0$ for $2d=\dim Q$, so $\Psi$ is not zero if $Q$ is not empty.
+
+The solutions are the constant maps, and evaluation at a marked point identifies them with $Q$. The equation is
+transversal there, so no perturbation is needed. The sign is not a choice: it is proved that the orientation
+of the solution set is the orientation of $Q$ by $\omega$.
+
+## Two computed cases with their own constructions
 
 |  | Case 1 | Case 2 |
 |---|---|---|
@@ -96,8 +109,9 @@ perturbation gives the same number is the book's Theorem 16.6.6.
 ## What this shows
 
 With the definitions as we read them, the theory does what it was built for. In general it produces the spaces, the
-orientation, the perturbations and invariants which do not depend on the choices. In the two cases it gives the known values, including a fraction and a sign that come only from
-symmetries and multivalued perturbations.
+orientation, the perturbations and invariants which do not depend on the choices, and these are not always zero. In the
+computed cases it gives the known values, including a fraction and a sign that come only from symmetries and
+multivalued perturbations.
 
 ## What is not proved
 
@@ -109,8 +123,8 @@ symmetries and multivalued perturbations.
   $\Psi$ for different weights are not compared. For general $\beta$, super-symmetry includes the permutation of the marked
   points on $\overline{M}_{g,m}$. The memoir uses the exponential map of a metric; the general construction here allows
   other local additions as well.
-- **Values in general.** The general theorem says that the invariants exist and do not depend on the choices. It does not
-  compute them, and it is not proved that the two computed cases are special cases of it in Lean.
+- **Other values.** The general invariant is computed only for class 0, genus 0 and three marked points. It is not
+  proved in Lean that cases 1 and 2 are special cases of the general theorem.
 - **The space in case 2.** $Z$ is defined by the domains listed above and by null-homotopic maps. It is not proved that
   every stable map of genus 1 and class 0 with a smooth or once-noded domain has such a domain. Maps of degree 0
   that are not null-homotopic are not in $Z$.
@@ -134,10 +148,12 @@ the project lead.
 The full list of statements and limits is in `GWMemoir/README.md`.
 
 | Statement | Name in Lean | File in `GWMemoir/` |
-|------------------------|----------------------------------|----------------------------------------|
+|----------------------|--------------------------------------|---------------------------------------|
 | **Theorem 1.12 in general** | `gromovWitten_theorem_1_12` | `General/GromovWittenTheorem.lean` |
-| The same with homology classes | `gromovWitten_theorem_1_12_homology` | `General/GromovWittenHomology.lean` |
-| Super-symmetry, all permutations | `IsGromovWittenMap.perm` | `General/GromovWittenPermutation.lean` |
+| With homology classes | `gromovWitten_theorem_1_12_homology` | `General/GromovWittenHomology.lean` |
+| Super-symmetry | `IsGromovWittenMap.perm` | `General/GromovWittenPermutation.lean` |
+| **Constant spheres** | `IsGromovWittenMap.constant_eq_integral` | `General/GromovWittenConstant.lean` |
+| $\Psi$ is not zero | `IsGromovWittenMap.constant_ne_zero` | `General/GromovWittenConstant.lean` |
 | Case 1, standard $J$ | `p1kr_theorem_1_12_weights` | `P1Kr1.lean` |
 | Case 1, any $J$ | `p1ks_theorem_1_12_J_Z_weights` | `P1Ks14.lean` |
 | Case 2, Theorem 1.12 | `g2f_main` | `G2G2.lean` |
