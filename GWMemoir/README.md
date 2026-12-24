@@ -8,6 +8,9 @@ It is a separate Lean library (`lake build GWMemoir`); nothing in `Polyfold/` im
 Statements carry the memoir's labels (`memoir_theorem_2_46`, `memoir_lemma_5_12`, …) and are proved
 from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound` are used.
 
+A three-page summary of the two main cases, with what is proved and what is not, is in [`SUMMARY.pdf`](SUMMARY.pdf)
+([source](SUMMARY.md)).
+
 ## First instances
 
 For three-pointed spheres in a flat torus T^{2n} = E/Λ (Λ cocompact, constant compatible J₀, class
