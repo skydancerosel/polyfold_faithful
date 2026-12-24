@@ -25,8 +25,11 @@ import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
 import SFT.Building.EndClass
 import SFT.Building.EndCoefficients
+import SFT.Building.EndCylinder
+import SFT.Building.EndCylinderIndex
 import SFT.Building.EndForms
 import SFT.Building.EndLocalization
+import SFT.Building.EndSections
 import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
 import SFT.Building.EndStokes
