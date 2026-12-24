@@ -34,9 +34,13 @@ add up to the index, and it is super-symmetric.
   how we read the statement of the memoir for general `β`.
 * *Poincaré duality.*  The class `[β] ∈ H^*(M̄_{g,m}; ℝ)` takes the place of `PD(τ)`, and `Ψ` has values in the dual space of
   `H^*(M̄_{g,m}; ℝ)`.  Poincaré duality on `M̄_{g,m}` is not proved here.  For a linear map `PD` from a space of homology classes to
-  `H^*(M̄_{g,m}; ℝ)` the pairing with homology classes is `theorem_1_12_homology`.
+  `H^*(M̄_{g,m}; ℝ)` the statement with homology classes is `gromovWitten_theorem_1_12_homology` (`GromovWittenHomology`).
 * *The class.*  `A` is a linear form `c` on `H²(Q; ℝ)`, a real class.  The index `2 c₁(A) + (dim_ℝ Q - 6)(1 - g) + 2m` is then a real number, and
   the hypothesis `IsGromovWittenIndex` says that it is the integer `d`.
+* *Negative index.*  `Ψ = 0` is then part of the definition `IsGromovWittenMap`, as in the memoir.  What is proved is that perturbations in
+  general position exist and that all their solution sets are empty.
+* *Good data.*  In Definition 3.6 (3) of the memoir the maps near `u` are written with the exponential map of a metric.  Here any local
+  addition is allowed which is flat near the values used, so there are more charts than in the memoir.
 * `dim Q > 0`.  The weights `0 < δ₀ < δ₁ < … < 2π` of the function spaces are fixed, as in the memoir; the maps `Ψ` for different sequences
   of weights are not compared here.
 

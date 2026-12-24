@@ -1,5 +1,5 @@
 ---
-title: "Two Gromov–Witten invariants from polyfolds, in Lean"
+title: "Gromov–Witten invariants from polyfolds, in Lean"
 subtitle: "What is proved, and what is not"
 ---
 
@@ -12,7 +12,31 @@ The Polyfolds of Gromov–Witten Theory* (Memoirs AMS 1179, 2017). Its main resu
 invariants exist as integrals over perturbed solution sets.
 
 We formalized the book in the proof assistant Lean 4, and then asked: with the definitions as we read them, does
-Theorem 1.12 go through in actual cases, and does it give the known numbers? This was done for two cases.
+Theorem 1.12 go through, and does it give the known numbers? The answer has two parts:
+
+- Theorem 1.12 is proved in general, for every closed symplectic manifold of positive dimension.
+- In two cases the number is computed. These have their own, more explicit constructions.
+
+## The general theorem
+
+Let $(Q,\omega)$ be a closed symplectic manifold of positive dimension, $A$ a class, and $2g+m\ge 3$. There is
+exactly one multilinear map $\Psi$ with
+$$\Psi([\alpha_1],\dots,[\alpha_m])([\beta])=\int \gamma^*\beta\wedge\mathrm{ev}_1^*\alpha_1\wedge\dots\wedge\mathrm{ev}_m^*\alpha_m$$
+for all compatible almost complex structures $J$, all admissible coverings by charts and all small perturbations in
+general position. Here $\beta$ is a closed form on the space $\overline{M}_{g,m}$ of stable curves, and $\gamma$
+forgets the map and stabilizes the domain. The integral is over the oriented solution set of the perturbed equation.
+
+- Compatible $J$, coverings and perturbations as required exist.
+- Every integer value of the index is included. For index 0 the integral is a weighted signed count. For negative index
+  the perturbed solution sets are empty and $\Psi=0$.
+- $\Psi$ is 0 if the degrees do not add up to the index.
+- $\Psi$ is super-symmetric: permuting the classes together with the marked points on $\overline{M}_{g,m}$ gives
+  the usual sign for forms of even and odd degree.
+
+There is no unproved hypothesis. The points where this statement differs from the memoir's wording are listed below,
+under "What is not proved".
+
+## Two computed cases
 
 |  | Case 1 | Case 2 |
 |---|---|---|
@@ -71,21 +95,28 @@ perturbation gives the same number is the book's Theorem 16.6.6.
 
 ## What this shows
 
-In these two cases the theory, with the definitions as we read them, does what it was built for. It produces the
-spaces, the orientation, the perturbations and the known values, including a fraction and a sign that come only from
+With the definitions as we read them, the theory does what it was built for. In general it produces the spaces, the
+orientation, the perturbations and invariants which do not depend on the choices. In the two cases it gives the known values, including a fraction and a sign that come only from
 symmetries and multivalued perturbations.
 
 ## What is not proved
 
-- **Other cases.** Theorem 1.12 in general is not proved. Apart from the two cases above and a simpler one (constant
-  spheres with three or four marked points in a flat torus), nothing is proved here: not for a general symplectic
-  manifold, not for genus 2 or more, not for other classes.
+- **Poincaré duality on $\overline{M}_{g,m}$.** The memoir pairs $\Psi$ with homology classes $\tau$ through their Poincaré
+  duals. Here a cohomology class $[\beta]$ takes the place of the dual of $\tau$, and $\Psi$ has values in the dual space of
+  $H^*(\overline{M}_{g,m})$. For any linear map from homology classes to $H^*(\overline{M}_{g,m})$ in the place of the
+  duality, the memoir's form of the statement is proved. The duality itself is not proved.
+- **Reading of the general theorem.** $A$ is a real class. The weights of the function spaces are fixed, and the maps
+  $\Psi$ for different weights are not compared. For general $\beta$, super-symmetry includes the permutation of the marked
+  points on $\overline{M}_{g,m}$. The memoir uses the exponential map of a metric; the general construction here allows
+  other local additions as well.
+- **Values in general.** The general theorem says that the invariants exist and do not depend on the choices. It does not
+  compute them, and it is not proved that the two computed cases are special cases of it in Lean.
 - **The space in case 2.** $Z$ is defined by the domains listed above and by null-homotopic maps. It is not proved that
   every stable map of genus 1 and class 0 with a smooth or once-noded domain has such a domain. Maps of degree 0
   that are not null-homotopic are not in $Z$.
-- **The complex structure.** In case 2 it is constant. In case 1 every smooth compatible one is allowed, but the
+- **The complex structure in the two cases.** In case 2 it is constant. In case 1 every smooth compatible one is allowed, but the
   structures for a general one are carried over from the standard one.
-- **The space of curves.** The memoir's invariant also takes classes from the space of stable curves. In case 1 that
+- **The space of curves in the two cases.** In case 1 that
   space is a point. In case 2 the factor $\overline{M}_{1,1}$ is left out.
 - **Comparison with the memoir in case 2.** The memoir's construction is followed, but independence of the polyfold
   structure from the auxiliary choices is proved only in case 1. In case 2 the value is the same for all choices.
@@ -100,12 +131,15 @@ the project lead.
 
 ## Where to look
 
+The full list of statements and limits is in `GWMemoir/README.md`.
+
 | Statement | Name in Lean | File in `GWMemoir/` |
-|---|---|---|
+|------------------------|----------------------------------|----------------------------------------|
+| **Theorem 1.12 in general** | `gromovWitten_theorem_1_12` | `General/GromovWittenTheorem.lean` |
+| The same with homology classes | `gromovWitten_theorem_1_12_homology` | `General/GromovWittenHomology.lean` |
+| Super-symmetry, all permutations | `IsGromovWittenMap.perm` | `General/GromovWittenPermutation.lean` |
 | Case 1, standard $J$ | `p1kr_theorem_1_12_weights` | `P1Kr1.lean` |
 | Case 1, any $J$ | `p1ks_theorem_1_12_J_Z_weights` | `P1Ks14.lean` |
 | Case 2, Theorem 1.12 | `g2f_main` | `G2G2.lean` |
 | Case 2, the value | `g3g_main`, `g3g_main_std` | `G3E6.lean` |
 | Case 2, the sign | `g3d_orKer_conj`, `g3Br_frWt` | `G3D3.lean`, `G3D7.lean` |
-
-The full list of statements and limits is in `GWMemoir/README.md`.

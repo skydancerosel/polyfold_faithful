@@ -2723,6 +2723,7 @@ import GWMemoir.General.GromovWittenTheorem
 import GWMemoir.General.Theorem112Symmetry
 import GWMemoir.General.KoszulSign
 import GWMemoir.General.GromovWittenPermutation
+import GWMemoir.General.GromovWittenHomology
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy
