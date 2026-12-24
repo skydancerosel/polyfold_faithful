@@ -5,7 +5,7 @@ import SFT.Orbit.OrbitPolyfold
 
 Fish–Hofer, *Polyfold and SFT Notes II* (arXiv 1808.04939), Theorem 3.22 (2) (= 3.64 (2)); blueprint 13.1.
 
-* **`gluePos_of_agree`**: let `z = (r, (a, w)) ∈ X` and `(r, u) ∈ V` with `a(r, u) = a`.  If `u^x = w` for `s ≤ R/2 + 1` and
+* **`gluedFun_of_agree`**, **`gluePos_of_agree`**: let `z = (r, (a, w)) ∈ X` and `(r, u) ∈ V` with `a(r, u) = a`.  If `u^x = w` for `s ≤ R/2 + 1` and
   `u^y = (-φ(r)) ∗ w` for `-s' ≤ R/2 + 1`, then `⊕̄(r, u) = z`, for every cut-off function `β`.
 * `corK_agree_fst`, `corK_agree_snd`, `corH_agree_fst`, `corH_agree_snd`: `H` and `K` have this property.
 * `cutoffChange hβ hβ'`: the identity of the set `Y`, from the structure for `β` to the structure for `β'`.  In the text the set `Y` does
@@ -40,22 +40,20 @@ lemma tShift_tShift_neg (c : ℝ) (w : Tgt N) : tShift c (tShift (-c) w) = w := 
 
 lemma tShift_neg_tShift (c : ℝ) (w : Tgt N) : tShift (-c) (tShift c w) = w := Prod.ext (add_neg_cancel_right _ _) rfl
 
-/-- **The gluing of a pair which agrees with `w`** on `s ≤ R/2 + 1` and on `-s' ≤ R/2 + 1`. -/
-theorem gluePos_of_agree {q : Ico (0 : ℝ) 1 × ZD D o} (hq : q ∈ vPos D o) (z : XD D o hβ) (hr : (q.1 : ℝ) = z.1)
-    (ha : aBar q = XDot.par hβ z.2)
-    (hx : ∀ (p : HalfP) (h : p.1.1 ≤ expProfile (XDot.par hβ z.2).abs), p.1.1 ≤ expProfile (XDot.par hβ z.2).abs / 2 + 1 →
-      q.2.1.1 (sigmaP x₀ p) = XDot.map hβ z.2 (zPt x₀ y₀ (XDot.par hβ z.2) p h))
-    (hy : ∀ (p : HalfN) (h : -expProfile (XDot.par hβ z.2).abs ≤ p.1.1), -p.1.1 ≤ expProfile (XDot.par hβ z.2).abs / 2 + 1 →
-      q.2.1.2.2 (sigmaN y₀ p) = tShift (-expProfile z.1) (XDot.map hβ z.2 (zPtN x₀ y₀ (XDot.par hβ z.2) p h))) :
-    gluePos hβ q = z := by
-  refine Prod.ext (Subtype.ext ((coe_posPart hq.2).trans hr)) (XDot.ext' hβ ((par_gluedPt hβ hq).trans ha) ?_)
-  refine (map_gluedPt hβ hq).trans ?_
+include hβ in
+/-- **The glued map of a pair which agrees with `w`** on `s ≤ R/2 + 1` and on `-s' ≤ R/2 + 1` is `w`. -/
+theorem gluedFun_of_agree {q : Ico (0 : ℝ) 1 × ZD D o} {a : D.GluePar} (ha0 : a.abs ≠ 0) (ha : aBar q = a)
+    {w : D.X.Pt × D.Y.Pt → Tgt N} (hw : ∀ z ∉ Z a, w z = 0)
+    (hx : ∀ (p : HalfP) (h : p.1.1 ≤ expProfile a.abs), p.1.1 ≤ expProfile a.abs / 2 + 1 →
+      q.2.1.1 (sigmaP x₀ p) = w (zPt x₀ y₀ a p h))
+    (hy : ∀ (p : HalfN) (h : -expProfile a.abs ≤ p.1.1), -p.1.1 ≤ expProfile a.abs / 2 + 1 →
+      q.2.1.2.2 (sigmaN y₀ p) = tShift (-expProfile q.1) (w (zPtN x₀ y₀ a p h))) : gluedFun β q = w := by
   rw [gluedFun, ha]
-  refine ext_twoPt (XDot.abs_ne hβ z.2) (fun _ h => glueFun_of_notMem h) (XDot.map_zero hβ z.2) x₀ y₀ fun p hp => ?_
-  rw [glueFun_twoPt β (XDot.abs_ne hβ z.2)]
-  set R := expProfile (XDot.par hβ z.2).abs with hR
-  set θ : S1 := (glTwist (GluePar.coord x₀ y₀ (XDot.par hβ z.2)) : S1) with hθ
-  set v := XDot.map hβ z.2 (twoPt x₀ y₀ p (lowPt R θ p hp)) with hv
+  refine ext_twoPt ha0 (fun _ h => glueFun_of_notMem h) hw x₀ y₀ fun p hp => ?_
+  rw [glueFun_twoPt β ha0]
+  set R := expProfile a.abs with hR
+  set θ : S1 := (glTwist (GluePar.coord x₀ y₀ a) : S1) with hθ
+  set v := w (twoPt x₀ y₀ p (lowPt R θ p hp)) with hv
   have h1 : β (p.1.1 - R / 2) • q.2.1.1 (sigmaP x₀ p) = β (p.1.1 - R / 2) • v := by
     rcases le_or_gt p.1.1 (R / 2 + 1) with h | h
     · rw [hx p hp h]; rfl
@@ -66,10 +64,22 @@ theorem gluePos_of_agree {q : Ico (0 : ℝ) 1 × ZD D o} (hq : q ∈ vPos D o) (
     linarith
   have h2 : β (-(p.1.1 - R / 2)) • tShift (expProfile q.1) (q.2.1.2.2 (sigmaN y₀ (lowPt R θ p hp))) = β (-(p.1.1 - R / 2)) • v := by
     rcases le_or_gt (-(p.1.1 - R)) (R / 2 + 1) with h | h
-    · rw [hy (lowPt R θ p hp) h0 h, hr, tShift_tShift_neg, zPtN, upPt_lowPt hp h0]
+    · rw [hy (lowPt R θ p hp) h0 h, tShift_tShift_neg, zPtN, upPt_lowPt hp h0]
     · rw [hβ.zero_of_ge (by linarith), zero_smul, zero_smul]
   refine (congrArg₂ (· + ·) h1 h2).trans ?_
   rw [← add_smul, add_comm (β _), hβ.symm, one_smul]
+
+/-- **The gluing of a pair which agrees with `w`** on `s ≤ R/2 + 1` and on `-s' ≤ R/2 + 1`. -/
+theorem gluePos_of_agree {q : Ico (0 : ℝ) 1 × ZD D o} (hq : q ∈ vPos D o) (z : XD D o hβ) (hr : (q.1 : ℝ) = z.1)
+    (ha : aBar q = XDot.par hβ z.2)
+    (hx : ∀ (p : HalfP) (h : p.1.1 ≤ expProfile (XDot.par hβ z.2).abs), p.1.1 ≤ expProfile (XDot.par hβ z.2).abs / 2 + 1 →
+      q.2.1.1 (sigmaP x₀ p) = XDot.map hβ z.2 (zPt x₀ y₀ (XDot.par hβ z.2) p h))
+    (hy : ∀ (p : HalfN) (h : -expProfile (XDot.par hβ z.2).abs ≤ p.1.1), -p.1.1 ≤ expProfile (XDot.par hβ z.2).abs / 2 + 1 →
+      q.2.1.2.2 (sigmaN y₀ p) = tShift (-expProfile z.1) (XDot.map hβ z.2 (zPtN x₀ y₀ (XDot.par hβ z.2) p h))) :
+    gluePos hβ q = z := by
+  refine Prod.ext (Subtype.ext ((coe_posPart hq.2).trans hr)) (XDot.ext' hβ ((par_gluedPt hβ hq).trans ha) ?_)
+  exact (map_gluedPt hβ hq).trans (gluedFun_of_agree hβ x₀ y₀ (XDot.abs_ne hβ z.2) ha (XDot.map_zero hβ z.2) hx
+    fun p h h' => by rw [hr]; exact hy p h h')
 
 /-! ## 2. The coretractions -/
 
