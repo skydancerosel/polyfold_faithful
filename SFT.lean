@@ -4,10 +4,13 @@ import SFT.Building.AreaLocal
 import SFT.Building.Building
 import SFT.Building.BuildingAut
 import SFT.Building.BuildingIso
+import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
 import SFT.Building.ClassCongr
 import SFT.Building.ComponentSurface
 import SFT.Building.Constraints
+import SFT.Building.ConstraintsExample
+import SFT.Building.ConstraintsExist
 import SFT.Building.CylinderDegree
 import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
@@ -19,6 +22,7 @@ import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
 import SFT.Building.ExponentialTerms
 import SFT.Building.FloorSlice
+import SFT.Building.GluedFloors
 import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
 import SFT.Building.InterfaceTransitionLift
@@ -26,11 +30,13 @@ import SFT.Building.InterfaceTransitionPair
 import SFT.Building.MapChange
 import SFT.Building.MapSpace
 import SFT.Building.MapSpaceCenter
+import SFT.Building.MapSpaceExample
 import SFT.Building.MapSpaceFamily
 import SFT.Building.MapSpaceGroup
 import SFT.Building.MapSpaceShift
 import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
+import SFT.Building.MultiGlue
 import SFT.Building.MultiSurface
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
