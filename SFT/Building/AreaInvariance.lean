@@ -319,9 +319,9 @@ theorem IsEndMap.reduce {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [F
     (hNM : N ⊆ M) (hM : ∀ x ∈ M, x ∉ P → u x ∈ K) [Nonempty X.S] :
     X.surfaceIntegral (pullOm H.om u) = X.conn.surfaceIntegral (formPull (X := X.conn) τ fun y => e (u y)) ∧
       ∀ z ∉ P, C1Or (X := X.conn) (e '' K) M (fun y => e (u y)) z := by
-  refine ⟨(hr.integral X.conn u (h.finite_P.union h.finite_N).toFinset (fun p hp => ?_) (fun x hx => ?_)
+  refine ⟨(hr.integral X.conn u (h.finite_P.union h.finite_N).toFinset finite_empty (fun p hp => ?_) (fun x hx => ?_)
     (h.integrable hk ‹_›)).2, fun z hz => ⟨fun hn => ?_, fun hn => ?_⟩⟩
-  · exact h.polarEnd hk he hP (fun x hx => hM x (hNM hx)) ((Set.Finite.mem_toFinset _).1 hp)
+  · rw [union_empty]; exact h.polarEnd hk he hP (fun x hx => hM x (hNM hx)) ((Set.Finite.mem_toFinset _).1 hp)
   · have hx' : x ∉ P ∪ N := fun a => hx ((Set.Finite.mem_toFinset _).2 a)
     exact h.smooth x (fun a => hx' (Or.inl a)) fun a => hx' (Or.inr a)
   · exact ((he.of_le (by simp)) _).comp z (h.smooth z hz fun a => hn (hNM a))
@@ -461,11 +461,17 @@ section Trivial
 
 variable [T2Space Q] [CompactSpace Q] {B : BuildingData H X}
 
-/-- **The area of a trivial cylinder is `0`**, for every map with ends at the punctures. -/
-theorem BuildingData.area_eq_zero_of_isTrivialCyl (hk : 3 ≤ k) (hB : IsEndMap H X k B.punct X.nodalPts B.u) {x : X.S}
-    (ht : B.IsTrivialCyl x) : B.area x = 0 := by
+omit [T2Space Q] [CompactSpace Q] in
+/-- **The homotopy of a trivial cylinder**, on the component without the two punctures: it ends at a map with values in the orbit, and
+accumulates at the punctures on the orbit only. -/
+theorem BuildingData.IsTrivialCyl.exists_homotopy {x : X.S} (ht : B.IsTrivialCyl x) :
+    ∃ (z z' : X.S) (R : orbits H) (γ : EmbeddedLoop E Q) (f : unitInterval → X.S → Q), z ∈ B.posAll ∧ z' ∈ B.negAll ∧ z ≠ z' ∧
+      B.special ∩ connectedComponent x = {z, z'} ∧ B.punct ∩ connectedComponent x = {z, z'} ∧ B.orbit z = some R ∧ B.orbit z' = some R ∧
+      γ ∈ R.1.reps ∧ ContinuousOn (uncurry f) (univ ×ˢ (connectedComponent x \ B.punct)) ∧
+      (∀ y ∈ B.punct ∩ connectedComponent x, ∀ U, IsOpen U → range γ.1 ⊆ U → ∀ᶠ w in 𝓝[≠] y, ∀ t, f t w ∈ U) ∧
+      (∀ y ∈ connectedComponent x \ B.punct, f 0 y = B.u y) ∧ ∀ y ∈ connectedComponent x \ B.punct, f 1 y ∈ range γ.1 := by
   classical
-  obtain ⟨-, z, hz, z', hz', hne, hsp, -, R, -, γ, hγ, g, h, θ, θ', g1, g2, h1, h2, h3, h4⟩ := ht
+  obtain ⟨-, z, hz, z', hz', hne, hsp, ho, R, hR, γ, hγ, g, h, θ, θ', g1, g2, h1, h2, h3, h4⟩ := ht
   have : LocallyConnectedSpace X.S := ChartedSpace.locallyConnectedSpace E2 X.S
   have hC : IsClopen (connectedComponent x) := isClopen_connectedComponent
   have hzC : z ∈ connectedComponent x := (hsp.symm ▸ mem_insert z _ : z ∈ B.special ∩ connectedComponent x).2
@@ -480,8 +486,7 @@ theorem BuildingData.area_eq_zero_of_isTrivialCyl (hk : 3 ≤ k) (hB : IsEndMap 
     with hf
   have hfe : ∀ t y (hy : y ∈ connectedComponent x \ {z, z'}), f t y = h (t.1, (g.symm ⟨y, hy⟩).1.1, (g.symm ⟨y, hy⟩).2) := fun t y hy => dif_pos hy
   have hIcc : ∀ s : Ioo (-1 : ℝ) 1, s.1 ∈ Icc (-1 : ℝ) 1 := fun s => ⟨s.2.1.le, s.2.2.le⟩
-  have hreeb : IsReebLoop H γ := IsReebOrbit.isReebLoop R.2 hγ
-  refine integral_eq_zero_of_orbit_homotopy (h := f) hk hC hB ?_ ?_ ?_ hreeb ?_
+  refine ⟨z, z', R, γ, f, hz, hz', hne, hsp, hPC, hR, ho ▸ hR, hγ, ?_, ?_, ?_, ?_⟩
   · rw [hCP]
     refine continuousOn_iff_continuous_domRestrict.2 ?_
     have a1 : Continuous fun p : (univ ×ˢ (connectedComponent x \ {z, z'}) : Set (unitInterval × X.S)) => g.symm ⟨p.1.2, p.2.2⟩ :=
@@ -491,8 +496,7 @@ theorem BuildingData.area_eq_zero_of_isTrivialCyl (hk : 3 ≤ k) (hB : IsEndMap 
     exact (h1.comp_continuous a2 fun p => ⟨p.1.1.2, hIcc _, mem_univ _⟩).congr fun p => (hfe _ _ p.2.2).symm
   · -- the ends
     rw [hPC]
-    intro y hy
-    refine ⟨γ, hreeb, fun U hU hγU => ?_⟩
+    intro y hy U hU hγU
     set S : Set (ℝ × ℝ × S¹) := Icc 0 1 ×ˢ Icc (-1) 1 ×ˢ univ
     have b1 : IsCompact (S ∩ h ⁻¹' Uᶜ) :=
       (isCompact_Icc.prod (isCompact_Icc.prod isCompact_univ)).of_isClosed_subset
@@ -529,6 +533,14 @@ theorem BuildingData.area_eq_zero_of_isTrivialCyl (hk : 3 ≤ k) (hB : IsEndMap 
     intro y hy
     rw [hfe 1 y hy]
     exact ⟨_, (h3 _).symm⟩
+
+/-- **The area of a trivial cylinder is `0`**, for every map with ends at the punctures. -/
+theorem BuildingData.area_eq_zero_of_isTrivialCyl (hk : 3 ≤ k) (hB : IsEndMap H X k B.punct X.nodalPts B.u) {x : X.S}
+    (ht : B.IsTrivialCyl x) : B.area x = 0 := by
+  have : LocallyConnectedSpace X.S := ChartedSpace.locallyConnectedSpace E2 X.S
+  obtain ⟨z, z', R, γ, f, -, -, -, -, -, -, -, hγ, h1, h2, h3, h4⟩ := ht.exists_homotopy
+  have hr : IsReebLoop H γ := IsReebOrbit.isReebLoop R.2 hγ
+  exact integral_eq_zero_of_orbit_homotopy hk isClopen_connectedComponent hB h1 (fun z hz => ⟨γ, hr, h2 z hz⟩) h3 hr h4
 
 /-- **`A(C) = 0` for the trivial cylinders of a building.** -/
 theorem BuildingData.IsBuilding.area_eq_zero_of_isTrivialCyl {δ : OrbitsStar H → ℝ} (h : B.IsBuilding k δ) (hk : 3 ≤ k)

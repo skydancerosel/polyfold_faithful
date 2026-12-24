@@ -146,15 +146,15 @@ theorem glueMaps_const (𝒟 : MultiDisks Y) (a : MultiPar Y) (hk : ∀ c, (𝒟
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ} {H : StableHamiltonian E Q n} {κ : ℕ}
 
-/-- The values and the ends of `u` at the points of `P` and `N` lie in `K`. -/
-def EndsIn {X : NodedSurface} (K : Set Q) (P N : Set X.S) (u : X.S → Q) : Prop :=
-  (∀ x ∈ P, ∀ U, IsOpen U → K ⊆ U → ∀ᶠ y in 𝓝[≠] x, u y ∈ U) ∧ ∀ x ∈ N, x ∉ P → u x ∈ K
+/-- At the points of `P` the map `u` accumulates on `K` only. -/
+def EndsIn {X : NodedSurface} (K : Set Q) (P : Set X.S) (u : X.S → Q) : Prop :=
+  ∀ x ∈ P, ∀ U, IsOpen U → K ⊆ U → ∀ᶠ y in 𝓝[≠] x, u y ∈ U
 
 /-- The reduction over an open and closed set. -/
 theorem IsReduction.integral_indicator [T2Space Q] {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {e : Q → V} {K : Set Q} {O U : Set V} {τ : V → V →L[ℝ] V →L[ℝ] ℝ} (hr : IsReduction H.om e K O U τ)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V) ∞ e) (hκ : 3 ≤ κ) {X : NodedSurface} [Nonempty X.S] {P N C : Set X.S} {u : X.S → Q}
-    (h : IsEndMap H X κ P N u) (hK : EndsIn K P N u) (hC : IsClopen C) :
+    (h : IsEndMap H X κ P N u) (hK : EndsIn K P u) (hC : IsClopen C) :
     SurfIntegrable X.conn (C.indicator (formPull (X := X.conn) τ fun y => e (u y))) ∧
       X.surfaceIntegral (C.indicator (pullOm H.om u)) =
         X.conn.surfaceIntegral (C.indicator (formPull (X := X.conn) τ fun y => e (u y))) := by
@@ -171,15 +171,15 @@ theorem IsReduction.integral_indicator [T2Space Q] {V : Type} [NormedAddCommGrou
       ext a b
       change τ _ (X.conn.areaMD (fun _ : X.S => e (u x₀)) y a) (X.conn.areaMD (fun _ : X.S => e (u x₀)) y b) = 0
       rw [h4]; simp
-  have h2 := hr.integral X.conn (cutMap C (u x₀) u) (h'.finite_P.union h'.finite_N).toFinset (fun p hp => ?_) (fun x hx => ?_)
+  have h2 := hr.integral X.conn (cutMap C (u x₀) u) (h'.finite_P.union h'.finite_N).toFinset
+    (h'.finite_N.image (cutMap C (u x₀) u)) (fun p hp => ?_) (fun x hx => ?_)
     (h'.integrable hκ this)
   · rw [h1] at h2
     exact ⟨h2.1, (congrArg X.surfaceIntegral (pullOm_cutMap (H := H) (u := u) (q₀ := u x₀) hC).symm).trans h2.2⟩
   · refine h'.polarEnd hκ he (fun x hx U hU hKU => ?_) (fun x hx hxP => ?_) ((Set.Finite.mem_toFinset _).1 hp)
-    · filter_upwards [hK.1 x hx.1 U hU hKU, nhdsWithin_le_nhds (cutMap_eventuallyEq (u := u) (q₀ := u x₀) hC hx.2)] with y a1 a2
+    · filter_upwards [hK x hx.1 U hU (subset_union_left.trans hKU), nhdsWithin_le_nhds (cutMap_eventuallyEq (u := u) (q₀ := u x₀) hC hx.2)] with y a1 a2
       rw [a2]; exact a1
-    · rw [(cutMap_eventuallyEq (u := u) (q₀ := u x₀) hC hx.2).eq_of_nhds]
-      exact hK.2 x hx.1 fun a => hxP ⟨a, hx.2⟩
+    · exact Or.inr ⟨x, hx, rfl⟩
   · have hx' : x ∉ P ∩ C ∪ N ∩ C := fun a => hx ((Set.Finite.mem_toFinset _).2 a)
     exact h'.smooth x (fun a => hx' (Or.inl a)) fun a => hx' (Or.inr a)
 
@@ -234,7 +234,7 @@ end Orientation
 
 /-- **The area is additive under gluing.** `Γ` is a finite set of parametrized periodic orbits, `F` a finite set of points. There is
 an open neighbourhood `W` of these orbits and points such that the following holds for all surfaces, discs, gluing parameters and
-all maps `u` on `S` and `v` on the glued surface with ends at `Γ` and `F`: if `v` is glued from `u` with necks and discs in `W`, then
+all maps `u` on `S` and `v` on the glued surface with ends at `Γ` and `F`; the values at the nodal points are arbitrary: if `v` is glued from `u` with necks and discs in `W`, then
 the integrals over corresponding open and closed sets agree, and the area of a component of the glued surface is the sum of the areas
 of the components of `S` which are glued to it. -/
 theorem exists_area_glue [T2Space Q] [CompactSpace Q] [Nonempty Q] {Γ : Set (EmbeddedLoop E Q)} (hΓ : Γ.Finite)
@@ -244,7 +244,7 @@ theorem exists_area_glue [T2Space Q] [CompactSpace Q] [Nonempty Q] {Γ : Set (Em
       (_ : ∀ c, PreservesOrientation (Y c) (k c)) {κ : ℕ} (_ : 3 ≤ κ)
       {P N : Set (NodedSurface.sigma Y).S} {P' N' : Set (𝒟.glued a hk).S} {u : (NodedSurface.sigma Y).S → Q}
       {v : (𝒟.glued a hk).S → Q} (_ : IsEndMap H (NodedSurface.sigma Y) κ P N u) (_ : IsEndMap H (𝒟.glued a hk) κ P' N' v)
-      (_ : EndsIn (loopSet Γ F) P N u) (_ : EndsIn (loopSet Γ F) P' N' v) (_ : GlueMaps 𝒟 a hk W P P' u v),
+      (_ : EndsIn (loopSet Γ F) P u) (_ : EndsIn (loopSet Γ F) P' v) (_ : GlueMaps 𝒟 a hk W P P' u v),
       (∀ (C' : Set (𝒟.glued a hk).S) (C : Set (NodedSurface.sigma Y).S), IsClopen C' → IsClopen C →
         (∀ p ∈ 𝒟.dom a, 𝒟.proj a hk p ∈ C' ↔ p ∈ C) →
           (𝒟.glued a hk).surfaceIntegral (C'.indicator (pullOm H.om v)) =
@@ -345,7 +345,7 @@ theorem exists_area_glue [T2Space Q] [CompactSpace Q] [Nonempty Q] {Γ : Set (Em
     · -- the support is closed
       refine isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun ζ hζ => ?_)
       by_cases h : ζ ∈ P'
-      · filter_upwards [eventually_nhdsWithin_iff.1 (hve.1 ζ h _ hWo hKW)] with ξ hξ h'
+      · filter_upwards [eventually_nhdsWithin_iff.1 (hve ζ h _ hWo hKW)] with ξ hξ h'
         by_cases h1 : ξ = ζ
         · exact h'.1 (h1 ▸ h)
         · exact h'.2 (hξ h1)
@@ -441,14 +441,14 @@ theorem BuildingData.IsBuilding.exists_area_glue [T2Space Q] [CompactSpace Q] {B
   set F : Set Q := B.u '' (NodedSurface.sigma Y).nodalPts
   have hsub : ∀ x hx, range (γ x hx).1 ⊆ loopSet Γ F := fun x hx =>
     (subset_biUnion_of_mem (u := fun γ : EmbeddedLoop E Q => range γ.1) (show γ x hx ∈ Γ from ⟨⟨x, hx⟩, rfl⟩)).trans subset_union_left
-  have hue : EndsIn (loopSet Γ F) B.punct (NodedSurface.sigma Y).nodalPts B.u :=
-    ⟨fun x hx U hU hKU => b2 x hx U hU ((hsub x hx).trans hKU), fun x hx _ => Or.inr ⟨x, hx, rfl⟩⟩
+  have hue : EndsIn (loopSet Γ F) B.punct B.u := fun x hx U hU hKU => b2 x hx U hU ((hsub x hx).trans hKU)
+  have hun : ∀ x ∈ (NodedSurface.sigma Y).nodalPts, B.u x ∈ loopSet Γ F := fun x hx => Or.inr ⟨x, hx, rfl⟩
   obtain ⟨W, hW, hKW, key⟩ := SFT.exists_area_glue (H := H) (Γ := Γ) (finite_range _) (by rintro _ ⟨x, rfl⟩; exact b1 _ _)
     ((NodedSurface.sigma Y).finite_nodalPts.image B.u)
-  refine ⟨W, hW, fun z hz => ?_, fun z hz hzP => hKW (hue.2 z hz hzP), ?_⟩
+  refine ⟨W, hW, fun z hz => ?_, fun z hz _ => hKW (hun z hz), ?_⟩
   · by_cases hzP : z ∈ B.punct
-    · exact hue.1 z hzP W hW hKW
-    · exact nhdsWithin_le_nhds ((hu.continuousAt hzP).preimage_mem_nhds (hW.mem_nhds (hKW (hue.2 z (hz.resolve_left hzP) hzP))))
+    · exact hue z hzP W hW hKW
+    · exact nhdsWithin_le_nhds ((hu.continuousAt hzP).preimage_mem_nhds (hW.mem_nhds (hKW (hun z (hz.resolve_left hzP)))))
   intro 𝒟 a r k hk ho ha hfree a' u' hv hg ζ
   have hPg := hB.isShape.glue_punct (a' := a') (u' := u') hk ha hfree
   have hPc := hB.isShape.punct_subset_core (𝒟 := 𝒟) (a := a) hfree
@@ -456,21 +456,15 @@ theorem BuildingData.IsBuilding.exists_area_glue [T2Space Q] [CompactSpace Q] {B
   have hnear : ∀ p ∈ 𝒟.core a, ∀ᶠ q in 𝓝[≠] p, u' (𝒟.proj a hk q) = B.u q := fun p hp => by
     filter_upwards [nhdsWithin_le_nhds ((MultiDisks.isOpen_core (𝒟 := 𝒟) (a := a)).mem_nhds hp), eventually_notMem hu.finite_P p]
       with q h1 h2 using hg.core q h1 h2
-  have hve : EndsIn (loopSet Γ F) (B.glue 𝒟 a r hk a' u').punct (𝒟.glued a hk).nodalPts u' := by
-    constructor
-    · intro ζ hζ U hU hKU
-      rw [hPg] at hζ
-      obtain ⟨p, hp, rfl⟩ := hζ
-      have hpc := hPc hp
-      rw [eventually_nhdsWithin_iff, MultiDisks.eventually_nhds_proj hk hp.2]
-      filter_upwards [eventually_nhdsWithin_iff.1 (hue.1 p hp.1 U hU hKU), eventually_nhdsWithin_iff.1 (hnear p hpc)] with q h1 h2 h3
-      have hqp : q ≠ p := fun h => h3 (congrArg (𝒟.proj a hk) h)
-      rw [h2 hqp]; exact h1 hqp
-    · intro ζ hζ hζP
-      obtain ⟨z, hz, h0, rfl⟩ := (MultiDisks.mem_nodalPts_glued hk).1 hζ
-      have hzc := MultiDisks.mem_core_of_at (𝒟 := 𝒟) hz h0
-      have hzP : z ∉ B.punct := fun h => hζP (hPg ▸ ⟨z, ⟨h, MultiDisks.core_subset_dom hzc⟩, rfl⟩)
-      rw [hg.core z hzc hzP]; exact hue.2 z hz hzP
+  have hve : EndsIn (loopSet Γ F) (B.glue 𝒟 a r hk a' u').punct u' := by
+    intro ζ hζ U hU hKU
+    rw [hPg] at hζ
+    obtain ⟨p, hp, rfl⟩ := hζ
+    have hpc := hPc hp
+    rw [eventually_nhdsWithin_iff, MultiDisks.eventually_nhds_proj hk hp.2]
+    filter_upwards [eventually_nhdsWithin_iff.1 (hue p hp.1 U hU hKU), eventually_nhdsWithin_iff.1 (hnear p hpc)] with q h1 h2 h3
+    have hqp : q ≠ p := fun h => h3 (congrArg (𝒟.proj a hk) h)
+    rw [h2 hqp]; exact h1 hqp
   obtain ⟨s, s1, s2, s3⟩ := (key 𝒟 a hk ho hκ hu hv hue hve hg).2 ζ
   have harea : ∀ {y p : (NodedSurface.sigma Y).S}, p ∈ connectedComponent y → B.area p = B.area y := fun {y p} h => by
     rw [BuildingData.area, BuildingData.area, connectedComponent_eq h]

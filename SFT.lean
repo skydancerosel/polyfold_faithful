@@ -21,7 +21,9 @@ import SFT.Building.ComponentSurface
 import SFT.Building.Constraints
 import SFT.Building.ConstraintsExample
 import SFT.Building.ConstraintsExist
+import SFT.Building.CylinderCriterion
 import SFT.Building.CylinderDegree
+import SFT.Building.CylinderMaps
 import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
 import SFT.Building.EndClass
@@ -39,7 +41,10 @@ import SFT.Building.ExponentialTerms
 import SFT.Building.FloorSlice
 import SFT.Building.FormEndOps
 import SFT.Building.FormsAlong
+import SFT.Building.GluedConstituents
+import SFT.Building.GluedCylinder
 import SFT.Building.GluedFloors
+import SFT.Building.GluedStability
 import SFT.Building.HatRetraction
 import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
@@ -59,6 +64,7 @@ import SFT.Building.MultiSurface
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
+import SFT.Building.OrbitDeformation
 import SFT.Building.OrbitsCountable
 import SFT.Building.PlaneExample
 import SFT.Building.PunctureTransition
