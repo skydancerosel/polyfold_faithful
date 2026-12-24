@@ -2961,6 +2961,17 @@ import GWMemoir.General.IndexOperatorSections
 import GWMemoir.General.IndexOperatorIndex
 import GWMemoir.General.IndexFormula
 import GWMemoir.General.IndexVectorFields
+import GWMemoir.General.FilledIndexAtPoint
+import GWMemoir.General.FilledIndexCentre
+import GWMemoir.General.FilledIndexTransport
+import GWMemoir.General.Theorem112Restriction
+import GWMemoir.General.Theorem112RestrictedBundle
+import GWMemoir.General.Theorem112Section
+import GWMemoir.General.Theorem112Orientation
+import GWMemoir.General.TopologyLiftedCharts
+import GWMemoir.General.TopologyCountable
+import GWMemoir.General.SolutionSetHolomorphic
+import GWMemoir.General.Theorem112
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
