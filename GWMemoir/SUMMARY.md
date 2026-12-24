@@ -123,16 +123,25 @@ orientation, the perturbations and invariants which do not depend on the choices
 computed cases it gives the known values, including a fraction and a sign that come only from symmetries and
 multivalued perturbations.
 
-## What is not proved
+## What is not proved, and how the memoir is read
 
 - **Poincaré duality on $\overline{M}_{g,m}$.** The memoir pairs $\Psi$ with homology classes $\tau$ through their Poincaré
   duals. Here a cohomology class $[\beta]$ takes the place of the dual of $\tau$, and $\Psi$ has values in the dual space of
   $H^*(\overline{M}_{g,m})$. For any linear map from homology classes to $H^*(\overline{M}_{g,m})$ in the place of the
   duality, the memoir's form of the statement is proved. The duality itself is not proved.
-- **Reading of the general theorem.** $A$ is a real class. The weights of the function spaces are fixed, and the maps
+- **Reading of the general theorem.** $A$ is a real class, so classes which
+  differ by torsion are not separated. The weights of the function spaces are fixed, and the maps
   $\Psi$ for different weights are not compared. For general $\beta$, super-symmetry includes the permutation of the marked
-  points on $\overline{M}_{g,m}$. The memoir uses the exponential map of a metric; the general construction here allows
-  other local additions as well.
+  points on $\overline{M}_{g,m}$.
+- **Charts.** The memoir writes the maps near $u$ with the exponential map of a metric and carries forms along by parallel
+  transport. The construction here uses a local addition and the complex linear part of its derivative. It is proved that the
+  families of Definition 3.6, centred at maps $u$ which are smooth also at the nodes, are charts of the construction here after
+  they are made smaller (`MemoirCharts`), and that the bundles for two transports are isomorphic, with the same
+  Cauchy–Riemann section (`MemoirTransportIso`). That the exponential map and the parallel transport exist and are smooth is
+  a classical fact, which is not proved in Lean; nor is it proved that the families of the memoir alone cover the space.
+- **Orientation.** The orientation used here is proved to be the one of the memoir's appendix (Theorem 5.34): it is the only
+  continuous and invariant one with the memoir's values at the smooth maps without nodes (`MemoirOrientationTheorem`). The
+  constraints in Proposition 5.45 (2) are taken with $H_z \oplus T_zS \to TQ$ orientation preserving, as in Proposition 5.53.
 - **Other values.** The general invariant is computed only for genus 0 and three marked points, for class 0 and for
   degree 1 in $\mathbb{P}^1$, and there only with the class $[1]$ on $\overline{M}_{0,3}$, which is a point. It is not
   proved in Lean that cases 1 and 2 are special cases of the general theorem.

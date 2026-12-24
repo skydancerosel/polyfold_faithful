@@ -40,7 +40,9 @@ add up to the index, and it is super-symmetric.
 * *Negative index.*  `Ψ = 0` is then part of the definition `IsGromovWittenMap`, as in the memoir.  What is proved is that perturbations in
   general position exist and that all their solution sets are empty.
 * *Good data.*  In Definition 3.6 (3) of the memoir the maps near `u` are written with the exponential map of a metric.  Here any local
-  addition is allowed which is flat near the values used, so there are more charts than in the memoir.
+  addition is allowed which is flat near the values used, and the forms are carried along by the complex linear part of its derivative
+  in place of a parallel transport.  The comparison is in `MemoirCharts` (the families of the memoir at maps of class `C^∞`, after
+  they are made smaller, are among the charts used here) and in `MemoirTransportIso` (the bundles for two transports are isomorphic).
 * `dim Q > 0`.  The weights `0 < δ₀ < δ₁ < … < 2π` of the function spaces are fixed, as in the memoir; the maps `Ψ` for different sequences
   of weights are not compared here.
 

@@ -3328,6 +3328,10 @@ import GWMemoir.General.CompactnessContractionTerminal
 import GWMemoir.General.GenusOneAbelian
 import GWMemoir.General.StabilizationSphere
 import GWMemoir.General.CompactnessContraction
+import GWMemoir.General.MemoirLinearization
+import GWMemoir.General.MemoirOrientationTheorem
+import GWMemoir.General.MemoirCharts
+import GWMemoir.General.MemoirTransportIso
 import GWMemoir.General.ContractionFormGerm
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
