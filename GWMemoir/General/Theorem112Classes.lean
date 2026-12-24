@@ -61,13 +61,15 @@ variable {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z] {p : Y → Z} 
   {s : FredholmSection c}
 
 /-- The oriented perturbations of dimension `k + 1` which are admissible for some pair `(n, U)` controlling compactness and
-carry the orientation inherited from `o`. -/
+carry the orientation inherited from `o`.  The condition `IsInheritedFrom` includes that `λ` is a regular (structurable) perturbation in
+the model of `o`; for all `λ` in general position see `canonicalPerturbations` in `Theorem112AllPerturbations`. -/
 def admissiblePerturbations (o : OrientationRep s) (k : ℕ) : Set (OrientedPerturbation s.1 k) :=
   {P | (∃ n U, s.1.ControlsCompactness n U ∧ P.IsAdmissible n U) ∧
     IsInheritedFrom (fun o P => IsCanonicalPerturbation o.hF.2 o.hsec o.o P) o P}
 
 /-- The perturbations of dimension `0` which are admissible for some pair `(n, U)` controlling compactness and carry the
-signs inherited from `o`. -/
+signs inherited from `o`.  The condition `IsInheritedFromPoint` includes that `λ` is a regular (structurable) perturbation in the model
+of `o`; for all `λ` in general position see `canonicalPointPerturbations` in `Theorem112AllPerturbations`. -/
 def admissiblePointPerturbations (o : OrientationRep s) : Set (PointOrientedPerturbation s.1) :=
   {P | (∃ n U, s.1.ControlsCompactness n U ∧ P.IsAdmissible n U) ∧
     IsInheritedFromPoint (fun o P => P.IsCanonical o.hF.2 o.hsec o.o) o P}

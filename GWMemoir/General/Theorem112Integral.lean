@@ -15,8 +15,14 @@ orientation are proved.
   complex orientation, admissible perturbations, and the unique multilinear form
   `Φ([α₁], …, [α_m]) = ∫_{(S(∂̄_J, λ), ϑ)} ev₁^*α₁ ∧ … ∧ ev_m^*α_m` on `H^*(Q; ℝ)`.
 
-Three parts of the memoir's statement are not contained in this file: the factor `γ^*(PD τ)` from the space of stable curves, the
-super-symmetry (it is stated under the invariance of the integrals under the exchange of two factors of `Q^m`), and the independence
+The class `A` is a real class, a linear form on `H²(Q; ℝ)`: if `H₂(Q; ℤ)` has torsion, `Z_{g,m,A}` contains the stable maps of all
+integral classes with the same real image.  The same formula holds for every covering (`theorem_1_12_multilinear` in
+`Theorem112Unconditional`) and for all small generic perturbations (`theorem_1_12_all_perturbations` in `Theorem112AllPerturbations`);
+for negative index see `Theorem112NegativeIndex`.
+
+Three parts of the memoir's statement are not contained in this file: the factor from the space of stable curves (see
+`Theorem112Stabilization`), the super-symmetry (it is stated under the invariance of the integrals under the exchange of two factors
+of `Q^m`), and the independence
 of `Φ` of the structure `J` and of the covering.
 -/
 

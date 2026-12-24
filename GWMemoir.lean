@@ -2653,6 +2653,12 @@ import GWMemoir.General.StabilizationMapInduction
 import GWMemoir.General.StabilizationMapTheorem
 import GWMemoir.General.WedgeProductPairing
 import GWMemoir.General.Theorem112Stabilization
+import GWMemoir.General.Theorem112AllPerturbations
+import GWMemoir.General.JFamilyOperatorPath
+import GWMemoir.General.JFamilyOrientationLines
+import GWMemoir.General.JFamilyOrientationGerms
+import GWMemoir.General.JFamilyOrientationComplex
+import GWMemoir.General.JFamilyOrientationCylinder
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy
