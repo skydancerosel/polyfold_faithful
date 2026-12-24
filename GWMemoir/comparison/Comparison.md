@@ -1,6 +1,6 @@
 # The Polyfolds of Gromov–Witten Theory beside Lean
 
-*The main statements of the memoir beside the statements the machine checked. The left column is Hofer, Wysocki and Zehnder, in our words, with their numbers and pages. The right column is what is proved in Lean, with every hypothesis written out. Click a declaration to see the Lean it names.*
+*The main statements of the memoir beside the statements the machine checked. The left column is Hofer, Wysocki and Zehnder, in our words, with their numbers and pages. The right column is what is proved in Lean, with every hypothesis written out. Below them stands the Lean itself.*
 
 Left: the statement of the memoir, in our words. Right: the statement proved in Lean, with the hypotheses written out. Each declaration is given with its file and line.
 
