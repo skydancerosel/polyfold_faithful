@@ -28,6 +28,8 @@ import SFT.LoopDerivative
 import SFT.LoopOperator
 import SFT.Orbit.AverageDifference
 import SFT.Orbit.AverageProducts
+import SFT.Orbit.AveragingMap
+import SFT.Orbit.AveragingWindow
 import SFT.Orbit.BundleProjectionLocal
 import SFT.Orbit.CauchyRiemannExtension
 import SFT.Orbit.CauchyRiemannGluedExample
@@ -38,6 +40,7 @@ import SFT.Orbit.CauchyRiemannOrbit
 import SFT.Orbit.CircleDegree
 import SFT.Orbit.CircleSmooth
 import SFT.Orbit.ComplexEmbedding
+import SFT.Orbit.CoretractionBoundary
 import SFT.Orbit.CoretractionDescent
 import SFT.Orbit.CoretractionFormula
 import SFT.Orbit.CoretractionInterior
