@@ -10,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory*, §11 and §18
 `c` is a map `Φ : Q → ℝ^ι`, smooth near an embedded loop `γ` and immersive along `γ`, `γ̂ = Φ ∘ γ`, and `𝐉` is a smooth family of endomorphisms of `ℝ × ℝ^ι`.
 
 * **`OrbitChart.loops`**: the loops `𝐉(γ̂(u))`, `S(u) v = (D𝐉(γ̂(u)) v̄)(0, k γ̂'(u))`, `X₁ = (1, 0)`, `X₂ = (0, γ̂'(u))`, and the dual loops `Y₁ = (1, 0)`,
-  `Y₂ = (0, γ̂'(u)/|γ̂'(u)|²)`, as data `OrbitLoops` of `SFT.Filler.OrbitNeck`.
+  `Y₂ = (0, γ̂'(u)/‖γ̂'‖²)`, `‖γ̂'‖² = ∫₀¹ |γ̂'|²` (`OrbitChart.energy`), as data `OrbitLoops` of `SFT.Filler.OrbitNeck`.
 * **`isoAt_orbitNeck`**: if `γ` represents a periodic orbit `([γ], T, k)`, if `𝐉` extends `J̃` near `γ`, if `card ι = dim Q`, and if the weights are admissible
   and less than `2π`, then the data `orbitNeck` satisfy the statement (F) for all parameters `(r, c^x, c^y, m, ϑ)` and on all levels.
 * `isoAt_orbitNeck_weightSequence`: the same for the weights of a weight sequence (Definition 18.21).
@@ -92,6 +92,17 @@ theorem OrbitChart.contDiff_speed : ContDiff ℝ ∞ c.speed := by
   exact ContDiff.sum fun i _ => (h i).mul (h i)
 
 omit hγ in
+/-- `‖γ̂'‖² = ∫₀¹ |γ̂'(u)|² du`. -/
+def OrbitChart.energy : ℝ := ∫ u in Ioc (0 : ℝ) 1, c.speed u
+
+theorem OrbitChart.energy_pos : 0 < c.energy := by
+  have h1 : ∀ u, 0 < c.speed u := fun u =>
+    lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => mul_self_nonneg _) (Ne.symm (c.speed_ne_zero hγ u))
+  have h2 := (c.contDiff_speed hγ).continuous
+  rw [OrbitChart.energy, ← intervalIntegral.integral_of_le zero_le_one]
+  exact intervalIntegral.intervalIntegral_pos_of_pos (h2.intervalIntegrable 0 1) h1 zero_lt_one
+
+omit hγ in
 theorem OrbitChart.deriv_hat_add_one (u : ℝ) : deriv c.hat (u + 1) = deriv c.hat u := by
   have h : (fun u => c.hat (u + 1)) = c.hat := funext c.hat_add_one
   rw [← deriv_comp_add_const, h]
@@ -99,8 +110,8 @@ theorem OrbitChart.deriv_hat_add_one (u : ℝ) : deriv c.hat (u + 1) = deriv c.h
 /-- `X₁ = (1, 0)`, `X₂ = (0, γ̂'(u))`. -/
 def OrbitChart.vecX (u : ℝ) (j : Fin 2) : SFT.Orbit.Tgt ι := if j = 0 then (1, 0) else (0, deriv c.hat u)
 
-/-- `Y₁ = (1, 0)`, `Y₂ = (0, γ̂'(u)/|γ̂'(u)|²)`. -/
-def OrbitChart.vecY (u : ℝ) (j : Fin 2) : SFT.Orbit.Tgt ι := if j = 0 then (1, 0) else (0, (c.speed u)⁻¹ • deriv c.hat u)
+/-- `Y₁ = (1, 0)`, `Y₂ = (0, γ̂'(u)/‖γ̂'‖²)`. -/
+def OrbitChart.vecY (u : ℝ) (j : Fin 2) : SFT.Orbit.Tgt ι := if j = 0 then (1, 0) else (0, c.energy⁻¹ • deriv c.hat u)
 
 /-- `S(u) v = (D𝐉(γ̂(u)) v̄)(0, k γ̂'(u))`. -/
 def OrbitChart.zeroS (A : (ι → ℝ) → SFT.Orbit.Tgt ι →L[ℝ] SFT.Orbit.Tgt ι) (k : ℕ) (u : ℝ) : SFT.Orbit.Tgt ι →L[ℝ] SFT.Orbit.Tgt ι :=
@@ -130,23 +141,26 @@ def OrbitChart.loops {A : (ι → ℝ) → SFT.Orbit.Tgt ι →L[ℝ] SFT.Orbit.
     unfold OrbitChart.vecY
     split_ifs
     · exact contDiff_const
-    · exact contDiff_const.prodMk (((c.contDiff_speed hγ).inv (c.speed_ne_zero hγ)).smul (c.contDiff_deriv_hat hγ))
+    · exact contDiff_const.prodMk ((c.contDiff_deriv_hat hγ).const_smul c.energy⁻¹)
   periodic_J i j u := by simp only [c.hat_add_one]
   periodic_S i j u := by simp only [OrbitChart.zeroS, c.hat_add_one, c.deriv_hat_add_one]
   periodic_X i j u := by simp only [OrbitChart.vecX, c.deriv_hat_add_one]
-  periodic_Y i j u := by simp only [OrbitChart.vecY, OrbitChart.speed, c.deriv_hat_add_one]
+  periodic_Y i j u := by simp only [OrbitChart.vecY, c.deriv_hat_add_one]
   dual i j := by
-    have h : ∀ u, ∑ l, (vecE ι).symm (c.vecY u i) l * (vecE ι).symm (c.vecX u j) l = if i = j then 1 else 0 := fun u => by
+    have h : ∀ u, ∑ l, (vecE ι).symm (c.vecY u i) l * (vecE ι).symm (c.vecX u j) l =
+        if i = j then (if i = 0 then 1 else c.energy⁻¹ * c.speed u) else 0 := fun u => by
       have e : ∀ x y : SFT.Orbit.Tgt ι, ∑ l, (vecE ι).symm x l * (vecE ι).symm y l = x.1 * y.1 + ∑ l, x.2 l * y.2 l := fun x y =>
         Fintype.sum_option _
-      have e2 : ∑ l, ((c.speed u)⁻¹ • deriv c.hat u) l * deriv c.hat u l = 1 := by
-        simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum]
-        exact inv_mul_cancel₀ (c.speed_ne_zero hγ u)
       rw [e]
-      fin_cases i <;> fin_cases j <;> simp [OrbitChart.vecX, OrbitChart.vecY]
-      simpa using e2
+      fin_cases i <;> fin_cases j <;> simp [OrbitChart.vecX, OrbitChart.vecY, OrbitChart.speed, mul_assoc, Finset.mul_sum]
     simp only [h]
-    simp
+    fin_cases i <;> fin_cases j
+    · simp
+    · simp
+    · simp
+    · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, if_true, if_false]
+      rw [MeasureTheory.integral_const_mul]
+      exact inv_mul_cancel₀ (c.energy_pos hγ).ne'
 
 end Loops
 

@@ -8,6 +8,7 @@ import SFT.Filler.AntiGluing
 import SFT.Filler.FilledCauchyRiemann
 import SFT.Filler.FilledVersion
 import SFT.Filler.Filler
+import SFT.Filler.GluedOperator
 import SFT.Filler.LinearAverage
 import SFT.Filler.LinearChart
 import SFT.Filler.LinearCoretraction
@@ -16,6 +17,8 @@ import SFT.Filler.LinearPhase
 import SFT.Filler.LoopOperators
 import SFT.Filler.NeckData
 import SFT.Filler.NeckValues
+import SFT.Filler.OrbitFilledChart
+import SFT.Filler.OrbitLoops
 import SFT.Filler.OrbitNeck
 import SFT.Filler.PhaseLoops
 import SFT.Filler.RetractChart
