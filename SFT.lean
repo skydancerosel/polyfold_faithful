@@ -11,6 +11,7 @@ import SFT.Building.BuildingFamilyExample
 import SFT.Building.BuildingForms
 import SFT.Building.BuildingGlue
 import SFT.Building.BuildingIso
+import SFT.Building.BuildingRetraction
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
 import SFT.Building.CRCoreNodes
@@ -80,6 +81,7 @@ import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
 import SFT.Building.OrbitDeformation
 import SFT.Building.OrbitsCountable
+import SFT.Building.PairCoretraction
 import SFT.Building.PlaneExample
 import SFT.Building.PunctureTransition
 import SFT.Building.RelativePrimitive
