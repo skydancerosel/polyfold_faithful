@@ -1,6 +1,9 @@
 import SFT.AsymptoticOperator
 import SFT.Building.Area
+import SFT.Building.AreaGlue
+import SFT.Building.AreaInvariance
 import SFT.Building.AreaLocal
+import SFT.Building.AreaTarget
 import SFT.Building.Building
 import SFT.Building.BuildingAut
 import SFT.Building.BuildingIso
@@ -11,6 +14,7 @@ import SFT.Building.CRFirstOrder
 import SFT.Building.CRNodeSurface
 import SFT.Building.CRNodes
 import SFT.Building.ClassCongr
+import SFT.Building.Collapse
 import SFT.Building.ComponentSurface
 import SFT.Building.Constraints
 import SFT.Building.ConstraintsExample
@@ -24,6 +28,7 @@ import SFT.Building.EndForms
 import SFT.Building.EndLocalization
 import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
+import SFT.Building.EndStokes
 import SFT.Building.ExponentialTerms
 import SFT.Building.FloorSlice
 import SFT.Building.GluedFloors
@@ -44,8 +49,10 @@ import SFT.Building.MultiGlue
 import SFT.Building.MultiSurface
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
+import SFT.Building.OpenHomotopy
 import SFT.Building.OrbitsCountable
 import SFT.Building.PunctureTransition
+import SFT.Building.RelativePrimitive
 import SFT.Building.SliceChart
 import SFT.Building.SmoothLevels
 import SFT.Building.SphereSurface
