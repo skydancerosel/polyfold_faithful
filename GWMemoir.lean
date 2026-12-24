@@ -2721,6 +2721,13 @@ import GWMemoir.General.SmoothCentre
 import GWMemoir.General.SobolevEvaluation
 import GWMemoir.General.TransversalConstraint
 import GWMemoir.General.TransversalSections
+import GWMemoir.General.HatTotalGluing
+import GWMemoir.General.GluedLocalClasses
+import GWMemoir.General.GluedFormCharts
+import GWMemoir.General.GluedSections
+import GWMemoir.General.GluedForms
+import GWMemoir.General.FormsStructureChange
+import GWMemoir.General.GluedFibres
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
