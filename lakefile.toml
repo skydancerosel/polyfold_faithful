@@ -25,3 +25,8 @@ name = "RoundTrip"
 # (Memoirs AMS 248, 2017), built on the book (not part of the default target).
 [[lean_lib]]
 name = "GWMemoir"
+
+# Symplectic field theory with polyfolds, following Fish-Hofer, Lectures on Polyfolds and Symplectic
+# Field Theory (arXiv 1808.07147), built on the book (not part of the default target).
+[[lean_lib]]
+name = "SFT"
