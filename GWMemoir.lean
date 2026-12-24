@@ -2623,6 +2623,14 @@ import GWMemoir.General.GluedNecks
 import GWMemoir.General.GluedCharts
 import GWMemoir.General.DiskSymmetry
 import GWMemoir.General.DiskStructureExists
+import GWMemoir.General.FiniteAutHolomorphic
+import GWMemoir.General.FiniteAutForms
+import GWMemoir.General.FiniteAutEnergy
+import GWMemoir.General.FiniteAutEquicontinuous
+import GWMemoir.General.FiniteAutRigid
+import GWMemoir.General.FiniteAutFlat
+import GWMemoir.General.FiniteAut
+import GWMemoir.General.FiniteAutStableMap
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
