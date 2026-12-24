@@ -178,12 +178,22 @@ open Ellipsoid
 
 lemma one_le_sqrt_two : (1 : ℝ) ≤ √2 := Real.one_le_sqrt.2 (by norm_num)
 
-/-- **The Reeb orbit `([t ↦ (e^{2πit}, 0)], 2πk, k)` of the irrational ellipsoid**, `b = √2`, with weights. -/
-def ellipsoidOrbit {k : ℕ} (hk : 1 ≤ k) : WeightedOrbit 𝓘(ℝ, R3) S3 :=
-  (circOrb one_le_sqrt_two k hk).weighted exampleWeights_pos strictMono_exampleWeights
+/-- **A weight sequence of the irrational ellipsoid** (Definition 18.21), for its compatible `J`: the weights `δ_m(γ)` are admissible for the
+asymptotic operators of all periodic orbits `γ`, and smaller than `2π`. -/
+def ellipsoidWeights : WeightSequence (ellCJ one_le_sqrt_two) := (exists_weightSequence _ (isNondegenerate_ell _ irrational_sqrt_two)).some
 
-/-- **Theorem 3.28 for Reeb orbits of a non-degenerate contact form on `S³`**, for the simply and the doubly covered orbit (`k = 1`, `k = 2`):
-the M-polyfold `Y(ℝ × S³, γ̄)` is tame, and the degeneracy indices `0` and `1` occur. -/
+/-- **The Reeb orbit `([t ↦ (e^{2πit}, 0)], 2πk, k)` of the irrational ellipsoid**, `b = √2`, with the weights `δ_m(γ)` of `ellipsoidWeights`. -/
+def ellipsoidOrbit {k : ℕ} (hk : 1 ≤ k) : WeightedOrbit 𝓘(ℝ, R3) S3 :=
+  (circOrb one_le_sqrt_two k hk).weighted ((ellipsoidWeights.δ 0).pos (some ⟨_, isReebOrbit_circle one_le_sqrt_two k hk⟩))
+    (ellipsoidWeights.strictMono _)
+
+/-- The weights of `ellipsoidOrbit` are admissible for its asymptotic operator, and smaller than `2π`. -/
+theorem ellipsoidOrbit_weights {k : ℕ} (hk : 1 ≤ k) (m : ℕ) :
+    IsAdmissibleWeight (ellCJ one_le_sqrt_two) (circOrb one_le_sqrt_two k hk) ((ellipsoidOrbit hk).δ m) ∧ (ellipsoidOrbit hk).δ m < 2 * Real.pi :=
+  ⟨(ellipsoidWeights.δ m).admissible ⟨_, isReebOrbit_circle one_le_sqrt_two k hk⟩, (ellipsoidWeights.δ m).lt _⟩
+
+/-- **Theorem 3.28 for Reeb orbits of a non-degenerate contact form on `S³`**, for the simply and the doubly covered orbit (`k = 1`, `k = 2`),
+with admissible weights: the M-polyfold `Y(ℝ × S³, γ̄)` is tame, and the degeneracy indices `0` and `1` occur. -/
 example : ∀ k, ∀ hk : 1 ≤ k, (k = 1 ∨ k = 2) → (ellSH one_le_sqrt_two).IsNondegenerate ∧
     IsReebOrbit (ellSH one_le_sqrt_two) (circOrb one_le_sqrt_two k hk) ∧ (ellipsoidOrbit hk).k = k ∧ (ellipsoidOrbit hk).T = 2 * Real.pi * k ∧
     (yqPolyfold stdPair (ellipsoidOrbit hk)).IsTame ∧ (∃ y, (yqPolyfold stdPair (ellipsoidOrbit hk)).degIndex y = 1) ∧

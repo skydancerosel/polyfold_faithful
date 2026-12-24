@@ -15,6 +15,10 @@ import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
 import SFT.Building.ExponentialTerms
 import SFT.Building.FloorSlice
+import SFT.Building.InterfaceTransition
+import SFT.Building.InterfaceTransitionCylinder
+import SFT.Building.InterfaceTransitionLift
+import SFT.Building.InterfaceTransitionPair
 import SFT.Building.MultiSurface
 import SFT.Building.NodeCoretraction
 import SFT.Building.OrbitsCountable
