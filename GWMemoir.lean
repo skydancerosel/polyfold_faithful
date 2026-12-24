@@ -2774,6 +2774,14 @@ import GWMemoir.General.GoodFamilyLimits
 import GWMemoir.General.GoodFamilyFull
 import GWMemoir.General.SequenceLimits
 import GWMemoir.General.IsomorphismsNearCentre
+import GWMemoir.General.SobolevMultipliers
+import GWMemoir.General.FormsAlongMaps
+import GWMemoir.General.TransportForms
+import GWMemoir.General.GluedTransport
+import GWMemoir.General.InvariantGluingData
+import GWMemoir.General.BundleOverStableMaps
+import GWMemoir.General.GluedFormSymmetry
+import GWMemoir.General.LiftedFamily
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
