@@ -2676,6 +2676,14 @@ import GWMemoir.General.JFamilyPathFredholm
 import GWMemoir.General.JFamilyPathCovers
 import GWMemoir.General.JFamilyProductBundle
 import GWMemoir.General.JFamilyProductFredholm
+import GWMemoir.General.JFamilyComplexConstraints
+import GWMemoir.General.JFamilyComplexLine
+import GWMemoir.General.JFamilyComplexPoints
+import GWMemoir.General.JFamilyHomotopyIntegral
+import GWMemoir.General.JFamilyHomotopyCount
+import GWMemoir.General.JFamilyHomotopyPolyfold
+import GWMemoir.General.JFamilyModelPullback
+import GWMemoir.General.JFamilyComplexEnds
 import GWMemoir.General.FiniteAutHolomorphic
 import GWMemoir.General.FiniteAutForms
 import GWMemoir.General.FiniteAutEnergy
