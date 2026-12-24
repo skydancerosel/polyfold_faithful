@@ -183,9 +183,32 @@ With isotropy the smooth structure has to be the one of the core-smooth germs of
 take Z with that transition data (`g2cTD`), not with unspecified data as in `g1yf_exists`, and restate the
 bundle, ∂̄ and Theorem 1.12 over it (`G2C*.lean`).
 
-Limits: the value of the invariant is not computed here; the invariants of two choices of the auxiliary data
-are not compared; the almost complex structure is constant; and Z is the space of null-homotopic maps on the
-standard domains, as described above.
+Limits: the value of the invariant is the subject of the next section; the invariants of two choices of the
+auxiliary data are not compared directly; the almost complex structure is constant; and Z is the space of
+null-homotopic maps on the standard domains, as described above.
+
+## The value in genus 1: −1/24
+
+The files `G3*.lean` compute the invariant of the previous section for a two-dimensional torus (`g3g_main`): for
+every pair (n, U) which controls compactness there are admissible perturbations of ∂̄ that inherit its natural
+orientation, and for each of them and every smooth 2-form α on E/Λ
+
+  ∫ ev^*α = −(1/24) ∫_{E/Λ} α,
+
+for the integral with the full isotropy groups and for the one with the effective ones; E/Λ has the orientation
+of (e, J₀e). For ℝ²/ℤ² and dx ∧ dy the value is −1/24 (`g3g_main_std`).
+
+Every solution of ∂̄ is a constant map with nontrivial isotropy and none is transversal, so a multisection is
+needed. The one used has 24 branches, given by the 24 numbers χ·r ± ε·ρ·w, where r runs through the 12th roots of
+the discriminant Δ, w is a factor of weight one, and χ, ρ are cut-off functions of the height of the shape. Far
+from the node these are the 12th roots of Δ, each taken twice; near the node they are ±ε, on a form supported near
+the marked point. In between, exactly two of them vanish, at one torus up to isomorphism (`g3Num_exists`). The
+perturbed solution set is one copy of E/Λ with isotropy ℤ/2 and weight 2/24 (`g3f_support`, `g3f_weight`). At the
+zero the derivative of the branches in the shape of the torus is complex antilinear, which gives the sign:
+(2/24) · (1/2) · (−1). The sign is derived from the orientation of ∂̄ (`g3d_orKer_conj`, `g3Br_frWt`).
+
+Limits: the target has dimension 2, J is constant, and Z is the space of null-homotopic maps on the standard
+domains, as above. The factor M̄₁,₁ of the memoir's map Ψ is not included.
 
 ## Contents
 
@@ -864,6 +887,7 @@ standard domains, as described above.
 | `G1XA1.lean` – `G1XC1.lean` | Props 4.7, 4.8, 4.23, 4.25, 5.5 (D with a cokernel) | The gluing family at a node pair of a nodal surface of any genus. `G1XA*`: from `G1xGlobal` (finitely many forms complete the range of D) the uniform estimate (`g1xaGlueK_centre_plus`, `g1xaPOp_estimate`), compactness (`g1xaGlueCompact`), the index dim E − dim V and the four propositions (`g1xa_props_at`); for V = 0 this is the case of D onto (`ntSmGlobal_iff_g1xGlobal`). `G1XB*`: on the sphere with a self-node `G1xGlobal` holds with V = E (`g1xbGlobal`), the cokernel has dimension dim E on level 0 (`g1xb_node_finrank_coker`). `G1XC1`: **`g1xc_exists`**, the four propositions at the self-node with index 2. |
 | `G1YA1.lean` – `G1YF3.lean` | Defs 3.6, 3.9, 3.11, Props 3.10, 3.12, Thms 1.6, 3.13, 3.22 (genus 1, class 0) | The space of null-homotopic stable maps of genus 1 with one marked point into E/Λ. `G1YA*`: H³(S¹×S¹, E) as one section space for all tori, the action of SL₂(ℤ), and the transition from the chart at the self-node (`g1ya_trans_exists`). `G1YB*`: the tori ℂ/(iℤ + τℤ), their isomorphisms (`g1yb_isoEquiv`), slices and a finite cover (`g1yb_finite_cover`). `G1YC*`: Theorems 3.13 and 3.22 and the polyfold structure for a family of uniformizers with finite groups, from an invariant of the transitions with values in a topological group and a condition on shapes (`G1ycData.polyfold`). `G1YD*`: division by Λ, null-homotopic maps, the uniformizer at the node (`g1ydN_unif`). `G1YE*`: the uniformizers at tori (`g1ye_torUnif`) and all transitions. `G1YF*`: covering, closure, automorphism groups, and **`g1yf_exists`**, the polyfold structure. |
 | `G2A1.lean` – `G2G2.lean` | Thms 1.10, 1.11, 1.12, 4.6, Props 4.7, 4.8, 4.23, 4.25, §4.4 (genus 1, class 0) | Theorem 1.12 for null-homotopic stable maps of genus 1 into E/Λ. `G2A*`: ∂̄ on the chart at the self-node (`g2aNCR_stmt`). `G2B*`: ∂̄ on the charts at tori with varying shape (`g2bTor_stmt`); its zeros are the constant maps. `G2C*`: strong bundle, ∂̄ and Theorem 1.12 over the core-smooth transition data, with finite groups (`g2cCR_theorem_1_12`). `G2D*`: the bundle and ∂̄ on all charts of Z (`g2dFam_data`, `g2dFamCR_sec`, `g2dFamCR_stmt`). `G2E*`: bump functions, ∂Z = ∅, evaluation, compactness. `G2F*`: the natural orientation, its invariance under groups and transitions, and the complex value at constant maps. `G2G*`: **`g2f_main`**, all conclusions together. |
+| `G3A0.lean` – `G3G1.lean` | Thm 1.12 (value, genus 1, class 0); 2021 book Defs 13.2.1, 6.6.16, Thms 15.4.1, 16.6.6 | The value −(1/24)∫α. `G3A*`: the 24 scalars from Δ (`g3Num_exists`). `G3B*`: the branches over the charts of Z, constant near the node (`g3Br`). `G3C*`: the multisection of a family of branches, cut-off, control by every pair (n, U). `G3D*`: perturbed zeros, linearization, the sign (`g3d_orKer_conj`, `g3Br_frWt`). `G3E*`: the sheet of the constant maps, ev^*α and its integral. `G3F*`: the perturbed solution set (`g3f_support`, `g3f_weight`). `G3G1`, `G3E6`: **`g3g_main`**, `g3g_main_std`. |
 | `G1ZA1.lean` – `G1ZA5.lean` | §2.6, §3.4 (bundle, genus 1) | The change of the forms between the chart at the self-node and the charts at tori, on both filtrations, as strong bundle maps in both directions (`g1za_bundle_trans_exists`), for the target E and at the level of single charts. |
 | `P1Hm1.lean` – `P1Hm9.lean` | Def. 3.26, Thms 1.6, 3.13, 3.22, §3.5 | Families of uniformizers with any index type, with trivial groups. **`p1hmZ_structure`**: if countably many charts cover the category of all stable maps of the class (`P1hmCount`), the charts are locally compatible (`P1hmLoc`) and each point of a chart has one neighbourhood for the closure condition with all charts (`P1hmClosed`), then Theorems 3.13 and 3.22 hold, the topology is metrizable, and there is a polyfold structure. `p1hm_exists_shr`: a locally finite shrinking with the same topology; `p1hmZ_bundle`, `p1hmZ_index`: the strong bundle, the section `∂̄_J` and its index under conditions on the charts (`P1hmZH`); `p1hmZ_emb`: the space of two families as an open part. The conditions are shown to hold together on finite families (`p1hmZH_exists`). |
 | `P1Hl1.lean` – `P1Hl9.lean` | Thm 3.22, Lemmas 3.28–3.34 | The closure condition `P1hmClosed` with one neighbourhood for all charts. `P1hlLim`: limits of sequences of stable maps without nodes, defined without charts, with **`p1hlLim_unique`**: they are unique up to isomorphism; `p1hl_closed`: if in every chart convergent sequences without nodes have the object of the limit point as limit in this sense (`P1hlChart`) and the charts are locally compatible, then `P1hmClosed`; `p1hl_hs`, `p1hl_hf_map`, `p1hl_hg_map`, `p1hl_hh_map`: `P1hlChart` for the smooth charts and the three nodal types; **`p1hl_closed_kinds`**, `p1hlZ_structure`: the conclusions for families of these charts with any index type. |
