@@ -25,7 +25,13 @@ perturbation makes it transversal, so multisections are needed. Every hypothesis
 holds together, and the invariant is 2/5; the same holds with an infinite-dimensional sc-Hilbert
 factor.
 
-**The classical case** (same documents, last section): for a finite group G acting linearly on an
+**The Gromov–Witten memoir** ([`GWMemoir/`](GWMemoir/README.md); paper:
+[`gw-polyfolds-lean.pdf`](GWMemoir/paper/gw-polyfolds-lean.pdf)). Theorem 1.12 of the authors' memoir *The Polyfolds of
+Gromov–Witten Theory* is proved on top of the book for every closed symplectic manifold of positive dimension, with no
+input assumed. The invariant of ℙ¹ for the class of the identity with three marked points, computed from the general
+theorem, is 1.
+
+**The classical case** of the worked example (same documents, last section): for a finite group G acting linearly on an
 oriented vector space, a proper equivariant map φ and a regular value c, the invariant of
 Theorem 16.6.6 is the classical count (1/|G|) · Σ_{x ∈ φ⁻¹(c)} sign Dφ(x), and the effective count is
 the same sum over |G/K|, K the subgroup acting trivially. For z ↦ zᵏ on ℂ/ℤₚ it is k/p, and for
@@ -96,7 +102,7 @@ Where `lake` cannot run `git`, put a working `git` first on `PATH` before any `l
 | `Exposition/WorkedExample-Mathematics.pdf`; `Exposition/WorkedExample.pdf` with the Lean references, summary in `Exposition/WorkedExample.md` | A worked example: the orbifold ℂ/ℤ₅ with the section z ↦ z², where multisections are needed and the invariant of Theorem 16.6.6 is 2/5, also with an infinite-dimensional sc-Hilbert factor; and the classical case, a finite group acting linearly on an oriented vector space, where the invariant is the signed count of solutions divided by the order of the group. |
 | `Exposition/polyfold-signoff.html` | The sign-off list (below). |
 | `RoundTrip/README.md`, `RoundTrip/REPORT.md`, `RoundTrip/REPORT-III-IV.md` | The round-trip audit of the statements: the method, how to run it, and the results item by item. |
-| `GWMemoir/README.md` | The Gromov–Witten memoir (HWZ, Memoirs AMS 2017), a separate library on top of the book: its abstract statements in its own form, the concrete objects, and the readings; Theorem 1.12 for every closed symplectic manifold of positive dimension, with every input proved, and the invariant computed for constant spheres and for spheres of degree 1 in ℙ¹, with three marked points. Start with `GWMemoir/SUMMARY.pdf`. |
+| `GWMemoir/README.md` | The Gromov–Witten memoir (HWZ, Memoirs AMS 2017), a separate library on top of the book: its abstract statements in its own form, the concrete objects, and the readings; Theorem 1.12 for every closed symplectic manifold of positive dimension, with every input proved, and the invariant computed for constant spheres and for spheres of degree 1 in ℙ¹, with three marked points; the charts, bundles and orientation compared with the memoir's. Start with the paper, `GWMemoir/paper/gw-polyfolds-lean.pdf`, or the summary, `GWMemoir/SUMMARY.pdf`. |
 | `Exposition/Chapter1.md` … `Chapter11.md` | An expanded exposition of Parts I–II with complete proofs, for a first-year graduate student. |
 | `Exposition/BookConcordance.md` | The 2014, 2017 and 2021 numberings side by side. |
 

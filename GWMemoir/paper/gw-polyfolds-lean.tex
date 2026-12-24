@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyvrb}
+\usepackage{fontspec}
+\setmonofont[Scale=0.78]{Menlo}
+\usepackage{newunicodechar}
+\newunicodechar{𝓘}{\ensuremath{\mathcal I}}
+\newunicodechar{ₗ}{\ensuremath{{}_{\ell}}}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Mbar}{\overline{M}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\title{Gromov--Witten invariants from polyfolds,\\ formalized in Lean}
+\author{Yongzhong Xu}
+\date{Draft}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hofer, Wysocki and Zehnder constructed the Gromov--Witten invariants of a closed symplectic manifold, in every genus, as
+integrals over perturbed solution sets in polyfolds. We report on a formalization of this construction in the proof
+assistant Lean~4: the general theory of their book \emph{Polyfold and Fredholm Theory}, and Theorem~1.12 of their memoir
+\emph{The Polyfolds of Gromov--Witten Theory}, for every closed symplectic manifold of positive dimension, every real class of integral index and all $(g,m)$
+with $2g+m\ge 3$. No input is assumed. As a test of the definitions we compute from the general theorem the invariant of
+$\PP^1$ in the class of the identity with three marked points. It is $1$, with the sign given by the general
+orientation. On the way we prove a general criterion: if the linearized Cauchy--Riemann operator with fixed domain is onto at every
+holomorphic stable map of a given type, maps with nodes included, then the section on the polyfold is transversal and no perturbation is needed.
+We also compare the charts, the bundles and the orientation used here with those of the memoir, and we say what is not proved and what a reader has to check.
+\end{abstract}
+
+\section{Introduction}
+
+Let $(Q,\omega)$ be a closed symplectic manifold and $J$ a compatible almost complex structure. Gromov--Witten invariants count
+$J$-holomorphic curves in $Q$ \cite{Gromov,KM}. The space of these curves is in general not a manifold of the expected dimension, and one has to
+perturb the Cauchy--Riemann equation in a way which respects the symmetries of the curves and the compactification by nodal curves.
+Several methods do this, among them Kuranishi structures \cite{FO}, implicit atlases \cite{Pardon} and the polyfolds of Hofer, Wysocki and Zehnder
+\cite{HWZbook,HWZmemoir}.
+
+The polyfold method has two parts. The book \cite{HWZbook} develops a Fredholm theory in spaces whose local models are retracts for a new notion of
+smoothness, with perturbations by multisections, orientations and integration over branched solution sets. The memoir \cite{HWZmemoir} builds
+the polyfold of stable maps, shows that the Cauchy--Riemann operator is a component-proper, oriented Fredholm section, and deduces the invariants. Its
+main result is Theorem~1.12.
+
+We have formalized both parts in Lean~4 \cite{Lean} on top of
+Mathlib \cite{mathlib}. This paper has three aims.
+\begin{enumerate}
+\item We state what is proved (Section~\ref{sec:general}), in the generality of the memoir, with the differences from its wording, and compare the construction with the one of the memoir (Section~\ref{sec:charts}).
+\item We compute a value (Sections~\ref{sec:regular} and~\ref{sec:value}). A formal proof shows that a statement follows from the definitions. It does not
+show that the definitions are the intended ones. A known number is a good test, since the index, transversality at all solutions including the maps with nodes, the
+orientation and the integral all enter.
+\item We say how far the result can be trusted (Section~\ref{sec:trust}).
+\end{enumerate}
+
+\begin{theorem}\label{thm:intro}
+Let $Q=\PP^1$, $g=0$, $m=3$ and $A=[\mathrm{id}]$. The map $\Psi$ given by the general Theorem~\ref{thm:general} satisfies
+\[
+\Psi([\alpha_1],[\alpha_2],[\alpha_3])([1])=\int_{\PP^1}\alpha_1\cdot\int_{\PP^1}\alpha_2\cdot\int_{\PP^1}\alpha_3
+\]
+for all closed $2$-forms $\alpha_i$ on $\PP^1$. For forms of integral $1$ the value is $1$.
+\end{theorem}
+
+The number is classical: one Möbius map takes three given points to three given points. The point is that it is obtained from the general
+construction, with nothing in the definitions adapted to the example.
+
+\section{The setting}
+
+We recall the objects of \cite{HWZmemoir} in the form in which they are used. A \emph{stable map} is a tuple $\alpha=(S,j,M,D,u)$: a
+closed, possibly disconnected Riemann surface $(S,j)$ with $m$ ordered marked points $M$ and a finite set $D$ of nodal pairs, the noded surface being
+connected, and a continuous map $u:S\to Q$ with $u(x)=u(y)$ for $\{x,y\}\in D$, of Sobolev class $H^3_{loc}$ off the nodal points and with exponential decay
+of weight $\delta_0\in(0,2\pi)$ near them. For every component $C$ of $S$ one has $\int_C u^*\omega\ge 0$, and if the integral is $0$ then twice the genus of $C$ plus the number of marked and nodal points on $C$ is at least $3$. The
+map $u$ need not be holomorphic.
+
+For $g$, $m$ and a class $A$ the isomorphism classes form a space $Z_{A,g,m}$. After a sequence of weights $\delta_0<\delta_1<\dots<2\pi$ is fixed, it is
+a polyfold whose $k$-th level consists of the maps of class $(k+3,\delta_k)$, with the gluing profile $\varphi(r)=e^{1/r}-e$. Over it lies a strong polyfold bundle
+$W$ of complex anti-linear $TQ$-valued forms, with the section
+\[
+\dbar_J([S,j,M,D,u])=\bigl[S,j,M,D,u,\tfrac12(Tu+J(u)\circ Tu\circ j)\bigr].
+\]
+Its index is $d=2c_1(A)+(\dim_\R Q-6)(1-g)+2m$. Its zeros are the $J$-holomorphic stable maps. The evaluations $\ev_i:Z_{A,g,m}\to Q$ and the map
+$\gamma:Z_{A,g,m}\to\Mbar_{g,m}$, which forgets $u$ and stabilizes the domain, are sc-smooth.
+
+A \emph{perturbation} is an $\mathrm{sc}^+$-multisection $\lambda$ of $W$. If it is small and in general position, the solution set $S(\dbar_J,\lambda)$ is a
+compact, oriented, weighted branched suborbifold of dimension $d$, over which forms can be integrated.
+
+\section{The general theorem}\label{sec:general}
+
+\begin{theorem}[Theorem 1.12 of \cite{HWZmemoir}, as formalized]\label{thm:general}
+Let $(Q,\omega)$ be a closed symplectic manifold of positive dimension, $A\in H_2(Q;\R)$ a class for which the index $d$ is an integer, and $2g+m\ge3$. There is exactly one multilinear map
+\[
+\Psi:\;H^*(Q;\R)^m\longrightarrow \operatorname{Hom}\bigl(H^*(\Mbar_{g,m};\R),\R\bigr)
+\]
+with
+\begin{equation}\label{eq:formula}
+\Psi([\alpha_1],\dots,[\alpha_m])([\beta])=\int_{S(\dbar_J,\lambda)}\gamma^*\beta\wedge\ev_1^*\alpha_1\wedge\dots\wedge\ev_m^*\alpha_m
+\end{equation}
+for every compatible $J$, every admissible covering of the space of stable maps by charts and every small perturbation $\lambda$ in general position.
+Such $J$, coverings and perturbations exist. $\Psi$ vanishes if the degrees do not add up to $d$, and it is super-symmetric: exchanging $\alpha_i$ and $\alpha_j$ together with the marked points $i$ and $j$ on $\Mbar_{g,m}$ gives the sign for forms of even and odd degree.
+\end{theorem}
+
+The precise conditions are these. A covering is a family of good uniformizing charts which contains every stable map up to isomorphism, for which the estimates of Chapter~4 of \cite{HWZmemoir} hold, and in which the smooth
+maps on surfaces without nodes are covered by charts centred at such maps with complex deformations of the domain; the last condition enters in the definition of the orientation. A perturbation is small if it is controlled by a pair of an auxiliary norm and an open set
+which together control compactness.
+
+For $d=0$ the integral is a weighted signed count, and for $d<0$ the perturbed solution sets are empty and $\Psi=0$. In Lean the formula is the
+predicate \lean{IsGromovWittenMap}, and the theorem is \lean{gromovWitten_theorem_1_12}.
+
+\paragraph{No input is assumed.} The proof contains, among others, Deligne--Mumford theory with the exponential gluing profile, including the universal property of good
+uniformizing families; the polyfold structure and the bundle; elliptic regularity; Gromov compactness; the index formula for real linear Cauchy--Riemann operators on noded surfaces; and
+the orientation of $\dbar_J$ by complex structures.
+
+\paragraph{Differences from the memoir.}
+\begin{itemize}
+\item The memoir pairs $\Psi$ with $\tau\in H_*(\Mbar_{g,m})$ and has $\gamma^*PD(\tau)$ in the integral. Here $[\beta]$ takes the place of $PD(\tau)$. For any linear map
+$PD$ from a space of homology classes to $H^*(\Mbar_{g,m};\R)$ the statement with $\tau$ is also proved. That the duality map is an isomorphism is not proved. If
+$\Mbar_{g,m}$ is a point, as in Theorem~\ref{thm:intro}, this makes no difference.
+\item The memoir takes $A$ in $H_2(Q;\mathbb Z)$. Here $A$ is a real class, that is, a functional on $H^2(Q;\R)$. So classes which differ by torsion are not separated: $Z_{A,g,m}$ is the union of the spaces for all integral classes with the same real image. Integral homology is not treated, and it is not proved that $c_1(A)$ is an integer for the classes of maps.
+\item The weights are fixed, as in the memoir. The maps for different sequences of weights are not compared.
+\item Near a map $u$ the memoir uses the exponential map of a metric, and a connection to transport the forms. Here a local addition, which is flat near the values used, and the complex linear part of its derivative take their place. The two are compared in Section~\ref{sec:charts}.
+\end{itemize}
+
+\section{Comparison with the memoir}\label{sec:charts}
+
+A reader of \cite{HWZmemoir} will ask whether the polyfold used here is the one constructed there, and whether the orientation is the same. We first compare the charts, with the exponential map and the transport as given data.
+
+\begin{theorem}\label{thm:charts}
+Let good data in the sense of Definition~3.6 of \cite{HWZmemoir} be given, centred at a stable map $(S,j,M,D,u)$ with $u$ smooth on all of $S$, with the exponential map of a metric $g$ on $Q$. Then there is an open neighbourhood of $0$ in the parameter set of the family
+\[
+(a,v,\eta)\longmapsto (S_a,j(a,v),M_a,D_a,\oplus_a\exp_u(\eta))
+\]
+over which this family is one of our charts: the surfaces and the maps are equal, the identification of the parameters is linear and an isomorphism on every level, and it commutes with the automorphisms of the centre.
+\end{theorem}
+
+The proof replaces the charts $\psi_w$ of $Q$ near the special values by $s\psi_w$ and $g$ by $s^2g$ for a number $s>1$ close to $1$. This changes neither $\exp$ nor the gluing, and it gives the room which our conditions ask for.
+
+\begin{theorem}\label{thm:transport}
+Let $\Gamma(p,v):T_pQ\to T_{\exp_p(v)}Q$ be a smooth family of complex linear maps with $\Gamma(p,0)=\mathrm{id}$, defined near the zero section. Over a smaller parameter set, the bundle over a chart built with $\Gamma$ and the one built with the transport used here are isomorphic as strong bundles, by an isomorphism over the identity which preserves the
+forms on the glued surfaces, commutes with the automorphisms, and carries $\dbar_J$ to $\dbar_J$.
+\end{theorem}
+
+The parallel transport of a complex connection, which the memoir uses, is such a family. That it exists and is smooth, and the same for the exponential map, are classical facts which we use here without a proof in Lean; Mathlib does not contain them at present. Two cases are left out: centres which are not smooth at the nodes, and discs at the nodes whose holomorphic coordinate
+does not extend past the boundary. The charts used here cover the space of stable maps without them. That the families of Theorem~\ref{thm:charts} alone cover it is not proved in Lean, since this needs the existence of the exponential map.
+
+\paragraph{Orientation.} The memoir orients $\dbar_J$ in its appendix (Theorem~5.34). At a smooth map $w$ without nodes, a parameter $q$ of a chart, the linearization of $\dbar_J$ is compared with an operator $L_q$, which is the linearized Cauchy--Riemann operator along $w$ together with a part of finite rank
+for the deformations of the domain. The determinant of $L_q$ is oriented by deforming $L_q$ through operators $L_q+K$ with $K$ compact to one which is complex linear for $J$-invariant constraints $H'_z$, $z\in\Sigma$. These orientations are then extended to the maps with nodes by continuity. In our construction the orientation is defined by
+complex structures on the tangent spaces of the charts.
+
+\begin{theorem}\label{thm:orientation}
+At the smooth maps without nodes for which constraints $H'$ as below exist, there is exactly one orientation of the determinants of the operators $L_q+K$, $K$ compact, which is the complex one whenever the operator is complex linear, for all choices of $H'$. An orientation of $\dbar_J$ is the one used in Theorem~\ref{thm:general} if and only if it is
+continuous, invariant under isomorphisms, and has these values.
+\end{theorem}
+
+Here $H'_z$ is a $J$-invariant complement of the image of $dw(z)$ such that $H'_z\oplus T_zS\to T_{w(z)}Q$ preserves the orientations. Proposition~5.45~(2) of the memoir asks for the complex orientation whenever the operator is complex linear, so for all $J$-invariant complements. This does not hold as we read it: in $\C^2$ let $W=\{(z,c\bar z)\}$ with $0<c<1$, which is symplectic, and $H=\C\times0$. Then $H$ is a
+complex complement of $W$, but $H\oplus W\to\C^2$ reverses the orientation. The condition above agrees with the convention of Proposition~5.53, and it holds for every complex complement if the image of $dw(z)$ is a complex line with its orientation. The maps for which $H'$ exists are dense among the smooth maps without nodes, so continuity determines the rest.
+
+\section{When no perturbation is needed}\label{sec:regular}
+
+For a $J$-holomorphic stable map $u$ let $D_u$ be the linearized Cauchy--Riemann operator with the domain fixed. It acts on the sections of $u^*TQ$ which take equal values at the
+two points of each nodal pair.
+
+\begin{definition}
+The type $(g,A)$ with $m$ marked points is \emph{regular} for $J$ if $D_u$ is onto for every $J$-holomorphic stable map of this type, with or without nodes.
+\end{definition}
+
+This is a strong condition. It does not hold, for instance, if constant components of positive genus occur, since then $D_u$ has a cokernel.
+
+\begin{theorem}\label{thm:regular}
+If the type is regular for a compatible $J$, then for every admissible covering the linearization of the section $\dbar_J$ on $Z_{A,g,m}$ is onto at every solution. So $\lambda=0$ is in general position. If the index is positive, it is an admissible
+perturbation, and \eqref{eq:formula} is an integral over the space of $J$-holomorphic stable maps itself.
+\end{theorem}
+
+This is the expected statement, but it needs an argument. A chart of $Z$ at $u$ is not built on all sections of $u^*TQ$. To remove the automorphisms of the domain one adds
+stabilizing points $\Sigma$ and allows only variations $\eta$ of $u$ with $\eta(\sigma)$ in a fixed complement $H_\sigma$ of the image of $du(\sigma)$ for $\sigma\in\Sigma$. In exchange, the
+domain varies in a family with parameters $e\in E$, which is effective for the surface with the marked points $M\cup\Sigma$. At a surface with nodes there are also gluing parameters. The chart is then a retract in the parameter space, and the section is extended to a Fredholm section $\hat f$ on an open set, the \emph{filled section}, whose zeros are
+those of $\dbar_J$ and whose linearization at a zero is onto exactly if that of $\dbar_J$ is.
+
+\begin{lemma}\label{lem:centre}
+Let $\hat f$ be the filled section in a chart centred at a $J$-holomorphic $u$, which may have nodes. If $D_u$ is onto, then the derivative of $\hat f$ at the centre is onto.
+\end{lemma}
+
+\begin{proof}
+On variations $\eta$ which satisfy the constraints the derivative of $\hat f$ is $D_u\eta$. In the direction $e\in E$ it is $\frac12J(u)\circ du\circ\partial_ej$; the gluing parameters are $0$ at the centre, so
+nodes do not change this formula. Given $\theta$, choose $\eta_0$ with $D_u\eta_0=\theta$. For each $\sigma\in\Sigma$ there is $y_\sigma\in T_\sigma S$ with
+$\eta_0(\sigma)-du(\sigma)y_\sigma\in H_\sigma$. Let $X_1$ be a smooth vector field on $S$ with $X_1(\sigma)=y_\sigma$ which is $0$ at the marked and nodal points. Since the family of domains is effective, the class
+of $\dbar X_1$ in $H^1(S,j,M\cup\Sigma\cup|D|)$ is represented by a variation $\partial_ej$, up to the factor given by the complex structure. So for a suitable $e$ there is a vector field $X_2$ which is $0$ on
+$M\cup\Sigma\cup|D|$, such that for $X=X_1-X_2$ the form $\dbar X$ is $\frac12 j\circ\partial_ej$. As $u$ is holomorphic, $D_u(du\,X)=du\circ\dbar X$, which is the derivative of $\hat f$ in the
+direction $e$. Now $\eta_0-du\,X$ satisfies the constraints. Moreover $X$ is $0$ at the nodal points, so $du\,X$ is smooth, has equal values $0$ there and lies in the weighted space. Hence $\theta$ is the value of the derivative at $(e,\eta_0-du\,X)$.
+\end{proof}
+
+Theorem~\ref{thm:regular} follows since every solution is smooth and is therefore the centre of some chart; transversality at a point does not change under the bundle isomorphisms between the models of two
+coverings.
+
+\section{The value for \texorpdfstring{$\PP^1$}{P1}}\label{sec:value}
+
+Let $Q=S^2=\PP^1$ with its standard area form $\omega$ and complex structure $J$, and $A=[\mathrm{id}]$. This section gives the proof of Theorem~\ref{thm:intro} in the order of the formal proof.
+
+\paragraph{The index.} $c_1(A)=2$, so $d=4+(2-6)+6=6$.
+
+\paragraph{The solutions.} A holomorphic stable map of genus $0$ and class $[\mathrm{id}]$ is biholomorphic on one component and constant on all others. If the three marked values are different, there are no other components:
+the map is a Möbius map, it has no automorphisms, and it is determined by the three values. Every triple of different points occurs. If marked values coincide, constant components with nodes appear.
+
+\paragraph{Regularity.} Let $v\in\ker D_u$. On a constant component $v$ is constant, by the nodes equal to its value on the next component. On the main component it is a holomorphic vector field, which is
+determined by its values at three points. So $\dim\ker D_u\le6$. The index of $D_u$ is $2c_1(A)+\dim_\R Q=6$. Hence $D_u$ is onto, for maps with nodes as well. By Theorem~\ref{thm:regular}
+one may take $\lambda=0$.
+
+\paragraph{The orientation.} Let $u$ be a solution with different marked values $w=(w_1,w_2,w_3)$. The kernel of the linearization is identified by
+$d(\ev_1,\ev_2,\ev_3)$ with $T_{w_1}S^2\oplus T_{w_2}S^2\oplus T_{w_3}S^2$. The orientation of $\dbar_J$ in the general theory is defined by complex structures on the
+tangent spaces of the charts. Such a structure does not in general commute with the linearization at a point other than the centre. It is compared with a second structure
+which does commute, and which agrees with the first one up to a finite-dimensional part. The result is that the kernel has the complex orientation of the sum above. The sign in Theorem~\ref{thm:intro} is a consequence of
+the general definition.
+
+\paragraph{The integral.} By Theorem~\ref{thm:general} the left side depends only on the classes $[\alpha_i]$. Choose disjoint open discs $U_1,U_2,U_3$ and replace $\alpha_i$ by a cohomologous form with support in $U_i$. The
+integrand is then $0$ near every solution with nodes. Over $U_1\times U_2\times U_3$ the evaluation is a bijection from the solution set, the isotropy groups are trivial, and orientations are preserved. So the integral
+is that of $\mathrm{pr}_1^*\alpha_1\wedge\mathrm{pr}_2^*\alpha_2\wedge\mathrm{pr}_3^*\alpha_3$ over $(S^2)^3$, which is the product of the three integrals. \qed
+
+\medskip
+The final statement in Lean, with the hypotheses on the weights and $2g+m\ge3$ omitted here, is
+
+\begin{Verbatim}[frame=single,framesep=2mm]
+theorem existsUnique_gromovWittenMap_sphereClass ... :
+  ∃ Ψ : MultilinearMap ℝ (fun _ : Fin 3 => TotalDeRham 𝓘(ℝ, E2) S2)
+      (TotalScCohomology (moduliBarClass .logarithmic 0 3) →ₗ[ℝ] ℝ),
+    IsGromovWittenMap (om := omS2) h0 h1 hmono hlt 0 h3 sphereClass Ψ ∧
+    (∀ Ψ', IsGromovWittenMap (om := omS2) h0 h1 hmono hlt 0 h3 sphereClass Ψ'
+        → Ψ' = Ψ) ∧
+    ∀ α : Fin 3 → closedForms 𝓘(ℝ, E2) S2 2,
+      Ψ (fun i => totalDeRhamClass 𝓘(ℝ, E2) S2 2 (α i)) (oneClass _) =
+        ∏ i, symplecticIntegral omS2 (d := 1) two_mul_one_eq_finrank (α i).1
+\end{Verbatim}
+
+\section{Other values}
+
+\paragraph{Constant spheres.} For $A=0$, $g=0$, $m=3$ and every closed symplectic manifold of positive dimension,
+$\Psi([\alpha_1],[\alpha_2],[\alpha_3])([1])=\int_Q\alpha_1\wedge\alpha_2\wedge\alpha_3$ if the degrees add up to $\dim_\R Q$, with $Q$ oriented by $\omega$. This too is deduced from Theorem~\ref{thm:general}.
+
+\paragraph{Genus one.} In the two cases above the solutions have no symmetries near the support of the forms, and no perturbation is needed. The multivalued part of the theory is tested by constant maps of genus $1$ with one marked point into a flat torus
+$T^2$. There every solution has symmetries, and the cokernel of the linearization has real dimension $2$. We proved that for every admissible perturbation the integral of $\ev^*\alpha$ is $-\frac1{24}\int_{T^2}\alpha$, the classical value. This case
+uses a separate, more explicit polyfold with the constant $J$. It consists of the null-homotopic maps from the tori $\C/(i\mathbb Z+\tau\mathbb Z)$ and from the sphere with one self-node; that these are all domains which occur is not proved. It is not proved in Lean that it is a special case of Theorem~\ref{thm:general}.
+
+\section{What a reader has to check}\label{sec:trust}
+
+Lean checks every proof. The development contains no \lean{sorry}, and the theorems named here depend only on the three standard axioms of Lean (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}).
+What remains is whether the definitions and statements say what is meant. For this there are the following aids.
+
+\begin{itemize}
+\item \emph{Known values}: the three above.
+\item \emph{A blind check of the definitions behind Theorem~\ref{thm:general}.} Tests were written from the text of the memoir alone, before the formal definitions were read, and then decided against them, where possible by proofs in Lean. Of $373$ tests, $331$ pass, in $9$ the formal version
+differs from the text, and $33$ are open. None of the differences was judged to change the meaning of the theorem. The open ones are mostly explicit examples and further values which were not worked out. Separately, some comparisons with the text are owed; they are in the list in Section~\ref{sec:not}.
+\item \emph{A separate check of Theorem~\ref{thm:intro}.} It asked how the statement could hold without having its meaning. It is proved, for instance, that $[\mathrm{id}]$ is positive on $[\omega]$, that for every compatible $J$ the set of admissible perturbations is not
+empty, and that $\Mbar_{0,3}$ is a point.
+\end{itemize}
+
+The files of the last two checks are not part of the repository. The checks were carried out by language models, not by experts in symplectic geometry. They do not replace a reading by a person who knows the subject, which has not yet taken place.
+
+\paragraph{How the work was done.} The Lean code was written by Claude models under the direction of the author, following \cite{HWZbook} and \cite{HWZmemoir}. The author did not check the Lean code line by line. This text was also drafted with a Claude model.
+
+\paragraph{Size.} The book is formalized in about $1{,}560$ files with $657{,}000$ lines, the memoir in about $3{,}670$ files with $1{,}198{,}000$ lines. Special cases with their own constructions came first. Of the lines on the memoir, $252{,}000$ were written for the general construction, the two values deduced from it and the comparison with the memoir; this part also uses $824{,}000$ lines of the earlier files. The proof of Theorem~\ref{thm:intro} from Theorem~\ref{thm:general}, with Theorem~\ref{thm:regular}, takes $4{,}300$ lines.
+
+\section{What is not proved}\label{sec:not}
+
+\begin{itemize}
+\item Poincaré duality on $\Mbar_{g,m}$.
+\item The invariance of $\Psi$ under deformations of $\omega$, and its rationality on rational classes. The memoir remarks on both after Theorem~1.12. Independence of $J$ for fixed $\omega$ is part of Theorem~\ref{thm:general}.
+\item The comparisons with the text named in Section~\ref{sec:general}: integral classes, and different sequences of weights; and the existence of the exponential map and of parallel transport used in Section~\ref{sec:charts}.
+\item That the cohomology of $\Mbar_{g,m}$ used here, by sc-differential forms on the orbifold, is its ordinary real cohomology.
+\item The Gromov--Witten axioms, such as the splitting axiom. For the polyfold invariants the axioms are treated by Schmaltz \cite{Schmaltz}.
+\item Values for other targets, degrees and genera.
+\end{itemize}
+
+\paragraph{Related work.} We do not know of another formalization of pseudoholomorphic curves or of polyfolds; our search was not exhaustive. There are Lean projects on Gromov--Witten theory from the algebraic side: one in progress on moduli of stable maps and the virtual class \cite{Lez}, and one on the axiomatic theory \cite{Ma}.
+
+\section*{Where to look}
+
+The code is at \url{https://github.com/skydancerosel/polyfold_faithful}. File names are relative to \lean{GWMemoir/General/}.
+
+\medskip
+{\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Name in Lean & File\\
+\midrule
+Theorem \ref{thm:general} & \lean{gromovWitten_theorem_1_12} & \lean{GromovWittenTheorem}\\
+with homology classes & \lean{gromovWitten_theorem_1_12_homology} & \lean{GromovWittenHomology}\\
+Theorem \ref{thm:charts} & \lean{MemoirData.exists_goodUniformizer} & \lean{MemoirCharts}\\
+Theorem \ref{thm:transport} & \lean{UniformizingDomain.exists_isLiftedFamilyIso} & \lean{MemoirTransportIso}\\
+Theorem \ref{thm:orientation} & \lean{isMemoirOrientation_iff_eq_gwOrientation} & \lean{MemoirOrientationTheorem}\\
+Lemma \ref{lem:centre} & \lean{GoodData.surjective_scDeriv_fill} & \lean{TransversalCentre}\\
+Theorem \ref{thm:regular}, onto & \lean{isLinSurjAt_of_isRegularType} & \lean{SphereDegreeOneTransversal}\\
+general position & \lean{isInGeneralPosition_of_isRegularType} & \lean{SphereDegreeOneTransversal}\\
+$\lambda=0$, index $\ge1$ & \lean{exists_canonicalPerturbation_of_isRegularType} & \lean{SphereDegreeOneTransversal}\\
+Index $6$ & \lean{isGromovWittenIndex_sphereClass} & \lean{SphereDegreeOneIndex}\\
+Regularity for $\PP^1$ & \lean{isRegularType_sphereClass} & \lean{SphereDegreeOneTransversal}\\
+Orientation for $\PP^1$ & \lean{isPos_orTangent_sphere_iff} & \lean{SphereDegreeOneOrientation}\\
+Theorem \ref{thm:intro} & \lean{existsUnique_gromovWittenMap_sphereClass} & \lean{SphereDegreeOneValue}\\
+Constant spheres & \lean{IsGromovWittenMap.constant_eq_integral} & \lean{GromovWittenConstant}\\
+Genus one & \lean{g3g_main} & \lean{../G3E6}\\
+\bottomrule
+\end{tabular}}
+
+\begin{thebibliography}{99}\small
+\bibitem{FO} K. Fukaya and K. Ono, Arnold conjecture and Gromov--Witten invariant, \emph{Topology} 38 (1999), 933--1048.
+\bibitem{Gromov} M. Gromov, Pseudo holomorphic curves in symplectic manifolds, \emph{Invent. Math.} 82 (1985), 307--347.
+\bibitem{HWZbook} H. Hofer, K. Wysocki and E. Zehnder, \emph{Polyfold and Fredholm Theory}, Ergebnisse der Mathematik 72, Springer, 2021.
+\bibitem{HWZmemoir} H. Hofer, K. Wysocki and E. Zehnder, \emph{Applications of Polyfold Theory I: The Polyfolds of Gromov--Witten Theory}, Memoirs AMS 248, no.~1179, 2017.
+\bibitem{KM} M. Kontsevich and Yu. Manin, Gromov--Witten classes, quantum cohomology, and enumerative geometry, \emph{Comm. Math. Phys.} 164 (1994), 525--562.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, \emph{CADE 28}, 2021, 625--635.
+\bibitem{Lez} \emph{GromovWitten}, Lean project, \url{https://github.com/Paul-Lez/GromovWitten}.
+\bibitem{Ma} \emph{AxiomaticGW}, Lean project, \url{https://github.com/jingxiangma/AxiomaticGW}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, \emph{CPP 2020}, 367--381.
+\bibitem{Pardon} J. Pardon, An algebraic approach to virtual fundamental cycles on moduli spaces of pseudo-holomorphic curves, \emph{Geom. Topol.} 20 (2016), 779--1034.
+\bibitem{Schmaltz} W. Schmaltz, The Gromov--Witten axioms for symplectic manifolds via polyfold theory, arXiv:1912.13374.
+\end{thebibliography}
+\end{document}

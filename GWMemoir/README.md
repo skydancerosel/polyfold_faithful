@@ -8,8 +8,23 @@ It is a separate Lean library (`lake build GWMemoir`); nothing in `Polyfold/` im
 Statements carry the memoir's labels (`memoir_theorem_2_46`, `memoir_lemma_5_12`, …) and are proved
 from the book's Lean results. Only `propext`, `Classical.choice` and `Quot.sound` are used.
 
-A three-page summary of the two main cases, with what is proved and what is not, is in [`SUMMARY.pdf`](SUMMARY.pdf)
-([source](SUMMARY.md)).
+## Start here
+
+* **The paper**: [`paper/gw-polyfolds-lean.pdf`](paper/gw-polyfolds-lean.pdf) ([source](paper/gw-polyfolds-lean.tex)), nine pages: the
+  general theorem, the comparison with the memoir, the value for ℙ¹, and what is not proved.
+* **A summary** in four pages: [`SUMMARY.pdf`](SUMMARY.pdf) ([source](SUMMARY.md)).
+* **The general construction** is in [`General/`](General), for every closed symplectic manifold of positive dimension:
+
+| | Lean | File |
+|---|---|---|
+| Theorem 1.12 | `gromovWitten_theorem_1_12` | [`General/GromovWittenTheorem.lean`](General/GromovWittenTheorem.lean) |
+| The value 1 for ℙ¹, class of the identity, three marked points | `existsUnique_gromovWittenMap_sphereClass` | [`General/SphereDegreeOneValue.lean`](General/SphereDegreeOneValue.lean) |
+| The value for constant spheres | `IsGromovWittenMap.constant_eq_integral` | [`General/GromovWittenConstant.lean`](General/GromovWittenConstant.lean) |
+| The charts of Definition 3.6 | `MemoirData.exists_goodUniformizer` | [`General/MemoirCharts.lean`](General/MemoirCharts.lean) |
+| The orientation of Theorem 5.34 | `isMemoirOrientation_iff_eq_gwOrientation` | [`General/MemoirOrientationTheorem.lean`](General/MemoirOrientationTheorem.lean) |
+
+The files outside `General/` treat special cases with their own constructions, and contain many results which the general
+construction uses. The table of all files is below.
 
 ## First instances
 
