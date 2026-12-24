@@ -33,7 +33,7 @@ B.FOOT = ('Left column: H. Hofer, K. Wysocki, E. Zehnder, <em>Applications of Po
           'Gromov–Witten Theory</em>, Memoirs AMS 248, no. 1179 (2017), paraphrased, with its numbers and pages. Right column: '
           'statements proved in Lean 4 with Mathlib in GWMemoir/, depending only on propext, Classical.choice and Quot.sound. '
           'Every declaration named here was looked up in the source by a program. The Lean code and this comparison were written '
-          'by Claude models under the direction of Yongzhong Xu; no expert in symplectic geometry has reviewed them yet. '
+          'by Claude models under the direction of Yongzhong Xu, and are now waiting to be read by the symplectic geometry community. '
           f'<a href="{PAPER}">The paper</a> · <a href="https://github.com/skydancerosel/polyfold_faithful">the code</a>.')
 B.CHAPTERS = [
     ('V1', 'Chapter 1', 'Stable maps, the space Z, and the main results, Theorems 1.6–1.12'),
