@@ -132,7 +132,7 @@ theorem exists_dbarChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (hγ : �
   obtain ⟨hF, hall⟩ := exists_orbitFilledChart hP hγ c hi hn hA hE w D hβ p₀
   refine ⟨hF, ?_⟩
   intro S h₀ hh
-  obtain ⟨Ω, R, W, F, h, V, hV, hm, hV1, -, hnode, hF0, hO, hCR, hfill, hzero⟩ := hall hh
+  obtain ⟨Ω, R, W, F, h, V, hV, hm, -, hV1, -, hnode, hF0, hO, hCR, hfill, hzero⟩ := hall hh isOpen_univ (mem_univ _)
   have H := spliceSplit_orbit c hi h0 hmono hA hβ p₀ hF hh h hV hV1 hO
   have hprin : ∀ x ∈ h.chart.model.O, repE (dbarY hβ x₀ y₀ A (glueO P c hi h0 hmono D hβ p₀ h₀ x)) = orbCR P c h0 hmono hA p₀ hβ (SpliceFiller.tr h₀ x) :=
     fun x hx => repE_dbarY c hi h0 hmono hA hβ p₀ (hCR x ((hO x).1 hx).1)

@@ -221,15 +221,17 @@ theorem exists_cenZD_eq {u₀ : ZD D (orbitRN P c hi h0 hmono)} (hu : u₀ ∈ (
 include hh in
 /-- **The chart centred at `(0, u₀)`.**  Let `h₀` be smooth and `u₀ = q_{p₀} + h₀`.  There are data of a chart `h.chart` of `Y` near `(0, u₀)`, with the inverse
 `glueO`, which maps `(0, u₀)` to `0`, and an open set `V ∋ (0, h₀)`, `V ⊆ {r < 1}`, such that the image of the chart consists of the `((r, p), k)` with `r ≥ 0`,
-`(r, p) ∈ D`, `((r, p), h₀ + k) ∈ V` and `π_{(r, p)}(h₀ + k) = h₀ + k`; `π` is the projection of the data `OrbitChart.neck`. -/
-theorem exists_centredChart : ∃ (Ω : Set (((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0))
+`(r, p) ∈ D`, `((r, p), h₀ + k) ∈ V` and `π_{(r, p)}(h₀ + k) = h₀ + k`; `π` is the projection of the data `OrbitChart.neck`.  The domain of the chart can be
+chosen in any given neighbourhood `𝒲` of `(0, u₀)`. -/
+theorem exists_centredChart {𝒲 : Set (YD D (orbitRN P c hi h0 hmono) hβ)} (h𝒲 : IsOpen 𝒲) (hn𝒲 : YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀) ∈ 𝒲) :
+    ∃ (Ω : Set (((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0))
     (R : ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0 →
       ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0)
     (S : Set (YD D (orbitRN P c hi h0 hmono) hβ))
     (F : YD D (orbitRN P c hi h0 hmono) hβ → ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0)
     (h : RetractData (yPolyfold D (orbitRN P c hi h0 hmono) hβ) ({v : ℝ × Par4 | 0 ≤ v.1} ×ˢ univ) Ω R (glueO P c hi h0 hmono D hβ p₀ h₀) S F)
     (V : Set ((ℝ × Par4) × (pairSc 3 δ h0.le hmono (Option (Fin n))) 0)),
-    IsOpen V ∧ ((0 : ℝ × Par4), h₀) ∈ V ∧ (∀ x ∈ V, x.1.1 < 1) ∧ YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀) ∈ S ∧
+    S ⊆ 𝒲 ∧ IsOpen V ∧ ((0 : ℝ × Par4), h₀) ∈ V ∧ (∀ x ∈ V, x.1.1 < 1) ∧ YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀) ∈ S ∧
       F (YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀)) = 0 ∧
       ∀ x, x ∈ h.chart.model.O ↔ (0 ≤ x.1.1 ∧ x.1 ∈ (c.neck γ.2 hA (k_ne_zero P) P.T p₀).D ∧ (x.1, h₀ + x.2) ∈ V) ∧
         (c.neck γ.2 hA (k_ne_zero P) P.T p₀).projOp (ℓ := 3) (by norm_num) δ h0.le hmono hβ x.1 0 (h₀ + x.2) = h₀ + x.2 := by
@@ -256,6 +258,8 @@ theorem exists_centredChart : ∃ (Ω : Set (((ScBanach.const (ℝ × Par4)).pro
   have hc := hd.conj ((isPartialQuadrant_nonneg (W := Par4)).prod_univ (pairSc 3 δ h0.le hmono (Option (Fin n)))) hτ hσ h1 h2 hC
   have hg : (fun x => glueC D (hatLoop_mem (P := P) c hi h0 hmono) hβ (τ x)) = glueO P c hi h0 hmono D hβ p₀ h₀ := funext fun x => congrArg _ (hτe x)
   rw [hg] at hc
+  replace hc := hc.restrict h𝒲
+  replace hnode := (show _ ∈ S ∩ 𝒲 from ⟨hnode, hn𝒲⟩)
   have hF1 := (congrArg σ hF).trans hτ0
   have hm0 := hc.F_mem _ hnode
   rw [hF1] at hm0
@@ -276,8 +280,8 @@ theorem exists_centredChart : ∃ (Ω : Set (((ScBanach.const (ℝ × Par4)).pro
   have hcs : Continuous fun y : (ℝ × Par4) × (pairSc 3 δ h0.le hmono (Option (Fin n))) 0 => ((y.1, y.2 - h₀) : X 0) :=
     continuous_fst.prodMk (continuous_snd.sub continuous_const)
   have hxV : ∀ x : X 0, ((x.1, h₀ + x.2 - h₀) : X 0) = x := fun x => Prod.ext rfl (add_sub_cancel_left _ _)
-  refine ⟨_, _, _, _, hc, _, (hU.inter hc.isOpen).preimage hcs, ?_, fun x hx => (hΩ' _ hx.2).1, hnode, hF1, fun x => ?_⟩
-  · have e := (Set.ext_iff.1 eU 0).1 ⟨by change glueO P c hi h0 hmono D hβ p₀ h₀ 0 ∈ S; rw [hm0.2.2]; exact hnode, hm0.1⟩
+  refine ⟨_, _, _, _, hc, _, inter_subset_right, (hU.inter hc.isOpen).preimage hcs, ?_, fun x hx => (hΩ' _ hx.2).1, hnode, hF1, fun x => ?_⟩
+  · have e := (Set.ext_iff.1 eU 0).1 ⟨by change glueO P c hi h0 hmono D hβ p₀ h₀ 0 ∈ S ∩ 𝒲; rw [hm0.2.2]; exact hnode, hm0.1⟩
     have e2 : (((0 : ℝ × Par4), h₀ - h₀) : X 0) = 0 := Prod.ext rfl (sub_self _)
     have e3 : (((0 : ℝ × Par4), h₀ - h₀) : X 0) ∈ U ∩ τ ⁻¹' Ω := by rw [e2]; exact ⟨e.1, hm0.1.1⟩
     exact e3
@@ -314,7 +318,7 @@ data of a chart `h.chart` of the M-polyfold `Y`, with the inverse `glueO : ((r, 
 * the filled operator `fill` is a filled version of `crSec` at `0`, for the strong bundle retraction over `r`;
 * the zeros of the filled operator are the points of the image of the chart whose curves are solutions almost everywhere.
 
-The curves have values in `ℝ × ℝⁿ`; where they lie in `ℝ × Φ(U)`, `½(∂_s w + 𝐉(w̄) ∂_t w)` is the operator for `J̃` (`dbarAt_comp`). -/
+The domain `W` of the chart lies in a given neighbourhood `𝒲` of `(0, u₀)`.  The curves have values in `ℝ × ℝⁿ`; where they lie in `ℝ × Φ(U)`, `½(∂_s w + 𝐉(w̄) ∂_t w)` is the operator for `J̃` (`dbarAt_comp`). -/
 theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (hγ : γ ∈ P.reps) (c : OrbitChart E (γ.1 : S1 → Q) (Fin n))
     (hi : Injective (c.Φ ∘ γ.1)) (hn : n = finrank ℝ E) {A : (Fin n → ℝ) → SFT.Orbit.Tgt (Fin n) →L[ℝ] SFT.Orbit.Tgt (Fin n)} (hA : ContDiff ℝ ∞ A)
     (hE : c.Extends J A) (w : WeightSequence J) (D : DiskPair) {β : ℝ → ℝ} (hβ : IsCutoff β) (p₀ : Par4) :
@@ -324,7 +328,8 @@ theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (
     let N := c.neck γ.2 hA (k_ne_zero P) P.T p₀
     ∃ hF : ∀ v ∈ N.D ∩ N.C, N.a v ≠ 0 → N.IsoAt le_rfl δ h0.le hmono hβ v,
       let S := N.spliceFiller le_rfl δ h0 hmono hβ hF
-      ∀ {h₀ : (pairSc 3 δ h0.le hmono (Option (Fin n))) 0} (hh : ∀ m, h₀ ∈ range ((pairSc 3 δ h0.le hmono (Option (Fin n))).toBase m)),
+      ∀ {h₀ : (pairSc 3 δ h0.le hmono (Option (Fin n))) 0} (hh : ∀ m, h₀ ∈ range ((pairSc 3 δ h0.le hmono (Option (Fin n))).toBase m))
+        {𝒲 : Set (YD D (orbitRN P c hi h0 hmono) hβ)} (_ : IsOpen 𝒲) (_ : YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀) ∈ 𝒲),
         ∃ (Ω : Set (((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0))
           (R : ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0 →
             ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0)
@@ -332,7 +337,7 @@ theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (
           (F : YD D (orbitRN P c hi h0 hmono) hβ → ((ScBanach.const (ℝ × Par4)).prod (pairSc 3 δ h0.le hmono (Option (Fin n)))) 0)
           (h : RetractData (yPolyfold D (orbitRN P c hi h0 hmono) hβ) ({v : ℝ × Par4 | 0 ≤ v.1} ×ˢ univ) Ω R (glueO P c hi h0 hmono D hβ p₀ h₀) W F)
           (V : Set ((ℝ × Par4) × (pairSc 3 δ h0.le hmono (Option (Fin n))) 0)) (hV : IsOpen V) (hm : ((0 : ℝ × Par4), h₀) ∈ V),
-          (∀ x ∈ V, x.1.1 < 1) ∧
+          W ⊆ 𝒲 ∧ (∀ x ∈ V, x.1.1 < 1) ∧
           (yPolyfold D (orbitRN P c hi h0 hmono) hβ).IsChart h.chart ∧
           YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀) ∈ W ∧ F (YD.node hβ (cenZD P c hi h0 hmono D p₀ h₀)) = 0 ∧
           (∀ x, x ∈ h.chart.model.O ↔ x ∈ S.cdom V h₀ ∧ StrongRetr.r (S.retr h₀) x = x) ∧
@@ -347,8 +352,8 @@ theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (
   intro δ h0 hmono N
   obtain ⟨hF, hfill⟩ := isFilledVersion_orbit (ℓ := 2) le_rfl hβ hP hγ c ((Fintype.card_fin n).trans hn) hA hE w p₀
   refine ⟨hF, ?_⟩
-  intro S h₀ hh
-  obtain ⟨Ω, R, W, F, h, V, hV, hm, hV1, hnode, hF0, hO⟩ := exists_centredChart (P := P) c hi h0 hmono hA D hβ p₀ h₀ hh
+  intro S h₀ hh 𝒲 h𝒲 hn𝒲
+  obtain ⟨Ω, R, W, F, h, V, hW, hV, hm, hV1, hnode, hF0, hO⟩ := exists_centredChart (P := P) c hi h0 hmono hA D hβ p₀ h₀ hh h𝒲 hn𝒲
   have hO' : ∀ x, x ∈ h.chart.model.O ↔ x ∈ S.cdom V h₀ ∧ StrongRetr.r (S.retr h₀) x = x := fun x => by
     refine (hO x).trans ⟨fun ⟨⟨g1, g2, g3⟩, g4⟩ => ⟨⟨g1, g2, g3, ?_⟩, Prod.ext rfl ?_⟩, fun ⟨⟨g1, g2, g3, _⟩, g5⟩ => ⟨⟨g1, g2, g3⟩, ?_⟩⟩
     · have e : S.base (SpliceFiller.tr h₀ x) = SpliceFiller.tr h₀ x := Prod.ext rfl g4
@@ -366,7 +371,7 @@ theorem exists_orbitFilledChart (hP : IsReebOrbit H P) {γ : EmbeddedLoop E Q} (
         ⟨x.1.1, hr⟩ x.1.2 (swapSc n δ h0.le hmono 0 (h₀ + x.2)) :=
       congrArg (glueBar hβ) (Prod.ext (Subtype.ext (toIco_coe hr)) rfl)
     rw [e]; exact h3
-  refine ⟨Ω, R, W, F, h, V, hV, hm, hV1, h.isChart, hnode, hF0, hO', hCR, hfill hV hh hm, fun x hx => ⟨fun h3 => ?_, fun ⟨h3, h4⟩ => ?_⟩⟩
+  refine ⟨Ω, R, W, F, h, V, hV, hm, hW, hV1, h.isChart, hnode, hF0, hO', hCR, hfill hV hh hm, fun x hx => ⟨fun h3 => ?_, fun ⟨h3, h4⟩ => ?_⟩⟩
   · have hxD : x.1 ∈ S.D ∩ S.C := ⟨hx.2.1, hx.1⟩
     have g1 : S.ρ x.1 0 (orbCR P c h0 hmono hA p₀ hβ (S.base (SpliceFiller.tr h₀ x))) = orbCR P c h0 hmono hA p₀ hβ (S.base (SpliceFiller.tr h₀ x)) :=
       rhoOp_idem hβ (N.lt_half hxD) 0 _

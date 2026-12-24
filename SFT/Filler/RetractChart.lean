@@ -46,6 +46,13 @@ variable {C Ω : Set (E 0)} {R : E 0 → E 0} {π : E 0 → Y} {S : Set Y} {F : 
 
 include h
 
+/-- The data for a smaller domain of the chart. -/
+theorem restrict {S' : Set Y} (hS' : IsOpen S') : RetractData P C Ω R π (S ∩ S') F :=
+  { h with
+    smooth_F := h.smooth_F.mono (h.smooth_F.isOpen.inter hS') inter_subset_left
+    F_mem := fun y hy => h.F_mem y hy.1
+    F_π := fun x hx hR hS => h.F_π x hx hR hS.1 }
+
 lemma continuousOn_π : ContinuousOn π (Ω ∩ C) :=
   continuousOn_iff_continuous_domRestrict.2 (continuousOn_univ.1 h.smooth_π.continuousOn)
 
