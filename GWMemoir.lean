@@ -2741,6 +2741,15 @@ import GWMemoir.General.DeformationOpenness
 import GWMemoir.General.DeformationGood
 import GWMemoir.General.DeformationFlow
 import GWMemoir.General.DeformationStable
+import GWMemoir.General.InvariantDisks
+import GWMemoir.General.GoodDiscs
+import GWMemoir.General.GoodDiscsExist
+import GWMemoir.General.SmallSections
+import GWMemoir.General.GluedStableMap
+import GWMemoir.General.GoodData
+import GWMemoir.General.GoodParameters
+import GWMemoir.General.GluedMapSymmetry
+import GWMemoir.General.GoodFamily
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
