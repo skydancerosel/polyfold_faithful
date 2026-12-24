@@ -3059,6 +3059,14 @@ import GWMemoir.General.CoreJoinLiftedCharts
 import GWMemoir.General.ContractionFormParametrix
 import GWMemoir.General.ContractionFormFrozen
 import GWMemoir.General.CoreJoinConclusion
+import GWMemoir.General.TransitionBlocks
+import GWMemoir.General.TransitionLogarithm
+import GWMemoir.General.TransitionSection
+import GWMemoir.General.TransitionSectionFamily
+import GWMemoir.General.TransitionParameters
+import GWMemoir.General.TransitionPullback
+import GWMemoir.General.TransitionPullbackNeck
+import GWMemoir.General.TransitionParameterMap
 import GWMemoir.General.ContractionFormGerm
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
