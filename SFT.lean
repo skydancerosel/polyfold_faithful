@@ -79,6 +79,12 @@ import SFT.Fredholm.FrozenNeck
 import SFT.Fredholm.FrozenOperator
 import SFT.Fredholm.HalfCylinder
 import SFT.Fredholm.IndexFormula
+import SFT.Fredholm.LoopCoeff
+import SFT.Fredholm.LoopNeck
+import SFT.Fredholm.LoopNeckLeft
+import SFT.Fredholm.LoopOps
+import SFT.Fredholm.LoopPairs
+import SFT.Fredholm.LoopSolutions
 import SFT.Fredholm.MiddleLoop
 import SFT.Fredholm.NeckInverse
 import SFT.Fredholm.NeckPatching
@@ -88,6 +94,7 @@ import SFT.Fredholm.OrbitCylinderIndex
 import SFT.Fredholm.OrbitFiller
 import SFT.Fredholm.OrbitFillerExample
 import SFT.Fredholm.OrbitFrame
+import SFT.Fredholm.OrbitLoopClass
 import SFT.Fredholm.OrbitModel
 import SFT.Fredholm.OrbitTube
 import SFT.Fredholm.PatchedOperators
