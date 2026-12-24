@@ -222,6 +222,7 @@ memoir takes from the literature appear as named hypotheses.
 | File | Memoir | Content |
 |---|---|---|
 | `General/Stabilization`, `SymplecticPoints`, `UnorderedMarkedPoints`, `TargetCharts`, `TransversalDisc`, `Charts` | Definitions 3.1, 3.6, Lemma 3.2 | Every stable map with a finite automorphism group has a stabilization (`exists_stabilization`), and `G ⊆ G*`. The charts of `Q` at the stabilizing points with their transversal submanifolds of codimension 2, and discs on which clauses (7) and (8) hold for all maps close in `C¹`. That a noded surface with stable components has a finite automorphism group is a named hypothesis (`FiniteAutOfStableComponents`), used for the finiteness of `G` and `G*`. |
+| `General/ExponentialCharts`, `ExponentialData`, `ExponentialNeighbourhoods`, `ComplexTransport` | Definition 3.6 (2)–(5), p. 114 | On every closed `Q`: disjoint charts at finitely many points inside given neighbourhoods, a metric flat over them, and a map `ex` which is there the addition in the chart (`exists_goodExpData`). `ex` is a local addition, obtained by interpolating the additions in charts, and takes the place of the geodesic exponential map. `(π, ex)` is a diffeomorphism from the vectors of length `< ε` onto a neighbourhood of the diagonal (`exists_expRadius`), so the small sections along `u` describe the maps near `u`. The complex linear transport `Γ` is smooth, and invertible for vectors of length `< ε`. |
 
 ## Contents
 

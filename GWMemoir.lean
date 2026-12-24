@@ -2611,6 +2611,10 @@ import GWMemoir.General.SymplecticPoints
 import GWMemoir.General.UnorderedMarkedPoints
 import GWMemoir.General.Stabilization
 import GWMemoir.General.TargetCharts
+import GWMemoir.General.ExponentialCharts
+import GWMemoir.General.ExponentialData
+import GWMemoir.General.ExponentialNeighbourhoods
+import GWMemoir.General.ComplexTransport
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
