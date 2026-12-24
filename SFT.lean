@@ -1,5 +1,7 @@
 import SFT.AsymptoticOperator
 import SFT.CoordinateChange
+import SFT.Ellipsoid
+import SFT.EllipsoidOrbits
 import SFT.FlowDerivative
 import SFT.Forms
 import SFT.Fredholm.AsymptoticBasis
@@ -67,10 +69,16 @@ import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
 import SFT.ReebFlow
+import SFT.ReebTube
+import SFT.SmoothFlow
 import SFT.SpecialCoordinates
+import SFT.SpecialCoordinatesExist
 import SFT.StableHamiltonian
 import SFT.StableHamiltonianExamples
 import SFT.Symplectization
 import SFT.TopForm
+import SFT.TubularMap
 import SFT.TwistedCylinder
+import SFT.UnitaryFrames
+import SFT.UnitaryTransport
 import SFT.VectorFields

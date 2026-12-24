@@ -19,6 +19,7 @@ The model is `Q₀ = S¹ × ℝ^{2n-2}` with `γ₀(t) = (t, 0)`.  Maps from `S�
 * `SpecialCoord.Bhat τ t`: its derivative at `γ₀(t)`; **`SpecialCoord.B τ t`**: the part `F → F`.
 * `SpecialCoord.rotate`: the coordinates `(· - c) ∘ φ`.
 * `lemma_18_13 J P J₀`: the statement of Lemma 18.13; by `lemma_18_13_of` one representative suffices.
+  It is proved in `SFT.SpecialCoordinatesExist`.
 
 ## Main results
 

@@ -1,4 +1,5 @@
 import SFT.PeriodMap
+import SFT.SpecialCoordinatesExist
 
 /-!
 # The asymptotic operator of a periodic orbit
@@ -26,6 +27,7 @@ the `k`-fold covered loop `t ↦ γ(k t)`; for `k = 1` this is `γ`.  The linear
   `(W h)(t - c/k) = U_{(φ,ψ)}(k t) h(t)`, `c` the phase.
 * **`jSpectrum_eq`**: `σ(γ, J)` does not depend on `φ`.
 * **`remark_18_20`**: `([γ], T, k)` is non-degenerate if and only if `0 ∉ σ(L_φ)`.
+* **`isNondegenerate_iff_jSpectrum`**: … if and only if `0 ∉ σ(γ, J)`.
 * **`spectralInterval_spec`**, **`exists_admissibleWeight`**, **`exists_weightSequence`**.
 -/
 
@@ -182,7 +184,8 @@ variable (J : H.CompatibleJ) (P : PeriodicOrbit E Q)
 abbrev StdCoord (J : H.CompatibleJ) : Type _ := SpecialCoord J (stdCS (n - 1))
 
 /-- **The `J`-spectrum** `σ(γ, J)` of a periodic orbit (Definition 18.19): `σ(L_φ)` for special
-coordinates `φ`; by `jSpectrum_eq` it does not depend on `φ`.  Special coordinates exist by Lemma 18.13. -/
+coordinates `φ`; by `jSpectrum_eq` it does not depend on `φ`.  Special coordinates exist by Lemma 18.13
+(`lemma_18_13_std`). -/
 def jSpectrum : Set ℝ := {μ | ∃ φ : StdCoord J, φ.IsFor P ∧ μ ∈ specSet (asymOp φ P)}
 
 variable {J P}
@@ -216,11 +219,15 @@ theorem isClosed_jSpectrum (hP : IsReebOrbit H P) : IsClosed (jSpectrum J P) := 
 theorem zero_notMem_jSpectrum [T2Space Q] (hP : IsReebOrbit H P) (h : P.IsNondegenerate H) :
     (0 : ℝ) ∉ jSpectrum J P := fun ⟨_, hφ, h0⟩ => (remark_18_20 hP hφ).1 h h0
 
-/-- If there are special coordinates, `0 ∉ σ(γ, J)` characterizes the non-degenerate periodic orbits. -/
-theorem isNondegenerate_iff_jSpectrum [T2Space Q] (hP : IsReebOrbit H P)
-    (h : lemma_18_13 J P (stdCS (n - 1))) : P.IsNondegenerate H ↔ (0 : ℝ) ∉ jSpectrum J P := by
+/-- **Lemma 18.13** with values in `S¹ × ℝ^{2n-2}`. -/
+theorem lemma_18_13_std [T2Space Q] (hP : IsReebOrbit H P) : lemma_18_13 J P (stdCS (n - 1)) :=
+  lemma_18_13_holds J hP _ (GWMemoir.finrank_stdE (n - 1))
+
+/-- **`P` is non-degenerate if and only if `0 ∉ σ(γ, J)`** (Remark 18.20). -/
+theorem isNondegenerate_iff_jSpectrum [T2Space Q] (hP : IsReebOrbit H P) :
+    P.IsNondegenerate H ↔ (0 : ℝ) ∉ jSpectrum J P := by
   obtain ⟨γ, hγ⟩ := P.reps_nonempty
-  obtain ⟨φ, hφ⟩ := h γ hγ
+  obtain ⟨φ, hφ⟩ := lemma_18_13_std (J := J) hP γ hγ
   rw [jSpectrum_eq hP ⟨γ, hγ, hφ⟩]
   exact remark_18_20 hP ⟨γ, hγ, hφ⟩
 
@@ -270,11 +277,10 @@ theorem exists_admissibleWeight [T2Space Q] (hP : IsReebOrbit H P) (h : P.IsNond
   · have : jSpectrum J P = ∅ := eq_empty_of_forall_notMem fun μ ⟨φ, hφ, _⟩ => h1 ⟨φ, hφ⟩
     exact ⟨δ₀ / 2, by linarith, by linarith, by rw [this, empty_inter]⟩
 
-/-- With special coordinates, an admissible weight exists only for non-degenerate orbits. -/
-theorem IsAdmissibleWeight.isNondegenerate [T2Space Q] (hP : IsReebOrbit H P)
-    (h : lemma_18_13 J P (stdCS (n - 1))) {δ : ℝ} (hδ : IsAdmissibleWeight J P δ) :
+/-- An admissible weight exists only for non-degenerate orbits. -/
+theorem IsAdmissibleWeight.isNondegenerate [T2Space Q] (hP : IsReebOrbit H P) {δ : ℝ} (hδ : IsAdmissibleWeight J P δ) :
     P.IsNondegenerate H :=
-  (isNondegenerate_iff_jSpectrum hP h).2 fun h0 => (eq_empty_iff_forall_notMem.1 hδ.2) 0
+  (isNondegenerate_iff_jSpectrum hP).2 fun h0 => (eq_empty_iff_forall_notMem.1 hδ.2) 0
     ⟨h0, by linarith [hδ.1], hδ.1.le⟩
 
 variable (J) in
