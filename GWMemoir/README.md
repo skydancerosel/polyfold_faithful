@@ -168,6 +168,25 @@ which are not null-homotopic are not in Z. The independence of the structure fro
 not treated. For the forms, `G1ZA*.lean` has the change between the chart at the node and the charts at tori,
 for the target E and at the level of single charts (`g1za_bundle_trans_exists`).
 
+## Theorem 1.12 for genus 1, class 0, target a flat torus
+
+The files `G2*.lean` prove Theorems 1.10, 1.11, 4.6 and 1.12 for the space Z of the previous section, with its
+isotropy groups (`g2f_main`; `g2f_main_std` for ℝ²/ℤ²). The target is E/Λ, E ≠ 0, Λ cocompact, with a constant
+complex structure J₀ compatible with the flat ω₀, and the weights satisfy 0 < δ₀ < δ₁ < … < 2π. The auxiliary
+data (sections, necks, slices) exist, and for every choice of them: Z is a polyfold with sc-smooth bump
+functions and ∂Z = ∅; ∂̄ is an sc-Fredholm section of the strong bundle of (0,1)-forms, of index 2; its
+solution set is the set of classes of the constant maps and is compact; it has exactly one orientation which
+at the constant maps with smooth domain is the complex orientation of λ(ker D) ⊗ λ*(coker D), with
+ker D = ℂ ⊕ E and coker D = E; and Theorem 1.12 holds for this orientation.
+
+With isotropy the smooth structure has to be the one of the core-smooth germs of Theorem 3.13. So these files
+take Z with that transition data (`g2cTD`), not with unspecified data as in `g1yf_exists`, and restate the
+bundle, ∂̄ and Theorem 1.12 over it (`G2C*.lean`).
+
+Limits: the value of the invariant is not computed here; the invariants of two choices of the auxiliary data
+are not compared; the almost complex structure is constant; and Z is the space of null-homotopic maps on the
+standard domains, as described above.
+
 ## Contents
 
 | file | memoir | what is proved |
@@ -844,6 +863,7 @@ for the target E and at the level of single charts (`g1za_bundle_trans_exists`).
 | `G1WA1.lean` – `G1WF8.lean` | Thm 1.12 (a finite-dimensional model: genus 1, class 0) | The model described above. `G1WA*`: the ep-groupoid of P(4,6) × M, the bundle, the section, compactness, index (`g1wPt_summary`, `g1wT2_summary`). `G1WB*`: the 24 branches and their zeros. `G1WC*`: the sc⁺-multisection and general position. `G1WD*`: the complex orientation, its existence and uniqueness, and the signs. `G1WE*`: the count for M a point. `G1WF*`: the integral for M = T², with ∫_{T²} dx ∧ dy = 1 (`g1wTInt_g1wDxDy`). |
 | `G1XA1.lean` – `G1XC1.lean` | Props 4.7, 4.8, 4.23, 4.25, 5.5 (D with a cokernel) | The gluing family at a node pair of a nodal surface of any genus. `G1XA*`: from `G1xGlobal` (finitely many forms complete the range of D) the uniform estimate (`g1xaGlueK_centre_plus`, `g1xaPOp_estimate`), compactness (`g1xaGlueCompact`), the index dim E − dim V and the four propositions (`g1xa_props_at`); for V = 0 this is the case of D onto (`ntSmGlobal_iff_g1xGlobal`). `G1XB*`: on the sphere with a self-node `G1xGlobal` holds with V = E (`g1xbGlobal`), the cokernel has dimension dim E on level 0 (`g1xb_node_finrank_coker`). `G1XC1`: **`g1xc_exists`**, the four propositions at the self-node with index 2. |
 | `G1YA1.lean` – `G1YF3.lean` | Defs 3.6, 3.9, 3.11, Props 3.10, 3.12, Thms 1.6, 3.13, 3.22 (genus 1, class 0) | The space of null-homotopic stable maps of genus 1 with one marked point into E/Λ. `G1YA*`: H³(S¹×S¹, E) as one section space for all tori, the action of SL₂(ℤ), and the transition from the chart at the self-node (`g1ya_trans_exists`). `G1YB*`: the tori ℂ/(iℤ + τℤ), their isomorphisms (`g1yb_isoEquiv`), slices and a finite cover (`g1yb_finite_cover`). `G1YC*`: Theorems 3.13 and 3.22 and the polyfold structure for a family of uniformizers with finite groups, from an invariant of the transitions with values in a topological group and a condition on shapes (`G1ycData.polyfold`). `G1YD*`: division by Λ, null-homotopic maps, the uniformizer at the node (`g1ydN_unif`). `G1YE*`: the uniformizers at tori (`g1ye_torUnif`) and all transitions. `G1YF*`: covering, closure, automorphism groups, and **`g1yf_exists`**, the polyfold structure. |
+| `G2A1.lean` – `G2G2.lean` | Thms 1.10, 1.11, 1.12, 4.6, Props 4.7, 4.8, 4.23, 4.25, §4.4 (genus 1, class 0) | Theorem 1.12 for null-homotopic stable maps of genus 1 into E/Λ. `G2A*`: ∂̄ on the chart at the self-node (`g2aNCR_stmt`). `G2B*`: ∂̄ on the charts at tori with varying shape (`g2bTor_stmt`); its zeros are the constant maps. `G2C*`: strong bundle, ∂̄ and Theorem 1.12 over the core-smooth transition data, with finite groups (`g2cCR_theorem_1_12`). `G2D*`: the bundle and ∂̄ on all charts of Z (`g2dFam_data`, `g2dFamCR_sec`, `g2dFamCR_stmt`). `G2E*`: bump functions, ∂Z = ∅, evaluation, compactness. `G2F*`: the natural orientation, its invariance under groups and transitions, and the complex value at constant maps. `G2G*`: **`g2f_main`**, all conclusions together. |
 | `G1ZA1.lean` – `G1ZA5.lean` | §2.6, §3.4 (bundle, genus 1) | The change of the forms between the chart at the self-node and the charts at tori, on both filtrations, as strong bundle maps in both directions (`g1za_bundle_trans_exists`), for the target E and at the level of single charts. |
 | `P1Hm1.lean` – `P1Hm9.lean` | Def. 3.26, Thms 1.6, 3.13, 3.22, §3.5 | Families of uniformizers with any index type, with trivial groups. **`p1hmZ_structure`**: if countably many charts cover the category of all stable maps of the class (`P1hmCount`), the charts are locally compatible (`P1hmLoc`) and each point of a chart has one neighbourhood for the closure condition with all charts (`P1hmClosed`), then Theorems 3.13 and 3.22 hold, the topology is metrizable, and there is a polyfold structure. `p1hm_exists_shr`: a locally finite shrinking with the same topology; `p1hmZ_bundle`, `p1hmZ_index`: the strong bundle, the section `∂̄_J` and its index under conditions on the charts (`P1hmZH`); `p1hmZ_emb`: the space of two families as an open part. The conditions are shown to hold together on finite families (`p1hmZH_exists`). |
 | `P1Hl1.lean` – `P1Hl9.lean` | Thm 3.22, Lemmas 3.28–3.34 | The closure condition `P1hmClosed` with one neighbourhood for all charts. `P1hlLim`: limits of sequences of stable maps without nodes, defined without charts, with **`p1hlLim_unique`**: they are unique up to isomorphism; `p1hl_closed`: if in every chart convergent sequences without nodes have the object of the limit point as limit in this sense (`P1hlChart`) and the charts are locally compatible, then `P1hmClosed`; `p1hl_hs`, `p1hl_hf_map`, `p1hl_hg_map`, `p1hl_hh_map`: `P1hlChart` for the smooth charts and the three nodal types; **`p1hl_closed_kinds`**, `p1hlZ_structure`: the conclusions for families of these charts with any index type. |
