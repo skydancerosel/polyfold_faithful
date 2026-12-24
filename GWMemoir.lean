@@ -2631,6 +2631,14 @@ import GWMemoir.General.FiniteAutRigid
 import GWMemoir.General.FiniteAutFlat
 import GWMemoir.General.FiniteAut
 import GWMemoir.General.FiniteAutStableMap
+import GWMemoir.General.ClosedForms
+import GWMemoir.General.SurfaceIntegral
+import GWMemoir.General.HomologyClass
+import GWMemoir.General.HomologyInvariance
+import GWMemoir.General.HomotopyClass
+import GWMemoir.General.GluedClass
+import GWMemoir.General.ChernForm
+import GWMemoir.General.ChernClass
 import GWMemoir.P1NN1
 import GWMemoir.P1NN2
 import GWMemoir.P1NN3
