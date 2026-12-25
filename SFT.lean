@@ -79,6 +79,7 @@ import SFT.Building.EndReading
 import SFT.Building.EndSections
 import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
+import SFT.Building.EndSpacesLocal
 import SFT.Building.EndStokes
 import SFT.Building.EndTrivialization
 import SFT.Building.ExponentialTerms
@@ -86,7 +87,15 @@ import SFT.Building.FamilyPull
 import SFT.Building.FloorSlice
 import SFT.Building.FormAction
 import SFT.Building.FormEndOps
+import SFT.Building.FormEnds
+import SFT.Building.FormLocal
+import SFT.Building.FormNecks
+import SFT.Building.FormOperators
+import SFT.Building.FormPatching
+import SFT.Building.FormReadings
 import SFT.Building.FormTransfer
+import SFT.Building.FormTransport
+import SFT.Building.FormWriting
 import SFT.Building.FormsAlong
 import SFT.Building.Fullness
 import SFT.Building.GluedBundle
@@ -257,6 +266,7 @@ import SFT.Forms
 import SFT.Fredholm.AmbientTerm
 import SFT.Fredholm.AsymptoticBasis
 import SFT.Fredholm.AsymptoticConstants
+import SFT.Fredholm.BasicGerm
 import SFT.Fredholm.CarriedParametrix
 import SFT.Fredholm.CoefficientBounds
 import SFT.Fredholm.ConstantKernel
@@ -298,6 +308,7 @@ import SFT.Fredholm.MiddleLoop
 import SFT.Fredholm.NeckContracts
 import SFT.Fredholm.NeckInverse
 import SFT.Fredholm.NeckPatching
+import SFT.Fredholm.NeckShear
 import SFT.Fredholm.NegativeWeight
 import SFT.Fredholm.OneNeighbourhood
 import SFT.Fredholm.OneSided
