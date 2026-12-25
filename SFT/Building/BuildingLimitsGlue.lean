@@ -530,14 +530,16 @@ theorem exists_coord (W : ∀ _ : General.nodalPts ((𝔅.𝒟 c).glueC (gluePar
     exact ⟨by rw [pushChart_source]; exact ⟨_, a, rfl⟩, (pushChart_proj _ _ a).trans (h3 _)⟩
 
 /-- **Glued buildings converge.** For data `x_n → x₀` the glued surfaces form degenerating families `Φ c`, and the glued buildings of the `x_n` converge along `Φ` to the glued
-building of `x₀`. The points `t_n` converge to `ζ` if they have lifts to `S` which converge to a lift of `ζ`; the free special points correspond by the projections of `S`; and
-for every floor `i` of `S` the level `s` of its floor is `s_i(x_n) - s_i(x₀)`, up to a term which converges to `0`. -/
+building of `x₀`. The points `t_n` converge to `ζ` if they have lifts to `S` which converge to a lift of `ζ`; the free special points correspond by the projections of `S`;
+for every floor `i` of `S` the level `s` of its floor is `s_i(x_n) - s_i(x₀)`, up to a term which converges to `0`; and the coordinates of the necks are twice the ones of `S`. -/
 theorem exists_buildingLim (hβ : IsCutoff β) :
     ∃ (Φ : ∀ c, Degeneration 𝒰 (halfDiscs (c := gluePar x₀ c) (hk₀ c)) fun n => (𝔅.𝒟 c).glueC (gluePar (x n) c) (kk n c) (hkk n c))
       (Λ : BuildingLim Φ (glueBuilding β 𝔅 L hk₀ x₀) fun n => glueBuilding β 𝔅 L (hkk n) (x n)),
       (∀ c t ζ, (Φ c).Lim t ζ ↔ GluedLim (𝔅.𝒟 c) 𝒰 (gluePar x₀ c) (fun n => gluePar (x n) c) t ζ) ∧
       (∀ n c p, (⟨c, p⟩ : (NodedSurface.sigma Y).S) ∈ B.free → Λ.tr n c ((𝔅.𝒟 c).proj (gluePar x₀ c) p) = (𝔅.𝒟 c).proj (gluePar (x n) c) p) ∧
-      ∀ i : Fin (B.top + 1), Tendsto (fun n => gluedShift (x n).1 i - gluedShift x₀.1 i - Λ.s (floorIndex x₀.1 i) n) 𝒰 (𝓝 0) := by
+      (∀ i : Fin (B.top + 1), Tendsto (fun n => gluedShift (x n).1 i - gluedShift x₀.1 i - Λ.s (floorIndex x₀.1 i) n) 𝒰 (𝓝 0)) ∧
+      (∀ c ξ n, (Φ c).c ξ n = 4 * (gluePar (x n) c).at' (unglued (hk₀ c) ξ)) ∧
+      ∀ c ξ n, (Φ c).W ξ n = (𝔅.𝒟 c).halfChart (gluePar (x n) c) (unglued (hk₀ c) ξ) := by
   have hlim : ∀ c, Tendsto (fun n => gluePar (x n) c) 𝒰 (𝓝 (gluePar x₀ c)) := S.tendsto.gluePar S.mem₀ S.mem
   choose Φ hΦ1 hΦ2 hΦ3 using fun c => exists_gluedDegeneration (𝒟 := 𝔅.𝒟 c) (hk := hk₀ c) (hkk := fun n => hkk n c) (hlim c) (S.charts c)
   have hlift : ∀ {c t ξ}, Near (Φ c) t ξ → ∃ p q, IsLift 𝒰 (𝔅.𝒟 c) (gluePar x₀ c) (fun n => gluePar (x n) c) t ξ p q := fun {c t ξ} h =>
@@ -647,7 +649,7 @@ theorem exists_buildingLim (hβ : IsCutoff β) :
     V_lim := ?_
     lim_V := ?_
     a_punct := ?_
-    u_punct := ?_ }, hΦ1, fun n c p hp => congrArg ((𝔅.𝒟 c).proj (gluePar (x n) c)) (hRp hp), hsi⟩
+    u_punct := ?_ }, hΦ1, fun n c p hp => congrArg ((𝔅.𝒟 c).proj (gluePar (x n) c)) (hRp hp), hsi, hΦ2, hΦ3⟩
   · intro c y z hz hd
     obtain ⟨p, hp, rfl⟩ := hfree₀ hz
     rw [SmallDiskStructure.cdisk_eq_image le_rfl] at hd

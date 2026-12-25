@@ -81,6 +81,12 @@ import SFT.Building.InterfaceTransitionCylinder
 import SFT.Building.InterfaceTransitionLift
 import SFT.Building.InterfaceTransitionPair
 import SFT.Building.LevelFunctions
+import SFT.Building.LimitAngles
+import SFT.Building.LimitAnglesGlue
+import SFT.Building.LimitFamily
+import SFT.Building.LimitFloors
+import SFT.Building.LimitGlue
+import SFT.Building.LimitIso
 import SFT.Building.MapAsymptotic
 import SFT.Building.MapBundle
 import SFT.Building.MapChange
@@ -105,6 +111,7 @@ import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
 import SFT.Building.MultiUniversal
 import SFT.Building.NeckEmbedding
+import SFT.Building.NeckRatio
 import SFT.Building.NoEscape
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
