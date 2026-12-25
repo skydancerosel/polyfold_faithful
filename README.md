@@ -9,8 +9,10 @@ preprint (Part I) and the 2017 arXiv version (Parts II–IV) in parentheses. It 
 ([`math_faithful`](https://github.com/skydancerosel/math_faithful)).
 
 The Lean code and the reports were written by Claude models under the direction of the project
-lead. Lean checks every proof. Whether the definitions and statements say what the authors
-meant is for human readers to confirm; that review has not started.
+lead. Lean checks every proof. The definitions have carried the theory's first large application:
+Theorem 1.12 of the Gromov–Witten memoir is proved on top of this library, with no definition
+changed for it. Whether the statements say what the authors meant is for human readers to confirm;
+they are waiting to be read by the symplectic geometry community.
 
 ## Status
 
