@@ -99,6 +99,7 @@ import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
 import SFT.Building.MultiUniversal
 import SFT.Building.NeckEmbedding
+import SFT.Building.NoEscape
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
