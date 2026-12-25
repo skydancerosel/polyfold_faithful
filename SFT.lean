@@ -205,6 +205,7 @@ import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
 import SFT.Building.TargetRetraction
 import SFT.Building.TransitionAngles
+import SFT.Building.TransitionAssembly
 import SFT.Building.TransitionBuildingIso
 import SFT.Building.TransitionCore
 import SFT.Building.TransitionFloors
