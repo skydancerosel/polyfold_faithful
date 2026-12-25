@@ -133,6 +133,7 @@ import SFT.Building.MultiGlue
 import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
 import SFT.Building.MultiUniversal
+import SFT.Building.NamedBuildings
 import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
 import SFT.Building.NeckEmbedding
@@ -154,6 +155,7 @@ import SFT.Building.PairReading
 import SFT.Building.PairRotation
 import SFT.Building.ParamAction
 import SFT.Building.PlaneExample
+import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
 import SFT.Building.RelativePrimitive
 import SFT.Building.RetractionEquivariance
