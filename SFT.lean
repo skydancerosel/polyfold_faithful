@@ -6,6 +6,7 @@ import SFT.Building.AreaLocal
 import SFT.Building.AreaTarget
 import SFT.Building.Building
 import SFT.Building.BuildingAut
+import SFT.Building.BuildingClosure
 import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
 import SFT.Building.BuildingForms
