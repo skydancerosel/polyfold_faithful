@@ -215,7 +215,15 @@ import SFT.Filler.PhaseLoops
 import SFT.Filler.RetractChart
 import SFT.Filler.RetractTransport
 import SFT.Filler.ScImplicit
+import SFT.Filler.SectionCenter
 import SFT.Filler.SectionChart
+import SFT.Filler.SectionConstraints
+import SFT.Filler.SectionExist
+import SFT.Filler.SectionFields
+import SFT.Filler.SectionMap
+import SFT.Filler.SectionSlice
+import SFT.Filler.SectionStd
+import SFT.Filler.SectionTangent
 import SFT.Filler.SmoothDecay
 import SFT.Filler.SplitBundleChart
 import SFT.Filler.TubeMaps
