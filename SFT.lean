@@ -17,10 +17,17 @@ import SFT.Building.BuildingLinearized
 import SFT.Building.BuildingRetraction
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
+import SFT.Building.CRBuilding
+import SFT.Building.CRCoreForms
 import SFT.Building.CRCoreNodes
+import SFT.Building.CRDomain
+import SFT.Building.CREndForms
+import SFT.Building.CRExample
+import SFT.Building.CRFibre
 import SFT.Building.CRFirstOrder
 import SFT.Building.CRNodeSurface
 import SFT.Building.CRNodes
+import SFT.Building.CRUnglued
 import SFT.Building.ClassCongr
 import SFT.Building.Collapse
 import SFT.Building.ComponentGerm
@@ -69,6 +76,7 @@ import SFT.Building.GluedFamily
 import SFT.Building.GluedFibre
 import SFT.Building.GluedFloors
 import SFT.Building.GluedForms
+import SFT.Building.GluedLift
 import SFT.Building.GluedMapFamily
 import SFT.Building.GluedStability
 import SFT.Building.GluedTarget
