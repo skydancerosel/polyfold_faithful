@@ -9,7 +9,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `optO`, `BuildingFamily.parO`: the parameter `(ã(p), v)` of the family of surfaces, defined for all `p`.
 * **`BuildingFamily.gluePar_eq`**: the parameters of the necks of the glued building are those of the member `(ã(p), v)`.
 * `BuildingFamily.gval`: the glued map `w_p` on the pieces of the member, `gval_proj`.
-* `BuildingFamily.memberIso`: the domain of the glued building is the member.
+* `BuildingFamily.exists_memberIso`: the domain of the glued building is the member.
 * **`BuildingFamily.StartIso`**: isomorphisms `Φ₀ : Ψ(p₀) → Ψ'(p₀')` of the glued buildings, as isomorphisms of the members. **`exists_startIso`**: every isomorphism of the buildings
   gives one. The two embeddings of `Q` may be different; `Θ` is a smooth map with `Θ ∘ φ = φ'`.
 -/

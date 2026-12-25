@@ -32,6 +32,7 @@ import SFT.Building.CRUnglued
 import SFT.Building.CanonicalIso
 import SFT.Building.ChartData
 import SFT.Building.ChartFrame
+import SFT.Building.ChartMovedPoints
 import SFT.Building.ClassCongr
 import SFT.Building.Collapse
 import SFT.Building.ComponentGerm
@@ -122,6 +123,9 @@ import SFT.Building.MapSpaceShift
 import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
 import SFT.Building.ModelBundle
+import SFT.Building.MovedFunction
+import SFT.Building.MovedGerm
+import SFT.Building.MovedPoints
 import SFT.Building.MovingEquivariance
 import SFT.Building.MovingPoints
 import SFT.Building.MultiFamily
