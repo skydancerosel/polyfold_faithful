@@ -134,7 +134,7 @@ Spot checks of statements and proofs that `Findings.md` flags:
   the proof of Theorem 3.13 (= 3.54, p. 101: "Property (4) follows from Corollary 3.5 and from the
   following lemma") with the filling, Definition 3.13 (= 3.48, p. 97), whose condition (3) is imposed at
   the point $0$ only — so the step of `Findings.md` item 100 that the text does not spell out is in the 2017 text as well.
-- *Unchanged (the points raised in the notes to the authors):* the sentence
+- *Unchanged (points discussed in the Findings):* the sentence
   "$F = C \oplus T(E_m)$" after Definition 1.5 (= 1.8, p. 6); Remark 2.2 (= 2.28, p. 29); the step
   "$\delta$ is a sc$^\infty$-germ near $v_0$" in the proof of Theorem 3.6 (= 3.27, p. 74), whose
   statement is also unchanged; "the finitely many such neighborhoods" in the proof of Theorem 4.4
