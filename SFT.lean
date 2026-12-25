@@ -10,6 +10,7 @@ import SFT.Building.BuildingChangeJ
 import SFT.Building.BuildingClosure
 import SFT.Building.BuildingConstants
 import SFT.Building.BuildingContraction
+import SFT.Building.BuildingContractionOver
 import SFT.Building.BuildingCountable
 import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
@@ -74,6 +75,8 @@ import SFT.Building.Constraints
 import SFT.Building.ConstraintsExample
 import SFT.Building.ConstraintsExist
 import SFT.Building.ConstraintsRetraction
+import SFT.Building.CoreEstimate
+import SFT.Building.CoreOperator
 import SFT.Building.CoreSmoothClosed
 import SFT.Building.CoreSmoothFamily
 import SFT.Building.CoreSmoothOperations
@@ -198,6 +201,7 @@ import SFT.Building.NeckRatio
 import SFT.Building.NeckRead
 import SFT.Building.NeckSections
 import SFT.Building.NeckTrivialization
+import SFT.Building.NeckVariables
 import SFT.Building.NoEscape
 import SFT.Building.NodalSplit
 import SFT.Building.NodeCoretraction
@@ -303,6 +307,7 @@ import SFT.Filler.SectionFibreBundle
 import SFT.Filler.SectionFibreFamily
 import SFT.Filler.SectionFibreGlue
 import SFT.Filler.SectionFibreLin
+import SFT.Filler.SectionFibreNeck
 import SFT.Filler.SectionFibreOps
 import SFT.Filler.SectionFibreRetract
 import SFT.Filler.SectionFields
