@@ -296,6 +296,13 @@ import SFT.Filler.SectionCenter
 import SFT.Filler.SectionChart
 import SFT.Filler.SectionConstraints
 import SFT.Filler.SectionExist
+import SFT.Filler.SectionFibre
+import SFT.Filler.SectionFibreBundle
+import SFT.Filler.SectionFibreFamily
+import SFT.Filler.SectionFibreGlue
+import SFT.Filler.SectionFibreLin
+import SFT.Filler.SectionFibreOps
+import SFT.Filler.SectionFibreRetract
 import SFT.Filler.SectionFields
 import SFT.Filler.SectionInverse
 import SFT.Filler.SectionKernel
