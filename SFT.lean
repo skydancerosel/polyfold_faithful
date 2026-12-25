@@ -223,6 +223,7 @@ import SFT.Building.RetractBundle
 import SFT.Building.RetractionEquivariance
 import SFT.Building.SliceChart
 import SFT.Building.SmoothLevels
+import SFT.Building.SmoothPatching
 import SFT.Building.SphereSurface
 import SFT.Building.SplitDeformation
 import SFT.Building.SplitFamily
