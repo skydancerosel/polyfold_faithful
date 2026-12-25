@@ -57,6 +57,7 @@ import SFT.Building.FormEndOps
 import SFT.Building.FormTransfer
 import SFT.Building.FormsAlong
 import SFT.Building.GluedBundle
+import SFT.Building.GluedCenter
 import SFT.Building.GluedConstituents
 import SFT.Building.GluedCylinder
 import SFT.Building.GluedFamily
@@ -65,6 +66,7 @@ import SFT.Building.GluedFloors
 import SFT.Building.GluedForms
 import SFT.Building.GluedMapFamily
 import SFT.Building.GluedStability
+import SFT.Building.GluedTarget
 import SFT.Building.GluedValues
 import SFT.Building.HatNecks
 import SFT.Building.HatProjection
@@ -79,6 +81,8 @@ import SFT.Building.MapBundle
 import SFT.Building.MapChange
 import SFT.Building.MapEvaluation
 import SFT.Building.MapMultiplier
+import SFT.Building.MapPush
+import SFT.Building.MapRegular
 import SFT.Building.MapSpace
 import SFT.Building.MapSpaceCenter
 import SFT.Building.MapSpaceExample
@@ -110,6 +114,7 @@ import SFT.Building.SphereSurface
 import SFT.Building.StabilizingPoints
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
+import SFT.Building.TargetRetraction
 import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
 import SFT.Building.VisiblePoints
