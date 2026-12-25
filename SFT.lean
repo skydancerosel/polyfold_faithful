@@ -75,6 +75,7 @@ import SFT.Building.Constraints
 import SFT.Building.ConstraintsExample
 import SFT.Building.ConstraintsExist
 import SFT.Building.ConstraintsRetraction
+import SFT.Building.CoreCorrection
 import SFT.Building.CoreEstimate
 import SFT.Building.CoreOperator
 import SFT.Building.CoreSmoothClosed
@@ -252,6 +253,7 @@ import SFT.CoordinateChange
 import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
 import SFT.Filler.AntiGluing
+import SFT.Filler.AverageNorm
 import SFT.Filler.CurvesInQ
 import SFT.Filler.FilledCauchyRiemann
 import SFT.Filler.FilledVersion
