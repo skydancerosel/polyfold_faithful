@@ -25,6 +25,7 @@ import SFT.Building.BuildingPolyfold
 import SFT.Building.BuildingRetraction
 import SFT.Building.BuildingShear
 import SFT.Building.BuildingTower
+import SFT.Building.BuildingTransitions
 import SFT.Building.BuildingWitness
 import SFT.Building.BundleChart
 import SFT.Building.BundleFunctor
@@ -68,6 +69,7 @@ import SFT.Building.CylinderDegree
 import SFT.Building.CylinderMaps
 import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
+import SFT.Building.EmbeddingChange
 import SFT.Building.EndAsymptotics
 import SFT.Building.EndClass
 import SFT.Building.EndCoefficients
@@ -138,6 +140,7 @@ import SFT.Building.LimitFloors
 import SFT.Building.LimitGlue
 import SFT.Building.LimitIso
 import SFT.Building.LocalModel
+import SFT.Building.MapAssembly
 import SFT.Building.MapAsymptotic
 import SFT.Building.MapBundle
 import SFT.Building.MapChange
@@ -211,10 +214,15 @@ import SFT.Building.TransitionBuildingIso
 import SFT.Building.TransitionCore
 import SFT.Building.TransitionFloors
 import SFT.Building.TransitionFrame
+import SFT.Building.TransitionIface
+import SFT.Building.TransitionInterface
 import SFT.Building.TransitionIso
+import SFT.Building.TransitionMember
 import SFT.Building.TransitionNodes
 import SFT.Building.TransitionOrbits
+import SFT.Building.TransitionPoint
 import SFT.Building.TransitionPunctures
+import SFT.Building.TransitionStart
 import SFT.Building.TransitionSurfaceIso
 import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder

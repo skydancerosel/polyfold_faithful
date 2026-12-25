@@ -250,14 +250,15 @@ theorem eventually_contDiffAt_mean (hβ : IsCutoff β) (hβ' : IsCutoff β') (h�
   subst hpq
   exact IsReg.contDiffAt_mean D hP hβ m (q := (p, ξ)) h1 (h2 i j hij)
 
-/-- **The averages at `p₀`**: `ℓ'_j(w_{p₀} ∘ φ₀⁻¹) + k = s_j(p₀') + ℓ'_j(ũ₀')`, where `k` depends only on the floor of the glued building. -/
-theorem exists_mean_start (hβ : IsCutoff β) (hβ' : IsCutoff β') (hΘ : ContDiff ℝ ∞ Θ) (hp : GlueReg p₀.1) (hO : ∀ c, 𝓕.famPar p₀ c ∈ (𝓕.T.F c).O) (hp' : GlueReg p₀'.1)
-    (good : 𝓕'.GoodAt K' β' g' p₀') (hA : ∀ i, ∀ υ ∈ A'.Υ i, υ.2 ∉ (𝓕'.S.G υ.1).𝒟.union) :
-    ∃ s : ℕ → ℝ, ∀ j, D.mean A' (p₀, D.xi0 K' hP) j + s (floorIndex p₀'.1.1 j) = gluedShift p₀'.1.1 j + anchorLevel 𝓕'.𝔅 L' hB' A' p₀'.1.2.2 j := by
+/-- **The averages at `p₀`**: `ℓ'_j(w_{p₀} ∘ φ₀⁻¹) + k = s_j(p₀') + ℓ'_j(ũ₀')`, for any shifts `k` of the floors by which the values of the two glued maps differ. -/
+theorem mean_start (hβ : IsCutoff β) (hβ' : IsCutoff β') (hΘ : ContDiff ℝ ∞ Θ) (hp : GlueReg p₀.1) (hO : ∀ c, 𝓕.famPar p₀ c ∈ (𝓕.T.F c).O) (hp' : GlueReg p₀'.1)
+    (good : 𝓕'.GoodAt K' β' g' p₀') (hA : ∀ i, ∀ υ ∈ A'.Υ i, υ.2 ∉ (𝓕'.S.G υ.1).𝒟.union) {s : ℕ → ℝ}
+    (hs : ∀ c, ∀ y ∈ (𝓕.S.G c).𝒟.dom (𝓕.T.plumb (𝓕.parO p₀) c), ∀ c', ∀ y' ∈ (𝓕'.S.G c').𝒟.dom (𝓕'.T.plumb (𝓕'.parO p₀') c'), S.ψ.φ (𝓕.T.pr (𝓕.parO p₀) c y) = 𝓕'.T.pr (𝓕'.parO p₀') c' y' →
+      (⟨c, y⟩ : (NodedSurface.sigma Y).S) ∉ B.punct →
+        repVal 𝓕'.𝔅 L' β' p₀'.1 ⟨c', y'⟩ = ((repVal 𝓕.𝔅 L β p₀.1 ⟨c, y⟩).1 + s (floorIndex p₀.1.1 (B.floor ⟨c, y⟩)), Θ (repVal 𝓕.𝔅 L β p₀.1 ⟨c, y⟩).2)) (j : Fin (B'.top + 1)) :
+    D.mean A' (p₀, D.xi0 K' hP) j + s (floorIndex p₀'.1.1 j) = gluedShift p₀'.1.1 j + anchorLevel 𝓕'.𝔅 L' hB' A' p₀'.1.2.2 j := by
   obtain ⟨Φ, hΦ⟩ := D.exists_isLift hA
   have hreg := (D.eventually_isReg hP hβ hΘ hp hO hΦ (D.src_yz hP hβ' hp' good)).self_of_nhds
-  obtain ⟨s, hs⟩ := S.val
-  refine ⟨s, fun j => ?_⟩
   have hc : ((A'.Υ j).card : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Finset.card_ne_zero.2 (A'.nonempty _))
   have key : ∀ υ ∈ A'.Υ j, (repVal 𝓕.𝔅 L β p₀.1 ⟨_, Φ υ (D.w K' (p₀, D.xi0 K' hP) _)⟩).1 + s (floorIndex p₀'.1.1 j) = gluedShift p₀'.1.1 j + (mapOf δ 𝓕'.𝔅 L' hB' p₀'.1.2.2 υ).1 := fun υ hυ => by
     obtain ⟨a1, a2, a3⟩ := hΦ.base D hυ
@@ -275,6 +276,13 @@ theorem exists_mean_start (hβ : IsCutoff β) (hβ' : IsCutoff β') (hΘ : ContD
   have h6 := congrArg (((A'.Υ j).card : ℝ)⁻¹ * ·) (Finset.sum_congr rfl key)
   simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_add, inv_mul_cancel_left₀ hc] at h6
   exact (congrArg (· + s (floorIndex p₀'.1.1 j)) h5).trans h6
+
+/-- The averages at `p₀` with one choice of the shifts. -/
+theorem exists_mean_start (hβ : IsCutoff β) (hβ' : IsCutoff β') (hΘ : ContDiff ℝ ∞ Θ) (hp : GlueReg p₀.1) (hO : ∀ c, 𝓕.famPar p₀ c ∈ (𝓕.T.F c).O) (hp' : GlueReg p₀'.1)
+    (good : 𝓕'.GoodAt K' β' g' p₀') (hA : ∀ i, ∀ υ ∈ A'.Υ i, υ.2 ∉ (𝓕'.S.G υ.1).𝒟.union) :
+    ∃ s : ℕ → ℝ, ∀ j, D.mean A' (p₀, D.xi0 K' hP) j + s (floorIndex p₀'.1.1 j) = gluedShift p₀'.1.1 j + anchorLevel 𝓕'.𝔅 L' hB' A' p₀'.1.2.2 j := by
+  obtain ⟨s, hs⟩ := S.val
+  exact ⟨s, D.mean_start hP hβ hβ' hΘ hp hO hp' good hA hs⟩
 
 end MoveData
 
