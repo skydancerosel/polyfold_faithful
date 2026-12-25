@@ -5415,9 +5415,8 @@ Follow-ups.
      3.6.6 and Theorem 3.6.8 call this hypothesis a tame strong bundle, and the project reads an sc-Fredholm section of a
      tame strong bundle as one with germ data in tame charts (items 191, 382; row V3.103; README, reading list item 2).
      Under this adopted reading the tame germ data are the printed hypothesis, and Proposition 6.2.2, Theorems 6.6.11,
-     6.6.13, 6.6.17 and 12.5.3 hold (rows V3.98, V6.48, V6.57, V6.75; Chapter 6, item 140). Status: **settled**. For the
-     notes to the authors: should the strong bundle chart of the germ data in Definition 3.6.3 cover a tame retraction,
-     as in the 2017 text and in the proof on p. 137? The same question bears on §6.2, §6.6 and §12.5.
+     6.6.13, 6.6.17 and 12.5.3 hold (rows V3.98, V6.48, V6.57, V6.75; Chapter 6, item 140). Status: **settled**. We read the strong bundle chart of the germ data in Definition
+     3.6.3 as covering a tame retraction, as in the 2017 text and in the proof on p. 137; §6.2, §6.6 and §12.5 use the same reading.
 
 ## Chapter 4 (Manifolds with boundary with corners; Lean `Polyfold/Chapter4/`)
 
@@ -8668,7 +8667,7 @@ read it.
      isomorphic to such an `H` or to `H × H` with `H ≅ ℝ × H` (`isEmpty_lineOrientation_det_of_equiv_hilbert`,
      `isEmpty_lineOrientation_det_of_equiv_prod`); orientability depends only on the isomorphism classes of `E` and
      `F` (`nonempty_lineOrientation_det_iff_of_equiv`). Not claimed: infinite-dimensional Banach spaces without such
-     structures. For the notes to the authors (one line): the remark presumably intends infinite-dimensional `E`, `F`
+     structures. The remark presumably intends infinite-dimensional `E`, `F`
      of the kind in the applications. Status: **settled** (rows V6.80, V6.81; point G.60 settled).
 
 136. **Theorem 6.7.1: the relative form on `S_F`, two readings (refines items 131, 134)** *(book 2021: proof of
@@ -11466,8 +11465,6 @@ Follow-ups of the round-trip audit (`RoundTrip/`).
      (`RoundTrip/Items/V9_62.lean`, `not_B`). This supports reading the partition as one of `Ξ` (item 92).
      Status: **settled**.
 
-Follow-up for the notes to the authors.
-
 105. **Proposition 9.1.11: uniqueness for the decomposition the proof constructs** *(Proposition 9.1.11,
      pp. 407–408 (2017: Proposition 9.2, p. 297); item 8)*. A dimensional decomposition `(Θ_k)` is *local*
      (`EpGroupoid.IsLocalDimDecomposition`, `Polyfold/Chapter9/DimDecompositionUnique.lean`) when near every
@@ -11898,7 +11895,7 @@ Follow-up for the notes to the authors.
      `Polyfold.EP.stokes_of_localFormSystems`). (4) *$n = 1$* runs the same way over oriented points
      (`Polyfold.EP.LocalFormSystemDimOne`, `Polyfold.EP.stokes_of_localFormSystemsDimOne`). Consequences: Theorem 16.4.6
      and Theorems 17.6.7, 17.6.10 as printed (`Polyfold.PolyfoldClass.hasEpStokes_all`; Chapter 17, item 10). The
-     witnesses of item 120 apply (rows V9.68, V9.71). Candidate for the notes to the authors, as a one-line remark:
+     witnesses of item 120 apply (rows V9.68, V9.71). In short:
      the modification left to the reader in Remark 9.5.19 goes through, with sc-smooth functions near
      $\mathrm{supp}\,\Theta$ only. Status: **settled** (point G.153 settled).
 
@@ -12424,8 +12421,6 @@ Witnesses and the hypotheses taken.
     (`isStrongBundleEquivalence_pullbackProj'`, `bijOn_pushforward_example`, `strongBundleNatEquiv_example`,
     `negSEPHom_mem_equivalences`). Status: **settled** (every hypothesis satisfiable).
 
-Follow-up for the notes to the authors.
-
 71. **Theorem 10.5.7 for an effective target** *(Theorem 10.5.7, p. 508 (2017: Theorem 10.10); item 58)*.
     `SBLocalization.theorem_10_5_7_of_isEffective` (`Polyfold/Chapter10/LocalizationLREffectiveBundle.lean`):
     generalized strong bundle isomorphisms `[D], [D']` with `|[D]| = |[D']|` are equal when the base of the
@@ -12591,8 +12586,8 @@ Found while formalizing §11.1.
    of `X_θ` it contains, and of the faces of `X_θ'` it contains (`IsEpFaceStructured.faceObj_inter_eq_sUnion`,
    `IsEpFaceStructured.facesMeetInUnions`); the M-polyfold step is that in a tame M-polyfold a point on two distinct
    faces is a limit of points of index 2 on both (`MPolyfold.mem_closure_inter_faces`, by a ray in a tame chart). The
-   text's proof does not address the clause. For the notes to the authors (one line): whether the clause is meant as
-   "a union of faces in `F` and in `G`", the form proved. Status: **settled** (row V11.6 narrower; point G.128 settled).
+   text's proof does not address the clause. We read the
+   clause as "a union of faces in `F` and in `G`", the form proved. Status: **settled** (row V11.6 narrower; point G.128 settled).
 
 Found while reading §11.2.
 
@@ -13633,8 +13628,8 @@ Found while formalizing §§14.1–14.5 (files `Chapter14/EmptyIndex`, `Assembly
     (`theorem_14_6_3_extension_corner`). Tuples on different faces may carry different index families
     (`SectionCompatibleFaceFamilies.theorem_14_6_3`, `Chapter14/FaceIndexFamilies`; the identification of the index
     sets of equivalent tuples is equivariant, `RelTuple.Equiv.cast_smul`), and the statement holds for a compatible
-    assignment of `SecEquiv` classes (`IsSecCompatibleAssignment.theorem_14_6_3`; rows V14.42, V14.43). For the authors: is equality of the
-    sections meant to be part of Definition 13.3.8, or of Definition 14.6.2? Status: **does not hold as we read it
+    assignment of `SecEquiv` classes (`IsSecCompatibleAssignment.theorem_14_6_3`; rows V14.42, V14.43). We take equality of
+    the sections as part of the equivalence. Status: **does not hold as we read it
     with Definition 13.3.8 as printed; holds with the sections in the equivalence (point G.173 settled)**.
 
 ## Chapter 15 (Transversality and invariants; Lean `Polyfold/Chapter15/`)
@@ -13664,7 +13659,7 @@ Found while formalizing §15.1 (files `Chapter14/Linearization`, `LinearizationI
    (`not_proposition_15_1_3_of_isolated`, `not_proposition_15_1_3_point`). It is proved for `x₀` not isolated
    (`proposition_15_1_3_hyp`, witness `proposition_15_1_3_hyp_witness`), in a topological form with no sc-structure.
    Theorem 15.1.1 is unaffected: its core lemma handles isolated points through locality. A degenerate case and a
-   reading point, not a question for the authors (row V15.4). Status: **settled**.
+   reading point (row V15.4). Status: **settled**.
 
 4. **Theorem 15.1.1: the functor property and the Fredholm summands** *(Theorem 15.1.1, pp. 683–684 (2017: §15.1,
    Theorem 15.1); points G.144, G.145)*. `Chapter15/LinearizationIntrinsic.lean`. The value
@@ -14035,7 +14030,7 @@ Found while formalizing §16.1 (files `Chapter16/PolyfoldBump`, `PolyfoldExample
    In 2017, Definition 16.2 says that `f` is necessarily unique, citing Theorem 10.7 (2021: 10.3.19); the 2021 text adds
    "as a consequence of (ZHOU)". Definitions 16.1.2, 16.1.3 and the other statements of §16.1 do not use the
    uniqueness; Lemma 16.2.1 and the isomorphisms of polyfold structures in Definitions 16.1.6–16.1.11 rest on it and
-   carry either effectiveness or the generalized isomorphism as data (items 6, 12). Candidate for the notes to the authors (rows V16.2, V16.3).
+   carry either effectiveness or the generalized isomorphism as data (items 6, 12). (Rows V16.2, V16.3.)
    Status: **does not hold as we read it; the effective form is proved**.
 
 2. **Remark 16.1.7 and the sentence on pp. 709–710 do not hold as we read them** *(Remark 16.1.7, p. 711, and pp.
@@ -14043,7 +14038,7 @@ Found while formalizing §16.1 (files `Chapter16/PolyfoldBump`, `PolyfoldExample
    one generalized isomorphism `f` with `h ∘ α = β ∘ |f|`; the sentence on pp. 709–710 says that for an isomorphism of
    polyfold structures the generalized isomorphism is determined by the map, as a consequence of Theorem 10.3.19. With
    `h = id`, the pair of item 1 contradicts both (`not_remark_16_1_7`). Both hold for an effective target
-   (`remark_16_1_7_of_isEffective`). Part of the same candidate for the notes to the authors as item 1 (row V16.7).
+   (`remark_16_1_7_of_isEffective`). The same point as item 1 (row V16.7).
    Status: **does not hold as we read it; the effective form is proved**.
 
 3. **The metrizability remark after Definition 16.1.1** *(the remark after Definition 16.1.1, p. 706 (2017: Proposition
@@ -14074,8 +14069,8 @@ Found while formalizing §16.2 and §16.4 (files `Chapter16/BranchedSuborbifold`
    printed hypotheses (`lemma_16_2_1_orbit`), and the full statement for an effective target
    (`lemma_16_2_1_of_isEffective`, witness `lemma_16_2_1_of_isEffective_hypotheses`). Every later use in §16.2 needs
    only `|T𝔣|` (rows V16.16, V16.18), and the tangent polyfold is built with it. Whether `T𝔣 ≠ T𝔤` in the example is not
-   decided. Part of the same candidate for the notes to the authors as items 1 and 2: is the orbit form what §16.2 uses
-   (row V16.15)? Status: **does not hold as we read it; the orbit form and the effective form are proved**.
+   decided. The same point as items
+   1 and 2; §16.2 uses only the orbit form (row V16.15). Status: **does not hold as we read it; the orbit form and the effective form are proved**.
 
 7. **The metrizability remark is proved** *(the remark after Definition 16.1.1, p. 706 (2017: Proposition 16.1); point
    G.146, closed)*. `PolyfoldStructure.metrizableSpace` (`Chapter16/TangentPolyfold.lean`), from
@@ -14132,8 +14127,8 @@ Found while formalizing §§16.1–16.6 (files `Chapter16/PolyfoldBundleCategory
     trivial actions ((ZHOU), paracompact, locally regular), $[1_W]$ and the class through the inversion functor both
     satisfy the conditions and differ already on the bases (`not_uniqueness_16_3_3`). With an effective target base both
     are unique (`uniqueness_16_3_3_of_isEffective`). Nothing later in §16.3 uses the uniqueness, and Definition 16.6.5 does not rest on it either (item 24). The cause is that of
-    items 1, 2, 6 and 12: a non-effective isotropy acting trivially. Part of the same candidate for the notes to the
-    authors (row V16.40). Status: **does not hold as we read it; the effective form is proved**.
+    items 1, 2, 6 and 12: a non-effective isotropy acting trivially. (Row
+    V16.40.) Status: **does not hold as we read it; the effective form is proved**.
 
 12. **Definition 16.1.10: the composite does not depend on the choices, as we read it, only for effective polyfolds**
     *(Definitions 16.1.6, 16.1.10, 16.1.11, pp. 709–711 (2017: Definitions 16.5, 16.7, 16.8); items 1, 2, 6, 11)*. `Chapter16/PolyfoldMaps.lean`, `CompositionCounterexample.lean`. As we read Definition
@@ -14143,7 +14138,7 @@ Found while formalizing §§16.1–16.6 (files `Chapter16/PolyfoldBundleCategory
     trivial action, `k2Structure`). For an effective middle polyfold it holds (`PSHom.Equiv.comp_of_isEffective`), and
     the polyfold category of Definition 16.1.11 is formalized as the category of effective polyfolds (`EffPolyfold`,
     witness `EffPolyfold.point`). Presumably the text intends effective polyfolds, or a choice of $\mathfrak f$ carried
-    as data. The same mechanism as items 1, 2, 6 and 11; part of the same candidate for the notes to the authors (rows
+    as data. The same mechanism as items 1, 2, 6 and 11 (rows
     V16.32, V16.33). Status: **does not hold as we read it; the effective form is proved**.
 
 13. **§16.2: the raised polyfolds, the tangent projection and the tangent functor** *(§16.2, pp. 715–719, Theorem
@@ -14521,8 +14516,8 @@ Found while formalizing §§17.1–17.3 (files `Chapter17/LocalUniformizer`, `Fu
    uniformizers included), `Polyfold.GCT.PolyfoldConstruction.swapConstruction_hatContinuous` (non-empty boundary).
    Every polyfold structure of a basic construction in Chapter 19 has $\hat\Psi$ continuous
    (`Polyfold.GroupoidalCategory.BasicConstruction.continuous_hat`). Lemma 17.1.10 and Proposition 17.1.11, which the
-   text derives from Lemma 17.1.9, are proved without the condition (rows V17.11, V17.12). One candidate for the notes
-   to the authors: Definition 17.1.8 presumably intends $\hat\Psi$ continuous (equivalently, the sheets open), as in
+   text derives from Lemma 17.1.9, are proved without the condition (rows V17.11, V17.12). Definition
+   17.1.8 presumably intends $\hat\Psi$ continuous (equivalently, the sheets open), as in
    Chapter 19; (17.40), hence Lemma 17.2.10 and Theorem 17.2.17, use the last clause of Lemma 17.1.9 (rows V17.8,
    V17.9, V17.47, V17.54, V17.55, V17.71, V17.105, V17.106). Status: **does not hold as we read it; the form with
    $\hat\Psi$ continuous is proved**.
@@ -14547,8 +14542,8 @@ Found while formalizing §§17.1–17.3 (files `Chapter17/LocalUniformizer`, `Fu
    `Polyfold.GCT.PolyfoldConstruction.unitTaut_proposition_17_1_25` ($\{1\} \ltimes \mathbb R$; weak: trivial
    isotropy, the only witness of (LR) with effectiveness) and `Polyfold.GCT.PolyfoldConstruction.reflection_isEffective`
    with `Polyfold.GCT.PolyfoldConstruction.reflection_isLUC` ($\mathbb Z/2 \ltimes \mathbb R$, effective with
-   non-trivial isotropy, for (LUC)). Candidate for the notes to the authors, as a one-line cross reference to Chapter 10,
-   item 58: as Theorem 10.3.19, the proposition needs an effective target (row V17.28). Status: **does not hold as we
+   non-trivial isotropy, for (LUC)). Compare Chapter
+   10, item 58: as Theorem 10.3.19, the proposition needs an effective target (row V17.28). Status: **does not hold as we
    read it; the effective forms are proved**.
 
 3. **The standing reading $F(\alpha) \ne \emptyset$** *(Definition 17.1.6, p. 746, and p. 752 (2017: Definition 17.5);
@@ -14570,8 +14565,7 @@ Found while formalizing §§17.1–17.3 (files `Chapter17/LocalUniformizer`, `Fu
    all uniformizers of $F$, as the text's comment before it suggests; then Proposition 17.3.4 needs only covering
    footprints (`Polyfold.GCT.PolyfoldConstruction.isSubpolyfold_iff_forall_unif`). Every witness structure of the
    chapter has uniformizers at every object (e.g.
-   `Polyfold.GCT.PolyfoldConstruction.reflectionConstruction_hasUniformizers`). A reading, not a question for the
-   authors; Chapter 19 takes the same reading (rows V17.6, V17.33–V17.35, V17.47–V17.53, V17.60, V17.98–V17.107,
+   `Polyfold.GCT.PolyfoldConstruction.reflectionConstruction_hasUniformizers`). A reading; Chapter 19 takes the same reading (rows V17.6, V17.33–V17.35, V17.47–V17.53, V17.60, V17.98–V17.107,
    V17.142). Status: **settled as a reading (point G.196 settled)**.
 
 4. **The group of a uniformizer fixes the point over $\alpha$** *(Definition 17.1.3, p. 745 (2017: Definition 17.3);
@@ -14618,7 +14612,7 @@ Found while formalizing §17.4 (files `Chapter17/TameBoundaryCategory`, `TameBou
    and $\theta$ have tame induced structures, $s$ carries the set locally onto open pieces of $\theta$, $d = d_O \circ s
    \ge 1$, and (17.71) is a bijection onto it; with
    `Polyfold.GCT.PolyfoldConstruction.GoodNbhd.hasTameInducedStructure_transFaceSet`), and it is what the construction
-   of $M(\Psi_\theta, \Psi'_{\theta'})$ uses. Candidate for the notes to the authors, as a one-line remark: the pointer
+   of $M(\Psi_\theta, \Psi'_{\theta'})$ uses. The pointer
    to Definition 2.5.19 presumably means the sense of Definition 2.5.18 and Proposition 2.5.15 (row V17.78). Status:
    **settled as a reading**.
 
@@ -14632,7 +14626,7 @@ Found while formalizing §17.4 (files `Chapter17/TameBoundaryCategory`, `TameBou
    $z \in Q$ (it calls $\emptyset$ open and starts "say $z \in Q \cap Q'$"), and so do we
    (`Polyfold.GCT.PolyfoldConstruction.IsBdryOpen`, `Polyfold.GCT.PolyfoldConstruction.lemma_17_4_18`). "Open
    $A(\bar o) \subset \theta$" is read as $A \cap \theta$ with $A$ open in $O$, which is equivalent, $\theta$ carrying the
-   subspace topology. A reading, not a question for the authors (rows V17.82, V17.83). Status: **settled as a
+   subspace topology. A reading (rows V17.82, V17.83). Status: **settled as a
    reading**.
 
 8. **Theorem 17.4.19 and the rest of §17.4: $|bC|$ for $|C|$, and the two conditions** *(Theorem 17.4.19, p. 803;
@@ -14733,7 +14727,7 @@ Found while formalizing §17.8 (files `Chapter17/ProperCoveringModel`, `ProperCo
     $\mathbb Z/2 \ltimes (\mathbb Z^\times \times \mathbb R) \to \mathbb Z/2 \ltimes \mathbb R$, $(i, x) \mapsto x$, is a
     connected Definition 17.8.4 model with $\bar o = 0$ fixed by $G$, and its orbit map is $t \mapsto |t|$, not a local
     homeomorphism (`Polyfold.Chapter19.absCovering_orbitMap_not_isLocalHomeomorph`). The same example is behind the Chapter 19 item on
-    Proposition 19.7.18, which carries the question to the authors (row V17.124). Status: **does not hold as we read it; see the Chapter 19 item on Proposition 19.7.18**.
+    Proposition 19.7.18, which discusses the condition (row V17.124). Status: **does not hold as we read it; see the Chapter 19 item on Proposition 19.7.18**.
 
 13. **Remark 17.8.11 (2): we read a connected model** *(Remark 17.8.11, p. 835 (2017: Remark 17.8); pp. 832–834;
     Proposition 17.8.6, p. 832 (new in the 2021 edition); Lemma 17.8.8, p. 833 (2017: Lemma 17.8))*. `Chapter17/ProperCoveringSheetUniformizer.lean`,
@@ -14748,7 +14742,7 @@ Found while formalizing §17.8 (files `Chapter17/ProperCoveringModel`, `ProperCo
     the image of no uniformizer, in the weakest sense (`Polyfold.remark_17_8_11_two_disconnected`, $O$ of two points
     with the trivial action), also with $G \ltimes O$ and the model effective, $O$ two copies of $\mathbb R$
     (`Polyfold.remark_17_8_11_two_disconnected_effective`). Lemma 17.8.8 and the exercise of p. 834 assume a connected
-    model, as the text does. A reading, not a question for the authors (rows V17.132, V17.134, V17.136). Status:
+    model, as the text does. A reading (rows V17.132, V17.134, V17.136). Status:
     **settled as a reading**.
 
 14. **§17.8: the uniformizer in Proposition 17.8.16 (4), the witnesses of Definition 17.8.13, and what is not formalized**
@@ -14827,8 +14821,8 @@ Found while formalizing §18.1 (files `Chapter18/SectionFunctors`, `FredholmSect
    `lemma_18_1_8_book_without_continuity`, which negates the weakest form, "for some covering family"). The model
    condition is exactly the printed form plus the continuity (`isAuxNormIn_iff_isAuxNormBook_continuous`), and ⇐ holds
    for the printed form (`IsAuxNormIn.isAuxNormBook`). No other passage of the chapter adds the continuity; the
-   statements of §§18.2–18.6 take the auxiliary norms in the read form. Candidate for the notes to the authors, one
-   line: Definition 18.1.7 presumably includes the continuity of $|N|$ on $|E_{0,1}|$ of Definition 12.2.1, which
+   statements of §§18.2–18.6 take the auxiliary norms in the read form. Definition
+   18.1.7 presumably includes the continuity of $|N|$ on $|E_{0,1}|$ of Definition 12.2.1, which
    Lemma 18.1.8 needs (rows V18.15, V18.16). Status: **a reading; Lemma 18.1.8 is proved as an iff with it (point
    G.241 settled)**.
 
@@ -15084,8 +15078,8 @@ Found while formalizing §19.4 (files `Chapter19/Metrizability`, `MetrizabilityE
    (`gluedBasic_propernessV3`, `gluedBasic_not_propernessV2`, `proposition_19_4_2_v3_without_limit`). (v2) gives (v3)
    as printed (`proposition_19_4_2_two_three`), and (v3) as printed gives (v2) when $T$ is Hausdorff
    (`proposition_19_4_2_three_two_hyp`, with `hT`; witness `reflectionBasic_t2Space`); Hausdorffness of $T$ is not a
-   standing assumption of §19.4, since Proposition 19.4.5 derives it from properness. One-line candidate for the notes
-   to the authors: is the limit in (v3) meant to lie over $z$, $|\Psi(q)| = z$? (rows V19.23, V19.24). Status:
+   standing assumption of §19.4, since Proposition 19.4.5 derives it from properness. We read the limit in
+   (v3) as lying over $z$, $|\Psi(q)| = z$ (rows V19.23, V19.24). Status:
    **settled with the reading**.
 
 4. **Lemma 19.4.3 does not hold as we read it at a point that is not a source** *(Lemma 19.4.3, p. 881 (new in the
@@ -15103,8 +15097,8 @@ Found while formalizing §19.4 (files `Chapter19/Metrizability`, `MetrizabilityE
    trivial isotropy, though between two different uniformizers). The two "easy exercises" of the proof are
    `Uniformizer.finite_fiber` and `exists_tendsto_subseq_of_tendsto_src` (point G.261). The proof of Proposition
    19.4.4 applies the lemma at every $o \in O$; covering $s(M(\Psi, \Psi'))$ instead of $O$ is enough, and Proposition
-   19.4.4 holds without properness (item 5), so nothing later rests on the form at non-sources. Candidate for the
-   notes to the authors, as one note with Proposition 19.4.4 (rows V19.25, V19.26, V19.44). Status: **does not hold
+   19.4.4 holds without properness (item 5), so nothing later rests on the form at non-sources. See also Proposition
+   19.4.4 (rows V19.25, V19.26, V19.44). Status: **does not hold
    as we read it; the form at sources is proved (point G.261 closed)**.
 
 5. **§19.4: Proposition 19.4.4 without properness, and the metrization criteria** *(Propositions 19.4.4, 19.4.5,
@@ -15233,8 +15227,8 @@ Found while formalizing §19.7 (files `Chapter19/CoveringConstruction`, `Coverin
     $|\mathcal B| \cong [0, \infty)$ by the absolute value, isotropy $\mathbb Z/2$, two sheets away from $0$),
     `absFt_isCompatible` (the bundle covering pull-back of §19.8) and `absSqBasic_isCompatible` (the square of §19.8,
     fibre action $-1$). The note after Definition 19.8.4 indicates that the text reads Definition 19.7.11 without
-    compatibility (item 15), which is why the condition keeps the `_hyp` suffix. One-line candidate for the notes to
-    the authors: Definition 19.7.11 presumably asks the $\hat\Psi \in \hat F$ to be mutually compatible ($\hat t$
+    compatibility (item 15), which is why the condition keeps the `_hyp` suffix. Definition
+    19.7.11 presumably asks the $\hat\Psi \in \hat F$ to be mutually compatible ($\hat t$
     continuous, as Definition 19.6.4 (A) does for bundles); the inference in Proposition 19.7.15 (2), the topology of
     Definition 19.7.16 and that of Definition 19.8.20 use it, and the note after Definition 19.8.4 that (1) implies (3)
     would then need it too (rows V19.73, V19.77–V19.79, V19.83, V19.85, V19.86, V19.88–V19.90, V19.95, V19.97,
@@ -15271,9 +15265,9 @@ Found while formalizing §19.7 (files `Chapter19/CoveringConstruction`, `Coverin
     evenly covered in the orbit sense (`corollary_19_7_20_hyp`), and so is the rest of Theorem 19.7.25
     (`theorem_19_7_25_absBasic` for the example). Nothing later rests on the three statements: Propositions 19.7.23,
     19.7.24 and Theorem 19.7.25 (1)–(4a) use only that $|P|$ is a perfect map (continuous, closed, finite fibres;
-    `paracompactSpace_of_tube`), and Proposition 19.7.26 uses Proposition 19.7.15, not 19.7.18. Candidate for the
-    notes to the authors, the main point of §19.7: $|P|$ is a local homeomorphism at $\bar z$ when the isotropy maps
-    $G_a \to G_{P(a)}$ are onto there; is that condition meant to be part of Definition 17.8.4 or 19.7.3? (rows V19.80,
+    `paracompactSpace_of_tube`), and Proposition 19.7.26 uses Proposition 19.7.15, not 19.7.18. The main
+    point of §19.7: $|P|$ is a local homeomorphism at $\bar z$ when the isotropy maps
+    $G_a \to G_{P(a)}$ are onto there; we state that condition separately from Definitions 17.8.4 and 19.7.3 (rows V19.80,
     V19.83, V19.85, V19.86, V19.90). Status: **does not hold as we read it; the 2017 form and the form where the
     isotropy maps are onto are proved**.
 
@@ -15284,8 +15278,8 @@ Found while formalizing §19.7 (files `Chapter19/CoveringConstruction`, `Coverin
     \mathbb R$ (the reflection on $\mathbb R$, multiplication on $\mathbb Z^\times$, trivial on $*$), $\ell = 3$ and
     $k = 2$ (`not_remark_19_7_19_divides`). By (19.36) $G$ acts on the fibre, the classes are its orbits, and each has
     $|G : \mathrm{im}(G_y \to G)|$ elements, so $k$ divides $\ell$ when all classes have the same size. The remark is
-    used nowhere; Corollary 19.7.20 uses only the classes. One-line candidate for the notes to the authors (row
-    V19.82). Status: **does not hold as we read it; not used later**.
+    used nowhere; Corollary 19.7.20 uses only the classes. (Row
+    V19.82.) Status: **does not hold as we read it; not used later**.
 
 14. **§19.7: the connected model of Lemma 19.7.19, other reading points, and the stronger forms** *(Lemma 19.7.19,
     p. 920, Propositions 19.7.13–19.7.15, pp. 913–915, Propositions 19.7.23, 19.7.24, pp. 923–924, Proposition 19.7.26,
