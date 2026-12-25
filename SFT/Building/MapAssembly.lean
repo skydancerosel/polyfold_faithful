@@ -13,8 +13,8 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `scAt_chart`: an sc-smooth family near a point of the surface, in a smooth coordinate.
 * `IsAssembled`: an element `V` of the space of maps over a building has given values `u` off the discs, given parameters `P` and given coordinates on the discs of the interface pairs, of the nodal pairs and
   of the free punctures.
-* **`exists_assembled`**: if the values are sc-smooth near all points off the discs and the parameters and the coordinates on the discs are sc-smooth, and if the values agree on the discs away from the centres,
-  there is an sc-smooth family of such elements.
+* **`exists_assembled`**: if the values are sc-smooth near all points of `S` with `s < 2` on the discs, and the parameters and the coordinates on the discs are sc-smooth, there is an sc-smooth family of such
+  elements.
 * **`IsAssembled.glueAt_eq`**: the glued map of an assembled element.
 -/
 
