@@ -214,4 +214,10 @@ theorem HasTransitionMap.hasFamilyTransition [CompactSpace Q] (h : X'.HasTransit
 
 end ChartData
 
+/-- **The data of the polyfold of stable buildings** over a closed manifold, for the full charts with a condition `𝒞` which holds for all small parameter sets, from the existence of the maps `f`. -/
+theorem polyfoldData_of_maps [CompactSpace Q] {𝒞 : ChartData δ → Prop} (h𝒞 : HoldsForSmall 𝒞) (h : ∀ X : ChartData δ, X.IsFull → 𝒞 X → X.HasTransitionMap) :
+    PolyfoldData (buildingUniformizers δ 𝒞) (buildingCS δ 𝒞) :=
+  polyfoldData_of_transitions h𝒞 (fun _ X' _ hX' _ h' _ _ hp hp' Φ₀ => ChartData.HasTransitionMap.hasTransition (h X' hX' h') hp hp' Φ₀) fun X hX hX' =>
+    ChartData.HasTransitionMap.hasFamilyTransition (h X hX hX')
+
 end SFT
