@@ -14,8 +14,8 @@ blueprint for the stable buildings, 15.1 and 15.2.
 * **`dbarJ`**, `dbarJ_apply`, **`mem_solutionSet_dbarJ`**: this section `∂̄_J̃`, and its zero set, the set of the classes of the holomorphic buildings.
 * **`exists_dbar_buildings`**: the same for the polyfold of all full charts, with all the hypotheses stated.
 
-**Intermediate step.** The theorems on the bundle have the hypothesis `FibreTransitions` of `BundlePolyfold.lean` and polyfold data `𝒬`, which are obtained in `BuildingPolyfold.lean` from the hypotheses
-`HasTransition` and `HasNearbyUnglued`. These three are not proved here.
+The theorems have the hypothesis `FibreTransitions` of `BundlePolyfold.lean` and polyfold data `𝒬`. These are proved in `BundleTransitionFibres.lean` (`ChartData.FormData.hasFibreMaps`) and
+`TransitionMember.lean` (`buildings_polyfoldData`); the result without hypotheses is `dbar_theorem` in `BuildingTheorem.lean`.
 -/
 
 set_option autoImplicit false

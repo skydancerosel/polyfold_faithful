@@ -6,7 +6,8 @@ import SFT.Building.BuildingPolyfold
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorems 3.2, 3.4; blueprint for the stable buildings, 12.1 and 13.3.
 
 * `ChartData.HasFamilyTransition`: the existence of the transition map (12.1) into a chart `X'`, where on the left side there is a uniformizing family `𝓕` of the domain of a building, with ambient
-  loops and a cut-off function, and not necessarily a chart. This is a statement to be proved (12.1); here it is a hypothesis.
+  loops and a cut-off function, and not necessarily a chart. It is a hypothesis in this file; it is proved in `TransitionMember.lean`
+  (`ChartData.hasFamilyTransition`).
 * **`ChartData.HasFamilyTransition.hasNearbyUnglued`**: it implies the condition `ChartData.HasNearbyUnglued`, which is its restriction to `r = 0`, `a = 0`.
 * **`polyfoldData_of_transitions`**: the data of the polyfold of stable buildings, from the transition maps in the two forms.
 -/
@@ -31,7 +32,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-- **The transition map from a family into a chart** (12.1). `𝓕` is a uniformizing family of the domain of a building `B`, with ambient loops `L` and a cut-off function `β`; `Ψ(p)` is the glued
 building. For every isomorphism `Φ₀ : Ψ(p₀) → Ψ'(p₀')`, `p₀' ∈ O'`, there is a map `f`, `f(p₀) = p₀'`, continuous at `p₀` on `{r ≥ 0}`, such that for all `p` near `p₀` with `r ≥ 0`, for which `Ψ(p)`
-is a building with values in the hypersurface, `f(p) ∈ O'` and `Ψ(p)` is isomorphic to `Ψ'(f(p))`. -/
+is a building with values in the hypersurface, `f(p) ∈ O'` and `Ψ(p)` is isomorphic to `Ψ'(f(p))`. It is proved for all charts in
+`TransitionMember.lean` (`ChartData.hasFamilyTransition`). -/
 def ChartData.HasFamilyTransition (X' : ChartData δ) : Prop :=
   ∀ {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {hB : B.IsBuilding 3 (δ.δ 0).δ} {P F₀ : Set (NodedSurface.sigma Y).S} (𝓕 : BuildingFamily B P F₀) {N : ℕ}
     (L : BaseLoops B N) {β : ℝ → ℝ}, IsCutoff β → ∀ {p₀ : (𝓕.PSp N hB) 0}, p₀.1 ∈ glueDom hB → (∀ c, 𝓕.famPar p₀ c ∈ (𝓕.T.F c).O) →

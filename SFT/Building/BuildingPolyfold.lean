@@ -19,11 +19,10 @@ stable buildings, 13.4–13.6. `Q` is a closed manifold.
 * `countable_of_charts`: the countable cover, from countably many full charts.
 * `HoldsForSmall`: a condition `𝒞` on the charts which holds for all small parameter sets; **`orbitTop_eq`**: the topology does not depend on `𝒞`.
 
-**Intermediate step.** The three theorems are stated for `D : PolyfoldData (buildingUniformizers δ 𝒞) CS`. `polyfoldData_buildings` gives `D` for the full charts with a condition `𝒞` which
-holds for all small parameter sets, for example for all full charts (`polyfoldData_full`), and the class CS of core-smooth families (`buildingCS`), from two hypotheses on the transition maps between charts, which are not proved here:
-* `HasTransition` (12.1): through every isomorphism `Φ₀ : Ψ(p₀) → Ψ'(p₀')` there is a core-smooth family of isomorphisms `Ψ(p) → Ψ'(f(p))` with an sc-smooth map `f`;
-* `ChartData.HasNearbyUnglued`: the images of the charts contain the unglued buildings near each of their unglued members (for the countable cover, 13.3).
-The other conditions, among them the closure properties of the class CS, the uniqueness of the germs and the closedness of the images of the charts, are proved.
+The three theorems are stated for `D : PolyfoldData (buildingUniformizers δ 𝒞) CS`. `polyfoldData_buildings` gives `D` for the full charts with a condition `𝒞` which holds for all small parameter
+sets, for example for all full charts (`polyfoldData_full`), and the class CS of core-smooth families (`buildingCS`), from two statements on the transition maps between charts: `HasTransition` (12.1) and
+`ChartData.HasNearbyUnglued` (13.3). Here they are hypotheses. They are proved in `TransitionMember.lean` (`ChartData.hasTransition`, `ChartData.hasFamilyTransition`) and `NearbyUnglued.lean`
+(`ChartData.HasFamilyTransition.hasNearbyUnglued`); the result without hypotheses is `buildings_theorem` in `BuildingTheorem.lean`.
 -/
 
 set_option autoImplicit false

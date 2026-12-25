@@ -11,7 +11,7 @@ Let `K → O` and `K' → O'` be the strong bundles over two charts, and `Φ_p :
 
 * **`FormData.Represents`**: an operator `A : F → F'` represents an isomorphism `Φ : Ψ(p) → Ψ'(p')` on the fibres: it maps the fibre over `p` to the fibre over `p'`, and `Ψ̄'(p', A ξ) = Ψ̄(p, ξ) ∘ TΦ⁻¹`.
 * **`FormData.HasFibreMaps`**: for every family as in 12.1 there are near every point sc-smooth families `A(p)` of operators, for both filtrations, which represent `Φ_p`. This is the statement on
-  the transitions of the bundle; it is a definition here, and it is not proved in this file.
+  the transitions of the bundle; it is a definition here; it is proved in `BundleTransitionFibres.lean` (`FormData.hasFibreMaps`).
 * `FormData.Represents.trans`, `FormData.Represents.eq_of`: composition, and uniqueness on the fibre.
 -/
 

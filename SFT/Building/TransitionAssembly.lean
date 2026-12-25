@@ -14,8 +14,8 @@ blueprint for the stable buildings, 12.1.
 * **`BuildingFamily.IsTransitionMap.exists_iso`**: the isomorphisms `Ψ(p) → Ψ'(f(p))` for all `p` near `p₀`, for a uniformizing family on the left side.
 * **`ChartData.smoothFamilyAt_theta`**: the isomorphisms `φ_p` are a core-smooth family in the parameters `θ(p) = (ã(p), v, x(p))`.
 * **`ChartData.hasTransition_of_map`**: the germ of transitions through `Φ₀`, from the map `f`.
-* `ChartData.HasTransitionMap`: the existence of the map `f` for all isomorphisms into the chart, with a uniformizing family on the left side. This is a statement to be proved (12.1, Step 5); here it is
-  a hypothesis.
+* `ChartData.HasTransitionMap`: the existence of the map `f` for all isomorphisms into the chart, with a uniformizing family on the left side. It is a hypothesis in this file (12.1,
+  Step 5); it is proved in `TransitionMember.lean` (`ChartData.hasTransitionMap`).
 * **`ChartData.HasTransitionMap.hasTransition`**, **`ChartData.HasTransitionMap.hasFamilyTransition`**: the transitions in the two forms; **`polyfoldData_of_maps`**: the data of the polyfold of stable
   buildings.
 -/
@@ -175,7 +175,8 @@ theorem hasTransition_of_map [∀ c, Fintype (markedPieces X'.B X'.P c).marks] {
 /-! ## 4. The two forms of the transitions -/
 
 /-- **The existence of the map `f` of 12.1** into the chart `X'`: for a uniformizing family `𝓕` of the domain of a building with ambient loops `L` and a cut-off function `β`, every isomorphism
-`Φ₀ : Ψ(p₀) → Ψ'(p₀')`, `p₀' ∈ O'`, and all choices of the data `Θ`, `(φ_{p,x})`, `x(p)` and of the neighbourhood for the heights. -/
+`Φ₀ : Ψ(p₀) → Ψ'(p₀')`, `p₀' ∈ O'`, and all choices of the data `Θ`, `(φ_{p,x})`, `x(p)` and of the neighbourhood for the heights. It is proved for all charts in
+`TransitionMember.lean` (`ChartData.hasTransitionMap`). -/
 def HasTransitionMap (X' : ChartData δ) : Prop :=
   ∀ {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {hB : B.IsBuilding 3 (δ.δ 0).δ} {P F₀ : Set (NodedSurface.sigma Y).S} (𝓕 : BuildingFamily B P F₀) {N : ℕ}
     (L : BaseLoops B N) {β : ℝ → ℝ} [∀ c, Fintype (markedPieces X'.B X'.P c).marks], IsCutoff β → ∀ {p₀ : (𝓕.PSp N hB) 0}, p₀.1 ∈ glueDom hB → (∀ c, 𝓕.famPar p₀ c ∈ (𝓕.T.F c).O) →

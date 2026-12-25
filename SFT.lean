@@ -25,6 +25,7 @@ import SFT.Building.BuildingOneNeighbourhood
 import SFT.Building.BuildingPolyfold
 import SFT.Building.BuildingRetraction
 import SFT.Building.BuildingShear
+import SFT.Building.BuildingTheorem
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingTransitions
 import SFT.Building.BuildingWitness

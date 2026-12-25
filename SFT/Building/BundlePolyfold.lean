@@ -17,8 +17,9 @@ isomorphism classes of pairs `(α, e)`, `e ∈ μ(α)`, for the functor `μ = fo
 * `bundleTop`, **`isOpenEmbedding_bundleTop`**, **`metrizable_bundleTop`**: the topology of `|ℰ_J|`; it is metrizable, and the maps `G\K → |ℰ_J|` are open embeddings.
 * **`crBundle`**, `polyfold_crBundle`: the strong polyfold bundle `|ℰ_J| → |𝒮|`, over the polyfold structure of `𝒬`.
 
-**Intermediate step.** The theorems have the hypothesis `FibreTransitions`: `HasFibreMaps` for all charts, the sc-smoothness on the fibres of the transitions over the maps of 12.1. It is not proved here,
-nor are the two hypotheses of `polyfoldData_buildings`, from which `𝒬` is obtained.
+The theorems have the hypothesis `FibreTransitions`: `HasFibreMaps` for all charts, the sc-smoothness on the fibres of the transitions over the maps of 12.1. It is proved in
+`BundleTransitionFibres.lean` (`ChartData.FormData.hasFibreMaps`). The data `𝒬` are given by `buildings_polyfoldData` in `TransitionMember.lean`. The result without hypotheses is `dbar_theorem` in
+`BuildingTheorem.lean`.
 -/
 
 set_option autoImplicit false
