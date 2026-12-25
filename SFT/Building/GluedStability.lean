@@ -177,12 +177,14 @@ theorem _root_.SFT.GlueMaps.mono {𝒟 : MultiDisks Y} {a : MultiPar Y} {k : ∀
 diagonal of `Q × Q` and neighbourhoods `N z` of the points of `S`, such that the following holds for all small disk structures with discs in the sets `N z`, all admissible gluing
 parameters with necks of length `R > 2`, all `k` which agree with `j` on the discs and have the same orientation, and all maps `u₁` with the ends of `B` and `(u, u₁) ∈ 𝒰`. Let the data
 glued from `B` with a map `(a', u')` be regular, let `u'` be `u₁` on the core, and let `u₁` and `u'` map the discs and the necks to `W`. Then all areas are `≥ 0`; every
-component which is neither a trivial cylinder nor stable has positive area; and every floor has a component which is not a trivial cylinder. -/
+component which is neither a trivial cylinder nor stable has positive area; and every floor has a component which is not a trivial cylinder. The set `W` contains the
+periodic orbits at the punctures of `B`. -/
 theorem IsBuilding.exists_glue_stable [T2Space Q] [CompactSpace Q] (hB : B.IsBuilding κ δ) (hκ : 3 ≤ κ) (hδ : ∀ o, 0 < δ o) :
     ∃ (W : Set Q) (𝒰 : Set (Q × Q)) (N : (NodedSurface.sigma Y).S → Set (NodedSurface.sigma Y).S),
       IsOpen W ∧ IsOpen 𝒰 ∧ (∀ q, (q, q) ∈ 𝒰) ∧ (∀ z, N z ∈ 𝓝 z) ∧
       (∀ z ∈ B.punct ∪ (NodedSurface.sigma Y).nodalPts, ∀ᶠ y in 𝓝[≠] z, B.u y ∈ W) ∧
       (∀ z ∈ (NodedSurface.sigma Y).nodalPts, z ∉ B.punct → B.u z ∈ W) ∧
+      (∀ z ∈ B.punct, ∀ P, B.orbit z = some P → ∀ γ ∈ P.1.reps, range γ.1 ⊆ W) ∧
       ∀ (𝒟 : MultiDisks Y) (_ : ∀ c x, Sigma.mk c '' (𝒟 c).cdisk x 1 ⊆ N ⟨c, x.1⟩) (a : MultiPar Y) (r : Fin B.top → ℝ)
         {k : ∀ c, AlmostComplexStructure E2 (Y c).S} (hk : ∀ c, (𝒟 c).AgreesOn (k c)) (_ : ∀ c, PreservesOrientation (Y c) (k c))
         (_ : B.Admissible a r) (_ : ∀ c, LongNecks (a c)) (_ : B.neg ∪ B.mark ∪ B.pos ⊆ 𝒟.core a) (u₁ : (NodedSurface.sigma Y).S → Q)
@@ -220,7 +222,8 @@ theorem IsBuilding.exists_glue_stable [T2Space Q] [CompactSpace Q] (hB : B.IsBui
   obtain ⟨𝒰₂, hU₂, hdiag₂, hint⟩ := hB.exists_integral_eq hκ hδ
   have hFW : ∀ z ∈ (NodedSurface.sigma Y).nodalPts, B.u z ∈ Wa ∩ (W₀ ∪ O) := fun z hz => hΓW (Or.inr ⟨z, hz, rfl⟩)
   refine ⟨Wa ∩ (W₀ ∪ O), 𝒰₁ ∩ 𝒰₂, fun z => if z ∈ (NodedSurface.sigma Y).nodalPts then interior A else univ, hW, hU₁.inter hU₂,
-    fun q => ⟨hdiag₁ q, hdiag₂ q⟩, fun z => ?_, fun z hz => ?_, fun z hz _ => hFW z hz, ?_⟩
+    fun q => ⟨hdiag₁ q, hdiag₂ q⟩, fun z => ?_, fun z hz => ?_, fun z hz _ => hFW z hz,
+    fun z hz P hP γ hγ => (hΓ.range_subset hz hP hγ).trans (Subset.trans (fun q hq => Or.inl (hq.resolve_right fun h => h)) hΓW), ?_⟩
   · by_cases hz : z ∈ (NodedSurface.sigma Y).nodalPts
     · simp only [if_pos hz]
       refine interior_mem_nhds.2 ?_
@@ -352,12 +355,13 @@ theorem IsBuilding.exists_glue_stable [T2Space Q] [CompactSpace Q] (hB : B.IsBui
     exact hconst _ C hC h ht.isUnstable h0 p ((h p hp).1 mem_connectedComponent)
 
 /-- **The glued data are a stable building** if they are regular. The angles at the interfaces play no role for the neighbourhoods `W`, `𝒰`, `N z`: `B` may be replaced by the
-data with other angles `A`, for example the ones which belong to `u₁`. -/
+data with other angles `A`, for example the ones which belong to `u₁`. The set `W` contains the periodic orbits at the punctures of `B`. -/
 theorem IsBuilding.exists_glue_isBuilding [T2Space Q] [CompactSpace Q] (hB : B.IsBuilding κ δ) (hκ : 3 ≤ κ) (hδ : ∀ o, 0 < δ o) :
     ∃ (W : Set Q) (𝒰 : Set (Q × Q)) (N : (NodedSurface.sigma Y).S → Set (NodedSurface.sigma Y).S),
       IsOpen W ∧ IsOpen 𝒰 ∧ (∀ q, (q, q) ∈ 𝒰) ∧ (∀ z, N z ∈ 𝓝 z) ∧
       (∀ z ∈ B.punct ∪ (NodedSurface.sigma Y).nodalPts, ∀ᶠ y in 𝓝[≠] z, B.u y ∈ W) ∧
       (∀ z ∈ (NodedSurface.sigma Y).nodalPts, z ∉ B.punct → B.u z ∈ W) ∧
+      (∀ z ∈ B.punct, ∀ P, B.orbit z = some P → ∀ γ ∈ P.1.reps, range γ.1 ⊆ W) ∧
       ∀ (A : (NodedSurface.sigma Y).S → (NodedSurface.sigma Y).S → Set (E2 × E2)) (_ : { B with angle := A }.IsShape)
         (𝒟 : MultiDisks Y) (_ : ∀ c x, Sigma.mk c '' (𝒟 c).cdisk x 1 ⊆ N ⟨c, x.1⟩) (a : MultiPar Y) (r : Fin B.top → ℝ)
         {k : ∀ c, AlmostComplexStructure E2 (Y c).S} (hk : ∀ c, (𝒟 c).AgreesOn (k c)) (_ : ∀ c, PreservesOrientation (Y c) (k c))
@@ -368,8 +372,8 @@ theorem IsBuilding.exists_glue_isBuilding [T2Space Q] [CompactSpace Q] (hB : B.I
           (𝒟.glued a hk).IsDirLimit u' z' v.2 q)
         (_ : GlueMaps 𝒟 a hk W B.punct ({ B with angle := A }.glue 𝒟 a r hk a' u').punct u₁ u'),
         ({ B with angle := A }.glue 𝒟 a r hk a' u').IsBuilding κ δ := by
-  obtain ⟨W, 𝒰, N, h1, h2, h3, h4, h5, h6, key⟩ := hB.exists_glue_stable hκ hδ
-  refine ⟨W, 𝒰, N, h1, h2, h3, h4, h5, h6, fun A hA 𝒟 h𝒟 a r k hk ho ha hc hfree u₁ hu₁ hn a' u' hreg hang hg => ?_⟩
+  obtain ⟨W, 𝒰, N, h1, h2, h3, h4, h5, h6, h7, key⟩ := hB.exists_glue_stable hκ hδ
+  refine ⟨W, 𝒰, N, h1, h2, h3, h4, h5, h6, h7, fun A hA 𝒟 h𝒟 a r k hk ho ha hc hfree u₁ hu₁ hn a' u' hreg hang hg => ?_⟩
   obtain ⟨g1, g2, g3⟩ := key 𝒟 h𝒟 a r hk ho ha hc hfree u₁ hu₁ hn a' u'
     ⟨hreg.continuousOn_a, hreg.continuousOn_u, hreg.regular, hreg.nodal, hreg.end_pos, hreg.end_neg⟩ hg
   exact (hA.glue hk ⟨ha.nonneg, ha.iface⟩ hfree).isBuilding hreg.continuousOn_a hreg.continuousOn_u hreg.regular hreg.nodal hreg.end_pos hreg.end_neg
