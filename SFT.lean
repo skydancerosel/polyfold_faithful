@@ -6,8 +6,10 @@ import SFT.Building.AreaLocal
 import SFT.Building.AreaTarget
 import SFT.Building.Building
 import SFT.Building.BuildingAut
+import SFT.Building.BuildingChangeJ
 import SFT.Building.BuildingClosure
 import SFT.Building.BuildingConstants
+import SFT.Building.BuildingCountable
 import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
 import SFT.Building.BuildingForms
