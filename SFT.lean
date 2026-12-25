@@ -51,12 +51,15 @@ import SFT.Building.ExponentialTerms
 import SFT.Building.FamilyPull
 import SFT.Building.FloorSlice
 import SFT.Building.FormEndOps
+import SFT.Building.FormTransfer
 import SFT.Building.FormsAlong
 import SFT.Building.GluedBundle
 import SFT.Building.GluedConstituents
 import SFT.Building.GluedCylinder
 import SFT.Building.GluedFamily
+import SFT.Building.GluedFibre
 import SFT.Building.GluedFloors
+import SFT.Building.GluedForms
 import SFT.Building.GluedMapFamily
 import SFT.Building.GluedStability
 import SFT.Building.HatNecks
@@ -76,6 +79,7 @@ import SFT.Building.MapSpaceGroup
 import SFT.Building.MapSpaceShift
 import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
+import SFT.Building.ModelBundle
 import SFT.Building.MovingPoints
 import SFT.Building.MultiFamily
 import SFT.Building.MultiGlue
