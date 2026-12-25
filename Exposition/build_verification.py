@@ -114,16 +114,15 @@ text left silent, where the formal statement or proof departs from the text's, a
 unverified and why. Nothing here needs to be read in Lean; every checked statement is restated in
 prose, and the Lean names are given only so that the claims can be audited.*
 
-**Where to start.** The project has three parts:
+**Where to start.** The project has two parts:
 
 - the expanded exposition (`Exposition/Chapter1.md`, …), the book for reading;
-- *Polyfold Theory, Checked*, the Lean formalization (`Polyfold/`) and the reports on it;
-- the sign-off page, the list of statements a reader is asked to confirm.
+- *Polyfold Theory, Checked*, the Lean formalization (`Polyfold/`) and the reports on it.
 
 This edition is the way into the second part. Its reports each answer one question:
 
 - **What is proved?** This edition: every checked result in plain language, with all its
-  hypotheses, and the list of statements to sign off.
+  hypotheses, and at the end a one-sentence summary of each statement.
 - **How is it proved?** *Polyfold Theory, proof by proof* (`Exposition/ProofByProof.md`): the formal
   proofs retold as mathematics, with a trace tag on each step naming the Lean declaration that
   carries it.
@@ -131,7 +130,7 @@ This edition is the way into the second part. Its reports each answer one questi
   (`Exposition/polyfold-beside-lean.html`): each result of the book beside the checked statement, with
   a verdict (the same, restated, hypotheses made explicit, stronger, narrower) and the differences.
 
-A result has the same number, V1.5 say, in this edition, the comparison and the sign-off page.
+A result has the same number, V1.5 say, in this edition and in the comparison.
 
 ---
 """
@@ -213,10 +212,9 @@ def main():
                f"Toolchain: Lean {ver}, Mathlib {ver}. To reproduce: `lake build`, then "
                f"`lake env lean -DmaxSynthPendingDepth=3 {TEST_FILE}`, which prints the axioms "
                f"of every main theorem. Edition of {datetime.date.today():%-d %B %Y}.", ""]
-    sign = [f"## {k}. Sign-off", "",
-            f"The statements below are the ones the reader is asked to confirm say what {BOOK_SHORT} mean. "
-            "Each is a summary of the V-item it names; the standing hypotheses of that item are not "
-            "repeated.", ""] + [f"{i}. {s}" for i, s in enumerate(signoffs, 1)]
+    sign = [f"## {k}. The statements in short", "",
+            "Each sentence below is a summary of the V-item it names; the standing hypotheses of that "
+            "item are not repeated.", ""] + [f"{i}. {s}" for i, s in enumerate(signoffs, 1)]
     doc = "\n\n---\n\n".join([INTRO.rstrip().rstrip("-").rstrip(), "\n".join(summary).rstrip(), HOWTO.strip(),
                                  "\n\n---\n\n".join(body), "\n".join(sign)]) + "\n"
     open(OUT_MD, "w", encoding="utf-8").write(doc)

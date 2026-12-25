@@ -15,16 +15,15 @@ text left silent, where the formal statement or proof departs from the text's, a
 unverified and why. Nothing here needs to be read in Lean; every checked statement is restated in
 prose, and the Lean names are given only so that the claims can be audited.*
 
-**Where to start.** The project has three parts:
+**Where to start.** The project has two parts:
 
 - the expanded exposition (`Exposition/Chapter1.md`, …), the book for reading;
-- *Polyfold Theory, Checked*, the Lean formalization (`Polyfold/`) and the reports on it;
-- the sign-off page, the list of statements a reader is asked to confirm.
+- *Polyfold Theory, Checked*, the Lean formalization (`Polyfold/`) and the reports on it.
 
 This edition is the way into the second part. Its reports each answer one question:
 
 - **What is proved?** This edition: every checked result in plain language, with all its
-  hypotheses, and the list of statements to sign off.
+  hypotheses, and at the end a one-sentence summary of each statement.
 - **How is it proved?** *Polyfold Theory, proof by proof* (`Exposition/ProofByProof.md`): the formal
   proofs retold as mathematics, with a trace tag on each step naming the Lean declaration that
   carries it.
@@ -32,7 +31,7 @@ This edition is the way into the second part. Its reports each answer one questi
   (`Exposition/polyfold-beside-lean.html`): each result of the book beside the checked statement, with
   a verdict (the same, restated, hypotheses made explicit, stronger, narrower) and the differences.
 
-A result has the same number, V1.5 say, in this edition, the comparison and the sign-off page.
+A result has the same number, V1.5 say, in this edition and in the comparison.
 
 ---
 
@@ -12194,9 +12193,9 @@ The setting. Groupoidal categories, uniformizers, transition sets and polyfold c
 
 ---
 
-## 21. Sign-off
+## 21. The statements in short
 
-The statements below are the ones the reader is asked to confirm say what HWZ mean. Each is a summary of the V-item it names; the standing hypotheses of that item are not repeated.
+Each sentence below is a summary of the V-item it names; the standing hypotheses of that item are not repeated.
 
 1. (V1.1) An sc-Banach space is a sequence of Banach spaces $E_0 \supset E_1 \supset \cdots$ with compact inclusions and $E_\infty$ dense in every $E_m$, taken as an indexed family with injective compact inclusions; finite-dimensional spaces carry the constant structure, sums have levels $E_m \oplus F_m$, and $E^k$ has levels $E_{k+m}$.
 2. (V1.2) An sc-operator is a linear map continuous $E_m \to F_m$ on every level, given by its level maps; an sc-isomorphism is one that is a continuous linear equivalence on every level.

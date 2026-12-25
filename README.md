@@ -84,7 +84,6 @@ python3 Exposition/check_names.py Exposition/Verification.md Exposition/Comparis
 python3 Exposition/check_trace.py Exposition/ProofByProof.md                           # every trace tag resolves
 python3 Exposition/build_comparison.py      # Comparison.json, Comparison.md, polyfold-beside-lean.html, lean-statements/
 python3 Exposition/build_verification.py    # Verification.md, Verification.pdf
-python3 Exposition/build_signoff.py         # polyfold-signoff.html
 ```
 
 Where `lake` cannot run `git`, put a working `git` first on `PATH` before any `lake` call or
@@ -102,7 +101,6 @@ Where `lake` cannot run `git`, put a working `git` first on `PATH` before any `l
 | `Exposition/ProofByProof.pdf` | Every formal proof retold as mathematics, each step tagged with the Lean declaration that checks it. |
 | `Exposition/Findings.md` | Points the text leaves implicit, hypotheses we made explicit, the readings chosen (branching points) and the examples behind them, with what was done about each. |
 | `Exposition/WorkedExample-Mathematics.pdf`; `Exposition/WorkedExample.pdf` with the Lean references, summary in `Exposition/WorkedExample.md` | A worked example: the orbifold ℂ/ℤ₅ with the section z ↦ z², where multisections are needed and the invariant of Theorem 16.6.6 is 2/5, also with an infinite-dimensional sc-Hilbert factor; and the classical case, a finite group acting linearly on an oriented vector space, where the invariant is the signed count of solutions divided by the order of the group. |
-| `Exposition/polyfold-signoff.html` | The sign-off list (below). |
 | `RoundTrip/README.md`, `RoundTrip/REPORT.md`, `RoundTrip/REPORT-III-IV.md` | The round-trip audit of the statements: the method, how to run it, and the results item by item. |
 | `GWMemoir/README.md` | The Gromov–Witten memoir (HWZ, Memoirs AMS 2017), a separate library on top of the book: its abstract statements in its own form, the concrete objects, and the readings; Theorem 1.12 for every closed symplectic manifold of positive dimension, with every input proved, and the invariant computed for constant spheres and for spheres of degree 1 in ℙ¹, with three marked points; the charts, bundles and orientation compared with the memoir's. Start with the paper, `GWMemoir/paper/gw-polyfolds-lean.pdf`, or the summary, `GWMemoir/SUMMARY.pdf`. |
 | `Exposition/Chapter1.md` … `Chapter11.md` | An expanded exposition of Parts I–II with complete proofs, for a first-year graduate student. |
@@ -118,26 +116,15 @@ later folder: Chapter 3's theorems on the index along paths and its local consta
 maps of ep-groupoids are in `Polyfold/Chapter8/ZhouTangent.lean`. Each comparison row names the file
 of every declaration it cites, so the book number leads to the file.
 
-## Signing off
+## Checking a statement
 
-A web browser is enough: no Lean and no GitHub account are needed.
+Open [the comparison](https://skydancerosel.github.io/polyfold_faithful/Exposition/polyfold-beside-lean.html)
+in a browser: it shows each statement of the book beside its Lean statement in full, with the differences.
+No Lean and no GitHub account are needed. Questions are welcome; send them to the maintainer of this project.
 
-1. **Download** the [ZIP](https://github.com/skydancerosel/polyfold_faithful/archive/refs/heads/main.zip)
-   and unzip it.
-2. **Open** `Exposition/polyfold-signoff.html` in your browser (stay online: the formulas are typeset
-   from the internet).
-3. **Check each item.** Each has a one-sentence summary and the verdict comparing the formal statement
-   with the book's. **The full statement, HWZ beside Lean** shows the book's statement with its page
-   beside what Lean proves. Tick **says what HWZ mean**, or leave it unticked and write your question
-   in the notes box.
-4. **Stop whenever you like.** Ticks and notes are kept in your browser; **unsigned only** hides what
-   you have ticked.
-5. **Save it** with **Export SIGNOFF.md**: keep the file, or send it to the maintainer of this
-   project. **Import…** reloads it, for example on another computer.
+## Further mathematical questions
 
-## Open questions
-
-None of these is a hypothesis of a theorem here; each is stated precisely in the Findings.
+No theorem here depends on any of these; each is stated precisely in the Findings.
 
 * Do the germ reading and the whole-chart reading of Definition 3.1.11 (p. 96) agree for sections
   sc-smooth on `X`?
