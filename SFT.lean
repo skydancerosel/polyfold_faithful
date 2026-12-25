@@ -261,12 +261,14 @@ import SFT.Filler.PhaseLoops
 import SFT.Filler.RetractChart
 import SFT.Filler.RetractTransport
 import SFT.Filler.ScImplicit
+import SFT.Filler.SectionBundle
 import SFT.Filler.SectionCenter
 import SFT.Filler.SectionChart
 import SFT.Filler.SectionConstraints
 import SFT.Filler.SectionExist
 import SFT.Filler.SectionFields
 import SFT.Filler.SectionInverse
+import SFT.Filler.SectionKernel
 import SFT.Filler.SectionLinks
 import SFT.Filler.SectionLocal
 import SFT.Filler.SectionMap
