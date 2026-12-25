@@ -204,11 +204,16 @@ import SFT.Building.StabilizingPoints
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
 import SFT.Building.TargetRetraction
+import SFT.Building.TransitionAngles
+import SFT.Building.TransitionBuildingIso
 import SFT.Building.TransitionCore
+import SFT.Building.TransitionFloors
 import SFT.Building.TransitionFrame
+import SFT.Building.TransitionIso
 import SFT.Building.TransitionNodes
 import SFT.Building.TransitionOrbits
 import SFT.Building.TransitionPunctures
+import SFT.Building.TransitionSurfaceIso
 import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
 import SFT.Building.VisiblePoints
