@@ -197,6 +197,11 @@ import SFT.Building.StabilizingPoints
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
 import SFT.Building.TargetRetraction
+import SFT.Building.TransitionCore
+import SFT.Building.TransitionFrame
+import SFT.Building.TransitionNodes
+import SFT.Building.TransitionOrbits
+import SFT.Building.TransitionPunctures
 import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
 import SFT.Building.VisiblePoints
@@ -218,6 +223,7 @@ import SFT.Filler.LinearAverage
 import SFT.Filler.LinearChart
 import SFT.Filler.LinearCoretraction
 import SFT.Filler.LinearDescent
+import SFT.Filler.LinearLocal
 import SFT.Filler.LinearPhase
 import SFT.Filler.LocalAddition
 import SFT.Filler.LoopOperators
@@ -253,8 +259,17 @@ import SFT.Filler.SectionChart
 import SFT.Filler.SectionConstraints
 import SFT.Filler.SectionExist
 import SFT.Filler.SectionFields
+import SFT.Filler.SectionInverse
+import SFT.Filler.SectionLinks
+import SFT.Filler.SectionLocal
 import SFT.Filler.SectionMap
+import SFT.Filler.SectionModify
+import SFT.Filler.SectionNeck
+import SFT.Filler.SectionPairs
+import SFT.Filler.SectionRead
+import SFT.Filler.SectionRetract
 import SFT.Filler.SectionSlice
+import SFT.Filler.SectionSplice
 import SFT.Filler.SectionStd
 import SFT.Filler.SectionTangent
 import SFT.Filler.SmoothDecay

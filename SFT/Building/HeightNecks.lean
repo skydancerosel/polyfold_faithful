@@ -189,12 +189,14 @@ theorem smoothAt_ifaceData (c : I) {z : IfacePair B} {j : Fin B'.top} (h : iface
 
 /-- **The parameters of the necks at the interfaces are those of `r'`.** Let `y` be a point of an interface pair over `j` with `r'_j(p₀') = 0`. Near `p₀`, for `r(p) ≥ 0`, the parameter `ã'(p)` at `y` is
 the parameter of `(r'_j(p), (c̃^x, c̃^y, m̃, ϑ̃)(p))`, where `c̃^x, …` are sc-smooth functions. So `|ã'(p)| = ρ_T(r'_j(p), c̃^y - c̃^x)`, with the period `T` of the orbit, and `ã'(p) = 0` if and only if
-`r'_j(p) = 0`. -/
+`r'_j(p) = 0`. The functions `A^x`, `A^y`, `U` of the data are those of the normal form of `φ_p⁻¹` on the neck. -/
 theorem exists_neckPar (hβ : IsCutoff β) (hO : ∀ c, 𝓕.famPar p₀ c ∈ (𝓕.T.F c).O) (hO' : ∀ c, 𝓕'.famPar p₀' c ∈ (𝓕'.T.F c).O) (hp' : p₀'.1 ∈ glueDom hB') {c : I} {y : nodalPts (Y' (D.e c))}
     (hI : B'.IsIface ⟨D.e c, y.1⟩ ⟨D.e c, (partner y).1⟩) (h0 : p₀'.1.1 (ifaceIdx hB' ⟨(_, _), hI⟩) = 0) :
     ∃ (x : nodalPts (Y c)) (hJ : B.IsIface ⟨c, x.1⟩ ⟨c, (partner x).1⟩), ifaceMatch p₀.1.1 p₀'.1.1 (ifaceIdx hB' ⟨(_, _), hI⟩) = some (ifaceIdx hB ⟨(_, _), hJ⟩) ∧
+      ((𝓕.T.plumb (𝓕.parO p₀) c).at' x = 0 ∧ S.ψ.φ (𝓕.T.pr (𝓕.parO p₀) c x.1) = 𝓕'.T.pr (𝓕'.parO p₀') (D.e c) y.1) ∧
       ∃ (d : TransData (ifaceOrb δ L hB ⟨(_, _), hJ⟩) (𝓕.PSp N hB) (D.WSp c)) (O : Set ((𝓕.PSp N hB) 0)),
         d.toInterfaceData = M.ifaceData lam' c ⟨(_, _), hJ⟩ (ifaceIdx hB' ⟨(_, _), hI⟩) ∧ d.SmoothAt T.W p₀ ∧ IsOpen O ∧ p₀ ∈ O ∧ O ⊆ T.W ∧
+        (∃ ρ, 0 < ρ ∧ ∀ p ∈ O, IsNeckForm (𝓕'.S.G (D.e c)).𝒟 (𝓕.S.G c).𝒟 (D.psi c (M.theta p c)) y x (d.Ax (d.θ p)) (d.Ay (d.θ p)) (fun q => d.U (d.θ p, q)) ρ) ∧
         ∀ p ∈ O, (∀ l, 0 ≤ p.1.1 l) → d.r' p = M.newR lam' p (ifaceIdx hB' ⟨(_, _), hI⟩) ∧
           ((𝓕'.T.F (D.e c)).a (M.par p (D.e c))).1 (nodeOf y) = parGl (perOf B ⟨c, x.1⟩) (M.newR lam' p (ifaceIdx hB' ⟨(_, _), hI⟩), d.P' p) ∧
           (((𝓕'.T.F (D.e c)).a (M.par p (D.e c))).1 (nodeOf y) = 0 ↔ M.newR lam' p (ifaceIdx hB' ⟨(_, _), hI⟩) = 0) := by
@@ -210,11 +212,11 @@ theorem exists_neckPar (hβ : IsCutoff β) (hO : ∀ c, 𝓕.famPar p₀ c ∈ (
     rw [h5, nodeOf_eq]
     exact (glPar_iface p.1 ⟨(_, _), hJ⟩).symm
   have H := M.neckFamily hO h1 h2 (a := (M.ifaceData lam' c ⟨(_, _), hJ⟩ (ifaceIdx hB' ⟨(_, _), hI⟩)).a) (K := {p | 0 ≤ (M.ifaceData lam' c ⟨(_, _), hJ⟩ (ifaceIdx hB' ⟨(_, _), hI⟩)).r p}) T.sub fun p _ _ => ha p
-  obtain ⟨d, hd, hds', ρ, T₀, O, -, hO₁, hpO, hOW, key⟩ := H.exists_transData (β := β) hβ (mem_ifaceOrb δ L hB ⟨(_, _), hJ⟩) (Classical.arbitrary stdPair.X.Dec) (Classical.arbitrary stdPair.Y.Dec)
+  obtain ⟨d, hd, hds', ρ, T₀, O, hρ, hO₁, hpO, hOW, key⟩ := H.exists_transData (β := β) hβ (mem_ifaceOrb δ L hB ⟨(_, _), hJ⟩) (Classical.arbitrary stdPair.X.Dec) (Classical.arbitrary stdPair.Y.Dec)
     (Classical.arbitrary stdPair.X.Dec) (Classical.arbitrary stdPair.Y.Dec) hds
   obtain ⟨A, Bf, U, ρ', -, -, -, -, -, -, -, h5⟩ := h1
   obtain ⟨O₂, hO₂, hO₂o, hpO₂⟩ := _root_.mem_nhds_iff.1 ((M.continuousAt_theta M.mem_U c).eventually h5)
-  refine ⟨x, hJ, hm, d, O ∩ O₂, hd, hds', hO₁.inter hO₂o, ⟨hpO, hpO₂⟩, inter_subset_left.trans hOW, fun p hp hr => ?_⟩
+  refine ⟨x, hJ, hm, ⟨hx, h3⟩, d, O ∩ O₂, hd, hds', hO₁.inter hO₂o, ⟨hpO, hpO₂⟩, inter_subset_left.trans hOW, ⟨ρ, hρ, fun p hp => (key p hp.1).1⟩, fun p hp hr => ?_⟩
   have e0 : d.r' p = M.newR lam' p (ifaceIdx hB' ⟨(_, _), hI⟩) := by
     rw [M.newR_of_match lam' hm]
     exact congrArg (fun d₀ : InterfaceData (ifaceOrb δ L hB ⟨(_, _), hJ⟩) (𝓕.PSp N hB) (D.WSp c) => SFT.newR (d₀.r p) (d₀.dm p) (d₀.dp p)) hd

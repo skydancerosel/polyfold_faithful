@@ -225,8 +225,12 @@ structure SecMap [Fintype (FreePunct B)] {S : SectionChart E (endSystem δ hB) P
   inv : (ZSp δ hB N) 0 → (SecSp 𝒜 h) 0
   smooth_inv : IsScSmooth (E := ZSp δ hB N) (F := SecSp 𝒜 h) {v | ZSp.par v ∈ O} inv
   par_inv : ∀ v, SecSp.par (inv v) = ZSp.par v
-  left : ∃ ρ > 0, ∀ p, SecSp.par p ∈ O → (∀ y ∉ B.punct, ‖(D.fld 𝒜 (SecSp.par p) y + SecSp.val p y).2‖ < ρ) → inv (fwd p) = p
-  right : ∃ r > 0, ∀ v, ZSp.par v ∈ O → (∀ y ∉ B.punct, (mapOf δ 𝔅 L hB v y).2 ∈ range L.emb ∧ ‖crdN N (mapOf δ 𝔅 L hB v y).2 - emC L (B.u y)‖ < r) → fwd (inv v) = v
+  /-- `Θ⁻ Θ = id`, at every point by itself -/
+  left_at : ∃ ρ > 0, ∀ p v, SecSp.par p ∈ O → ZSp.par v ∈ O → ∀ y ∉ B.punct, ‖(D.fld 𝒜 (SecSp.par p) y + SecSp.val p y).2‖ < ρ → mapOf δ 𝔅 L hB v y = mapOf δ 𝔅 L hB (fwd p) y →
+    D.fld 𝒜 (ZSp.par v) y + SecSp.val (inv v) y = D.fld 𝒜 (SecSp.par p) y + SecSp.val p y
+  /-- `Θ Θ⁻ = id` for values in `ℝ × Q` near `ũ₀`, at every point by itself -/
+  right_at : ∃ r > 0, ∀ v, ZSp.par v ∈ O → ∀ y ∉ B.punct, (mapOf δ 𝔅 L hB v y).2 ∈ range L.emb → ‖crdN N (mapOf δ 𝔅 L hB v y).2 - emC L (B.u y)‖ < r →
+    mapOf δ 𝔅 L hB (fwd (inv v)) y = mapOf δ 𝔅 L hB v y
 
 /-- Elements with the same parameters and the same map off the punctures are equal. -/
 theorem zsp_ext {v w : (ZSp δ hB N) 0} (h1 : ZSp.par v = ZSp.par w) (h2 : ∀ y ∉ B.punct, mapOf δ 𝔅 L hB v y = mapOf δ 𝔅 L hB w y) : v = w := by
@@ -236,6 +240,27 @@ theorem zsp_ext {v w : (ZSp δ hB N) 0} (h1 : ZSp.par v = ZSp.par w) (h2 : ∀ y
   · have h3 := h2 y hy
     rw [mapOf_eq, mapOf_eq, h1] at h3
     exact add_right_cancel h3
+
+namespace SecMap
+
+variable [Fintype (FreePunct B)] {S : SectionChart E (endSystem δ hB) P (emC L) B.u κ} {D : ParField 𝔅 S v₀} (M : SecMap D 𝒜 h)
+
+/-- **`Θ⁻ Θ = id`** for small sections. -/
+theorem left : ∃ ρ > 0, ∀ p, SecSp.par p ∈ M.O → (∀ y ∉ B.punct, ‖(D.fld 𝒜 (SecSp.par p) y + SecSp.val p y).2‖ < ρ) → M.inv (M.fwd p) = p := by
+  obtain ⟨ρ, hρ, h1⟩ := M.left_at
+  refine ⟨ρ, hρ, fun p hp hs => SecSp.ext ((M.par_inv _).trans (M.par_fwd _)) fun y => ?_⟩
+  by_cases hy : y ∈ B.punct
+  · rw [SecSp.val_punct _ hy, SecSp.val_punct _ hy]
+  · have h2 := h1 p (M.fwd p) hp (by rw [M.par_fwd]; exact hp) y hy (hs y hy) rfl
+    rw [M.par_fwd] at h2
+    exact add_left_cancel h2
+
+/-- **`Θ Θ⁻ = id`** on the maps near `ũ₀` with values in `ℝ × Q`. -/
+theorem right : ∃ r > 0, ∀ v, ZSp.par v ∈ M.O → (∀ y ∉ B.punct, (mapOf δ 𝔅 L hB v y).2 ∈ range L.emb ∧ ‖crdN N (mapOf δ 𝔅 L hB v y).2 - emC L (B.u y)‖ < r) → M.fwd (M.inv v) = v := by
+  obtain ⟨r, hr, h1⟩ := M.right_at
+  exact ⟨r, hr, fun v hv hs => zsp_ext (𝔅 := 𝔅) (L := L) ((M.par_fwd _).trans (M.par_inv _)) fun y hy => h1 v hv y hy (hs y hy).1 (hs y hy).2⟩
+
+end SecMap
 
 /-- The input space of the superposition. -/
 abbrev InV (N : ℕ) (P : Finset (NodedSurface.sigma Y).S) (B : BuildingData H (NodedSurface.sigma Y)) (F : Type) : Type :=
@@ -374,25 +399,32 @@ theorem exists_secMap [inst : Fintype (FreePunct B)] {S : SectionChart E (endSys
   have hinv : ∀ v y, SecSp.val (inv v) y = 𝒜.aP (emC L (B.u y)) ((endSystem δ hB).ev (ℝ × (Fin N → ℝ)) h2 0 y (R₂ v)) := fun v y => hTp 0 _ y
   have hsm : IsScSmooth (E := ZSp δ hB N) (F := sec hM 3 h2) {v | ZSp.par v ∈ O} fun v => Tp 0 (R₂ v) :=
     IsScSmooth.comp hDZ (isScDomain_univ _) (Tp.isScSmooth (isScDomain_univ _)) hR₂ (mapsTo_univ _ _)
-  refine ⟨⟨O, hO, hmO, fwd, s1.scPair hDS hR₁, fun _ => rfl, hfwd, inv, z1.scPair hDZ hsm, fun _ => rfl, ⟨ρ, hρ, fun p hp hsm => ?_⟩, r, hr, fun v hv hvr => ?_⟩⟩
-  · refine SecSp.ext rfl fun y => ?_
-    by_cases hy : y ∈ B.punct
-    · rw [SecSp.val_punct _ hy, SecSp.val_punct _ hy]
-    obtain ⟨v₁, h3⟩ := D.fld_tan 𝒜 (SecSp.par p) y
+  refine ⟨⟨O, hO, hmO, fwd, s1.scPair hDS hR₁, fun _ => rfl, hfwd, inv, z1.scPair hDZ hsm, fun _ => rfl, ⟨ρ, hρ, fun p v hp hv y hy h7 hpv => ?_⟩, r, hr, fun v hv y hy h3 h4 => ?_⟩⟩
+  · obtain ⟨v₁, h3⟩ := D.fld_tan 𝒜 (SecSp.par p) y
     obtain ⟨v₂, h4⟩ := SecSp.val_tan p y
+    obtain ⟨v₃, h9⟩ := D.fld_tan 𝒜 (ZSp.par v) y
     have h5 : (D.fld 𝒜 (SecSp.par p) y + SecSp.val p y).2 = tanMap E (emC L) (B.u y) (v₁ + v₂) := by rw [Prod.snd_add, h3, h4, map_add]
-    have h6 : crdN N (mapOf δ 𝔅 L hB (fwd p) y).2 = S.F.e (S.χ y, emC L (B.u y), tanMap E (emC L) (B.u y) (v₁ + v₂)) := by
-      rw [hfwd p hp y hy, cvT_apply, ← h5]; exact (crdN N).apply_symm_apply _
-    have h7 := hsm y hy
+    have h6 : crdN N (mapOf δ 𝔅 L hB v y).2 = S.F.e (S.χ y, emC L (B.u y), tanMap E (emC L) (B.u y) (v₁ + v₂)) := by
+      rw [hpv, hfwd p hp y hy, cvT_apply, ← h5]; exact (crdN N).apply_symm_apply _
     rw [h5] at h7
-    rw [hinv, hR₂v (fwd p) hp y hy, h6, hρ' _ (mem_range_self _) _ (Or.inl (huK y hy)) _ h7, ← h5]
-    have h8 : (endSystem δ hB).ev (ℝ × RN N) h2 0 y (ZSp.rest (fwd p)) = _ := hR₁v p hp y hy
+    have h8 : SecSp.val (inv v) y = (((endSystem δ hB).ev (ℝ × RN N) h2 0 y (ZSp.rest v)).1 - ((endSystem δ hB).ev (ℝ × RN N) h2 0 y (ZSp.rest v₀)).1,
+        tanMap E (emC L) (B.u y) (v₁ + v₂) - tanMap E (emC L) (B.u y) v₃) := by
+      rw [hinv, hR₂v v hv y hy, h6, hρ' _ (mem_range_self _) _ (Or.inl (huK y hy)) _ h7]
+      change 𝒜.aP _ (_, _ - (D.fld 𝒜 (ZSp.par v) y).2) = _
+      rw [h9, ← map_sub]
+      exact 𝒜.aP_tv _ _
     rw [h8]
-    refine Eq.trans (congrArg _ (Prod.ext ?_ ?_)) (sev_proj hM (SecSp.sect p) y)
-    · change _ + _ - _ = _; rw [add_sub_cancel_left]; rfl
-    · exact add_sub_cancel_left _ _
-  · refine zsp_ext (𝔅 := 𝔅) (L := L) rfl fun y hy => ?_
-    obtain ⟨⟨q', h3⟩, h4⟩ := hvr y hy
+    refine Prod.ext ?_ ?_
+    · have h10 := congrArg Prod.fst hpv
+      rw [hfwd p hp y hy, mapOf_eq, Prod.fst_add] at h10
+      replace h10 : ((endSystem δ hB).ev (ℝ × RN N) h2 0 y (ZSp.rest v)).1 + (stdMap 𝔅 L (ZSp.par v) y).1 = B.a y + (D.fld 𝒜 (SecSp.par p) y + SecSp.val p y).1 := h10
+      rw [ha y hy] at h10
+      change ((stdMap 𝔅 L (ZSp.par v) y).1 - (stdMap 𝔅 L (ZSp.par v₀) y).1) + (_ - _) = (D.fld 𝒜 (SecSp.par p) y + SecSp.val p y).1
+      linarith
+    · rw [h5]
+      change (D.fld 𝒜 (ZSp.par v) y).2 + (_ - _) = _
+      rw [h9, add_sub_cancel]
+  · obtain ⟨q', h3⟩ := h3
     have h3' : crdN N (mapOf δ 𝔅 L hB v y).2 = emC L q' := by rw [← h3]; rfl
     rw [h3'] at h4
     obtain ⟨v₁, h5, h6⟩ := hr' _ (mem_range_self y) _ (Or.inl (huK y hy)) q' h4
