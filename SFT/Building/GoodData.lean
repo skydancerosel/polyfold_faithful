@@ -146,8 +146,8 @@ structure GoodAt (p : (𝓕.PSp N hB) 0) : Prop where
   glue : p.1 ∈ glueOpen hB
   /-- (1): `(ã(p), v)` lies in the parameter set of the family of surfaces -/
   param : ∀ c, 𝓕.famPar p c ∈ (𝓕.T.F c).O
-  /-- the germs `φ_{o,x}` are smooth at `(ã(p), v, Ξ)` -/
-  germ : ∀ c, IsSmoothGermAt .exponential (markLabel (markedPieces B P c)) (𝓕.T.F c) (g c).μ (g c).φ ((𝓕.T.F c).toDomainPar ⟨_, param c⟩)
+  /-- the germs `φ_{o,x}` are smooth near `(ã(p), v, Ξ)` -/
+  germ : ∀ c, ∀ᶠ t in 𝓝 ((𝓕.T.F c).toDomainPar ⟨_, param c⟩), IsSmoothGermAt .exponential (markLabel (markedPieces B P c)) (𝓕.T.F c) (g c).μ (g c).φ t
   /-- `φ_{o,Ξ} = Id` -/
   ident : ∀ c, (g c).μ ((𝓕.T.F c).toDomainPar ⟨_, param c⟩) = ⟨_, param c⟩ ∧
     ∀ y ∈ (𝓕.T.F c).𝒟.dom ((𝓕.T.F c).c .exponential ⟨_, param c⟩), (g c).φ ((𝓕.T.F c).toDomainPar ⟨_, param c⟩) ((𝓕.T.F c).𝒟.proj ((𝓕.T.F c).c .exponential ⟨_, param c⟩) y) =
@@ -177,12 +177,12 @@ theorem eventually_goodAt [∀ c, Fintype (markedPieces B P c).marks] {β : ℝ 
     have hι' : ContinuousAt (fun p : (𝓕.PSp N hB) 0 => (p, 𝓕.xiZero K z)) (𝓕.pZero N hB v₀) := by fun_prop
     exact hι'.eventually (eventually_bijective_partial (𝓕.contDiffAt_trFun K hs z) (𝓕.bijective_trFun_center K h₀ hK z))
   have h5 : ∀ c, ∀ᶠ p in 𝓝 (𝓕.pZero N hB v₀), ∃ h : 𝓕.famPar p c ∈ (𝓕.T.F c).O,
-      IsSmoothGermAt .exponential (markLabel (markedPieces B P c)) (𝓕.T.F c) (g c).μ (g c).φ ((𝓕.T.F c).toDomainPar ⟨_, h⟩) ∧
+      (∀ᶠ t in 𝓝 ((𝓕.T.F c).toDomainPar ⟨_, h⟩), IsSmoothGermAt .exponential (markLabel (markedPieces B P c)) (𝓕.T.F c) (g c).μ (g c).φ t) ∧
       (g c).μ ((𝓕.T.F c).toDomainPar ⟨_, h⟩) = ⟨_, h⟩ ∧
       ∀ y ∈ (𝓕.T.F c).𝒟.dom ((𝓕.T.F c).c .exponential ⟨_, h⟩), (g c).φ ((𝓕.T.F c).toDomainPar ⟨_, h⟩) ((𝓕.T.F c).𝒟.proj ((𝓕.T.F c).c .exponential ⟨_, h⟩) y) =
         (𝓕.T.F c).𝒟.proj ((𝓕.T.F c).c .exponential ((g c).μ ((𝓕.T.F c).toDomainPar ⟨_, h⟩))) y := fun c => by
     have hsc : ContinuousAt (𝓕.T.F c).toDomainPar (0 : (𝓕.T.F c).O) := ((𝓕.T.F c).smoothVia 0).continuousAt continuousAt_subtype_val
-    have b1 := (hsc.eventually (g c).smooth).and (g c).ident
+    have b1 := (hsc.eventually (g c).smooth.eventually_nhds).and (g c).ident
     rw [nhds_subtype_eq_comap, eventually_comap] at b1
     have b2 := 𝓕.tendsto_famPar (hB := hB) v₀ c
     filter_upwards [b2.eventually ((𝓕.T.F c).isOpen_O.mem_nhds (𝓕.T.F c).zero_mem), b2.eventually b1] with p a1 a2
