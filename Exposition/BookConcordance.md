@@ -2234,5 +2234,4 @@ HTML and PDF outputs) are not edited; they are built from their sources. The sou
 
 The report generators `build_comparison.py` (`DEK`, `FOOT`) and `build_verification.py` (`INTRO`)
 give the Springer numbers and pages first, with the preprint's or the 2017 text's in parentheses, and
-point to `BookConcordance.md` for the correspondence. The `confirm('… for this book?')` string in
-`build_signoff.py` is unrelated.
+point to `BookConcordance.md` for the correspondence.
