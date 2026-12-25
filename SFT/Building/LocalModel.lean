@@ -15,13 +15,14 @@ domain. The retraction is `R = κ ∘ P`: `P` is the retraction for the gluing w
 
 * `isTame_of_coord`: a retraction of `[0, ∞)^n × W × F` which preserves the coordinates in `[0, ∞)^n` gives a tame M-polyfold, and `d(p) = #{i | r_i = 0}`.
 * **`BuildingFamily.model`**: `R` as an sc-smooth retraction on a relatively open set, for every open set `U` of parameters; **`mem_model_iff`**: its image `𝒪` consists of the `p ∈ U` in the
-  domain with `P(p) = p` and `κ(p) = p`. **`BuildingFamily.sliceModel`**, `mem_sliceModel_iff`: the same with the condition `ℓ = 0` at the anchors. `model_isTame`, `sliceModel_isTame`.
+  domain with `P(p) = p` and `κ(p) = p`. **`BuildingFamily.sliceModel`**, `mem_sliceModel_iff`: the same with the condition `ℓ = lam` on the levels at the anchors. `model_isTame`, `sliceModel_isTame`.
 * **`BuildingFamily.isInvariant_model`**: `𝒪` is invariant under the automorphisms of the building; **`BuildingFamily.model_injective`**: the gluing is injective on `𝒪`. Both for open sets `U`
   which satisfy `IsNear`; `exists_isNear`: there are arbitrarily small ones which are invariant.
 * **`exists_isBuilding_model`**: the data glued with the structure `j(v)` are a building, for all points of `𝒪` near the centre.
 * **`Building.exists_localModel`**: all this for every building over a closed manifold; `exists_localModel_ellipsoid`: an example of height two.
 
-The centre lies in the slice if and only if the levels `ℓ` of the maps of the building at the anchors are `0`; this is a normalization of the building by shifts of its floors.
+The slice for `lam = ℓ(v₀)` contains the centre. For the shifted building one can take `lam = 0`; the slices for different `lam` are identified by a shift of the floors.
+**`BuildingFamily.sliceModel_injective`**: two points of the slice whose glued buildings agree up to shifts of the floors are equal, and the shifts are `0`.
 -/
 
 set_option autoImplicit false
@@ -231,68 +232,89 @@ theorem model_isTame (hne : (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).re
       ∀ p, ((𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).toLocalModel.toMPolyfold hne).degIndex p = (Finset.univ.filter fun m => p.1.1.1 m = 0).card :=
   isTame_of_coord (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU) (fun _ _ => rfl) hne
 
-/-! ### The slice `ℓ = 0` -/
+/-! ### The slice `ℓ = lam` -/
+
+/-- `ũ ↦ (lam - ℓ(ũ)) ∗ ũ`. -/
+def _root_.SFT.levelRetr (𝔅 : BuildingDisks B) (L : BaseLoops B N) (hB : B.IsBuilding 3 (δ.δ 0).δ) (A : Anchors B) (lam : Fin (B.top + 1) → ℝ) (v : (ZSp δ hB N) 0) : (ZSp δ hB N) 0 :=
+  zShift 𝔅 L hB (lam - anchorLevel 𝔅 L hB A v) v
+
+lemma _root_.SFT.anchorLevel_levelRetr (𝔅 : BuildingDisks B) (L : BaseLoops B N) (A : Anchors B) (lam : Fin (B.top + 1) → ℝ) (v : (ZSp δ hB N) 0) :
+    anchorLevel 𝔅 L hB A (levelRetr 𝔅 L hB A lam v) = lam := by
+  rw [levelRetr, anchorLevel_zShift, add_sub_cancel]
+
+lemma _root_.SFT.levelRetr_eq {𝔅 : BuildingDisks B} {L : BaseLoops B N} {lam : Fin (B.top + 1) → ℝ} {v : (ZSp δ hB N) 0} (h : anchorLevel 𝔅 L hB A v = lam) :
+    levelRetr 𝔅 L hB A lam v = v := by
+  rw [levelRetr, h, sub_self, zShift_zero]
+
+theorem _root_.SFT.isScSmooth_levelRetr (𝔅 : BuildingDisks B) (L : BaseLoops B N) (A : Anchors B) (lam : Fin (B.top + 1) → ℝ) :
+    IsScSmooth (E := ZSp δ hB N) (F := ZSp δ hB N) univ (levelRetr 𝔅 L hB A lam) := by
+  have hu := isScDomain_univ (ZSp δ hB N)
+  have h1 : IsScSmooth (E := ZSp δ hB N) (F := ScBanach.const (Fin (B.top + 1) → ℝ)) univ fun v => lam - anchorLevel 𝔅 L hB A v :=
+    isScSmooth_smooth_comp (isScSmooth_anchorLevel 𝔅 L hB A) (contDiff_const.sub contDiff_id)
+  exact IsScSmooth.comp hu (isScDomain_univ _) (isScSmooth_zShift 𝔅 L hB) (IsScSmooth.scPair hu h1 (isScSmooth_id hu)) (mapsTo_univ _ _)
+
+variable (lam : Fin (B.top + 1) → ℝ)
 
 variable (hB A) in
-/-- `(r, a, ũ, v) ↦ (r, a, (-ℓ(ũ)) ∗ ũ, v)`. -/
-def sRet (p : (𝓕.PSp N hB) 0) : (𝓕.PSp N hB) 0 := ((p.1.1, p.1.2.1, anchorRetr 𝓕.𝔅 L hB A p.1.2.2), p.2)
+/-- `(r, a, ũ, v) ↦ (r, a, (lam - ℓ(ũ)) ∗ ũ, v)`. -/
+def sRet (p : (𝓕.PSp N hB) 0) : (𝓕.PSp N hB) 0 := ((p.1.1, p.1.2.1, levelRetr 𝓕.𝔅 L hB A lam p.1.2.2), p.2)
 
-theorem isScSmooth_sRet : IsScSmooth (E := 𝓕.PSp N hB) (F := 𝓕.PSp N hB) univ (𝓕.sRet (L := L) hB A) := by
+theorem isScSmooth_sRet : IsScSmooth (E := 𝓕.PSp N hB) (F := 𝓕.PSp N hB) univ (𝓕.sRet (L := L) hB A lam) := by
   have hu := isScDomain_univ (𝓕.PSp N hB)
   have hr : IsScSmooth (E := 𝓕.PSp N hB) (F := ScBanach.const (Fin B.top → ℝ)) univ fun p => p.1.1 := ((fstSc _ _).comp (fstSc (GSp δ hB N) _)).isScSmooth hu
   have ha : IsScSmooth (E := 𝓕.PSp N hB) (F := ScBanach.const (FloorNode B → ℂ)) univ fun p => p.1.2.1 := ((fstSc _ _).comp ((sndSc _ _).comp (fstSc (GSp δ hB N) _))).isScSmooth hu
   have hv : IsScSmooth (E := 𝓕.PSp N hB) (F := ZSp δ hB N) univ fun p => p.1.2.2 := ((sndSc _ _).comp ((sndSc _ _).comp (fstSc (GSp δ hB N) _))).isScSmooth hu
-  exact IsScSmooth.scPair hu (IsScSmooth.scPair hu hr (IsScSmooth.scPair hu ha (IsScSmooth.comp hu (isScDomain_univ _) (anchorRetr_spec 𝓕.𝔅 L hB A).1 hv (mapsTo_univ _ _))))
+  exact IsScSmooth.scPair hu (IsScSmooth.scPair hu hr (IsScSmooth.scPair hu ha (IsScSmooth.comp hu (isScDomain_univ _) (isScSmooth_levelRetr 𝓕.𝔅 L A lam) hv (mapsTo_univ _ _))))
     ((sndSc _ _).isScSmooth hu)
 
-lemma sRet_eq {p : (𝓕.PSp N hB) 0} (h : anchorLevel 𝓕.𝔅 L hB A p.1.2.2 = 0) : 𝓕.sRet (L := L) hB A p = p := by
-  rw [sRet, (anchorRetr_spec 𝓕.𝔅 L hB A).2.2.1 _ h]
+lemma sRet_eq {p : (𝓕.PSp N hB) 0} (h : anchorLevel 𝓕.𝔅 L hB A p.1.2.2 = lam) : 𝓕.sRet (L := L) hB A lam p = p := by
+  rw [sRet, levelRetr_eq h]
 
-/-- **The retraction onto the slice `ℓ = 0` of the local model.** -/
+/-- **The retraction onto the slice `ℓ = lam` of the local model.** -/
 def sliceModel : ScRetraction (𝓕.PSp N hB) {p | ∀ m, 0 ≤ p.1.1 m} where
-  U := {p | 𝓕.sRet (L := L) hB A p ∈ 𝓕.mDom hβ R hB K U}
-  toFun p := 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p)
+  U := {p | 𝓕.sRet (L := L) hB A lam p ∈ 𝓕.mDom hβ R hB K U}
+  toFun p := 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p)
   relOpen := by
     obtain ⟨h1, V, hV, h2⟩ := 𝓕.isRelOpen_mDom (hβ := hβ) (R := R) (K := K) hA hU
-    refine ⟨h1, _, hV.preimage (continuous_of_isScSmooth (𝓕.isScSmooth_sRet (L := L) (hB := hB) (A := A))), ?_⟩
+    refine ⟨h1, _, hV.preimage (continuous_of_isScSmooth (𝓕.isScSmooth_sRet (L := L) (hB := hB) (A := A) lam)), ?_⟩
     rw [h2]; rfl
   mapsTo p hp := by
     have h1 := (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).mapsTo hp
-    have h2 : 𝓕.sRet (L := L) hB A (𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p)) = 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p) :=
-      𝓕.sRet_eq ((anchorLevel_retG hA hp.1.1).trans ((anchorRetr_spec 𝓕.𝔅 L hB A).2.1 _))
-    change 𝓕.sRet (L := L) hB A (𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p)) ∈ 𝓕.mDom hβ R hB K U
+    have h2 : 𝓕.sRet (L := L) hB A lam (𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p)) = 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p) :=
+      𝓕.sRet_eq lam ((anchorLevel_retG hA hp.1.1).trans (anchorLevel_levelRetr 𝓕.𝔅 L A lam _))
+    change 𝓕.sRet (L := L) hB A lam (𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p)) ∈ 𝓕.mDom hβ R hB K U
     rw [h2]; exact h1
   isScSmooth := by
     obtain ⟨h1, V, hV, h2⟩ := 𝓕.isRelOpen_mDom (hβ := hβ) (R := R) (K := K) hA hU
-    have h3 : IsScDomain (𝓕.PSp N hB) {p | 𝓕.sRet (L := L) hB A p ∈ 𝓕.mDom hβ R hB K U} := IsRelOpenInQuadrant.isScDomain (E := 𝓕.PSp N hB) (C := {p | ∀ m, 0 ≤ p.1.1 m})
-      ⟨h1, _, hV.preimage (continuous_of_isScSmooth (𝓕.isScSmooth_sRet (L := L) (hB := hB) (A := A))), by rw [h2]; rfl⟩
+    have h3 : IsScDomain (𝓕.PSp N hB) {p | 𝓕.sRet (L := L) hB A lam p ∈ 𝓕.mDom hβ R hB K U} := IsRelOpenInQuadrant.isScDomain (E := 𝓕.PSp N hB) (C := {p | ∀ m, 0 ≤ p.1.1 m})
+      ⟨h1, _, hV.preimage (continuous_of_isScSmooth (𝓕.isScSmooth_sRet (L := L) (hB := hB) (A := A) lam)), by rw [h2]; rfl⟩
     exact IsScSmooth.comp h3 (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).isScDomain (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).isScSmooth
-      (IsScSmooth.of_subset h3 (subset_univ _) (𝓕.isScSmooth_sRet (L := L) (hB := hB) (A := A))) fun _ hp => hp
+      (IsScSmooth.of_subset h3 (subset_univ _) (𝓕.isScSmooth_sRet (L := L) (hB := hB) (A := A) lam)) fun _ hp => hp
   idem p hp := by
-    have h2 : 𝓕.sRet (L := L) hB A (𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p)) = 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p) :=
-      𝓕.sRet_eq ((anchorLevel_retG hA hp.1.1).trans ((anchorRetr_spec 𝓕.𝔅 L hB A).2.1 _))
+    have h2 : 𝓕.sRet (L := L) hB A lam (𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p)) = 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p) :=
+      𝓕.sRet_eq lam ((anchorLevel_retG hA hp.1.1).trans (anchorLevel_levelRetr 𝓕.𝔅 L A lam _))
     simp only [h2]
     exact 𝓕.mRet_mRet hA hp.1.1
 
-/-- **The slice consists of the points of `𝒪` with `ℓ = 0`.** -/
-theorem mem_sliceModel_iff {p : (𝓕.PSp N hB) 0} : p ∈ (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU).retract ↔
-    p ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract ∧ anchorLevel 𝓕.𝔅 L hB A p.1.2.2 = 0 := by
+/-- **The slice consists of the points of `𝒪` with `ℓ = lam`.** -/
+theorem mem_sliceModel_iff {p : (𝓕.PSp N hB) 0} : p ∈ (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract ↔
+    p ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract ∧ anchorLevel 𝓕.𝔅 L hB A p.1.2.2 = lam := by
   constructor
   · rintro ⟨q, hq, rfl⟩
-    exact ⟨⟨_, hq, rfl⟩, (anchorLevel_retG hA hq.1.1).trans ((anchorRetr_spec 𝓕.𝔅 L hB A).2.1 _)⟩
+    exact ⟨⟨_, hq, rfl⟩, (anchorLevel_retG hA hq.1.1).trans (anchorLevel_levelRetr 𝓕.𝔅 L A lam _)⟩
   · rintro ⟨h1, h2⟩
-    have h3 := 𝓕.sRet_eq h2
+    have h3 := 𝓕.sRet_eq lam h2
     refine ⟨p, ?_, ?_⟩
-    · change 𝓕.sRet (L := L) hB A p ∈ 𝓕.mDom hβ R hB K U
+    · change 𝓕.sRet (L := L) hB A lam p ∈ 𝓕.mDom hβ R hB K U
       rw [h3]; exact (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract_subset h1
-    · change 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A p) = p
+    · change 𝓕.mRet hβ R hB K (𝓕.sRet (L := L) hB A lam p) = p
       rw [h3]; exact (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).apply_eq_self_of_mem_retract h1
 
 /-- **The slice is a tame M-polyfold with the same degeneracy index.** -/
-theorem sliceModel_isTame (hne : (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU).retract.Nonempty) :
-    ((𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU).toLocalModel.toMPolyfold hne).IsTame ∧
-      ∀ p, ((𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU).toLocalModel.toMPolyfold hne).degIndex p = (Finset.univ.filter fun m => p.1.1.1 m = 0).card :=
-  isTame_of_coord (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU) (fun _ _ => rfl) hne
+theorem sliceModel_isTame (hne : (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract.Nonempty) :
+    ((𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).toLocalModel.toMPolyfold hne).IsTame ∧
+      ∀ p, ((𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).toLocalModel.toMPolyfold hne).degIndex p = (Finset.univ.filter fun m => p.1.1.1 m = 0).card :=
+  isTame_of_coord (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam) (fun _ _ => rfl) hne
 
 /-! ## 4. The centre, the symmetries and the glued buildings -/
 
@@ -379,10 +401,10 @@ theorem isInvariant_model : 𝓕.IsInvariant h₀ hP (𝓕.model (hβ := hβ) (R
   exact (𝓕.mem_model_iff hA hU).2 ⟨h6, k1.1, k1.2, (retG_eq_iff hA k1).1 a5⟩
 
 include hKi hL hUi hUn in
-/-- The slice `ℓ = 0` is invariant as well. -/
-theorem isInvariant_sliceModel : 𝓕.IsInvariant h₀ hP (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU).retract := fun f p hp => by
-  obtain ⟨h1, h2⟩ := (𝓕.mem_sliceModel_iff hA hU).1 hp
-  exact (𝓕.mem_sliceModel_iff hA hU).2 ⟨𝓕.isInvariant_model hA hU h₀ hP hKi hL hUi hUn f p h1, (anchorLevel_pull 𝓕.𝔅 L hB A (hKi f.symm).Υ (𝓕.smulP_isPullOf h₀ f (hP f) p)).trans h2⟩
+/-- The slice `ℓ = lam` is invariant as well, for every `lam`: `ℓ(g ∗ ũ) = ℓ(ũ)`. -/
+theorem isInvariant_sliceModel : 𝓕.IsInvariant h₀ hP (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract := fun f p hp => by
+  obtain ⟨h1, h2⟩ := (𝓕.mem_sliceModel_iff hA hU lam).1 hp
+  exact (𝓕.mem_sliceModel_iff hA hU lam).2 ⟨𝓕.isInvariant_model hA hU h₀ hP hKi hL hUi hUn f p h1, (anchorLevel_pull 𝓕.𝔅 L hB A (hKi f.symm).Υ (𝓕.smulP_isPullOf h₀ f (hP f) p)).trans h2⟩
 
 omit [T2Space Q] in
 include hUn in
@@ -397,6 +419,55 @@ theorem model_injective {p p' : (𝓕.PSp N hB) 0} (hp : p ∈ (𝓕.model (hβ 
   have n1 := (hUn p h1 fun m => sub_of_relOpen (isRelOpen_tgtDom hβ 𝓕.𝔅 R hB) h2 m).2.1
   have n2 := (hUn p' h1' fun m => sub_of_relOpen (isRelOpen_tgtDom hβ 𝓕.𝔅 R hB) h2' m).2.1
   exact Prod.ext (eq_of_glueAt_eq_of_near hβ hk n1 n2 h2.1.1 h2'.1.1 ((tgt_eq_iff hk h2.1).1 h4).1 ((tgt_eq_iff hk h2'.1).1 h4').1 hr ha hϑ h) hv
+
+omit [T2Space Q] in
+include hUn in
+/-- **Points of the slice with the same glued building up to shifts of the floors are equal**, and the shifts are `0`: here the two points have the same `v` and the same gluing parameters, and
+the same angles at the interfaces with `r_m = 0`, and the two glued buildings have the same floors. The parameters `r` need not be the same in advance; they are determined by the levels at
+the anchors. -/
+theorem sliceModel_injective {p p' : (𝓕.PSp N hB) 0} (hp : p ∈ (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract) (hp' : p' ∈ (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract)
+    {k : ∀ c, AlmostComplexStructure E2 (Y c).S} (hk : ∀ c, (𝓕.𝔅.𝒟 c).AgreesOn (k c)) (hv : p'.2 = p.2) (ha : ∀ e, glPar p'.1 e = glPar p.1 e)
+    (hϑ : ∀ z : IfacePair B, p.1.1 (ifaceIdx hB z) = 0 → angleOf δ 𝓕.𝔅 hB p'.1.2.2 z.1.1 z.1.2 = angleOf δ 𝓕.𝔅 hB p.1.2.2 z.1.1 z.1.2) {c : ℕ → ℝ}
+    (hf : ∀ i ≤ B.top, floorIndex p'.1.1 i = floorIndex p.1.1 i)
+    (h : ∀ q ∈ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p.1), q ∉ B.punct → glueAt β 𝓕.𝔅 L hk p'.1 q = tShift (c (floorIndex p.1.1 (B.floor q))) (glueAt β 𝓕.𝔅 L hk p.1 q)) :
+    p' = p ∧ ∀ i ≤ B.top, c (floorIndex p.1.1 i) = 0 := by
+  obtain ⟨h1, l1⟩ := (𝓕.mem_sliceModel_iff hA hU lam).1 hp
+  obtain ⟨h2, l2⟩ := (𝓕.mem_sliceModel_iff hA hU lam).1 hp'
+  have g1 : p.1 ∈ glueDom hB := mem_glueDom_of_tauDom ((𝓕.mem_model_iff hA hU).1 h1).2.1.1.1
+  have g2 : p'.1 ∈ glueDom hB := mem_glueDom_of_tauDom ((𝓕.mem_model_iff hA hU).1 h2).2.1.1.1
+  have hoff := hA.anchorsOff hB
+  have h0 : ∀ m, p.1.1 m = 0 ↔ p'.1.1 m = 0 := fun m => by
+    have e1 := hf m m.2.le
+    have e2 := hf (m + 1) m.2
+    constructor <;> intro h3 <;> by_contra h4
+    · rw [floorIndex_succ_of_eq h3, floorIndex_succ_of_ne h4] at e2; omega
+    · rw [floorIndex_succ_of_eq h3, floorIndex_succ_of_ne h4] at e2; omega
+  have hb : ∀ i : Fin (B.top + 1), floorBottom p'.1.1 i = floorBottom p.1.1 i := fun i => by
+    have hf' : ∀ j : Fin (B.top + 1), floorIndex p'.1.1 j = floorIndex p.1.1 j := fun j => hf j (Nat.lt_succ_iff.1 j.2)
+    refine le_antisymm (floorBottom_le_of_eq ?_) (floorBottom_le_of_eq ?_)
+    · rw [hf', hf', floorIndex_bottom]
+    · rw [← hf', ← hf', floorIndex_bottom]
+  have key : ∀ i : Fin (B.top + 1), gluedShift p'.1.1 i = gluedShift p.1.1 i + c (floorIndex p.1.1 i) := fun i => by
+    have e1 := glueLevel_glueMap (L := L) hk hβ hoff p'.1 i
+    have e2 := glueLevel_glueMap (L := L) hk hβ hoff p.1 i
+    have e3 : glueLevel A 𝓕.𝔅.𝒟 (gluePar p'.1) hk (glueMap β 𝓕.𝔅 L hk p'.1) i = glueLevel A 𝓕.𝔅.𝒟 (gluePar p.1) hk (glueMap β 𝓕.𝔅 L hk p.1) i + c (floorIndex p.1.1 i) := by
+      have hn : ((A.Υ i).card : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Finset.card_ne_zero.2 (A.nonempty i))
+      have e4 : ∀ q ∈ A.Υ i, (glueMap β 𝓕.𝔅 L hk p'.1 (MultiDisks.proj 𝓕.𝔅.𝒟 (gluePar p'.1) hk q)).1 =
+          (glueMap β 𝓕.𝔅 L hk p.1 (MultiDisks.proj 𝓕.𝔅.𝒟 (gluePar p.1) hk q)).1 + c (floorIndex p.1.1 i) := fun q hq => by
+        have e5 := congrArg Prod.fst (h q (MultiDisks.core_subset_dom fun y _ h' => hoff i q hq q.1 y ⟨q.2, h', rfl⟩) (A.off i q hq))
+        rw [A.floor i q hq] at e5
+        exact e5
+      rw [glueLevel, glueLevel, Finset.sum_congr rfl e4, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_add, inv_mul_cancel_left₀ hn]
+    rw [e1, e2, l1, l2] at e3
+    linarith
+  have hc : ∀ i : Fin (B.top + 1), c (floorIndex p.1.1 i) = 0 := fun i => by
+    have e1 := key (floorBottom p.1.1 i)
+    rw [gluedShift_bottom, ← hb, gluedShift_bottom, hb, floorIndex_bottom, zero_add] at e1
+    exact e1.symm
+  have hr : p'.1.1 = p.1.1 := (eq_of_gluedShift_eq (fun m => g1.2 m) (fun m => g2.2 m) h0 (funext fun i => by rw [key, hc, add_zero])).symm
+  refine ⟨𝓕.model_injective hA hU hUn h1 h2 hk hr hv ha hϑ fun q hq hq' => ?_, fun i hi => hc ⟨i, Nat.lt_succ_of_le hi⟩⟩
+  rw [h q hq hq', hc ⟨B.floor q, Nat.lt_succ_of_le (hB.floor_le q)⟩]
+  exact Prod.ext (add_zero _) rfl
 
 end Center
 
@@ -422,22 +493,30 @@ theorem _root_.SFT.exists_isBuilding_model [T2Space Q] [CompactSpace Q] (hB : B.
   filter_upwards [hc.eventually h1, h2, h3] with p a1 a2 a3 hr
   exact ⟨a2, fun ht => (a1 hr).2 ht _ a3 fun z hz => 𝓕.agrees_free (fun c => ⟨_, a2 c⟩) hz⟩
 
-/-- `𝒪` contains points with all `r_m > 0`, arbitrarily close to the centre. -/
-theorem exists_pos_mem_model {v₀ : (ZSp δ hB N) 0} (h : 𝓕.pZero N hB v₀ ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract) {W : Set ((𝓕.PSp N hB) 0)} (hW : W ∈ 𝓝 (𝓕.pZero N hB v₀)) :
-    ∃ p ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract, p ∈ W ∧ ∀ m, 0 < p.1.1 m := by
-  set r := 𝓕.model (hβ := hβ) (R := R) (K := K) hA hU with hr
-  have h1 : 𝓕.pZero N hB v₀ ∈ r.U := r.retract_subset h
-  have h2 : r (𝓕.pZero N hB v₀) = 𝓕.pZero N hB v₀ := r.apply_eq_self_of_mem_retract h
-  have h3 : ∀ᶠ p in 𝓝[r.U] (𝓕.pZero N hB v₀), r p ∈ W := (r.isScSmooth.isSc1.isSc0.continuousOn_base _ h1).eventually (by rw [h2]; exact hW)
-  obtain ⟨V, hV, h4⟩ := r.relOpen.relOpen
+/-- A retract which preserves `r` contains points with all `r_m > 0`, arbitrarily close to each of its points `(0, 0, v₀, 0)`. -/
+theorem exists_pos_mem_retract {v₀ : (ZSp δ hB N) 0} (ρ : ScRetraction (𝓕.PSp N hB) {p | ∀ m, 0 ≤ p.1.1 m}) (hρ : ∀ p, (ρ p).1.1 = p.1.1) (h : 𝓕.pZero N hB v₀ ∈ ρ.retract)
+    {W : Set ((𝓕.PSp N hB) 0)} (hW : W ∈ 𝓝 (𝓕.pZero N hB v₀)) : ∃ p ∈ ρ.retract, p ∈ W ∧ ∀ m, 0 < p.1.1 m := by
+  have h1 : 𝓕.pZero N hB v₀ ∈ ρ.U := ρ.retract_subset h
+  have h2 : ρ (𝓕.pZero N hB v₀) = 𝓕.pZero N hB v₀ := ρ.apply_eq_self_of_mem_retract h
+  have h3 : ∀ᶠ p in 𝓝[ρ.U] (𝓕.pZero N hB v₀), ρ p ∈ W := (ρ.isScSmooth.isSc1.isSc0.continuousOn_base _ h1).eventually (by rw [h2]; exact hW)
+  obtain ⟨V, hV, h4⟩ := ρ.relOpen.relOpen
   have hc : Continuous fun s : ℝ => (((fun _ => s, 0, v₀), 0) : (𝓕.PSp N hB) 0) := ((continuous_pi fun _ => continuous_id).prodMk continuous_const).prodMk continuous_const
-  have h5 : ∀ᶠ p in 𝓝 (𝓕.pZero N hB v₀), (∀ m, 0 ≤ p.1.1 m) → p ∈ r.U ∧ r p ∈ W := by
+  have h5 : ∀ᶠ p in 𝓝 (𝓕.pZero N hB v₀), (∀ m, 0 ≤ p.1.1 m) → p ∈ ρ.U ∧ ρ p ∈ W := by
     filter_upwards [eventually_nhdsWithin_iff.1 h3, hV.mem_nhds (h4 ▸ h1 : 𝓕.pZero N hB v₀ ∈ V ∩ _).1] with p a1 a2 a3
-    have a4 : p ∈ r.U := h4.symm ▸ ⟨a2, a3⟩
+    have a4 : p ∈ ρ.U := h4.symm ▸ ⟨a2, a3⟩
     exact ⟨a4, a1 a4⟩
   obtain ⟨s, h6, hs⟩ := (((hc.tendsto 0).eventually h5).filter_mono nhdsWithin_le_nhds |>.and (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
   obtain ⟨h7, h8⟩ := h6 fun _ => le_of_lt hs
-  exact ⟨_, r.apply_mem_retract h7, h8, fun _ => hs⟩
+  exact ⟨_, ρ.apply_mem_retract h7, h8, fun m => by rw [hρ]; exact hs⟩
+
+/-- `𝒪` contains points with all `r_m > 0`, arbitrarily close to the centre. -/
+theorem exists_pos_mem_model {v₀ : (ZSp δ hB N) 0} (h : 𝓕.pZero N hB v₀ ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract) {W : Set ((𝓕.PSp N hB) 0)} (hW : W ∈ 𝓝 (𝓕.pZero N hB v₀)) :
+    ∃ p ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract, p ∈ W ∧ ∀ m, 0 < p.1.1 m := 𝓕.exists_pos_mem_retract _ (fun _ => rfl) h hW
+
+/-- **The slice through the centre** also contains points with all `r_m > 0`, arbitrarily close to the centre. -/
+theorem exists_pos_mem_sliceModel {v₀ : (ZSp δ hB N) 0} {lam : Fin (B.top + 1) → ℝ} (h : 𝓕.pZero N hB v₀ ∈ (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract)
+    {W : Set ((𝓕.PSp N hB) 0)} (hW : W ∈ 𝓝 (𝓕.pZero N hB v₀)) :
+    ∃ p ∈ (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract, p ∈ W ∧ ∀ m, 0 < p.1.1 m := 𝓕.exists_pos_mem_retract _ (fun _ => rfl) h hW
 
 end BuildingFamily
 
@@ -457,7 +536,7 @@ theorem Building.exists_localModel [T2Space Q] [CompactSpace Q] (δ : WeightSequ
         (hne : (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract.Nonempty), U ⊆ W ∧
         𝓕.pZero N hB v₀ ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract ∧
         𝓕.IsInvariant h₀ hP (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract ∧
-        𝓕.IsInvariant h₀ hP (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU).retract ∧
+        (∀ lam, 𝓕.IsInvariant h₀ hP (𝓕.sliceModel (hβ := hβ) (R := R) (K := K) hA hU lam).retract) ∧
         (∃ p ∈ (𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).retract, ∀ m, 0 < p.1.1 m) ∧
         ((𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).toLocalModel.toMPolyfold hne).IsTame ∧
         (∀ p, ((𝓕.model (hβ := hβ) (R := R) (K := K) hA hU).toLocalModel.toMPolyfold hne).degIndex p = (Finset.univ.filter fun m => p.1.1.1 m = 0).card) ∧
@@ -478,7 +557,7 @@ theorem Building.exists_localModel [T2Space Q] [CompactSpace Q] (δ : WeightSequ
   have hc := 𝓕.pZero_mem_model (hβ := hβ) (R := R) (K := K) hA u2 h₀ hv hv' u3
   have hinv := 𝓕.isInvariant_model (hβ := hβ) (R := R) (K := K) hA u2 h₀ hP hKi hL u4 u5
   obtain ⟨t1, t2⟩ := 𝓕.model_isTame (hβ := hβ) (R := R) (K := K) hA u2 ⟨_, hc⟩
-  refine ⟨U, u2, ⟨_, hc⟩, fun p hp => (u1 hp).1, hc, hinv, 𝓕.isInvariant_sliceModel (hβ := hβ) (R := R) (K := K) hA u2 h₀ hP hKi hL u4 u5, ?_, t1, t2, fun p hp => ?_,
+  refine ⟨U, u2, ⟨_, hc⟩, fun p hp => (u1 hp).1, hc, hinv, fun lam => 𝓕.isInvariant_sliceModel (hβ := hβ) (R := R) (K := K) hA u2 lam h₀ hP hKi hL u4 u5, ?_, t1, t2, fun p hp => ?_,
     fun p hp p' hp' k hk e1 e2 e3 e4 e5 => 𝓕.model_injective hA u2 u5 hp hp' hk e1 e2 e3 e4 e5, fun g => hgood β hβ g _ hc hinv⟩
   · obtain ⟨p, a1, -, a2⟩ := 𝓕.exists_pos_mem_model hA u2 hc univ_mem
     exact ⟨p, a1, a2⟩

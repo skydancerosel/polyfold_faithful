@@ -28,6 +28,8 @@ import SFT.Building.CRFirstOrder
 import SFT.Building.CRNodeSurface
 import SFT.Building.CRNodes
 import SFT.Building.CRUnglued
+import SFT.Building.CanonicalIso
+import SFT.Building.ChartData
 import SFT.Building.ClassCongr
 import SFT.Building.Collapse
 import SFT.Building.ComponentGerm
@@ -68,16 +70,19 @@ import SFT.Building.FloorSlice
 import SFT.Building.FormEndOps
 import SFT.Building.FormTransfer
 import SFT.Building.FormsAlong
+import SFT.Building.Fullness
 import SFT.Building.GluedBundle
 import SFT.Building.GluedCenter
 import SFT.Building.GluedConstituents
 import SFT.Building.GluedCylinder
+import SFT.Building.GluedEvaluation
 import SFT.Building.GluedFamily
 import SFT.Building.GluedFibre
 import SFT.Building.GluedFloors
 import SFT.Building.GluedForms
 import SFT.Building.GluedLift
 import SFT.Building.GluedMapFamily
+import SFT.Building.GluedMember
 import SFT.Building.GluedStability
 import SFT.Building.GluedTarget
 import SFT.Building.GluedValues
@@ -120,6 +125,8 @@ import SFT.Building.MultiGlue
 import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
 import SFT.Building.MultiUniversal
+import SFT.Building.NearIdentity
+import SFT.Building.NearIdentityPoints
 import SFT.Building.NeckEmbedding
 import SFT.Building.NeckRatio
 import SFT.Building.NoEscape
