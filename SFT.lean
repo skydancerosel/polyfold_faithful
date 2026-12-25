@@ -26,6 +26,11 @@ import SFT.Building.BuildingRetraction
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
 import SFT.Building.BundleChart
+import SFT.Building.BundleFunctor
+import SFT.Building.BundleOverCategory
+import SFT.Building.BundlePolyfold
+import SFT.Building.BundleTransitionFrame
+import SFT.Building.BundleTransitionLocal
 import SFT.Building.BundleUniformizer
 import SFT.Building.CRBuilding
 import SFT.Building.CRCoreForms
@@ -37,6 +42,7 @@ import SFT.Building.CRFibre
 import SFT.Building.CRFirstOrder
 import SFT.Building.CRNodeSurface
 import SFT.Building.CRNodes
+import SFT.Building.CRSection
 import SFT.Building.CRUnglued
 import SFT.Building.CanonicalIso
 import SFT.Building.ChartData

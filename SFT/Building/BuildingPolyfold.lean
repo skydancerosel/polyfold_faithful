@@ -17,9 +17,10 @@ stable buildings, 13.4–13.6. `Q` is a closed manifold.
 * **`buildings_tame`** (13.5): the polyfold structure is tame, and its degeneracy index at `[α]` is `height(α) - 1`.
 * **`isLocallyConstant_buildingType`** (13.6): the arithmetic genera of the pieces, the number of marked points, and the orbits at the free punctures are locally constant.
 * `countable_of_charts`: the countable cover, from countably many full charts.
+* `HoldsForSmall`: a condition `𝒞` on the charts which holds for all small parameter sets; **`orbitTop_eq`**: the topology does not depend on `𝒞`.
 
-**Intermediate step.** The three theorems are stated for `D : PolyfoldData (buildingUniformizers δ 𝒞) CS`. `polyfoldData_buildings` gives `D` for all full charts and the class CS of core-smooth families
-(`buildingCS`) from two hypotheses on the transition maps between charts, which are not proved here:
+**Intermediate step.** The three theorems are stated for `D : PolyfoldData (buildingUniformizers δ 𝒞) CS`. `polyfoldData_buildings` gives `D` for the full charts with a condition `𝒞` which
+holds for all small parameter sets, for example for all full charts (`polyfoldData_full`), and the class CS of core-smooth families (`buildingCS`), from two hypotheses on the transition maps between charts, which are not proved here:
 * `HasTransition` (12.1): through every isomorphism `Φ₀ : Ψ(p₀) → Ψ'(p₀')` there is a core-smooth family of isomorphisms `Ψ(p) → Ψ'(f(p))` with an sc-smooth map `f`;
 * `ChartData.HasNearbyUnglued`: the images of the charts contain the unglued buildings near each of their unglued members (for the countable cover, 13.3).
 The other conditions, among them the closure properties of the class CS, the uniqueness of the germs and the closedness of the images of the charts, are proved.
@@ -81,19 +82,54 @@ theorem countable_of_charts {𝒮 : Set (ChartData δ)} (h0 : 𝒮.Countable) (h
     obtain ⟨X, hX, p, hp, h5⟩ := h4 a.1
     exact ⟨F ⟨X, hX⟩, mem_range_self _, (ULift.up ⟨p, hp⟩ : X.Space), (namedBuildings_π_eq_iff _ _ _ _ _).2 h5⟩
 
-/-- **The conditions of `PolyfoldData`** for all full charts over a closed manifold, from the existence of the transition maps (12.1) and the condition on unglued buildings used for the countable cover. -/
-theorem polyfoldData_buildings [CompactSpace Q]
-    (H₁ : ∀ (X X' : ChartData δ), X.IsFull → X'.IsFull → ∀ (p₀ : X.Sp 0) (p₀' : X'.Sp 0) (hp : p₀ ∈ X.O) (hp' : p₀' ∈ X'.O) (Φ₀ : Building.Iso (X.glued p₀ hp) (X'.glued p₀' hp')),
+variable (𝒞) in
+/-- **The condition `𝒞` holds for all sufficiently small parameter sets `U`** of every chart. -/
+def HoldsForSmall : Prop := ∀ X : ChartData δ, ∃ W ∈ 𝓝 X.center, ∀ (U : Set (X.Sp 0)) (h1 : IsOpen U) (h2 : X.center ∈ U) (h3 : X.𝓕.IsInvariant X.h₀ X.hP U) (h4 : U ⊆ X.U),
+  U ⊆ W → 𝒞 (X.withU U h1 h2 h3 h4)
+
+theorem holdsForSmall_true : HoldsForSmall fun _ : ChartData δ => True := fun _ => ⟨univ, univ_mem, fun _ _ _ _ _ _ => trivial⟩
+
+theorem HoldsForSmall.and {𝒞' : ChartData δ → Prop} (h : HoldsForSmall 𝒞) (h' : HoldsForSmall 𝒞') : HoldsForSmall fun X => 𝒞 X ∧ 𝒞' X := fun X => by
+  obtain ⟨W, hW, h1⟩ := h X
+  obtain ⟨W', hW', h2⟩ := h' X
+  exact ⟨W ∩ W', inter_mem hW hW', fun U a1 a2 a3 a4 hU => ⟨h1 U a1 a2 a3 a4 (hU.trans inter_subset_left), h2 U a1 a2 a3 a4 (hU.trans inter_subset_right)⟩⟩
+
+/-- Every building is isomorphic to the centre of a full chart with `𝒞`. -/
+theorem HoldsForSmall.exists_chart [CompactSpace Q] (h𝒞 : HoldsForSmall 𝒞) (α : Building H 3 (δ.δ 0).δ) :
+    ∃ X : ChartData δ, (X.IsFull ∧ 𝒞 X) ∧ X.β = Neck.stdCutoff ∧ Nonempty (Building.Iso (bld X.hB) α) := by
+  obtain ⟨X, hβ, ⟨e⟩, -⟩ := Building.exists_chartData δ α Neck.isCutoff_stdCutoff
+  obtain ⟨W, hW, h1⟩ := h𝒞 X
+  obtain ⟨U, a1, a2, a3, a4, h2, -, h3⟩ := X.exists_isFull hW
+  exact ⟨X.withU U a1 a2 a3 a4, ⟨h3, h1 U a1 a2 a3 a4 h2⟩, hβ, ⟨e⟩⟩
+
+/-- **The conditions of `PolyfoldData`** for the full charts with a condition `𝒞` which holds for all small parameter sets, over a closed manifold, from the existence of the transition maps (12.1) and
+the condition on unglued buildings used for the countable cover. -/
+theorem polyfoldData_buildings [CompactSpace Q] (h𝒞 : HoldsForSmall 𝒞)
+    (H₁ : ∀ (X X' : ChartData δ), X.IsFull → X'.IsFull → 𝒞 X → 𝒞 X' → ∀ (p₀ : X.Sp 0) (p₀' : X'.Sp 0) (hp : p₀ ∈ X.O) (hp' : p₀' ∈ X'.O) (Φ₀ : Building.Iso (X.glued p₀ hp) (X'.glued p₀' hp')),
       ChartData.HasTransition hp hp' Φ₀)
-    (H₂ : ∀ X : ChartData δ, X.IsFull → X.HasNearbyUnglued) : PolyfoldData (buildingUniformizers δ fun _ => True) (buildingCS δ fun _ => True) where
-  cover := hasClassUniformizers_full
-  compatible := thm313_buildings fun X X' h h' _ _ => H₁ X X' h h'
+    (H₂ : ∀ X : ChartData δ, X.IsFull → 𝒞 X → X.HasNearbyUnglued) : PolyfoldData (buildingUniformizers δ 𝒞) (buildingCS δ 𝒞) where
+  cover := hasClassUniformizers h𝒞
+  compatible := thm313_buildings H₁
   germs := csClosed_buildings
   imageClosed := imageClosed_buildingUniformizers
   countable := by
-    obtain ⟨𝒮, h0, h1, h2⟩ := exists_countable_full_charts H₂
-    exact countable_of_charts h0 h1 (fun _ _ => trivial) (fun X _ => X.secondCountable) h2
+    obtain ⟨𝒮, h0, h1, h2⟩ := exists_countable_charts Neck.isCutoff_stdCutoff h𝒞.exists_chart fun X hX => H₂ X hX.1 hX.2
+    exact countable_of_charts h0 (fun X hX => (h1 X hX).1) (fun X hX => (h1 X hX).2) (fun X _ => X.secondCountable) h2
   faithful := isTangentFaithfulAt_buildingUniformizers
+
+/-- The case of all full charts. -/
+theorem polyfoldData_full [CompactSpace Q]
+    (H₁ : ∀ (X X' : ChartData δ), X.IsFull → X'.IsFull → ∀ (p₀ : X.Sp 0) (p₀' : X'.Sp 0) (hp : p₀ ∈ X.O) (hp' : p₀' ∈ X'.O) (Φ₀ : Building.Iso (X.glued p₀ hp) (X'.glued p₀' hp')),
+      ChartData.HasTransition hp hp' Φ₀)
+    (H₂ : ∀ X : ChartData δ, X.IsFull → X.HasNearbyUnglued) : PolyfoldData (buildingUniformizers δ fun _ => True) (buildingCS δ fun _ => True) :=
+  polyfoldData_buildings holdsForSmall_true (fun X X' h h' _ _ => H₁ X X' h h') fun X h _ => H₂ X h
+
+/-- **The topology does not depend on the class of charts**: if `𝒞` implies `𝒞'`, then the full charts with `𝒞` and those with `𝒞'` define the same topology on the orbit space. -/
+theorem orbitTop_eq {𝒞' : ChartData δ → Prop} (h : ∀ X, 𝒞 X → 𝒞' X) {CS : CSPred (buildingUniformizers δ 𝒞)} {CS' : CSPred (buildingUniformizers δ 𝒞')} (D : PolyfoldData (buildingUniformizers δ 𝒞) CS)
+    (D' : PolyfoldData (buildingUniformizers δ 𝒞') CS') : orbitTop D.compatible D.cover = orbitTop D'.compatible D'.cover := by
+  refine (topology_unique D.compatible D.cover fun Ψ => ?_).symm
+  obtain ⟨Ψ, a, ha, X, hX, h1, e⟩ := Ψ
+  exact isOrbitChart_orbitTop D'.compatible D'.cover ⟨Ψ, a, ha, X, hX, h X h1, e⟩
 
 /-! ## 3. The polyfold structure -/
 
