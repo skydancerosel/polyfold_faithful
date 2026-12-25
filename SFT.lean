@@ -167,6 +167,7 @@ import SFT.Building.MultiUniversal
 import SFT.Building.NamedBuildings
 import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
+import SFT.Building.NearbyUnglued
 import SFT.Building.NeckEmbedding
 import SFT.Building.NeckLinFill
 import SFT.Building.NeckPair
