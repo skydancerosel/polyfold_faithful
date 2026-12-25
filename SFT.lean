@@ -314,6 +314,7 @@ import SFT.Filler.SectionFibreNeck
 import SFT.Filler.SectionFibreOps
 import SFT.Filler.SectionFibreRetract
 import SFT.Filler.SectionFields
+import SFT.Filler.SectionFixed
 import SFT.Filler.SectionInverse
 import SFT.Filler.SectionKernel
 import SFT.Filler.SectionLinks
