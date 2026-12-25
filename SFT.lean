@@ -34,6 +34,7 @@ import SFT.Building.BundleOverCategory
 import SFT.Building.BundlePolyfold
 import SFT.Building.BundleTransitionCore
 import SFT.Building.BundleTransitionEnds
+import SFT.Building.BundleTransitionFibres
 import SFT.Building.BundleTransitionFrame
 import SFT.Building.BundleTransitionLift
 import SFT.Building.BundleTransitionLocal
