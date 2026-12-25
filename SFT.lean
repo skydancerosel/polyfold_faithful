@@ -23,6 +23,7 @@ import SFT.Building.BuildingNecks
 import SFT.Building.BuildingOneNeighbourhood
 import SFT.Building.BuildingPolyfold
 import SFT.Building.BuildingRetraction
+import SFT.Building.BuildingShear
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
 import SFT.Building.BundleChart
@@ -287,6 +288,12 @@ import SFT.Filler.SectionSlice
 import SFT.Filler.SectionSplice
 import SFT.Filler.SectionStd
 import SFT.Filler.SectionTangent
+import SFT.Filler.ShearCauchyRiemann
+import SFT.Filler.ShearContracts
+import SFT.Filler.ShearFill
+import SFT.Filler.ShearGluing
+import SFT.Filler.ShearOrbit
+import SFT.Filler.ShearReading
 import SFT.Filler.SmoothDecay
 import SFT.Filler.SplitBundleChart
 import SFT.Filler.TubeMaps
@@ -299,6 +306,7 @@ import SFT.Fredholm.AsymptoticConstants
 import SFT.Fredholm.BasicGerm
 import SFT.Fredholm.CarriedParametrix
 import SFT.Fredholm.CoefficientBounds
+import SFT.Fredholm.CoefficientLimit
 import SFT.Fredholm.ConstantKernel
 import SFT.Fredholm.ConstantSummand
 import SFT.Fredholm.ContractionForm
@@ -311,6 +319,7 @@ import SFT.Fredholm.EndDecay
 import SFT.Fredholm.EndLimit
 import SFT.Fredholm.EndModel
 import SFT.Fredholm.Examples
+import SFT.Fredholm.FamilyBundle
 import SFT.Fredholm.FrameExtension
 import SFT.Fredholm.FrameIndex
 import SFT.Fredholm.FrameTransfer
@@ -360,6 +369,7 @@ import SFT.Fredholm.TwistedCylinder
 import SFT.Fredholm.TwistedEnd
 import SFT.Fredholm.TwoEnds
 import SFT.Fredholm.TwoWeights
+import SFT.Fredholm.UniformDerivative
 import SFT.Fredholm.WeakUniqueness
 import SFT.Index.CirclePaths
 import SFT.Index.ComplexDet
