@@ -22,7 +22,7 @@
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \title{Gromov--Witten invariants from polyfolds,\\ formalized in Lean}
 \author{Yongzhong Xu}
-\date{Draft}
+\date{Draft, December 24, 2026}
 \begin{document}
 \maketitle
 
@@ -253,8 +253,9 @@ What remains is whether the definitions and statements say what is meant. For th
 
 \begin{itemize}
 \item \emph{Known values}: the three above.
-\item \emph{A blind check of the definitions behind Theorem~\ref{thm:general}.} Tests were written from the text of the memoir alone, before the formal definitions were read, and then decided against them, where possible by proofs in Lean. Of $373$ tests, $331$ pass, in $9$ the formal version
-differs from the text, and $33$ are open. None of the differences was judged to change the meaning of the theorem. The open ones are mostly explicit examples and further values which were not worked out. Separately, some comparisons with the text are owed; they are in the list in Section~\ref{sec:not}.
+\item \emph{A blind check of the definitions behind Theorem~\ref{thm:general}.} Tests were written from the text of the memoir alone, before the formal definitions were read, and then decided against them, where possible by proofs in Lean. Of $373$ tests, $362$ pass, in $10$ the formal version
+differs from the text, and one is open. For $32$ of the tests, mostly explicit examples and further values, the decision came in a second step, for the most part by proofs by hand and not in Lean. None of the differences was judged to change the meaning of the theorem. One of them concerns the natural orientation of $\Mbar_{g,m}$: the charts used here for
+its smooth structure need not preserve it, and the theorem does not use it. The open test is the invariance of $\Psi$ along a path of symplectic forms. Separately, some comparisons with the text are owed. These and the open test are in the list in Section~\ref{sec:not}.
 \item \emph{A separate check of Theorem~\ref{thm:intro}.} It asked how the statement could hold without having its meaning. It is proved, for instance, that $[\mathrm{id}]$ is positive on $[\omega]$, that for every compatible $J$ the set of admissible perturbations is not
 empty, and that $\Mbar_{0,3}$ is a point.
 \end{itemize}
