@@ -146,6 +146,7 @@ import SFT.Filler.LinearChart
 import SFT.Filler.LinearCoretraction
 import SFT.Filler.LinearDescent
 import SFT.Filler.LinearPhase
+import SFT.Filler.LocalAddition
 import SFT.Filler.LoopOperators
 import SFT.Filler.NeckCoefficients
 import SFT.Filler.NeckConstants
@@ -173,6 +174,7 @@ import SFT.Filler.PhaseLoops
 import SFT.Filler.RetractChart
 import SFT.Filler.RetractTransport
 import SFT.Filler.ScImplicit
+import SFT.Filler.SectionChart
 import SFT.Filler.SmoothDecay
 import SFT.Filler.SplitBundleChart
 import SFT.Filler.TubeMaps
