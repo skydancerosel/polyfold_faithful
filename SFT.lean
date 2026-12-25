@@ -14,11 +14,13 @@ import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
 import SFT.Building.BuildingForms
 import SFT.Building.BuildingGlue
+import SFT.Building.BuildingInvariants
 import SFT.Building.BuildingIso
 import SFT.Building.BuildingLimits
 import SFT.Building.BuildingLimitsGlue
 import SFT.Building.BuildingLinearized
 import SFT.Building.BuildingNecks
+import SFT.Building.BuildingPolyfold
 import SFT.Building.BuildingRetraction
 import SFT.Building.BuildingTower
 import SFT.Building.BuildingWitness
@@ -49,6 +51,10 @@ import SFT.Building.Constraints
 import SFT.Building.ConstraintsExample
 import SFT.Building.ConstraintsExist
 import SFT.Building.ConstraintsRetraction
+import SFT.Building.CoreSmoothClosed
+import SFT.Building.CoreSmoothFamily
+import SFT.Building.CoreSmoothOperations
+import SFT.Building.CoreSmoothUnique
 import SFT.Building.CylinderCriterion
 import SFT.Building.CylinderDegree
 import SFT.Building.CylinderMaps
