@@ -9,6 +9,7 @@ import SFT.Building.BuildingAut
 import SFT.Building.BuildingChangeJ
 import SFT.Building.BuildingClosure
 import SFT.Building.BuildingConstants
+import SFT.Building.BuildingContraction
 import SFT.Building.BuildingCountable
 import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
@@ -330,6 +331,7 @@ import SFT.Fredholm.CoefficientLimit
 import SFT.Fredholm.ConstantKernel
 import SFT.Fredholm.ConstantSummand
 import SFT.Fredholm.ContractionForm
+import SFT.Fredholm.ContractionPatching
 import SFT.Fredholm.CylinderCoefficients
 import SFT.Fredholm.CylinderIndex
 import SFT.Fredholm.CylinderIso
