@@ -196,10 +196,12 @@ import SFT.Building.NeckPatching
 import SFT.Building.NeckPatchingAt
 import SFT.Building.NeckRatio
 import SFT.Building.NeckRead
+import SFT.Building.NeckSections
 import SFT.Building.NeckTrivialization
 import SFT.Building.NoEscape
 import SFT.Building.NodalSplit
 import SFT.Building.NodeCoretraction
+import SFT.Building.NodeEstimate
 import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
 import SFT.Building.OrbitDeformation
@@ -327,6 +329,7 @@ import SFT.Filler.ShearReading
 import SFT.Filler.SmoothDecay
 import SFT.Filler.SplitBundleChart
 import SFT.Filler.TubeMaps
+import SFT.Filler.VariableCoefficients
 import SFT.Filler.Witness
 import SFT.FlowDerivative
 import SFT.Forms
