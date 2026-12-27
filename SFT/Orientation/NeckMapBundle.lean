@@ -279,12 +279,12 @@ lemma smooth_lamN {i : 𝒩} {q : ℝ × ℝ} (hq : |q.1| < 6) : ContDiffAt ℝ 
   have h2 : ContDiffAt ℝ ∞ (fun _ : ℝ × ℝ => (1 / 2 : ℝ)) q := contDiffAt_const
   exact h2.smul h1
 
-/-- **The bundles of a glued surface and frames on the necks.** The bundles and the terms of order zero agree under `π` outside the middle of the necks, and on the neck `i` the two frames of `B` and the bundle `B'` are near a loop of frames `G_i(t)` with inverse `L_i(t)`. Then there are frames of `B'` on the necks which agree with those of `B` for `|s| > 1`. -/
-theorem exists_neckBdl [Nonempty X.S] [Finite 𝒩] (hP : ∀ y ∈ outer Φ R, y ∉ W.pts → B'.P (π y) = B.P y) (hK : ∀ y ∈ outer Φ R, y ∉ W.pts → B'.K (π y) = B.K y)
+/-- **The bundles of a glued surface and frames on the necks**, with the frames: on the neck they are `Λ = ½ (P M - K M J)`, `M = χ Λ⁺ + (1 - χ) Λ⁻`, see `LamN`. The hypotheses are those of `exists_neckBdl`. -/
+theorem exists_neckBdl_Lam [Nonempty X.S] [Finite 𝒩] (hP : ∀ y ∈ outer Φ R, y ∉ W.pts → B'.P (π y) = B.P y) (hK : ∀ y ∈ outer Φ R, y ∉ W.pts → B'.K (π y) = B.K y)
     (hA : ∀ y ∈ outer Φ R, y ∉ W.pts → ∀ (v : F) (w : E2), A' (π y) v (tm X X' π y w) = A y v w) (hJ : ∀ b i, (Φ b i).J₀ = J i)
     {C ε : 𝒩 → ℝ} (hC : ∀ i, 1 ≤ C i) (hε : ∀ i, 6 * C i ^ 3 * ε i ≤ 1) {G₀ : ∀ i, ℝ → V i →L[ℝ] F} {L₀ : ∀ i, ℝ → F →L[ℝ] V i} (nG : ∀ i t, ‖G₀ i t‖ ≤ C i) (nL : ∀ i t, ‖L₀ i t‖ ≤ C i) (LG : ∀ i t v, L₀ i t (G₀ i t v) = v)
     (nΛ : ∀ b i q, |q.1| < 6 → ‖(Φ b i).Λ (nkPt Φ R b i q) - G₀ i q.2‖ ≤ ε i) (nP : ∀ i q, |q.1| < 6 → ‖B'.P (π (nkPt Φ R true i q)) - G₀ i q.2 ∘L L₀ i q.2‖ ≤ ε i)
-    (nK : ∀ i q, |q.1| < 6 → ‖B'.K (π (nkPt Φ R true i q)) - G₀ i q.2 ∘L ((J i).J ∘L L₀ i q.2)‖ ≤ ε i) : Nonempty (NeckBdl (B := B) B' A' π Φ J R) := by
+    (nK : ∀ i q, |q.1| < 6 → ‖B'.K (π (nkPt Φ R true i q)) - G₀ i q.2 ∘L ((J i).J ∘L L₀ i q.2)‖ ≤ ε i) : ∃ K : NeckBdl (B := B) B' A' π Φ J R, K.Λ = LamN B' π Φ J R := by
   classical
   have key : ∀ i (q : ℝ × ℝ), |q.1| < 6 → ∃ N : F →L[ℝ] V i, (∀ v, N (LamN B' π Φ J R i (π (nkPt Φ R true i q)) v) = v) ∧ ∀ v, LamN B' π Φ J R i (π (nkPt Φ R true i q)) (N v) = B'.P (π (nkPt Φ R true i q)) v := fun i q hq => by
     rw [G.LamN_eq hq]
@@ -305,7 +305,7 @@ theorem exists_neckBdl [Nonempty X.S] [Finite 𝒩] (hP : ∀ y ∈ outer Φ R, 
     rw [dif_pos h]; exact h.choose_spec
   have sm : ∀ i (q : ℝ × ℝ), |q.1| < 6 → ContMDiffAt 𝓘(ℝ, E2) 𝓘(ℝ, V i →L[ℝ] F) ∞ (LamN B' π Φ J R i) (π (nkPt Φ R true i q)) := fun i q hq =>
     G.smooth_of_coord (fun q' hq' => G.LamN_eq hq') hq (G.smooth_lamN hq)
-  refine ⟨⟨hP, hK, hA, hJ, LamN B' π Φ J R, Λ', sm, fun i q hq => ?_, fun i q hq => (hΛ' i q hq).1, fun i q hq => (hΛ' i q hq).2, fun i q hq v => ?_, fun b i q h1 h2 => ?_⟩⟩
+  refine ⟨⟨hP, hK, hA, hJ, LamN B' π Φ J R, Λ', sm, fun i q hq => ?_, fun i q hq => (hΛ' i q hq).1, fun i q hq => (hΛ' i q hq).2, fun i q hq v => ?_, fun b i q h1 h2 => ?_⟩, rfl⟩
   · obtain ⟨κ, -, -, k3⟩ := G.exists_coord hq
     refine contMDiffAt_inverse (sm i q hq) (B'.P_coeff.smooth _ (G.proj_notMem hq)) (k3.mono fun ζ hζ => ?_)
     have h := hΛ' i _ hζ.1
@@ -327,6 +327,15 @@ theorem exists_neckBdl [Nonempty X.S] [Finite 𝒩] (hP : ∀ y ∈ outer Φ R, 
     refine cxAvg_eq (fun v => ?_) (fun v => ?_) (J i).sq
     · rw [← (Φ b i).proj _ hU hy, (Φ b i).inv _ hU hy]
     · rw [(Φ b i).cplx _ hU hy, hJ]
+
+/-- **The bundles of a glued surface and frames on the necks.** The bundles and the terms of order zero agree under `π` outside the middle of the necks, and on the neck `i` the two frames of `B` and the bundle `B'` are near a loop of frames `G_i(t)` with inverse `L_i(t)`. Then there are frames of `B'` on the necks which agree with those of `B` for `|s| > 1`. -/
+theorem exists_neckBdl [Nonempty X.S] [Finite 𝒩] (hP : ∀ y ∈ outer Φ R, y ∉ W.pts → B'.P (π y) = B.P y) (hK : ∀ y ∈ outer Φ R, y ∉ W.pts → B'.K (π y) = B.K y)
+    (hA : ∀ y ∈ outer Φ R, y ∉ W.pts → ∀ (v : F) (w : E2), A' (π y) v (tm X X' π y w) = A y v w) (hJ : ∀ b i, (Φ b i).J₀ = J i)
+    {C ε : 𝒩 → ℝ} (hC : ∀ i, 1 ≤ C i) (hε : ∀ i, 6 * C i ^ 3 * ε i ≤ 1) {G₀ : ∀ i, ℝ → V i →L[ℝ] F} {L₀ : ∀ i, ℝ → F →L[ℝ] V i} (nG : ∀ i t, ‖G₀ i t‖ ≤ C i) (nL : ∀ i t, ‖L₀ i t‖ ≤ C i) (LG : ∀ i t v, L₀ i t (G₀ i t v) = v)
+    (nΛ : ∀ b i q, |q.1| < 6 → ‖(Φ b i).Λ (nkPt Φ R b i q) - G₀ i q.2‖ ≤ ε i) (nP : ∀ i q, |q.1| < 6 → ‖B'.P (π (nkPt Φ R true i q)) - G₀ i q.2 ∘L L₀ i q.2‖ ≤ ε i)
+    (nK : ∀ i q, |q.1| < 6 → ‖B'.K (π (nkPt Φ R true i q)) - G₀ i q.2 ∘L ((J i).J ∘L L₀ i q.2)‖ ≤ ε i) : Nonempty (NeckBdl (B := B) B' A' π Φ J R) :=
+  let ⟨K, _⟩ := G.exists_neckBdl_Lam hP hK hA hJ hC hε nG nL LG nΛ nP nK
+  ⟨K⟩
 
 /-! ## 4. The bundle of a map and the term of order zero -/
 
@@ -355,18 +364,30 @@ theorem mapTerm_proj (hπ : NodedSurface.IsHolCover (X := X) (X' := X') π U) (h
     congrArg (fun T : E2 →L[ℝ] ℝ × (ι → ℝ) => T w) (h3.congr_of_eventuallyEq h5.symm).mfderiv
   rw [mapTerm_apply, mapTerm_apply, h6, h6, hu.self_of_nhds, show tm X X' π y (X.j.J y w) = X'.j.J (π y) (tm X X' π y w) from hπ.holo y hy w]
 
+omit G in
+/-- **The bundle and the term of order zero at a glued map**, with the frames `LamN` on the necks. The hypotheses are those of `exists_neckBdl_map`. -/
+theorem exists_neckBdl_map_Lam [Nonempty X.S] [Finite 𝒩] {h : W.IsSmoothCylMap Jt.Jtilde a u} (h' : W'.IsSmoothCylMap Jt.Jtilde a' u') {Φ : Bool → ∀ i, (mapBundle 𝒜 h).Frame (V i) (mapTerm 𝒜 a u)} (G : NeckGlue W' π U Φ R)
+    {c : X.S → ℝ} (hc : IsLocallyConstant c) (hu : ∀ y ∈ outer Φ R, y ∉ W.pts → u' (π y) = u y) (ha : ∀ y ∈ outer Φ R, y ∉ W.pts → a' (π y) = a y + c y) (hJ : ∀ b i, (Φ b i).J₀ = J i)
+    {C ε : 𝒩 → ℝ} (hC : ∀ i, 1 ≤ C i) (hε : ∀ i, 6 * C i ^ 3 * ε i ≤ 1) {G₀ : ∀ i, ℝ → V i →L[ℝ] ℝ × (ι → ℝ)} {L₀ : ∀ i, ℝ → ℝ × (ι → ℝ) →L[ℝ] V i} (nG : ∀ i t, ‖G₀ i t‖ ≤ C i) (nL : ∀ i t, ‖L₀ i t‖ ≤ C i) (LG : ∀ i t v, L₀ i t (G₀ i t v) = v)
+    (nΛ : ∀ b i q, |q.1| < 6 → ‖(Φ b i).Λ (nkPt Φ R b i q) - G₀ i q.2‖ ≤ ε i) (nP : ∀ i q, |q.1| < 6 → ‖𝒜.aP (Ψ (u' (π (nkPt Φ R true i q)))) - G₀ i q.2 ∘L L₀ i q.2‖ ≤ ε i)
+    (nK : ∀ i q, |q.1| < 6 → ‖𝒜.aK (Ψ (u' (π (nkPt Φ R true i q)))) - G₀ i q.2 ∘L ((J i).J ∘L L₀ i q.2)‖ ≤ ε i) :
+    ∃ K : NeckBdl (B := mapBundle 𝒜 h) (mapBundle 𝒜 h') (mapTerm 𝒜 a' u') π Φ J R, K.Λ = LamN (mapBundle 𝒜 h') π Φ J R := by
+  refine G.exists_neckBdl_Lam (fun y hy hy' => ?_) (fun y hy hy' => ?_) (fun y hy hy' => ?_) hJ hC hε nG nL LG nΛ nP nK
+  · exact congrArg (fun q => 𝒜.aP (Ψ q)) (hu y hy hy')
+  · exact congrArg (fun q => 𝒜.aK (Ψ q)) (hu y hy hy')
+  · have ho : ∀ᶠ z in 𝓝 y, z ∈ outer Φ R ∧ z ∉ W.pts := Filter.Eventually.and (G.isOpen_outer.mem_nhds hy) (W.finite_pts.isClosed.isOpen_compl.mem_nhds hy')
+    exact mapTerm_proj 𝒜 G.cover h' hc (G.outer_sub hy) (fun hp => hy' ((G.pts y (G.outer_sub hy)).1 hp)) (ho.mono fun z hz => hu z hz.1 hz.2) (ho.mono fun z hz => ha z hz.1 hz.2)
+
+omit G in
 /-- **The bundle and the term of order zero at a glued map, with frames on the necks.** `(a', u')` is `(a + c, u)` outside the middle of the necks, `c` locally constant. On the neck `i` the frames of `(a, u)^* T(ℝ × Q)`, the projection to `T(ℝ × Q)` along `u'` and `J̃` are near a loop of frames `G_i(t)`. -/
 theorem exists_neckBdl_map [Nonempty X.S] [Finite 𝒩] {h : W.IsSmoothCylMap Jt.Jtilde a u} (h' : W'.IsSmoothCylMap Jt.Jtilde a' u') {Φ : Bool → ∀ i, (mapBundle 𝒜 h).Frame (V i) (mapTerm 𝒜 a u)} (G : NeckGlue W' π U Φ R)
     {c : X.S → ℝ} (hc : IsLocallyConstant c) (hu : ∀ y ∈ outer Φ R, y ∉ W.pts → u' (π y) = u y) (ha : ∀ y ∈ outer Φ R, y ∉ W.pts → a' (π y) = a y + c y) (hJ : ∀ b i, (Φ b i).J₀ = J i)
     {C ε : 𝒩 → ℝ} (hC : ∀ i, 1 ≤ C i) (hε : ∀ i, 6 * C i ^ 3 * ε i ≤ 1) {G₀ : ∀ i, ℝ → V i →L[ℝ] ℝ × (ι → ℝ)} {L₀ : ∀ i, ℝ → ℝ × (ι → ℝ) →L[ℝ] V i} (nG : ∀ i t, ‖G₀ i t‖ ≤ C i) (nL : ∀ i t, ‖L₀ i t‖ ≤ C i) (LG : ∀ i t v, L₀ i t (G₀ i t v) = v)
     (nΛ : ∀ b i q, |q.1| < 6 → ‖(Φ b i).Λ (nkPt Φ R b i q) - G₀ i q.2‖ ≤ ε i) (nP : ∀ i q, |q.1| < 6 → ‖𝒜.aP (Ψ (u' (π (nkPt Φ R true i q)))) - G₀ i q.2 ∘L L₀ i q.2‖ ≤ ε i)
     (nK : ∀ i q, |q.1| < 6 → ‖𝒜.aK (Ψ (u' (π (nkPt Φ R true i q)))) - G₀ i q.2 ∘L ((J i).J ∘L L₀ i q.2)‖ ≤ ε i) :
-    Nonempty (NeckBdl (B := mapBundle 𝒜 h) (mapBundle 𝒜 h') (mapTerm 𝒜 a' u') π Φ J R) := by
-  refine G.exists_neckBdl (fun y hy hy' => ?_) (fun y hy hy' => ?_) (fun y hy hy' => ?_) hJ hC hε nG nL LG nΛ nP nK
-  · exact congrArg (fun q => 𝒜.aP (Ψ q)) (hu y hy hy')
-  · exact congrArg (fun q => 𝒜.aK (Ψ q)) (hu y hy hy')
-  · have ho : ∀ᶠ z in 𝓝 y, z ∈ outer Φ R ∧ z ∉ W.pts := Filter.Eventually.and (G.isOpen_outer.mem_nhds hy) (W.finite_pts.isClosed.isOpen_compl.mem_nhds hy')
-    exact mapTerm_proj 𝒜 G.cover h' hc (G.outer_sub hy) (fun hp => hy' ((G.pts y (G.outer_sub hy)).1 hp)) (ho.mono fun z hz => hu z hz.1 hz.2) (ho.mono fun z hz => ha z hz.1 hz.2)
+    Nonempty (NeckBdl (B := mapBundle 𝒜 h) (mapBundle 𝒜 h') (mapTerm 𝒜 a' u') π Φ J R) :=
+  let ⟨K, _⟩ := exists_neckBdl_map_Lam 𝒜 h' G hc hu ha hJ hC hε nG nL LG nΛ nP nK
+  ⟨K⟩
 
 end Map
 

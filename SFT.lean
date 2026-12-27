@@ -1306,6 +1306,8 @@ import SFT.Orientation.NeckGlueExample
 import SFT.Orientation.NeckGlueFree
 import SFT.Orientation.NeckGlueLocal
 import SFT.Orientation.NeckGlueNear
+import SFT.Orientation.NeckGluedNear
+import SFT.Orientation.NeckGluedOp
 import SFT.Orientation.NeckLaw
 import SFT.Orientation.NeckLawForm
 import SFT.Orientation.NeckLawSec
@@ -1330,6 +1332,7 @@ import SFT.Orientation.NeckStabValue
 import SFT.Orientation.NeckSupport
 import SFT.Orientation.NeckSurf
 import SFT.Orientation.NeckSurfGlue
+import SFT.Orientation.NeckTail
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.NeckWindow
 import SFT.Orientation.OddPairs
