@@ -948,6 +948,10 @@ import SFT.Invariance.DegreeSign
 import SFT.Invariance.FaceCoordinates
 import SFT.Invariance.FaceEquation
 import SFT.Invariance.FaceEquationRead
+import SFT.Invariance.FacePath
+import SFT.Invariance.FacePathGerm
+import SFT.Invariance.FacePathTangent
+import SFT.Invariance.FacePathValues
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
@@ -1347,8 +1351,10 @@ import SFT.Orientation.FullRead
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
 import SFT.Orientation.GlueConditions
+import SFT.Orientation.GlueConditionsRead
 import SFT.Orientation.GlueExample
 import SFT.Orientation.GlueFamily
+import SFT.Orientation.GlueFormsRead
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.GlueLevels
@@ -1573,10 +1579,15 @@ import SFT.Orientation.VariationsAnchors
 import SFT.Orientation.VariationsExample
 import SFT.Orientation.VariationsFaceAssemble
 import SFT.Orientation.VariationsFaceCon
+import SFT.Orientation.VariationsFaceData
 import SFT.Orientation.VariationsFaceDelta
+import SFT.Orientation.VariationsFaceDir
 import SFT.Orientation.VariationsFaceGamma
+import SFT.Orientation.VariationsFaceReal
 import SFT.Orientation.VariationsFaceSigma
+import SFT.Orientation.VariationsFaceTan
 import SFT.Orientation.VariationsFaceTheta
+import SFT.Orientation.VariationsFaceVar
 import SFT.Orientation.VariationsFam
 import SFT.Orientation.VariationsFill
 import SFT.Orientation.VariationsFree
