@@ -118,7 +118,12 @@ theorem DropHyp.rep_pt_of_ne (H : DropHyp r U 𝔇 𝔓 Θ R C e₁ e₂ g₁ g�
     dropRep 𝔓 𝔇 r e₁ e₂ g₁ g₂ s (pt e) = pt e :=
   DropHyp.rep_not (fun h => h1 (H.glue.discs.disj _ he _ (H.glue.pairs.mem _ H.mem₁) _ (hc.mem _ he) h.1)) fun h => h2 (H.glue.discs.disj _ he _ (H.glue.pairs.mem _ H.mem₂) _ (hc.mem _ he) h.1)
 
-/-- **All cylinders of the list are removed**, with the statement on the ends. -/
+/-- **The representative in the domain of the first gluing**, for all cylinders of the list. -/
+def repAll (𝔓 : EndPairs E) (𝔇 : EndDiscs S E) (r : ℝ) (𝒵 : CylFamily S E ι) : List ι → S → S
+  | [], p => p
+  | i :: l, p => dropRep 𝔓 𝔇 r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.g₁ i) (𝒵.g₂ i) (𝒵.s i) (repAll (𝔓.drop (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.s i)) 𝔇 r 𝒵 l p)
+
+/-- **All cylinders of the list are removed**, with the statement on the ends. The new map is `Θ ∘ repAll`. -/
 theorem CylHyp.exists_dropAll_join [TopologicalSpace S] [TopologicalSpace T] [CompactSpace S] [T2Space T] [Finite E] {𝔇 : EndDiscs S E} {𝒵 : CylFamily S E ι} {up : E → Prop} {ℓ : E → ℤ} {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1)
     (P : (S → T) → S → Prop) (hcongr : ∀ Θ Θ' : S → T, ∀ p, Θ' =ᶠ[𝓝 p] Θ → P Θ p → P Θ' p) (hPc : ∀ Θ p, P Θ p → ContinuousAt Θ p)
     {J : T → T → Prop} (hJ : Equivalence J) {Pu Tr Nt : Set T} (hTr : ∀ t t', t ∈ Pu → t' ∈ Pu → t ≠ t' → t' ∈ connectedComponent t → t ∈ Tr → J t t') (K : List ι) :
@@ -131,13 +136,14 @@ theorem CylHyp.exists_dropAll_join [TopologicalSpace S] [TopologicalSpace T] [Co
       R' ⊆ R ∧ (∀ t ∈ R, t ∉ R' → t ∈ Tr) ∧
       (∀ p ∈ 𝔓.dom 𝔇 r U, p ∉ ⋃ i ∈ K, 𝒵.C i → p ∈ (𝔓.dropAll 𝒵 K).dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i) ∧ Θ' p = Θ p) ∧
       (∀ p ∈ (𝔓.dropAll 𝒵 K).dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i), P Θ' p) ∧
-      ∀ e ∈ (𝔓.dropAll 𝒵 K).A, (𝔓.dropAll 𝒵 K).c e = 0 → Θ' (pt e) ∈ Pu ∧ J (Θ' (pt e)) (Θ' (pt ((𝔓.dropAll 𝒵 K).σ e))) := by
+      (∀ e ∈ (𝔓.dropAll 𝒵 K).A, (𝔓.dropAll 𝒵 K).c e = 0 → Θ' (pt e) ∈ Pu ∧ J (Θ' (pt e)) (Θ' (pt ((𝔓.dropAll 𝒵 K).σ e)))) ∧
+      (∀ p, Θ' p = Θ (repAll 𝔓 𝔇 r 𝒵 K p)) ∧ ∀ p ∈ (𝔓.dropAll 𝒵 K).dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i), repAll 𝔓 𝔇 r 𝒵 K p ∈ 𝔓.dom 𝔇 r U := by
   induction K with
   | nil =>
     intro U 𝔓 Θ R H _ _ _ _ _ _ _ hj _ _ hP
     have e : U \ ⋃ i ∈ ([] : List ι), 𝒵.C i = U := by simp
     rw [e]
-    exact ⟨Θ, R, H, subset_rfl, fun t h h' => absurd h h', fun p hp _ => ⟨hp, rfl⟩, hP, fun e he hc => ⟨hj.punct e he hc, hj.joined e he hc⟩⟩
+    exact ⟨Θ, R, H, subset_rfl, fun t h h' => absurd h h', fun p hp _ => ⟨hp, rfl⟩, hP, fun e he hc => ⟨hj.punct e he hc, hj.joined e he hc⟩, fun _ => rfl, fun _ hp => hp⟩
   | cons i K ih =>
     intro U 𝔓 Θ R H hK hU hR hC hCc ht hc hj h₁ h₂ hP
     have D := hK.dropHyp H hr hr1
@@ -218,14 +224,14 @@ theorem CylHyp.exists_dropAll_join [TopologicalSpace S] [TopologicalSpace T] [Co
       · have e1 : {t ∈ R | 𝔓.c e₁ = 0 → 𝔓.c e₂ = 0 → t ∉ Θ '' (𝒵.C i ∩ 𝔓.dom 𝔇 r U)} = R := by
           ext t; exact and_iff_left fun h1 h2 => absurd ⟨h1, h2⟩ z
         rw [e1]; exact hR
-    obtain ⟨Θ', R', a1, a3, a4, a5, a6, a7⟩ := ih D.isEndGluing (hK.tail H hr hr1) (IsClopen.diff hU (hC i hi)) hR' (fun j hj => hC j (hKi j hj)) (fun j hj => hCc j (hKi j hj))
+    obtain ⟨Θ', R', a1, a3, a4, a5, a6, a7, a8, a9⟩ := ih D.isEndGluing (hK.tail H hr hr1) (IsClopen.diff hU (hC i hi)) hR' (fun j hj => hC j (hKi j hj)) (fun j hj => hCc j (hKi j hj))
       ⟨fun e he => ht.isOpen e he.1, fun e he => ht.isClosed e he.1, fun e he => ht.cont e he.1⟩ ⟨fun e he => hc.mem e he.1, fun e he => hc.zero e he.1⟩ hj'
       (fun j hj Θ e he => h₁ j (hKi j hj) Θ e he.1) (fun j hj Θ e he => h₂ j (hKi j hj) Θ e he.1)
       (D.local hU.2 (hC i hi).1 ht P hcongr (h₁ i hi) (h₂ i hi) hP)
     have eU : U \ ⋃ j ∈ i :: K, 𝒵.C j = (U \ 𝒵.C i) \ ⋃ j ∈ K, 𝒵.C j := by
       ext p; simp only [List.mem_cons, iUnion_iUnion_eq_or_left, Set.mem_sdiff, mem_union, not_or, and_assoc]
     rw [eU]
-    refine ⟨Θ', R', a1, fun t h => (a3 h).1, fun t h h' => ?_, fun p hp hpC => ?_, a6, a7⟩
+    refine ⟨Θ', R', a1, fun t h => (a3 h).1, fun t h h' => ?_, fun p hp hpC => ?_, a6, a7, a8, fun p hp => D.rep_mem (a9 p hp)⟩
     · by_cases h3 : 𝔓.c e₁ = 0 → 𝔓.c e₂ = 0 → t ∉ Θ '' (𝒵.C i ∩ 𝔓.dom 𝔇 r U)
       · exact a4 t ⟨h, h3⟩ h'
       · push Not at h3

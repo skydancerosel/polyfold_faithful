@@ -1,4 +1,4 @@
-import SFT.Perturbation.DecompositionNear
+import SFT.Perturbation.DecompositionRead
 
 /-!
 # The glued surfaces are glued from the surfaces of the pieces
@@ -7,7 +7,9 @@ Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*
 
 * `PieceDiscs`: the changes of the coordinates at the nodal points and free punctures of `B`: the identity at the nodes inside the pieces and at the punctures of the trivial cylinders.
 * `IsRawCharts`: charts `φ_e` of the members `β_b` at their free punctures with `φ_e = g/ρ`, `g` the given coordinate. `exists_rawCharts`: they exist.
-* **`PieceInput.eventually_surfaceGluing`**: near `(τ₀, centre)` the surface of the member `p` of the chart is glued from the surfaces of the members `q_b` of the families of the pieces at their free punctures.
+* `SurfaceGluing.Carries`: the gluing carries the coordinates at the free punctures of the members which are not paired to coordinates `ζ exp E(…, ζ)` in the discs of the chart.
+* `PieceCyls`: the trivial cylinders between the pieces with their parametrizations, as functions of `(τ, p)`; `PieceInput.exists_pieceCyls`: they exist. `SurfaceGluing.IsThrough`: the ends which are paired do not depend on `(τ, p)`, and in the discs `Θ` is given by the representatives `repAll`.
+* **`PieceInput.eventually_surfaceGluing`**, `PieceInput.eventually_surfaceGluing_ends`: near `(τ₀, centre)` the surface of the member `p` of the chart is glued from the surfaces of the members `q_b` of the families of the pieces at their free punctures.
 -/
 
 set_option autoImplicit false
@@ -90,28 +92,104 @@ structure SurfaceGluing (ρ m : ℝ) (z : Λ × X.Sp 0) (hp : z.2 ∈ X.O) (q : 
   free : ∀ w ∈ rawFree q, w ∉ 𝔓.A → Θ w ∈ (X.glued z.2 hp).data.punct ∧ ∃ x ∈ X.B.neg ∪ X.B.pos, CylJoined (X.glued z.2 hp).data (Θ w) (X.pr z.2 x)
   exists_free : ∀ x ∈ X.B.neg ∪ X.B.pos, (∃ w ∈ rawFree q, w ∉ 𝔓.A ∧ CylJoined (X.glued z.2 hp).data (Θ w) (X.pr z.2 x)) ∨ ∃ x' ∈ X.B.neg ∪ X.B.pos, x' ≠ x ∧ CylJoined (X.glued z.2 hp).data (X.pr z.2 x) (X.pr z.2 x')
 
-/-- **The gluing exists near `(τ₀, centre)`**, for all small `ρ`. -/
-theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') : ∃ ρ₀ > 0, ρ₀ ≤ 1 ∧ ∀ ρ, 0 < ρ → ρ ≤ ρ₀ → ∀ m, 0 < m → m ≤ 1 → ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
-    ∀ (hp : z.2 ∈ X.O) (q : ∀ b, (𝔛.fam b).Sp 0), 𝔛.IsPar S z q → ∀ φ, IsRawCharts Γf S ρ z q φ → Nonempty (SurfaceGluing Γf S ρ m z hp q φ) := by
+/-- **The coordinate at the free puncture `f` of the chart** at the parameter `z = (τ, p)`, as a function of the coordinate of the disc: `ζ exp E((τ, (a, v)), ζ)`. -/
+def endExpr (Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ) (z : Λ × X.Sp 0) (f : FreePunct X.B) (ζ : ℂ) : ℂ := ζ * Complex.exp (Ec f (splitPar X.𝓕 f.1.1 z, ζ))
+
+/-- **`Θ` carries the coordinates at the ends which are not paired**: if such an end `w` is mapped to the free puncture `[f]`, then the coordinate `endExpr` at `[f]`, composed with `Θ`, is a multiple of the coordinate `φ_w`. -/
+def SurfaceGluing.Carries {ρ m : ℝ} {z : Λ × X.Sp 0} {hp : z.2 ∈ X.O} {q : ∀ b, (𝔛.fam b).Sp 0} {φ : ∀ e : Σ b, ((𝔛.fam b).surf (q b)).S, OpenPartialHomeomorph ((𝔛.fam e.1).surf (q e.1)).S ℂ} (SG : SurfaceGluing Γf S ρ m z hp q φ)
+    (Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ) : Prop :=
+  ∀ f : FreePunct X.B, IsCoord (endExpr Ec z f) ∧ ∀ w ∈ rawFree q, w ∉ SG.𝔓.A → SG.Θ w = X.pr z.2 f.1 → ∀ e : (∀ ζ : (surf X z.2).S, DiscAt (surf X z.2) ζ), Reads X z.2 f.2 e (endExpr Ec z f) →
+    ∃ h : CoordAt (surf X z.2) (X.pr z.2 f.1), e (X.pr z.2 f.1) = DiscAt.mk h ∧ ∃ κ : ℂ, ∀ᶠ ζ in 𝓝 w, h.1 (SG.Θ ζ) = κ * (endDiscs φ).h w ζ
+
+variable (𝔛 Γf) in
+/-- **The trivial cylinders between the pieces**: the components `C_i` which contain no points of the pieces, with their ends, and parametrizations `g₁`, `g₂` from both ends which are holomorphic for the structures `j(z)`, `z = (τ, p)`. Only `g₁`, `g₂` depend on `z`. -/
+structure PieceCyls where
+  ι : Type
+  l : List ι
+  up : RawEnd X.B → Prop
+  ℓ : RawEnd X.B → ℤ
+  C : ι → Set (NodedSurface.sigma X.Y).S
+  e₁ : ι → RawEnd X.B
+  e₂ : ι → RawEnd X.B
+  s : ι → ℂ
+  g₁ : Λ × X.Sp 0 → ι → ℂ → (NodedSurface.sigma X.Y).S
+  g₂ : Λ × X.Sp 0 → ι → ℂ → (NodedSurface.sigma X.Y).S
+  ρ₀ : ℝ
+  ρ₀_pos : 0 < ρ₀
+  cover : (⋃ i ∈ l, C i) = {y | ∀ b, y ∉ range (𝔛.e b)}
+  clopen : ∀ i ∈ l, IsClopen (C i)
+  preconn : ∀ i ∈ l, IsPreconnected (C i)
+  cont₁ : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ i ∈ l, ∀ t, ContinuousAt (fun q : (Λ × X.Sp 0) × ℂ => g₁ q.1 i q.2) (z, t)
+  cont₂ : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ i ∈ l, ∀ t, ContinuousAt (fun q : (Λ × X.Sp 0) × ℂ => g₂ q.1 i q.2) (z, t)
+  hol₁ : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ i ∈ l, ∀ t, HolCurve (sigmaACS fun c => (X.𝓕.S.G c).𝔡.j (rawPar S z c).2) (g₁ z i) t
+  hol₂ : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ i ∈ l, ∀ t, HolCurve (sigmaACS fun c => (X.𝓕.S.G c).𝔡.j (rawPar S z c).2) (g₂ z i) t
+  hyp : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ (c : ∀ i, (X.Y i).nodes → ℂ) (ρ : ℝ), 0 < ρ → ρ ≤ ρ₀ →
+    CylHypFree univ ((rawDiscs S Γf z).scale ρ) (((rawPairs X.B c).scaleBy ρ).without (innerEnds 𝔛.hC 𝔛.hR 𝔛.hI)) (range Sum.inr) ⟨C, e₁, e₂, g₁ z, g₂ z, fun i => s i / ρ⟩ up ℓ l
+
+/-- The cylinders for the discs of radius `ρ`. -/
+def PieceCyls.cyl (𝒞 : PieceCyls 𝔛 Γf S) (z : Λ × X.Sp 0) (ρ : ℝ) : CylFamily (NodedSurface.sigma X.Y).S (RawEnd X.B) 𝒞.ι := ⟨𝒞.C, 𝒞.e₁, 𝒞.e₂, 𝒞.g₁ z, 𝒞.g₂ z, fun i => 𝒞.s i / ρ⟩
+
+/-- **The ends of the pieces which are paired**; the constants do not enter. -/
+def PieceCyls.paired (𝒞 : PieceCyls 𝔛 Γf S) : Set (RawEnd X.B) := ((rawPairs X.B fun _ _ => 0).without (innerEnds 𝔛.hC 𝔛.hR 𝔛.hI)).paired (𝒞.cyl S (τ₀, X.center) 1) (range Sum.inr) 𝒞.l
+
+/-- **The gluing in the discs at the ends of the pieces**: the pairs are those of `𝒞.paired`, and `Θ(q)` is the image under `Θr` of the representative `repAll(q)`, a point of the domain of `Θr`. -/
+def SurfaceGluing.IsThrough {ρ m : ℝ} {z : Λ × X.Sp 0} {hp : z.2 ∈ X.O} {q : ∀ b, (𝔛.fam b).Sp 0} {φ : ∀ e : Σ b, ((𝔛.fam b).surf (q b)).S, OpenPartialHomeomorph ((𝔛.fam e.1).surf (q e.1)).S ℂ} (SG : SurfaceGluing Γf S ρ m z hp q φ) (𝒞 : PieceCyls 𝔛 Γf S) : Prop :=
+  (∀ b, ∀ y ∈ (𝔛.C b).neg ∪ (𝔛.C b).pos, ∀ x : RawEnd X.B, 𝔛.e b y = x.pt → ((⟨b, (𝔛.fam b).pr (q b) y⟩ : Σ b, ((𝔛.fam b).surf (q b)).S) ∈ SG.𝔓.A ↔ x ∈ 𝒞.paired)) ∧
+  ∀ b, ∀ y ∈ (𝔛.C b).neg ∪ (𝔛.C b).pos, ∀ x : RawEnd X.B, 𝔛.e b y = x.pt → ∀ q', 𝔛.e b q' ∈ ((rawDiscs S Γf z).scale ρ).D x → (⟨b, (𝔛.fam b).pr (q b) q'⟩ : Σ b, ((𝔛.fam b).surf (q b)).S) ∈ SG.𝔓.dom (endDiscs φ) (1 / 2) univ →
+    ∃ p' ∈ (rawPairs X.B (rawConst S z)).dom (rawDiscs S Γf z) (1 / 2 * ρ) univ, repAll ((((rawPairs X.B (rawConst S z)).scaleBy ρ).without (innerEnds 𝔛.hC 𝔛.hR 𝔛.hI)).plus (range Sum.inr)) ((rawDiscs S Γf z).scale ρ).plus (1 / 2) (𝒞.cyl S z ρ).plus 𝒞.l (Sum.inl (𝔛.e b q')) = Sum.inl p' ∧
+      SG.Θ ⟨b, (𝔛.fam b).pr (q b) q'⟩ = SG.Θr p'
+
+/-- The parameters of the changes of the coordinates lie in their domains. -/
+theorem eventually_rawPar_mem [CompactSpace Q] : ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), ∀ c, rawPar S z c ∈ OΛ c :=
+  eventually_all.2 fun c => (tendsto_splitPar (𝓕 := X.𝓕) (Λ := Λ) X.v₀ c).eventually ((S c).mem.mono fun _ h => h.1)
+
+/-- **The trivial cylinders exist**, for linear coordinates and constant structures on them. -/
+theorem PieceInput.exists_pieceCyls [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') : Nonempty (PieceCyls 𝔛 Γf S) := by
+  obtain ⟨ι, l, up, ℓ, 𝒵, hcov, hCl, hCc, hg₁, hg₂, hK⟩ := LinearCyls.exists_cylData 𝔛.hC 𝔛.hR 𝔛.hI 𝔛.lin X.hB 𝔛.cover 𝔛.not_cyl
+  have hcurve : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ (γ : ℂ → (NodedSurface.sigma X.Y).S) (t : ℂ), X.B.IsTrivialCyl (γ t) ∧ HolCurve (NodedSurface.sigma X.Y).j γ t → HolCurve (sigmaACS fun c => (X.𝓕.S.G c).𝔡.j (rawPar S z c).2) γ t := by
+    filter_upwards [(tendsto_rawDef (S := S)).eventually 𝔛.jcyl] with z a4
+    rintro γ t ⟨h1, T, h2, h3⟩
+    exact ⟨T, h2, fun v => (h3 v).trans (congrArg (fun A : E2 →L[ℝ] E2 => A (T v)) (a4 _ h1)).symm⟩
+  exact ⟨{
+    ι := ι, l := l, up := up, ℓ := ℓ, C := 𝒵.C, e₁ := 𝒵.e₁, e₂ := 𝒵.e₂, s := 𝒵.s, g₁ := fun _ => 𝒵.g₁, g₂ := fun _ => 𝒵.g₂, ρ₀ := 1, ρ₀_pos := one_pos, cover := hcov, clopen := hCl, preconn := hCc
+    cont₁ := Eventually.of_forall fun _ i hi t => ContinuousAt.comp (g := 𝒵.g₁ i) (f := Prod.snd) (hg₁ i hi t).2.continuousAt continuousAt_snd
+    cont₂ := Eventually.of_forall fun _ i hi t => ContinuousAt.comp (g := 𝒵.g₂ i) (f := Prod.snd) (hg₂ i hi t).2.continuousAt continuousAt_snd
+    hol₁ := hcurve.mono fun z h i hi t => h _ t (hg₁ i hi t)
+    hol₂ := hcurve.mono fun z h i hi t => h _ t (hg₂ i hi t)
+    hyp := (eventually_rawPar_mem S).mono fun z hO c ρ hρ hρ1 => hK (rawMap Γf D (rawPar S z)) (fun x hx ζ => h𝔇.cyl x hx _ hO ζ) c ρ hρ hρ1 }⟩
+
+/-- Every coordinate is given by a family of classes. -/
+theorem exists_reads_of {p : X.Sp 0} {y : (NodedSurface.sigma X.Y).S} (hy : y ∈ X.B.neg ∪ X.B.pos) {k : ℂ → ℂ} (hk : IsCoord k) : ∃ e : (∀ ζ : (surf X p).S, DiscAt (surf X p) ζ), Reads X p hy e k := by
   classical
+  obtain ⟨d, hd⟩ := exists_disc (p := p) hy hk
+  exact ⟨Function.update (fun _ => DiscAt.mk (Classical.arbitrary _)) _ d, hd _ (Function.update_self _ _ _)⟩
+
+/-- **The gluing exists near `(τ₀, centre)`**, for all small `ρ`, carries the coordinates at the ends, and is given by representatives in the discs. -/
+theorem PieceInput.eventually_surfaceGluing_ends [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') (𝒞 : PieceCyls 𝔛 Γf S) : ∃ Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ, (∀ f, IsHolFam (Ec f) (τ₀, 0)) ∧
+    ∃ ρ₀ > 0, ρ₀ ≤ 1 ∧ ∀ ρ, 0 < ρ → ρ ≤ ρ₀ → ∀ m, 0 < m → m ≤ 1 → ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
+      ∀ (hp : z.2 ∈ X.O) (q : ∀ b, (𝔛.fam b).Sp 0), 𝔛.IsPar S z q → ∀ φ, IsRawCharts Γf S ρ z q φ → ∃ SG : SurfaceGluing Γf S ρ m z hp q φ, SG.Carries S Ec ∧ SG.IsThrough S 𝒞 := by
+  classical
+  have hfF : Finite (FreePunct X.B) := (X.hB.finite_neg.union X.hB.finite_pos).to_subtype
+  choose Ec hE1 hE2 using fun f : FreePunct X.B => exists_endCoord (Γf := Γf) S h𝔇.isOpen f
+  refine ⟨Ec, hE1, ?_⟩
   obtain ⟨r₀, hr₀, hhol⟩ := exists_holFun_raw (𝓕 := X.𝓕) S Γf Γf' h𝔇.isOpen h𝔇.inv X.v₀
   obtain ⟨rS, hrS, hrS'⟩ : ∃ r > 0, ∀ c, r ≤ (S c).r := by
     have : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ c, r ≤ (S c).r := eventually_all.2 fun c => nhdsWithin_le_nhds ((eventually_lt_nhds (S c).r_pos).mono fun _ a => a.le)
     obtain ⟨r, a, b⟩ := (this.and self_mem_nhdsWithin).exists
     exact ⟨r, b, a⟩
-  refine ⟨min 1 (min r₀ rS), lt_min one_pos (lt_min hr₀ hrS), min_le_left _ _, fun ρ hρ hρm m hm hm1 => ?_⟩
+  refine ⟨min 1 (min r₀ (min rS 𝒞.ρ₀)), lt_min one_pos (lt_min hr₀ (lt_min hrS 𝒞.ρ₀_pos)), min_le_left _ _, fun ρ hρ hρm m hm hm1 => ?_⟩
   have hρ1 : ρ ≤ 1 := hρm.trans (min_le_left _ _)
   have hρr : ρ ≤ r₀ := hρm.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hρS : ρ ≤ rS := hρm.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have hρS : ρ ≤ rS := hρm.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have hρ𝒞 : ρ ≤ 𝒞.ρ₀ := hρm.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   have hh : (0 : ℝ) < 1 / 2 := by norm_num
   have hrρ : 0 < 1 / 2 * ρ := mul_pos hh hρ
   have hrρ' : 1 / 2 * ρ ≤ ρ := by linarith
-  obtain ⟨ι, l, up, ℓ, 𝒵, hcov, hCl, hCc, hg₁, hg₂, hK⟩ := LinearCyls.exists_cylData 𝔛.hC 𝔛.hR 𝔛.hI 𝔛.lin X.hB 𝔛.cover 𝔛.not_cyl
   obtain ⟨Z, hZ, hZN, hZr, htriv⟩ := 𝔛.eventually_trivial (S := S)
   have hB := X.hB
-  filter_upwards [exists_rawGluing (𝓕 := X.𝓕) S Γf Γf' X.v₀ h𝔇.inv hrρ (fun c => hrρ'.trans (hρS.trans (hrS' c))), hhol, 𝔛.eventually_intertwines (S := S), (tendsto_rawDef (S := S)).eventually 𝔛.jcyl, htriv,
+  filter_upwards [eventually_all.2 hE2, exists_rawGluing (𝓕 := X.𝓕) S Γf Γf' X.v₀ h𝔇.inv hrρ (fun c => hrρ'.trans (hρS.trans (hrS' c))), hhol, 𝔛.eventually_intertwines (S := S), (𝒞.hol₁.and 𝒞.hol₂).and 𝒞.hyp, htriv,
     eventually_rawConst_iff (𝓕 := X.𝓕) S X.v₀, eventually_rawConst_lt (𝓕 := X.𝓕) S X.v₀ (mul_pos hm (pow_pos hρ 2)), eventually_rawTo_mark (𝓕 := X.𝓕) S X.v₀, eventually_rawTo_node (𝓕 := X.𝓕) S X.v₀,
-    eventually_mem_rawDom (𝓕 := X.𝓕) S Γf X.v₀ hZ.isCompact (fun y hy h => hZN y hy (Or.inr h)) hrρ] with z ⟨hO, Θr, G, hraw, hΘr⟩ a2 a3 a4 a5 a6 a7 a8 a9 a10 hp q hq φ hφ
+    eventually_mem_rawDom (𝓕 := X.𝓕) S Γf X.v₀ hZ.isCompact (fun y hy h => hZN y hy (Or.inr h)) hrρ] with z hEz ⟨hO, Θr, G, hraw, hΘr⟩ a2 a3 ⟨⟨hg₁, hg₂⟩, hK⟩ a5 a6 a7 a8 a9 a10 hp q hq φ hφ
   let g : RawEnd X.B → ℂ → ℂ := rawMap Γf D (rawPar S z)
   let jM : ∀ c, AlmostComplexStructure E2 (X.Y c).S := fun c => (X.𝓕.S.G c).𝔡.j (rawPar S z c).2
   have hgm : ∀ x, IsDiscMap (g x) := isDiscMap_raw Γf Γf' hO h𝔇.inv
@@ -155,13 +233,10 @@ theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 :
     rw [← h6, discsAt_h RawEnd.pt_mem h5.le] at h4 ⊢
     obtain rfl : ((𝔛.𝓕' b).𝔅.free y hy).symm ζ = q' := (𝔛.hR b).emb.injective ((hraw1 b y hy x hx ζ h5).trans h6)
     exact (endDiscs_h φ ⟨b, (𝔛.fam b).pr (q b) y⟩ _).trans (h2 ζ h4)
-  have hK' := hK g (fun x hx ζ => h𝔇.cyl x hx _ hO ζ) (rawConst S z) ρ hρ hρ1
+  have hK' := hK (rawConst S z) ρ hρ hρ𝒞
   have hdomE : ∀ {y}, y ∈ (rawPairs X.B (rawConst S z)).dom (discsAt X.𝓕.𝔅 RawEnd.pt g) (1 / 2 * ρ) univ → Intertwines (sigmaACS jM) (X.glued z.2 hp).dom.j Θr y := fun {y} hy => by
     obtain ⟨c, y⟩ := y
     exact intertwines_of_piece (k' := jM) (hΘr c y hy)
-  have hcurve : ∀ (γ : ℂ → (NodedSurface.sigma X.Y).S) (t : ℂ), X.B.IsTrivialCyl (γ t) ∧ HolCurve (NodedSurface.sigma X.Y).j γ t → HolCurve (sigmaACS jM) γ t := by
-    rintro γ t ⟨h1, T, h2, h3⟩
-    exact ⟨T, h2, fun v => (h3 v).trans (congrArg (fun A : E2 →L[ℝ] E2 => A (T v)) (a4 _ h1)).symm⟩
   have hpu : ∀ {x}, x ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar z.2.1) → x ∈ X.B.punct → X.pr z.2 x ∈ (X.glued z.2 hp).data.punct := fun {x} h1 h2 => (pr_mem_punct hp h1).2 h2
   have hj₁ : ∀ i (x : nodalPts (X.Y i)), (.inl ⟨i, x⟩ : RawEnd X.B) ∉ innerEnds 𝔛.hC 𝔛.hR 𝔛.hI → rawConst S z i (nodeOf x) = 0 → Θr ⟨i, x.1⟩ ∈ (X.glued z.2 hp).data.punct ∧ CylJoined (X.glued z.2 hp).data (Θr ⟨i, x.1⟩) (Θr ⟨i, (partner x).1⟩) := fun i x hx h0 => by
     have h1 : (gluePar z.2.1).at' (⟨i, x.1⟩ : (NodedSurface.sigma X.Y).S) = 0 := (MultiPar.at_mk _ x).trans ((a6 i x).1 h0)
@@ -177,7 +252,10 @@ theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 :
     obtain ⟨b, y', rfl⟩ := mem_iUnion.1 (hZr y hy)
     exact ⟨b, y', a10 _ hy, rfl⟩
   have hjF : ∀ f : FreePunct X.B, Θr f.1 ∈ (X.glued z.2 hp).data.punct := fun f => by rw [hfr _ f.2]; exact hpu (hfrd _ f.2) f.mem_punct
-  obtain ⟨𝔓, Θ, R, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10⟩ := exists_partGluing 𝔛.hC 𝔛.hR 𝔛.hI (fun b => gluePar (q b).1) (fun b => (𝔛.𝓕' b).agrees_parO (q b)) (𝔅 := X.𝓕.𝔅) (g := g) (c := rawConst S z) 𝔛.inj hB 𝔛.hD
+  -- the coordinates at the free punctures
+  choose e₀ he₀ using fun f : FreePunct X.B => exists_reads_of (p := z.2) f.2 (hEz f).1
+  choose h₀ hh₀ hh₁ using fun f : FreePunct X.B => (hEz f).2 hp Θr hRaw (e₀ f) (he₀ f)
+  obtain ⟨𝔓, Θ, R, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13⟩ := exists_partGluing 𝔛.hC 𝔛.hR 𝔛.hI (fun b => gluePar (q b).1) (fun b => (𝔛.𝓕' b).agrees_parO (q b)) (𝔅 := X.𝓕.𝔅) (g := g) (c := rawConst S z) 𝔛.inj hB 𝔛.hD
     (by
       rintro x hx ζ -
       obtain ⟨b, x', rfl⟩ := id hx
@@ -186,11 +264,13 @@ theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 :
       rw [h3] at hx ⊢
       exact h𝔇.inner i x hx _ (hO i) ζ)
     hgm (fun b c' x' i x h => PieceInput.rawConst_eq hq b c' x' i x h) hh (by norm_num) hρ hρ1 G (jM := jM) (fun p hp' => hdomE hp') (fun b y => a3 q hq b y)
-    (fun x _ p hp' h => a2 x p hp' (h.trans_le (hrρ'.trans hρr))) hK' hcov hCl hCc (fun i hi t => hcurve _ t (hg₁ i hi t)) (fun i hi t => hcurve _ t (hg₂ i hi t))
+    (fun x _ p hp' h => a2 x p hp' (h.trans_le (hrρ'.trans hρr))) (𝒵 := 𝒞.cyl S z ρ) hK' 𝒞.cover 𝒞.clopen 𝒞.preconn hg₁ hg₂
     (J := CylJoined (X.glued z.2 hp).data) (cylJoined_equivalence _) (Pu := (X.glued z.2 hp).data.punct) (Tr := {t | (X.glued z.2 hp).data.IsTrivialCyl t}) (Nt := Θr '' Z)
     (fun t t' h1 h2 h3 h4 h5 => cylJoined_of_trivial hB' h1 h2 h3 h4 h5) hj₁ (fun t ht => a5 hp Θr hRaw t fun y hy h => Set.disjoint_left.1 ht h ⟨y, hy, rfl⟩)
-    hjN hjF hDW hhW
-  exact ⟨{
+    hjN hjF hDW hhW (Ω := fun f t => (h₀ f).1 t / ρ) (fun f => by
+      filter_upwards [hh₁ f] with p hp'
+      rw [hp', ← chart_free f.2]; rfl)
+  refine ⟨{
     Θr := Θr
     raw := hRaw
     rawGluing := G
@@ -212,6 +292,19 @@ theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 :
       rcases c10 ⟨x, hx⟩ with ⟨w, h1, h2, h3⟩ | ⟨f, h1, h2⟩
       · exact Or.inl ⟨w, h1, h2, hfr _ hx ▸ h3⟩
       · refine Or.inr ⟨f.1, f.2, fun h => h1 (Subtype.ext h), ?_⟩
-        rw [← hfr _ hx, ← hfr _ f.2]; exact h2 }⟩
+        rw [← hfr _ hx, ← hfr _ f.2]; exact h2 }, fun f => ⟨(hEz f).1, fun w hw hA hf e he => ?_⟩, fun b y hy x hx => (c12 b y hy x hx).trans ?_, c13⟩
+  · obtain ⟨κ, hκ⟩ := c11 w hw hA f (hf.trans (hfr _ f.2).symm)
+    refine ⟨h₀ f, (he.unique (he₀ f) ⟨1, one_ne_zero, Eventually.of_forall fun ζ => (one_mul _).symm⟩).trans (hh₀ f), ρ * κ, hκ.mono fun ζ hζ => ?_⟩
+    have hρC : (ρ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hρ.ne'
+    rw [mul_assoc, ← hζ, mul_div_cancel₀ _ hρC]
+  · exact iff_of_eq (congrArg (x ∈ ·) (EndPairs.paired_congr (𝒵 := 𝒞.cyl S z ρ) (𝒵' := 𝒞.cyl S (τ₀, X.center) 1) (𝔓 := ((rawPairs X.B (rawConst S z)).scaleBy ρ).without (innerEnds 𝔛.hC 𝔛.hR 𝔛.hI)) (𝔓' := (rawPairs X.B fun _ _ => 0).without (innerEnds 𝔛.hC 𝔛.hR 𝔛.hI)) rfl rfl rfl rfl _ _))
+
+/-- **The gluing exists near `(τ₀, centre)`**, for all small `ρ`. -/
+theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') : ∃ ρ₀ > 0, ρ₀ ≤ 1 ∧ ∀ ρ, 0 < ρ → ρ ≤ ρ₀ → ∀ m, 0 < m → m ≤ 1 → ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
+    ∀ (hp : z.2 ∈ X.O) (q : ∀ b, (𝔛.fam b).Sp 0), 𝔛.IsPar S z q → ∀ φ, IsRawCharts Γf S ρ z q φ → Nonempty (SurfaceGluing Γf S ρ m z hp q φ) := by
+  obtain ⟨_, _, ρ₀, h1, h2, h3⟩ := PieceInput.eventually_surfaceGluing_ends S h𝔇 (PieceInput.exists_pieceCyls S h𝔇).some
+  refine ⟨ρ₀, h1, h2, fun ρ a1 a2 m a3 a4 => (h3 ρ a1 a2 m a3 a4).mono fun z h hp q hq φ hφ => ?_⟩
+  obtain ⟨SG, -⟩ := h hp q hq φ hφ
+  exact ⟨SG⟩
 
 end SFT.Perturbation

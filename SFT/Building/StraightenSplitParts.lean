@@ -1,3 +1,4 @@
+import SFT.Building.StraightenSplitKept
 import SFT.Building.StraightenSplitQuot
 
 /-!
@@ -117,7 +118,9 @@ theorem HolFun.div_real {M : Type} [TopologicalSpace M] [ChartedSpace E2 M] [IsM
   h.comp (g := fun z => a * (z / ρ)) (by fun_prop)
 
 /-- **The pieces of a glued building.** `Θ` is the gluing of the surface of `B` at all nodal pairs, for the coordinates `g_x(z_x)` in the discs of `B`, onto the surface `X₁`. The components of `B` which do not belong to a piece are the cylinders `𝒵_i`. For smaller discs `{|g_x| < ρ}`, `X₁` is glued from the
-surfaces `β_b` of the pieces at their free punctures: `Θ'` is holomorphic, is `Θ` on the pieces as long as this is defined, and is onto up to components which are trivial cylinders. The ends which are not glued are punctures of `X₁`, and are joined by chains (`J`). -/
+surfaces `β_b` of the pieces at their free punctures: `Θ'` is holomorphic, is `Θ` on the pieces as long as this is defined, and is onto up to components which are trivial cylinders. The ends which are not glued are punctures of `X₁`, and are joined by chains (`J`).
+Let `Ω_f` be the coordinates `g_f(z_f)/ρ` of the free punctures `f`, as functions near `Θ(f)`. If an end `w` which is not glued is mapped to `Θ(f)`, then `Ω_f ∘ Θ'` is a multiple of the coordinate at `w`.
+The ends which are paired do not depend on the constants (`EndPairs.paired`), and in the discs `Θ'` is given by the representatives `repAll`, which lie in the domain of `Θ`. -/
 theorem exists_partGluing [Nonempty (PartSurf 𝔅' a hj)] {ι : Type} (hB : B.IsBuilding k δ₀) (hD : ∀ b, DiscRestr (𝔅' b) 𝔅 (e b)) {g : RawEnd B → ℂ → ℂ} {c : ∀ c, (Y c).nodes → ℂ} (hg : ∀ x ∈ innerEnds hC hR hI, ∀ z, ‖z‖ < 1 → g x z = z) (hgm : ∀ x, IsDiscMap (g x))
     (hca : ∀ b c' (x' : nodalPts (Y' b c')) i (x : nodalPts (Y i)), e b ⟨c', x'.1⟩ = ⟨i, x.1⟩ → c i (nodeOf x) = (a b c').at' x') {r ρ : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     {X₁ : NodedSurface} {Θ : (NodedSurface.sigma Y).S → X₁.S} (G : IsEndGluing (r * ρ) univ (discsAt 𝔅 RawEnd.pt g) (rawPairs B c) Θ univ) {jM : ∀ c, AlmostComplexStructure E2 (Y c).S}
@@ -130,14 +133,20 @@ theorem exists_partGluing [Nonempty (PartSurf 𝔅' a hj)] {ι : Type} (hB : B.I
     (hjN : ∀ t ∈ Nt, ∃ b y, e b y ∈ (rawPairs B c).dom (discsAt 𝔅 RawEnd.pt g) (r * ρ) univ ∧ Θ (e b y) = t) (hjF : ∀ f : FreePunct B, Θ f.1 ∈ Pu)
     {𝔇W : EndDiscs (PartSurf 𝔅' a hj) (PartSurf 𝔅' a hj)} (hDW : ∀ b y (_ : y ∈ (C b).neg ∪ (C b).pos) (x : RawEnd B), e b y = x.pt → 𝔇W.D ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) y⟩ = {w | ∃ q, w = ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) q⟩ ∧ e b q ∈ (discsAt 𝔅 RawEnd.pt g).D x ∧ ‖(discsAt 𝔅 RawEnd.pt g).h x (e b q)‖ < ρ})
     (hhW : ∀ b y (_ : y ∈ (C b).neg ∪ (C b).pos) (x : RawEnd B), e b y = x.pt → ∀ q, e b q ∈ (discsAt 𝔅 RawEnd.pt g).D x → ‖(discsAt 𝔅 RawEnd.pt g).h x (e b q)‖ < ρ →
-      𝔇W.h ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) y⟩ ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) q⟩ = (discsAt 𝔅 RawEnd.pt g).h x (e b q) / ρ) :
+      𝔇W.h ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) y⟩ ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) q⟩ = (discsAt 𝔅 RawEnd.pt g).h x (e b q) / ρ)
+    {Ω : FreePunct B → X₁.S → ℂ} (hΩ : ∀ f : FreePunct B, ∀ᶠ p in 𝓝 f.1, Ω f (Θ p) = ((discsAt 𝔅 RawEnd.pt g).scale ρ).h (.inr f) p) :
     ∃ (𝔓W : EndPairs (PartSurf 𝔅' a hj)) (Θ' : PartSurf 𝔅' a hj → X₁.S) (R' : Set X₁.S), 𝔓W.A ⊆ freePts C 𝔅' a hj ∧ 𝔇W.IsDiscs univ (freePts C 𝔅' a hj) ∧ IsEndGluing r univ 𝔇W 𝔓W Θ' R' ∧ (∀ t ∉ R', t ∈ Tr) ∧
       (∀ m : ℝ, 0 ≤ m → m ≤ 1 → (∀ i x, ‖c i x‖ ≤ m * ρ ^ 2) → ∀ w, ‖𝔓W.c w‖ ≤ m) ∧
       (∀ b y, e b y ∈ (rawPairs B c).dom (discsAt 𝔅 RawEnd.pt g) (r * ρ) univ → (⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) y⟩ : PartSurf 𝔅' a hj) ∈ 𝔓W.dom 𝔇W r univ ∧ Θ' ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) y⟩ = Θ (e b y)) ∧
       (∀ b ζ, (⟨b, ζ⟩ : PartSurf 𝔅' a hj) ∈ 𝔓W.dom 𝔇W r univ → Intertwines (MultiDisks.glued (𝔅' b).𝒟 (a b) (hj b)).j X₁.j (fun ζ => Θ' ⟨b, ζ⟩) ζ) ∧
       (∀ w ∈ 𝔓W.A, 𝔓W.c w = 0 → Θ' w ∈ Pu ∧ J (Θ' w) (Θ' (𝔓W.σ w))) ∧
       (∀ w ∈ freePts C 𝔅' a hj, w ∉ 𝔓W.A → Θ' w ∈ Pu ∧ ∃ f : FreePunct B, J (Θ' w) (Θ f.1)) ∧
-      ∀ f : FreePunct B, (∃ w ∈ freePts C 𝔅' a hj, w ∉ 𝔓W.A ∧ J (Θ' w) (Θ f.1)) ∨ ∃ f' : FreePunct B, f' ≠ f ∧ J (Θ f.1) (Θ f'.1) := by
+      (∀ f : FreePunct B, (∃ w ∈ freePts C 𝔅' a hj, w ∉ 𝔓W.A ∧ J (Θ' w) (Θ f.1)) ∨ ∃ f' : FreePunct B, f' ≠ f ∧ J (Θ f.1) (Θ f'.1)) ∧
+      (∀ w ∈ freePts C 𝔅' a hj, w ∉ 𝔓W.A → ∀ f : FreePunct B, Θ' w = Θ f.1 → ∃ κ : ℂ, ∀ᶠ ζ in 𝓝 w, Ω f (Θ' ζ) = κ * 𝔇W.h w ζ) ∧
+      (∀ b, ∀ y ∈ (C b).neg ∪ (C b).pos, ∀ x : RawEnd B, e b y = x.pt → ((⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) y⟩ : PartSurf 𝔅' a hj) ∈ 𝔓W.A ↔ x ∈ (((rawPairs B c).scaleBy ρ).without (innerEnds hC hR hI)).paired 𝒵 (range Sum.inr) l)) ∧
+      ∀ b, ∀ y ∈ (C b).neg ∪ (C b).pos, ∀ x : RawEnd B, e b y = x.pt → ∀ q, e b q ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x → (⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) q⟩ : PartSurf 𝔅' a hj) ∈ 𝔓W.dom 𝔇W r univ →
+        ∃ p' ∈ (rawPairs B c).dom (discsAt 𝔅 RawEnd.pt g) (r * ρ) univ, repAll ((((rawPairs B c).scaleBy ρ).without (innerEnds hC hR hI)).plus (range Sum.inr)) ((discsAt 𝔅 RawEnd.pt g).scale ρ).plus r 𝒵.plus l (Sum.inl (e b q)) = Sum.inl p' ∧
+          Θ' ⟨b, MultiDisks.proj (𝔅' b).𝒟 (a b) (hj b) q⟩ = Θ p' := by
   classical
   have hrρ : 0 < r * ρ := mul_pos hr hρ
   have hrρ1 : r * ρ ≤ 1 := mul_le_one₀ hr1 hρ.le hρ1
@@ -253,10 +262,68 @@ theorem exists_partGluing [Nonempty (PartSurf 𝔅' a hj)] {ι : Type} (hB : B.I
     have h7 : Intertwines (sigmaACS jM) X₁.j (fun q => Ψ (.inr (γ (m * ((discsAt 𝔅 RawEnd.pt g).h x q / ρ))))) p := Intertwines.comp (χ := fun y => Ψ (.inr y)) (θ := fun q => γ (m * ((discsAt 𝔅 RawEnd.pt g).h x q / ρ))) h6 h5
     refine h7.congr (h2.mono fun q hq => ?_)
     rw [pieceProj_of_notMem a hj (hγN _)] at hq; exact hq
-  obtain ⟨𝔇', 𝔓', Θ₀, R', Z1, Z2, Z3, Z4, Z5, Z6, -, Z8, Z9, Z10, Z11, Z12, Z13⟩ := exists_split_free hr hr1 G' hin Kπ' hFA hdisc' htop' hcent' hπ hU' isOpen_univ hK hBC hCl hCc
-    (fun i hi => continuous_iff_continuousAt.2 fun t => (hg₁ i hi t).continuousAt) (fun i hi => continuous_iff_continuousAt.2 fun t => (hg₂ i hi t).continuousAt) P hcongr hPc
-    (fun i hi => hcv _ (hg₁ i hi) fun t => hNC i hi _ ((hK.cyl i hi).mem₁ t)) (fun i hi => hcv _ (hg₂ i hi) fun t => hNC i hi _ ((hK.cyl i hi).mem₂ t))
-    (fun p hp Ψ h => hfin p ⟨mem_univ _, fun x hx => hp.2 x (hin hx)⟩ Ψ ((hΘ p (hdomS ▸ hp)).congr h)) hJ hTr
+  -- the coordinates at the free punctures
+  have hptD₀ : ∀ x : RawEnd B, x.pt ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x := fun x => hcent'.mem x (hAF ▸ mem_univ x)
+  have hopen : ∀ x : RawEnd B, IsOpen (((discsAt 𝔅 RawEnd.pt g).scale ρ).D x) := fun x => htop'.isOpen x (hAF ▸ mem_univ x)
+  have hcth : ∀ x : RawEnd B, ∀ p ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x, ContinuousAt (((discsAt 𝔅 RawEnd.pt g).scale ρ).h x) p := fun x p hp => (htop'.cont x (hAF ▸ mem_univ x)).continuousAt ((hopen x).mem_nhds hp)
+  have hπc : ∀ x ∈ (((rawPairs B c).scaleBy ρ).without (innerEnds hC hR hI)).A ∪ range Sum.inr, ∀ p ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x, Tendsto (pieceProj e 𝔅' a hj) (𝓝 p) (𝓝 (pieceProj e 𝔅' a hj p)) := fun x hx p hp => (hπ p (hdout x hx hp)).le
+  have hΩ0 : ∀ f : FreePunct B, Ω f (Θ f.1) = 0 := fun f => (hΩ f).self_of_nhds.trans (hcent'.zero (.inr f) (hAF ▸ mem_univ _))
+  let Qx : (PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S → X₁.S) → PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S → Prop := fun Ψ s => ∀ f : FreePunct B, Ψ s = Θ f.1 →
+    ∃ x ∈ (((rawPairs B c).scaleBy ρ).without (innerEnds hC hR hI)).A ∪ range Sum.inr, ∃ p ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x, pieceProj e 𝔅' a hj p = s ∧
+      ∃ κ : ℂ, ∀ᶠ q in 𝓝 p, Ω f (Ψ (pieceProj e 𝔅' a hj q)) = κ * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x q
+  have hQcongr : ∀ Ψ Ψ' : PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S → X₁.S, ∀ s, Ψ' =ᶠ[𝓝 s] Ψ → Qx Ψ s → Qx Ψ' s := by
+    intro Ψ Ψ' s h1 h2 f hf
+    obtain ⟨x, hx, p, hp, rfl, κ, h3⟩ := h2 f (h1.self_of_nhds.symm.trans hf)
+    exact ⟨x, hx, p, hp, rfl, κ, by
+      filter_upwards [h3, (hπc x hx p hp).eventually h1] with q a1 a2
+      rw [a2]; exact a1⟩
+  have hQcomp : ∀ i ∈ l, ∀ (x₁ x₂ : RawEnd B) (γ γ' : ℂ → (NodedSurface.sigma Y).S) (s' : ℂ), ((discsAt 𝔅 RawEnd.pt g).scale ρ).IsCyl (𝒵.C i) x₁ x₂ γ γ' s' → Continuous γ → x₁ ≠ x₂ →
+      (∀ x ∈ (((rawPairs B c).scaleBy ρ).without (innerEnds hC hR hI)).A ∪ range Sum.inr, x ≠ x₁ → x ≠ x₂ → Disjoint (((discsAt 𝔅 RawEnd.pt g).scale ρ).D x) (𝒵.C i)) →
+      ∀ Ψ Φ : PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S → X₁.S, ∀ x ∈ (((rawPairs B c).scaleBy ρ).without (innerEnds hC hR hI)).A ∪ range Sum.inr, ∀ m : ℂ, ∀ p ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x,
+      Qx Ψ (pieceProj e 𝔅' a hj (γ (m * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x p))) →
+      (∀ᶠ q in 𝓝 p, Φ (pieceProj e 𝔅' a hj q) = Ψ (pieceProj e 𝔅' a hj (γ (m * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x q)))) → Qx Φ (pieceProj e 𝔅' a hj p) := by
+    intro i hi x₁ x₂ γ γ' s' hcy hγ hne hoff Ψ Φ x hx m p hp h1 h2 f hf
+    obtain ⟨x', hx', p', hp', h3, κ, h4⟩ := h1 f (h2.self_of_nhds.symm.trans hf)
+    obtain rfl : γ (m * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x p) = p' := hK.eq_of_eq Kπ' hBC hi (hcy.mem₁ _) (hdout x' hx' hp') h3.symm
+    have hcγ : Tendsto (fun q => γ (m * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x q)) (𝓝 p) (𝓝 (γ (m * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x p))) := hγ.continuousAt.tendsto.comp (tendsto_const_nhds.mul (hcth x p hp))
+    by_cases a1 : x' = x₁
+    · subst a1
+      refine ⟨x, hx, p, hp, rfl, κ * (s' * m), ?_⟩
+      filter_upwards [h2, hcγ.eventually h4, hcγ.eventually ((hopen x').mem_nhds hp')] with q b1 b2 b3
+      rw [b1, b2, hcy.val₁ _ ((hcy.disc₁ _).1 b3)]; ring
+    by_cases a2 : x' = x₂
+    · subst a2
+      have hd : Disjoint (((discsAt 𝔅 RawEnd.pt g).scale ρ).D x₁) (((discsAt 𝔅 RawEnd.pt g).scale ρ).D x') := Set.disjoint_left.2 fun q hq hq' => hne (hdisc'.disj _ (hAF ▸ mem_univ _) _ (hAF ▸ mem_univ _) q hq hq')
+      obtain ⟨t0, hv⟩ := hcy.val_other hd hp'
+      have hs' : s' ≠ 0 := norm_pos_iff.1 (one_pos.trans_le hcy.one_le)
+      have h5 : κ * (s' * (m * ((discsAt 𝔅 RawEnd.pt g).scale ρ).h x p)⁻¹) = 0 := by
+        rw [← hv, ← h4.self_of_nhds, h3, h2.self_of_nhds.symm.trans hf]; exact hΩ0 f
+      have h6 : κ = 0 := (mul_eq_zero.1 h5).resolve_right (mul_ne_zero hs' (inv_ne_zero t0))
+      refine ⟨x, hx, p, hp, rfl, 0, ?_⟩
+      filter_upwards [h2, hcγ.eventually h4] with q b1 b2
+      rw [b1, b2, h6, zero_mul, zero_mul]
+    · exact (Set.disjoint_left.1 (hoff x' hx' a1 a2) hp' (hcy.mem₁ _)).elim
+  have hQbase : ∀ p ∈ ((rawPairs B c).scaleBy ρ).dom ((discsAt 𝔅 RawEnd.pt g).scale ρ) r univ, ∀ Ψ : PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S → X₁.S, (∀ᶠ q in 𝓝 p, Ψ (pieceProj e 𝔅' a hj q) = Θ q) → Qx Ψ (pieceProj e 𝔅' a hj p) := by
+    intro p hp Ψ h f hf
+    have h1 : Θ p = Θ f.1 := h.self_of_nhds.symm.trans hf
+    have hfD : f.1 ∈ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D (.inr f) := hptD₀ (.inr f)
+    have hnA : ∀ x ∈ ((rawPairs B c).scaleBy ρ).A, f.1 ∉ ((discsAt 𝔅 RawEnd.pt g).scale ρ).D x := fun x hx h2 => Set.disjoint_left.1 hFA hx ⟨f, hdisc'.disj _ (hAF ▸ mem_univ _) _ (hAF ▸ mem_univ _) f.1 hfD h2⟩
+    have hfd : f.1 ∈ ((rawPairs B c).scaleBy ρ).dom ((discsAt 𝔅 RawEnd.pt g).scale ρ) r univ := ⟨mem_univ _, fun x hx _ h2 => absurd h2 (hnA x hx)⟩
+    obtain rfl : p = f.1 := by
+      rcases (G'.eq_iff p hp f.1 hfd).1 h1 with h2 | ⟨x, hx, -, -, ⟨h2, -⟩, -⟩
+      · exact h2
+      · exact absurd h2 (hnA _ (G'.pairs.mem x hx))
+    refine ⟨.inr f, Or.inr ⟨f, rfl⟩, f.1, hfD, rfl, 1, ?_⟩
+    filter_upwards [h, hΩ f] with q b1 b2
+    rw [b1, b2, one_mul]
+  have hne₁₂ : ∀ i ∈ l, 𝒵.e₁ i ≠ 𝒵.e₂ i := fun i hi h => hK.not_up₁ i hi (h ▸ hK.up₂ i hi)
+  obtain ⟨𝔇', 𝔓', Θ₀, R', Z1, Z2, Z3, Z4, Z5, Z6, -, Z8, Z9, Z10, Z11, Z12, Z13, Z14, Z15⟩ := exists_split_free hr hr1 G' hin Kπ' hFA hdisc' htop' hcent' hπ hU' isOpen_univ hK hBC hCl hCc
+    (fun i hi => continuous_iff_continuousAt.2 fun t => (hg₁ i hi t).continuousAt) (fun i hi => continuous_iff_continuousAt.2 fun t => (hg₂ i hi t).continuousAt) (fun Ψ s => P Ψ s ∧ Qx Ψ s) (fun Ψ Ψ' s h1 h2 => ⟨hcongr Ψ Ψ' s h1 h2.1, hQcongr Ψ Ψ' s h1 h2.2⟩) (fun Ψ s h => hPc Ψ s h.1)
+    (fun i hi Ψ Φ x hx m p hp hpr h1 h2 => ⟨hcv _ (hg₁ i hi) (fun t => hNC i hi _ ((hK.cyl i hi).mem₁ t)) Ψ Φ x hx m p hp hpr h1.1 h2,
+      hQcomp i hi _ _ _ _ _ (hK.cyl i hi) (continuous_iff_continuousAt.2 fun t => (hg₁ i hi t).continuousAt) (hne₁₂ i hi) (hK.off i hi) Ψ Φ x hx m p hp h1.2 h2⟩)
+    (fun i hi Ψ Φ x hx m p hp hpr h1 h2 => ⟨hcv _ (hg₂ i hi) (fun t => hNC i hi _ ((hK.cyl i hi).mem₂ t)) Ψ Φ x hx m p hp hpr h1.1 h2,
+      hQcomp i hi _ _ _ _ _ (hK.cyl i hi).symm (continuous_iff_continuousAt.2 fun t => (hg₂ i hi t).continuousAt) (hne₁₂ i hi).symm (fun x hx a1 a2 => hK.off i hi x hx a2 a1) Ψ Φ x hx m p hp h1.2 h2⟩)
+    (fun p hp Ψ h => ⟨hfin p ⟨mem_univ _, fun x hx => hp.2 x (hin hx)⟩ Ψ ((hΘ p (hdomS ▸ hp)).congr h), hQbase p hp Ψ h⟩) hJ hTr
     (by
       rintro _ ⟨⟨⟨i, x⟩, rfl⟩, hx⟩ h0
       refine hj₁ i x hx ?_
@@ -395,7 +462,7 @@ theorem exists_partGluing [Nonempty (PartSurf 𝔅' a hj)] {ι : Type} (hB : B.I
   have hnotA' : ∀ x ∈ Gd, x ∉ 𝔓'.A → qp x ∉ (𝔓'.atPts qp).A := by
     rintro x hx h ⟨x', h1, h2⟩
     exact h (hGinj (hA'G h1) hx h2 ▸ h1)
-  refine ⟨𝔓'.atPts qp, Θ₀ ∘ Sum.inl, R', ?_, hWdiscs, GW, fun t ht => Z8 t (mem_univ t) ht, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨𝔓'.atPts qp, Θ₀ ∘ Sum.inl, R', ?_, hWdiscs, GW, fun t ht => Z8 t (mem_univ t) ht, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hfree]; exact image_mono hA'G
   · intro m hm hm1 hcm w
     have h1 : ∀ x, ‖𝔓'.c x‖ ≤ m := Z6 m hm hm1 (by
@@ -417,7 +484,7 @@ theorem exists_partGluing [Nonempty (PartSurf 𝔅' a hj)] {ι : Type} (hB : B.I
     rw [pieceProj_apply a hj hinj] at h1
     exact ⟨(hWdom _).2 h1.1, h1.2⟩
   · intro b ζ h
-    exact Z10 _ ((hWdom _).1 h)
+    exact (Z10 _ ((hWdom _).1 h)).1
   · rintro _ ⟨x, hx, rfl⟩ h0
     rw [EndPairs.atPts_c (hGinj.mono hA'G) hx] at h0
     rw [EndPairs.atPts_σ (hGinj.mono hA'G) hx]
@@ -437,6 +504,36 @@ theorem exists_partGluing [Nonempty (PartSurf 𝔅' a hj)] {ι : Type} (hB : B.I
       rw [← hqπ x hx] at h4
       exact Or.inl ⟨qp x, hfree ▸ ⟨x, hx, rfl⟩, hnotA' x hx h3, h4⟩
     · exact Or.inr ⟨f', fun h => h1 (congrArg Sum.inr h), h2⟩
+  · intro w hw hwA f hf
+    rw [hfree] at hw
+    obtain ⟨x, hx, rfl⟩ := hw
+    have hxA := hnotA x hx hwA
+    have hs : (Sum.inl (qp x) : PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S) = pieceProj e 𝔅' a hj x.pt := hqπ x hx
+    have hsD : (Sum.inl (qp x) : PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S) ∈ 𝔇'.D x := by rw [hs, Z3 x hx.1]; exact mem_image_of_mem _ (hptD x)
+    have hsd := (Z10 _ ⟨hrange ▸ mem_range_self (qp x), fun x' hx' _ h1 => absurd (Z2.disj x hx.1 x' (Z5 x' hx').1 _ hsD h1 ▸ hx') hxA⟩).2 f hf
+    obtain ⟨x', hx', p, hp, h1, κ, h2⟩ := hsd
+    obtain rfl : x' = x := Z2.disj x' hx' x hx.1 _ (by rw [← h1, Z3 x' hx']; exact mem_image_of_mem _ hp) hsD
+    obtain rfl : p = x'.pt := hdisc'.inj x' (hAF ▸ mem_univ _) hp (hptD x') ((Z4 x' hx' p hp).symm.trans ((congrArg (𝔇'.h x') (h1.trans hs)).trans (Z4 x' hx' _ (hptD x'))))
+    refine ⟨κ, ?_⟩
+    have h3 : ∀ᶠ s in 𝓝 (Sum.inl (qp x') : PartSurf 𝔅' a hj ⊕ (NodedSurface.sigma Y).S), s ∈ 𝔇'.D x' ∧ Ω f (Θ₀ s) = κ * 𝔇'.h x' s := by
+      rw [hs, ← hπ _ (hdout x' hx' hp), eventually_map]
+      filter_upwards [h2, (hopen x').mem_nhds hp] with q b1 b2
+      exact ⟨by rw [Z3 x' hx']; exact mem_image_of_mem _ b2, by rw [b1, Z4 x' hx' q b2]⟩
+    filter_upwards [(continuous_inl.tendsto (qp x')).eventually h3] with ζ hζ
+    exact hζ.2.trans (congrArg (κ * ·) (hWh x' hx ζ hζ.1).symm)
+  · intro b y hy x hx
+    obtain ⟨x', hx', h1⟩ := hGfree b y hy
+    obtain rfl : x' = x := RawEnd.pt_injective hB (h1.symm.trans hx)
+    rw [← hqp b y hy x' hx' h1, ← Z14]
+    exact ⟨fun h => by_contra fun h2 => hnotA' x' hx' h2 h, fun h => ⟨x', h, rfl⟩⟩
+  · intro b y hy x hx q hq hqd
+    obtain ⟨x', hx', h1⟩ := hGfree b y hy
+    obtain rfl : x' = x := RawEnd.pt_injective hB (h1.symm.trans hx)
+    have h2 := (hWdom _).1 hqd
+    rw [← pieceProj_apply a hj hinj] at h2
+    obtain ⟨p', h3, h4, h5⟩ := Z15 (e b q) (hdout x' hx'.1 hq) h2
+    rw [pieceProj_apply a hj hinj] at h5
+    exact ⟨p', hdomS ▸ h3, h4, h5⟩
 
 end Main
 

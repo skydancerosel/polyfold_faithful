@@ -166,6 +166,40 @@ theorem CylHypFree.push (hd : ∀ e ∈ (𝔓.without B).A ∪ F, 𝔇.D e ⊆ (
 
 end Push
 
+/-- `repAll` is compatible with a map `φ` which respects the discs, on a set `M` which contains the cylinders. -/
+theorem repAll_map {S₁ S₂ E ι : Type} {φ : S₁ → S₂} {M : Set S₁} {A₀ : Set E} {𝔇 : EndDiscs S₁ E} {𝔇₂ : EndDiscs S₂ E} (hD : ∀ e ∈ A₀, ∀ p ∈ M, (φ p ∈ 𝔇₂.D e ↔ p ∈ 𝔇.D e)) (hh : ∀ e ∈ A₀, ∀ p ∈ 𝔇.D e, 𝔇₂.h e (φ p) = 𝔇.h e p)
+    {𝒵 : CylFamily S₁ E ι} {𝒵₂ : CylFamily S₂ E ι} (h₁ : 𝒵₂.e₁ = 𝒵.e₁) (h₂ : 𝒵₂.e₂ = 𝒵.e₂) (hs : 𝒵₂.s = 𝒵.s) (hg₁ : ∀ i t, 𝒵₂.g₁ i t = φ (𝒵.g₁ i t)) (hg₂ : ∀ i t, 𝒵₂.g₂ i t = φ (𝒵.g₂ i t)) (r : ℝ) (K : List ι) :
+    (∀ i ∈ K, 𝒵.e₁ i ∈ A₀ ∧ 𝒵.e₂ i ∈ A₀ ∧ ∀ t, 𝒵.g₁ i t ∈ M ∧ 𝒵.g₂ i t ∈ M) → ∀ {𝔓 : EndPairs E}, (∀ e ∈ A₀, 𝔓.σ e ∈ A₀) → ∀ p ∈ M, repAll 𝔓 𝔇₂ r 𝒵₂ K (φ p) = φ (repAll 𝔓 𝔇 r 𝒵 K p) ∧ repAll 𝔓 𝔇 r 𝒵 K p ∈ M := by
+  classical
+  induction K with
+  | nil => exact fun _ _ _ p hp => ⟨rfl, hp⟩
+  | cons i K ih =>
+    intro hK 𝔓 hσ p hp
+    obtain ⟨m1, m2, m3⟩ := hK i List.mem_cons_self
+    obtain ⟨a1, a2⟩ := ih (fun j hj => hK j (List.mem_cons_of_mem _ hj)) (𝔓 := 𝔓.drop (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.s i)) (fun e he => by
+      change (if e = 𝔓.σ (𝒵.e₁ i) then 𝔓.σ (𝒵.e₂ i) else if e = 𝔓.σ (𝒵.e₂ i) then 𝔓.σ (𝒵.e₁ i) else 𝔓.σ e) ∈ A₀
+      split_ifs
+      exacts [hσ _ m2, hσ _ m1, hσ _ he]) p hp
+    have hdeep : ∀ e, 𝔓.σ e ∈ A₀ → ∀ q ∈ M, (𝔓.IsDeep 𝔇₂ r e (φ q) ↔ 𝔓.IsDeep 𝔇 r e q) := fun e he q hq => by
+      unfold EndPairs.IsDeep
+      rw [hD _ he q hq]
+      exact and_congr_right fun h => by rw [hh _ he q h]
+    change dropRep 𝔓 𝔇₂ r (𝒵₂.e₁ i) (𝒵₂.e₂ i) (𝒵₂.g₁ i) (𝒵₂.g₂ i) (𝒵₂.s i) (repAll (𝔓.drop (𝒵₂.e₁ i) (𝒵₂.e₂ i) (𝒵₂.s i)) 𝔇₂ r 𝒵₂ K (φ p)) = φ (dropRep 𝔓 𝔇 r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.g₁ i) (𝒵.g₂ i) (𝒵.s i) (repAll (𝔓.drop (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.s i)) 𝔇 r 𝒵 K p)) ∧
+      dropRep 𝔓 𝔇 r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.g₁ i) (𝒵.g₂ i) (𝒵.s i) (repAll (𝔓.drop (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.s i)) 𝔇 r 𝒵 K p) ∈ M
+    rw [h₁, h₂, hs, a1]
+    generalize repAll (𝔓.drop (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.s i)) 𝔇 r 𝒵 K p = q at a2 ⊢
+    by_cases d1 : 𝔓.IsDeep 𝔇 r (𝒵.e₁ i) q
+    · have e1 : dropRep 𝔓 𝔇 r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.g₁ i) (𝒵.g₂ i) (𝒵.s i) q = _ := if_pos d1
+      have e2 : dropRep 𝔓 𝔇₂ r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵₂.g₁ i) (𝒵₂.g₂ i) (𝒵.s i) (φ q) = _ := if_pos ((hdeep _ (hσ _ m1) q a2).2 d1)
+      rw [e1, e2, hg₂, hh _ (hσ _ m1) q d1.1]; exact ⟨rfl, (m3 _).2⟩
+    by_cases d2 : 𝔓.IsDeep 𝔇 r (𝒵.e₂ i) q
+    · have e1 : dropRep 𝔓 𝔇 r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.g₁ i) (𝒵.g₂ i) (𝒵.s i) q = _ := (if_neg d1).trans (if_pos d2)
+      have e2 : dropRep 𝔓 𝔇₂ r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵₂.g₁ i) (𝒵₂.g₂ i) (𝒵.s i) (φ q) = _ := (if_neg fun h => d1 ((hdeep _ (hσ _ m1) q a2).1 h)).trans (if_pos ((hdeep _ (hσ _ m2) q a2).2 d2))
+      rw [e1, e2, hg₁, hh _ (hσ _ m2) q d2.1]; exact ⟨rfl, (m3 _).1⟩
+    · have e1 : dropRep 𝔓 𝔇 r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵.g₁ i) (𝒵.g₂ i) (𝒵.s i) q = _ := (if_neg d1).trans (if_neg d2)
+      have e2 : dropRep 𝔓 𝔇₂ r (𝒵.e₁ i) (𝒵.e₂ i) (𝒵₂.g₁ i) (𝒵₂.g₂ i) (𝒵.s i) (φ q) = _ := (if_neg fun h => d1 ((hdeep _ (hσ _ m1) q a2).1 h)).trans (if_neg fun h => d2 ((hdeep _ (hσ _ m2) q a2).1 h))
+      rw [e1, e2]; exact ⟨rfl, a2⟩
+
 /-- **The pieces of a glued surface.** `Θ` is the gluing of `S` at all pairs, onto `T`, and `π` is the gluing at the pairs in `B`, onto `U'`; the cylinders `C_i` do not meet the discs in `B`. After the removal of the cylinders `Θ'` is the gluing of
 `U' ∖ ⋃ π(C_i)` at the pairs `𝔓'` which are joined by chains of cylinders. -/
 theorem exists_split_free [TopologicalSpace T] [Nonempty S] [CompactSpace S] [CompactSpace S'] [T2Space S'] [T2Space T] [Finite E] (hr : 0 < r) (hr1 : r ≤ 1) (H : IsEndGluing r U 𝔇 𝔓 Θ R) (hB : B ⊆ 𝔓.A) (K : IsEndGluing r U 𝔇 (𝔓.only B) π U')
@@ -185,7 +219,9 @@ theorem exists_split_free [TopologicalSpace T] [Nonempty S] [CompactSpace S] [Co
       (∀ p ∈ 𝔓.dom 𝔇 r U, p ∉ ⋃ i ∈ l, 𝒵.C i → π p ∈ 𝔓'.dom 𝔇' r (U' \ ⋃ i ∈ l, π '' 𝒵.C i) ∧ Θ' (π p) = Θ p) ∧ (∀ s ∈ 𝔓'.dom 𝔇' r (U' \ ⋃ i ∈ l, π '' 𝒵.C i), P Θ' s) ∧
       (∀ e ∈ 𝔓'.A, 𝔓'.c e = 0 → Θ' (π (pt e)) ∈ Pu ∧ J (Θ' (π (pt e))) (Θ' (π (pt (𝔓'.σ e))))) ∧
       (∀ e ∈ (𝔓.without B).A ∪ F, (∀ i ∈ l, e ≠ 𝒵.e₁ i ∧ e ≠ 𝒵.e₂ i) → e ∉ 𝔓'.A → Θ' (π (pt e)) ∈ Pu ∧ ∃ f ∈ F, J (Θ' (π (pt e))) (Θ (pt f))) ∧
-      ∀ f ∈ F, (∃ e ∈ (𝔓.without B).A ∪ F, (∀ i ∈ l, e ≠ 𝒵.e₁ i ∧ e ≠ 𝒵.e₂ i) ∧ e ∉ 𝔓'.A ∧ J (Θ' (π (pt e))) (Θ (pt f))) ∨ ∃ f' ∈ F, f' ≠ f ∧ J (Θ (pt f)) (Θ (pt f')) := by
+      (∀ f ∈ F, (∃ e ∈ (𝔓.without B).A ∪ F, (∀ i ∈ l, e ≠ 𝒵.e₁ i ∧ e ≠ 𝒵.e₂ i) ∧ e ∉ 𝔓'.A ∧ J (Θ' (π (pt e))) (Θ (pt f))) ∨ ∃ f' ∈ F, f' ≠ f ∧ J (Θ (pt f)) (Θ (pt f'))) ∧
+      𝔓'.A = (𝔓.without B).paired 𝒵 F l ∧ ∀ p ∈ (𝔓.only B).dom 𝔇 r U, π p ∈ 𝔓'.dom 𝔇' r (U' \ ⋃ i ∈ l, π '' 𝒵.C i) →
+        ∃ p' ∈ 𝔓.dom 𝔇 r U, repAll ((𝔓.without B).plus F) 𝔇.plus r 𝒵.plus l (Sum.inl p) = Sum.inl p' ∧ Θ' (π p) = Θ p' := by
   obtain ⟨𝔇', Θ₁, G1, G2, G3, G4, G5, G6, G7, G8⟩ := exists_quot_free H hB K hF hD ht hc hπ
   have hG : ∀ e ∈ (𝔓.without B).A ∪ F, e ∈ 𝔓.A ∪ F ∧ e ∉ B := fun e he => he.elim (fun h => ⟨Or.inl h.1, h.2⟩) fun h => ⟨Or.inr h, fun h' => Set.disjoint_left.1 hF (hB h') h⟩
   have hdom : ∀ e ∈ (𝔓.without B).A ∪ F, 𝔇.D e ⊆ (𝔓.only B).dom 𝔇 r U := fun e he p hp =>
@@ -219,7 +255,7 @@ theorem exists_split_free [TopologicalSpace T] [Nonempty S] [CompactSpace S] [Co
       rw [← hpt0 e he h0, ← h6] at this; exact this
     · obtain ⟨q, hq, h3, h4⟩ := hjN t hN
       exact ⟨π q, (G8 q (hdB hq)).2 hq, hnot q (hdB hq) h3, (G7 q hq).trans h4⟩
-  obtain ⟨𝔓', Θ', R', Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10⟩ := exists_dropAll_free hr hr1 P hcongr hPc hJ hTr G1 hFw G2 hK' hU hR
+  obtain ⟨𝔓', Θ', R', Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11, Z12⟩ := exists_dropAll_free hr hr1 P hcongr hPc hJ hTr G1 hFw G2 hK' hU hR
     (fun i hi => ⟨((hC i hi).isClosed.isCompact.image_of_continuousOn fun p hp => (hπc p (hCi i hi p hp)).continuousWithinAt).isClosed, by
       refine isOpen_iff_mem_nhds.2 ?_
       rintro _ ⟨p, hp, rfl⟩
@@ -232,7 +268,7 @@ theorem exists_split_free [TopologicalSpace T] [Nonempty S] [CompactSpace S] [Co
       have hp' := (G8 p hp).1 hs
       refine hP p hp' _ ?_
       filter_upwards [hU0.mem_nhds hp'] with q hq using G7 q hq)
-  refine ⟨𝔇', 𝔓', Θ', R', Z1, G2, G5, G6, Z2, Z3, Z4, Z5, fun p hp h3 => ?_, Z7, Z8, fun e he h3 h4 => ?_, fun f hf => ?_⟩
+  refine ⟨𝔇', 𝔓', Θ', R', Z1, G2, G5, G6, Z2, Z3, Z4, Z5, fun p hp h3 => ?_, Z7, Z8, fun e he h3 h4 => ?_, fun f hf => ?_, Z11.trans (EndPairs.paired_congr (𝒵 := 𝒵.push π) (𝒵' := 𝒵) (𝔓 := 𝔓.without B) (𝔓' := 𝔓.without B) rfl rfl rfl rfl F l), fun p hp h3 => ?_⟩
   · have h4 := Z6 (π p) ((G8 p (hdB hp)).2 hp) (hnot p (hdB hp) h3)
     exact ⟨h4.1, h4.2.trans (G7 p hp)⟩
   · obtain ⟨h5, f, hf, h6⟩ := Z9 e he h3 h4
@@ -240,5 +276,35 @@ theorem exists_split_free [TopologicalSpace T] [Nonempty S] [CompactSpace S] [Co
   · rcases Z10 f hf with ⟨e, he, h3, h4, h5⟩ | ⟨f', hf', h3, h4⟩
     · exact Or.inl ⟨e, he, h3, h4, by have h5 : J (Θ' (π (pt e))) (Θ₁ (π (pt f))) := h5; rwa [hptF f hf] at h5⟩
     · exact Or.inr ⟨f', hf', h3, by have h4 : J (Θ₁ (π (pt f))) (Θ₁ (π (pt f'))) := h4; rwa [hptF f hf, hptF f' hf'] at h4⟩
+  · obtain ⟨s', h4, h5, h6⟩ := Z12 (π p) h3
+    have huniq : ∀ e ∈ (𝔓.without B).A ∪ F, ∀ q ∈ (𝔓.only B).dom 𝔇 r U, π q ∈ 𝔇'.D e → q ∈ 𝔇.D e := fun e he q hq h => by
+      rw [G5 e he] at h
+      obtain ⟨q', hq', h7⟩ := h
+      rcases (K.eq_iff q' (hdom e he hq') q hq).1 h7 with h8 | ⟨e', he', -, ⟨h8, -⟩, -⟩
+      · exact h8 ▸ hq'
+      · exact absurd (hD.disj e (hG e he).1 e' (Or.inl (hB he')) q' hq' h8 ▸ he') (hG e he).2
+    have hP := (isEndGluing_plus G1 hr hFw G2).pairs
+    obtain ⟨h7, h8⟩ := repAll_map (φ := (Sum.map π id : PlusDisc S E → PlusDisc S' E)) (M := {x | ∀ q, x = Sum.inl q → q ∈ (𝔓.only B).dom 𝔇 r U}) (A₀ := ((𝔓.without B).plus F).A) (𝔇 := 𝔇.plus) (𝔇₂ := 𝔇'.plus) (by
+        rintro (e | f) he (q | x) hq
+        · refine inl_mem_plusD.trans (Iff.trans ⟨huniq e (EndPairs.mem_plus_inl.1 he) q (hq q rfl), fun h => ?_⟩ inl_mem_plusD.symm)
+          rw [G5 e (EndPairs.mem_plus_inl.1 he)]; exact mem_image_of_mem _ h
+        · exact iff_of_false inr_notMem_plusD inr_notMem_plusD
+        · exact iff_of_false inl_notMem_plusD inl_notMem_plusD
+        · exact inr_mem_plusD.trans inr_mem_plusD.symm) (by
+        rintro (e | f) he (q | x) hq
+        · exact G6 e (EndPairs.mem_plus_inl.1 he) q (inl_mem_plusD.1 hq)
+        · exact absurd hq inr_notMem_plusD
+        · exact absurd hq inl_notMem_plusD
+        · rfl) (𝒵 := 𝒵.plus) (𝒵₂ := (𝒵.push π).plus) rfl rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) r l
+      (fun i hi => ⟨EndPairs.mem_plus_inl.2 (hK.mem₁ i hi), EndPairs.mem_plus_inl.2 (hK.mem₂ i hi), fun t => ⟨fun q h => Sum.inl_injective h ▸ hCi i hi _ ((hK.cyl i hi).mem₁ t), fun q h => Sum.inl_injective h ▸ hCi i hi _ ((hK.cyl i hi).mem₂ t)⟩⟩)
+      (𝔓 := (𝔓.without B).plus F) hP.mem (Sum.inl p) (fun q h => Sum.inl_injective h ▸ hp)
+    have h9 : Sum.map π id (repAll ((𝔓.without B).plus F) 𝔇.plus r 𝒵.plus l (Sum.inl p)) = Sum.inl s' := h7.symm.trans h5
+    rcases h10 : repAll ((𝔓.without B).plus F) 𝔇.plus r 𝒵.plus l (Sum.inl p) with p' | x
+    · rw [h10] at h9
+      obtain rfl : π p' = s' := Sum.inl_injective h9
+      have h11 := (G8 p' (h8 p' h10)).1 h4
+      exact ⟨p', h11, rfl, h6.trans (G7 p' h11)⟩
+    · rw [h10] at h9
+      exact absurd h9 Sum.inr_ne_inl
 
 end SFT

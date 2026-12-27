@@ -323,6 +323,27 @@ theorem cylHyp_plus (H : CylHypFree U 𝔇 𝔓 F 𝒵 up ℓ K) :
 
 /-! ## 3. The gluing without the cylinders -/
 
+/-- **The ends which are paired** after the removal of the cylinders of the list: chains of cylinders which begin at `e` do not end at a free end. Only `A`, `σ` and the ends of the cylinders enter, not the constants. -/
+def EndPairs.paired (𝔓 : EndPairs E) (𝒵 : CylFamily S E ι) (F : Set E) (K : List ι) : Set E :=
+  {e | Sum.inl e ∈ ((𝔓.plus F).dropAll 𝒵.plus K).A ∧ ∃ e', ((𝔓.plus F).dropAll 𝒵.plus K).σ (Sum.inl e) = Sum.inl e'}
+
+/-- `A` and `σ` after the removal depend only on `A`, `σ` and the ends of the cylinders. -/
+theorem EndPairs.dropAll_congr {S' E : Type} {𝒵 : CylFamily S E ι} {𝒵' : CylFamily S' E ι} (h₁ : 𝒵.e₁ = 𝒵'.e₁) (h₂ : 𝒵.e₂ = 𝒵'.e₂) (K : List ι) : ∀ {𝔓 𝔓' : EndPairs E}, 𝔓.A = 𝔓'.A → 𝔓.σ = 𝔓'.σ →
+    (𝔓.dropAll 𝒵 K).A = (𝔓'.dropAll 𝒵' K).A ∧ (𝔓.dropAll 𝒵 K).σ = (𝔓'.dropAll 𝒵' K).σ := by
+  induction K with
+  | nil => exact fun h h' => ⟨h, h'⟩
+  | cons i K ih =>
+    intro 𝔓 𝔓' h h'
+    refine ih ?_ ?_
+    · change 𝔓.A \ {𝒵.e₁ i, 𝒵.e₂ i} = 𝔓'.A \ {𝒵'.e₁ i, 𝒵'.e₂ i}; rw [h, h₁, h₂]
+    · unfold EndPairs.drop; dsimp only; rw [h', h₁, h₂]
+
+theorem EndPairs.paired_congr {S' : Type} {𝒵 : CylFamily S E ι} {𝒵' : CylFamily S' E ι} (h₁ : 𝒵.e₁ = 𝒵'.e₁) (h₂ : 𝒵.e₂ = 𝒵'.e₂) {𝔓 𝔓' : EndPairs E} (h : 𝔓.A = 𝔓'.A) (h' : 𝔓.σ = 𝔓'.σ) (F : Set E) (K : List ι) :
+    𝔓.paired 𝒵 F K = 𝔓'.paired 𝒵' F K := by
+  obtain ⟨a, b⟩ := EndPairs.dropAll_congr (𝒵 := 𝒵.plus) (𝒵' := 𝒵'.plus) (𝔓 := 𝔓.plus F) (𝔓' := 𝔓'.plus F) (funext fun i => congrArg Sum.inl (congrFun h₁ i)) (funext fun i => congrArg Sum.inl (congrFun h₂ i)) K
+    (by unfold EndPairs.plus; dsimp only; rw [h]) (by unfold EndPairs.plus; dsimp only; rw [h'])
+  unfold EndPairs.paired; rw [a, b]
+
 section Final
 
 variable [TopologicalSpace S]
@@ -372,7 +393,8 @@ theorem exists_dropAll_free [TopologicalSpace T] [CompactSpace S] [T2Space T] [F
       (∀ p ∈ 𝔓.dom 𝔇 r U, p ∉ ⋃ i ∈ K, 𝒵.C i → p ∈ 𝔓'.dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i) ∧ Θ' p = Θ p) ∧ (∀ p ∈ 𝔓'.dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i), P Θ' p) ∧
       (∀ e ∈ 𝔓'.A, 𝔓'.c e = 0 → Θ' (pt e) ∈ Pu ∧ J (Θ' (pt e)) (Θ' (pt (𝔓'.σ e)))) ∧
       (∀ e ∈ 𝔓.A ∪ F, (∀ i ∈ K, e ≠ 𝒵.e₁ i ∧ e ≠ 𝒵.e₂ i) → e ∉ 𝔓'.A → Θ' (pt e) ∈ Pu ∧ ∃ f ∈ F, J (Θ' (pt e)) (Θ (pt f))) ∧
-      ∀ f ∈ F, (∃ e ∈ 𝔓.A ∪ F, (∀ i ∈ K, e ≠ 𝒵.e₁ i ∧ e ≠ 𝒵.e₂ i) ∧ e ∉ 𝔓'.A ∧ J (Θ' (pt e)) (Θ (pt f))) ∨ ∃ f' ∈ F, f' ≠ f ∧ J (Θ (pt f)) (Θ (pt f')) := by
+      (∀ f ∈ F, (∃ e ∈ 𝔓.A ∪ F, (∀ i ∈ K, e ≠ 𝒵.e₁ i ∧ e ≠ 𝒵.e₂ i) ∧ e ∉ 𝔓'.A ∧ J (Θ' (pt e)) (Θ (pt f))) ∨ ∃ f' ∈ F, f' ≠ f ∧ J (Θ (pt f)) (Θ (pt f'))) ∧
+      𝔓'.A = 𝔓.paired 𝒵 F K ∧ ∀ p ∈ 𝔓'.dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i), ∃ p' ∈ 𝔓.dom 𝔇 r U, repAll (𝔓.plus F) 𝔇.plus r 𝒵.plus K (Sum.inl p) = Sum.inl p' ∧ Θ' p = Θ p' := by
   classical
   let _ : TopologicalSpace E := ⊥
   have : DiscreteTopology E := ⟨rfl⟩
@@ -398,7 +420,7 @@ theorem exists_dropAll_free [TopologicalSpace T] [CompactSpace S] [T2Space T] [F
     · obtain ⟨a1, a2⟩ := hΨ.2 _ rfl
       exact ⟨a1, hh _ e (EndPairs.mem_plus_inl.1 he) a s (inl_mem_plusD.1 hp) hpr a2⟩
     · exact absurd hp inl_notMem_plusD
-  obtain ⟨Θ₁, R₁, b1, b3, b4, b5, b6, b7⟩ := CylHyp.exists_dropAll_join (𝔇 := 𝔇.plus) (𝒵 := 𝒵.plus) (pt := pt') hr hr1 P' (fun Ψ Ψ' p h hp => ⟨hp.1.congr h.symm, fun s hs => by
+  obtain ⟨Θ₁, R₁, b1, b3, b4, b5, b6, b7, b8, b9⟩ := CylHyp.exists_dropAll_join (𝔇 := 𝔇.plus) (𝒵 := 𝒵.plus) (pt := pt') hr hr1 P' (fun Ψ Ψ' p h hp => ⟨hp.1.congr h.symm, fun s hs => by
         subst hs
         obtain ⟨⟨t, a1⟩, a2⟩ := hp.2 s rfl
         have e1 : Ψ' (Sum.inl s) = Ψ (Sum.inl s) := h.self_of_nhds
@@ -508,7 +530,7 @@ theorem exists_dropAll_free [TopologicalSpace T] [CompactSpace S] [T2Space T] [F
     have h3 : 𝔓'.σ e ∈ 𝔓'.A := ⟨h1, e, h2⟩
     exact ⟨h3, Sum.inl_injective ((hσ _ h3).symm.trans h2)⟩
   refine ⟨𝔓', Θ', {t | Sum.inl t ∈ R₁}, ⟨hdisc, ⟨fun e he => (hσm e he).1, fun e he => (hσm e he).2, fun e he h => b1.pairs.ne _ he.1 ((hσ e he).trans (congrArg _ h)), fun e he => ?_, fun e he => b1.pairs.c_lt _ he.1⟩, fun t => ⟨fun h => ?_, ?_⟩, fun p hp q hq => ?_⟩,
-    fun e he => (hmem e).1 he.1, fun m hm0 hm1 hm e => ?_, fun t h => (hR t).1 (b3 h), fun t h h' => ?_, fun p hp hpC => ?_, fun p hp => ?_, fun e he h0 => ?_, fun e he hn hne => ?_, fun f hf => ?_⟩
+    fun e he => (hmem e).1 he.1, fun m hm0 hm1 hm e => ?_, fun t h => (hR t).1 (b3 h), fun t h h' => ?_, fun p hp hpC => ?_, fun p hp => ?_, fun e he h0 => ?_, fun e he hn hne => ?_, fun f hf => ?_, rfl, fun p hp => ?_⟩
   · have := b1.pairs.c_σ _ he.1
     rwa [hσ e he] at this
   · obtain ⟨p | x, hp, h1⟩ := (b1.onto _).1 h
@@ -598,6 +620,13 @@ theorem exists_dropAll_free [TopologicalSpace T] [CompactSpace S] [T2Space T] [F
       have h8 : J (col (Sum.inr (f, O₁))) (col (Θ₁ (Sum.inr (f', O₁)))) := h4
       rw [(hinr (f', O₁) hf').2] at h8
       exact h8
+  · have h1 := b9 _ ((hdom p).2 hp)
+    have h2 := (hval p hp).symm.trans (b8 (Sum.inl p))
+    rcases h3 : repAll (𝔓.plus F) 𝔇.plus r 𝒵.plus K (Sum.inl p) with p' | x
+    · rw [h3] at h1 h2
+      exact ⟨p', (inl_mem_dom_plus hF).1 h1, rfl, Sum.inl_injective h2⟩
+    · rw [h3] at h2
+      exact absurd h2 Sum.inl_ne_inr
 
 end Final
 
