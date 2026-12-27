@@ -1257,6 +1257,10 @@ import SFT.Orientation.NeckGlueFree
 import SFT.Orientation.NeckGlueLocal
 import SFT.Orientation.NeckGlueNear
 import SFT.Orientation.NeckLaw
+import SFT.Orientation.NeckLawForm
+import SFT.Orientation.NeckLawSec
+import SFT.Orientation.NeckLawStack
+import SFT.Orientation.NeckLawSurf
 import SFT.Orientation.NeckLocal
 import SFT.Orientation.NeckNear
 import SFT.Orientation.NeckOperator
@@ -1286,6 +1290,7 @@ import SFT.Orientation.Stab
 import SFT.Orientation.StabFamily
 import SFT.Orientation.StabLocal
 import SFT.Orientation.StabNeck
+import SFT.Orientation.StackExt
 import SFT.Orientation.StackOrder
 import SFT.Orientation.StrongConj
 import SFT.Orientation.StrongConjExample
