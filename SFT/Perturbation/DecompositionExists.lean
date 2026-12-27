@@ -10,8 +10,8 @@ import SFT.Building.PlaneExample
 Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*, 1.6; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 8, 12 and 13.
 
 * `PieceModel`: a piece of a floor, on a surface `⨆ Y'`, with neighbourhoods of its punctures and nodal points such that the glued data are buildings, if the discs lie in them.
-* **`exists_pieceInput`**: for charts with natural families and sufficiently small discs the data `PieceInput` exist, for the pieces of the floors which are not trivial cylinders, if the discs on the trivial cylinders are linear and `j(v) = j` there.
-* **`exists_chart_hasPieceMaps`**: every building without trivial cylinders is the centre of a chart for which the pieces exist (`HasPieceMaps`).
+* **`exists_pieceInput`**: for charts with natural families and sufficiently small discs the data `PieceInput` exist, for the pieces of the floors which are not trivial cylinders.
+* **`exists_chart_hasPieceMaps`**: every building is the centre of a chart for which the pieces exist (`HasPieceMaps`).
 * `exists_hasPieceMaps_plane`: the plane in the ellipsoid, with one free puncture.
 -/
 
@@ -107,9 +107,9 @@ def targetProj_restr {I' : Type} [Fintype I'] {Y' : I' → NodalSurface 0} {C : 
   apply_emb := h ▸ R.apply_emb
   mem_range := h ▸ R.mem_range
 
-/-- **The data of the pieces exist** for charts with natural families and discs in the neighbourhoods `pieceNhd`. On the trivial cylinders the coordinates have to be linear and `j(v) = j`. -/
+/-- **The data of the pieces exist** for charts with natural families and discs in the neighbourhoods `pieceNhd`. -/
 theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.𝓕.IsNat ρ) (hdisc : ∀ z ∈ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts, (X.𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ pieceNhd X.hB z)
-    (hA : X.AreaNear) (hlin : LinearCyls X.𝓕.𝔅) (hj : ∀ᶠ v in 𝓝 (0 : X.𝓕.DefPar), ∀ x, X.B.IsTrivialCyl x → (sigmaACS fun c => (X.𝓕.S.G c).𝔡.j (v c)).J x = (NodedSurface.sigma X.Y).j.J x) :
+    (hA : X.AreaNear) :
     Nonempty (PieceInput X (bld X.hB).floorPieces) := by
   obtain ⟨ρ, h𝓕⟩ := hX
   let M := fun c => pieceModel X.hB c
@@ -140,8 +140,6 @@ theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.�
     not_cyl := fun c y => ?_
     inj := ?_
     area := hA
-    lin := hlin
-    jcyl := hj
     floor := fun c y y' => ?_
     good := fun c => ?_ }⟩
   · filter_upwards [eventually_all.2 h6] with v hv c ⟨c', y⟩
@@ -175,21 +173,20 @@ theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.�
 
 /-! ## 3. Existence -/
 
-/-- **Every building without trivial cylinders is the centre of a chart with the data of the pieces.** -/
-theorem exists_chart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) (hα : ∀ x, ¬ α.data.IsTrivialCyl x) :
+/-- **Every building is the centre of a chart with the data of the pieces.** -/
+theorem exists_chart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
     ∃ X : ChartData δ, Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ Nonempty (PieceInput X (bld X.hB).floorPieces) := by
   have area : ∀ {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} (hB : B.IsBuilding 3 (δ.δ 0).δ), _ := fun {I} _ {Y B} hB => exists_integral_model (H := H) (I := I) (Y := Y) (B := B) hB
   obtain ⟨X, -, ⟨f⟩, h2, h3, h4⟩ := Building.exists_nat_chartData_discs δ (fun hB z => pieceNhd hB z ∩ (area hB).choose z) (fun hB z => inter_mem (pieceNhd_mem hB z) ((area hB).choose_spec.1 z)) α isCutoff_stdCutoff
-  have hc : ∀ x, ¬ X.B.IsTrivialCyl x := fun x h => hα (f.φ.φ x) ((Building.isTrivialCyl_iso f x).2 h)
   have hA : X.AreaNear := by
     refine ((area X.hB).choose_spec.2 X.𝓕 (fun z hz => (h4 z hz).trans inter_subset_right) X.L X.R X.hβ X.h₀).mono fun p hp hpO => ?_
     exact hp (ChartData.r_nonneg hpO) (ChartData.mem_O_iff.1 hpO).1.2.2.2.1
-  exact ⟨X, ⟨f⟩, h2, exists_pieceInput X h3 (fun z hz => (h4 z hz).trans inter_subset_left) hA (linearCyls_of_empty hc _) (Eventually.of_forall fun v x hx => absurd hx (hc x))⟩
+  exact ⟨X, ⟨f⟩, h2, exists_pieceInput X h3 (fun z hz => (h4 z hz).trans inter_subset_left) hA⟩
 
-/-- **The pieces exist** for a chart at every building without trivial cylinders. -/
-theorem exists_chart_hasPieceMaps [CompactSpace Q] [HasProperEmbedding E Q] [Nonempty Q] (α : Building H 3 (δ.δ 0).δ) (hα : ∀ x, ¬ α.data.IsTrivialCyl x) :
+/-- **The pieces exist** for a chart at every building. -/
+theorem exists_chart_hasPieceMaps [CompactSpace Q] [HasProperEmbedding E Q] [Nonempty Q] (α : Building H 3 (δ.δ 0).δ) :
     ∃ X : ChartData δ, Nonempty (Building.Iso (bld X.hB) α) ∧ ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, HasPieceMaps stdRho X 𝔛.fam fun b y s => s = 𝔛.e b y := by
-  obtain ⟨X, h1, -, ⟨𝔛⟩⟩ := exists_chart_pieceInput α hα
+  obtain ⟨X, h1, -, ⟨𝔛⟩⟩ := exists_chart_pieceInput α
   exact ⟨X, h1, 𝔛, 𝔛.hasPieceMaps fun _ _ _ => rfl⟩
 
 open Ellipsoid in
@@ -200,7 +197,7 @@ theorem exists_hasPieceMaps_plane {b : ℝ} (hb : 1 ≤ b) (hirr : Irrational b)
   obtain ⟨δ⟩ := exists_weightSequence (ellCJ hb) hn
   let α : Building (ellSH hb) 3 (δ.δ 0).δ := ⟨spheres Unit, planeData hb, isBuilding_plane hb le_rfl (fun o => ((δ.δ 0).pos o).le) (δ.δ 0).lt⟩
   have : Nonempty S3 := ⟨plane 0⟩
-  obtain ⟨X, ⟨f⟩, 𝔛, h⟩ := exists_chart_hasPieceMaps α (not_isTrivialCyl_plane hb)
+  obtain ⟨X, ⟨f⟩, 𝔛, h⟩ := exists_chart_hasPieceMaps α
   have hp : sp () zeroS ∈ α.data.pos := rfl
   rw [← f.pos] at hp
   obtain ⟨x, hx, -⟩ := hp

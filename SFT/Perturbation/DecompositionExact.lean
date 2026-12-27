@@ -100,7 +100,7 @@ theorem PieceInput.exists_decomposition [Finite K] (hσ : 0 ≤ σ) (hL : 0 < L)
     (hφ : IsRawCharts Γf S (Real.exp (-σ)) z q φ) (SG : SurfaceGluing Γf S (Real.exp (-σ)) m z hp q φ) (V : IsValued Γf S (Real.exp (-σ)) L z hp SG.Θr) (hbd : 𝔛.IsOuter Γf S (Real.exp (-σ)) z) (hmk : IsMarked Γf S (Real.exp (-σ)) z)
     (hm : m < (1 / 2 * Real.exp (-2 * Real.pi * (L + 4))) ^ 2) (hq : ∀ b, q b ∈ (𝔛.fam b).O) (d : K → DiscFam δ) (N : ∀ b, ∀ x : ((𝔛.fam b).surf (q b)).S, Set (CoordAt ((𝔛.fam b).surf (q b)) x))
     (hd : ∀ w ∈ rawFree q, ∃ h : ((𝔛.fam w.1).surf (q w.1)).IsHolChart (φ w) w.2, d w.1 ((𝔛.fam w.1).glued (q w.1) (hq w.1)) w.2 = DiscAt.mk (CoordAt.ofChart h) ∧ CoordAt.ofChart h ∈ N w.1 w.2) :
-    ∃ Dec : Decomposition stdRho L d (fun b => (𝔛.fam b).glued (q b) (hq b)) (X.glued z.2 hp), Dec.IsExact N ∧ ∀ b y, Dec.Θ ⟨b, y⟩ = SG.Θ ⟨b, y⟩ := by
+    ∃ Dec : Decomposition stdRho L d (fun b => (𝔛.fam b).glued (q b) (hq b)) (X.glued z.2 hp), Dec.IsExact N ∧ (∀ b y, Dec.Θ ⟨b, y⟩ = SG.Θ ⟨b, y⟩) ∧ Dec.𝔓 = SG.𝔓 ∧ Dec.φ = φ := by
   have hρ := Real.exp_pos (-σ)
   have hρ1 : Real.exp (-σ) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
   have hB := X.hB
@@ -192,7 +192,7 @@ theorem PieceInput.exists_decomposition [Finite K] (hσ : 0 ≤ σ) (hL : 0 < L)
           simp only [h4]) (p := (s, t)) hs
       rw [← hpol b y₀ hy₀ x hx (s, t) hs] at h1
       exact h1 }
-  refine ⟨Dec, ?_, fun b y => rfl⟩
+  refine ⟨Dec, ?_, fun b y => rfl, rfl, rfl⟩
   exact {
     coord := fun e he => by
       obtain ⟨h, -, h1⟩ := hd e (hfree he)

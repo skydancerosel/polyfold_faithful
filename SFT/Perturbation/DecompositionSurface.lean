@@ -1,11 +1,12 @@
 import SFT.Perturbation.DecompositionRead
+import SFT.Perturbation.CylinderGermFamily
 
 /-!
 # The glued surfaces are glued from the surfaces of the pieces
 
 Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*, 1.6; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 8, 12 and 13.
 
-* `PieceDiscs`: the changes of the coordinates at the nodal points and free punctures of `B`: the identity at the nodes inside the pieces and at the punctures of the trivial cylinders.
+* `PieceDiscs`: the changes of the coordinates at the nodal points and free punctures of `B`: the identity at the nodes inside the pieces, and germs for which the trivial cylinders are linear (`IsCylGerm`) at their punctures.
 * `IsRawCharts`: charts `φ_e` of the members `β_b` at their free punctures with `φ_e = g/ρ`, `g` the given coordinate. `exists_rawCharts`: they exist.
 * `SurfaceGluing.Carries`: the gluing carries the coordinates at the free punctures of the members which are not paired to coordinates `ζ exp E(…, ζ)` in the discs of the chart.
 * `PieceCyls`: the trivial cylinders between the pieces with their parametrizations, as functions of `(τ, p)`; `PieceInput.exists_pieceCyls`: they exist. `SurfaceGluing.IsThrough`: the ends which are paired do not depend on `(τ, p)`, and in the discs `Θ` is given by the representatives `repAll`.
@@ -55,8 +56,9 @@ structure PieceDiscs : Prop where
   inv : ∀ c x, ∀ w ∈ OΛ c, ∀ z, (Γf c x).G (w, (Γf' c x).G (w, z)) = z ∧ (Γf' c x).G (w, (Γf c x).G (w, z)) = z
   /-- nothing is changed at the nodes inside the pieces -/
   inner : ∀ i (x : nodalPts (X.Y i)), (.inl ⟨i, x⟩ : RawEnd X.B) ∈ innerEnds 𝔛.hC 𝔛.hR 𝔛.hI → ∀ w ∈ OΛ i, ∀ z, ((D i).Γ x).G (w, z) = z
-  /-- nothing is changed on the trivial cylinders -/
-  cyl : ∀ x : RawEnd X.B, X.B.IsTrivialCyl x.pt → ∀ w : (∀ c, Λ × (X.𝓕.T.F c).𝔡.E), (∀ c, w c ∈ OΛ c) → ∀ z, rawMap Γf D w x z = z
+  /-- at the punctures of the trivial cylinders the coordinates have germs for which the cylinders are linear -/
+  cyl : ∃ G : ∀ c, (X.Y c).S → (X.𝓕.S.G c).𝔡.E × ℂ → ℂ, IsCylGerm X.𝓕 G ∧ ∃ r > 0, ∀ x : RawEnd X.B, X.B.IsTrivialCyl x.pt → ∀ w : (∀ c, Λ × (X.𝓕.T.F c).𝔡.E), (∀ c, w c ∈ OΛ c) → ∀ ζ : ℂ, ‖ζ‖ < r →
+    rawMap Γf D w x ζ = ζ * Complex.exp (G x.pt.1 x.pt.2 ((w x.pt.1).2, ζ))
 
 variable {𝔛 D Γf Γf'} (S : ∀ c, VaryGluing (X.𝓕.T.F c) (D c) τ₀)
 
@@ -101,6 +103,12 @@ def SurfaceGluing.Carries {ρ m : ℝ} {z : Λ × X.Sp 0} {hp : z.2 ∈ X.O} {q 
   ∀ f : FreePunct X.B, IsCoord (endExpr Ec z f) ∧ ∀ w ∈ rawFree q, w ∉ SG.𝔓.A → SG.Θ w = X.pr z.2 f.1 → ∀ e : (∀ ζ : (surf X z.2).S, DiscAt (surf X z.2) ζ), Reads X z.2 f.2 e (endExpr Ec z f) →
     ∃ h : CoordAt (surf X z.2) (X.pr z.2 f.1), e (X.pr z.2 f.1) = DiscAt.mk h ∧ ∃ κ : ℂ, ∀ᶠ ζ in 𝓝 w, h.1 (SG.Θ ζ) = κ * (endDiscs φ).h w ζ
 
+variable (Γf) in
+/-- **`ζ exp E_f(z, ζ)` is the coordinate `h_f` at the free puncture `f`**, in the disc of the chart, for `z` near `(τ₀, centre)`. -/
+def IsEndCoords (Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ) : Prop :=
+  ∀ f : FreePunct X.B, ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), IsCoord (endExpr Ec z f) ∧ ∀ (hp : z.2 ∈ X.O) (Θr : (NodedSurface.sigma X.Y).S → (X.glued z.2 hp).dom.S), IsRaw S z hp Θr →
+    ∀ e : (∀ ζ : (surf X z.2).S, DiscAt (surf X z.2) ζ), Reads X z.2 f.2 e (endExpr Ec z f) → ∃ h : CoordAt (surf X z.2) (X.pr z.2 f.1), e (X.pr z.2 f.1) = DiscAt.mk h ∧ ∀ᶠ y in 𝓝 f.1, h.1 (Θr y) = rawMap Γf D (rawPar S z) (.inr f) (X.𝓕.𝔅.free f.1 f.2 y)
+
 variable (𝔛 Γf) in
 /-- **The trivial cylinders between the pieces**: the components `C_i` which contain no points of the pieces, with their ends, and parametrizations `g₁`, `g₂` from both ends which are holomorphic for the structures `j(z)`, `z = (τ, p)`. Only `g₁`, `g₂` depend on `z`. -/
 structure PieceCyls where
@@ -143,20 +151,36 @@ def SurfaceGluing.IsThrough {ρ m : ℝ} {z : Λ × X.Sp 0} {hp : z.2 ∈ X.O} {
 theorem eventually_rawPar_mem [CompactSpace Q] : ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), ∀ c, rawPar S z c ∈ OΛ c :=
   eventually_all.2 fun c => (tendsto_splitPar (𝓕 := X.𝓕) (Λ := Λ) X.v₀ c).eventually ((S c).mem.mono fun _ h => h.1)
 
-/-- **The trivial cylinders exist**, for linear coordinates and constant structures on them. -/
+/-- The parameters of the complex structures depend continuously on `z = (τ, p)` near the centre. -/
+theorem eventually_continuousAt_rawDef [CompactSpace Q] : ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), ContinuousAt (fun z : Λ × X.Sp 0 => (fun c => (rawPar S z c).2 : X.𝓕.DefPar)) z := by
+  have h1 : ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), z.2.1 ∈ glueOpen X.hB := ((continuous_fst.comp continuous_snd).tendsto (τ₀, X.center)).eventually ((isOpen_glueOpen X.hB).mem_nhds (center_glueReg (𝓕 := X.𝓕) X.v₀).mem)
+  filter_upwards [h1, eventually_all.2 fun c => (tendsto_splitPar (𝓕 := X.𝓕) (Λ := Λ) (τ₀ := τ₀) X.v₀ c).eventually (S c).smooth] with z h2 h3
+  exact continuousAt_pi.2 fun c => ContinuousAt.comp (g := fun y => (S c).v y) (f := splitPar X.𝓕 c) (contDiffAt_snd.comp _ (h3 c)).continuousAt (continuousAt_splitPar (𝓕 := X.𝓕) (τ₀ := z.1) (p₀ := z.2) h2)
+
+/-- **The trivial cylinders exist**, for the coordinates of `PieceDiscs`. -/
 theorem PieceInput.exists_pieceCyls [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') : Nonempty (PieceCyls 𝔛 Γf S) := by
-  obtain ⟨ι, l, up, ℓ, 𝒵, hcov, hCl, hCc, hg₁, hg₂, hK⟩ := LinearCyls.exists_cylData 𝔛.hC 𝔛.hR 𝔛.hI 𝔛.lin X.hB 𝔛.cover 𝔛.not_cyl
-  have hcurve : ∀ᶠ z in 𝓝 (τ₀, X.center), ∀ (γ : ℂ → (NodedSurface.sigma X.Y).S) (t : ℂ), X.B.IsTrivialCyl (γ t) ∧ HolCurve (NodedSurface.sigma X.Y).j γ t → HolCurve (sigmaACS fun c => (X.𝓕.S.G c).𝔡.j (rawPar S z c).2) γ t := by
-    filter_upwards [(tendsto_rawDef (S := S)).eventually 𝔛.jcyl] with z a4
-    rintro γ t ⟨h1, T, h2, h3⟩
-    exact ⟨T, h2, fun v => (h3 v).trans (congrArg (fun A : E2 →L[ℝ] E2 => A (T v)) (a4 _ h1)).symm⟩
+  obtain ⟨G, hG, r, hr, hcyl⟩ := h𝔇.cyl
+  obtain ⟨ι, _, l, up, ℓ, e₁, e₂, g₁, g₂, hp, hcov, hcg, hK⟩ := hG.exists_cylData (hC := 𝔛.hC) (hR := 𝔛.hR) (hI := 𝔛.hI) X.hB 𝔛.cover 𝔛.not_cyl
+  obtain ⟨ρ₀, hρ₀, hK⟩ := hK r hr
+  have tv := tendsto_rawDef (S := S)
+  have hloc : LocallyConnectedSpace (NodedSurface.sigma X.Y).S := ChartedSpace.locallyConnectedSpace E2 _
+  have hcg' := tv.eventually hcg
+  have hpar : ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), ∀ t : ℂ, ContinuousAt (fun q : (Λ × X.Sp 0) × ℂ => ((fun c => (rawPar S q.1 c).2, q.2) : X.𝓕.DefPar × ℂ)) (z, t) := (eventually_continuousAt_rawDef S).mono fun z h t =>
+    ContinuousAt.prodMk (ContinuousAt.comp (g := fun z : Λ × X.Sp 0 => (fun c => (rawPar S z c).2 : X.𝓕.DefPar)) (f := Prod.fst) (x := (z, t)) h continuousAt_fst) continuousAt_snd
   exact ⟨{
-    ι := ι, l := l, up := up, ℓ := ℓ, C := 𝒵.C, e₁ := 𝒵.e₁, e₂ := 𝒵.e₂, s := 𝒵.s, g₁ := fun _ => 𝒵.g₁, g₂ := fun _ => 𝒵.g₂, ρ₀ := 1, ρ₀_pos := one_pos, cover := hcov, clopen := hCl, preconn := hCc
-    cont₁ := Eventually.of_forall fun _ i hi t => ContinuousAt.comp (g := 𝒵.g₁ i) (f := Prod.snd) (hg₁ i hi t).2.continuousAt continuousAt_snd
-    cont₂ := Eventually.of_forall fun _ i hi t => ContinuousAt.comp (g := 𝒵.g₂ i) (f := Prod.snd) (hg₂ i hi t).2.continuousAt continuousAt_snd
-    hol₁ := hcurve.mono fun z h i hi t => h _ t (hg₁ i hi t)
-    hol₂ := hcurve.mono fun z h i hi t => h _ t (hg₂ i hi t)
-    hyp := (eventually_rawPar_mem S).mono fun z hO c ρ hρ hρ1 => hK (rawMap Γf D (rawPar S z)) (fun x hx ζ => h𝔇.cyl x hx _ hO ζ) c ρ hρ hρ1 }⟩
+    ι := ι, l := l, up := up, ℓ := ℓ, C := fun i => connectedComponent (e₁ i).pt, e₁ := e₁, e₂ := e₂, s := fun _ => 1, g₁ := fun z => g₁ fun c => (rawPar S z c).2, g₂ := fun z => g₂ fun c => (rawPar S z c).2, ρ₀ := ρ₀, ρ₀_pos := hρ₀, cover := hcov
+    clopen := fun i _ => ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩, preconn := fun i _ => isPreconnected_connectedComponent
+    cont₁ := (hcg'.and hpar).mono fun z h i _ t => ContinuousAt.comp (g := fun q : X.𝓕.DefPar × ℂ => g₁ q.1 i q.2) (f := fun q : (Λ × X.Sp 0) × ℂ => (fun c => (rawPar S q.1 c).2, q.2)) (x := (z, t))
+      (h.1 i t).1.2.2 (h.2 t)
+    cont₂ := (hcg'.and hpar).mono fun z h i _ t => ContinuousAt.comp (g := fun q : X.𝓕.DefPar × ℂ => g₂ q.1 i q.2) (f := fun q : (Λ × X.Sp 0) × ℂ => (fun c => (rawPar S q.1 c).2, q.2)) (x := (z, t))
+      (h.1 i t).2.2.2 (h.2 t)
+    hol₁ := hcg'.mono fun z h i _ t => (h i t).1.2.1
+    hol₂ := hcg'.mono fun z h i _ t => (h i t).2.2.1
+    hyp := by
+      filter_upwards [tv.eventually hK, eventually_rawPar_mem S] with z h hO c ρ hρ hρ'
+      have h1 := h (rawMap Γf D (rawPar S z)) (fun x hx => ⟨isDiscMap_raw Γf Γf' hO h𝔇.inv x, fun ζ hζ => hcyl x hx _ hO ζ hζ⟩) c ρ hρ hρ'
+      simp only [one_div]
+      exact h1 }⟩
 
 /-- Every coordinate is given by a family of classes. -/
 theorem exists_reads_of {p : X.Sp 0} {y : (NodedSurface.sigma X.Y).S} (hy : y ∈ X.B.neg ∪ X.B.pos) {k : ℂ → ℂ} (hk : IsCoord k) : ∃ e : (∀ ζ : (surf X p).S, DiscAt (surf X p) ζ), Reads X p hy e k := by
@@ -165,13 +189,13 @@ theorem exists_reads_of {p : X.Sp 0} {y : (NodedSurface.sigma X.Y).S} (hy : y �
   exact ⟨Function.update (fun _ => DiscAt.mk (Classical.arbitrary _)) _ d, hd _ (Function.update_self _ _ _)⟩
 
 /-- **The gluing exists near `(τ₀, centre)`**, for all small `ρ`, carries the coordinates at the ends, and is given by representatives in the discs. -/
-theorem PieceInput.eventually_surfaceGluing_ends [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') (𝒞 : PieceCyls 𝔛 Γf S) : ∃ Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ, (∀ f, IsHolFam (Ec f) (τ₀, 0)) ∧
+theorem PieceInput.eventually_surfaceGluing_ends [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') (𝒞 : PieceCyls 𝔛 Γf S) : ∃ Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ, (∀ f, IsHolFam (Ec f) (τ₀, 0)) ∧ IsEndCoords Γf S Ec ∧
     ∃ ρ₀ > 0, ρ₀ ≤ 1 ∧ ∀ ρ, 0 < ρ → ρ ≤ ρ₀ → ∀ m, 0 < m → m ≤ 1 → ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
       ∀ (hp : z.2 ∈ X.O) (q : ∀ b, (𝔛.fam b).Sp 0), 𝔛.IsPar S z q → ∀ φ, IsRawCharts Γf S ρ z q φ → ∃ SG : SurfaceGluing Γf S ρ m z hp q φ, SG.Carries S Ec ∧ SG.IsThrough S 𝒞 := by
   classical
   have hfF : Finite (FreePunct X.B) := (X.hB.finite_neg.union X.hB.finite_pos).to_subtype
   choose Ec hE1 hE2 using fun f : FreePunct X.B => exists_endCoord (Γf := Γf) S h𝔇.isOpen f
-  refine ⟨Ec, hE1, ?_⟩
+  refine ⟨Ec, hE1, hE2, ?_⟩
   obtain ⟨r₀, hr₀, hhol⟩ := exists_holFun_raw (𝓕 := X.𝓕) S Γf Γf' h𝔇.isOpen h𝔇.inv X.v₀
   obtain ⟨rS, hrS, hrS'⟩ : ∃ r > 0, ∀ c, r ≤ (S c).r := by
     have : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ c, r ≤ (S c).r := eventually_all.2 fun c => nhdsWithin_le_nhds ((eventually_lt_nhds (S c).r_pos).mono fun _ a => a.le)
@@ -302,7 +326,7 @@ theorem PieceInput.eventually_surfaceGluing_ends [CompactSpace Q] [Finite K] (h�
 /-- **The gluing exists near `(τ₀, centre)`**, for all small `ρ`. -/
 theorem PieceInput.eventually_surfaceGluing [CompactSpace Q] [Finite K] (h𝔇 : PieceDiscs 𝔛 D Γf Γf') : ∃ ρ₀ > 0, ρ₀ ≤ 1 ∧ ∀ ρ, 0 < ρ → ρ ≤ ρ₀ → ∀ m, 0 < m → m ≤ 1 → ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
     ∀ (hp : z.2 ∈ X.O) (q : ∀ b, (𝔛.fam b).Sp 0), 𝔛.IsPar S z q → ∀ φ, IsRawCharts Γf S ρ z q φ → Nonempty (SurfaceGluing Γf S ρ m z hp q φ) := by
-  obtain ⟨_, _, ρ₀, h1, h2, h3⟩ := PieceInput.eventually_surfaceGluing_ends S h𝔇 (PieceInput.exists_pieceCyls S h𝔇).some
+  obtain ⟨_, _, _, ρ₀, h1, h2, h3⟩ := PieceInput.eventually_surfaceGluing_ends S h𝔇 (PieceInput.exists_pieceCyls S h𝔇).some
   refine ⟨ρ₀, h1, h2, fun ρ a1 a2 m a3 a4 => (h3 ρ a1 a2 m a3 a4).mono fun z h hp q hq φ hφ => ?_⟩
   obtain ⟨SG, -⟩ := h hp q hq φ hφ
   exact ⟨SG⟩

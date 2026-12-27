@@ -7,8 +7,9 @@ import SFT.Perturbation.DiscFamilyScale
 
 Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*, 1.6; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 8, 12 and 13.
 
-* **`PieceInput.exists_pieceDiscs`**: families of discs with the germs `ζ exp G_z(τ, ζ)` at the free punctures of the pieces, and the given discs at the other special points.
+* **`PieceInput.exists_pieceDiscs`**: families of discs with the germs `ζ exp G_z(τ, ζ)` at the free punctures of the pieces, germs at the punctures of the trivial cylinders for which these are linear, and the given discs at the other special points.
 * `PieceInput.exists_isOuter`: a lower bound for the coordinates on the outer parts of the discs.
+* **`PieceInput.exists_pieceMaps`**: the pieces, with one gluing of the surfaces (`SurfaceGluing`) behind all decompositions of a building; it carries the coordinates at the ends (`Carries`) and is given by representatives (`IsThrough`).
 * **`PieceInput.hasPieceMaps`**: the pieces exist (`HasPieceMaps`) for all families of coordinates, if the chart and the families of the pieces satisfy `PieceInput`.
 -/
 
@@ -38,14 +39,23 @@ theorem PieceInput.exists_pieceDiscs {G : ∀ b, (NodedSurface.sigma (𝔛.Y' b)
     ∃ (OΛ : ∀ c, Set (Λ × (X.𝓕.T.F c).𝔡.E)) (D : ∀ c, NodalDiscs (X.Y c) (Λ × (X.𝓕.T.F c).𝔡.E) (OΛ c)) (Γf Γf' : ∀ c, (X.Y c).S → DiscFamily (Λ × (X.𝓕.T.F c).𝔡.E) (OΛ c)),
       (∀ c, (τ₀, (0 : (X.𝓕.T.F c).𝔡.E)) ∈ OΛ c) ∧ PieceDiscs 𝔛 D Γf Γf' ∧ DiscsRead 𝔛 D Γf G := by
   classical
-  let Sel : (NodedSurface.sigma X.Y).S → Prop := fun s => ∃ b, ∃ y ∈ (𝔛.C b).neg ∪ (𝔛.C b).pos, 𝔛.e b y = s
+  let Fr : (NodedSurface.sigma X.Y).S → Prop := fun s => ∃ b, ∃ y ∈ (𝔛.C b).neg ∪ (𝔛.C b).pos, 𝔛.e b y = s
+  let Cy : (NodedSurface.sigma X.Y).S → Prop := fun s => s ∈ X.B.punct ∧ X.B.IsTrivialCyl s
+  let Sel : (NodedSurface.sigma X.Y).S → Prop := fun s => Fr s ∨ Cy s
+  obtain ⟨Gc, hGc, hGc'⟩ := exists_isCylGerm X.𝓕 X.hB
   have hfin : ∀ c, Finite {x : (X.Y c).S // Sel ⟨c, x⟩} := fun c => by
     refine (Set.Finite.subset (X.hB.finite_punct.preimage (f := fun x : (X.Y c).S => (⟨c, x⟩ : (NodedSurface.sigma X.Y).S)) (sigma_mk_injective (β := fun c => (X.Y c).S)).injOn) ?_).to_subtype
-    rintro x ⟨b, y, hy, h⟩
-    change (⟨c, x⟩ : (NodedSurface.sigma X.Y).S) ∈ X.B.punct
-    rw [← h]; exact ((𝔛.hR b).punct y).2 (mem_punct_of_free hy)
-  let g : ∀ c, {x : (X.Y c).S // Sel ⟨c, x⟩} → (Λ × (X.𝓕.T.F c).𝔡.E) × ℂ → ℂ := fun c x q => G x.2.choose x.2.choose_spec.choose (q.1.1, q.2)
-  have hg : ∀ c x, IsHolFam (g c x) (τ₀, (0 : (X.𝓕.T.F c).𝔡.E)) := fun c x => (hG _ _ x.2.choose_spec.choose_spec.1).comp_clm (ContinuousLinearMap.fst ℝ Λ (X.𝓕.T.F c).𝔡.E) rfl
+    rintro x (⟨b, y, hy, h⟩ | h)
+    · change (⟨c, x⟩ : (NodedSurface.sigma X.Y).S) ∈ X.B.punct
+      rw [← h]; exact ((𝔛.hR b).punct y).2 (mem_punct_of_free hy)
+    · exact h.1
+  let g : ∀ c, {x : (X.Y c).S // Sel ⟨c, x⟩} → (Λ × (X.𝓕.T.F c).𝔡.E) × ℂ → ℂ := fun c x => if h : Fr ⟨c, x.1⟩ then fun q => G h.choose h.choose_spec.choose (q.1.1, q.2) else fun q => Gc c x.1 (q.1.2, q.2)
+  have g1 : ∀ c x (h : Fr ⟨c, x.1⟩), g c x = fun q => G h.choose h.choose_spec.choose (q.1.1, q.2) := fun c x h => dif_pos h
+  have g2 : ∀ c x, ¬ Fr ⟨c, x.1⟩ → g c x = fun q => Gc c x.1 (q.1.2, q.2) := fun c x h => dif_neg h
+  have hg : ∀ c x, IsHolFam (g c x) (τ₀, (0 : (X.𝓕.T.F c).𝔡.E)) := fun c x => by
+    by_cases h : Fr ⟨c, x.1⟩
+    · rw [g1 c x h]; exact (hG _ _ h.choose_spec.choose_spec.1).comp_clm (ContinuousLinearMap.fst ℝ Λ (X.𝓕.T.F c).𝔡.E) rfl
+    · rw [g2 c x h]; exact (hGc c x.1).comp_clm (ContinuousLinearMap.snd ℝ Λ (X.𝓕.T.F c).𝔡.E) rfl
   choose OΛ Γ₀ Γ₀' r hO h0 hr h1 h2 using fun c => exists_discFamilies_full (hg c)
   let Γ : ∀ c, (X.Y c).S → DiscFamily (Λ × (X.𝓕.T.F c).𝔡.E) (OΛ c) := fun c x => if h : Sel ⟨c, x⟩ then Γ₀ c ⟨x, h⟩ else DiscFamily.idFam (OΛ c)
   let Γ' : ∀ c, (X.Y c).S → DiscFamily (Λ × (X.𝓕.T.F c).𝔡.E) (OΛ c) := fun c x => if h : Sel ⟨c, x⟩ then Γ₀' c ⟨x, h⟩ else DiscFamily.idFam (OΛ c)
@@ -65,29 +75,31 @@ theorem PieceInput.exists_pieceDiscs {G : ∀ b, (NodedSurface.sigma (𝔛.Y' b)
     have h3 : (⟨b, y⟩ : Σ b, (NodedSurface.sigma (𝔛.Y' b)).S) = ⟨b', y'⟩ := 𝔛.inj h
     obtain ⟨rfl, h4⟩ := Sigma.mk.inj h3
     rw [eq_of_heq h4]
-  refine ⟨OΛ, D, Γ, Γ', h0, ⟨hO, hinv, ?_, ?_⟩, ?_⟩
+  obtain ⟨ρ, hρ, hρr⟩ : ∃ ρ > 0, ∀ c, ρ ≤ r c := by
+    have : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ c, ρ ≤ r c := eventually_all.2 fun c => nhdsWithin_le_nhds ((eventually_lt_nhds (hr c)).mono fun _ a => a.le)
+    obtain ⟨ρ, a, b⟩ := (this.and self_mem_nhdsWithin).exists
+    exact ⟨ρ, b, a⟩
+  refine ⟨OΛ, D, Γ, Γ', h0, ⟨hO, hinv, ?_, Gc, hGc', ρ, hρ, ?_⟩, ?_⟩
   · rintro i x ⟨b', x', hx'⟩ w hw z
+    have h3 : 𝔛.e b' ⟨x'.1, x'.2.1⟩ = ⟨i, x.1⟩ := (RawEnd.pt_map (𝔛.hC b') (𝔛.hR b') (𝔛.hI b') (.inl x')).symm.trans (congrArg RawEnd.pt hx')
     have hn : ¬ Sel ⟨i, x.1⟩ := by
-      rintro ⟨b, y, hy, h⟩
-      have h3 : 𝔛.e b' ⟨x'.1, x'.2.1⟩ = ⟨i, x.1⟩ := (RawEnd.pt_map (𝔛.hC b') (𝔛.hR b') (𝔛.hI b') (.inl x')).symm.trans (congrArg RawEnd.pt hx')
-      have h4 : (⟨b, y⟩ : Σ b, (NodedSurface.sigma (𝔛.Y' b)).S) = ⟨b', ⟨x'.1, x'.2.1⟩⟩ := 𝔛.inj (h.trans h3.symm)
-      obtain ⟨rfl, h5⟩ := Sigma.mk.inj h4
-      obtain rfl := eq_of_heq h5
-      exact Set.disjoint_left.1 (𝔛.hC b).free_nodal (hy.elim (fun h => Or.inl (Or.inl h)) Or.inr) (mem_nodalPts_sigma.2 x'.2.2)
+      rintro (⟨b, y, hy, h⟩ | h)
+      · have h4 : (⟨b, y⟩ : Σ b, (NodedSurface.sigma (𝔛.Y' b)).S) = ⟨b', ⟨x'.1, x'.2.1⟩⟩ := 𝔛.inj (h.trans h3.symm)
+        obtain ⟨rfl, h5⟩ := Sigma.mk.inj h4
+        obtain rfl := eq_of_heq h5
+        exact Set.disjoint_left.1 (𝔛.hC b).free_nodal (hy.elim (fun h => Or.inl (Or.inl h)) Or.inr) (mem_nodalPts_sigma.2 x'.2.2)
+      · exact 𝔛.not_cyl b' _ (h3 ▸ h.2)
     change (Γ i x.1).G (w, z) = z
     rw [e2 _ _ hn]; rfl
-  · intro x hx w hw z
-    rw [hraw, e2 _ _ ?_]
-    · rfl
-    · rintro ⟨b, y, -, h⟩
+  · intro x hx w hw ζ hζ
+    have hp : Cy ⟨x.pt.1, x.pt.2⟩ := ⟨IsTrivialCyl_punct hx (x.pt_mem.elim (fun h => BuildingData.punct_subset_special h) Or.inr) mem_connectedComponent, hx⟩
+    have hf : ¬ Fr ⟨x.pt.1, x.pt.2⟩ := by
+      rintro ⟨b, y, -, h⟩
       exact 𝔛.not_cyl b y (h ▸ hx)
-  · obtain ⟨ρ, hρ, hρr⟩ : ∃ ρ > 0, ∀ c, ρ ≤ r c := by
-      have : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ c, ρ ≤ r c := eventually_all.2 fun c => nhdsWithin_le_nhds ((eventually_lt_nhds (hr c)).mono fun _ a => a.le)
-      obtain ⟨ρ, a, b⟩ := (this.and self_mem_nhdsWithin).exists
-      exact ⟨ρ, b, a⟩
-    refine ⟨ρ, hρ, fun b y hy x hx τ w hw ζ hζ => ?_⟩
-    have hs : Sel ⟨x.pt.1, x.pt.2⟩ := ⟨b, y, hy, hx⟩
-    rw [hraw, e1 _ _ hs, h2 _ _ _ (hw _).1 ζ (hζ.trans (hρr _))]
+    rw [hraw, e1 _ _ (Or.inr hp), h2 _ _ _ (hw _) ζ (hζ.le.trans (hρr _)), g2 _ _ hf]
+  · refine ⟨ρ, hρ, fun b y hy x hx τ w hw ζ hζ => ?_⟩
+    have hs : Fr ⟨x.pt.1, x.pt.2⟩ := ⟨b, y, hy, hx⟩
+    rw [hraw, e1 _ _ (Or.inl hs), h2 _ _ _ (hw _).1 ζ (hζ.trans (hρr _)), g1 _ _ hs]
     change ζ * Complex.exp (G hs.choose hs.choose_spec.choose ((w x.pt.1).1, ζ)) = _
     rw [huniq _ _ b y (hs.choose_spec.choose_spec.2.trans hx.symm), (hw _).2]
 
@@ -134,22 +146,34 @@ theorem PieceDiscs.nodeOf_mem (h𝔇 : PieceDiscs 𝔛 D Γf Γf') (b : K) (k : 
     rwa [partner_partner] at h6
 
 variable (𝔛) in
-/-- **The pieces exist**, for all families of coordinates at their free punctures: the maps `Q_L`, and the exact decompositions of the buildings `Ψ(p)`, `p` near the centre, into the members `Q_{L, b}(τ, p)`. -/
-theorem PieceInput.hasPieceMaps [Finite K] [Nonempty Q] {R : ∀ b, (NodedSurface.sigma (𝔛.fam b).Y).S → (NodedSurface.sigma X.Y).S → Prop}
-    (hR : ∀ b y, y ∉ (𝔛.C b).punct ∪ (NodedSurface.sigma (𝔛.Y' b)).nodalPts → R b y (𝔛.e b y)) : HasPieceMaps stdRho X 𝔛.fam R := by
-  intro Λ _ _ _ G τ₀ hG
+/-- **The pieces with their gluings.** For all large `σ` there are pieces `M` (`PieceMaps`) such that for every test, for large `L` and for `(τ, p)` near `(τ₀, centre)`, there is one gluing `SG` of the surface of `p` from the surfaces of the members `Q_{L, b}(τ, p)` with the following properties:
+it carries the coordinates at the ends to `ζ exp E(…, ζ)`, it is given by representatives in the discs, and for all fields `d_b` with the given coordinates `Ψ(p)` has an exact decomposition with this gluing. The data `D`, `Γf`, `S`, `𝒞`, `E` do not depend on `σ`, on the test, on `L` and on `(τ, p)`. -/
+theorem PieceInput.exists_pieceMaps [Finite K] [Nonempty Q] {R : ∀ b, (NodedSurface.sigma (𝔛.fam b).Y).S → (NodedSurface.sigma X.Y).S → Prop}
+    (hR : ∀ b y, y ∉ (𝔛.C b).punct ∪ (NodedSurface.sigma (𝔛.Y' b)).nodalPts → R b y (𝔛.e b y)) {G : ∀ b, (NodedSurface.sigma (𝔛.fam b).Y).S → Λ × ℂ → ℂ} (hG : ∀ b, ∀ y ∈ (𝔛.fam b).B.neg ∪ (𝔛.fam b).B.pos, IsHolFam (G b y) τ₀) :
+    ∃ (OΛ : ∀ c, Set (Λ × (X.𝓕.T.F c).𝔡.E)) (D : ∀ c, NodalDiscs (X.Y c) (Λ × (X.𝓕.T.F c).𝔡.E) (OΛ c)) (Γf Γf' : ∀ c, (X.Y c).S → DiscFamily (Λ × (X.𝓕.T.F c).𝔡.E) (OΛ c)) (S : ∀ c, VaryGluing (X.𝓕.T.F c) (D c) τ₀)
+      (𝒞 : PieceCyls 𝔛 Γf S) (Ec : ∀ f : FreePunct X.B, (Λ × (X.𝓕.T.F f.1.1).Param) × ℂ → ℂ), PieceDiscs 𝔛 D Γf Γf' ∧ DiscsRead 𝔛 D Γf G ∧ (∀ f, IsHolFam (Ec f) (τ₀, 0)) ∧ IsEndCoords Γf S Ec ∧
+      ∀ᶠ σ : ℝ in atTop, ∃ M : PieceMaps stdRho X 𝔛.fam R (fun b z q => G b z q + σ) τ₀,
+        ∀ 𝒩 : NearTest (fun b => NodedSurface.sigma (𝔛.fam b).Y) (NodedSurface.sigma X.Y) (fun b => (𝔛.fam b).B.punct ∪ (NodedSurface.sigma (𝔛.fam b).Y).nodalPts) R, ∀ᶠ L in atTop, ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
+          ∀ hp : z.2 ∈ X.O, ∃ (hq : ∀ b, M.Q L b z ∈ (𝔛.fam b).O) (m : ℝ) (φ : ∀ e : Σ b, ((𝔛.fam b).surf (M.Q L b z)).S, OpenPartialHomeomorph ((𝔛.fam e.1).surf (M.Q L e.1 z)).S ℂ)
+            (SG : SurfaceGluing Γf S (Real.exp (-σ)) m z hp (fun b => M.Q L b z) φ), IsRawCharts Γf S (Real.exp (-σ)) z (fun b => M.Q L b z) φ ∧ SG.Carries S Ec ∧ SG.IsThrough S 𝒞 ∧ ∀ d : K → DiscFam δ,
+              (∀ b, ∀ y ∈ (𝔛.fam b).B.neg ∪ (𝔛.fam b).B.pos, ∀ h ∈ (𝔛.fam b).readDiscs (fun y p => G b y p + σ) z.1 (M.Q L b z) ((𝔛.fam b).pr (M.Q L b z) y), d b ((𝔛.fam b).glued (M.Q L b z) (hq b)) ((𝔛.fam b).pr (M.Q L b z) y) = DiscAt.mk h) →
+              (∀ w ∈ rawFree (𝔛 := 𝔛) (fun b => M.Q L b z), ∃ h : ((𝔛.fam w.1).surf (M.Q L w.1 z)).IsHolChart (φ w) w.2, d w.1 ((𝔛.fam w.1).glued (M.Q L w.1 z) (hq w.1)) w.2 = DiscAt.mk (CoordAt.ofChart h)) ∧
+              ∃ Dec : Decomposition stdRho L d (fun b => (𝔛.fam b).glued (M.Q L b z) (hq b)) (X.glued z.2 hp), Dec.IsExact (fun b => (𝔛.fam b).readDiscs (fun y p => G b y p + σ) z.1 (M.Q L b z)) ∧
+                (∀ b i, ∀ y ∈ 𝒩.C b i, ∃ s ∈ 𝒩.V b i, Dec.Θ ⟨b, (𝔛.fam b).pr (M.Q L b z) y⟩ = X.pr z.2 s) ∧ (∀ b y, Dec.Θ ⟨b, y⟩ = SG.Θ ⟨b, y⟩) ∧ Dec.𝔓 = SG.𝔓 ∧ Dec.φ = φ := by
   obtain ⟨OΛ, D, Γf, Γf', h0, h𝔇, hread⟩ := 𝔛.exists_pieceDiscs hG
   have S : ∀ c, VaryGluing (X.𝓕.T.F c) (D c) τ₀ := fun c => (exists_varyGluing (D c) (X.𝓕.T.isUniformizing c) (h𝔇.isOpen c) (h0 c)).some
   obtain ⟨Θ, -, hΘs, -, hΘ, -⟩ := exists_contDiff_change X.isProperEmbedding (stdChoice E Q).isEmb
   have one := fun b => exists_onePieceMap X S (A := idNodes D) (𝔛.lam b) (fun P => stdLoop P.1) Θ Γf Γf' (𝔛.hC b) (𝔛.hR b) (𝔛.hD b) (𝔛.hL b) (fun c x hx => hx x rfl) (h𝔇.nodeOf_mem b) (𝔛.hβ' b) hΘs hΘ h𝔇.isOpen h𝔇.inv (𝔛.h₁ b)
   choose W₀ Q₀ hW₀ core theta near smooth vals using one
-  obtain ⟨ρ₁, hρ₁, hρ₁1, hsurf⟩ := PieceInput.eventually_surfaceGluing S h𝔇
+  let 𝒞 : PieceCyls 𝔛 Γf S := (PieceInput.exists_pieceCyls S h𝔇).some
+  obtain ⟨Ec, hEc, hEc', ρ₁, hρ₁, hρ₁1, hsurf⟩ := PieceInput.eventually_surfaceGluing_ends S h𝔇 𝒞
   obtain ⟨ρ₂, hρ₂, -, hcharts⟩ := exists_rawCharts S h𝔇 hread
   obtain ⟨σ₀, hout⟩ := PieceInput.exists_isOuter S h𝔇 h0
   obtain ⟨rS, hrS, hrS'⟩ : ∃ r > 0, ∀ c, r ≤ (S c).r := by
     have : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ c, r ≤ (S c).r := eventually_all.2 fun c => nhdsWithin_le_nhds ((eventually_lt_nhds (S c).r_pos).mono fun _ a => a.le)
     obtain ⟨r, a, b⟩ := (this.and self_mem_nhdsWithin).exists
     exact ⟨r, b, a⟩
+  refine ⟨OΛ, D, Γf, Γf', S, 𝒞, Ec, h𝔇, hread, hEc, hEc', ?_⟩
   filter_upwards [Real.tendsto_exp_neg_atTop_nhds_zero.eventually (eventually_lt_nhds (lt_min hρ₁ (lt_min hρ₂ hrS))), eventually_ge_atTop σ₀, eventually_ge_atTop 0] with σ hσ1 hσ2 hσ0
   have hρ := Real.exp_pos (-σ)
   have hρ1 : Real.exp (-σ) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
@@ -159,19 +183,17 @@ theorem PieceInput.hasPieceMaps [Finite K] [Nonempty Q] {R : ∀ b, (NodedSurfac
     have h1 := (hσ1.trans_le ((min_le_right _ _).trans (min_le_right _ _))).le.trans (hrS' c)
     linarith
   have shift : Tendsto (fun L : ℝ => L + σ / (2 * Real.pi)) atTop atTop := tendsto_atTop_add_const_right _ _ tendsto_id
-  refine ⟨{
-    Q := fun L b => Q₀ b (L + σ / (2 * Real.pi))
-    core := fun b K₁ hK₁ => ?_
-    near := fun b U hU => shift.eventually (near b U hU)
-    smooth := ?_
-    decomposition := fun 𝒩 => ?_ }⟩
-  · obtain ⟨K₀, 𝒲, P, h1, h2, h3, h4, T, hT, h5⟩ := core b K₁ hK₁
-    exact ⟨K₀, 𝒲, P, h1, h2, h3, h4, T, hT, shift.eventually h5⟩
-  · filter_upwards [shift.eventually (eventually_all.2 smooth)] with L h
-    choose W hW hW₀ hWs hWr using h
-    have hWo : IsOpen (⋂ b, W b) := isOpen_iInter_of_finite hW
-    exact ⟨⋂ b, W b, hWo, mem_iInter.2 hW₀, fun b => ⟨(hWs b).of_subset (isScDomain_pairs X hWo) fun q hq => mem_iInter.1 hq.1 b, fun q hq _ => hWr b q (mem_iInter.1 hq b)⟩⟩
-  · filter_upwards [eventually_gt_atTop 0, shift.eventually (eventually_all.2 vals), eventually_all.2 fun b => shift.eventually (near b _ (𝔛.good b))] with L hL hvals hgood
+  -- the gluings and the decompositions
+  have dec : ∀ 𝒩 : NearTest (fun b => NodedSurface.sigma (𝔛.fam b).Y) (NodedSurface.sigma X.Y) (fun b => (𝔛.fam b).B.punct ∪ (NodedSurface.sigma (𝔛.fam b).Y).nodalPts) R, ∀ᶠ L in atTop, ∀ᶠ z : Λ × X.Sp 0 in 𝓝 (τ₀, X.center),
+      ∀ hp : z.2 ∈ X.O, ∃ (hq : ∀ b, Q₀ b (L + σ / (2 * Real.pi)) z ∈ (𝔛.fam b).O) (m : ℝ) (φ : ∀ e : Σ b, ((𝔛.fam b).surf (Q₀ b (L + σ / (2 * Real.pi)) z)).S, OpenPartialHomeomorph ((𝔛.fam e.1).surf (Q₀ e.1 (L + σ / (2 * Real.pi)) z)).S ℂ)
+        (SG : SurfaceGluing Γf S (Real.exp (-σ)) m z hp (fun b => Q₀ b (L + σ / (2 * Real.pi)) z) φ), IsRawCharts Γf S (Real.exp (-σ)) z (fun b => Q₀ b (L + σ / (2 * Real.pi)) z) φ ∧ SG.Carries S Ec ∧ SG.IsThrough S 𝒞 ∧ ∀ d : K → DiscFam δ,
+          (∀ b, ∀ y ∈ (𝔛.fam b).B.neg ∪ (𝔛.fam b).B.pos, ∀ h ∈ (𝔛.fam b).readDiscs (fun y p => G b y p + σ) z.1 (Q₀ b (L + σ / (2 * Real.pi)) z) ((𝔛.fam b).pr (Q₀ b (L + σ / (2 * Real.pi)) z) y),
+            d b ((𝔛.fam b).glued (Q₀ b (L + σ / (2 * Real.pi)) z) (hq b)) ((𝔛.fam b).pr (Q₀ b (L + σ / (2 * Real.pi)) z) y) = DiscAt.mk h) →
+          (∀ w ∈ rawFree (𝔛 := 𝔛) (fun b => Q₀ b (L + σ / (2 * Real.pi)) z), ∃ h : ((𝔛.fam w.1).surf (Q₀ w.1 (L + σ / (2 * Real.pi)) z)).IsHolChart (φ w) w.2, d w.1 ((𝔛.fam w.1).glued (Q₀ w.1 (L + σ / (2 * Real.pi)) z) (hq w.1)) w.2 = DiscAt.mk (CoordAt.ofChart h)) ∧
+          ∃ Dec : Decomposition stdRho L d (fun b => (𝔛.fam b).glued (Q₀ b (L + σ / (2 * Real.pi)) z) (hq b)) (X.glued z.2 hp), Dec.IsExact (fun b => (𝔛.fam b).readDiscs (fun y p => G b y p + σ) z.1 (Q₀ b (L + σ / (2 * Real.pi)) z)) ∧
+            (∀ b i, ∀ y ∈ 𝒩.C b i, ∃ s ∈ 𝒩.V b i, Dec.Θ ⟨b, (𝔛.fam b).pr (Q₀ b (L + σ / (2 * Real.pi)) z) y⟩ = X.pr z.2 s) ∧ (∀ b y, Dec.Θ ⟨b, y⟩ = SG.Θ ⟨b, y⟩) ∧ Dec.𝔓 = SG.𝔓 ∧ Dec.φ = φ := by
+    intro 𝒩
+    filter_upwards [eventually_gt_atTop 0, shift.eventually (eventually_all.2 vals), eventually_all.2 fun b => shift.eventually (near b _ (𝔛.good b))] with L hL hvals hgood
     choose O hO₀ hO using hvals
     have hm0 : 0 < (1 / 2 * Real.exp (-2 * Real.pi * (L + 4))) ^ 2 := by positivity
     have hm1 : (1 / 2 * Real.exp (-2 * Real.pi * (L + 4))) ^ 2 / 2 ≤ 1 := by
@@ -198,17 +220,47 @@ theorem PieceInput.hasPieceMaps [Finite K] [Nonempty Q] {R : ∀ b, (NodedSurfac
     let q : ∀ b, (𝔛.fam b).Sp 0 := fun b => Q₀ b (L + σ / (2 * Real.pi)) z
     have M : 𝔛.IsMember Γf Γf' S Θ (L + σ / (2 * Real.pi)) z q := ⟨⟨fun b => (hO b).a z (a1 b), fun b => (hO b).v z (a1 b), fun b => (hO b).dom z (a1 b)⟩, fun b => (hO b).r z (a1 b), fun b y hy hyp => (hO b).glue z (a1 b) _ ((𝔛.𝓕' b).agrees_parO (q b)) y hy hyp⟩
     obtain ⟨φ, hφ, hφG⟩ := a6 q
-    obtain ⟨SG⟩ := a4 hp q M.par φ hφ
+    obtain ⟨SG, hCar, hThr⟩ := a4 hp q M.par φ hφ
     have V := a5 hp SG.Θr SG.raw SG.rawGluing
     have hq : ∀ b, q b ∈ (𝔛.fam b).O := fun b => M.mem_O h𝔇 hΘ V hρ hρ1 hL.le hℓ a7 b (a2 b)
-    refine ⟨hq, fun d hd => ?_⟩
-    obtain ⟨Dec, hex, hDΘ⟩ := PieceInput.exists_decomposition hσ0 hL M h𝔇 hΘ hφ SG V a7 a3 (half_lt_self hm0) hq d (fun b => (𝔛.fam b).readDiscs (fun y p => G b y p + σ) z.1 (q b)) (by
+    refine ⟨hq, _, φ, SG, hφ, hCar, hThr, fun d hd => ?_⟩
+    have hdφ : ∀ w ∈ rawFree q, ∃ h : ((𝔛.fam w.1).surf (q w.1)).IsHolChart (φ w) w.2, d w.1 ((𝔛.fam w.1).glued (q w.1) (hq w.1)) w.2 = DiscAt.mk (CoordAt.ofChart h) ∧ CoordAt.ofChart h ∈ (𝔛.fam w.1).readDiscs (fun y p => G w.1 y p + σ) z.1 (q w.1) w.2 := by
       rintro w hw
       obtain ⟨h, h1⟩ := hφG w hw
       obtain ⟨b, y, hy, rfl⟩ := hw
-      exact ⟨h, hd b y hy _ h1, h1⟩)
-    refine ⟨Dec, hex, fun b i y hy => ?_⟩
+      exact ⟨h, hd b y hy _ h1, h1⟩
+    refine ⟨fun w hw => ?_, ?_⟩
+    · obtain ⟨h, h1, -⟩ := hdφ w hw
+      exact ⟨h, h1⟩
+    obtain ⟨Dec, hex, hDΘ, hD𝔓, hDφ⟩ := PieceInput.exists_decomposition hσ0 hL M h𝔇 hΘ hφ SG V a7 a3 (half_lt_self hm0) hq d (fun b => (𝔛.fam b).readDiscs (fun y p => G b y p + σ) z.1 (q b)) hdφ
+    refine ⟨Dec, hex, fun b i y hy => ?_, hDΘ, hD𝔓, hDφ⟩
     obtain ⟨s, hs, -, h1⟩ := a8 b i _ (mem_image_of_mem _ hy)
     exact ⟨s, hs, (hDΘ b _).trans ((SG.eq b y (a9 b i _ (mem_image_of_mem _ hy))).2.trans (SG.raw _ _ h1))⟩
+  refine ⟨{
+    Q := fun L b => Q₀ b (L + σ / (2 * Real.pi))
+    core := fun b K₁ hK₁ => ?_
+    near := fun b U hU => shift.eventually (near b U hU)
+    smooth := ?_
+    decomposition := fun 𝒩 => ?_ }, fun 𝒩 => dec 𝒩⟩
+  · obtain ⟨K₀, 𝒲, P, h1, h2, h3, h4, T, hT, h5⟩ := core b K₁ hK₁
+    exact ⟨K₀, 𝒲, P, h1, h2, h3, h4, T, hT, shift.eventually h5⟩
+  · filter_upwards [shift.eventually (eventually_all.2 smooth)] with L h
+    choose W hW hW₀ hWs hWr using h
+    have hWo : IsOpen (⋂ b, W b) := isOpen_iInter_of_finite hW
+    exact ⟨⋂ b, W b, hWo, mem_iInter.2 hW₀, fun b => ⟨(hWs b).of_subset (isScDomain_pairs X hWo) fun q hq => mem_iInter.1 hq.1 b, fun q hq _ => hWr b q (mem_iInter.1 hq b)⟩⟩
+  · filter_upwards [dec 𝒩] with L h
+    filter_upwards [h] with z h hp
+    obtain ⟨hq, _, _, _, _, _, _, h1⟩ := h hp
+    refine ⟨hq, fun d hd => ?_⟩
+    obtain ⟨-, Dec, h2, h3, -⟩ := h1 d hd
+    exact ⟨Dec, h2, h3⟩
+
+variable (𝔛) in
+/-- **The pieces exist**, for all families of coordinates at their free punctures: the maps `Q_L`, and the exact decompositions of the buildings `Ψ(p)`, `p` near the centre, into the members `Q_{L, b}(τ, p)`. -/
+theorem PieceInput.hasPieceMaps [Finite K] [Nonempty Q] {R : ∀ b, (NodedSurface.sigma (𝔛.fam b).Y).S → (NodedSurface.sigma X.Y).S → Prop}
+    (hR : ∀ b y, y ∉ (𝔛.C b).punct ∪ (NodedSurface.sigma (𝔛.Y' b)).nodalPts → R b y (𝔛.e b y)) : HasPieceMaps stdRho X 𝔛.fam R := by
+  intro Λ _ _ _ G τ₀ hG
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, h⟩ := 𝔛.exists_pieceMaps hR hG
+  exact h.mono fun σ ⟨M, _⟩ => ⟨M⟩
 
 end SFT.Perturbation

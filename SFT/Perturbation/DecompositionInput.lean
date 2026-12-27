@@ -10,7 +10,6 @@ import SFT.Building.FacesArea
 Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*, 1.6; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 8, 12 and 13.
 
 * **`PieceInput X K`**: buildings `C_b` without interfaces, embedded in the building `B` of the chart `X` with disjoint images which cover everything except the trivial cylinders, with families `𝓕'_b` which have the discs of the chart, and with linear maps `λ_b` of the deformations, such that the embeddings are holomorphic from `j'(λ_b v)` to `j(v)`. These are the data of `ChartData.exists_restriction`.
-  On the trivial cylinders `j(v) = j` near `v = 0`, and the coordinates of the chart at their punctures are linear in the coordinate of the cylinder.
 * `PieceInput.fam`: the families `A_b`.
 -/
 
@@ -61,10 +60,6 @@ structure PieceInput (X : ChartData δ) (K : Type) where
   inj : Injective fun x : Σ b, (NodedSurface.sigma (Y' b)).S => e x.1 x.2
   /-- near the centre the parts of the glued buildings have the areas of the parts of `B` -/
   area : X.AreaNear
-  /-- the coordinates at the punctures of the trivial cylinders are linear in the coordinate of the cylinder -/
-  lin : LinearCyls X.𝓕.𝔅
-  /-- the trivial cylinders are not deformed -/
-  jcyl : ∀ᶠ v in 𝓝 (0 : X.𝓕.DefPar), ∀ x, X.B.IsTrivialCyl x → (sigmaACS fun c => (X.𝓕.S.G c).𝔡.j (v c)).J x = (NodedSurface.sigma X.Y).j.J x
   /-- every piece lies on one floor -/
   floor : ∀ b y y', X.B.floor (e b y) = X.B.floor (e b y')
   /-- near the centres the glued data of the pieces are buildings, if the glued maps have values in `ℝ × Q`; for small discs this is `exists_isBuilding_values` -/
