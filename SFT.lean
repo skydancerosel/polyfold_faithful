@@ -346,6 +346,10 @@ import SFT.Filler.SectionFibreRetract
 import SFT.Filler.SectionFields
 import SFT.Filler.SectionFilled
 import SFT.Filler.SectionFixed
+import SFT.Filler.SectionFredholm
+import SFT.Filler.SectionFredholmCR
+import SFT.Filler.SectionFredholmFibre
+import SFT.Filler.SectionFredholmGerm
 import SFT.Filler.SectionGauge
 import SFT.Filler.SectionGaugeBundle
 import SFT.Filler.SectionGaugeOp
