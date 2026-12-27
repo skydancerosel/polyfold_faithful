@@ -97,6 +97,10 @@ import SFT.Building.CylinderMaps
 import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
 import SFT.Building.DegenerationParams
+import SFT.Building.DropCylinder
+import SFT.Building.DropCylinderBuilding
+import SFT.Building.DropCylinderFamily
+import SFT.Building.DropCylinderGerm
 import SFT.Building.EmbeddingChange
 import SFT.Building.EndAsymptotics
 import SFT.Building.EndClass
@@ -656,6 +660,7 @@ import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
 import SFT.Perturbation.DiscCombination
+import SFT.Perturbation.EndDepth
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
 import SFT.Perturbation.GermGluing
