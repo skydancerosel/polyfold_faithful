@@ -917,6 +917,8 @@ import SFT.Orbit.StraightenVaryClose
 import SFT.Orbit.StraightenVaryFamily
 import SFT.Orbit.StraightenVaryMap
 import SFT.Orbit.StrongImprintingPullback
+import SFT.Orientation.BuildingEnds
+import SFT.Orientation.BuildingFrames
 import SFT.Orientation.BuildingIface
 import SFT.Orientation.CapFrames
 import SFT.Orientation.CapPaths
@@ -944,6 +946,7 @@ import SFT.Orientation.FillLines
 import SFT.Orientation.FillNear
 import SFT.Orientation.FillPairs
 import SFT.Orientation.FillPoints
+import SFT.Orientation.FillShift
 import SFT.Orientation.FiniteOrder
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FrameEnds
@@ -956,10 +959,14 @@ import SFT.Orientation.Homotopy
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
+import SFT.Orientation.ModelBounds
 import SFT.Orientation.NeckConstants
+import SFT.Orientation.NeckCutEnds
 import SFT.Orientation.NeckDecay
+import SFT.Orientation.NeckFredholm
 import SFT.Orientation.NeckPath
 import SFT.Orientation.NeckTransport
+import SFT.Orientation.PairEnds
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
 import SFT.Orientation.SplicingCompare
