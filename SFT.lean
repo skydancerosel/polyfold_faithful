@@ -918,6 +918,9 @@ import SFT.Invariance.BlockFaces
 import SFT.Invariance.BlockIndex
 import SFT.Invariance.BlockJoin
 import SFT.Invariance.BlockSigns
+import SFT.Invariance.BlockStokes
+import SFT.Invariance.BoundaryDegree
+import SFT.Invariance.BoundaryIntegral
 import SFT.Invariance.CompletedHat
 import SFT.Invariance.Conjugation
 import SFT.Invariance.ConstSphereArea
@@ -929,6 +932,8 @@ import SFT.Invariance.ConstSphereIndex
 import SFT.Invariance.ConstSphereKernel
 import SFT.Invariance.ConstSphereOnto
 import SFT.Invariance.DecoWeights
+import SFT.Invariance.DegreeSign
+import SFT.Invariance.FaceCoordinates
 import SFT.Invariance.GeometricExample
 import SFT.Invariance.GeometricInverse
 import SFT.Invariance.HamiltonianHat
@@ -943,9 +948,11 @@ import SFT.Invariance.MarkedRank
 import SFT.Invariance.MarkedRegular
 import SFT.Invariance.MarkedSphere
 import SFT.Invariance.MarkedValue
+import SFT.Invariance.MorphismValue
 import SFT.Invariance.OrderedCompactnessCorollaries
 import SFT.Invariance.PerturbationInvariance
 import SFT.Invariance.ProductCount
+import SFT.Invariance.PulledForm
 import SFT.Invariance.RegularValue
 import SFT.Invariance.Scalars
 import SFT.Invariance.SheetOperator
