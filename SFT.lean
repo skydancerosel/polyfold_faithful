@@ -1154,6 +1154,7 @@ import SFT.Orientation.DisjointExample
 import SFT.Orientation.EmbeddingChange
 import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
+import SFT.Orientation.EndExchangeMap
 import SFT.Orientation.EndUnion
 import SFT.Orientation.FaceExample
 import SFT.Orientation.FacePoint
@@ -1219,11 +1220,13 @@ import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.ModelBounds
+import SFT.Orientation.NeckAvgCplx
 import SFT.Orientation.NeckCapBlock
 import SFT.Orientation.NeckCapMap
 import SFT.Orientation.NeckCapV
 import SFT.Orientation.NeckCaps
 import SFT.Orientation.NeckCoef
+import SFT.Orientation.NeckConstGlue
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCstFields
 import SFT.Orientation.NeckCutEnds
@@ -1233,6 +1236,9 @@ import SFT.Orientation.NeckForms
 import SFT.Orientation.NeckFrameModel
 import SFT.Orientation.NeckFredholm
 import SFT.Orientation.NeckGlueCplx
+import SFT.Orientation.NeckGlueDisks
+import SFT.Orientation.NeckGlueExample
+import SFT.Orientation.NeckGlueFree
 import SFT.Orientation.NeckGlueLocal
 import SFT.Orientation.NeckGlueNear
 import SFT.Orientation.NeckLaw
@@ -1246,10 +1252,12 @@ import SFT.Orientation.NeckPath
 import SFT.Orientation.NeckSections
 import SFT.Orientation.NeckSolve
 import SFT.Orientation.NeckSurf
+import SFT.Orientation.NeckSurfGlue
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.OrbitFrames
 import SFT.Orientation.OrbitUnique
 import SFT.Orientation.PairEnds
+import SFT.Orientation.PairExchange
 import SFT.Orientation.PathConstraints
 import SFT.Orientation.PathGlue
 import SFT.Orientation.ProductKernel
