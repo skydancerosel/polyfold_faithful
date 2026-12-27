@@ -198,6 +198,10 @@ import SFT.Building.HatProjection
 import SFT.Building.HatRetraction
 import SFT.Building.HeightChange
 import SFT.Building.HeightNecks
+import SFT.Building.IndexClose
+import SFT.Building.IndexCloseDense
+import SFT.Building.IndexCloseFormula
+import SFT.Building.IndexCloseSec
 import SFT.Building.IndexNormalAll
 import SFT.Building.IndexNormalExample
 import SFT.Building.IndexNormalFrame
