@@ -1090,6 +1090,7 @@ import SFT.Orientation.NeckDecay
 import SFT.Orientation.NeckFit
 import SFT.Orientation.NeckFrameModel
 import SFT.Orientation.NeckFredholm
+import SFT.Orientation.NeckLaw
 import SFT.Orientation.NeckPairChange
 import SFT.Orientation.NeckPairOps
 import SFT.Orientation.NeckPairValues
