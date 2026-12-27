@@ -1159,6 +1159,7 @@ import SFT.Orientation.CentreTwist
 import SFT.Orientation.ChainExample
 import SFT.Orientation.ChangeDeriv
 import SFT.Orientation.ChangeLift
+import SFT.Orientation.ChartFloors
 import SFT.Orientation.ChartIndep
 import SFT.Orientation.ChartLocal
 import SFT.Orientation.ChartRoot
@@ -1194,6 +1195,7 @@ import SFT.Orientation.DecoFree
 import SFT.Orientation.DecoSign
 import SFT.Orientation.DetSum
 import SFT.Orientation.DisjointExample
+import SFT.Orientation.DividedVariations
 import SFT.Orientation.EmbeddingChange
 import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
@@ -1393,6 +1395,7 @@ import SFT.Orientation.Transport
 import SFT.Orientation.TwistStructure
 import SFT.Orientation.TwoFloors
 import SFT.Orientation.TwoFloorsExample
+import SFT.Orientation.UnionDomain
 import SFT.Orientation.UnionMap
 import SFT.Orientation.UnionSurf
 import SFT.Orientation.ValueChange
