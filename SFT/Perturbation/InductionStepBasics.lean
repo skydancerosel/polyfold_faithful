@@ -14,9 +14,9 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * **`mem_scaledPairs_iff`**: the solutions `∂̄x = t e`, `Λ(x, e) > 0` in the model `W → X` and in terms of buildings;
 * `isOpen_floors_le`: the number of floors is upper semicontinuous;
 * **`mem_prodSols_zero`**: a holomorphic building is a product of solutions with `t = 0`;
-* `piece_lt`, `floors_lt_height`: for products of solutions the classes of the pieces are before `a`, and the number of floors is at most the height of `a`;
+* `piece_lt`, `EarlierGood.isGood_piece`, `floors_lt_height`: for products of solutions the classes of the pieces are before `a`, and the number of floors is at most the height of `a`;
 * **`HasNeckRep.exists_EBSet`**, **`endBlind_of_hasNeckRep`** (D1.9): (EB) near a compact set of solutions, from the statement `visibleLimitsNear` on visible limits, if `Λ` has at every point of the set one section structure which does not see the large depths;
-* `hasNeckRep_of_interior`: this holds at the points with one floor for the multisections of `ebClass`.
+* `hasNeckRep_of_interior`: this holds at the points with one floor of a connected class for the multisections of `ebClass`.
 -/
 
 set_option autoImplicit false
@@ -191,6 +191,14 @@ theorem piece_lt (hc : ModuliCompact δ) {α : Building H 3 (δ.δ 0).δ} (hα :
   · exact hα ▸ h1
   · exact absurd (ht (hα ▸ h1)) (by rw [h2]; exact Nat.not_succ_le_zero 0)
 
+/-- **The conditions for the pieces of a product of solutions**: their classes have holomorphic buildings and come before `a`, so the data of the pieces satisfy (I1)–(I6). -/
+theorem EarlierGood.isGood_piece (hc : ModuliCompact δ) (h : EarlierGood R ρ 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a) (b : p.floorPieces) :
+    (p.piece b).cls ∉ emptyClasses δ ∧ (p.piece b).cls.Lt δ a ∧ IsGood R ρ 𝒟 (p.piece b).cls := by
+  obtain ⟨h1, h2, -, h4⟩ := mem_prodSols.1 hp
+  have h5 : ∀ b : p.floorPieces, (p.piece b).cls ∉ emptyClasses δ := fun b => h.notMem_empty ⟨_, (h4 b).1⟩
+  have h6 := piece_lt hc h1 h2 h5 b
+  exact ⟨h5 b, h6, h.2 _ (h5 b) h6⟩
+
 /-- **The number of floors** of a building whose pieces have classes with holomorphic buildings is at most the height of its class. -/
 theorem floors_lt_height {α : Building H 3 (δ.δ 0).δ} (hα : α.cls = a) (h : ∀ p : α.floorPieces, (α.piece p).cls ∉ emptyClasses δ) : ((α.data.top + 1 : ℕ) : ℕ∞) ≤ a.height δ := by
   have h1 : ∀ p : α.floorPieces, maxHeight δ (α.piece p).inv ≠ 0 := fun p => by rw [← Building.height_cls]; exact h p
@@ -247,9 +255,9 @@ theorem IsNeckBlind.mono {x : R.S.A.Obj} {T : ChartTriv R x} {d : T.i.X.Srf.S �
 
 /-- The neck condition at `z` depends only on `Λ` near `z`. -/
 theorem HasNeckRep.congr {z : BldSpace δ} {Λ Λ' : FormSpace δ → ℚ≥0} (h : HasNeckRep R Λ z) {V : Set (BldSpace δ)} (hV : IsOpen V) (hz : z ∈ V) (he : ∀ w, formBase w ∈ V → Λ' w = Λ w) : HasNeckRep R Λ' z := by
-  obtain ⟨x, T, d, L, O, rfl, h1, h2, h3, h4, k, s, σ, h5, h6⟩ := h
+  obtain ⟨x, T, d, L, O, rfl, hcen, h1, h2, h3, h4, k, s, σ, h5, h6⟩ := h
   have hO := h2.inter (R.isOpen_over hV)
-  refine ⟨x, T, d, L, O ∩ R.over V, rfl, h1, hO, ⟨h3, hz⟩, inter_subset_left.trans h4, k, s, σ, ?_, fun j => (h6 j).mono inter_subset_left⟩
+  refine ⟨x, T, d, L, O ∩ R.over V, rfl, hcen, h1, hO, ⟨h3, hz⟩, inter_subset_left.trans h4, k, s, σ, ?_, fun j => (h6 j).mono inter_subset_left⟩
   have h7 := h5.mono hO inter_subset_left
   exact ⟨h7.1, h7.2.1, h7.2.2.1, fun w hw => (he _ (by rw [formBase_Γ]; exact hw.2)).trans (h7.2.2.2 w hw)⟩
 
@@ -269,7 +277,7 @@ theorem ChartTriv.form_restrict {x : R.S.A.Obj} (T : ChartTriv R x) {O : Set R.S
 
 /-- **One of the sets of (EB)** around a point with the neck condition: the statement on visible limits gives the smaller set `M`. -/
 theorem HasNeckRep.exists_EBSet {z : BldSpace δ} {Λ : FormSpace δ → ℚ≥0} {Up : Set (BldSpace δ)} (h : HasNeckRep R Λ z) (hUp : IsOpen Up) (hz : z ∈ Up) (ha : Up ⊆ classSet δ a) : ∃ C : EBSet R Λ Up a, R.g C.x = z := by
-  obtain ⟨x, T, d, L, O, rfl, h1, h2, h3, h4, k, s, σ, h5, h6⟩ := h
+  obtain ⟨x, T, d, L, O, rfl, hcen, h1, h2, h3, h4, k, s, σ, h5, h6⟩ := h
   let G : Set (BldSpace δ) := Up ∩ {z' | floors δ z' ≤ floors δ (R.g x)}
   have hG : IsOpen G := hUp.inter (isOpen_floors_le _)
   have hO : IsOpen (O ∩ R.over G) := h2.inter (R.isOpen_over hG)
@@ -304,21 +312,24 @@ theorem endBlind_of_hasNeckRep {Λ : FormSpace δ → ℚ≥0} {Up K : Set (BldS
   refine subset_iUnion_of_subset (s.equivFin ⟨z, hz⟩) ?_
   exact (congrArg (fun z : s => (C z.1).M) (s.equivFin.symm_apply_apply ⟨z, hz⟩)).ge
 
-/-- **At the points with one floor** a multisection of `ebClass` satisfies the neck condition: there are no interfaces. -/
-theorem hasNeckRep_of_interior {Λ : FormSpace δ → ℚ≥0} {U : Set (BldSpace δ)} (h : (ebClass R).IsOver (R.over U) (pullΛ R Λ)) {z : BldSpace δ} (hz : z ∈ U) (h0 : floors δ z = 0) : HasNeckRep R Λ z := by
+/-- **At the points with one floor of a connected class** a multisection of `ebClass` satisfies the neck condition: there are no interfaces and no trivial cylinders. -/
+theorem hasNeckRep_of_interior {Λ : FormSpace δ → ℚ≥0} {U : Set (BldSpace δ)} (h : (ebClass R).IsOver (R.over U) (pullΛ R Λ)) {z : BldSpace δ} (hz : z ∈ U) (hza : z ∈ classSet δ a) (hca : a.IsConn) (h0 : floors δ z = 0) : HasNeckRep R Λ z := by
   obtain ⟨α, rfl⟩ := exists_buildingClass z
   obtain ⟨y, T, hy, hT⟩ := exists_triv_center (a := R) α
   have hy' : R.g y = buildingClass δ α := by
     obtain ⟨f⟩ : Nonempty (Building.Iso (T.bld y) α) := ((T.rep T.mem).π_eq_iff hy).1 rfl
     rw [← buildingClass_bld T T.mem, buildingClass_eq.2 ⟨f⟩]
   obtain ⟨L, V, k, s, σ, h1, h2, h3, h4, h5⟩ := (h.2 y (show R.g y ∈ U by rw [hy']; exact hz)).2 T T.i.X.𝓕.𝔅.chart T.i.X.isDiscs_chart
-  have ht : T.i.X.B.top = 0 := by
+  have hcl : (⟨_, _, T.i.X.hB⟩ : Building H 3 (δ.δ 0).δ).cls = a ∧ T.i.X.B.top = 0 := by
     obtain ⟨Φ, -⟩ := T.i.X.exists_isoCenter
     have h6 : ∀ q : T.i.X.Space, q = T.i.X.centerPt → buildingClass δ (ChartData.glued q.down.1 q.down.2) = buildingClass δ (⟨_, _, T.i.X.hB⟩ : Building H 3 (δ.δ 0).δ) := by
       rintro _ rfl
       exact buildingClass_eq.2 ⟨Φ.symm⟩
-    rw [← hy', ← buildingClass_bld T T.mem, h6 _ hT] at h0
-    exact h0
+    rw [← hy', ← buildingClass_bld T T.mem, h6 _ hT] at h0 hza
+    exact ⟨mem_classSet_iff.1 hza, h0⟩
+  have ht : T.i.X.B.top = 0 := hcl.2
+  have htriv : {y | T.i.X.B.IsTrivialCyl y} = ∅ :=
+    eq_empty_of_forall_notMem fun y => Building.not_isTrivialCyl_of_isConn (α := (⟨_, _, T.i.X.hB⟩ : Building H 3 (δ.δ 0).δ)) (by rw [hcl.1]; exact hca) ht y
   have hn : ∀ z z', ¬ T.i.X.B.IsIface z z' := fun z z' hi => by
     have h6 := T.i.X.hB.floor_le z'
     rw [hi.2, ht] at h6
@@ -334,8 +345,8 @@ theorem hasNeckRep_of_interior {Λ : FormSpace δ → ℚ≥0} {U : Set (BldSpac
     · rintro (hz | hz)
       · exact Or.inr (Or.inl hz)
       · exact Or.inl (Or.inl hz)
-  refine ⟨y, T, T.i.X.𝓕.𝔅.chart, L, V, hy', fun z hz => T.i.X.isDiscs_chart z (by rwa [hp] at hz), h1, h2, h3, k, s, σ, h4, fun j => ⟨fun y' hy' w hw => ?_, fun y' hy' y'' hy'' hag w w' hw hw' => ?_⟩⟩
-  · rw [hp]
+  refine ⟨y, T, T.i.X.𝓕.𝔅.chart, L, V, hy', hT, fun z hz => T.i.X.isDiscs_chart z (by rwa [hp] at hz), h1, h2, h3, k, s, σ, h4, fun j => ⟨fun y' hy' w hw => ?_, fun y' hy' y'' hy'' hag w w' hw hw' => ?_⟩⟩
+  · rw [hp, htriv, union_empty]
     exact (h5 j).vanish y' hy' w hw
   · refine (h5 j).same y' hy' y'' hy'' ?_ w w' hw hw'
     unfold ChartData.AgreesToDepthNeck at hag

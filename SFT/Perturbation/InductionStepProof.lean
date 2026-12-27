@@ -1,5 +1,5 @@
 import SFT.Perturbation.InductionStepBasics
-import SFT.Perturbation.EndBlindCutoff
+import SFT.Perturbation.EndBlindFamilies
 import SFT.Perturbation.LocalCompactness
 
 /-!
@@ -10,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 Let the data of the classes before `a` satisfy the conditions (I1)–(I6). From the statements of `InductionStatements.lean`:
 
 * **`exists_collar_all`** (F1.4): there is one functor `Λ` over an open set `V₀ ⊇ 𝒫_a`, given by the collar formula near every product of solutions, whose solutions with at least two floors, for connected `a`, are the products of solutions;
-* **`exists_connected`** (F1.5): for connected `a`, `Λ` is extended to a neighbourhood of all solutions in the class, in general position (`exists_extension_generalPosition_dbarJ`);
+* **`exists_connected`** (F1.5): for connected `a`, `Λ` is extended to a neighbourhood of all solutions in the class, in general position (`exists_extension_endBlind_dbarJ`);
 * **`exists_stepData`**: the sets are shrunk, once for each of (EB), the height, and the product formula; the solutions do not change;
 * **`inductionStep`**: the induction step for connected and for not connected classes;
 * **`exists_consistentPerturbation_of_statements`**: consistent perturbations from the statements.
@@ -35,16 +35,15 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
 
 /-- The statements of `InductionStatements.lean` together. -/
-structure StepStatements (R : CRRep δ) (ρ : EndStraightening H) : Prop where
-  collar : CollarExists R ρ
-  unique : CollarUnique R ρ
-  propagates : CollarPropagates R ρ
-  solutions : CollarSolutions R ρ
-  product : ProductFormulaNear R ρ
-  onto : ProductsReducedOnto R ρ
-  compact : ProductsCompact R ρ
-  discs : CoherentDiscsExist R ρ
-  families : EndBlindFamilies R
+structure StepStatements (R : CRRep δ) : Prop where
+  collar : CollarExists R
+  unique : CollarUnique R
+  propagates : CollarPropagates R
+  solutions : CollarSolutions R
+  product : ProductFormulaNear R
+  onto : ProductsReducedOnto R
+  compact : ProductsCompact R
+  discs : CoherentDiscsExist R
 
 variable {R : CRRep δ} {ρ : EndStraightening H} {𝒟 : BClass H → ClassData δ} {a : BClass H}
 
@@ -185,9 +184,9 @@ theorem mem_levelSet_of_sol (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) {Λ : 
 /-! ## 3. The multisection near the products of solutions -/
 
 /-- **One functor near all products of solutions** (F1.4). -/
-theorem exists_collar_all (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) :
+theorem exists_collar_all (I : StepStatements R) (hc : ModuliCompact δ) (h : EarlierGood R stdRho 𝒟 a) :
     ∃ (V₀ : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), IsOpen V₀ ∧ V₀ ⊆ classSet δ a ∧ Prod.fst '' prodSols 𝒟 a ⊆ V₀ ∧ (ebClass R).IsOver (R.over V₀) (pullΛ R Λ) ∧
-      (∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCollar ρ 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p)) ∧
+      (∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCollar stdRho 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p)) ∧
       ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ V₀ → (a.IsConn → 1 ≤ α.data.top) → ∀ s ∈ Icc (0 : ℝ) 1, (∃ e : α.Forms, 0 < Λ (formClass α e) ∧ α.cr = s • e) ↔ (buildingClass δ α, s) ∈ prodSols 𝒟 a := by
   classical
   let K : Set R.S.A.Obj := R.over (Prod.fst '' prodSols 𝒟 a)
@@ -195,7 +194,7 @@ theorem exists_collar_all (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a
     rw [← R.S.γ.isCompact_image, image_image]
     have h1 : (fun x => R.S.γ (R.S.A.X.π x)) '' K = Prod.fst '' prodSols 𝒟 a := image_preimage_eq _ (surjective_g R)
     rw [h1]
-    exact (I.compact 𝒟 a h).image continuous_fst
+    exact (I.compact hc 𝒟 a h).image continuous_fst
   have h1 : ∀ x : K, ∃ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), buildingClass δ p = R.g x ∧ (buildingClass δ p, t) ∈ prodSols 𝒟 a := by
     rintro ⟨x, ⟨z, t⟩, hz, hzx⟩
     obtain ⟨p, hp⟩ := exists_buildingClass (R.g x)
@@ -203,12 +202,12 @@ theorem exists_collar_all (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a
     rw [show (buildingClass δ p : BldSpace δ) = z from hp.trans hzx.symm]
     exact hz
   choose p t hp hpt using h1
-  choose V Λ hV hpV hΛ hcol hneck using fun x : K => I.collar 𝒟 a h (p x) (t x) (hpt x)
-  choose V' hV' hpV' hprop using fun x : K => I.propagates 𝒟 a h (p x) (t x) (hpt x) (Λ x) (hcol x)
+  choose V Λ hV hpV hΛ hcol hneck using fun x : K => I.collar hc 𝒟 a h (p x) (t x) (hpt x)
+  choose V' hV' hpV' hprop using fun x : K => I.propagates hc 𝒟 a h (p x) (t x) (hpt x) (Λ x) (hcol x)
   -- the gluing along `K`
   obtain ⟨O, o1, o2, o3, Λ₀, o4, o5⟩ := (ebClass R).exists_glue hK (fun x => R.over (V x ∩ V' x)) (fun x => R.isOpen_over ((hV x).inter (hV' x))) (fun x => R.isSaturated_over _)
     (fun x => ⟨by rw [← hp x]; exact hpV x, by rw [← hp x]; exact hpV' x⟩) (fun x => pullΛ R (Λ x)) (fun x => (hΛ x).mono fun y hy => hy.1) fun x y hy => by
-      obtain ⟨W, w1, w2, w3⟩ := I.unique 𝒟 a h (p y) (t y) (hpt y) _ _ (hprop x (p y) (t y) (hpt y) (by rw [hp y]; exact hy.2)) (hcol y)
+      obtain ⟨W, w1, w2, w3⟩ := I.unique hc 𝒟 a h (p y) (t y) (hpt y) _ _ (hprop x (p y) (t y) (hpt y) (by rw [hp y]; exact hy.2)) (hcol y)
       exact eqNear_pullΛ R w1 w3 (by rw [← hp y]; exact w2)
   obtain ⟨V₁, v1, v2⟩ := exists_over_eq R o1 o2
   rw [← v2] at o4 o3
@@ -219,7 +218,7 @@ theorem exists_collar_all (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a
     refine exists_eq_of_eqNear R ?_
     obtain ⟨O', q1, q2, q3⟩ := o5 x
     exact ⟨O' ∩ R.over V₁, q1.inter (R.isOpen_over v1), ⟨q2, o3 x.2⟩, fun w hw => (hΛ' w hw.2).trans (q3 w hw.1)⟩
-  have hall : ∀ (q : Building H 3 (δ.δ 0).δ) (s : ℝ), (buildingClass δ q, s) ∈ prodSols 𝒟 a → IsCollar ρ 𝒟 q Λ' ∧ HasNeckRep R Λ' (buildingClass δ q) := fun q s hq => by
+  have hall : ∀ (q : Building H 3 (δ.δ 0).δ) (s : ℝ), (buildingClass δ q, s) ∈ prodSols 𝒟 a → IsCollar stdRho 𝒟 q Λ' ∧ HasNeckRep R Λ' (buildingClass δ q) := fun q s hq => by
     obtain ⟨x, hx⟩ := surjective_g R (buildingClass δ q)
     let y : K := ⟨x, (buildingClass δ q, s), hq, hx.symm⟩
     have e1 : buildingClass δ (p y) = buildingClass δ q := (hp y).trans hx
@@ -229,7 +228,7 @@ theorem exists_collar_all (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a
     refine ⟨IsCollar.congr h2 w1 w2' w3, HasNeckRep.congr ?_ w1 w2' w3⟩
     rw [← e1]
     exact hneck y
-  choose W hW hpW hsol using fun x : K => I.solutions 𝒟 a h (p x) (t x) (hpt x) Λ' (hall (p x) (t x) (hpt x)).1
+  choose W hW hpW hsol using fun x : K => I.solutions hc 𝒟 a h (p x) (t x) (hpt x) Λ' (hall (p x) (t x) (hpt x)).1
   refine ⟨V₁ ∩ classSet δ a ∩ ⋃ x, W x, Λ', (v1.inter (isClopen_classSet a).2).inter (isOpen_iUnion hW), fun z hz => hz.1.2, ?_, hov.mono fun y hy => hy.1.1, hall, ?_⟩
   · rintro _ ⟨⟨z, s⟩, hz, rfl⟩
     obtain ⟨x, rfl⟩ := surjective_g R z
@@ -246,12 +245,12 @@ theorem exists_collar_all (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a
 /-! ## 4. Shrinking -/
 
 /-- **The data of the class**, from a functor in general position over an open set `U⁺` with compact solutions: the set `U ⊆ U⁺` is a neighbourhood of the solutions which is small enough for (EB), for the bound of the number of floors, and for the product formula. -/
-theorem exists_stepData (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) (ha : a ∉ emptyClasses δ)
+theorem exists_stepData (I : StepStatements R) (hc : ModuliCompact δ) (h : EarlierGood R stdRho 𝒟 a) (ha : a ∉ emptyClasses δ)
     {Up : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} (hUp : IsOpen Up) (hUa : Up ⊆ classSet δ a) (hΛ : (ebClass R).IsOver (R.over Up) (pullΛ R Λ))
     (hol : ∀ α : Building H 3 (δ.δ 0).δ, α.IsHolomorphic → α.cls = a → buildingClass δ α ∈ Up) (hgp : ∀ x, R.g x ∈ Up → 0 < pullΛ R Λ (R.F x) → IsInGeneralPositionAt R.F (pullΛ R Λ) x)
     (hK : IsCompact (ClassData.sols ⟨Up, Up, Λ, fun _ _ => Classical.arbitrary _⟩))
     (hs : ∀ α : Building H 3 (δ.δ 0).δ, (a.IsConn → 1 ≤ α.data.top) → ∀ s : ℝ, (buildingClass δ α, s) ∈ ClassData.sols ⟨Up, Up, Λ, fun _ _ => Classical.arbitrary _⟩ ↔ (buildingClass δ α, s) ∈ prodSols 𝒟 a)
-    (hcol : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCollar ρ 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p)) : ∃ D : ClassData δ, StepData R ρ 𝒟 a D := by
+    (hcol : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCollar stdRho 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p)) : ∃ D : ClassData δ, StepData R stdRho 𝒟 a D := by
   classical
   set 𝒦 : Set (BldSpace δ × ℝ) := ClassData.sols ⟨Up, Up, Λ, fun _ _ => Classical.arbitrary _⟩ with h𝒦
   let K : Set (BldSpace δ) := Prod.fst '' 𝒦
@@ -272,7 +271,7 @@ theorem exists_stepData (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) 
     by_cases hca : a.IsConn
     · have hn : ∀ z ∈ K, HasNeckRep R Λ z := fun z hz => by
         by_cases h0 : floors δ z = 0
-        · exact hasNeckRep_of_interior hΛ (hKU hz) h0
+        · exact hasNeckRep_of_interior hΛ (hKU hz) (hUa (hKU hz)) hca h0
         · obtain ⟨p, t, rfl, hp⟩ := hP z hz fun _ => Nat.one_le_iff_ne_zero.2 h0
           exact (hcol p t hp).2
       obtain ⟨U₁, h1, h2, h3, h4⟩ := endBlind_of_hasNeckRep hUp hUa hKc hKU hn
@@ -293,7 +292,7 @@ theorem exists_stepData (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) 
       obtain ⟨h2, h3, -, h5⟩ := mem_prodSols.1 hp
       exact floors_lt_height h2 fun p => h.notMem_empty ⟨_, (h5 p).1⟩
   -- the product formula
-  choose VP hVP hpVP hprod using fun q : {q : Building H 3 (δ.δ 0).δ × ℝ // (buildingClass δ q.1, q.2) ∈ prodSols 𝒟 a} => I.product 𝒟 a h q.1.1 q.1.2 q.2 Λ (hcol _ _ q.2).1
+  choose VP hVP hpVP hprod using fun q : {q : Building H 3 (δ.δ 0).δ × ℝ // (buildingClass δ q.1, q.2) ∈ prodSols 𝒟 a} => I.product hc 𝒟 a h q.1.1 q.1.2 q.2 Λ (hcol _ _ q.2).1
   let U₃ : Set (BldSpace δ) := (⋃ q, VP q) ∪ {z | a.IsConn ∧ floors δ z ≤ 0}
   have hU₃ : IsOpen U₃ := by
     refine (isOpen_iUnion hVP).union ?_
@@ -307,9 +306,9 @@ theorem exists_stepData (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) 
       exact Or.inl (mem_iUnion.2 ⟨⟨(p, t), hp⟩, hpVP ⟨(p, t), hp⟩⟩)
   -- the discs
   have hd : ∃ d : DiscFam δ, a.IsConn → (∃ V, IsDiscField V d ∧ ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ K → α ∈ V) ∧
-      ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCoherent ρ 𝒟 p d := by
+      ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCoherent stdRho 𝒟 p d := by
     by_cases hca : a.IsConn
-    · obtain ⟨V, d, d1, d2, d3⟩ := I.discs 𝒟 a h hca K hKc (hKU.trans hUa) (image_mono hPt)
+    · obtain ⟨V, d, d1, d2, d3⟩ := I.discs hc 𝒟 a h hca K hKc (hKU.trans hUa) (image_mono hPt)
       exact ⟨d, fun _ => ⟨⟨V, d1, d2⟩, d3⟩⟩
     · exact ⟨fun _ _ => Classical.arbitrary _, fun h => absurd h hca⟩
   obtain ⟨d, hd⟩ := hd
@@ -375,21 +374,21 @@ theorem exists_stepData (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) 
 /-! ## 5. The step -/
 
 /-- Products of solutions are in general position, in the form of the extension theorem. -/
-theorem onto_of_pos (I : StepStatements R ρ) (h : EarlierGood R ρ 𝒟 a) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hs : IsSection R.S.A.P R.F) {V : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} (hV : IsOpen V)
-    (hΛ : (ebClass R).IsOver (R.over V) (pullΛ R Λ)) (hcol : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCollar ρ 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p))
+theorem onto_of_pos (I : StepStatements R) (hn : 2 ≤ n) (hc : ModuliCompact δ) (h : EarlierGood R stdRho 𝒟 a) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hs : IsSection R.S.A.P R.F) {V : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} (hV : IsOpen V)
+    (hΛ : (ebClass R).IsOver (R.over V) (pullΛ R Λ)) (hcol : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCollar stdRho 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p))
     (hsol : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ V → (a.IsConn → 1 ≤ α.data.top) → ∀ s ∈ Icc (0 : ℝ) 1, (∃ e : α.Forms, 0 < Λ (formClass α e) ∧ α.cr = s • e) ↔ (buildingClass δ α, s) ∈ prodSols 𝒟 a)
     (x : R.S.A.X.PObj.Level 1) (hx : R.g (R.S.A.X.PObj.levelVal 1 x) ∈ V) (ht : a.IsConn → 1 ≤ floors δ (R.g (R.S.A.X.PObj.levelVal 1 x))) (hpos : 0 < pullΛ R Λ (R.F (R.S.A.X.PObj.levelVal 1 x))) : IsReducedOntoAtPt R.F (pullΛ R Λ) x := by
   obtain ⟨α, hα⟩ := exists_buildingClass (R.g (R.S.A.X.PObj.levelVal 1 x))
   rw [← hα] at hx ht
   have h1 := (exists_form_iff hR Λ hα 1).1 ⟨⟨_, hs _⟩, hpos, by rw [one_smul]⟩
   have h2 := (hsol α hx ht 1 ⟨zero_le_one, le_rfl⟩).1 h1
-  exact I.onto 𝒟 a h α h2 Λ V hV hx hΛ (hcol α 1 h2).1 x hα.symm
+  exact I.onto hc hn hR 𝒟 a h α h2 Λ V hV hx hΛ (hcol α 1 h2).1 x hα.symm
 
 /-- **The step for the classes which are not connected** (F1.6). -/
-theorem exists_not_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCompact δ) (h : EarlierGood R ρ 𝒟 a) (ha : a ∉ emptyClasses δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hca : ¬ a.IsConn) :
-    ∃ D : ClassData δ, StepData R ρ 𝒟 a D := by
+theorem exists_not_connected (I : StepStatements R) (hn : 2 ≤ n) (hc : ModuliCompact δ) (h : EarlierGood R stdRho 𝒟 a) (ha : a ∉ emptyClasses δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hca : ¬ a.IsConn) :
+    ∃ D : ClassData δ, StepData R stdRho 𝒟 a D := by
   have hF := (isTameFredholm_dbarJ hn δ R hR).1
-  obtain ⟨V₀, Λ, h1, h2, h3, h4, h5, h6⟩ := exists_collar_all I h
+  obtain ⟨V₀, Λ, h1, h2, h3, h4, h5, h6⟩ := exists_collar_all I hc h
   have h7 : ∀ (α : Building H 3 (δ.δ 0).δ) (s : ℝ), (buildingClass δ α, s) ∈ ClassData.sols ⟨V₀, V₀, Λ, fun _ _ => Classical.arbitrary _⟩ ↔ (buildingClass δ α, s) ∈ prodSols 𝒟 a := fun α s => by
     rw [ClassData.mem_sols]
     constructor
@@ -397,10 +396,10 @@ theorem exists_not_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : Modu
     · intro j
       have j1 := h3 (mem_image_of_mem _ j)
       exact ⟨j1, time_mem j, (h6 α j1 (fun h => absurd h hca) s (time_mem j)).2 j⟩
-  refine exists_stepData I h ha h1 h2 h4 (fun α hα hαa => h3 ⟨_, mem_prodSols_zero hc h hα hαa fun h => absurd h hca, rfl⟩) (fun x hx hpos => ?_) ?_ (fun α _ s => h7 α s) h5
+  refine exists_stepData I hc h ha h1 h2 h4 (fun α hα hαa => h3 ⟨_, mem_prodSols_zero hc h hα hαa fun h => absurd h hca, rfl⟩) (fun x hx hpos => ?_) ?_ (fun α _ s => h7 α s) h5
   · have hx1 := mem_levelSet_of_sol hF ((ebClass R).hasRepNear (h4.2 x hx)) hpos
-    exact ⟨hx1, onto_of_pos I h hR hF.1.1.1 h1 h4 h5 h6 (R.S.A.X.PObj.levelMk 1 x hx1) hx (fun h => absurd h hca) hpos⟩
-  · convert I.compact 𝒟 a h using 1
+    exact ⟨hx1, onto_of_pos I hn hc h hR hF.1.1.1 h1 h4 h5 h6 (R.S.A.X.PObj.levelMk 1 x hx1) hx (fun h => absurd h hca) hpos⟩
+  · convert I.compact hc 𝒟 a h using 1
     ext ⟨z, s⟩
     obtain ⟨α, rfl⟩ := exists_buildingClass z
     exact h7 α s
@@ -419,10 +418,10 @@ theorem isCompact_solutionSet_class (hc : ModuliCompact δ) (a : BClass H) : IsC
     exact (mem_solutionSet_dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions β).2 h2
 
 /-- **The step for the connected classes** (F1.5). -/
-theorem exists_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCompact δ) (h : EarlierGood R ρ 𝒟 a) (ha : a ∉ emptyClasses δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hca : a.IsConn) :
-    ∃ D : ClassData δ, StepData R ρ 𝒟 a D := by
+theorem exists_connected (I : StepStatements R) (hn : 2 ≤ n) (hc : ModuliCompact δ) (h : EarlierGood R stdRho 𝒟 a) (ha : a ∉ emptyClasses δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hca : a.IsConn) :
+    ∃ D : ClassData δ, StepData R stdRho 𝒟 a D := by
   have hF := (isTameFredholm_dbarJ hn δ R hR).1
-  obtain ⟨V₀, Λ, h1, h2, h3, h4, h5, h6⟩ := exists_collar_all I h
+  obtain ⟨V₀, Λ, h1, h2, h3, h4, h5, h6⟩ := exists_collar_all I hc h
   -- the solutions over the boundary
   have hbd : ∀ x : R.S.A.Obj, x ∈ scaledSol R.F (Icc 0 1) (pullΛ R Λ) ∩ R.over V₀ ∩ R.S.A.X.PObj.boundary ↔ R.g x ∈ Prod.fst '' prodSols 𝒟 a := fun x => by
     obtain ⟨α, hα⟩ := exists_buildingClass (R.g x)
@@ -444,11 +443,11 @@ theorem exists_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCo
       rw [show scaledSol R.F (Icc 0 1) (pullΛ R Λ) ∩ R.over V₀ ∩ R.S.A.X.PObj.boundary = R.g ⁻¹' (Prod.fst '' prodSols 𝒟 a) from ext hbd]
       exact image_preimage_eq _ (surjective_g R)
     rw [j]
-    exact (I.compact 𝒟 a h).image continuous_fst
+    exact (I.compact hc 𝒟 a h).image continuous_fst
   have hsolset : ∀ z : BldSpace δ, z ∈ (dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions).solutionSet ↔ z ∈ R.g '' solutionSet R.S.A.P R.F := fun z => by
     rw [← hR, SectionRep.solutionSet_eq]
   -- the extension
-  obtain ⟨U, V, Λ', e1, e2, e3, e4, e5, e6, e7, e8, e9, -, e10, e11, e12, -, e13⟩ := exists_extension_generalPosition_dbarJ hn δ (isClopen_classSet (δ := δ) a).2 (isCompact_solutionSet_class hc a) R hR (ebClass R) (hasCutoffs_ebClass R) I.families
+  obtain ⟨U, V, Λ', e1, e2, e3, e4, e5, e6, e7, e8, e9, -, e10, e11, e12, -, e13⟩ := exists_extension_endBlind_dbarJ hn δ (isClopen_classSet (δ := δ) a).2 (isCompact_solutionSet_class hc a) R hR
     (R.isOpen_over h1) (R.isSaturated_over _) h4 (fun x hx => by
       obtain ⟨α, hα⟩ := exists_buildingClass (R.g x)
       have j1 : α.IsHolomorphic := (mem_solutionSet_dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions (α, none)).1 ((hsolset _).2 ⟨x, hx.1.1, hα.symm⟩)
@@ -458,7 +457,7 @@ theorem exists_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCo
       change R.g x ∈ V₀
       rw [← hα]
       exact h3 ⟨_, mem_prodSols_zero hc h j1 j2 fun _ => j3, rfl⟩) hB
-    (fun x hx hpos => onto_of_pos I h hR hF.1.1.1 h1 h4 h5 h6 x hx.1 (fun _ => (mem_boundary_iff R).1 hx.2) hpos) fun x hx => h2 hx.1.2
+    (fun x hx hpos => onto_of_pos I hn hc h hR hF.1.1.1 h1 h4 h5 h6 x hx.1 (fun _ => (mem_boundary_iff R).1 hx.2) hpos) fun x hx => h2 hx.1.2
   obtain ⟨Ub, u1, rfl⟩ := exists_over_eq R e1 e2
   obtain ⟨Vb, v1, rfl⟩ := exists_over_eq R e6 e7
   obtain ⟨Λb, hΛb⟩ := exists_pullΛ R e10.1
@@ -474,7 +473,7 @@ theorem exists_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCo
   have hfl : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → buildingClass δ p ∈ Ub ∩ Vb := fun p t hp =>
     have j := hPU (mem_image_of_mem _ hp)
     ⟨j, hUVb _ j ((mem_prodSols.1 hp).2.1 hca)⟩
-  refine exists_stepData I h ha u1 ((over_subset_iff R).1 e3) hover (fun α hα hαa => ?_) (fun x hx hpos => ?_) ?_ (fun α ht s => ?_) fun p t hp =>
+  refine exists_stepData I hc h ha u1 ((over_subset_iff R).1 e3) hover (fun α hα hαa => ?_) (fun x hx hpos => ?_) ?_ (fun α ht s => ?_) fun p t hp =>
     ⟨(h5 p t hp).1.congr (u1.inter v1) (hfl p t hp) heq, (h5 p t hp).2.congr (u1.inter v1) (hfl p t hp) heq⟩
   · obtain ⟨x, hx, hxα⟩ := (hsolset _).1 ((mem_solutionSet_dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions (α, none)).2 hα)
     replace hxα : R.g x = buildingClass δ α := hxα
@@ -501,8 +500,8 @@ theorem exists_connected (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCo
       exact ⟨j1.1, time_mem j, e, (key j1.1 e).symm.subst (motive := fun x => 0 < x) j3, j4⟩
 
 /-- **The induction step** from the statements of `InductionStatements.lean`. -/
-theorem inductionStep (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCompact δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (ha : a ∉ emptyClasses δ) : InductionStep R ρ a := fun 𝒟 h0 h1 => by
-  have h : EarlierGood R ρ 𝒟 a := ⟨h0, h1⟩
+theorem inductionStep (I : StepStatements R) (hn : 2 ≤ n) (hc : ModuliCompact δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (ha : a ∉ emptyClasses δ) : InductionStep R stdRho a := fun 𝒟 h0 h1 => by
+  have h : EarlierGood R stdRho 𝒟 a := ⟨h0, h1⟩
   by_cases hca : a.IsConn
   · obtain ⟨D, hD⟩ := exists_connected I hn hc h ha hR hca
     exact ⟨D, hD.isGood hc h ha⟩
@@ -510,7 +509,7 @@ theorem inductionStep (I : StepStatements R ρ) (hn : 2 ≤ n) (hc : ModuliCompa
     exact ⟨D, hD.isGood hc h ha⟩
 
 /-- **Consistent perturbations** from the statements of `InductionStatements.lean`, for the straightening `stdRho`. -/
-theorem exists_consistentPerturbation_of_statements (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (I : StepStatements R stdRho) :
+theorem exists_consistentPerturbation_of_statements (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (I : StepStatements R) :
     ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), ConsistentPerturbation R 𝒰 Λ :=
   exists_consistentPerturbation hn hc R hR fun _ ha => inductionStep I hn hc hR ha
 

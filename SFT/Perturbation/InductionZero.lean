@@ -5,9 +5,9 @@ import SFT.Perturbation.InductionStepProof
 
 Blueprint for the consistent perturbations, 1.1, 1.2. `zeroForms δ` is the multisection `Λ₀(α, e) = 1` for `e = 0` and `0` otherwise, on isomorphism classes.
 
-* **`consistentPerturbation_zero_iff`**: over the space of all buildings, `Λ₀` satisfies (P1)–(P4), and for a representative `R` of `∂̄_J̃` it is a consistent perturbation if and only if `R` is in general position at every holomorphic building. So the conditions (P1)–(P4), with the product formula, are satisfied together for every `H`, `J`, `δ` with `ModuliCompact δ`.
+* **`consistentPerturbation_zero_iff`**: over the space of all buildings, `Λ₀` satisfies (P1)–(P4) and (P6), and for a representative `R` of `∂̄_J̃` it is a consistent perturbation if and only if `R` is in general position at every holomorphic building. So the conditions (P1)–(P4) and (P6), with the product formula, are satisfied together for every `H`, `J`, `δ` with `ModuliCompact δ`.
 
-The condition on the right is strong: it asks for regularity also at constant maps from surfaces of positive genus. For this reason the statement is no example of a consistent perturbation; it is a check of the conditions (P1)–(P4).
+The condition on the right is strong: it asks for regularity also at constant maps from surfaces of positive genus. For this reason the statement is no example of a consistent perturbation; it is a check of the conditions (P1)–(P4) and (P6).
 
 * `ConsistentPerturbationIndep δ` (a statement, not proved here): the notion does not depend on the representative of `∂̄_J̃`. Only (P1) and (P5) refer to the representative.
 -/
@@ -58,7 +58,7 @@ theorem form_eq_zero_iff {R : CRRep δ} {x : R.S.A.Obj} (T : ChartTriv R x) (w :
   constructor
   · intro h
     have h1 : T.form x w = 0 := congrArg ULift.down h
-    exact ChartTriv.form_injective T.mem (h1.trans (map_zero _).symm)
+    exact ChartTriv.form_injective T T.mem (h1.trans (map_zero _).symm)
   · intro h
     have h1 : T.form x w = 0 := (congrArg (T.form x) h).trans (map_zero _)
     exact ULift.ext _ _ h1
@@ -88,7 +88,7 @@ theorem eq_zero_iff_resForm {α : Building H 3 (δ.δ 0).δ} {e : α.Forms} : e 
     rw [h' c] at h2
     exact h2.symm
 
-/-- **The zero section satisfies (P1)–(P4)** over all buildings, and (P5) means that `∂̄_J̃` is in general position at the holomorphic buildings. -/
+/-- **The zero section satisfies (P1)–(P4) and (P6)** over all buildings, and (P5) means that `∂̄_J̃` is in general position at the holomorphic buildings. -/
 theorem consistentPerturbation_zero_iff (hc : ModuliCompact δ) (R : CRRep δ) :
     ConsistentPerturbation R univ (zeroForms δ) ↔ ∀ x ∈ solutionSet R.S.A.P R.F, IsInGeneralPositionAt R.F (zeroMultisection R.S.A) x := by
   classical
@@ -135,9 +135,10 @@ theorem consistentPerturbation_zero_iff (hc : ModuliCompact δ) (R : CRRep δ) :
     intro x _ hx
     rw [hp] at hx ⊢
     exact h x ((hs x).1 hx)
+  case maxHeight_ne_zero => exact fun α _ h1 => maxHeight_ne_zero_iff.2 ⟨α, cr_eq_zero_iff.1 (zeroForms_pos.1 h1), rfl⟩
 
 variable (δ) in
-/-- **The notion does not depend on the representative of `∂̄_J̃`** (statement only). (P2)–(P4) do not refer to `R`; for (P1) and (P5) the equivalence of two representatives of one section carries sc⁺-multisections and general position from one model to the other. -/
+/-- **The notion does not depend on the representative of `∂̄_J̃`** (statement only). (P2)–(P4) and (P6) do not refer to `R`; for (P1) and (P5) the equivalence of two representatives of one section carries sc⁺-multisections and general position from one model to the other. -/
 def ConsistentPerturbationIndep : Prop :=
   ∀ R R' : CRRep δ, ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions → ⟦R'⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions →
     ∀ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), ConsistentPerturbation R 𝒰 Λ → ConsistentPerturbation R' 𝒰 Λ

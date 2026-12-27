@@ -47,6 +47,6 @@ theorem CylJoined.symm {X : NodedSurface} {B : BuildingData H X} {x y : X.S} (h 
 
 theorem _root_.SFT.Decomposition.IsExact.mono {K : Type} {ρ : EndStraightening H} {L : ℝ} {d : K → DiscFam δ} {β : K → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} {D : Decomposition ρ L d β α}
     {N N' : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (h : D.IsExact N) (hN : ∀ b, ∀ x ∈ (β b).data.neg ∪ (β b).data.pos, N b x ⊆ N' b x) : D.IsExact N' :=
-  { h with coord := fun e he => let ⟨a, b⟩ := h.coord e he; ⟨a, hN _ _ (D.ends e he) b⟩ }
+  { h with coord := fun e he => let ⟨a, b⟩ := h.coord e he; ⟨a, hN _ _ he b⟩ }
 
 end SFT.Perturbation

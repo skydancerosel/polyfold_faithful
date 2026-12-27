@@ -12,7 +12,8 @@ in a vector space of finite dimension.  For `(τ, p)` near `(τ₀, centre)` the
 * `PieceMaps`: the maps `Q_{L, b}` with the properties which are used to solve the equation for coherent discs: on compact parts of the cores the parameters and the maps of the pieces are given by a `LevelMap`,
   for large `L`, and do not depend on `τ` at the centre; `Q_{L, b}` is sc-smooth, near the centre, and `Ψ(p)` is glued from the pieces.
 * `HasPieceMaps`: these maps exist for all coordinates, multiplied by a large constant.
-* `PieceMaps.refl`: the case of one piece which is the whole building: the structure can be satisfied, for every chart.
+* `PieceMaps.refl`: one piece, the whole building, without free punctures: there `Q_L(τ, p) = p`. This is the only example which is proved here. If there are free punctures, the piece is `Ψ(p)`, straightened at these
+  punctures, and already for one piece the sc-smoothness of `Q_L` has to be proved; for several pieces also the gluing.
 -/
 
 set_option autoImplicit false
@@ -48,13 +49,13 @@ structure PieceMaps (ρ : EndStraightening H) (X : ChartData δ) {K : Type} (A :
   near : ∀ b, ∀ U ∈ 𝓝 (A b).center, ∀ᶠ L in atTop, ∀ᶠ q : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), Q L b q ∈ U
   smooth : ∀ᶠ L in atTop, ∃ W : Set (Λ × X.Sp 0), IsOpen W ∧ (τ₀, X.center) ∈ W ∧
     ∀ b, IsScSmooth (E := (ScBanach.const Λ).prod X.Sp) (F := (A b).Sp) (W ∩ {q | ∀ m, 0 ≤ q.2.1.1 m}) (Q L b) ∧ ∀ q ∈ W, (∀ m, 0 ≤ q.2.1.1 m) → ∀ m, 0 ≤ (Q L b q).1.1 m
-  /-- `Ψ(p)` decomposes into the members `Q_{L, b}(τ, p)`, for all fields `d_b` whose coordinates are the given ones -/
+  /-- `Ψ(p)` decomposes into the members `Q_{L, b}(τ, p)`, for all fields `d_b` whose coordinates are the given ones; the maps of these members are straightened at all their free punctures -/
   decomposition : ∀ᶠ L in atTop, ∀ᶠ q : Λ × X.Sp 0 in 𝓝 (τ₀, X.center), ∀ hp : q.2 ∈ X.O, ∃ hq : ∀ b, Q L b q ∈ (A b).O, ∀ d : K → DiscFam δ,
     (∀ b, ∀ z ∈ (A b).B.neg ∪ (A b).B.pos, ∀ h ∈ (A b).readDiscs (G b) q.1 (Q L b q) ((A b).pr (Q L b q) z), d b ((A b).glued (Q L b q) (hq b)) ((A b).pr (Q L b q) z) = DiscAt.mk h) →
     ∃ D : Decomposition ρ L d (fun b => (A b).glued (Q L b q) (hq b)) (X.glued q.2 hp), D.IsExact fun b => (A b).readDiscs (G b) q.1 (Q L b q)
 
 /-- **The pieces exist for all coordinates** `ζ exp(G_z(τ, ζ) + σ)` with smooth `G_z`, holomorphic in `ζ`, and all large `σ`.  The constant `σ` is needed, since the discs at the ends are mapped onto the unit disc
-by these coordinates. -/
+by these coordinates.  The only example which is proved is one piece without free punctures (`hasPieceMaps_refl`). -/
 def HasPieceMaps (ρ : EndStraightening H) (X : ChartData δ) {K : Type} (A : K → CenterFam δ) : Prop :=
   ∀ (Λ : Type) [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] (G : ∀ b, (NodedSurface.sigma (A b).Y).S → Λ × ℂ → ℂ) (τ₀ : Λ),
     (∀ b, ∀ z ∈ (A b).B.neg ∪ (A b).B.pos, IsHolFam (G b z) τ₀) → ∀ᶠ σ : ℝ in atTop, Nonempty (PieceMaps ρ X A (fun b z q => G b z q + σ) τ₀)
@@ -66,16 +67,21 @@ theorem isScDomain_pairs (X : ChartData δ) {Λ : Type} [NormedAddCommGroup Λ] 
   rw [← e]
   exact IsRelOpenInQuadrant.isScDomain ⟨h1, W, hW, rfl⟩
 
-/-- **One piece, the whole building**: the structure can be satisfied. -/
-def PieceMaps.refl (ρ : EndStraightening H) (X : ChartData δ) {Λ : Type} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] (G : ∀ _ : Unit, (NodedSurface.sigma X.Y).S → Λ × ℂ → ℂ) (τ₀ : Λ) :
-    PieceMaps ρ X (K := Unit) (fun _ => X.toFam) G τ₀ where
+/-- **One piece, the whole building, without free punctures**: `Q_L(τ, p) = p`. -/
+def PieceMaps.refl (ρ : EndStraightening H) (X : ChartData δ) {Λ : Type} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ] (h0 : X.B.neg ∪ X.B.pos = ∅)
+    (G : ∀ _ : Unit, (NodedSurface.sigma X.Y).S → Λ × ℂ → ℂ) (τ₀ : Λ) : PieceMaps ρ X (K := Unit) (fun _ => X.toFam) G τ₀ where
   Q _ _ q := q.2
   core _ K₁ h := ⟨K₁, univ, fun b u => (b.1, u), h, levelMap_fst, mem_univ _, Eventually.of_forall fun _ => ⟨rfl, fun _ _ => rfl⟩, univ, univ_mem, Eventually.of_forall fun _ => Eventually.of_forall fun _ _ _ _ => ⟨rfl, fun _ _ => rfl⟩⟩
   near _ _ hU := Eventually.of_forall fun _ => (continuous_snd.tendsto (τ₀, X.center)).eventually hU
   smooth := Eventually.of_forall fun _ => ⟨univ, isOpen_univ, mem_univ _, fun _ => ⟨(ScBanach.prodSndOp (ScBanach.const Λ) X.Sp).isScSmooth (isScDomain_pairs X isOpen_univ), fun _ _ h => h⟩⟩
-  decomposition := Eventually.of_forall fun L => Eventually.of_forall fun q hp => ⟨fun _ => (mem_toFam hp).choose, fun d _ => ⟨Decomposition.single ρ L (d ()) (X.glued q.2 hp), Decomposition.single_isExact ρ L (d ()) _ _⟩⟩
+  decomposition := Eventually.of_forall fun L => Eventually.of_forall fun q hp => 
+    have h1 : (X.glued q.2 hp).data.neg ∪ (X.glued q.2 hp).data.pos = ∅ := by
+      have h2 := CenterFam.free_glued (A := X.toFam) (mem_toFam hp).choose
+      rw [show X.toFam.B.neg ∪ X.toFam.B.pos = ∅ from h0, image_empty] at h2; exact h2
+    ⟨fun _ => (mem_toFam hp).choose, fun d _ => ⟨Decomposition.single ρ L (d ()) (X.glued q.2 hp) h1, Decomposition.single_isExact ρ L (d ()) _ h1 _⟩⟩
 
-theorem hasPieceMaps_refl (ρ : EndStraightening H) (X : ChartData δ) : HasPieceMaps ρ X (K := Unit) fun _ => X.toFam := fun _ _ _ _ G τ₀ _ =>
-  Eventually.of_forall fun σ => ⟨.refl ρ X (fun b z q => G b z q + σ) τ₀⟩
+/-- One piece without free punctures. -/
+theorem hasPieceMaps_refl (ρ : EndStraightening H) (X : ChartData δ) (h0 : X.B.neg ∪ X.B.pos = ∅) : HasPieceMaps ρ X (K := Unit) fun _ => X.toFam := fun _ _ _ _ G τ₀ _ =>
+  Eventually.of_forall fun σ => ⟨.refl ρ X h0 (fun b z q => G b z q + σ) τ₀⟩
 
 end SFT.Perturbation

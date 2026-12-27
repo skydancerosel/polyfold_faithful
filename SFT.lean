@@ -97,6 +97,7 @@ import SFT.Building.CoreSmoothOperations
 import SFT.Building.CoreSmoothUnique
 import SFT.Building.CoreTransport
 import SFT.Building.CurveLimit
+import SFT.Building.CutDeformation
 import SFT.Building.CylRegular
 import SFT.Building.CylRegularConst
 import SFT.Building.CylRegularKernel
@@ -808,6 +809,7 @@ import SFT.Orientation.Transport
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
+import SFT.Perturbation.CutGluing
 import SFT.Perturbation.Decomposition
 import SFT.Perturbation.DecompositionCoherent
 import SFT.Perturbation.DecompositionDiscs

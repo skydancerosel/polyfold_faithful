@@ -110,9 +110,9 @@ theorem mem_prodSols {𝒟 : BClass H → ClassData δ} {a : BClass H} {α : Bui
 
 /-! ## 3. The condition (EB) -/
 
-/-- **The section `s` does not see the depth `> L` in the discs `d` at the punctures of the centre**, at the free punctures and in the necks at the interfaces: it vanishes at depth `> L - 1`, and it has the same values at two points with the same domain which agree to depth `L`. -/
+/-- **The section `s` does not see the depth `> L` in the discs `d` at the punctures of the centre**, at the free punctures and in the necks at the interfaces: it vanishes at the points all representatives of which have depth `> L - 1` or lie on trivial cylinders of the centre, and it has the same values at two points with the same domain which agree to depth `L`. -/
 structure IsNeckBlind {R : CRRep δ} {x : R.S.A.Obj} (T : ChartTriv R x) (d : T.i.X.Srf.S → OpenPartialHomeomorph T.i.X.Srf.S ℂ) (L : ℝ) (O : Set R.S.A.Obj) (s : R.S.A.Obj → R.S.A.W) : Prop where
-  vanish : ∀ y ∈ O, ∀ w : R.S.A.P ⁻¹' {y}, w.1 = s y → ChartData.VanishesOn (discPart d T.i.X.B.punct (L - 1)) (T.form y w)
+  vanish : ∀ y ∈ O, ∀ w : R.S.A.P ⁻¹' {y}, w.1 = s y → ChartData.VanishesOn (discPart d T.i.X.B.punct (L - 1) ∪ {y | T.i.X.B.IsTrivialCyl y}) (T.form y w)
   same : ∀ y ∈ O, ∀ y' ∈ O, ChartData.AgreesToDepthNeck d L (T.pt y) (T.pt y') → ∀ (w : R.S.A.P ⁻¹' {y}) (w' : R.S.A.P ⁻¹' {y'}), w.1 = s y → w'.1 = s y' → ChartData.SameForm (T.form y w) (T.form y' w')
 
 theorem isNeckBlind_fiberZero {R : CRRep δ} {x : R.S.A.Obj} (T : ChartTriv R x) (d : T.i.X.Srf.S → OpenPartialHomeomorph T.i.X.Srf.S ℂ) (L : ℝ) (O : Set R.S.A.Obj) : IsNeckBlind T d L O (fiberZero R.S.A.P) := by

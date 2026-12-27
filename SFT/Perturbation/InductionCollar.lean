@@ -9,11 +9,11 @@ import SFT.Building.DropCylinderChain
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 12.3, 13 and 18; blueprint for the consistent perturbations, 4.2 and D1.C3.
 
-Let `p` be a building with the pieces `b`, and let `Λ_b` be functors and `d_b` fields of discs near the `b`. A building `α` near `p` is glued from buildings `β_b` near `b`, by the discs `d_b(β_b)`, and the maps of the `β_b` are those of `α`, straightened at the depth `L`. The collar formula is
+Let `p` be a building with the pieces `b`, and let `Λ_b` be functors and `d_b` fields of discs near the `b`. A building `α` near `p` is glued from buildings `β_b` near `b`, by the discs `d_b(β_b)`, and the maps of the `β_b` are those of `α`, straightened at the depth `L` at all free punctures of the `β_b`. The collar formula is
 `Λ^p(α, e) = ∏_b Λ_b(β_b, e|_b)` for forms `e` with support in the cores, and `0` otherwise.
 
 * `Straightening Q`: a rule `(L, w) ↦ ρ_L(w)` for maps `w` from a half-cylinder to `ℝ × Q`; `EndStraightening H`: such a rule for every orbit and every sign. It is a parameter here; see `stdRho`.
-* **`Decomposition ρ L d β α`**: `α` is glued from the `β_b`; `Decomposition.single` is the trivial example.
+* **`Decomposition ρ L d β α`**: `α` is glued from the `β_b`. `Decomposition.ofStraight`: one piece, the surface of `α` with the straightened map, if this map gives a building; `Decomposition.single`: the case without free punctures, where `β = α`.
 * **`Decomposition.IsExact D N`**: the conditions with which `α` determines the `β_b`: the coordinates are taken out of given sets `N`, unique up to factors of absolute value `1`, and free punctures, interfaces, marked points and
   nodes of `α` are those of the `β_b`. `normDiscs X d σ p`: such sets for a chart `X`, a field of discs `d` and a scale `σ`.
 * `Decomposition.IsCoreForm`: the forms `e_b` on the `β_b` which belong to a form `e` on `α` with support in the cores.
@@ -59,7 +59,12 @@ def endDiscs {K : Type} {Y : K → NodedSurface} (φ : ∀ e : (Σ b, (Y b).S), 
 
 variable {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} {K : Type}
 
-/-- **`α` is glued from the buildings `β_b` with the discs `d_b(β_b)`**, up to trivial cylinders, and the map of `β_b` is that of `α`, straightened at the depth `L`. Ends of the `β_b` which are joined through trivial cylinders to a free puncture of `α` are not in `𝔓.A`; there the map is not straightened. -/
+/-- **The ends of the buildings `β_b`**: the points `⟨b, ζ⟩`, `ζ` a free puncture of `β_b`. -/
+def freeEnds (β : K → Building H 3 (δ.δ 0).δ) : Set (Σ b, (β b).dom.S) := {e | e.2 ∈ (β e.1).data.neg ∪ (β e.1).data.pos}
+
+/-- **`α` is glued from the buildings `β_b` with the discs `d_b(β_b)`**, up to trivial cylinders, and the map of `β_b` is that of `α`, straightened at the depth `L` at **all** free punctures of `β_b`.
+The ends in `𝔓.A` are paired: they are glued, or joined in `α` by an interface or a chain of interfaces and trivial cylinders. The other ends are joined through trivial cylinders to a free puncture of `α`, or are free punctures of `α` themselves.
+The map is straightened there too: if `β_b` is joined through a glued interface to a map near a trivial cylinder, which is not holomorphic, then `α` is close to the orbit cylinder near this end only up to a finite depth, which tends to `∞` for `α → p`; without the straightening `β_b` would not converge to `b`. -/
 structure Decomposition (ρ : EndStraightening H) (L : ℝ) (d : K → DiscFam δ) (β : K → Building H 3 (δ.δ 0).δ) (α : Building H 3 (δ.δ 0).δ) where
   r : ℝ
   r_pos : 0 < r
@@ -69,8 +74,10 @@ structure Decomposition (ρ : EndStraightening H) (L : ℝ) (d : K → DiscFam �
   𝔓 : EndPairs (Σ b, (β b).dom.S)
   Θ : (Σ b, (β b).dom.S) → α.dom.S
   R : Set α.dom.S
-  ends : ∀ e ∈ 𝔓.A, e.2 ∈ (β e.1).data.neg ∪ (β e.1).data.pos
-  isDisc : ∀ e ∈ 𝔓.A, ∃ h : (β e.1).dom.IsHolChart (φ e) e.2, d e.1 (β e.1) e.2 = DiscAt.mk (CoordAt.ofChart h)
+  ends : 𝔓.A ⊆ freeEnds β
+  /-- the discs at the free punctures are disjoint, and the coordinates map them onto `{|z| < 1}` -/
+  discs : (endDiscs φ).IsDiscs univ (freeEnds β)
+  isDisc : ∀ e ∈ freeEnds β, ∃ h : (β e.1).dom.IsHolChart (φ e) e.2, d e.1 (β e.1) e.2 = DiscAt.mk (CoordAt.ofChart h)
   /-- `Θ` is onto, up to trivial cylinders, and identifies exactly the points `φ_e(p) φ_{σ e}(q) = c_e ≠ 0` -/
   gluing : IsEndGluing r univ (endDiscs φ) 𝔓 Θ R
   rest : ∀ x ∉ R, α.data.IsTrivialCyl x
@@ -79,26 +86,33 @@ structure Decomposition (ρ : EndStraightening H) (L : ℝ) (d : K → DiscFam �
   /-- the shifts of the floors -/
   c : K → ℝ
   /-- the maps off the ends -/
-  map : ∀ b y, y ∉ (β b).data.punct → (∀ e ∈ 𝔓.A, (⟨b, y⟩ : Σ b, (β b).dom.S) ∉ (endDiscs φ).D e) → (β b).data.u y = α.data.u (Θ ⟨b, y⟩) ∧ (β b).data.a y = α.data.a (Θ ⟨b, y⟩) + c b
-  /-- the maps on the ends -/
-  map_end : ∀ e ∈ 𝔓.A, ∀ s t : ℝ, 0 < s → ((β e.1).data.a ((β e.1).dom.polar (φ e) (s, t)), (β e.1).data.u ((β e.1).dom.polar (φ e) (s, t))) =
+  map : ∀ b y, y ∉ (β b).data.punct → (∀ e ∈ freeEnds β, (⟨b, y⟩ : Σ b, (β b).dom.S) ∉ (endDiscs φ).D e) → (β b).data.u y = α.data.u (Θ ⟨b, y⟩) ∧ (β b).data.a y = α.data.a (Θ ⟨b, y⟩) + c b
+  /-- the maps on the ends, with a partner or without -/
+  map_end : ∀ e ∈ freeEnds β, ∀ s t : ℝ, 0 < s → ((β e.1).data.a ((β e.1).dom.polar (φ e) (s, t)), (β e.1).data.u ((β e.1).dom.polar (φ e) (s, t))) =
     ρ ((β e.1).data.orbit e.2) (endSign (β e.1).data e.2) L (fun z => (α.data.a (Θ ⟨e.1, (β e.1).dom.polar (φ e) z⟩) + c e.1, α.data.u (Θ ⟨e.1, (β e.1).dom.polar (φ e) z⟩))) (s, t)
 
 namespace Decomposition
 
 variable {ρ : EndStraightening H} {L : ℝ} {d : K → DiscFam δ} {β : K → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}
 
-/-- **The trivial example**: `α` is glued from `α` alone, without necks. -/
-def single (ρ : EndStraightening H) (L : ℝ) (d : DiscFam δ) (α : Building H 3 (δ.δ 0).δ) : Decomposition ρ L (fun _ : Unit => d) (fun _ => α) α where
+/-- **One piece**: `β` is a building on the surface of `α`, with the same punctures, orbits, floors, marked points and angles, whose map `(a', u')` is that of `α`, straightened at the depth `L` at all free punctures. That this map gives a building is the assumption `h`. -/
+def ofStraight (ρ : EndStraightening H) (L : ℝ) (d : DiscFam δ) (α : Building H 3 (δ.δ 0).δ) (a' : α.dom.S → ℝ) (u' : α.dom.S → Q) (h : ({ α.data with a := a', u := u' } : BuildingData H α.dom).IsBuilding 3 (δ.δ 0).δ)
+    (φ : α.dom.S → OpenPartialHomeomorph α.dom.S ℂ) (hd : (endDiscs (K := Unit) (Y := fun _ => α.dom) fun e => φ e.2).IsDiscs univ {e | e.2 ∈ α.data.neg ∪ α.data.pos})
+    (hφ : ∀ z ∈ α.data.neg ∪ α.data.pos, ∃ hz : α.dom.IsHolChart (φ z) z, d ⟨α.dom, _, h⟩ z = DiscAt.mk (CoordAt.ofChart hz))
+    (hmap : ∀ y ∉ α.data.punct, (∀ z ∈ α.data.neg ∪ α.data.pos, ¬ (y ∈ (φ z).source ∧ ‖φ z y‖ < 1)) → u' y = α.data.u y ∧ a' y = α.data.a y)
+    (hend : ∀ z ∈ α.data.neg ∪ α.data.pos, ∀ s t : ℝ, 0 < s → (a' (α.dom.polar (φ z) (s, t)), u' (α.dom.polar (φ z) (s, t))) =
+      ρ (α.data.orbit z) (endSign α.data z) L (fun p => (α.data.a (α.dom.polar (φ z) p), α.data.u (α.dom.polar (φ z) p))) (s, t)) :
+    Decomposition ρ L (fun _ : Unit => d) (fun _ => ⟨α.dom, _, h⟩) α where
   r := 1 / 2
   r_pos := by norm_num
   r_lt := by norm_num
-  φ e := (α.dom.exists_isHolChart e.2).choose
+  φ e := φ e.2
   𝔓 := ⟨∅, id, fun _ => 0⟩
   Θ x := x.2
   R := univ
   ends _ h := h.elim
-  isDisc _ h := h.elim
+  discs := hd
+  isDisc e he := hφ e.2 he
   gluing := by
     refine ⟨⟨fun _ h => h.elim, fun _ h => h.elim, fun _ h => h.elim, fun _ h => h.elim, fun _ h => h.elim⟩, ⟨fun _ h => h.elim, fun _ h => h.elim, fun _ h => h.elim, fun _ h => h.elim, fun _ h => h.elim⟩, fun t => ?_, ?_⟩
     · exact iff_of_true (mem_univ _) ⟨⟨(), t⟩, ⟨mem_univ _, fun _ h => h.elim⟩, rfl⟩
@@ -111,13 +125,23 @@ def single (ρ : EndStraightening H) (L : ℝ) (d : DiscFam δ) (α : Building H
   hol _ _ _ := intertwines_id
   free b ζ h _ := h.elim (fun h => Or.inr (Or.inl h)) fun h => Or.inl (Or.inl h)
   c _ := 0
-  map _ _ _ _ := ⟨rfl, (add_zero _).symm⟩
-  map_end _ h := h.elim
+  map _ y hy h := by
+    obtain ⟨h1, h2⟩ := hmap y hy fun z hz h' => h ⟨(), z⟩ hz ⟨y, h', rfl⟩
+    exact ⟨h1, h2.trans (add_zero _).symm⟩
+  map_end e he s t hs := by
+    simp only [add_zero]
+    exact hend e.2 he s t hs
+
+/-- **`α` is glued from `α` alone**, if `α` has no free punctures: nothing is straightened. -/
+def single (ρ : EndStraightening H) (L : ℝ) (d : DiscFam δ) (α : Building H 3 (δ.δ 0).δ) (h0 : α.data.neg ∪ α.data.pos = ∅) : Decomposition ρ L (fun _ : Unit => d) (fun _ => α) α :=
+  have h1 : ∀ z, z ∉ α.data.neg ∪ α.data.pos := fun z hz => by rw [h0] at hz; exact hz
+  ofStraight ρ L d α α.data.a α.data.u α.isBuilding (fun z => (α.dom.exists_isHolChart z).choose)
+    ⟨fun e he => (h1 _ he).elim, fun e he => (h1 _ he).elim, fun e he => (h1 _ he).elim, fun e he => (h1 _ he).elim, fun e he => (h1 _ he).elim⟩ (fun z hz => (h1 z hz).elim) (fun _ _ _ => ⟨rfl, rfl⟩) fun z hz => (h1 z hz).elim
 
 variable (D : Decomposition ρ L d β α)
 
-/-- The core of `β_b`: the points at which the depth in the discs at the ends is at most `L`. -/
-def core (b : K) : Set (β b).dom.S := {y | ∀ e ∈ D.𝔓.A, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D e → Real.exp (-2 * Real.pi * L) ≤ ‖(endDiscs D.φ).h e ⟨b, y⟩‖}
+/-- The core of `β_b`: the points at which the depth in the discs at the free punctures is at most `L`. -/
+def core (b : K) : Set (β b).dom.S := {y | ∀ e ∈ freeEnds β, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D e → Real.exp (-2 * Real.pi * L) ≤ ‖(endDiscs D.φ).h e ⟨b, y⟩‖}
 
 variable [HasProperEmbedding E Q]
 
@@ -171,19 +195,33 @@ def Perturbation.pullDiscs {α β : Building H 3 (δ.δ 0).δ} (Ψ : Building.Is
 /-- **An exact decomposition**, with coordinates out of `N`. `Decomposition` fixes the discs up to a constant factor, but the depth `L` refers to the coordinates themselves; so `N` is a set of coordinates which is unique up to factors of absolute value `1`. -/
 structure Decomposition.IsExact {ρ : EndStraightening H} {L : ℝ} {d : K → DiscFam δ} {β : K → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} (D : Decomposition ρ L d β α)
     (N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)) : Prop where
-  coord : ∀ e ∈ D.𝔓.A, ∃ h : (β e.1).dom.IsHolChart (D.φ e) e.2, CoordAt.ofChart h ∈ N e.1 e.2
+  coord : ∀ e ∈ freeEnds β, ∃ h : (β e.1).dom.IsHolChart (D.φ e) e.2, CoordAt.ofChart h ∈ N e.1 e.2
+  /-- the necks which are glued are long compared to the depth `L` and to the radius `r` -/
+  long : ∀ e ∈ D.𝔓.A, ‖D.𝔓.c e‖ < (D.r * Real.exp (-2 * Real.pi * (L + 4))) ^ 2
+  /-- the discs contain no nodes, no marked points and no other punctures -/
+  clean : ∀ e ∈ freeEnds β, ∀ y ∈ (β e.1).data.special, (⟨e.1, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D e → y = e.2
   /-- pairs of ends which are not glued belong to interfaces of `α`, up to trivial cylinders -/
   joined : ∀ e ∈ D.𝔓.A, D.𝔓.c e = 0 → CylJoined α.data (D.Θ e) (D.Θ (D.𝔓.σ e))
   /-- the other free punctures are free punctures of `α`, up to trivial cylinders -/
   free : ∀ b, ∀ ζ ∈ (β b).data.neg ∪ (β b).data.pos, (⟨b, ζ⟩ : Σ b, (β b).dom.S) ∉ D.𝔓.A → ∃ x ∈ α.data.neg ∪ α.data.pos, CylJoined α.data (D.Θ ⟨b, ζ⟩) x
+  /-- every free puncture of `α` is joined to one of these, or, if it lies on a chain which consists of trivial cylinders only, to the free puncture at the other end of the chain -/
+  exists_free : ∀ x ∈ α.data.neg ∪ α.data.pos, (∃ b, ∃ ζ ∈ (β b).data.neg ∪ (β b).data.pos, (⟨b, ζ⟩ : Σ b, (β b).dom.S) ∉ D.𝔓.A ∧ CylJoined α.data (D.Θ ⟨b, ζ⟩) x) ∨
+    ∃ x' ∈ α.data.neg ∪ α.data.pos, x' ≠ x ∧ CylJoined α.data x x'
   mark : ∀ x, x ∈ α.data.mark ↔ ∃ b, ∃ y ∈ (β b).data.mark, D.Θ ⟨b, y⟩ = x
   node : ∀ b y y', s(y, y') ∈ (β b).dom.nodes → s(D.Θ ⟨b, y⟩, D.Θ ⟨b, y'⟩) ∈ α.dom.nodes
   exists_node : ∀ x x', α.data.IsNode x x' → ∃ b y y', s(y, y') ∈ (β b).dom.nodes ∧ D.Θ ⟨b, y⟩ = x ∧ D.Θ ⟨b, y'⟩ = x'
 
-/-- The decomposition of a building into itself is exact. -/
-theorem Decomposition.single_isExact (ρ : EndStraightening H) (L : ℝ) (d : DiscFam δ) (α : Building H 3 (δ.δ 0).δ) (N : ∀ _ : Unit, ∀ x : α.dom.S, Set (CoordAt α.dom x)) :
-    (Decomposition.single ρ L d α).IsExact N where
-  coord _ h := h.elim
+/-- The decomposition of a building without free punctures into itself is exact. -/
+theorem Decomposition.single_isExact (ρ : EndStraightening H) (L : ℝ) (d : DiscFam δ) (α : Building H 3 (δ.δ 0).δ) (h0 : α.data.neg ∪ α.data.pos = ∅) (N : ∀ _ : Unit, ∀ x : α.dom.S, Set (CoordAt α.dom x)) :
+    (Decomposition.single ρ L d α h0).IsExact N where
+  coord e h := by
+    have h1 : e.2 ∈ α.data.neg ∪ α.data.pos := h
+    rw [h0] at h1; exact h1.elim
+  long _ h := h.elim
+  clean e h := by
+    have h1 : e.2 ∈ α.data.neg ∪ α.data.pos := h
+    rw [h0] at h1; exact h1.elim
+  exists_free x h := Or.inl ⟨(), x, h, fun h => h.elim, .refl⟩
   joined _ h := h.elim
   free _ ζ h _ := ⟨ζ, h, .refl⟩
   mark x := ⟨fun h => ⟨(), x, h, rfl⟩, fun ⟨_, _, h, e⟩ => e ▸ h⟩

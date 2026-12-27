@@ -46,14 +46,14 @@ theorem formBase_Γ (R : CRRep δ) (w : R.S.A.W) : formBase (R.S.Γ (R.S.A.E.toE
 
 /-! ## 2. Consistent perturbations -/
 
-/-- **A consistent perturbation of `∂̄_J̃`** over the open set `𝒰` of stable buildings: a functor `Λ` on the pairs `(α, e)`, `[α] ∈ 𝒰`, `e ∈ μ(α)`, with the properties (P1)–(P5). `R` is a representative of the section; it is used in (P1) and (P5). -/
+/-- **A consistent perturbation of `∂̄_J̃`** over the open set `𝒰` of stable buildings: a functor `Λ` on the pairs `(α, e)`, `[α] ∈ 𝒰`, `e ∈ μ(α)`, with the properties (P1)–(P6). `R` is a representative of the section; it is used in (P1) and (P5). -/
 structure ConsistentPerturbation (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) : Prop where
   isOpen : IsOpen 𝒰
   /-- `𝒰` contains the holomorphic buildings. -/
   hol : ∀ α : Building H 3 (δ.δ 0).δ, α.IsHolomorphic → buildingClass δ α ∈ 𝒰
   /-- (P1): `Λ` is an sc⁺-multisection over `𝒰`. -/
   multi : (scPlusGermClass R.S.A).IsOver (R.over 𝒰) (pullΛ R Λ)
-  /-- (P2): `Λ(α, e) = ∏_p Λ(α_p, e|_p)` if `e = 0` on the trivial cylinders, and `Λ(α, e) = 0` otherwise; `p` runs over the pieces of `α` which are not trivial cylinders. -/
+  /-- (P2): `Λ(α, e) = ∏_p Λ(α_p, e|_p)` if `e = 0` on the trivial cylinders, and `Λ(α, e) = 0` otherwise; `p` runs over the pieces of `α` which are not trivial cylinders. This is asserted for all buildings `α` of the open set `𝒰` and all forms `e`, not only for solutions, under the condition that the pieces of `α` lie in `𝒰`. At a solution the condition holds by (P3). For `α` near a solution it is a real condition: if a trivial cylinder is glued to a free end of a piece, the new piece agrees with the old one to large depths only, and need not lie in `𝒰`. -/
   product : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → (∀ p, buildingClass δ (α.piece p) ∈ 𝒰) → ∀ e : α.Forms, IsProductAt (Λ (formClass α e)) (fun _ => Λ) e
   /-- (P3): `α` is a solution if and only if its trivial cylinders are holomorphic and its pieces are solutions. -/
   solution_iff : ∀ α : Building H 3 (δ.δ 0).δ, (buildingClass δ α ∈ 𝒰 ∧ 0 < Λ (formClass α α.cr)) ↔
@@ -62,6 +62,13 @@ structure ConsistentPerturbation (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ :
   compact : ∀ a : BClass H, IsCompact {z : BldSpace δ | ∃ α : Building H 3 (δ.δ 0).δ, buildingClass δ α = z ∧ α.cls = a ∧ z ∈ 𝒰 ∧ 0 < Λ (formClass α α.cr)}
   /-- (P5): general position at the solutions. -/
   generalPos : ∀ x, R.g x ∈ 𝒰 → 0 < pullΛ R Λ (R.F x) → IsInGeneralPositionAt R.F (pullΛ R Λ) x
+  /-- (P6): if there is a solution with the invariants `ι` (type and area), then there is a holomorphic building with the invariants `ι`. -/
+  maxHeight_ne_zero : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → 0 < Λ (formClass α α.cr) → maxHeight δ α.inv ≠ 0
+
+/-- (P6) in the form of a holomorphic building. -/
+theorem ConsistentPerturbation.exists_isHolomorphic {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} (h : ConsistentPerturbation R 𝒰 Λ) {α : Building H 3 (δ.δ 0).δ}
+    (h1 : buildingClass δ α ∈ 𝒰) (h2 : 0 < Λ (formClass α α.cr)) : ∃ β : Building H 3 (δ.δ 0).δ, β.IsHolomorphic ∧ β.inv = α.inv :=
+  maxHeight_ne_zero_iff.1 (h.maxHeight_ne_zero α h1 h2)
 
 /-- `Θ(α) = ∏_p Θ(α_p)`, `Θ = Λ ∘ ∂̄_J̃`, if the trivial cylinders of `α` are holomorphic. -/
 theorem ConsistentPerturbation.theta_eq_prod {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} (h : ConsistentPerturbation R 𝒰 Λ) (α : Building H 3 (δ.δ 0).δ)
@@ -227,6 +234,10 @@ theorem consistentPerturbation_union (hR : R.S.A.E.IsScFredholmSectionFunctor R.
     rw [pullΛ_union h0 hg (a := a) (by rw [hF]; exact ha)] at hpos
     obtain ⟨hx1, h2⟩ := (hg a (notMem_emptyClasses h0 ha)).generalPos x ha hpos
     exact ⟨hx1, IsReducedOntoAtPt.congr hR (hrep ha) (eqNear_union h0 hg ha) h2⟩
+  case maxHeight_ne_zero =>
+    intro α h1 _
+    rw [← Building.height_cls]
+    exact notMem_emptyClasses h0 ((mem_unionU h0 hg).1 h1)
 
 end Union
 
