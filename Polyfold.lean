@@ -1432,6 +1432,13 @@ import Polyfold.Chapter15.RestrictedIntegralSolution
 import Polyfold.Chapter15.RestrictedOrientation
 import Polyfold.Chapter15.RestrictedOrientationCanonSum
 import Polyfold.Chapter15.RestrictedOrientationCanonical
+import Polyfold.Chapter15.RestrictedClassCollar
+import Polyfold.Chapter15.RestrictedClassCollarWitness
+import Polyfold.Chapter15.RestrictedClassFamilies
+import Polyfold.Chapter15.RestrictedClassGerm
+import Polyfold.Chapter15.RestrictedClassOpen
+import Polyfold.Chapter15.RestrictedClassSolutions
+import Polyfold.Chapter15.RestrictedClassWitness
 import Polyfold.Chapter15.RestrictedSeedsAtomic
 import Polyfold.Chapter15.RestrictedSeedsBump
 import Polyfold.Chapter15.RestrictedSeedsCone
