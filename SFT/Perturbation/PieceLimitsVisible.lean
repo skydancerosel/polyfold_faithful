@@ -1,5 +1,6 @@
 import SFT.Perturbation.PieceLimitsAssembly
 import SFT.Perturbation.DecompositionFamily
+import SFT.Perturbation.PlainNear
 
 /-!
 # The pieces of the buildings near `p` are visibly near the parts of `p`
@@ -74,7 +75,7 @@ theorem exists_pieceFam [CompactSpace Q] {I : Type} [Fintype I] {Y : I → Nodal
 
 section Part
 
-variable [CompactSpace Q] {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} (𝒞 : PartCover Φ)
+variable [CompactSpace Q] [HasProperEmbedding E Q] {K' : Type} [PartKeys δ K'] {a : K'} {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} (𝒞 : PartCover Φ a)
 
 /-- **The points over the part `P_i` agree up to the depth `ℓ` with a member of the chart `X_i`** with parameter in `U_i`; the identification maps `[z]`, `z ∈ C_j`, to a point `[y]` with `y ∈ K_j`. -/
 def PartCover.HasVisibleMember (i : 𝒞.ι) (A : PieceFam (partBase_isBuilding Φ)) {p' : (A.𝓕.PSp A.N (partBase_isBuilding Φ)) 0} (hq : IsPieceAt A.𝓕 A.L A.β (partSet Φ (𝒞.P i)) (𝒞.P i).l (𝒞.P i).h p') (ℓ : ℝ) (K : Fin ((𝒞.𝒩 i).m ()) → Set (NodedSurface.sigma X.Y).S) : Prop :=
@@ -171,10 +172,16 @@ end Sets
 
 /-! ## 4. The theorem -/
 
+/-- The members of a full chart near the centre have the keys of the centre. -/
+theorem ChartData.IsFull.eventually_mem [CompactSpace Q] [HasProperEmbedding E Q] {K' : Type} [DataKeys δ K'] {a : K'} {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} (hX : X.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (hp : DataKeys.Mem a p) :
+    ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, DataKeys.Mem a (X.glued x hx) := by
+  obtain ⟨Φ', -⟩ := X.exists_isoCenter
+  exact (hX.eventually_class_mem (DataKeys.isClopen_memSet (δ := δ) a).2 ((DataKeys.mem_memSet a _).2 ((hp.iso Φ).iso Φ'.symm))).mono fun x h hx => (DataKeys.mem_memSet a _).1 (h hx)
+
 /-- **Visible convergence of the pieces with their inclusions** (D1.10, first part). Let the trivial cylinders of `p` be holomorphic. For every chart at `p`, every cover by parts with charts, neighbourhoods and tests, and every depth `ℓ`: for `x` near the centre every piece of `Ψ(x)` agrees up to the depth `ℓ` with a member of the chart at a part of `p`, by an identification which is near the inclusion;
 every piece of `p` lies in the part of exactly one piece of `Ψ(x)`. -/
-theorem piecesVisiblyNear [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) : PiecesVisiblyNear p := by
-  intro hcyl X Φ _ 𝒞 ℓ
+theorem piecesVisiblyNear [CompactSpace Q] [HasProperEmbedding E Q] {K' : Type} [PartKeys δ K'] (p : Building H 3 (δ.δ 0).δ) (a : K') : PiecesVisiblyNear p a := by
+  intro hpa hcyl X Φ hX 𝒞 ℓ
   have := 𝒞.fin
   choose K hKc hKi hKV using fun i => exists_test_nhds Φ (𝒞.P i) (𝒞.Φc i) (𝒞.𝒩 i)
   have h1 : ∀ i, ∃ V : (NodedSurface.sigma X.Y).S → Set (NodedSurface.sigma X.Y).S, (∀ z, V z ∈ 𝓝 z) ∧ ((𝒞.P i).h ≤ p.data.top → ∀ A : PieceFam (partBase_isBuilding Φ), (∀ z ∈ (partBase Φ).punct ∪ (NodedSurface.sigma X.Y).nodalPts, (A.𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ V z) →
@@ -197,11 +204,12 @@ theorem piecesVisiblyNear [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) : Pie
       off := fun t => disjoint_left.2 fun s hs h => (hKV t.1 t.2 hs).2 (.inr h)
       isOpen := fun t => (𝒞.𝒩 t.1).isOpen () t.2
       mem := fun t s hs => (hKV t.1 t.2 (hΘ s ▸ hs)).1 }
-  filter_upwards [A.tgt.exists_near_member X.hβ X.h₀ Θ (h2.and h3) hT] with x hx hxO
+  filter_upwards [A.tgt.exists_near_member X.hβ X.h₀ Θ (h2.and h3) hT, hX.eventually_mem Φ hpa] with x hx hxa hxO
   obtain ⟨p', ⟨k1, k2⟩, hp', e, hpass⟩ := hx (ChartData.isMember hxO)
-  obtain ⟨i, h4, h5⟩ := 𝒞.exists_pieceParts hp' (k1 hp') (α := X.glued x hxO) e
+  obtain ⟨i, h4, h5⟩ := 𝒞.exists_pieceParts hpa hp' (k1 hp') (α := X.glued x hxO) (hxa hxO) e
   refine ⟨i, fun c => ?_, h5⟩
-  obtain ⟨hq, hh, -, Ψ, hΨ⟩ := h4 c
+  obtain ⟨hs, hq, hh, -, Ψ, hΨ⟩ := h4 c
+  refine ⟨?_, hs⟩
   obtain ⟨r, hr, e₂, hrU, hag, hC⟩ := k2 (i c) hh hq
   refine ⟨r, hr, e₂.trans Ψ.symm.φ, hrU, (hag.trans (Ψ.symm.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt ∅)).mono (union_subset subset_rfl fun _ h => h.elim), fun j z hz => ?_⟩
   obtain ⟨y, hy, hyz⟩ := hC j z hz

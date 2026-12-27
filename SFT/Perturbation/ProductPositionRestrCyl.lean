@@ -96,19 +96,26 @@ theorem trivial_pr [CompactSpace Q] {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameArea
   have hW' : IsClopen (X.pr p '' (T ∩ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar p.1))) := ⟨isOpen_compl_iff.1 (hc ▸ ho _ hT.compl.isOpen), ho _ hT.isOpen⟩
   exact (trivial_iff_glued hp ha hT hW' key).2 (fun y hy => hy) _ ⟨y, ⟨ht, cyl_mem_dom hp hr ht⟩, rfl⟩
 
+/-- **Only the points over trivial cylinders lie on trivial cylinders**, if the parts of `Ψ(p)` have the areas of the parts of `B`. Nothing is assumed about `r`. -/
+theorem trivial_of_pr [CompactSpace Q] {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (X.glued p hp).data.u) {y : (NodedSurface.sigma X.Y).S} (hy : y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar p.1))
+    (h : (X.glued p hp).data.IsTrivialCyl (X.pr p y)) : X.B.IsTrivialCyl y := by
+  have hT : IsClopen {ζ | (X.glued p hp).data.IsTrivialCyl ζ} := BuildingData.isClopen_trivialCyl
+  obtain ⟨W, hW, h1⟩ := exists_clopen_lift (X.𝓕.agrees_parO p) hT
+  exact (trivial_iff_glued hp ha hW hT fun y hy => h1 y hy).1 (fun _ h => h) y ((h1 y hy).1 h)
+
 end ChartData
 
 /-- **The pieces of `Ψ(p)` for `r = 0` are the ones over the pieces of `B`.** -/
 theorem PieceSystem.exists_eq_pieceAt [CompactSpace Q] {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {hB : B.IsBuilding 3 (δ.δ 0).δ} {N : ℕ} {L : BaseLoops B N} {R : TargetProj L} {D : PreChart δ B hB L R}
     {𝒥 : Type} (𝔓 : PieceSystem hB 𝒥) {β : ℝ → ℝ} {hβ : IsCutoff β} (S : D.Dom hβ) {p : (D.chart S).Sp 0} (hp : p ∈ (D.chart S).O) (ha : SameAreas (D.𝓕.agrees_parO p) H B.u ((D.chart S).glued p hp).data.u) (hr : ∀ m, p.1.1 m = 0)
-    (c : ((D.chart S).glued p hp).floorPieces) :
+    [((D.chart S).glued p hp).Partition] (c : ((D.chart S).glued p hp).floorPieces) :
     ∃ b, ∀ c' : ((D.chart S).glued p hp).floorPieces, pieceSet c' = ChartData.pr (X := D.chart S) p '' (range (𝔓.e b) ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) → c' = c := by
   obtain ⟨y, hy, hyc⟩ := ChartData.exists_pr (X := D.chart S) p (pieceBase c)
   have h1 : ¬ B.IsTrivialCyl y := fun h => pieceBase_not c (hyc ▸ ChartData.trivial_pr (X := D.chart S) hp ha hr h)
   obtain ⟨b, z, rfl⟩ := 𝔓.cover y h1
   refine ⟨b, fun c' hc' => ?_⟩
   by_contra h2
-  exact disjoint_left.1 (pieceSet_disjoint h2) (hc'.superset ⟨_, ⟨⟨z, rfl⟩, hy⟩, hyc⟩) rfl
+  exact disjoint_left.1 (pieceSet_disjoint h2) (hc'.superset ⟨_, ⟨⟨z, rfl⟩, hy⟩, hyc⟩) (pieceBase_mem_pieceSet c)
 
 /-! ## 2. Values of forms -/
 

@@ -31,15 +31,15 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
 
 /-- **The result of the induction with all its data**, for the straightening `stdRho`. -/
-structure PerturbationData (R : CRRep δ) (𝒟 : BClass H → ClassData δ) : Prop where
-  /-- The classes without holomorphic buildings have the empty data. -/
-  empty : ∀ a ∈ emptyClasses δ, 𝒟 a = ClassData.empty
-  /-- The other classes satisfy (I1)–(I6). -/
-  good : ∀ a ∉ emptyClasses δ, IsGood R stdRho 𝒟 a
+structure PerturbationData {K : Type} [DataKeys δ K] (R : CRRep δ) (𝒟 : K → ClassData δ) : Prop where
+  /-- The empty keys have the empty data; for the classes as keys these are the classes without holomorphic buildings. -/
+  empty : ∀ a, DataKeys.IsEmpty (δ := δ) a → 𝒟 a = ClassData.empty
+  /-- The other keys satisfy (I1)–(I6). -/
+  good : ∀ a, ¬ DataKeys.IsEmpty (δ := δ) a → IsGood R stdRho 𝒟 a
 
-/-- **The data exist**, if the statements of the induction step hold. `Q` has the dimension `2 n - 1`, `n ≥ 2`. -/
-theorem exists_perturbationData (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (I : StepStatements R) :
-    ∃ 𝒟 : BClass H → ClassData δ, PerturbationData R 𝒟 := by
+/-- **The data exist** for every type of keys, if the statements of the induction step hold. `Q` has the dimension `2 n - 1`, `n ≥ 2`. -/
+theorem exists_perturbationData {K : Type} [DataKeys δ K] (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (I : StepStatements K R) :
+    ∃ 𝒟 : K → ClassData δ, PerturbationData R 𝒟 := by
   obtain ⟨𝒟, h0, hg⟩ := exists_isGood hc fun _ ha => inductionStep I hn hc hR ha
   exact ⟨𝒟, h0, hg⟩
 
@@ -77,13 +77,13 @@ theorem prodSols_eq_empty (h : PerturbationData R 𝒟) {a : BClass H} (ha : a �
 end PerturbationData
 
 /-- **The data and the consistent perturbation** which is given by them, from the statements of the induction step. -/
-theorem exists_consistentPerturbation_with_data (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (I : StepStatements R) :
+theorem exists_consistentPerturbation_with_data (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (I : StepStatements (BClass H) R) :
     ∃ 𝒟 : BClass H → ClassData δ, PerturbationData R 𝒟 ∧ ConsistentPerturbation R (unionU 𝒟) (unionΛ 𝒟) := by
   obtain ⟨𝒟, h⟩ := exists_perturbationData hn hc R hR I
   exact ⟨𝒟, h, h.consistent hn hR⟩
 
 /-- The empty data, if there are no holomorphic buildings. -/
-theorem perturbationData_empty (R : CRRep δ) (h : ∀ α : Building H 3 (δ.δ 0).δ, ¬ α.IsHolomorphic) : PerturbationData R (fun _ => ClassData.empty) where
+theorem perturbationData_empty (R : CRRep δ) (h : ∀ α : Building H 3 (δ.δ 0).δ, ¬ α.IsHolomorphic) : PerturbationData R (fun _ : BClass H => ClassData.empty) where
   empty _ _ := rfl
   good a ha := absurd (by
     by_contra h1

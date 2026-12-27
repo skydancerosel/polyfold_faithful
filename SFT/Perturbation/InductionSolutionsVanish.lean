@@ -94,8 +94,8 @@ theorem exists_vanish_near {R : CRRep δ} {Λ : FormSpace δ → ℚ≥0} {p : B
   exact key ⟨r, hr⟩ a4
 
 /-- The same for all functors given by the collar formula near a product of solutions, from `CollarExists` and `CollarUnique`. -/
-theorem exists_vanish_of_collar {R : CRRep δ} (hE : CollarExists R) (hU : CollarUnique R) (hc : ModuliCompact δ) {𝒟 : BClass H → ClassData δ} {a : BClass H} (h𝒟 : EarlierGood R stdRho 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a)
-    {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCollar stdRho 𝒟 p Λ) :
+theorem exists_vanish_of_collar {K : Type} [DataKeys δ K] {R : CRRep δ} (hE : CollarExists K R) (hU : CollarUnique K R) (hc : ModuliCompact δ) {𝒟 : K → ClassData δ} {a : K} (h𝒟 : EarlierGood R stdRho 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a)
+    {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCollar stdRho 𝒟 a p Λ) :
     ∃ (X : ChartData δ) (_ : Building.Iso p (X.glued X.center X.center_mem)) (ℓ₀ : ℝ), X.IsFull ∧ 0 ≤ ℓ₀ ∧ ∀ᶠ r in 𝓝 X.center, ∀ (hr : r ∈ X.O) (e : (X.glued r hr).Forms), 0 < Λ (formClass (X.glued r hr) e) →
       VanishesOn (p := ⟨r, hr⟩) (discPart X.𝓕.𝔅.chart X.B.punct ℓ₀ ∪ {y | X.B.IsTrivialCyl y}) e.down ∧ VanishesOn (p := ⟨r, hr⟩) (discPart X.𝓕.𝔅.chart X.Srf.nodalPts ℓ₀) e.down := by
   obtain ⟨V, Λ', hV, hpV, h1, h2, h3⟩ := hE hc 𝒟 a h𝒟 p t hp
@@ -106,13 +106,13 @@ theorem exists_vanish_of_collar {R : CRRep δ} (hE : CollarExists R) (hU : Colla
   exact h5 hr e (by rwa [h4 _ (by rw [formBase_formClass]; exact h6 hr)] at he)
 
 /-- **The pieces of the solutions of the collar formula near `p`** (D2.4 (ii) for the solutions of `Λ`), from `CollarExists`, `CollarUnique` and `PiecesNearOfHolomorphic`: in a full chart `X` at `p`, for every cover by parts of `p` with charts, neighbourhoods and tests, and `x` near the centre with `∂̄Ψ(x) = s e`, `Λ(e) > 0`, all pieces of `Ψ(x)` are near parts of `p` in the spaces of buildings of their classes. -/
-theorem piecesNear_of_collar {R : CRRep δ} (hE : CollarExists R) (hU : CollarUnique R) (hc : ModuliCompact δ) {𝒟 : BClass H → ClassData δ} {a : BClass H} (h𝒟 : EarlierGood R stdRho 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a)
-    (hN : PiecesNearOfHolomorphic p) {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCollar stdRho 𝒟 p Λ) :
-    ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull ∧ ∀ 𝒞 : PartCover Φ, ∀ᶠ r in 𝓝 X.center, ∀ hr : r ∈ X.O,
-      (∃ (s : ℝ) (e : (X.glued r hr).Forms), 0 < Λ (formClass (X.glued r hr) e) ∧ (X.glued r hr).cr = s • e) → 𝒞.AllNear hr fun i c => 𝒞.StronglyNear i hr c := by
+theorem piecesNear_of_collar {K : Type} [PartKeys δ K] {R : CRRep δ} (hE : CollarExists K R) (hU : CollarUnique K R) (hc : ModuliCompact δ) {𝒟 : K → ClassData δ} {a : K} (h𝒟 : EarlierGood R stdRho 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a)
+    (hN : PiecesNearOfHolomorphic p a) {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCollar stdRho 𝒟 a p Λ) :
+    ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull ∧ ∀ 𝒞 : PartCover Φ a, ∀ᶠ r in 𝓝 X.center, ∀ hr : r ∈ X.O,
+      (∃ (s : ℝ) (e : (X.glued r hr).Forms), 0 < Λ (formClass (X.glued r hr) e) ∧ (X.glued r hr).cr = s • e) → letI := DataKeys.part a (X.glued r hr); 𝒞.AllNear hr fun i c => 𝒞.StronglyNear i hr c := by
   obtain ⟨X, Φ, ℓ₀, x1, x2, x3⟩ := exists_vanish_of_collar hE hU hc h𝒟 hp hΛ
   refine ⟨X, Φ, x1, fun 𝒞 => ?_⟩
-  filter_upwards [x3, hN (mem_prodSols.1 hp).2.2.1 X Φ x1 𝒞 ℓ₀] with r h1 h2 hr ⟨s, e, he, hs⟩
+  filter_upwards [x3, hN (mem_prodSols.1 hp).1 (mem_prodSols.1 hp).2.2.1 X Φ x1 𝒞 ℓ₀] with r h1 h2 hr ⟨s, e, he, hs⟩
   obtain ⟨h3, h4⟩ := h1 hr e he
   have h5 : ∀ S : Set X.Srf.S, VanishesOn (p := ⟨r, hr⟩) S e.down → VanishesOn (p := ⟨r, hr⟩) S (X.glued r hr).cr.down := fun S h ζ hζ => by
     have h6 := congrArg (fun e : (X.glued r hr).Forms => e.down.1 ζ) hs

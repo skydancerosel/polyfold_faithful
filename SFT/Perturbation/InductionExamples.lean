@@ -100,7 +100,7 @@ theorem pieceGood_of_closed (h0 : X.B.neg ∪ X.B.pos = ∅) {W : Set (Building 
     (T : ∀ (x : X.Sp 0) (_ : y.floorPieces), (NodedSurface.sigma X.Y).S → (surf X x).S) {Z : ChartData δ} (Φ₀ : Building.Iso (Z.toFam.glued Z.toFam.center Z.toFam.center_mem) (X.glued X.center X.center_mem)) (C : FamChange Z.toFam X X.center_mem Φ₀) :
     ∃ a m : (chartEnds fun _ : y.floorPieces => X) → ℝ, (∀ e, 0 < a e) ∧ ∀ᶠ r in 𝓝 Z.center, PieceGood (Xb := fun _ => X) Φ (closedIso Φ hc ht) (fun _ => d) (fun _ => Λ) Λ d σ (fun _ => U) 𝒩 L ∅ T C a m r := by
   have g : Building.Iso y (Z.glued Z.center Z.center_mem) := Φ.trans (Building.Iso.symm (α := Z.glued Z.center Z.center_mem) Φ₀)
-  refine exists_pieceGood C hd (hd.invariant _ _ ⟨g⟩ hW) (fun r hr => (ChartData.isPlain_of_iso (by rw [cls_eq_of_iso g]; exact hc) (g.top.trans ht) hr (Building.Iso.refl _)).1) ?_ fun e => ?_
+  refine exists_pieceGood C hd (hd.invariant _ _ ⟨g⟩ hW) (ChartData.isPlain_of_iso (by rw [cls_eq_of_iso g]; exact hc) (g.top.trans ht) Z.center_mem (Building.Iso.refl _)).1 ?_ fun e => ?_
   · filter_upwards [hU] with x hx using goodAt_of_closed Φ hc ht h0 d Λ σ L 𝒩 T hx
   · have h3 : e.1.2 ∈ X.B.neg ∪ X.B.pos := e.2
     rw [h0] at h3; exact h3.elim

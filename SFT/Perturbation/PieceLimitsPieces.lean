@@ -1,4 +1,5 @@
-import SFT.Perturbation.InductionPieceLimits
+import SFT.Perturbation.PartData
+import SFT.Perturbation.InductionForms
 
 /-!
 # The pieces of a part are the pieces of the building
@@ -23,7 +24,7 @@ noncomputable section
 
 namespace SFT
 
-open NodedSurface SFT.Perturbation BuildingData Building
+open NodedSurface BuildingData Building
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
@@ -73,7 +74,8 @@ theorem agree_piece (b : P.y.floorPieces) {c : p.floorPieces} (hc : P.ε (pieceB
   · rw [(P.y.piece b).isBuilding.angle_empty z z' fun h => by have := h.2; rw [h0, h0] at this; omega, p.isBuilding.angle_empty _ _ fun h => by have := h.2; rw [hf, hf] at this; omega, preimage_empty]
 
 /-- **The pieces of `p|_c` are the pieces of `p` in `W`**, by isomorphisms which commute with the inclusions. -/
-theorem piecesOfPart : P.PiecesOfPart := by
+theorem piecesOfPart : ∃ f : P.y.floorPieces → p.floorPieces, Injective f ∧ Set.range f = {b | Building.pieceSet b ⊆ P.W} ∧
+    ∀ b', ∃ Ψ : Building.Iso (P.y.piece b') (p.piece (f b')), ∀ z, p.pieceIncl (f b') (Ψ.φ.φ z) = P.ε (P.y.pieceIncl b' z) := by
   have hD := P.drop
   have h1 : ∀ b : P.y.floorPieces, ∃ c : p.floorPieces, P.ε (pieceBase b) ∈ pieceSet c := fun b => exists_pieceSet fun h => pieceBase_not b ((hD.trivial _).2 h)
   choose f hf using h1

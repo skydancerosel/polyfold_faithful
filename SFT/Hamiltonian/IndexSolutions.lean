@@ -148,7 +148,7 @@ theorem exists_equiv_pieces_of_iso {α β : Building H 3 (δ.δ 0).δ} (f : Buil
   exact ⟨Equiv.ofBijective κ hκ, fun p => buildingClass_eq.2 ⟨(hg p).choose⟩⟩
 
 /-- The object `y'` lies over the piece `c`. -/
-theorem g_of_restrictsTo {x x' y y' : R.S.A.Obj} {T : ChartTriv R x} {T' : ChartTriv R x'} {c : (T.bld y).floorPieces} {r : R.S.A.W → R.S.A.W → Prop} (hr : RestrictsTo T T' y y' c r) (hy' : y' ∈ T'.V) : R.g y' = buildingClass δ ((T.bld y).piece c) := by
+theorem g_of_restrictsTo [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x x' y y' : R.S.A.Obj} {T : ChartTriv R x} {T' : ChartTriv R x'} {c : (T.bld y).floorPieces} {r : R.S.A.W → R.S.A.W → Prop} (hr : RestrictsTo T T' y y' c r) (hy' : y' ∈ T'.V) : R.g y' = buildingClass δ ((T.bld y).piece c) := by
   obtain ⟨f, -⟩ := hr
   exact ((buildingClass_eq.2 ⟨f⟩).trans (buildingClass_bld T' hy')).symm
 
@@ -195,7 +195,7 @@ theorem sum_ind_le {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ
   classical
   obtain ⟨x, hx, hi⟩ := hi
   obtain ⟨x, rfl, hs, hpos, ⟨d⟩, -⟩ := h.exists_level hR hF hα hx
-  obtain ⟨𝒥, h𝒥, ⟨F⟩⟩ := exists_faceSetup hs
+  obtain ⟨𝒥, h𝒥, F, hP⟩ := exists_faceSetup hs
   obtain ⟨𝒜⟩ := SFT.Fredholm.exists_ambient J (Filler.isProperEmbedding_emC (E := E) F.X.L)
   have := Fintype.ofFinite 𝒥
   have hF1 : IsSection R.S.A.P R.F := hF.1.1.1
@@ -203,8 +203,8 @@ theorem sum_ind_le {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ
   obtain ⟨U, G, -⟩ := F.exists_germDom (W := univ) univ_mem
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (buildingClass_bld F.T F.T.mem).symm)
   have hcyl : F.CylHol := ((h.solution_iff α).1 hα).1.iso f
-  have 𝔓 := FaceSetup.pieceVariations_germ G hR hF1 h1 h2 (h3 hcyl) (h4 (F.ontoCyl (ontoCylStatement (𝒜 := 𝒜)) hcyl))
-  have hface := FaceSetup.isFaceGerm G Λc
+  have 𝔓 := FaceSetup.pieceVariations_germ G hP hR hF1 h1 h2 (h3 hcyl) (h4 (F.ontoCyl (ontoCylStatement (𝒜 := 𝒜)) hcyl))
+  have hface := FaceSetup.isFaceGerm G Λc hP
   -- the pieces of `α` and the objects `x_b`
   obtain ⟨e, he⟩ := exists_equiv_pieces hface 𝔓.mem_Vb hx
   have hsol : ∀ b, IsSolutionFor 𝒰 Λ (α.piece (e b)) := fun b => h.isSol_piece hα (e b)

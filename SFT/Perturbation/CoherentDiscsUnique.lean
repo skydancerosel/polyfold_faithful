@@ -204,7 +204,7 @@ theorem IsCylDisc.pull {α β : Building H 3 (δ.δ 0).δ} (f : Building.Iso α 
     exact f.φ.φ.injective.eq_iff
 
 /-- **Two natural fields which are coherent near `p`**, for the same fields `d_b` on the pieces, agree at the free punctures of the buildings near `p`. -/
-theorem IsCoherentAt.eventually_eq {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) (hU : UniqueEndsNearId p db)
+theorem IsCoherentAt.eventually_eq {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) (hU : UniqueEndsNearId p db)
     {W₁ W₂ : Set (Building H 3 (δ.δ 0).δ)} {d₁ d₂ : DiscFam δ} (hd₁ : IsDiscField W₁ d₁) (hW₁ : p ∈ W₁) (hd₂ : IsDiscField W₂ d₂) (hW₂ : p ∈ W₂) (h₁ : IsCoherentAt stdRho p db d₁) (h₂ : IsCoherentAt stdRho p db d₂)
     (X : ChartData δ) (hX : X.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ∀ ζ ∈ (X.glued x hx).data.neg ∪ (X.glued x hx).data.pos, d₁ (X.glued x hx) ζ = d₂ (X.glued x hx) ζ := by

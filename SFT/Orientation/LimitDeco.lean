@@ -9,8 +9,8 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 `centreOrx` is the orientation at a smooth object whose building has one floor and no nodes, for a decoration of the building. Here it is extended to all smooth objects by the limit `limOrx`.
 
-* `CentreNatural`: the morphisms carry `centreOrx` to `centreOrx`. **`CentreContinuous`**: `z ↦ centreOrx(z, T_z d)` is continuous near each point. Both are hypotheses here.
-* `floorOrx`: `centreOrx` as a function on all smooth objects. `isFloorOrientation_floorOrx`: with the two hypotheses it satisfies `IsFloorOrientation`.
+* The morphisms carry `centreOrx` to `centreOrx` (`centreNatural`). **`CentreContinuous`**: `z ↦ centreOrx(z, T_z d)` is continuous near each point. It is a hypothesis here.
+* `floorOrx`: `centreOrx` as a function on all smooth objects. `isFloorOrientation_floorOrx`: with this hypothesis it satisfies `IsFloorOrientation`.
 * **`decoOrx`**: the orientation at every smooth object `x`, for a decoration of the building over `x` in a trivialization `T`.
   * `decoOrx_eq_centreOrx`: at a building with one floor and no nodes it is `centreOrx`.
   * `decoOrx_act`: a morphism `φ : x → x'` carries it to the one for the image of the decoration, in all trivializations over `x`, `x'`. `decoOrx_triv`: the change of the trivialization, the case `φ = 1`.
@@ -90,12 +90,12 @@ variable {hd hX hF hft hsec hn hb}
 
 theorem floorOrx_eq {y : a.S.A.Obj} (hy : y ∈ a.S.A.X.PObj.smoothSet) (h : y ∈ floorSet a) (d : ModelDeco a bp y) : floorOrx hd hF hft hsec hn hb y hy d = centreOrx hd hF hsec hy hn hb h d := dif_pos h
 
-/-- The two hypotheses give the conditions over the set of the objects with one floor and no nodes. -/
-theorem isFloorOrientation_floorOrx (hN : CentreNatural bp 𝔉 hd hF hsec) (hC : CentreContinuous hd hX hF hft hsec hn hb) : IsFloorOrientation hX hF hft hsec (floorOrx hd hF hft hsec hn hb) where
+/-- The hypothesis gives the conditions over the set of the objects with one floor and no nodes. -/
+theorem isFloorOrientation_floorOrx (hC : CentreContinuous hd hX hF hft hsec hn hb) : IsFloorOrientation hX hF hft hsec (floorOrx hd hF hft hsec hn hb) where
   act φ h hs hs' d := by
     have h' := (floorSet_iff_of_mor φ rfl rfl).1 h
     rw [floorOrx_eq hs h, floorOrx_eq hs' h']
-    exact centreOrx_act hN hn hb h h' rfl rfl d
+    exact centreOrx_act hn hb h h' rfl rfl d
   cont y h hy d := by
     obtain ⟨x₀, T, hyT, N, hNT, o', h1, h2, h3⟩ := hC y h hy d
     exact ⟨x₀, T, hyT, N, hNT, o', h1, fun z hz hG hs => (h2 z hz hG hs).trans (floorOrx_eq hs hG _).symm, h3⟩
@@ -115,20 +115,20 @@ variable (hd hX hF hft hsec hn hb) in
 def decoOrx {x₀ x : a.S.A.Obj} (T : ChartTriv a x₀) (hx : x ∈ T.V) (hxs : x ∈ a.S.A.X.PObj.smoothSet) (e : NumDeco bp (T.bld x)) : Orx a.F hF.2 x hxs :=
   limOrx hX hF hft hsec (floorOrx hd hF hft hsec hn hb) x hxs ((ModelDeco.inTriv T hx).symm e.cls)
 
-variable (hN : CentreNatural bp 𝔉 hd hF hsec) (hC : CentreContinuous hd hX hF hft hsec hn hb) {x₀ x₀' x x' : a.S.A.Obj} {T : ChartTriv a x₀} {T' : ChartTriv a x₀'}
+variable (hC : CentreContinuous hd hX hF hft hsec hn hb) {x₀ x₀' x x' : a.S.A.Obj} {T : ChartTriv a x₀} {T' : ChartTriv a x₀'}
 
-include hN hC
+include hC
 
 /-- **At a building with one floor and no nodes it is `centreOrx`.** -/
 theorem decoOrx_eq_centreOrx (hx : x ∈ T.V) (hxs : x ∈ a.S.A.X.PObj.smoothSet) (h : x ∈ floorSet a) (e : NumDeco bp (T.bld x)) :
     decoOrx hd hX hF hft hsec hn hb T hx hxs e = centreOrx hd hF hsec hxs hn hb h ((ModelDeco.inTriv T hx).symm e.cls) :=
-  ((isFloorOrientation_floorOrx hN hC).limOrx_eq h hxs _).trans (floorOrx_eq hxs h _)
+  ((isFloorOrientation_floorOrx hC).limOrx_eq h hxs _).trans (floorOrx_eq hxs h _)
 
 /-- **The morphisms**: if the isomorphism of `φ : x → x'` carries `e` to `e'`, then `φ_*` carries the orientation for `e` to the one for `e'`. -/
 theorem decoOrx_act (φ : a.S.A.Mor) (h1 : a.S.A.X.src φ = x) (h2 : a.S.A.X.tgt φ = x') (hx : x ∈ T.V) (hx' : x' ∈ T'.V) (hxs : x ∈ a.S.A.X.PObj.smoothSet) (hxs' : x' ∈ a.S.A.X.PObj.smoothSet)
     {e : NumDeco bp (T.bld x)} {e' : NumDeco bp (T'.bld x')} (he : ChartTriv.decoIso (T := T) (T' := T') bp φ h1 h2 hx hx' e.cls = e'.cls) :
     a.S.A.E.orMor hF hsec φ h1 h2 hxs hxs' (decoOrx hd hX hF hft hsec hn hb T hx hxs e) = decoOrx hd hX hF hft hsec hn hb T' hx' hxs' e' := by
-  refine ((isFloorOrientation_floorOrx hN hC).limOrx_act φ h1 h2 hxs hxs' _).trans ?_
+  refine ((isFloorOrientation_floorOrx hC).limOrx_act φ h1 h2 hxs hxs' _).trans ?_
   have h3 := ModelDeco.inTriv_act (bp := bp) h1 h2 T T' hx hx' ((ModelDeco.inTriv T hx).symm e.cls)
   rw [Equiv.apply_symm_apply, he] at h3
   rw [decoOrx, ← h3, Equiv.symm_apply_apply]
@@ -136,7 +136,7 @@ theorem decoOrx_act (φ : a.S.A.Mor) (h1 : a.S.A.X.src φ = x) (h2 : a.S.A.X.tgt
 /-- **The change of the trivialization** over the same object. -/
 theorem decoOrx_triv (hx : x ∈ T.V) (hx' : x ∈ T'.V) (hxs : x ∈ a.S.A.X.PObj.smoothSet) {e : NumDeco bp (T.bld x)} {e' : NumDeco bp (T'.bld x)}
     (he : ChartTriv.decoIso (T := T) (T' := T') bp (a.S.A.X.unit x) (a.S.A.X.src_unit x) (a.S.A.X.tgt_unit x) hx hx' e.cls = e'.cls) : decoOrx hd hX hF hft hsec hn hb T hx hxs e = decoOrx hd hX hF hft hsec hn hb T' hx' hxs e' := by
-  have h1 := decoOrx_act hN hC (a.S.A.X.unit x) (a.S.A.X.src_unit x) (a.S.A.X.tgt_unit x) hx hx' hxs hxs he
+  have h1 := decoOrx_act hC (a.S.A.X.unit x) (a.S.A.X.src_unit x) (a.S.A.X.tgt_unit x) hx hx' hxs hxs he
   rwa [a.S.A.E.orMor_unit hF hsec rfl _ _ hxs] at h1
 
 /-- **The value from one path**: `e` at `x` and `e_p` at `p` are images of one decoration `e₀` of the building at the centre of the chart, the building at `p` has one floor and no nodes, and the transport of `c` along one sc-smooth
@@ -146,7 +146,7 @@ theorem decoOrx_eq_of_transport (hx : x ∈ T.V) (hxs : x ∈ a.S.A.X.PObj.smoot
     (hγ : (rnPolyfold 1).IsScSmoothMap a.S.A.X.PObj γ) (hγT : ∀ t ∈ Icc (0 : ℝ) 1, γ (pt1 t) ∈ T.V) (h₀ : γ (pt1 0) = x) (h₁ : γ (pt1 1) = p) {c : Orx a.F hF.2 x hxs}
     (hc : (orLocalTransportLoc hX hft).transport γ hγ h₀ h₁ hxs hps (orxLocEquiv hft hsec x hxs c) = orxLocEquiv hft hsec p hps (centreOrx hd hF hsec hps hn hb hp ((ModelDeco.inTriv T hpT).symm ep.cls))) :
     c = decoOrx hd hX hF hft hsec hn hb T hx hxs e := by
-  refine (isFloorOrientation_floorOrx hN hC).eq_limOrx_of_transport T hx _ hγ hγT h₀ h₁ hxs hps hp hpT (hc.trans (congrArg _ ?_))
+  refine (isFloorOrientation_floorOrx hC).eq_limOrx_of_transport T hx _ hγ hγT h₀ h₁ hxs hps hp hpT (hc.trans (congrArg _ ?_))
   rw [floorOrx_eq hps hp, loc_symm_cls hx hpT he hep]
 
 /-- **The numbering of the marked points plays no role.** -/
@@ -154,17 +154,17 @@ theorem decoOrx_numbering (hx : x ∈ T.V) (hxs : x ∈ a.S.A.X.PObj.smoothSet) 
   obtain ⟨e₀, r⟩ := (decoMap bp (T.pt x).2).exists_rel' e
   obtain ⟨e₁, r₁⟩ := (decoMap bp (T.pt x).2).exists_rel' e'
   have r' : (decoMap bp (T.pt x).2).Rel (e₀.withM e₁) e' := NumDeco.eq_withM h ▸ r.withM r₁
-  refine (isFloorOrientation_floorOrx hN hC).limOrx_congr T hx hxs (Eventually.of_forall fun y hG hy hyT => ?_)
+  refine (isFloorOrientation_floorOrx hC).limOrx_congr T hx hxs (Eventually.of_forall fun y hG hy hyT => ?_)
   obtain ⟨f, s⟩ := (decoMap bp (T.pt y).2).exists_rel e₀
   obtain ⟨f₁, s₁⟩ := (decoMap bp (T.pt y).2).exists_rel e₁
   rw [loc_symm_cls hx hyT r s, loc_symm_cls hx hyT r' (s.withM s₁), floorOrx_eq hy hG, floorOrx_eq hy hG]
-  have h1 := centreOrx_renumber (hx := hy) hN hn hb hG T hyT (e := f) (e' := f.withM f₁) (Equiv.apply_symm_apply _ _) (Equiv.apply_symm_apply _ _) rfl
+  have h1 := centreOrx_renumber (hd := hd) (hF := hF) (hsec := hsec) (hx := hy) hn hb hG T hyT (e := f) (e' := f.withM f₁) (Equiv.apply_symm_apply _ _) (Equiv.apply_symm_apply _ _) rfl
   have h2 : f.toDeco.ends.Nodup := List.nodup_append.2 ⟨f.nodupP, f.nodupN, fun x h1 y h2 e => by
     subst e; exact disjoint_left.1 (T.bld _).isBuilding.neg_pos ((f.memN x).1 h2) ((f.memP x).1 h1)⟩
   rw [show (f.withM f₁).toDeco.ends = f.toDeco.ends from rfl, Weyl.koszulExp_self _ h2] at h1
   exact h1.eq
 
-omit hN hC
+omit hC
 
 /-! ## 4. The orientation as a `DecoOrientation` -/
 
@@ -177,19 +177,19 @@ variable (hd hX hF hft hsec hn hb) in
 /-- **The orientation of `∂̄_J̃` at every smooth object, for every decoration of the building.** -/
 def limDeco : DecoOrientation hF bp := fun _ T d hys => decoOrx hd hX hF hft hsec hn hb T T.mem hys d.num
 
-variable (hN' : CentreNatural bp 𝔉 hd hF hsec) (hC' : CentreContinuous hd hX hF hft hsec hn hb) {x x' : R.S.A.X.PObj.Level 1} (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (T' : ChartTriv R (R.S.A.X.PObj.levelVal 1 x'))
-include hN' hC'
+variable (hC' : CentreContinuous hd hX hF hft hsec hn hb) {x x' : R.S.A.X.PObj.Level 1} (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (T' : ChartTriv R (R.S.A.X.PObj.levelVal 1 x'))
+include hC'
 
 /-- It is `decoOrx` for every numbering of the marked points; so the statements for `decoOrx` hold for `limDeco`. -/
 theorem limDeco_eq_decoOrx (e : NumDeco bp (T.bld (R.S.A.X.PObj.levelVal 1 x))) (hys : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) :
-    limDeco hd hX hF hft hsec hn hb x T e.toDeco hys = decoOrx hd hX hF hft hsec hn hb T T.mem hys e := decoOrx_numbering hN' hC' T.mem hys rfl
+    limDeco hd hX hF hft hsec hn hb x T e.toDeco hys = decoOrx hd hX hF hft hsec hn hb T T.mem hys e := decoOrx_numbering hC' T.mem hys rfl
 
 /-- **The morphisms carry it to the one for the image of the decoration.** The case `φ = 1` is the change of the trivialization. -/
 theorem limDeco_map (φ : R.S.A.Mor) (h1 : R.S.A.X.src φ = R.S.A.X.PObj.levelVal 1 x) (h2 : R.S.A.X.tgt φ = R.S.A.X.PObj.levelVal 1 x') (d : Deco bp (T.bld (R.S.A.X.PObj.levelVal 1 x)))
     (hys : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) (hys' : R.S.A.X.PObj.levelVal 1 x' ∈ R.S.A.X.PObj.smoothSet) :
     R.S.A.E.orMor hF hsec φ h1 h2 hys hys' (limDeco hd hX hF hft hsec hn hb x T d hys) = limDeco hd hX hF hft hsec hn hb x' T' (d.map (ChartTriv.morIso (T := T) (T' := T') φ h1 h2 T.mem T'.mem)) hys' := by
   obtain ⟨e', h3, h4⟩ := exists_mapNum (ChartTriv.morIso (T := T) (T' := T') φ h1 h2 T.mem T'.mem) d.num
-  refine (decoOrx_act hN' hC' φ h1 h2 T.mem T'.mem hys hys' h4).trans ((limDeco_eq_decoOrx hN' hC' T' e' hys').symm.trans ?_)
+  refine (decoOrx_act hC' φ h1 h2 T.mem T'.mem hys hys' h4).trans ((limDeco_eq_decoOrx hC' T' e' hys').symm.trans ?_)
   rw [h3]; rfl
 
 end Deco

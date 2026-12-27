@@ -1,5 +1,6 @@
 import SFT.Invariance.BoundaryDegree
 import SFT.Hamiltonian.FaceGluing
+import SFT.Invariance.FaceEquation
 import SFT.Lift.UnitSigns
 
 /-!
@@ -168,7 +169,7 @@ theorem exists_ker_frame {S : T →L[ℝ] K} {Sb : ∀ b, X b →L[ℝ] W b} (hS
     exact one_ne_zero h2
 
 variable {u v : B} (huv : u ≠ v) (hall : ∀ b, b = u ∨ b = v) (hc : 𝔅.constVec = ⊥) {S : FredholmOp T K} {Sb : ∀ b, FredholmOp (X b) (W b)} (hS : 𝔅.Related S.1 (ContinuousLinearMap.piMap fun b => (Sb b).1)) (hs : Surjective S.1) (hsb : ∀ b, Surjective (Sb b).1)
-  {T₀ : FredholmOp T K} {Tu : FredholmOp (X u) (W u)} {Tv : FredholmOp (X v) (W v)} {o : Or T₀} {ou : Or Tu} {ov : Or Tv} {j : ℕ} (hg : IsFaceGluing (Tc := 𝔉.opC hc) (𝔉.a₂ huv hall) (𝔉.g₂ huv hall) o ou ov j) (cu : Cpt Tu (Sb u)) (cv : Cpt Tv (Sb v)) (cS : Cpt T₀ S)
+  {T₀ : FredholmOp T K} {Tu : FredholmOp (X u) (W u)} {Tv : FredholmOp (X v) (W v)} {o : Or T₀} {ou : Or Tu} {ov : Or Tv} {j : ℕ} (hg : IsFaceEquation (𝔉.a₂ huv hall) (𝔉.g₂ huv hall) (𝔉.isIso_opC hc) o ou ov j) (cu : Cpt Tu (Sb u)) (cv : Cpt Tv (Sb v)) (cS : Cpt T₀ S)
   {m : ℕ} (hm : m + 1 = finrank ℝ (Ker S))
 
 include hS hs hsb hg hm in
@@ -186,7 +187,7 @@ theorem tr_frame_upp {a : Fin m → Ker (Sb u)} (ha : LinearIndependent ℝ a) (
   refine ⟨k', w, α, hli', hρ, fun i => ⟨rfl, (hw i).2.1⟩, ?_⟩
   have hc1 : 1 + (m + 0) = m + 1 := by omega
   have hb : LinearIndependent ℝ ((Fin.cons k' α : Fin (m + 1) → Ker S) ∘ Fin.cast hc1) := hli'.comp _ (Fin.cast_injective hc1)
-  have h1 := hg.tr_frame (𝔉.isIso_opC hc) (hsb u) (hsb v) cu cv cS (fun x => 𝔉.apply₂ huv hall hc hS (Sb u) (Sb v) rfl rfl x) hs ha hn hou (nv := 0) (av := Fin.elim0) (linearIndependent_empty_type (R := ℝ)) iv.ker (eq_sgn_unitOr iv (tr cv ov)) hb (hc1.trans hm)
+  have h1 := hg.tr_frame (hsb u) (hsb v) cu cv cS (fun x => 𝔉.apply₂ huv hall hc hS (Sb u) (Sb v) rfl rfl x) hs ha hn hou (nv := 0) (av := Fin.elim0) (linearIndependent_empty_type (R := ℝ)) iv.ker (eq_sgn_unitOr iv (tr cv ov)) hb (hc1.trans hm)
     (by
       change 0 < (𝔉.a₂ huv hall k).1
       rw [𝔉.a₂_fst, hρ]; exact one_pos)
@@ -214,7 +215,7 @@ theorem tr_frame_low (iu : IsIso (Sb u)) {a : Fin m → Ker (Sb v)} (ha : Linear
   refine ⟨k', w, α, hli', hρ, fun i => ⟨rfl, (hw i).2.1⟩, ?_⟩
   have hc1 : 1 + (0 + m) = m + 1 := by omega
   have hb : LinearIndependent ℝ ((Fin.cons k' α : Fin (m + 1) → Ker S) ∘ Fin.cast hc1) := hli'.comp _ (Fin.cast_injective hc1)
-  have h1 := hg.tr_frame (𝔉.isIso_opC hc) (hsb u) (hsb v) cu cv cS (fun x => 𝔉.apply₂ huv hall hc hS (Sb u) (Sb v) rfl rfl x) hs (nu := 0) (au := Fin.elim0) (linearIndependent_empty_type (R := ℝ)) iu.ker (eq_sgn_unitOr iu (tr cu ou)) ha hn hov hb (hc1.trans hm)
+  have h1 := hg.tr_frame (hsb u) (hsb v) cu cv cS (fun x => 𝔉.apply₂ huv hall hc hS (Sb u) (Sb v) rfl rfl x) hs (nu := 0) (au := Fin.elim0) (linearIndependent_empty_type (R := ℝ)) iu.ker (eq_sgn_unitOr iu (tr cu ou)) ha hn hov hb (hc1.trans hm)
     (by
       change 0 < (𝔉.a₂ huv hall k).1
       rw [𝔉.a₂_fst, hρ]; exact one_pos)
@@ -411,7 +412,7 @@ variable {honto : 𝔤.Onto} {ρ : ↥(𝔤.point hx).T →L[ℝ] ℝ} {hρ : �
   (hρ1 : ∀ (α : A.X.PObj.tangentFiber x) (t : ↥(𝔤.point hx).T), t.1 = chartVec 𝔤.c.isChart α.1 → 0 < ρ t → ¬ A.X.PObj.IsInwardVec (A.X.PObj.levelVal 1 x) α.1)
   {bu bv : B} (huv : bu ≠ bv) (hall : ∀ b, b = bu ∨ b = bv) (ou : Orx f hf (A.X.PObj.levelVal 1 (xb bu)) (hxb bu)) (ov : Orx f hf (A.X.PObj.levelVal 1 (xb bv)) (hxb bv))
   {T₀ : ↥(𝔤.point hx).T →L[ℝ] ↥(𝔤.point hx).K} (hT₀ : T₀ ∈ (𝔤.point hx).linSet f) {Tb₀ : ∀ b, ↥(𝔤.pointb hxb b).T →L[ℝ] ↥(𝔤.pointb hxb b).K} (hTb₀ : ∀ b, Tb₀ b ∈ (𝔤.pointb hxb b).linSet f) {j : ℕ}
-  (hg : IsFaceGluing (Tc := 𝔉.opC hc) (𝔉.a₂ huv hall) (𝔉.g₂ huv hall) (readOr hf hx o hT₀) (readOr hf (hxb bu) ou (hTb₀ bu)) (readOr hf (hxb bv) ov (hTb₀ bv)) j)
+  (hg : IsFaceEquation (𝔉.a₂ huv hall) (𝔉.g₂ huv hall) (𝔉.isIso_opC hc) (readOr hf hx o hT₀) (readOr hf (hxb bu) ou (hTb₀ bu)) (readOr hf (hxb bv) ov (hTb₀ bv)) j)
   {Ls : ∀ b, A.X.PObj.tangentFiber (xb b) →ₗ[ℝ] A.P ⁻¹' {A.X.PObj.levelVal 1 (xb b)}} {Ss : ∀ b, ↥(𝔤.pointb hxb b).T →L[ℝ] ↥(𝔤.pointb hxb b).K} (hSs : ∀ b, Ss b ∈ (𝔤.pointb hxb b).linSet f) (hrs : ∀ b, Reads (𝔤.pointb hxb b) (Ls b) (Ss b)) (hss : ∀ b, Surjective (Ss b))
   (hrel : (𝔤.blockData hx hxb honto ρ hρ h0).Related S (ContinuousLinearMap.piMap Ss)) (hn1 : m + 1 = finrank ℝ (Ker (ptOpr hf (𝔤.point hx) hS)))
 

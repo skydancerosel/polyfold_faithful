@@ -28,8 +28,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
 
-/-- **Products of solutions are in general position** (`ProductsReducedOnto R`), if the product formula holds near the products of solutions. -/
-theorem productsReducedOnto_of_productFormulaNear {R : CRRep δ} (h : ProductFormulaNear R) : ProductsReducedOnto R := productsReducedOnto (fun 𝒜 => ontoCylStatement (δ := δ) (𝒜 := 𝒜)) h
+/-- **Products of solutions are in general position** (`ProductsReducedOnto K R`), if the product formula holds near the products of solutions. -/
+theorem productsReducedOnto_of_productFormulaNear {K : Type} [DataKeys δ K] {R : CRRep δ} (hK : KeysAlongFaces K R) (h : ProductFormulaNear K R) : ProductsReducedOnto K R := productsReducedOnto (fun 𝒜 => ontoCylStatement (δ := δ) (𝒜 := 𝒜)) hK h
 
 /-- **At every smooth object there is a germ of variations which parametrizes its stratum with all pieces**; it satisfies the conditions of `PieceVariations` if the building over the object is holomorphic on its trivial cylinders. -/
 theorem exists_faceGerm' {𝒞 : ChartData δ → Prop} {𝒬 : PolyfoldData (buildingUniformizers δ 𝒞) (buildingCS δ 𝒞)} {h𝒞 : HoldsForSmall 𝒞} {H₃ : FibreTransitions δ 𝒞} {a : StrongPolyfoldBundle.SectionRep (crBundle 𝒬 h𝒞 H₃)} {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ}

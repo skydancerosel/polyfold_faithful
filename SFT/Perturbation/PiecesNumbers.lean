@@ -146,8 +146,8 @@ theorem partInv_isPieceAt [CompactSpace Q] {p : Building H 3 (δ.δ 0).δ} {X : 
   exact (partInv_restrict hp.bld le_rfl (δ.δ 0).pos hq.isPart).trans (h2.trans (partInv_partSet Φ P₁))
 
 /-- **The pieces of `Ψ(x)` are visibly near parts of `p`** (`piecesVisiblyNear`), **and have the area, the Euler characteristic and the number of marked points of these parts.** -/
-theorem piecesVisiblyNear_numbers [CompactSpace Q] {p : Building H 3 (δ.δ 0).δ} (hcyl : p.CylHolomorphic) {X : ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} (𝒞 : PartCover Φ) (ℓ : ℝ) :
-    ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, 𝒞.AllNear hx fun i c => 𝒞.VisiblyNear i hx c ℓ ∧ ((X.glued x hx).piece c).data.partInv univ = (𝒞.P i).y.data.partInv univ := by
+theorem piecesVisiblyNear_numbers [CompactSpace Q] [HasProperEmbedding E Q] {K' : Type} [PartKeys δ K'] {a : K'} {p : Building H 3 (δ.δ 0).δ} (hpa : DataKeys.Mem a p) (hcyl : p.CylHolomorphic) {X : ChartData δ} (hX : X.IsFull) {Φ : Building.Iso p (X.glued X.center X.center_mem)} (𝒞 : PartCover Φ a) (ℓ : ℝ) :
+    ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, letI := DataKeys.part a (X.glued x hx); 𝒞.AllNear hx fun i c => 𝒞.VisiblyNear i hx c ℓ ∧ ((X.glued x hx).piece c).data.partInv univ = (𝒞.P i).y.data.partInv univ := by
   have := 𝒞.fin
   choose K hKc hKi hKV using fun i => exists_test_nhds Φ (𝒞.P i) (𝒞.Φc i) (𝒞.𝒩 i)
   have h1 : ∀ i, ∃ V : (NodedSurface.sigma X.Y).S → Set (NodedSurface.sigma X.Y).S, (∀ z, V z ∈ 𝓝 z) ∧ ((𝒞.P i).h ≤ p.data.top → ∀ A : PieceFam (partBase_isBuilding Φ), (∀ z ∈ (partBase Φ).punct ∪ (NodedSurface.sigma X.Y).nodalPts, (A.𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ V z) →
@@ -170,12 +170,12 @@ theorem piecesVisiblyNear_numbers [CompactSpace Q] {p : Building H 3 (δ.δ 0).�
       off := fun t => disjoint_left.2 fun s hs h => (hKV t.1 t.2 hs).2 (.inr h)
       isOpen := fun t => (𝒞.𝒩 t.1).isOpen () t.2
       mem := fun t s hs => (hKV t.1 t.2 (hΘ s ▸ hs)).1 }
-  filter_upwards [A.tgt.exists_near_member X.hβ X.h₀ Θ (h2.and h3) hT] with x hx hxO
+  filter_upwards [A.tgt.exists_near_member X.hβ X.h₀ Θ (h2.and h3) hT, hX.eventually_mem Φ hpa] with x hx hxa hxO
   obtain ⟨p', ⟨k1, k2⟩, hp', e, hpass⟩ := hx (ChartData.isMember hxO)
-  obtain ⟨i, h4, h5⟩ := 𝒞.exists_pieceParts hp' (k1 hp') (α := X.glued x hxO) e
+  obtain ⟨i, h4, h5⟩ := 𝒞.exists_pieceParts hpa hp' (k1 hp') (α := X.glued x hxO) (hxa hxO) e
   refine ⟨i, fun c => ?_, h5⟩
-  obtain ⟨hq, hh, -, Ψ, hΨ⟩ := h4 c
-  refine ⟨?_, ((Building.partInv_iso Ψ le_rfl (δ.δ 0).pos isClopen_univ)).trans (partInv_isPieceAt _ hp' (k1 hp') hq)⟩
+  obtain ⟨hs, hq, hh, -, Ψ, hΨ⟩ := h4 c
+  refine ⟨⟨?_, ((Building.partInv_iso Ψ le_rfl (δ.δ 0).pos isClopen_univ)).trans (partInv_isPieceAt _ hp' (k1 hp') hq)⟩, hs⟩
   obtain ⟨r, hr, e₂, hrU, hag, hC⟩ := k2 (i c) hh hq
   refine ⟨r, hr, e₂.trans Ψ.symm.φ, hrU, (hag.trans (Ψ.symm.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt ∅)).mono (union_subset subset_rfl fun _ h => h.elim), fun j z hz => ?_⟩
   obtain ⟨y, hy, hyz⟩ := hC j z hz

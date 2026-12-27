@@ -48,15 +48,15 @@ theorem exists_visibleLim_piece {p : Building H 3 (δ.δ 0).δ} (hp : p.CylHolom
     (h : Tendsto (fun i => buildingClass δ (q i)) atTop (@nhds _ (orbitTop (buildingsData δ).compatible (buildingsData δ).cover) (buildingClass δ p))) (c : ∀ i, (q i).floorPieces) :
     ∃ (P : PartData p) (φ : ℕ → ℕ), StrictMono φ ∧ VisibleLim (fun k => (q (φ k)).piece (c (φ k))) P.y := by
   obtain ⟨X, hX, ⟨Φ⟩⟩ := Perturbation.exists_center p
-  obtain ⟨𝒞, -⟩ := exists_partCover Φ hp (fun _ _ _ => univ) (fun _ _ _ => univ_mem) fun _ _ _ => Perturbation.NearTest.empty _ _ _ _
+  obtain ⟨𝒞, -⟩ := exists_partCover Φ p.cls hp (fun _ _ _ => univ) (fun _ _ _ => univ_mem) fun _ _ _ => Perturbation.NearTest.empty _ _ _ _
   have := 𝒞.fin
   have h1 : ∀ k : ℕ, ∀ᶠ i in atTop, ∃ j : 𝒞.ι, NearChart (𝒞.Xc j) (ball (𝒞.Xc j).center (1 / ((k : ℝ) + 1))) k ((q i).piece (c i)) := fun k => by
-    let 𝒞' : PartCover Φ := { 𝒞 with U := fun j => ball (𝒞.Xc j).center (1 / ((k : ℝ) + 1)), mem_U := fun j => ball_mem_nhds _ (by positivity) }
-    filter_upwards [ChartData.eventually_exists_member hX Φ h (piecesVisiblyNear p hp X Φ hX 𝒞' k)] with i ⟨x, hx, hxO, ⟨f⟩⟩
+    let 𝒞' : PartCover Φ p.cls := { 𝒞 with U := fun j => ball (𝒞.Xc j).center (1 / ((k : ℝ) + 1)), mem_U := fun j => ball_mem_nhds _ (by positivity) }
+    filter_upwards [ChartData.eventually_exists_member hX Φ h (piecesVisiblyNear p p.cls rfl hp X Φ hX 𝒞' k)] with i ⟨x, hx, hxO, ⟨f⟩⟩
     obtain ⟨κ, -, hκ⟩ := Building.exists_piecesEquiv f
     obtain ⟨g, -⟩ := hκ (c i)
     obtain ⟨j, hj, -⟩ := hx hxO
-    obtain ⟨r, hr, e, hrU, he, -⟩ := hj (κ (c i))
+    obtain ⟨⟨r, hr, e, hrU, he, -⟩, -⟩ := hj (κ (c i))
     exact ⟨j _, r, hrU, hr, e.trans g.symm.φ, (he.trans (g.symm.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt ∅)).mono (union_subset subset_rfl fun _ h => h.elim)⟩
   obtain ⟨φ, hφ, h2⟩ := extraction_forall_of_eventually (P := fun k i => ∃ j : 𝒞.ι, NearChart (𝒞.Xc j) (ball (𝒞.Xc j).center (1 / ((k : ℝ) + 1))) k ((q i).piece (c i))) h1
   choose j hj using h2

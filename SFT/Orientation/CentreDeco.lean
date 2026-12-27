@@ -1,4 +1,5 @@
 import SFT.Orientation.CentreLaws
+import SFT.Orientation.CentreZ
 import SFT.Orientation.DecoSign
 import SFT.Orientation.OrbitUnique
 
@@ -11,8 +12,8 @@ Let `x` be a smooth object whose building has one floor and no nodes, `d` and `d
 the Koszul sign for the parities of the orbits, times `(-1)^{j_x}` for the bad orbits.
 
 * `CentreSetup.exists_change`: the comparison in one chart;
-* `CentreNatural`: the statement that a morphism `φ : x → x'` carries the orientations `S.or` at `x` to the orientations `S'.or` at `x'`, if it carries the decorations to each other;
-* **`centreOrx_turn`**: the sign for `o (x, d)`, a consequence of `CentreNatural`; **`centreOrx_renumber`**, **`centreOrx_rotate`**: the special cases of a change of the order and of a rotation of one marker;
+* `CentreNatural`: the statement that a morphism `φ : x → x'` carries the orientations `S.or` at `x` to the orientations `S'.or` at `x'`, if it carries the decorations to each other; **`centreNatural`**: it holds; `CentreSetup.or_eq`: the orientation depends only on the decoration;
+* **`centreOrx_turn`**: the sign for `o (x, d)`, a consequence of `centreNatural`; **`centreOrx_renumber`**, **`centreOrx_rotate`**: the special cases of a change of the order and of a rotation of one marker;
 * `centreOrx_act`: `φ_* o (x, d) = o (x', φ_* d)`.
 -/
 
@@ -128,23 +129,27 @@ def CentreNatural : Prop :=
 
 variable {hd hF hsec}
 
+variable (𝔉 bp hd hF hsec) in
+/-- **The morphisms carry the orientations to each other.** -/
+theorem centreNatural : CentreNatural bp 𝔉 hd hF hsec := fun _ _ _ _ φ h1 h2 S S' e => S.orMor_or hd hF hsec φ h1 h2 S' e
+
 /-- **The orientation at `x` depends only on the decoration.** -/
-theorem CentreNatural.or_eq (hN : CentreNatural bp 𝔉 hd hF hsec) {S S' : CentreSetup a 𝔉 bp hx} (h : S'.deco = S.deco) : S'.or hd hF hsec = S.or hd hF hsec := by
-  have h1 := hN hx hx (a.S.A.X.unit x) (a.S.A.X.src_unit x) (a.S.A.X.tgt_unit x) S S' (h.trans (ModelDeco.act_unit _).symm)
+theorem CentreSetup.or_eq {S S' : CentreSetup a 𝔉 bp hx} (h : S'.deco = S.deco) : S'.or hd hF hsec = S.or hd hF hsec := by
+  have h1 := centreNatural bp 𝔉 hd hF hsec hx hx (a.S.A.X.unit x) (a.S.A.X.src_unit x) (a.S.A.X.tgt_unit x) S S' (h.trans (ModelDeco.act_unit _).symm)
   rw [a.S.A.E.orMor_unit hF hsec rfl _ _ hx] at h1
   exact h1.symm
 
-theorem CentreNatural.or_eq_centreOrx (hN : CentreNatural bp 𝔉 hd hF hsec) (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) (S : CentreSetup a 𝔉 bp hx) : S.or hd hF hsec = centreOrx hd hF hsec hx hn hb hp S.deco := by
+theorem CentreSetup.or_eq_centreOrx (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) (S : CentreSetup a 𝔉 bp hx) : S.or hd hF hsec = centreOrx hd hF hsec hx hn hb hp S.deco := by
   obtain ⟨S', h1, h2⟩ := isCentreOr_centreOrx hd hF hsec hx hn hb hp S.deco
-  rw [← h2]; exact (hN.or_eq h1).symm
+  rw [← h2]; exact (CentreSetup.or_eq h1).symm
 
 /-- **`φ_* o (x, d) = o (x', φ_* d)`.** -/
-theorem centreOrx_act (hN : CentreNatural bp 𝔉 hd hF hsec) (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) (hp' : ((modelTriv a x').bld x').IsSmoothFloor) {φ : a.S.A.Mor} (h1 : a.S.A.X.src φ = x) (h2 : a.S.A.X.tgt φ = x') (d : ModelDeco a bp x) :
+theorem centreOrx_act (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) (hp' : ((modelTriv a x').bld x').IsSmoothFloor) {φ : a.S.A.Mor} (h1 : a.S.A.X.src φ = x) (h2 : a.S.A.X.tgt φ = x') (d : ModelDeco a bp x) :
     a.S.A.E.orMor hF hsec φ h1 h2 hx hx' (centreOrx hd hF hsec hx hn hb hp d) = centreOrx hd hF hsec hx' hn hb hp' (ModelDeco.act bp φ h1 h2 d) := by
   obtain ⟨S, e1, e2⟩ := isCentreOr_centreOrx hd hF hsec hx hn hb hp d
   obtain ⟨S', e3, e4⟩ := isCentreOr_centreOrx hd hF hsec hx' hn hb hp' (ModelDeco.act bp φ h1 h2 d)
   rw [← e2, ← e4]
-  exact hN hx hx' φ h1 h2 S S' (by rw [e3, e1])
+  exact centreNatural bp 𝔉 hd hF hsec hx hx' φ h1 h2 S S' (by rw [e3, e1])
 
 /-- **A change of the decoration, read in a trivialization, is a change of the decoration in the chart.** -/
 theorem CentreSetup.exists_turn (hb : 𝔉.IsBased bp) (S : CentreSetup a 𝔉 bp hx) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)} (he : ModelDeco.inTriv T hy S.deco = e.cls) (he' : ModelDeco.inTriv T hy d' = e'.cls) :
@@ -173,27 +178,27 @@ theorem CentreSetup.exists_turn (hb : 𝔉.IsBased bp) (S : CentreSetup a 𝔉 b
     exact h5
 
 /-- **The sign for a change of the decoration.** The decorations `d`, `d'` are read in a trivialization `T`; there they differ by the order and by rotations of the markers by `j_x / κ_x`. -/
-theorem centreOrx_turn (hN : CentreNatural bp 𝔉 hd hF hsec) (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)}
+theorem centreOrx_turn (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)}
     (he : ModelDeco.inTriv T hy d = e.cls) (he' : ModelDeco.inTriv T hy d' = e'.cls) {j : (T.bld x).dom.S → ℕ} (hj : RayTurn (T.bld x) j e.ray e'.ray) :
     OrSgn (q := orPt a.S.A.B x hx) (hf := hF.2) (decoSign 𝔉.orbPar (T.bld x) j e.toDeco.ends e'.toDeco.ends) (centreOrx hd hF hsec hx hn hb hp d) (centreOrx hd hF hsec hx hn hb hp d') := by
   obtain ⟨S, e1, e2⟩ := isCentreOr_centreOrx hd hF hsec hx hn hb hp d
   subst e1
   obtain ⟨S', rfl, e4⟩ := S.exists_turn (hd := hd) (hF := hF) (hsec := hsec) hb T hy he he'
   have h1 := e4 j hj
-  rw [e2, hN.or_eq_centreOrx hn hb hp S'] at h1
+  rw [e2, CentreSetup.or_eq_centreOrx hn hb hp S'] at h1
   exact h1
 
 /-- **Another order of the punctures**, with the same markers. -/
-theorem centreOrx_renumber (hN : CentreNatural bp 𝔉 hd hF hsec) (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)}
+theorem centreOrx_renumber (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)}
     (he : ModelDeco.inTriv T hy d = e.cls) (he' : ModelDeco.inTriv T hy d' = e'.cls) (hr : e'.ray = e.ray) :
     OrSgn (q := orPt a.S.A.B x hx) (hf := hF.2) (Weyl.koszulExp (Building.ptPar 𝔉.orbPar (T.bld x)) e.toDeco.ends e'.toDeco.ends) (centreOrx hd hF hsec hx hn hb hp d) (centreOrx hd hF hsec hx hn hb hp d') := by
-  have h1 := centreOrx_turn (hx := hx) hN hn hb hp T hy he he' (j := fun _ => 0) (by rw [hr]; exact rayTurn_zero _ _)
+  have h1 := centreOrx_turn (hd := hd) (hF := hF) (hsec := hsec) (hx := hx) hn hb hp T hy he he' (j := fun _ => 0) (by rw [hr]; exact rayTurn_zero _ _)
   rw [decoSign_zero] at h1
   exact h1
 
 open Classical in
 /-- **The marker at the puncture `z` is rotated by `1 / κ`**, the order is the same: the orientation changes if and only if the orbit is bad. -/
-theorem centreOrx_rotate (hN : CentreNatural bp 𝔉 hd hF hsec) (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)}
+theorem centreOrx_rotate (hn : 2 ≤ n) (hb : 𝔉.IsBased bp) (hp : ((modelTriv a x).bld x).IsSmoothFloor) {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hy : x ∈ T.V) {d d' : ModelDeco a bp x} {e e' : NumDeco bp (T.bld x)}
     (he : ModelDeco.inTriv T hy d = e.cls) (he' : ModelDeco.inTriv T hy d' = e'.cls) (hL : e'.toDeco.ends = e.toDeco.ends) (hen : e.toDeco.ends.Nodup) {z : (T.bld x).dom.S} (hz : z ∈ e.toDeco.ends) {P : orbits H} (hP : (T.bld x).data.orbit z = some P)
     (h0 : ∀ y, y ≠ z → e'.ray y = e.ray y) (h1 : e'.ray z = (T.bld x).dom.rot z (1 / P.1.k) (e.ray z)) :
     OrSgn (q := orPt a.S.A.B x hx) (hf := hF.2) (if IsBad H P.1 then 1 else 0) (centreOrx hd hF hsec hx hn hb hp d) (centreOrx hd hF hsec hx hn hb hp d') := by
@@ -206,7 +211,7 @@ theorem centreOrx_rotate (hN : CentreNatural bp 𝔉 hd hF hsec) (hn : 2 ≤ n) 
       rw [if_pos rfl, one_smul, Nat.cast_one]; exact h1
     · beta_reduce
       rw [if_neg h, one_smul, Nat.cast_zero, zero_div, rot_zero]; exact h0 y h
-  have h2 := centreOrx_turn (hx := hx) hN hn hb hp T hy he he' hj
+  have h2 := centreOrx_turn (hd := hd) (hF := hF) (hsec := hsec) (hx := hx) hn hb hp T hy he he' hj
   rw [hL, decoSign_single hen hz, hP] at h2
   exact h2
 

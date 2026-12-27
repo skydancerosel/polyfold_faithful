@@ -5,10 +5,10 @@ import SFT.Orientation.PathRead
 
 Hofer–Wysocki–Zehnder, *Polyfold and Fredholm Theory* (Springer 2021), Proposition 6.6.3, Lemmas 6.6.4, 6.6.5 and Theorem 6.6.11.
 
-Let `γ` be an sc-smooth path in the domain of a chart `c`, with `γ([0, 1])` in a set with the local propagation property. In Section 6.6 the transport along `γ` is computed with sc⁺-sections `S_q` with `(f + S_q)(γ(q)) = 0`. Here `S_q(y) = -R(y, f(γ(q)))` near `γ(q)`, `R` the strong retraction of the chart.
+Let `γ` be an sc-smooth path in the domain of a chart `c`, with `γ([0, 1])` in a set with the local propagation property. In Section 6.6 the transport along `γ` is computed with sc⁺-sections `S_q` with `(f + S_q)(γ(q)) = 0`. An example is `S_q(y) = -R(y, f(γ(q)))` near `γ(q)`, `R` the strong retraction of the chart.
 
 * `PathData`: these sections, sections `s₁, …, s_k` with property (P) and the kernels of the stabilized linearizations.
-* **`exists_pathData`**: they exist.
+* **`exists_pathData_of_section`**: they exist for all given sections `S_q`. `exists_pathData`: for the sections of the example.
 * **`PathData.toChartOr_transport`**: the transport of the local orientation sets along `γ ∘ g`, `g` affine, is the transport of the kernels.
 * **`PathData.eventually_read`**: near the parameter `0` the reading by `(φ, π)` does not change under the transport.
 -/
@@ -42,8 +42,6 @@ variable {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X] {PX 
 structure PathData (hf : B.IsScFredholmSection f) (c : StrongBundleChart PX P) (hc : B.IsChart c) (γ : (Fin 1 → ℝ) → X) (hγ : ∀ q, γ q ∈ c.φ.source) where
   S : (Fin 1 → ℝ) × X → pullbackSpace P (Prod.snd : (Fin 1 → ℝ) × X → X)
   isScPlus_S : (B.pullback (MPolyfold.isScSmoothMap_snd (rnPolyfold 1) PX)).IsScPlusSection S
-  /-- Near `γ(q)` the section `S_q` is `-R(·, f(γ(q)))`. -/
-  principal_S : ∀ q ∈ Icc (0 : Fin 1 → ℝ) 1, ∀ᶠ y in 𝓝 (γ q), y ∈ c.φ.source → c.principal (Polyfold.pullbackSlice S q) (c.φ y) = -(c.R (c.φ y, c.principal f (c.φ (γ q)))).2
   zero : ∀ᶠ q in 𝓝ˢ (Icc (0 : Fin 1 → ℝ) 1), IsZeroAt (pullbackProj P Prod.snd) (sectionAdd (pullbackProj P Prod.snd) (paramLift f hf.isScSmooth.1) S) (q, γ q)
   k : ℕ
   s : Fin k → (Fin 1 → ℝ) × X → pullbackSpace P (Prod.snd : (Fin 1 → ℝ) × X → X)
@@ -80,20 +78,30 @@ theorem read_push_comp {Q Q' : Type*} [TopologicalSpace Q] [SimplyConnectedSpace
 variable (hX : PX.IsTame) (hbump : PX.AdmitsBumpFunctions) (hft : B.IsScFredholmSectionTame f)
 include hX hbump
 
-/-- **The data exist** along every sc-smooth path in the domain of a chart. -/
-theorem exists_pathData {c : StrongBundleChart PX P} (hc : B.IsChart c) {γ : (Fin 1 → ℝ) → X} (hγs : (rnPolyfold 1).IsScSmoothMap PX γ) (hγ : ∀ q, γ q ∈ c.φ.source) : Nonempty (PathData hft.toIsScFredholmSection c hc γ hγ) := by
+/-- **The data exist for all sc⁺-sections `S_q`** with `(f + S_q)(γ(q)) = 0` for `q` near `[0, 1]`. -/
+theorem exists_pathData_of_section {c : StrongBundleChart PX P} (hc : B.IsChart c) {γ : (Fin 1 → ℝ) → X} (hγs : (rnPolyfold 1).IsScSmoothMap PX γ) (hγ : ∀ q, γ q ∈ c.φ.source) {S : (Fin 1 → ℝ) × X → pullbackSpace P (Prod.snd : (Fin 1 → ℝ) × X → X)}
+    (hS : (B.pullback (MPolyfold.isScSmoothMap_snd (rnPolyfold 1) PX)).IsScPlusSection S) (hz : ∀ᶠ q in 𝓝ˢ (Icc (0 : Fin 1 → ℝ) 1), IsZeroAt P (sectionAdd P f (Polyfold.pullbackSlice S q)) (γ q)) :
+    ∃ D : PathData hft.toIsScFredholmSection c hc γ hγ, D.S = S := by
+  have hz' : ∀ᶠ q in 𝓝ˢ (Icc (0 : Fin 1 → ℝ) 1), IsZeroAt (pullbackProj P Prod.snd) (sectionAdd (pullbackProj P Prod.snd) (paramLift f hft.toIsScFredholmSection.isScSmooth.1) S) (q, γ q) := by
+    filter_upwards [hz] with q hq
+    have hG : IsSection (pullbackProj P Prod.snd) (sectionAdd (pullbackProj P Prod.snd) (paramLift (n := 1) f hft.toIsScFredholmSection.isScSmooth.1) S) := (isSection_pullbackLift _).sectionAdd hS.1
+    rw [isZeroAt_pullback_iff_pullbackSlice hG q (γ q), pullbackSlice_sectionAdd_paramLift hft.toIsScFredholmSection.isScSmooth.1 hS.1 q]
+    exact hq
+  obtain ⟨k, s, hs, hP⟩ := lemma_6_6_4 hX hbump hft hγs hS hz'
+  obtain ⟨Λ, hΛ⟩ := exists_isStabKernels hft hγs hc (fun q _ => hγ q) hS hz' hs hP
+  exact ⟨⟨S, hS, hz', k, s, hs, Λ, hΛ⟩, rfl⟩
+
+/-- **The data exist** along every sc-smooth path in the domain of a chart, with `S_q = -R(·, f(γ(q)))` near `γ(q)`. -/
+theorem exists_pathData {c : StrongBundleChart PX P} (hc : B.IsChart c) {γ : (Fin 1 → ℝ) → X} (hγs : (rnPolyfold 1).IsScSmoothMap PX γ) (hγ : ∀ q, γ q ∈ c.φ.source) :
+    ∃ D : PathData hft.toIsScFredholmSection c hc γ hγ, ∀ q ∈ Icc (0 : Fin 1 → ℝ) 1, ∀ᶠ y in 𝓝 (γ q), y ∈ c.φ.source → c.principal (Polyfold.pullbackSlice D.S q) (c.φ y) = -(c.R (c.φ y, c.principal f (c.φ (γ q)))).2 := by
   have hγc : Continuous γ := continuousOn_univ.1 hγs.continuousOn
   have hK : IsCompact (γ '' Icc (0 : Fin 1 → ℝ) 1) := isCompact_Icc.image hγc
   obtain ⟨β, hβ, hβs, hβ1⟩ := exists_isScSmoothMap_eq_one_nhdsSet hbump hK c.φ.isOpen_source (by rintro _ ⟨q, -, rfl⟩; exact hγ q)
   obtain ⟨S, hS, hp⟩ := exists_isScPlusSection_principal hft.isScSmooth hγs hc hγ hβ hβs
-  have hz : ∀ᶠ q in 𝓝ˢ (Icc (0 : Fin 1 → ℝ) 1), IsZeroAt (pullbackProj P Prod.snd) (sectionAdd (pullbackProj P Prod.snd) (paramLift f hft.toIsScFredholmSection.isScSmooth.1) S) (q, γ q) := by
+  obtain ⟨D, rfl⟩ := exists_pathData_of_section hX hbump hft hc hγs hγ hS (by
     filter_upwards [(hγc.tendsto_nhdsSet (mapsTo_image γ _)).eventually hβ1] with q hq
-    have hG : IsSection (pullbackProj P Prod.snd) (sectionAdd (pullbackProj P Prod.snd) (paramLift (n := 1) f hft.toIsScFredholmSection.isScSmooth.1) S) := (isSection_pullbackLift _).sectionAdd hS.1
-    rw [isZeroAt_pullback_iff_pullbackSlice hG q (γ q), pullbackSlice_sectionAdd_paramLift hft.toIsScFredholmSection.isScSmooth.1 hS.1 q]
-    exact isZeroAt_of_principal hft.isScSmooth.1 (hS.1.pullbackSlice q) (hγ q) (hp q _ (hγ q) hq)
-  obtain ⟨k, s, hs, hP⟩ := lemma_6_6_4 hX hbump hft hγs hS hz
-  obtain ⟨Λ, hΛ⟩ := exists_isStabKernels hft hγs hc (fun q _ => hγ q) hS hz hs hP
-  refine ⟨⟨S, hS, fun q hq => ?_, hz, k, s, hs, Λ, hΛ⟩⟩
+    exact isZeroAt_of_principal hft.isScSmooth.1 (hS.1.pullbackSlice q) (hγ q) (hp q _ (hγ q) hq))
+  refine ⟨D, fun q hq => ?_⟩
   filter_upwards [hβ1.filter_mono (nhds_le_nhdsSet (mem_image_of_mem γ hq))] with y hy hyc
   exact hp q y hyc hy
 

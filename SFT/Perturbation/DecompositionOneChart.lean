@@ -98,7 +98,7 @@ end Tests
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q]
-  {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X₁ : ChartData δ} {Xb : p.floorPieces → ChartData δ}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X₁ : ChartData δ} {Xb : p.floorPieces → ChartData δ}
   (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φ₁ : Building.Iso p (X₁.glued X₁.center X₁.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-! ## 2. Fields of discs near `p` -/
@@ -128,11 +128,11 @@ def HasLocalDiscsAt (db : p.floorPieces → DiscFam δ) : Prop :=
     ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∃ e : MemDiscs X, (∀ z (hz : z ∈ X.B.neg ∪ X.B.pos), HasMemForm X X.center hz e) ∧
       ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, (∃ G : NearDec Φ Φb db σ U 𝒩 L x hx, G.D.CarriesDiscs (moved G.Ψ₀ (e x hx))) ∧ HasCylDiscAt (X.glued x hx) (e x hx)
 
-/-- **Fields of discs near `p` from the local forms**, for one chart. The hypotheses: the decompositions near the identity exist and are unique, with the names of the ends, the pieces have good decompositions into themselves, and isomorphic pieces have the same fields `d_b`. -/
-theorem hasDiscsNearAt_of_local (hX : X.IsFull) (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) (hU : UniqueEndsNearId p db) (hE : NearDecompositionId stdRho p db fun _ => True)
-    {Λb : p.floorPieces → FormSpace δ → ℚ≥0} (hN : ∀ c, NearGood (p.piece c) (fun _ => db c) (fun _ => Λb c) (Λb c) (db c)) (hs : ∀ b b', Nonempty (Building.Iso (p.piece b) (p.piece b')) → db b = db b') (hD : HasLocalDiscsAt Φ db) : HasDiscsNearAt Φ db := by
+/-- **Fields of discs near `p` from the local forms**, for one chart. The hypotheses: the decompositions near the identity exist and are unique, with the names of the ends, the pieces have good decompositions into themselves, and the automorphisms of `p` keep the fields `d_b`. -/
+theorem hasDiscsNearAt_of_local [p.InvariantParts] [∀ c, (p.piece c).Partition] (hw : ∀ c, (p.piece c).IsWhole) (hX : X.IsFull) (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) (hU : UniqueEndsNearId p db) (hE : NearDecompositionId stdRho p db fun _ => True)
+    {Λb : p.floorPieces → FormSpace δ → ℚ≥0} (hN : ∀ c, NearGood (p.piece c) (fun _ => db c) (fun _ => Λb c) (Λb c) (db c)) (hs : ∀ (h : Building.Iso p p) (b b' : p.floorPieces) (g : Building.Iso (p.piece b) (p.piece b')), (∀ y, p.pieceIncl b' (g.φ.φ y) = h.φ.φ (p.pieceIncl b y)) → db b = db b') (hD : HasLocalDiscsAt Φ db) : HasDiscsNearAt Φ db := by
   intro Xb Φb hXb
-  filter_upwards [hU V hdb hVb X Xb Φ Φb hX hXb, eventually_refineAt (Φ := Φ) (Φb := Φb) hdb hVb hXb hN, hD Xb Φb hXb] with σ ⟨U, hUn, 𝒩, a1⟩ a2 a3
+  filter_upwards [hU V hdb hVb X Xb Φ Φb hX hXb, eventually_refineAt (Φ := Φ) (Φb := Φb) hw hdb hVb hXb hN, hD Xb Φb hXb] with σ ⟨U, hUn, 𝒩, a1⟩ a2 a3
   refine ⟨U, hUn, 𝒩, ?_⟩
   filter_upwards [a1, a2 U hUn 𝒩, a3 U hUn 𝒩, eventually_gt_atTop 0] with L b1 b2 ⟨e, b3, c2⟩ hL
   have c1 : ∀ᶠ x in 𝓝 X.center, UniqueAt Φ Φb db σ U 𝒩 L x := b1.mono fun x h hx G G' => h hx G.α G.Ψ₀ G.q G.hq G.β G.Ψ G.D G'.α G'.Ψ₀ G'.q G'.hq G'.β G'.Ψ G'.D G.mem G'.mem G.exact G'.exact G.near G'.near
@@ -171,24 +171,28 @@ theorem hasLocalDiscsAt_of_hasPieceEnds {d : p.floorPieces → DiscFam δ} (hd :
 section Conclusion
 
 variable {R : CRRep δ}
-  (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
-  (hC : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → NearDecompositionCont stdRho p db)
+  (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
+  (hC : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → NearDecompositionCont stdRho p db)
   (hM : ∀ X : ChartData δ, X.IsFull → ∀ d : DiscFam δ, HasStraightMembers X d)
-  (hP : ∀ p : Building H 3 (δ.δ 0).δ, ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), X.IsFull ∧ HasPieceEnds stdRho X A (famRel Φ ΦA))
+  (hP : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition], ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), X.IsFull ∧ HasPieceEnds stdRho X A (famRel Φ ΦA))
 include hU hC hM hP
 
 /-- **Coherent fields of discs near every product of solutions**, from the coordinates at the ends of the glued members (`HasPieceEnds`) for one full chart at each building, with the hypotheses of `coherentDiscsNear_of_hasPieceEnds`. -/
-theorem coherentDiscsNear_of_onePieceEnds : CoherentDiscsNear δ R := by
+theorem coherentDiscsNear_of_onePieceEnds {K : Type} [PartKeys δ K] : CoherentDiscsNear δ K R := by
   refine coherentDiscsNear_of_hasDiscsNear hU hC hM fun hc 𝒟 a h𝒟 _ p t hp => ?_
-  obtain ⟨-, -, -, hsol⟩ := mem_prodSols.1 hp
-  have hgood : ∀ b : p.floorPieces, IsGood R stdRho 𝒟 (p.piece b).cls := fun b => (h𝒟.isGood_piece hc hp b).2.2
-  obtain ⟨Vb, hdb, hVb⟩ := exists_pieceFields hsol hgood
+  letI Ip : p.Partition := DataKeys.part a p
+  obtain ⟨hpa, -, -, hsol⟩ := mem_prodSols.1 hp
+  have hgood : ∀ b : p.floorPieces, IsGood R stdRho 𝒟 (DataKeys.key a p b) := fun b => (h𝒟.isGood_piece hc hp b).2.2
+  obtain ⟨Vb, hdb, hVb⟩ := exists_pieceFields hpa hsol hgood
+  haveI : p.InvariantParts := ⟨fun f => DataKeys.carries a p p hpa f⟩
+  letI Ic : ∀ c : p.floorPieces, (p.piece c).Partition := fun c => DataKeys.part (DataKeys.key a p c) (p.piece c)
+  have hng := fun c : p.floorPieces => nearGood_piece hpa c (hsol c) (hgood c) hU hC hM
   obtain ⟨X, Φ, A, ΦA, hX, hE⟩ := hP p
-  exact hasDiscsNear_of_chart Φ (hasDiscsNearAt_of_local Φ hX hdb hVb (hU p _ Vb hdb hVb) (hC p _ Vb hdb hVb).toId (Λb := fun b => (𝒟 (p.piece b).cls).Λ) (fun c => nearGood_piece c (hsol c) (hgood c) hU hC hM) (fun b b' ⟨f⟩ => by rw [cls_eq_of_iso f])
+  exact hasDiscsNear_of_chart Φ (hasDiscsNearAt_of_local Φ (fun c => (hng c).1) hX hdb hVb (hU p _ Vb hdb hVb) (hC p _ Vb hdb hVb).toId (Λb := fun b => (𝒟 (DataKeys.key a p b)).Λ) (fun c => (hng c).2) (fun h b b' g hg => by rw [DataKeys.key_iso a p p hpa h b b' g hg])
     (hasLocalDiscsAt_of_hasPieceEnds Φ hdb hVb ⟨A, ΦA, hE⟩))
 
 /-- **Coherent fields of discs exist** (D1.C5), from the same statements. -/
-theorem coherentDiscsExist_of_onePieceEnds : CoherentDiscsExist R := coherentDiscsExist_of_near hU (coherentDiscsNear_of_onePieceEnds hU hC hM hP)
+theorem coherentDiscsExist_of_onePieceEnds {K : Type} [PartKeys δ K] : CoherentDiscsExist K R := coherentDiscsExist_of_near hU (coherentDiscsNear_of_onePieceEnds hU hC hM hP)
 
 end Conclusion
 

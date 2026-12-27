@@ -30,7 +30,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
   {db : p.floorPieces → DiscFam δ} {Λb : p.floorPieces → FormSpace δ → ℚ≥0}
-  {C : Type} [Fintype C] {y₀ : C → Building H 3 (δ.δ 0).δ} (κ : (Σ c, (y₀ c).floorPieces) ≃ p.floorPieces) {A : C → ChartData δ} {Φc : ∀ c, Building.Iso (y₀ c) ((A c).glued (A c).center (A c).center_mem)}
+  {C : Type} [Fintype C] {y₀ : C → Building H 3 (δ.δ 0).δ} [∀ c, (y₀ c).Partition] (κ : (Σ c, (y₀ c).floorPieces) ≃ p.floorPieces) {A : C → ChartData δ} {Φc : ∀ c, Building.Iso (y₀ c) ((A c).glued (A c).center (A c).center_mem)}
   {Ψp : ∀ c b', Building.Iso ((y₀ c).piece b') ((Xb (κ ⟨c, b'⟩)).glued (Xb (κ ⟨c, b'⟩)).center (Xb (κ ⟨c, b'⟩)).center_mem)}
 
 /-- **The composition at one point.** `q = Ψ(r)`, `r ∈ Z`, is isomorphic to the member `x` of `X`, and its pieces, members `r_c` of `Z_c`, to the members `s_c` of the charts `A_c`, which have good decompositions. The composition carries the same fields of discs as the outer decomposition. -/

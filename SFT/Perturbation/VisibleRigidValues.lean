@@ -97,12 +97,12 @@ theorem sameAlong_of_sameValues {X : ChartData δ} {Λ : FormSpace δ → ℚ≥
 
 /-! ## 2. The values -/
 
-variable {R : CRRep δ} {Λ : FormSpace δ → ℚ≥0} {Up : Set (BldSpace δ)} {a : BClass H}
+variable {R : CRRep δ} {Λ : FormSpace δ → ℚ≥0} {Up : Set (BldSpace δ)} {K : Type} [DataKeys δ K] {a : K}
 
 
 /-- **The values at visibly close buildings.** Let `Ψ(p_n)`, `p_n → q`, be buildings near a building of the class `a`, and let `c_n` be buildings of the set `M` which agree with `Ψ(p_n)`, by `e_n`, off the parts of depth `ℓ_n → ∞`. Then for large `n` the functor `Λ` has the same values at `Ψ(p_n)` and at `c_n`. -/
-theorem EBSet.eventually_values (C : EBSet R Λ Up a) (hUp : Up ⊆ classSet δ a) {X : ChartData δ} (hX : X.IsFull) {𝒰 : Ultrafilter ℕ} {p : ℕ → X.Sp 0} (hp : ∀ n, p n ∈ X.O) {q : X.Sp 0} (hq : q ∈ X.O) (hl : Tendsto p 𝒰 (𝓝 q))
-    (hqa : (glued q hq).cls = a) {c : ℕ → Building H 3 (δ.δ 0).δ} (hc : ∀ n, buildingClass δ (c n) ∈ C.M) {ℓ : ℕ → ℝ} (hℓ : Tendsto ℓ 𝒰 atTop) (e : ∀ n, (glued (p n) (hp n)).dom.Iso (c n).dom)
+theorem EBSet.eventually_values (C : EBSet R Λ Up a) (hUp : Up ⊆ DataKeys.memSet a) {X : ChartData δ} (hX : X.IsFull) {𝒰 : Ultrafilter ℕ} {p : ℕ → X.Sp 0} (hp : ∀ n, p n ∈ X.O) {q : X.Sp 0} (hq : q ∈ X.O) (hl : Tendsto p 𝒰 (𝓝 q))
+    (hqa : (glued q hq).cls = DataKeys.cls (δ := δ) a) {c : ℕ → Building H 3 (δ.δ 0).δ} (hc : ∀ n, buildingClass δ (c n) ∈ C.M) {ℓ : ℕ → ℝ} (hℓ : Tendsto ℓ 𝒰 atTop) (e : ∀ n, (glued (p n) (hp n)).dom.Iso (c n).dom)
     (hi : ∀ᶠ n in 𝒰, BuildingData.AgreesAlong (e n) (glued (p n) (hp n)).data (c n).data (hidden (p n) (ℓ n))) : ∀ᶠ n in 𝒰, SameAlong Λ (e n) := by
   obtain ⟨r, r1, r2⟩ := C.ball
   choose b hbV hbc hbr using fun n => r2 _ (hc n)
@@ -113,8 +113,9 @@ theorem EBSet.eventually_values (C : EBSet R Λ Up a) (hUp : Up ⊆ classSet δ 
   obtain ⟨hzU, hz⟩ := r1 z (mem_closedBall_iff_norm.2 h7) fun m => ge_of_tendsto (((continuous_apply m).tendsto _).comp h8.r) (Eventually.of_forall fun n => ChartData.r_nonneg (C.T.pt (b n)).2 m)
   have hO : C.T.i.X.retr z ∈ C.T.i.X.O := (ChartData.retr_eq_tau (fun n => (C.T.pt (b n)).2) hzU h8).1
   obtain ⟨hzV, hzc⟩ := hz hO
+  have hzm : DataKeys.Mem a (glued (C.T.i.X.retr z) hO) := (DataKeys.mem_memSet a _).1 (hUp (C.sub_Up hzc))
   have hinv : (glued (C.T.i.X.retr z) hO).inv = (glued q hq).inv := by
-    rw [← Building.inv_cls, ← Building.inv_cls, hqa, mem_classSet_iff.1 (hUp (C.sub_Up hzc))]
+    rw [← Building.inv_cls, ← Building.inv_cls, hqa, DataKeys.cls_eq a _ hzm]
   -- the points near the limit
   have hG : IsOpen (C.T.V' ∩ C.T.ψinv ⁻¹' R.over C.V) := C.T.iso.base.isScSmoothOn_inv.continuousOn.isOpen_inter_preimage C.T.iso.base.isScSmoothOn_inv.isOpen (R.isOpen_over C.isOpen_V)
   obtain ⟨ε, hε, b1⟩ := Metric.isOpen_iff.1 (hG.preimage continuous_uliftUp) (⟨_, hO⟩ : C.T.i.X.O) ⟨hzV, by

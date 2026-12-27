@@ -172,7 +172,7 @@ theorem exists_localDiscs (ρ : EndStraightening H) (X : ChartData δ) {K : Type
     exact ⟨s, f5 f3, (congrArg (fun z => D.Θ ⟨b, z⟩) f2).trans f4⟩
 
 /-- **The local forms near `p`**, for fields of discs `d_b` near the pieces of `p`. -/
-theorem hasLocalDiscs_of_hasPieceEnds {p : Building H 3 (δ.δ 0).δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ} (hd : ∀ b, IsDiscField (V b) (d b)) (hV : ∀ b, p.piece b ∈ V b)
+theorem hasLocalDiscs_of_hasPieceEnds {p : Building H 3 (δ.δ 0).δ} [p.Partition] {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ} (hd : ∀ b, IsDiscField (V b) (d b)) (hV : ∀ b, p.piece b ∈ V b)
     (hM : ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceEnds stdRho X A (famRel Φ ΦA)) :
     HasLocalDiscs p d := by
   intro X Xb Φ Φb hX hXb
@@ -193,18 +193,18 @@ theorem hasLocalDiscs_of_hasPieceEnds {p : Building H 3 (δ.δ 0).δ} {V : p.flo
 section Conclusion
 
 variable {R : CRRep δ}
-  (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
-  (hC : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → NearDecompositionCont stdRho p db)
+  (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
+  (hC : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → NearDecompositionCont stdRho p db)
   (hM : ∀ X : ChartData δ, X.IsFull → ∀ d : DiscFam δ, HasStraightMembers X d)
-  (hP : ∀ (p : Building H 3 (δ.δ 0).δ) (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceEnds stdRho X A (famRel Φ ΦA))
+  (hP : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceEnds stdRho X A (famRel Φ ΦA))
 include hU hC hM hP
 
 /-- **Coherent fields of discs near every product of solutions**, from the coordinates at the ends of the glued members (`HasPieceEnds`, which contains `HasPieceMaps`), the uniqueness of the decompositions near the identity, their continuity, and the straightened members. -/
-theorem coherentDiscsNear_of_hasPieceEnds : CoherentDiscsNear δ R :=
-  coherentDiscsNear_of_local hU hC hM fun p _ _ hdb hVb => hasLocalDiscs_of_hasPieceEnds hdb hVb (hP p)
+theorem coherentDiscsNear_of_hasPieceEnds {K : Type} [PartKeys δ K] : CoherentDiscsNear δ K R :=
+  coherentDiscsNear_of_local hU hC hM fun p _ _ _ hdb hVb => hasLocalDiscs_of_hasPieceEnds hdb hVb (hP p)
 
 /-- **Coherent fields of discs exist** (D1.C5), from the same statements. -/
-theorem coherentDiscsExist_of_hasPieceEnds : CoherentDiscsExist R := coherentDiscsExist_of_near hU (coherentDiscsNear_of_hasPieceEnds hU hC hM hP)
+theorem coherentDiscsExist_of_hasPieceEnds {K : Type} [PartKeys δ K] : CoherentDiscsExist K R := coherentDiscsExist_of_near hU (coherentDiscsNear_of_hasPieceEnds hU hC hM hP)
 
 end Conclusion
 

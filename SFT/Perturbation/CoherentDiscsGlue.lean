@@ -60,7 +60,7 @@ section Coherent
 variable [HasProperEmbedding E Q] [CompactSpace Q]
 
 /-- **The coherence near `p` depends only on the field near `p`.** -/
-theorem IsCoherentAt.congr {ρ : EndStraightening H} {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {W₁ W₂ : Set (Building H 3 (δ.δ 0).δ)} {d₁ d₂ : DiscFam δ} (h₁ : IsDiscField W₁ d₁) (hW₁ : p ∈ W₁) (h₂ : IsDiscField W₂ d₂) (hW₂ : p ∈ W₂)
+theorem IsCoherentAt.congr {ρ : EndStraightening H} {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {W₁ W₂ : Set (Building H 3 (δ.δ 0).δ)} {d₁ d₂ : DiscFam δ} (h₁ : IsDiscField W₁ d₁) (hW₁ : p ∈ W₁) (h₂ : IsDiscField W₂ d₂) (hW₂ : p ∈ W₂)
     (he : ∀ X : ChartData δ, X.IsFull → Nonempty (Building.Iso p (X.glued X.center X.center_mem)) → ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, AgreeAt d₁ d₂ (X.glued x hx)) (h : IsCoherentAt ρ p db d₁) : IsCoherentAt ρ p db d₂ := by
   intro X Xb Φ Φb hX hXb
   filter_upwards [h X Xb Φ Φb hX hXb] with σ hσ U hU 𝒩
@@ -177,18 +177,18 @@ theorem γ_orb (R : CRRep δ) (α : Building H 3 (δ.δ 0).δ) : R.S.γ (orb R �
   exact (buildingClass_bld T T.mem).symm
 
 /-- **Coherent fields of discs near one product of solutions**, a statement: for a connected class `a` there is near every product of solutions `p` a field of discs which is coherent near all products of solutions near `p`, `p` included. -/
-def CoherentDiscsNear (δ : WeightSequence J) (R : CRRep δ) : Prop :=
-  ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → a.IsConn → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
-    ∃ (W : Set (Building H 3 (δ.δ 0).δ)) (d : DiscFam δ), IsDiscField W d ∧ p ∈ W ∧ ∀ q ∈ W, ∀ t : ℝ, (buildingClass δ q, t) ∈ prodSols 𝒟 a → IsCoherent stdRho 𝒟 q d
+def CoherentDiscsNear (δ : WeightSequence J) (K : Type) [DataKeys δ K] (R : CRRep δ) : Prop :=
+  ModuliCompact δ → ∀ (𝒟 : K → ClassData δ) (a : K), EarlierGood R stdRho 𝒟 a → DataKeys.free (δ := δ) a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
+    ∃ (W : Set (Building H 3 (δ.δ 0).δ)) (d : DiscFam δ), IsDiscField W d ∧ p ∈ W ∧ ∀ q ∈ W, ∀ t : ℝ, (buildingClass δ q, t) ∈ prodSols 𝒟 a → IsCoherent stdRho 𝒟 a q d
 
 /-- **Coherent fields of discs** (D1.C5) exist, if they exist near every product of solutions and if the decompositions near the identity are unique, with the names of the ends. -/
-theorem coherentDiscsExist_of_near {R : CRRep δ}
-    (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
-    (hN : CoherentDiscsNear δ R) : CoherentDiscsExist R := by
-  intro hc 𝒟 a h𝒟 ha K hK hKa hsK hKs
-  let K' : Set R.S.A.X.OrbitSpace := R.S.γ ⁻¹' K
+theorem coherentDiscsExist_of_near {K : Type} [DataKeys δ K] {R : CRRep δ}
+    (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
+    (hN : CoherentDiscsNear δ K R) : CoherentDiscsExist K R := by
+  intro hc 𝒟 a h𝒟 ha K₀ hK hKa hsK hKs
+  let K' : Set R.S.A.X.OrbitSpace := R.S.γ ⁻¹' K₀
   have hK' : IsCompact K' := R.S.γ.isCompact_preimage.2 hK
-  have hmem : ∀ α, orb R α ∈ K' ↔ buildingClass δ α ∈ K := fun α => by change R.S.γ (orb R α) ∈ K ↔ _; rw [γ_orb]; exact Iff.rfl
+  have hmem : ∀ α, orb R α ∈ K' ↔ buildingClass δ α ∈ K₀ := fun α => by change R.S.γ (orb R α) ∈ K₀ ↔ _; rw [γ_orb]; exact Iff.rfl
   let 𝒮 : Set R.S.A.X.OrbitSpace := K' ∩ ifacePts R
   have hS : ∀ α, orb R α ∈ 𝒮 ↔ ∃ t : ℝ, (buildingClass δ α, t) ∈ prodSols 𝒟 a := fun α => by
     constructor
@@ -196,17 +196,18 @@ theorem coherentDiscsExist_of_near {R : CRRep δ}
       exact hKs α ((hmem α).1 h1) (orb_mem_ifacePts.1 h2)
     · rintro ⟨t, h⟩
       exact ⟨(hmem α).2 (hsK ⟨_, h, rfl⟩), orb_mem_ifacePts.2 ((mem_prodSols.1 h).2.1 ha)⟩
-  obtain ⟨V₀, d₀, hd₀, h1⟩ := exists_glue_discFields R (hK'.inter_right (isClosed_ifacePts R)) (fun q d => IsCoherent stdRho 𝒟 q d) (fun p hp => by
+  obtain ⟨V₀, d₀, hd₀, h1⟩ := exists_glue_discFields R (hK'.inter_right (isClosed_ifacePts R)) (fun q d => IsCoherent stdRho 𝒟 a q d) (fun p hp => by
     obtain ⟨t, ht⟩ := (hS p).1 hp
     obtain ⟨W, d, w1, w2, w3⟩ := hN hc 𝒟 a h𝒟 ha p t ht
     exact ⟨W, d, w1, w2, fun q hq hqS => let ⟨t', ht'⟩ := (hS q).1 hqS; w3 q hq t' ht'⟩) fun q hq W₁ W₂ d₁ d₂ a1 a2 a3 a4 a5 a6 X hX ⟨Φ⟩ => by
       obtain ⟨t, ht⟩ := (hS q).1 hq
       obtain ⟨b1, b2, -, b3⟩ := mem_prodSols.1 ht
-      have b4 : ∀ b, (q.piece b).cls ∉ emptyClasses δ := fun b hb => by
+      letI := DataKeys.part a q
+      have b4 : ∀ b, ¬ DataKeys.IsEmpty (δ := δ) (DataKeys.key a q b) := fun b hb => by
         have h5 := b3 b
         rw [h𝒟.1 _ hb, ClassData.sols_empty] at h5; exact h5
-      have b5 : ∀ b, ∃ V, IsDiscField V (𝒟 (q.piece b).cls).d ∧ q.piece b ∈ V := fun b => by
-        obtain ⟨V, v1, v2⟩ := (h𝒟.2 _ (b4 b) (piece_lt hc b1 b2 b4 b)).disc (Building.cls_pieceBuilding_isConn b)
+      have b5 : ∀ b, ∃ V, IsDiscField V (𝒟 (DataKeys.key a q b)).d ∧ q.piece b ∈ V := fun b => by
+        obtain ⟨V, v1, v2⟩ := (h𝒟.2 _ (b4 b) (DataKeys.key_lt' hc b1 b2 b4 b)).disc (DataKeys.free_key a q b1 b)
         exact ⟨V, v1, v2 _ ⟨_, b3 b, rfl⟩⟩
       choose V v1 v2 using b5
       exact IsCoherentAt.eventually_eq v1 v2 (hU q _ V v1 v2) a1 a2 a3 a4 a5 a6 X hX Φ
@@ -214,6 +215,7 @@ theorem coherentDiscsExist_of_near {R : CRRep δ}
   refine ⟨orb R ⁻¹' V, d, v3, fun α hα => v2 ((hmem α).2 hα), fun p t hp => ?_⟩
   have hpS := (hS p).2 ⟨t, hp⟩
   obtain ⟨p1, W, d₁, w1, w2, w3, w4⟩ := h1 p hpS
+  letI := DataKeys.part a p
   refine IsCoherentAt.congr w1 w2 v3 (v2 hpS.1) (fun X hX ⟨Φ⟩ => ?_) w3
   have h2 : ∀ᶠ z in 𝓝 (orb R (X.glued X.center X.center_mem)), z ∈ O ∩ V := by
     rw [← orb_eq_iff.2 ⟨Φ⟩]; exact (o1.inter v1).mem_nhds ⟨o2 hpS, v2 hpS.1⟩

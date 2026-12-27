@@ -138,7 +138,7 @@ end Change
 
 /-- **A multisection with (EB) has the same values at buildings with the same domain which agree to a large depth.** Let `X` be a full chart whose centre represents a point of `U`. There is a depth `ℓ` such that for all `z`, `z'` near the centre with the same domain, which agree to the depth `ℓ` in the discs of `X` at the free punctures: the forms `e` over `Ψ(z)` with `Λ(e) > 0` vanish at depth `> ℓ` in these discs
 and have a partner over `Ψ(z')`, and `Λ(e) = Λ(e')` for forms `e`, `e'` which agree along `[y] ↦ [y]`. -/
-theorem EndBlind.exists_sameValues {R : CRRep δ} {D : ClassData δ} {a : BClass H} (h : EndBlind R D a) {X : ChartData δ} (hX : X.IsFull) (hp : buildingClass δ (X.glued X.center X.center_mem) ∈ D.U) :
+theorem EndBlind.exists_sameValues {R : CRRep δ} {D : ClassData δ} {K : Type} [DataKeys δ K] {a : K} (h : EndBlind R D a) {X : ChartData δ} (hX : X.IsFull) (hp : buildingClass δ (X.glued X.center X.center_mem) ∈ D.U) :
     ∃ ℓ : ℝ, ∃ N ∈ 𝓝 X.center, ∀ z z' : X.O, z.1 ∈ N → z'.1 ∈ N → AgreesToDepth X.𝓕.𝔅.chart ℓ z z' → SameValues X D.Λ (discPart X.𝓕.𝔅.chart X.freePts ℓ) z z' := by
   obtain ⟨m, C, -, hC⟩ := h
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hC hp)

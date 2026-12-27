@@ -193,15 +193,16 @@ theorem collar_unique_of_uniqueNearId (hU : UniqueNearId p db) {V : p.floorPiece
   have c3 := (D'.existsUnique_collarValue Λb _).unique c1 c2
   rwa [formClass_iso, formClass_iso, formClass_iso] at c3
 
-/-- **`CollarUnique` follows from the uniqueness of the decompositions near the identity.** The fields `d_b` of the classes of the pieces of a product of solutions are fields of discs near the pieces, by the induction hypothesis. -/
-theorem collarUnique_of_uniqueNearId {R : CRRep δ} (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ), UniqueNearId p db) : CollarUnique R := by
+/-- **`CollarUnique` follows from the uniqueness of the decompositions near the identity.** The fields `d_b` of the keys of the parts of a product of solutions are fields of discs near the pieces, by the induction hypothesis. -/
+theorem collarUnique_of_uniqueNearId {K : Type} [DataKeys δ K] {R : CRRep δ} (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ), UniqueNearId p db) : CollarUnique K R := by
   intro hc 𝒟 a h𝒟 p t hp Λ Λ' h h'
+  letI := DataKeys.part a p
   obtain ⟨h1, h2, -, h3⟩ := mem_prodSols.1 hp
-  have h4 : ∀ b, (p.piece b).cls ∉ emptyClasses δ := fun b hb => by
+  have h4 : ∀ b, ¬ DataKeys.IsEmpty (δ := δ) (DataKeys.key a p b) := fun b hb => by
     have h5 := h3 b
     rw [h𝒟.1 _ hb, ClassData.sols_empty] at h5; exact h5
-  have h5 : ∀ b, ∃ V, IsDiscField V (𝒟 (p.piece b).cls).d ∧ p.piece b ∈ V := fun b => by
-    obtain ⟨V, v1, v2⟩ := (h𝒟.2 _ (h4 b) (piece_lt hc h1 h2 h4 b)).disc (Building.cls_pieceBuilding_isConn b)
+  have h5 : ∀ b, ∃ V, IsDiscField V (𝒟 (DataKeys.key a p b)).d ∧ p.piece b ∈ V := fun b => by
+    obtain ⟨V, v1, v2⟩ := (h𝒟.2 _ (h4 b) (DataKeys.key_lt' hc h1 h2 h4 b)).disc (DataKeys.free_key a p h1 b)
     exact ⟨V, v1, v2 _ ⟨_, h3 b, rfl⟩⟩
   choose V v1 v2 using h5
   exact collar_unique_of_uniqueNearId (hU p _) v1 v2 h h'

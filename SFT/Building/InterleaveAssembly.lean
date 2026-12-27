@@ -59,6 +59,6 @@ theorem piecesInterleave (δ : WeightSequence J) : PiecesInterleave δ := (piece
 theorem moduliCompact_of_sftCompactness {δ : WeightSequence J} (hn : 2 ≤ n) (h : SFTCompactness δ) : ModuliCompact δ := h.moduliCompact hn (piecesInterleave δ)
 
 /-- **Compactness of the products**: if the spaces of holomorphic buildings are compact, then for data of the earlier classes with the properties of the induction the set of the products of solutions is compact. -/
-theorem productsCompact {δ : WeightSequence J} (R : CRRep δ) : ProductsCompact R := productsCompact_of_interleave R (piecesInterleave δ)
+theorem productsCompact {δ : WeightSequence J} (R : CRRep δ) : ProductsCompact (BClass H) R := productsCompact_of_interleave R (piecesInterleave δ).keys
 
 end SFT

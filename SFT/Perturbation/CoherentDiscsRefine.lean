@@ -29,26 +29,31 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [HasProperEmbedding E Q] [CompactSpace Q]
 
-/-- **Good decompositions near a piece**, which is a connected building with one floor. -/
-theorem nearGood_piece {R : CRRep δ} {𝒟 : BClass H → ClassData δ} {p : Building H 3 (δ.δ 0).δ} (b : p.floorPieces) {t : ℝ} (hs : (buildingClass δ (p.piece b), t) ∈ (𝒟 (p.piece b).cls).sols) (hg : IsGood R stdRho 𝒟 (p.piece b).cls)
-    (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
-    (hC : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → NearDecompositionCont stdRho p db)
+/-- **Good decompositions near a part**, which is a building with one floor and one part. -/
+theorem nearGood_piece {R : CRRep δ} {K : Type} [DataKeys δ K] {𝒟 : K → ClassData δ} {a : K} {p : Building H 3 (δ.δ 0).δ} (hpa : DataKeys.Mem a p) (b : (DataKeys.part a p).idx) {t : ℝ} (hs : letI := DataKeys.part a p; (buildingClass δ (p.piece b), t) ∈ (𝒟 (DataKeys.key a p b)).sols) (hg : IsGood R stdRho 𝒟 (DataKeys.key a p b))
+    (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db)
+    (hC : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → NearDecompositionCont stdRho p db)
     (hM : ∀ X : ChartData δ, X.IsFull → ∀ d : DiscFam δ, HasStraightMembers X d) :
-    NearGood (p.piece b) (fun _ => (𝒟 (p.piece b).cls).d) (fun _ => (𝒟 (p.piece b).cls).Λ) (𝒟 (p.piece b).cls).Λ (𝒟 (p.piece b).cls).d := by
-  have hc : (p.piece b).cls.IsConn := Building.cls_pieceBuilding_isConn b
+    letI := DataKeys.part a p; letI := DataKeys.part (DataKeys.key a p b) (p.piece b)
+    (p.piece b).IsWhole ∧ NearGood (p.piece b) (fun _ => (𝒟 (DataKeys.key a p b)).d) (fun _ => (𝒟 (DataKeys.key a p b)).Λ) (𝒟 (DataKeys.key a p b)).Λ (𝒟 (DataKeys.key a p b)).d := by
+  letI := DataKeys.part a p
+  letI := DataKeys.part (DataKeys.key a p b) (p.piece b)
+  have hc : DataKeys.free (δ := δ) (DataKeys.key a p b) := DataKeys.free_key a p hpa b
   have ht : (p.piece b).data.top = 0 := Building.top_pieceBuilding _ _ b
+  have hw : (p.piece b).IsWhole := fun b' => (DataKeys.piece_iso _ (p.piece b) (DataKeys.mem_key a p hpa b) hc ht b').2
+  have hpl : (p.piece b).IsPlain := Building.isPlain_piece b
   obtain ⟨W, hW, hW'⟩ := hg.disc hc
   have h2 : p.piece b ∈ W := hW' _ ⟨_, hs, rfl⟩
   have h3 : ∀ b', (p.piece b).piece b' ∈ W := fun b' => by
-    obtain ⟨f, -⟩ := Building.exists_pieceIso hc ht b'
+    obtain ⟨f, -⟩ := hw b'
     exact hW.invariant _ _ ⟨f.symm⟩ h2
-  exact nearGood_of (fun _ => hW) h3 hW h2 (hU _ _ _ (fun _ => hW) h3) (hC _ _ _ (fun _ => hW) h3) (isCollarAt_oneFloor (hg.blind hc) hc ht hs.1 hW h2 fun X hX => hM X hX _) (isCoherentAt_oneFloor (hg.blind hc) hc ht hs.1 hW h2 fun X hX => hM X hX _)
+  exact ⟨hw, nearGood_of (fun _ => hW) h3 hW h2 (hU _ _ _ (fun _ => hW) h3) (hC _ _ _ (fun _ => hW) h3) (isCollarAt_oneFloor (hg.blind hc) hpl hw hs.1 hW h2 fun X hX => hM X hX _) (isCoherentAt_oneFloor (hg.blind hc) hpl hw hs.1 hW h2 fun X hX => hM X hX _)⟩
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
   {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)}
 
-/-- **Other charts at the pieces, another scale and another depth**, for the fields of discs. The hypothesis is that the pieces have good decompositions into themselves (`nearGood_piece`). -/
-theorem exists_refined_discs (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) (hXb : ∀ b, (Xb b).IsFull) {Λb : p.floorPieces → FormSpace δ → ℚ≥0} (hN : ∀ c, NearGood (p.piece c) (fun _ => db c) (fun _ => Λb c) (Λb c) (db c)) :
+/-- **Other charts at the pieces, another scale and another depth**, for the fields of discs. The hypotheses are that each part, as a building, is its only part, and that it has good decompositions into itself (`nearGood_piece`). -/
+theorem exists_refined_discs [∀ c, (p.piece c).Partition] (hw : ∀ c, (p.piece c).IsWhole) (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) (hXb : ∀ b, (Xb b).IsFull) {Λb : p.floorPieces → FormSpace δ → ℚ≥0} (hN : ∀ c, NearGood (p.piece c) (fun _ => db c) (fun _ => Λb c) (Λb c) (db c)) :
     ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop,
       ∀ (Xb' : p.floorPieces → ChartData δ) (Φb' : ∀ b, Building.Iso (p.piece b) ((Xb' b).glued (Xb' b).center (Xb' b).center_mem)), ∀ᶠ σ' in atTop,
         ∃ U' : ∀ b, Set ((Xb' b).Sp 0), (∀ b, U' b ∈ 𝓝 (Xb' b).center) ∧ ∃ 𝒩' : PieceTest Φ Φb', ∀ᶠ L' in atTop,
@@ -57,10 +62,9 @@ theorem exists_refined_discs (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ 
               ∃ (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) (D : Decomposition stdRho L db β α), (∀ b, q b ∈ U b) ∧
                 D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) ∧ D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ ∧ ∀ d₀ : DiscFam δ, D.CarriesDiscs d₀ ↔ D'.CarriesDiscs d₀ := by
   classical
-  have hc : ∀ c, (p.piece c).cls.IsConn := fun c => Building.cls_pieceBuilding_isConn c
   have ht : ∀ c, (p.piece c).data.top = 0 := fun c => Building.top_pieceBuilding _ _ c
-  have hsub : ∀ c (b' b'' : (p.piece c).floorPieces), b' = b'' := fun c => Building.subsingleton_floorPieces (hc c) (ht c)
-  choose f hf using fun c b' => Building.exists_pieceIso (hc c) (ht c) b'
+  have hsub : ∀ c (b' b'' : (p.piece c).floorPieces), b' = b'' := fun c => (hw c).subsingleton
+  choose f hf using fun c b' => hw c b'
   let κ : (Σ c, (p.piece c).floorPieces) ≃ p.floorPieces := ⟨fun x => x.1, fun c => ⟨c, Classical.arbitrary _⟩, fun x => Sigma.ext rfl (heq_of_eq (hsub _ _ _)), fun _ => rfl⟩
   let Ψp : ∀ c b', Building.Iso ((p.piece c).piece b') ((Xb c).glued (Xb c).center (Xb c).center_mem) := fun c b' => (f c b').trans (Φb c)
   have hVp : ∀ c b', (p.piece c).piece b' ∈ V c := fun c b' => (hdb c).invariant _ _ ⟨(f c b').symm⟩ (hVb c)
@@ -84,7 +88,7 @@ theorem exists_refined_discs (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ 
   let Φ₀ : ∀ b, Building.Iso ((Xb' b).toFam.glued (Xb' b).toFam.center (Xb' b).toFam.center_mem) ((Xb b).glued (Xb b).center (Xb b).center_mem) := fun b => (Φb' b).symm.trans (Φb b)
   let Cc : ∀ b, FamChange (Xb' b).toFam (Xb b) (Xb b).center_mem (Φ₀ b) := fun b => (FamChange.nonempty _ (Φ₀ b)).some
   have hVX : ∀ c, (Xb' c).glued (Xb' c).center (Xb' c).center_mem ∈ V c := fun c => (hdb c).invariant _ _ ⟨Φb' c⟩ (hVb c)
-  choose a m ha hP using fun c => exists_pieceGood (Cc c) (hdb c) (hVX c) (fun r hr => (ChartData.isPlain_of_iso (by rw [cls_eq_of_iso (Φb' c)]; exact hc c) ((Φb' c).top.trans (ht c)) hr (Building.Iso.refl _)).1) (h3 c).1 ((h3 c).2 (Xb c).center_mem)
+  choose a m ha hP using fun c => exists_pieceGood (Cc c) (hdb c) (hVX c) ((Building.isPlain_piece c).iso (Φb' c)) (h3 c).1 ((h3 c).2 (Xb c).center_mem)
   have hσ : ∀ᶠ σ' : ℝ in atTop, ∀ c e, 1 ≤ a c e * Real.exp (σ' - σ) := eventually_all.2 fun c => eventually_all.2 fun e =>
     ((Real.tendsto_exp_atTop.comp (tendsto_atTop_add_const_right _ (-σ) tendsto_id)).const_mul_atTop (ha c e)).eventually_ge_atTop 1
   filter_upwards [hσ] with σ' hσ

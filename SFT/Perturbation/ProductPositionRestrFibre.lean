@@ -75,15 +75,16 @@ theorem closed_of_ne {x : (GSp δ hB N) 0} (hx : x ∈ glueDom hB) (hr : ∀ m, 
 
 variable {S S'}
 
-/-- **The restriction of the forms to a piece, in the charts.** -/
+set_option maxHeartbeats 800000 in
+/-- **The restriction of the forms to a part, in the charts.** The part need not be connected. -/
 theorem exists_restr_fibre (K : (D.chart S).FormData) (K' : (𝔮.D'.chart S').FormData) {p : (D.chart S).Sp 0} {q : (𝔮.D'.chart S').Sp 0} (hr : ∀ m, p.1.1 m = 0) (hg : 𝔮.Good S p)
     (hqe : q = (𝔮.D'.chart S').retr (𝔮.res p)) (h : 𝔮.IsPieceAt S S' p q) :
-    ∃ (hp : p ∈ (D.chart S).O) (hq : q ∈ (𝔮.D'.chart S').O) (c : (ChartData.glued p hp).floorPieces), pieceSet c = ChartData.pr (X := D.chart S) p '' (range e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) ∧
-      ∃ Φ : (pieceBuilding le_rfl (δ.δ 0).pos c).Iso (ChartData.glued q hq), ∀ (ξ : (D.chart S).Fm 0) (hξ : ξ ∈ (D.chart S).Fm.levelSub (K.model.fib ⟨p, hp⟩) 0),
+    ∃ (hp : p ∈ (D.chart S).O) (hq : q ∈ (𝔮.D'.chart S').O) (l : ℕ) (hW : (ChartData.glued p hp).data.IsPart (ChartData.pr (X := D.chart S) p '' (range e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1))) l l),
+      ∃ Φ : ((ChartData.glued p hp).restrict le_rfl (δ.δ 0).pos hW).Iso (ChartData.glued q hq), ∀ (ξ : (D.chart S).Fm 0) (hξ : ξ ∈ (D.chart S).Fm.levelSub (K.model.fib ⟨p, hp⟩) 0),
         ∃ hξ' : (𝔮.hR.resF hC hB N 0 ξ : (𝔮.D'.chart S').Fm 0) ∈ (𝔮.D'.chart S').Fm.levelSub (K'.model.fib ⟨q, hq⟩) 0,
-          K'.fibreEquiv₀ ⟨q, hq⟩ (Nat.zero_le 1) ⟨_, hξ'⟩ = Φ.act 0 (pieceForm c (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩)) := by
-  obtain ⟨hp, hq, c, hc, Φ, hΦ⟩ := h
-  refine ⟨hp, hq, c, hc, Φ, fun ξ hξ => ?_⟩
+          K'.fibreEquiv₀ ⟨q, hq⟩ (Nat.zero_le 1) ⟨_, hξ'⟩ = Φ.act 0 (partForm hW (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩)) := by
+  obtain ⟨hp, hq, l, hW, Φ, hΦ⟩ := h
+  refine ⟨hp, hq, l, hW, Φ, fun ξ hξ => ?_⟩
   have hx : p.1 ∈ glueDom hB := ChartData.mem_glueDom hp
   have hq1 : q.1.2.1 = (𝔮.res p).1.2.1 := by rw [hqe]; rfl
   have hpar : 𝔮.D'.𝓕.parO (𝔮.res p) = 𝔮.D'.𝓕.parO q := by
@@ -118,7 +119,7 @@ theorem exists_restr_fibre (K : (D.chart S).FormData) (K' : (𝔮.D'.chart S').F
   have hfix' : hatRho 𝔮.D'.𝓕.𝔅 hC hβ (hatPar q.1) 0 (𝔮.hR.resF hC hB N 0 ξ) = 𝔮.hR.resF hC hB N 0 ξ :=
     (𝔮.hR.hatRho_resF 𝔮.restr.disc 𝔮.agree.nodes ha ha' haa hcl hβ ξ).trans (congrArg _ hfix)
   -- the form over `q` with the restricted form
-  obtain ⟨η, hη⟩ := (K'.fibreEquiv₀ ⟨q, hq⟩ (Nat.zero_le 1)).surjective (Φ.act 0 (pieceForm c (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩)))
+  obtain ⟨η, hη⟩ := (K'.fibreEquiv₀ ⟨q, hq⟩ (Nat.zero_le 1)).surjective (Φ.act 0 (partForm hW (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩)))
   have hηfix : hatRho 𝔮.D'.𝓕.𝔅 hC hβ (hatPar q.1) 0 η.1 = η.1 := by
     exact ((K'.mem_fib_iff ⟨q, hq⟩ η.1).1 (le_of_eq (ScBanach.levelSub_zero _ _) η.2)).1
   have hval : ∀ y ∉ (endSystem δ hC).pts, y ∈ (𝔮.D'.𝓕.𝔅.necks hC).mid (hatPar q.1) → evF 0 y η.1 = evF 0 y (𝔮.hR.resF hC hB N 0 ξ) := fun y hy hm => by
@@ -126,16 +127,16 @@ theorem exists_restr_fibre (K : (D.chart S).FormData) (K' : (𝔮.D'.chart S').F
     have hyd : y ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar q.1) := ChartData.mid_subset_dom (X := 𝔮.D'.chart S') hq hm
     have hyd' : e y ∈ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1) := ChartData.mid_subset_dom (X := D.chart S) hp hym
     -- `[y] ↦ [e y]`
-    have hloc : ∀ z ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar q.1), pval (isPart_pieceSet c).clopen.1 (Φ.φ.symm.φ (ChartData.pr (X := 𝔮.D'.chart S') q z)) = ChartData.pr (X := D.chart S) p (e z) := fun z hz => by
+    have hloc : ∀ z ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar q.1), pval hW.clopen.1 (Φ.φ.symm.φ (ChartData.pr (X := 𝔮.D'.chart S') q z)) = ChartData.pr (X := D.chart S) p (e z) := fun z hz => by
       have hz' : z ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar (𝔮.res p).1) := hqg ▸ hz
       have h1 : e z ∈ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1) := ((𝔮.glueEmb hx hr).mem_dom_iff z).2 hz'
-      have h2 : ChartData.pr (X := D.chart S) p (e z) ∈ pieceSet c := hc.symm.subset ⟨e z, ⟨⟨z, rfl⟩, h1⟩, rfl⟩
+      have h2 : ChartData.pr (X := D.chart S) p (e z) ∈ ChartData.pr (X := D.chart S) p '' (range e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) := ⟨e z, ⟨⟨z, rfl⟩, h1⟩, rfl⟩
       have h3 := hΦ ⟨_, h2⟩ z hz' rfl
-      exact congrArg (pval (isPart_pieceSet c).clopen.1) ((congrArg Φ.φ.symm.φ h3.symm).trans (Φ.φ.symm_φ_apply _))
+      exact congrArg (pval hW.clopen.1) ((congrArg Φ.φ.symm.φ h3.symm).trans (Φ.φ.symm_φ_apply _))
     have hder : ∀ v, Φ.φ.symm.D (ChartData.pr (X := 𝔮.D'.chart S') q y) (MultiDisks.D 𝔮.D'.𝓕.𝔅.𝒟 (gluePar q.1) (𝔮.D'.𝓕.agrees_parO q) y v) =
         MultiDisks.D D.𝓕.𝔅.𝒟 (gluePar p.1) (D.𝓕.agrees_parO p) (e y) (tm (NodedSurface.sigma Y') (NodedSurface.sigma Y) e y v) := fun v => by
       exact tm_square (A := NodedSurface.sigma Y') (A' := (ChartData.glued q hq).dom) (Z := NodedSurface.sigma Y) (Z' := (ChartData.glued p hp).dom) (MultiDisks.mdifferentiableAt_proj _ hyd) (Φ.φ.symm.mdiff _)
-        (hasMFDerivAt_pval (hU := (isPart_pieceSet c).clopen.1) _) (𝔮.hR.emb.mdiff y) (MultiDisks.mdifferentiableAt_proj _ hyd') (Filter.eventually_of_mem (MultiDisks.isOpen_dom.mem_nhds hyd) hloc) v
+        (hasMFDerivAt_pval (hU := hW.clopen.1) _) (𝔮.hR.emb.mdiff y) (MultiDisks.mdifferentiableAt_proj _ hyd') (Filter.eventually_of_mem (MultiDisks.isOpen_dom.mem_nhds hyd) hloc) v
     have hnp : ChartData.pr (X := 𝔮.D'.chart S') q y ∉ ((ChartData.glued q hq).ends δ).pts := fun h1 => hy
       (((neckGluing_building 𝔮.D'.𝓕.𝔅 (L.restr D.hL 𝔮.hR hC) hC (𝔮.D'.𝓕.agrees_parO q) (ChartData.mem_hatDom hq) (K'.good q hq).free (ChartData.isBuilding hq)).pts y ((below_eq_dom 𝔮.D'.𝓕.𝔅 hC (ChartData.mem_hatDom hq)).symm.subset hyd)).1 h1)
     have hu : (ChartData.glued q hq).data.u (ChartData.pr (X := 𝔮.D'.chart S') q y) = (ChartData.glued p hp).data.u (ChartData.pr (X := D.chart S) p (e y)) := by
@@ -151,7 +152,7 @@ theorem exists_restr_fibre (K : (D.chart S).FormData) (K' : (𝔮.D'.chart S').F
     refine (congrArg (fun q' => embC L.emb J.Jtilde q' _) hu).trans (congrArg (embC L.emb J.Jtilde _) ?_)
     have h7 := congrArg (fun E : (ChartData.glued q hq).mu δ 0 => E.1 (ChartData.pr (X := 𝔮.D'.chart S') q y) (MultiDisks.D 𝔮.D'.𝓕.𝔅.𝒟 (gluePar q.1) (𝔮.D'.𝓕.agrees_parO q) y v)) hη
     refine h7.trans ?_
-    change (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩).1 (pval (isPart_pieceSet c).clopen.1 (Φ.φ.symm.φ (ChartData.pr (X := 𝔮.D'.chart S') q y))) (Φ.φ.symm.D _ _) = _
+    change (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩).1 (pval hW.clopen.1 (Φ.φ.symm.φ (ChartData.pr (X := 𝔮.D'.chart S') q y))) (Φ.φ.symm.D _ _) = _
     exact (congrArg (fun z => (K.fibreEquiv₀ ⟨p, hp⟩ (Nat.zero_le 1) ⟨ξ, hξ⟩).1 z _) (hloc y hyd)).trans (congrArg _ (hder v))
   have h9 : η.1 = 𝔮.hR.resF hC hB N 0 ξ := by
     rw [← hηfix, ← hfix']

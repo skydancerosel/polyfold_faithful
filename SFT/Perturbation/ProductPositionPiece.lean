@@ -10,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `BuildingData.exists_glueIso_shift`: two glued data with one floor and the same parameters are isomorphic over `[y] ↦ [y]`, if the maps are equal up to a shift in `ℝ`.
 * `BuildingData.Agree.exists_glued_part_proj`: the part of a glued building which comes from a part `C` is isomorphic to the glued building of `C`, over `[e(y)] ↦ [y]`.
 * `Building.exists_floorPiece`: a connected part with one floor is a piece.
-* **`PreChart.Part.isPieceAt_retr`**: for a point `p` of the chart at a building with `r = 0`, the point `X'.retr (res p)` of the chart at the piece belongs to the corresponding piece of `Ψ(p)`.
+* **`PreChart.Part.isPieceAt_retr`**: for a point `p` of the chart at a building with `r = 0`, the point `X'.retr (res p)` of the chart at the part belongs to the corresponding part of `Ψ(p)`. The part need not be connected; if it is, then the corresponding part is a connected piece (`IsPieceAt.exists_connPiece`).
 * **`PieceSystem.exists_germ`**, `PieceSystem.exists_eq_piece`: this holds for the variations `var u`, `varb_b u` near `0`, and for `u = 0` all pieces occur.
 -/
 
@@ -395,22 +395,26 @@ theorem exists_part_iso {p : (D.chart S).Sp 0} (hp : p ∈ (D.chart S).O) (hr : 
   obtain ⟨hW, Φ, hΦ⟩ := h6
   exact ⟨_, hW, Φ.trans Θ, fun y hy ζ hζ => (congrArg Θ.φ.φ (hΦ y hy ζ hζ)).trans (hΘ y)⟩
 
-/-- **`q` is a piece of `p`**: `[e(y)] ↦ [y]` is an isomorphism of a piece `c` of the building `Ψ(p)`, the one over the part, with the building `Ψ'(q)`. -/
+/-- **`q` is a part of `p`**: the points `[e(y)]` are a part of the building `Ψ(p)` with one floor, and `[e(y)] ↦ [y]` is an isomorphism of this part with the building `Ψ'(q)`. -/
 def IsPieceAt (p : (D.chart S).Sp 0) (q : (𝔮.D'.chart S').Sp 0) : Prop :=
-  ∃ (hp : p ∈ (D.chart S).O) (hq : q ∈ (𝔮.D'.chart S').O) (c : (ChartData.glued p hp).floorPieces), Building.pieceSet c = ChartData.pr (X := D.chart S) p '' (range e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) ∧
-    ∃ Φ : (Building.pieceBuilding le_rfl (δ.δ 0).pos c).Iso (ChartData.glued q hq), ∀ ζ, ∀ y ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar (𝔮.res p).1),
-      (ChartData.glued p hp).dom.incl (Building.isPart_pieceSet c).clopen ζ = ChartData.pr (X := D.chart S) p (e y) → Φ.φ.φ ζ = ChartData.pr (X := 𝔮.D'.chart S') q y
+  ∃ (hp : p ∈ (D.chart S).O) (hq : q ∈ (𝔮.D'.chart S').O) (l : ℕ) (hW : (ChartData.glued p hp).data.IsPart (ChartData.pr (X := D.chart S) p '' (range e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1))) l l),
+    ∃ Φ : ((ChartData.glued p hp).restrict le_rfl (δ.δ 0).pos hW).Iso (ChartData.glued q hq), ∀ ζ, ∀ y ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar (𝔮.res p).1),
+      (ChartData.glued p hp).dom.incl hW.clopen ζ = ChartData.pr (X := D.chart S) p (e y) → Φ.φ.φ ζ = ChartData.pr (X := 𝔮.D'.chart S') q y
 
-/-- **The piece of a building near the centre**, if the part is connected: `[e(y)] ↦ [y]` is an isomorphism of a piece `c` of the building `Ψ(p)` with the building `Ψ'(q)`. -/
-theorem isPieceAt_retr (hconn : (bld hC).cls.IsConn) {p : (D.chart S).Sp 0} (hp : p ∈ (D.chart S).O) (hr : ∀ m, p.1.1 m = 0) (hg : 𝔮.Good S p) (hU : 𝔮.res p ∈ (𝔮.D'.chart S').retr.U) : 𝔮.IsPieceAt S S' p ((𝔮.D'.chart S').retr (𝔮.res p)) := by
+/-- **The part of a building near the centre**: `[e(y)] ↦ [y]` is an isomorphism of a part of the building `Ψ(p)` with the building `Ψ'(q)`. The part need not be connected. -/
+theorem isPieceAt_retr {p : (D.chart S).Sp 0} (hp : p ∈ (D.chart S).O) (hr : ∀ m, p.1.1 m = 0) (hg : 𝔮.Good S p) (hU : 𝔮.res p ∈ (𝔮.D'.chart S').retr.U) : 𝔮.IsPieceAt S S' p ((𝔮.D'.chart S').retr (𝔮.res p)) := by
   have hq := (𝔮.D'.chart S').retr.apply_mem_retract hU
-  generalize hqe : (𝔮.D'.chart S').retr (𝔮.res p) = q at hq
-  replace hqe := hqe.symm
-  obtain ⟨l, hW, Φ, hΦ⟩ := 𝔮.exists_part_iso S S' hp hr hg hU hq hqe
+  obtain ⟨l, hW, Φ, hΦ⟩ := 𝔮.exists_part_iso S S' hp hr hg hU hq rfl
+  exact ⟨hp, hq, l, hW, Φ, fun ζ y hy h => hΦ y hy ζ h⟩
+
+/-- **If the building at the centre of the part is connected, then the part is a connected piece** of the building `Ψ(p)`. -/
+theorem IsPieceAt.exists_connPiece {p : (D.chart S).Sp 0} {q : (𝔮.D'.chart S').Sp 0} (h : 𝔮.IsPieceAt S S' p q) (hconn : (bld hC).cls.IsConn) (hp : p ∈ (D.chart S).O) :
+    ∃ c : (ChartData.glued p hp).floorPieces, Building.pieceSet c = ChartData.pr (X := D.chart S) p '' (range e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) := by
+  obtain ⟨_, hq, l, hW, Φ, -⟩ := h
   have h1 : (ChartData.glued q hq).cls.IsConn := ChartData.isConn_glued hconn hq
   rw [Building.cls_iso Φ le_rfl (δ.δ 0).pos (δ.δ 0).lt] at h1
-  obtain ⟨c, h2, h3⟩ := Building.exists_floorPiece hW h1
-  exact ⟨hp, hq, c, h2, Building.exists_iso_floorPiece hW h2 h3 Φ (P := fun a b => ∀ y ∈ MultiDisks.dom 𝔮.D'.𝓕.𝔅.𝒟 (gluePar (𝔮.res p).1), a = ChartData.pr (X := D.chart S) p (e y) → b = ChartData.pr (X := 𝔮.D'.chart S') q y) fun ζ y hy h => hΦ y hy ζ h⟩
+  obtain ⟨c, h2, -⟩ := Building.exists_floorPiece hW h1
+  exact ⟨c, h2⟩
 
 end PreChart.Part
 
@@ -423,7 +427,7 @@ variable [T2Space Q] {δ : WeightSequence J} {I : Type} [Fintype I] {Y : I → N
 
 /-- **The variations of a building and of its pieces.** For `u` in a neighbourhood `U` of `0`, `var u` is a point of the chart at the building with `r = 0`, and `varb_b u` the point of the chart at the piece `b` over the corresponding piece of the building `Ψ(var u)`. For `u = 0` all pieces of the
 building occur. -/
-theorem exists_germ (h : D.v₀ ∈ (ZSp δ hB N).smooth) (hconn : ∀ b, (bld (𝔓.hC b)).cls.IsConn) {W : Set ((D.chart S).Var 0)} (hW : W ∈ 𝓝 0) : ∃ U : Set ((D.chart S).Var 0), IsOpen U ∧ 0 ∈ U ∧ U ⊆ W ∧ U ⊆ (D.chart S).varDom ∧ (∀ b, U ⊆ (𝔮 b).varbDom S (S' b)) ∧
+theorem exists_germ (h : D.v₀ ∈ (ZSp δ hB N).smooth) {W : Set ((D.chart S).Var 0)} (hW : W ∈ 𝓝 0) : ∃ U : Set ((D.chart S).Var 0), IsOpen U ∧ 0 ∈ U ∧ U ⊆ W ∧ U ⊆ (D.chart S).varDom ∧ (∀ b, U ⊆ (𝔮 b).varbDom S (S' b)) ∧
     ∀ u ∈ U, ∀ b, (𝔮 b).IsPieceAt S (S' b) ((D.chart S).var u) ((𝔮 b).varb S (S' b) u) := by
   have h0 := (D.chart S).isOpen_varDom.mem_nhds (D.chart S).zero_mem_varDom
   have h1 : ContinuousAt (D.chart S).var 0 := ((D.chart S).isScSmooth_var h).isSc1.isSc0.continuousOn_base.continuousAt h0
@@ -435,7 +439,7 @@ theorem exists_germ (h : D.v₀ ∈ (ZSp δ hB N).smooth) (hconn : ∀ b, (bld (
     exact h3.eventually ((𝔮 b).eventually_good S)
   obtain ⟨U, a1, a2, a3⟩ := _root_.eventually_nhds_iff.1 (h2.and (Filter.Eventually.and hW h0))
   exact ⟨U, a2, a3, fun u hu => (a1 u hu).2.1, fun u hu => (a1 u hu).2.2, fun b u hu => ((a1 u hu).1 b).1, fun u hu b =>
-    (𝔮 b).isPieceAt_retr S (S' b) (hconn b) ((D.chart S).var_mem (a1 u hu).2.2) ((D.chart S).var_r u) ((a1 u hu).1 b).2 ((a1 u hu).1 b).1.2⟩
+    (𝔮 b).isPieceAt_retr S (S' b) ((D.chart S).var_mem (a1 u hu).2.2) ((D.chart S).var_r u) ((a1 u hu).1 b).2 ((a1 u hu).1 b).1.2⟩
 
 /-- At the centre every piece of the building is one of the pieces `b`. -/
 theorem exists_eq_piece (c : (ChartData.glued (D.chart S).center (D.chart S).center_mem).floorPieces) :

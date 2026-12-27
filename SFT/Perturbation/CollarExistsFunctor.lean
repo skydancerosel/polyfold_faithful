@@ -97,8 +97,9 @@ theorem exists_autTest (g : X.Aut) {F₀ : Building.Iso (X.glued X.center X.cent
   obtain ⟨s, s1, s2⟩ := hD b i y hy
   exact ⟨g.φ.φ s, (t3 b i (interior_subset s1)).2, (congrArg F.φ.φ s2).trans (hF s (h2 b i s (interior_subset s1)))⟩
 
-/-- **Isomorphic pieces have the same data.** -/
-def SameData (db : p.floorPieces → DiscFam δ) (Λb : p.floorPieces → FormSpace δ → ℚ≥0) : Prop := ∀ b b', Nonempty (Building.Iso (p.piece b) (p.piece b')) → db b = db b' ∧ Λb b = Λb b'
+/-- **The automorphisms of `p` keep the data of the parts.** This holds if isomorphic parts have the same data; for the parts of a building with a marked sphere, isomorphic parts on different sides of the sphere may have different data. -/
+def SameData (db : p.floorPieces → DiscFam δ) (Λb : p.floorPieces → FormSpace δ → ℚ≥0) : Prop :=
+  ∀ (h : Building.Iso p p) (b b' : p.floorPieces) (g : Building.Iso (p.piece b) (p.piece b')), (∀ y, p.pieceIncl b' (g.φ.φ y) = h.φ.φ (p.pieceIncl b y)) → db b = db b' ∧ Λb b = Λb b'
 
 variable {Λb : p.floorPieces → FormSpace δ → ℚ≥0}
 
@@ -122,8 +123,8 @@ theorem exists_renamed [p.InvariantParts] (hs : SameData db Λb) (h : Building.I
     rw [hε b]
     exact fun f h1 => ⟨f, h1⟩
   choose f hf using hg'
-  have hd : (fun b => db (ε b)) = db := funext fun b => (hs _ _ ⟨f b⟩).1
-  have hΛ : (fun b => Λb (ε b)) = Λb := funext fun b => (hs _ _ ⟨f b⟩).2
+  have hd : (fun b => db (ε b)) = db := funext fun b => (hs h _ _ (f b) (hf b)).1
+  have hΛ : (fun b => Λb (ε b)) = Λb := funext fun b => (hs h _ _ (f b) (hf b)).2
   refine ⟨fun b => Xb (ε b), fun b => (f b).symm.trans (Φb (ε b)), fun σ U' hU' 𝒩' => ?_⟩
   -- the names
   have key : ∀ b y, h.φ.φ (ptAt Φb (ε b) y) = ptAt (Xb := fun b => Xb (ε b)) (fun b => (f b).symm.trans (Φb (ε b))) b y := fun b y => (hf b _).symm

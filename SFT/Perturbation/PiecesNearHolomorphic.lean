@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import SFT.Perturbation.PiecesNearHol
 import SFT.Perturbation.PiecesNearFamily
 import SFT.Perturbation.EndBlindSupport
-import SFT.Perturbation.PieceLimitsAssembly
+import SFT.Perturbation.PieceLimitsVisible
 
 /-!
 # The pieces of the buildings near `p` which are holomorphic at large depth
@@ -148,8 +148,8 @@ theorem gluedHolOff_of_vanishesOn [CompactSpace Q] [HasProperEmbedding E Q] {X :
 
 /-- **Convergence of the pieces with their inclusions, for buildings which are holomorphic at large depths.** Let `X` be a full chart at `p`. For every cover by parts with charts, neighbourhoods and tests, and every `ℓ₀`: if `x` is near the centre and `∂̄_J̃` vanishes on `Ψ(x)` at the depth `> ℓ₀` and at the points of the trivial
 cylinders of the centre, then every piece of `Ψ(x)` is isomorphic to a member of the chart at a part of `p` with parameter in the given neighbourhood, by an isomorphism which is compatible with the inclusions; and every piece of `p` belongs to the part of exactly one piece of `Ψ(x)`. -/
-theorem piecesNearOfHolomorphic [CompactSpace Q] [HasProperEmbedding E Q] (hn : 2 ≤ n) (p : Building H 3 (δ.δ 0).δ) : PiecesNearOfHolomorphic p := by
-  intro hp X Φ _ 𝒞 ℓ
+theorem piecesNearOfHolomorphic [CompactSpace Q] [HasProperEmbedding E Q] {K' : Type} [PartKeys δ K'] (hn : 2 ≤ n) (p : Building H 3 (δ.δ 0).δ) (a : K') : PiecesNearOfHolomorphic p a := by
+  intro hpa hp X Φ hX 𝒞 ℓ
   have := 𝒞.fin
   -- the sets for the tests, and the discs
   choose C' hC using fun i => exists_test_sets Φ (𝒞.P i) (𝒞.Φc i) (𝒞.𝒩 i)
@@ -177,12 +177,13 @@ theorem piecesNearOfHolomorphic [CompactSpace Q] [HasProperEmbedding E Q] (hn : 
     · rwa [show Θ.φ.φ y = y from hΘ y] at hy
   have hU := (area 𝓕 (fun z hz => (k6 z hz).trans inter_subset_left) L X.hβ hv).and (eventually_all.2 fun i => eventually_imp_distrib_left.2 fun hh : (𝒞.P i).h ≤ p.data.top =>
     key i hh 𝓕 k1 k2 k3 k4 k5 (fun z hz => (k6 z hz).trans (inter_subset_right.trans (iInter_subset _ i))) L hγ X.hβ hv ℓ₁ hℓ₁)
-  filter_upwards [tr hU hT] with x h hx van van'
+  filter_upwards [tr hU hT, hX.eventually_mem Φ hpa] with x h hxa hx van van'
   have hol := gluedHolOff_of_vanishesOn hx (le_max_right ℓ 0) (van.mono (union_subset_union_left _ (discPart_anti _ _ (le_max_left _ _)))) (van'.mono (discPart_anti _ _ (le_max_left _ _)))
   obtain ⟨p', ⟨u1, u2⟩, hp', e, t1, t2⟩ := h (ChartData.isMember hx)
-  obtain ⟨i, g1, g2⟩ := 𝒞.exists_pieceParts hp' (u1 hp') (α := X.glued x hx) e
+  obtain ⟨i, g1, g2⟩ := 𝒞.exists_pieceParts hpa hp' (u1 hp') (α := X.glued x hx) (hxa hx) e
   refine ⟨i, fun c => ?_, g2⟩
-  obtain ⟨hq, hh, hr, Ψ, hΨ⟩ := g1 c
+  obtain ⟨hs, hq, hh, hr, Ψ, hΨ⟩ := g1 c
+  refine ⟨?_, hs⟩
   obtain ⟨r, r1, r2, G, hG⟩ := u2 (i c) hh hp' hq hr ⟨_, t2 _ hol⟩
   refine ⟨r, r2, G.trans Ψ.symm, r1, fun j z hz => ?_⟩
   obtain ⟨y, hy, e1⟩ := hG j z hz

@@ -42,18 +42,18 @@ def IsPair (a : StrongPolyfoldBundle.SectionRep (crBundle 𝒬 h𝒞 H₃)) (w' 
   ∃ m, a.S.Γ (a.S.A.E.toEpGroupoid.π w') = (formsFunctor δ).groupoid.π (Building.pair β m e)
 
 /-- **`Λ` is near `x` a product over the pieces**, on the objects with the degeneracy index of `x`: a vector of positive weight has a form which vanishes on the trivial cylinders, and the restrictions of the form to the pieces have positive weight for `Θ`. -/
-def IsProductNear {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)) (Λ Θ : a.S.A.W → ℚ≥0) : Prop :=
+def IsProductNear [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)) (Λ Θ : a.S.A.W → ℚ≥0) : Prop :=
   ∀ᶠ y in 𝓝 (a.S.A.X.PObj.levelVal 1 x), a.S.A.X.PObj.degIndex y = a.S.A.X.PObj.degIndex (a.S.A.X.PObj.levelVal 1 x) → ∀ w : a.S.A.P ⁻¹' {y}, 0 < Λ w →
     VanishesOnCyl (Forms.up _ (T.form y w)) ∧ ∀ (c : (T.bld y).floorPieces) (w' : a.S.A.W), IsPair a w' (pieceBuilding le_rfl (δ.δ 0).pos c) (pieceForm c (T.form y w)) → 0 < Θ w'
 
-theorem IsProductNear.vanishes {x : a.S.A.X.PObj.Level 1} {T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)} {Λ Θ : a.S.A.W → ℚ≥0} (h : IsProductNear T Λ Θ) {w : a.S.A.W} (hw : w ∈ a.S.A.P ⁻¹' {a.S.A.X.PObj.levelVal 1 x}) (h0 : 0 < Λ w) :
+theorem IsProductNear.vanishes [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x : a.S.A.X.PObj.Level 1} {T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)} {Λ Θ : a.S.A.W → ℚ≥0} (h : IsProductNear T Λ Θ) {w : a.S.A.W} (hw : w ∈ a.S.A.P ⁻¹' {a.S.A.X.PObj.levelVal 1 x}) (h0 : 0 < Λ w) :
     VanishesOnCyl (Forms.up _ (T.form (a.S.A.X.PObj.levelVal 1 x) ⟨w, hw⟩)) := (mem_of_mem_nhds (show _ ∈ 𝓝 _ from h) rfl ⟨w, hw⟩ h0).1
 
 /-- The space of the values of a form at a point. -/
 abbrev valSp (ι : Type) [Fintype ι] : ScBanach := ScBanach.const (E2 →L[ℝ] ℝ × (ι → ℝ))
 
 /-- **The relation `R` is the restriction to the piece `c`**: up to an isomorphism `f` of the piece `c` of the building over `y` with the building over `y'`, every vector over `y` is related to a vector over `y'` whose form is the restriction to the piece. -/
-def RestrictsTo {x x' : a.S.A.Obj} (T : ChartTriv a x) (T' : ChartTriv a x') (y y' : a.S.A.Obj) (c : (T.bld y).floorPieces) (R : a.S.A.W → a.S.A.W → Prop) : Prop :=
+def RestrictsTo [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x x' : a.S.A.Obj} (T : ChartTriv a x) (T' : ChartTriv a x') (y y' : a.S.A.Obj) (c : (T.bld y).floorPieces) (R : a.S.A.W → a.S.A.W → Prop) : Prop :=
   ∃ f : (pieceBuilding le_rfl (δ.δ 0).pos c).Iso (T'.bld y'), ∀ w : a.S.A.P ⁻¹' {y}, ∃ w' : a.S.A.P ⁻¹' {y'}, R w w' ∧ T'.form y' w' = f.act 0 (pieceForm c (T.form y w))
 
 omit [HasProperEmbedding E Q] [CompactSpace Q] [DecidableEq ι] in
@@ -61,16 +61,25 @@ theorem eq_zero_of_hatV_comp (𝒜 : Ambient J Φ) {q : Q} {L : E2 →L[ℝ] ℝ
   ContinuousLinearMap.ext fun v => 𝒜.emb.hatV_injective q ((congrArg (fun L : E2 →L[ℝ] ℝ × (ι → ℝ) => L v) h).trans (map_zero _).symm)
 
 /-- A form which vanishes on the trivial cylinders and on all other pieces is `0`. -/
-theorem Building.eq_zero_of_pieces {α : Building H 3 (δ.δ 0).δ} {e : α.mu δ 0} (h : VanishesOnCyl (Forms.up _ e)) (h' : ∀ c : α.floorPieces, ∀ z ∈ pieceSet c, e.1 z = 0) : e = 0 := by
+theorem Building.eq_zero_of_pieces {α : Building H 3 (δ.δ 0).δ} [α.Partition] {e : α.mu δ 0} (h : VanishesOnCyl (Forms.up _ e)) (h' : ∀ c : α.floorPieces, ∀ z ∈ pieceSet c, e.1 z = 0) : e = 0 := by
   refine Subtype.ext (funext fun z => ?_)
   by_cases hz : α.data.IsTrivialCyl z
   · exact h z hz
   · obtain ⟨c, hc⟩ := exists_pieceSet hz
     exact h' c z hc
 
+/-- The restriction to a piece, from an isomorphism of a part with the points of the piece. -/
+theorem RestrictsTo.of_part [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x x' : a.S.A.Obj} {T : ChartTriv a x} {T' : ChartTriv a x'} {y y' : a.S.A.Obj} {c : (T.bld y).floorPieces} {R : a.S.A.W → a.S.A.W → Prop} {W : Set (T.bld y).dom.S} {l : ℕ}
+    (hW : (T.bld y).data.IsPart W l l) (h : pieceSet c = W) (f : ((T.bld y).restrict le_rfl (δ.δ 0).pos hW).Iso (T'.bld y')) (hf : ∀ w : a.S.A.P ⁻¹' {y}, ∃ w' : a.S.A.P ⁻¹' {y'}, R w w' ∧ T'.form y' w' = f.act 0 (partForm hW (T.form y w))) : RestrictsTo T T' y y' c R := by
+  have h' : pieceFloor c = l := by
+    obtain ⟨z, hz, hzl, -⟩ := hW.nontrivial l le_rfl le_rfl
+    exact (floor_of_mem_pieceSet (h.symm.subset hz)).symm.trans hzl
+  subst h h'
+  exact ⟨f, hf⟩
+
 namespace RestrictsTo
 
-variable {x x' : a.S.A.Obj} {T : ChartTriv a x} {T' : ChartTriv a x'} {y y' : a.S.A.Obj} {c : (T.bld y).floorPieces} {R : a.S.A.W → a.S.A.W → Prop}
+variable [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x x' : a.S.A.Obj} {T : ChartTriv a x} {T' : ChartTriv a x'} {y y' : a.S.A.Obj} {c : (T.bld y).floorPieces} {R : a.S.A.W → a.S.A.W → Prop}
 
 /-- The restriction to a piece carries `∂̄_J̃` to `∂̄_J̃`. -/
 theorem section_rel (h : RestrictsTo T T' y y' c R) (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (hF : IsSection a.S.A.P a.F) (hy : y ∈ T.V) (hy' : y' ∈ T'.V) : R (a.F y) (a.F y') := by
@@ -114,7 +123,7 @@ end RestrictsTo
 * `onto_pieces`: all tangent vectors at the `x_b` together are attained by a variation; its derivative on the trivial cylinders is the value of a form;
 * `onto_cyl`: for a trivial cylinder `U`, all asymptotic constants at its two ends and all sections of class `(3, δ₀)` over `U` are variations which do not change the pieces, and the derivative of the values of `∂̄_J̃` is given by the linearized operator over `U`, and is `0` on the
   other cylinders. -/
-structure PieceVariations {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)) {B : Type} (xb : B → a.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv a (a.S.A.X.PObj.levelVal 1 (xb b))) (𝒜 : Ambient J Φ)
+structure PieceVariations [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)) {B : Type} (xb : B → a.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv a (a.S.A.X.PObj.levelVal 1 (xb b))) (𝒜 : Ambient J Φ)
     (𝔤 : VarGerm a.S.A x xb fun _ : CylPt (T.bld (a.S.A.X.PObj.levelVal 1 x)) => valSp ι) : Prop where
   mem_V : ∀ u ∈ 𝔤.U, 𝔤.pt u ∈ T.V
   mem_Vb : ∀ b, ∀ u ∈ 𝔤.U, 𝔤.ptb b u ∈ (Tb b).V
@@ -129,7 +138,7 @@ structure PieceVariations {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.P
 
 namespace PieceVariations
 
-variable {x : a.S.A.X.PObj.Level 1} {T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)} {B : Type} {xb : B → a.S.A.X.PObj.Level 1} {Tb : ∀ b, ChartTriv a (a.S.A.X.PObj.levelVal 1 (xb b))} {𝒜 : Ambient J Φ}
+variable [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {x : a.S.A.X.PObj.Level 1} {T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)} {B : Type} {xb : B → a.S.A.X.PObj.Level 1} {Tb : ∀ b, ChartTriv a (a.S.A.X.PObj.levelVal 1 (xb b))} {𝒜 : Ambient J Φ}
   {𝔤 : VarGerm a.S.A x xb fun _ : CylPt (T.bld (a.S.A.X.PObj.levelVal 1 x)) => valSp ι}
 
 /-- **The restriction to the pieces carries `∂̄_J̃` to `∂̄_J̃`.** -/

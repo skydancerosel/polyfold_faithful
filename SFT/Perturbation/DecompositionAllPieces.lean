@@ -59,8 +59,8 @@ theorem nearDecompositionCont (p : Building H 3 (δ.δ 0).δ) [p.Partition] {db 
   exact nearDecompositionCont_of_chart (nearDecompositionContAt_of_hasPieceCont stdRho Φ hdb hVb ⟨𝔛.fam, ΦA, 𝔛.hasPieceCont fun b y _ => (h b y _).2 rfl⟩)
 
 /-- **Coherent fields of discs exist** (D1.C5), from the uniqueness of the decompositions near the identity. -/
-theorem coherentDiscsExist_of_uniqueEnds {R : CRRep δ}
-    (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db) : CoherentDiscsExist R :=
-  coherentDiscsExist_of_onePieceEnds hU (fun p _ _ hdb hVb => nearDecompositionCont p hdb hVb) (fun X _ d => hasStraightMembers X d) fun p => exists_onePieceEnds p
+theorem coherentDiscsExist_of_uniqueEnds {K : Type} [PartKeys δ K] {R : CRRep δ}
+    (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) → UniqueEndsNearId p db) : CoherentDiscsExist K R :=
+  coherentDiscsExist_of_onePieceEnds hU (fun p _ _ _ hdb hVb => nearDecompositionCont p hdb hVb) (fun X _ d => hasStraightMembers X d) fun p => exists_onePieceEnds p
 
 end SFT.Perturbation

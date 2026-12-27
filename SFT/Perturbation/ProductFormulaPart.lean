@@ -106,14 +106,6 @@ theorem isCollarValue_along [Fintype K] (hD : D.IsExact N) (hL : 0 < L) {e : α.
     obtain ⟨η, hη⟩ := hs.right θ (pos_iff_ne_zero.2 h0)
     exact h0 ((hs.same η θ hη).symm.trans ((hv η).2 fun ⟨eb, hb⟩ => hn ⟨eb, (isCoreForm_along hD hL hΘ hc hη).2 hb⟩))
 
-/-- A building which agrees with a connected building with one floor has no trivial cylinders. -/
-theorem not_isTrivialCyl_of_agrees {e : α.dom.Iso γ.dom} {S : Set α.dom.S} (h : BuildingData.AgreesAlong e α.data γ.data S) (hγ : γ.cls.IsConn) (ht : γ.data.top = 0) (x : α.dom.S) : ¬ α.data.IsTrivialCyl x := by
-  refine Building.not_isTrivialCyl_of_isConn ((congrArg Multiset.card (NodedSurface.genera_iso e)).symm.trans hγ) ?_ x
-  obtain ⟨x₀, hx₀, -⟩ := α.isBuilding.nontrivial α.data.top le_rfl
-  have h1 := γ.isBuilding.floor_le (e.φ x₀)
-  rw [h.floor, hx₀, ht] at h1
-  exact Nat.le_zero.1 h1
-
 end Along
 
 variable [CompactSpace Q]
@@ -121,21 +113,25 @@ variable [CompactSpace Q]
 /-! ## 2. The collar formula at a part -/
 
 /-- **The collar formula near a connected part** whose pieces are solutions: for one floor it is a property of `Λ`, for several floors it is part of the induction hypothesis. -/
-theorem isCollarAt_part {R : CRRep δ} {𝒟 : BClass H → ClassData δ} {y : Building H 3 (δ.δ 0).δ} {t : ℝ} (hy : IsGood R stdRho 𝒟 y.cls) (hc : y.cls.IsConn) (hcyl : y.CylHolomorphic) (hp : ∀ b : y.floorPieces, (buildingClass δ (y.piece b), t) ∈ (𝒟 (y.piece b).cls).sols) :
-    IsCollarAt stdRho y (fun b => (𝒟 (y.piece b).cls).d) (fun b => (𝒟 (y.piece b).cls).Λ) (𝒟 y.cls).Λ := by
+theorem isCollarAt_part {R : CRRep δ} {K : Type} [DataKeys δ K] {𝒟 : K → ClassData δ} {a : K} {y : Building H 3 (δ.δ 0).δ} {t : ℝ} (hy : IsGood R stdRho 𝒟 a) (hc : DataKeys.free (δ := δ) a) (ha : DataKeys.Mem a y) (hcyl : y.CylHolomorphic)
+    (hp : letI := DataKeys.part a y; ∀ b : y.floorPieces, (buildingClass δ (y.piece b), t) ∈ (𝒟 (DataKeys.key a y b)).sols) :
+    letI := DataKeys.part a y; IsCollarAt stdRho y (fun b => (𝒟 (DataKeys.key a y b)).d) (fun b => (𝒟 (DataKeys.key a y b)).Λ) (𝒟 a).Λ := by
+  letI := DataKeys.part a y
   by_cases ht : y.data.top = 0
   · obtain ⟨W, hW, hW'⟩ := hy.disc hc
-    have e1 : ∀ b : y.floorPieces, (y.piece b).cls = y.cls := fun b => Building.cls_piece_eq _ hc ht b
+    have e1 : ∀ b, DataKeys.key a y b = a := fun b => (DataKeys.piece_iso a y ha hc ht b).1
+    have hw : y.IsWhole := fun b => (DataKeys.piece_iso a y ha hc ht b).2
+    have hpl : y.IsPlain := ⟨ht, DataKeys.not_isTrivialCyl a y ha hc ht⟩
     let b₀ : y.floorPieces := Classical.arbitrary _
-    obtain ⟨f, -⟩ := Building.exists_pieceIso hc ht b₀
-    have h1 : (buildingClass δ y, t) ∈ (𝒟 y.cls).sols := by
+    obtain ⟨f, -⟩ := hw b₀
+    have h1 : (buildingClass δ y, t) ∈ (𝒟 a).sols := by
       have h := hp b₀
       rwa [e1 b₀, buildingClass_eq.2 ⟨f⟩] at h
-    have e2 : (fun b : y.floorPieces => (𝒟 (y.piece b).cls).d) = fun _ => (𝒟 y.cls).d := funext fun b => by rw [e1 b]
-    have e3 : (fun b : y.floorPieces => (𝒟 (y.piece b).cls).Λ) = fun _ => (𝒟 y.cls).Λ := funext fun b => by rw [e1 b]
+    have e2 : (fun b : y.floorPieces => (𝒟 (DataKeys.key a y b)).d) = fun _ => (𝒟 a).d := funext fun b => by rw [e1 b]
+    have e3 : (fun b : y.floorPieces => (𝒟 (DataKeys.key a y b)).Λ) = fun _ => (𝒟 a).Λ := funext fun b => by rw [e1 b]
     rw [e2, e3]
-    exact isCollarAt_oneFloor (hy.blind hc) hc ht h1.1 hW (hW' _ ⟨_, h1, rfl⟩) fun X _ => hasStraightMembers X _
-  · exact hy.collar y t (mem_prodSols.2 ⟨rfl, fun _ => Nat.one_le_iff_ne_zero.2 ht, hcyl, hp⟩)
+    exact isCollarAt_oneFloor (hy.blind hc) hpl hw h1.1 hW (hW' _ ⟨_, h1, rfl⟩) fun X _ => hasStraightMembers X _
+  · exact hy.collar y t (mem_prodSols.2 ⟨ha, fun _ => Nat.one_le_iff_ne_zero.2 ht, hcyl, hp⟩)
 
 /-! ## 3. Decompositions of the members of a chart -/
 
@@ -164,39 +160,36 @@ theorem nearExact_of_nearDecompositionId {y : Building H 3 (δ.δ 0).δ} [y.Part
 
 /-! ## 4. Decompositions of a building which agrees with a member of the chart at the part -/
 
-/-- **An exact decomposition of `γ` with the values of `Λ`.** For large `σ`, all neighbourhoods `U_b`, all tests `𝒩` and all large `L` there is a depth `ℓ` such that, for `r` near the centre: if a connected building `γ` with one floor agrees with `Ψ(r)` up to the depth `ℓ` by `e`, and if `Λ` has the same values along `e`,
+/-- **An exact decomposition of `γ` with the values of `Λ`.** For large `σ`, all neighbourhoods `U_b`, all tests `𝒩` and all large `L` there is a depth `ℓ` such that, for `r` near the centre: if `γ` and `Ψ(r)` have one floor and no trivial cylinders, and `γ` agrees with `Ψ(r)` up to the depth `ℓ` by `e`, and if `Λ` has the same values along `e`,
 then `γ` has an exact decomposition into members of the charts `X_b` with parameters in `U_b`, near the identity by `e`, for which the collar formula has the value `Λ(γ, θ)` at every form `θ`. -/
-theorem eventually_partValue {y : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : y.floorPieces → ChartData δ} {db : y.floorPieces → DiscFam δ} {V : y.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {Λb : y.floorPieces → FormSpace δ → ℚ≥0} {Λ : FormSpace δ → ℚ≥0} (hA : X.AreaNear) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull)
+theorem eventually_partValue {y : Building H 3 (δ.δ 0).δ} [y.Partition] {X : ChartData δ} {Xb : y.floorPieces → ChartData δ} {db : y.floorPieces → DiscFam δ} {V : y.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {Λb : y.floorPieces → FormSpace δ → ℚ≥0} {Λ : FormSpace δ → ℚ≥0} (hA : X.AreaNear) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull)
     (Φ : Building.Iso y (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (y.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, y.piece b ∈ V b) (hS : ∀ b, HasStraightCollar (Xb b) (db b) (Λb b))
     (hU : UniqueNearId y db) (hΛ : IsCollarAt stdRho y db Λb Λ) :
     ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∃ ℓ : ℝ, ∀ᶠ r in 𝓝 X.center, ∀ hr : r ∈ X.O,
-      ∀ (γ : Building H 3 (δ.δ 0).δ) (e : (X.glued r hr).dom.Iso γ.dom), γ.cls.IsConn → γ.data.top = 0 → BuildingData.AgreesAlong e (X.glued r hr).data γ.data (ChartData.hidden r ℓ) → SameAlong Λ e →
+      ∀ (γ : Building H 3 (δ.δ 0).δ) (e : (X.glued r hr).dom.Iso γ.dom), γ.IsPlain → (X.glued r hr).IsPlain → BuildingData.AgreesAlong e (X.glued r hr).data γ.data (ChartData.hidden r ℓ) → SameAlong Λ e →
         ∃ (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O), (∀ b, q b ∈ U b) ∧ ∃ D : Decomposition stdRho L db (fun b => (Xb b).glued (q b) (hq b)) γ, D.IsExact (fun b => normDiscs (Xb b) (db b) σ (q b) (hq b)) ∧
           (∀ b i, ∀ z ∈ 𝒩.C b i, (⟨b, (Xb b).pr (q b) z⟩ : Σ b, ((Xb b).glued (q b) (hq b)).dom.S) ∈ D.shallow (L + 4) ∧ ∃ s ∈ 𝒩.V b i, D.Θ ⟨b, (Xb b).pr (q b) z⟩ = e.φ (X.pr r s)) ∧
           ∀ θ : γ.Forms, D.IsCollarValue Λb θ (Λ (formClass γ θ)) := by
   have hV' : ∀ b, (Xb b).glued (Xb b).center (Xb b).center_mem ∈ V b := fun b => (hd b).invariant _ _ ⟨Φb b⟩ (hV b)
-  filter_upwards [exists_visible hA hXb Φ Φb hd hV hS (nearExact_of_nearDecompositionId hA hX hXb Φ Φb hd hV hΛ), eventually_valueAt Φ Φb hd hV hU hΛ hX hXb, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0] with σ h1 ⟨U₁, u1, 𝒩₁, h2⟩ h3 hσ U hUn 𝒩
+  filter_upwards [exists_visible hA hXb Φ Φb hd hV hS (nearExact_of_nearDecompositionId hA hX hXb Φ Φb hd hV hΛ), eventually_valueAt Φ Φb hd hV hU hΛ hX hXb, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0, exists_oneFloorTest isStraightening_stdRho Φ Φb hXb] with σ h1 ⟨U₁, u1, 𝒩₁, h2⟩ h3 hσ ⟨U₃, u3, _, 𝒩₃, hfl⟩ U hUn 𝒩
   choose M hM using fun b i => exists_core_shallow_of_ratio (d := db b) (X := Xb b) (C := 𝒩.C b i) ⟨𝒩.compact b i, 𝒩.off b i⟩
   let U₂ : ∀ b, Set ((Xb b).Sp 0) := fun b => {q | ∀ i, ∀ (hq : q ∈ (Xb b).O) {K : Type} {ρ : EndStraightening H} {L : ℝ} {db' : K → DiscFam δ} {β : K → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} (D : Decomposition ρ L db' β α) (N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)),
       D.IsExact N → ∀ (k : K) (Ψ : Building.Iso (β k) ((Xb b).glued q hq)), (∀ x, N k x ⊆ pullDiscs Ψ (normDiscs (Xb b) (db b) σ q hq) x) → ∀ y ∈ 𝒩.C b i, (⟨k, Ψ.φ.symm.φ ((Xb b).pr q y)⟩ : Σ b, (β b).dom.S) ∈ D.shallow (M b i)}
   have u2 : ∀ b, U₂ b ∈ 𝓝 (Xb b).center := fun b => eventually_all.2 fun i => hM b i σ hσ (h3 b)
-  filter_upwards [h1 (fun b => (U b ∩ U₁ b) ∩ U₂ b) (fun b => inter_mem (inter_mem (hUn b) (u1 b)) (u2 b)) (𝒩.union 𝒩₁), h2, eventually_gt_atTop 0, eventually_all.2 fun b => eventually_all.2 fun i => eventually_ge_atTop (M b i)] with L ⟨ℓ, h4⟩ h5 hL h6
+  filter_upwards [h1 (fun b => (U b ∩ U₁ b) ∩ (U₂ b ∩ ({q | ∀ z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), IsRatio (Xb b) (db b) σ hz q} ∩ U₃ b))) (fun b => inter_mem (inter_mem (hUn b) (u1 b)) (inter_mem (u2 b) (inter_mem (h3 b) (u3 b)))) (𝒩.union (𝒩₁.union 𝒩₃)), h2, eventually_gt_atTop 0, eventually_all.2 fun b => eventually_all.2 fun i => eventually_ge_atTop (M b i)] with L ⟨ℓ, h4⟩ h5 hL h6
   refine ⟨ℓ, ?_⟩
-  filter_upwards [h4, h5] with r r1 r2 hr γ e hγ ht hag hsame
+  filter_upwards [h4, h5, hfl] with r r1 r2 r3 hr γ e hγ hrp hag hsame
   obtain ⟨q, hq, a1, D, a2, a3, a4⟩ := r1 hr
   have hN : ∀ b, ∀ x : ((Xb b).glued (q b) (hq b)).dom.S, normDiscs (Xb b) (db b) σ (q b) (hq b) x ⊆ pullDiscs (Building.Iso.refl ((Xb b).glued (q b) (hq b))) (normDiscs (Xb b) (db b) σ (q b) (hq b)) x := fun b x h hh => ⟨h, hh, Eventually.of_forall fun _ => rfl⟩
-  have hconn : ∀ b, ((Xb b).glued (q b) (hq b)).cls.IsConn := fun b => by
-    obtain ⟨Φc, -⟩ := (Xb b).exists_isoCenter
-    refine isConn_glued ?_ (hq b)
-    rw [← cls_eq_of_iso Φc, cls_eq_of_iso (Φb b)]
-    exact Building.cls_pieceBuilding_isConn b
-  obtain ⟨D', b1, b2, b3⟩ := exists_along a2 hL isStraightening_stdRho (a2.oneFloor_of_isConn hL isStraightening_stdRho (fun b => isPlain_member (Φb b) (hq b)) hconn) hag
-    (fun x => iff_of_false (Building.not_isTrivialCyl_of_isConn hγ ht _) (not_isTrivialCyl_of_agrees hag hγ ht x)) (punct_subset_hidden hr ℓ) a4
+  have hpull : D.IsExact fun b => pullDiscs (Building.Iso.refl ((Xb b).glued (q b) (hq b))) (normDiscs (Xb b) (db b) σ (q b) (hq b)) := a2.mono fun b x _ => hN b x
+  have hrat : D.HasRatio (fun b => Building.Iso.refl ((Xb b).glued (q b) (hq b))) σ := fun e _ hw => Decomposition.exists_ratio_end hpull (fun b => (a1 b).2.2.1) e hw
+  have hone : D.OneFloor := r3 hr L hL _ (Building.Iso.refl _) q hq _ (fun _ => Building.Iso.refl _) db D _ (fun b => (a1 b).2.2.2) hrat hpull a3.right.right
+  obtain ⟨D', b1, b2, b3⟩ := exists_along a2 hL isStraightening_stdRho hone hag (fun x => iff_of_false (hγ.not_cyl _) (hrp.not_cyl x)) (punct_subset_hidden hr ℓ) a4
   refine ⟨q, hq, fun b => (a1 b).1.1, D', b1, fun b i z hz => ⟨?_, ?_⟩, fun θ => ?_⟩
-  · exact shallow_mono (by linarith [h6 b i]) ((a1 b).2 i (hq b) D' _ b1 b (Building.Iso.refl _) (hN b) z hz)
+  · exact shallow_mono (by linarith [h6 b i]) ((a1 b).2.1 i (hq b) D' _ b1 b (Building.Iso.refl _) (hN b) z hz)
   · obtain ⟨s, s1, s2⟩ := a3.left b i z hz
     have s2 : D.Θ ⟨b, (Xb b).pr (q b) z⟩ = X.pr r s := s2
     exact ⟨s, s1, by rw [b2, s2]⟩
-  · exact isCollarValue_along a2 hL b2 b3 hag a4 hsame (fun η => r2 hr _ (Building.Iso.refl _) q hq _ (fun _ => Building.Iso.refl _) D (fun b => (a1 b).1.2) (a2.mono fun b x _ => hN b x) a3.right η) θ
+  · exact isCollarValue_along a2 hL b2 b3 hag a4 hsame (fun η => r2 hr _ (Building.Iso.refl _) q hq _ (fun _ => Building.Iso.refl _) D (fun b => (a1 b).1.2) (a2.mono fun b x _ => hN b x) a3.right.left η) θ
 
 end SFT

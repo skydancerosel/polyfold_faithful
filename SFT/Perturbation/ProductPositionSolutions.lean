@@ -34,7 +34,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [HasProperEmbedding E Q]
 
 /-- The restriction to a piece, in the two notations. -/
-theorem Building.up_pieceForm {α : Building H 3 (δ.δ 0).δ} (p : α.floorPieces) (e : α.mu δ 0) : Forms.up _ (pieceForm p e) = α.resForm p (Forms.up _ e) :=
+theorem Building.up_pieceForm {α : Building H 3 (δ.δ 0).δ} [α.Partition] (p : α.floorPieces) (e : α.mu δ 0) : Forms.up _ (pieceForm p e) = α.resForm p (Forms.up _ e) :=
   Forms.ext_eval fun y v => (resForm_eval p (Forms.up _ e) y v).symm
 
 /-- The class of the pair does not depend on the name. -/

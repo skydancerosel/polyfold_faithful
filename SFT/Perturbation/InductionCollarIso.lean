@@ -66,14 +66,16 @@ theorem exists_open_member {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} (h
 variable [HasProperEmbedding E Q]
 
 /-- **The collar formula for isomorphic buildings.** -/
-theorem IsCollar.iso {𝒟 : BClass H → ClassData δ} {q q' : Building H 3 (δ.δ 0).δ} {Λ : FormSpace δ → ℚ≥0} (h : IsCollar stdRho 𝒟 q' Λ) (f : Building.Iso q' q) : IsCollar stdRho 𝒟 q Λ := by
-  obtain ⟨κ₀, hκ, hg⟩ := Building.exists_piecesEquiv f
+theorem IsCollar.iso {K : Type} [DataKeys δ K] {𝒟 : K → ClassData δ} {a : K} {q q' : Building H 3 (δ.δ 0).δ} {Λ : FormSpace δ → ℚ≥0} (hq' : DataKeys.Mem a q') (h : IsCollar stdRho 𝒟 a q' Λ) (f : Building.Iso q' q) : IsCollar stdRho 𝒟 a q Λ := by
+  letI := DataKeys.part a q
+  letI := DataKeys.part a q'
+  obtain ⟨κ₀, hκ, hg⟩ := Building.exists_partsEquiv f (DataKeys.carries a q' q hq' f)
   choose g hg using hg
   let κ : q'.floorPieces ≃ q.floorPieces := Equiv.ofBijective κ₀ hκ
-  have hcls : ∀ c, (q'.piece c).cls = (q.piece (κ c)).cls := fun c => (cls_eq_of_iso (g c)).symm
-  have h' : IsCollarAt stdRho q' (fun c => (𝒟 (q.piece (κ c)).cls).d) (fun c => (𝒟 (q.piece (κ c)).cls).Λ) Λ := by
-    have e1 : (fun c => (𝒟 (q'.piece c).cls).d) = fun c => (𝒟 (q.piece (κ c)).cls).d := funext fun c => by rw [hcls c]
-    have e2 : (fun c => (𝒟 (q'.piece c).cls).Λ) = fun c => (𝒟 (q.piece (κ c)).cls).Λ := funext fun c => by rw [hcls c]
+  have hcls : ∀ c, DataKeys.key a q' c = DataKeys.key a q (κ c) := fun c => (DataKeys.key_iso a q' q hq' f c (κ c) (g c) (hg c)).symm
+  have h' : IsCollarAt stdRho q' (fun c => (𝒟 (DataKeys.key a q (κ c))).d) (fun c => (𝒟 (DataKeys.key a q (κ c))).Λ) Λ := by
+    have e1 : (fun c => (𝒟 (DataKeys.key a q' c)).d) = fun c => (𝒟 (DataKeys.key a q (κ c))).d := funext fun c => by rw [hcls c]
+    have e2 : (fun c => (𝒟 (DataKeys.key a q' c)).Λ) = fun c => (𝒟 (DataKeys.key a q (κ c))).Λ := funext fun c => by rw [hcls c]
     unfold IsCollar at h
     rwa [e1, e2] at h
   intro X Xb Φ Φb hX hXb
@@ -92,8 +94,8 @@ theorem IsCollar.iso {𝒟 : BClass H → ClassData δ} {q q' : Building H 3 (δ
   filter_upwards [h1 (fun c => U (κ c)) (fun c => hU _) 𝒩'] with L h2
   filter_upwards [h2] with x h3 hx
   obtain ⟨α, Ψ₀, r, hr, β, Ψ, a1, D, a2, a3, a4⟩ := h3 hx
-  obtain ⟨r', hr', β', Ψ', D', b1, b2, b3, b4⟩ := Decomposition.exists_renamed_pieces κ (Xb := Xb) (db := fun b => (𝒟 (q.piece b).cls).d) Ψ a2
-  refine ⟨α, Ψ₀, r', hr', β', Ψ', b2 U a1, D', b1, fun b j z hz => ?_, fun e => b4 (fun b => (𝒟 (q.piece b).cls).Λ) e _ (a4 e)⟩
+  obtain ⟨r', hr', β', Ψ', D', b1, b2, b3, b4⟩ := Decomposition.exists_renamed_pieces κ (Xb := Xb) (db := fun b => (𝒟 (DataKeys.key a q b)).d) Ψ a2
+  refine ⟨α, Ψ₀, r', hr', β', Ψ', b2 U a1, D', b1, fun b j z hz => ?_, fun e => b4 (fun b => (𝒟 (DataKeys.key a q b)).Λ) e _ (a4 e)⟩
   exact b3 (fun b z u => ∀ j, z ∈ 𝒩.C b j → ∃ s ∈ 𝒩.V b j, Ψ₀.φ.φ u = X.pr x s) (fun c z j hz => a3 c j z hz) b z j hz
 
 end SFT

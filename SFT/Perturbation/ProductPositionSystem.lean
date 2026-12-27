@@ -66,16 +66,13 @@ theorem exists_iso_piece_apply {α β : Building H 3 (δ.δ 0).δ} (f : Iso α �
     rw [hs, f.φ.injective.mem_set_image]
   exact ⟨q, isoOfAgree (α.agree_piece p) (hfl ▸ β.agree_piece q) f hr, isoOfAgree_apply _ _ f hr⟩
 
-/-- A piece has no trivial cylinder. -/
-theorem not_cyl_piece {α : Building H 3 (δ.δ 0).δ} (p : α.floorPieces) (y : (α.piece p).dom.S) : ¬ (α.piece p).data.IsTrivialCyl y := by
-  obtain ⟨y₁, -, h1⟩ := (α.piece p).isBuilding.nontrivial 0 (Nat.zero_le _)
-  obtain ⟨q, -⟩ := exists_pieceSet h1
-  have hc : (α.piece p).cls.IsConn := isConn_of_pieceOf_eq _ y fun y' => pieceOf_pieceBuilding _ _ p y y'
-  have h2 := pieceSet_eq_univ hc (top_pieceBuilding _ _ p) q
-  exact not_isTrivialCyl_of_mem_pieceSet (h2 ▸ mem_univ y : y ∈ pieceSet q)
+/-- A part has no trivial cylinder. -/
+theorem not_cyl_piece {α : Building H 3 (δ.δ 0).δ} [α.Partition] (p : α.floorPieces) (y : (α.piece p).dom.S) : ¬ (α.piece p).data.IsTrivialCyl y := fun h =>
+  not_isTrivialCyl_of_mem_pieceSet (α.dom.incl_mem (isPart_pieceSet p).clopen y) (((α.agree_piece p).isTrivialCyl_iff α.isBuilding.floor_node y).1 h)
 
-/-- **The pieces of a building form a system.** -/
-theorem exists_pieceSystem {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} (hB : B.IsBuilding 3 (δ.δ 0).δ) :
+/-- **The parts of a building form a system**, for a partition of the floors into parts which the automorphisms carry to parts. For the connected pieces this holds by `exists_iso_piece_apply`. -/
+theorem exists_pieceSystem {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} (hB : B.IsBuilding 3 (δ.δ 0).δ) [(bld hB).Partition]
+    (haut : ∀ (f : Iso (bld hB) (bld hB)) (c : (bld hB).floorPieces), ∃ q, ∃ g : Iso ((bld hB).piece c) ((bld hB).piece q), ∀ y, (bld hB).pieceIncl q (g.φ.φ y) = f.φ.φ ((bld hB).pieceIncl c y)) :
     ∃ 𝔓 : PieceSystem hB (bld hB).floorPieces, ∀ c, ∃ g : Iso (bld (𝔓.hC c)) ((bld hB).piece c), ∀ y, (bld hB).pieceIncl c (g.φ.φ y) = 𝔓.e c y := by
   choose I₁ hI₁ Y₁ φ hC hR hq using fun c : (bld hB).floorPieces => exists_sigma_part hB (isPart_pieceSet c)
   let g : ∀ c, Iso (bld (hC c)) ((bld hB).piece c) := fun c => ((bld hB).piece c).transportIso le_rfl (δ.δ 0).pos _ (φ c)
@@ -107,7 +104,7 @@ theorem exists_pieceSystem {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B 
       obtain ⟨z, rfl⟩ := (φ c).φ.surjective y
       exact ⟨c, z, hy⟩
     aut := fun f b => by
-      obtain ⟨q, k, hk⟩ := exists_iso_piece_apply f b
+      obtain ⟨q, k, hk⟩ := haut f b
       refine ⟨q, ((g b).trans k).trans (g q).symm, fun y => ?_⟩
       refine (hk ((φ b).φ y)).symm.trans ?_
       exact congrArg ((bld hB).pieceIncl q) ((φ q).φ.apply_symm_apply (k.φ.φ ((φ b).φ y))).symm }, fun c => ⟨g c, fun y => rfl⟩⟩

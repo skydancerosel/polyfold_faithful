@@ -124,50 +124,80 @@ theorem Building.exists_iso_restrict (α : Building H 3 (δ.δ 0).δ) {W W' : Se
 
 /-! ## 3. The pieces of the members near `p` -/
 
-/-- **Every piece of `Ψ(x)` belongs to a part of the cover.** Let `e` be an isomorphism of `Ψ(x)` with a member of a family at `partBase Φ` whose components have the areas of the components at the centre. Then every piece `c` of `Ψ(x)` has an index `i_c` such that the points of the member over the part `P_{i_c}` form a part with one floor, whose inner interfaces are glued, and `e` restricts to an isomorphism of the piece `c` with this part.
-Every piece of `p` lies in the part of exactly one piece `c`. -/
-theorem PartCover.exists_pieceParts [CompactSpace Q] {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} (𝒞 : PartCover Φ) {P F : Set (NodedSurface.sigma X.Y).S} {𝓕 : BuildingFamily (partBase Φ) P F} {N : ℕ} {L : BaseLoops (partBase Φ) N}
-    {β : ℝ → ℝ} {p' : (𝓕.PSp N (partBase_isBuilding Φ)) 0} (hp : IsMember 𝓕 L β p') (ha : SameAreas (𝓕.agrees_parO p') H (partBase Φ).u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p') p'.1).u) {α : Building H 3 (δ.δ 0).δ} (e : Building.Iso α hp.bld) :
-    ∃ i : α.floorPieces → 𝒞.ι, (∀ c, ∃ hq : IsPieceAt 𝓕 L β (partSet Φ (𝒞.P (i c))) (𝒞.P (i c)).l (𝒞.P (i c)).h p', (𝒞.P (i c)).h ≤ p.data.top ∧ (∀ m : Fin (partBase Φ).top, (𝒞.P (i c)).l ≤ m → (m : ℕ) < (𝒞.P (i c)).h → p'.1.1 m ≠ 0) ∧
+/-- **Every part of `Ψ(x)` belongs to a part of the cover.** Let `e` be an isomorphism of `Ψ(x)` with a member of a family at `partBase Φ` whose components have the areas of the components at the centre. Then every part `c` of `Ψ(x)` has an index `i_c` such that the points of the member over the part `P_{i_c}` form a part with one floor, whose inner interfaces are glued, and `e` restricts to an isomorphism of the part `c` with this part;
+`c` and `P_{i_c}` have the same position. Every part of `p` lies in the part of exactly one `c`. -/
+theorem PartCover.exists_pieceParts [CompactSpace Q] [HasProperEmbedding E Q] {K : Type} [PartKeys δ K] {a : K} {p : Building H 3 (δ.δ 0).δ} (hpa : DataKeys.Mem a p) {X : ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} (𝒞 : PartCover Φ a) {P F : Set (NodedSurface.sigma X.Y).S} {𝓕 : BuildingFamily (partBase Φ) P F} {N : ℕ} {L : BaseLoops (partBase Φ) N}
+    {β : ℝ → ℝ} {p' : (𝓕.PSp N (partBase_isBuilding Φ)) 0} (hp : IsMember 𝓕 L β p') (ha : SameAreas (𝓕.agrees_parO p') H (partBase Φ).u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p') p'.1).u) {α : Building H 3 (δ.δ 0).δ} (hα : DataKeys.Mem a α) (e : Building.Iso α hp.bld) :
+    letI := DataKeys.part a α; letI := DataKeys.part a p
+    ∃ i : α.floorPieces → 𝒞.ι, (∀ c, PartKeys.Side a α c p (𝒞.P (i c)) ∧ ∃ hq : IsPieceAt 𝓕 L β (partSet Φ (𝒞.P (i c))) (𝒞.P (i c)).l (𝒞.P (i c)).h p', (𝒞.P (i c)).h ≤ p.data.top ∧ (∀ m : Fin (partBase Φ).top, (𝒞.P (i c)).l ≤ m → (m : ℕ) < (𝒞.P (i c)).h → p'.1.1 m ≠ 0) ∧
         ∃ Ψ : Building.Iso (α.piece c) (hp.bld.restrict le_rfl (δ.δ 0).pos hq.isPart), ∀ y, hp.bld.dom.incl hq.isPart.clopen (Ψ.φ.φ y) = e.φ.φ (α.pieceIncl c y)) ∧
       ∀ b : p.floorPieces, ∃! c, Building.pieceSet b ⊆ (𝒞.P (i c)).W := by
+  letI := DataKeys.part a α; letI := DataKeys.part a p; letI := DataKeys.part a hp.bld
   obtain ⟨W, h1, h2⟩ := exists_pieceRange hp ha
-  obtain ⟨κ, hκ, hg⟩ := Building.exists_piecesEquiv e
-  choose hnt hW l h hh hr hnext hl' hh' using h1
+  obtain ⟨κ, hκ, hg⟩ := Building.exists_partsEquiv e (DataKeys.carries a α hp.bld hα e)
+  choose hnt hW hW' l h hh hr hnext hl' hh' using h1
   let ξ := (readIso Φ).φ
+  let Θ : Building.Iso (⟨_, partBase Φ, partBase_isBuilding Φ⟩ : Building H 3 (δ.δ 0).δ) p := Building.Iso.ofRel ξ (BuildingData.Rel.refl _)
+  have hec : ∀ c, e.φ.φ '' Building.pieceSet c = Building.pieceSet (κ c) := fun c => by
+    obtain ⟨g, hg⟩ := hg c
+    have k1 : Set.range (α.pieceIncl c) = Building.pieceSet c := α.dom.range_incl _
+    have k2 : Set.range (hp.bld.pieceIncl (κ c)) = Building.pieceSet (κ c) := hp.bld.dom.range_incl _
+    rw [← k1, ← k2, ← range_comp]
+    ext z
+    constructor
+    · rintro ⟨y, rfl⟩
+      exact ⟨g.φ.φ y, hg y⟩
+    · rintro ⟨y, rfl⟩
+      obtain ⟨w, rfl⟩ := g.φ.surjective y
+      exact ⟨w, (hg w).symm⟩
+  have hξ : ∀ d s, ξ.φ s ∈ ξ.symm.φ ⁻¹' W d ↔ s ∈ W d := fun d s => Iff.of_eq (congrArg (· ∈ W d) (ξ.φ.symm_apply_apply s))
+  -- the parts of `p` with these points fit
+  have hnear : ∀ (c : α.floorPieces) (P : PartData p), P.W = ξ.symm.φ ⁻¹' W (κ c) → P.l = l (κ c) → P.h = h (κ c) → PartKeys.Fits a p P ∧ PartKeys.Side a α c p P := fun c P e1 e2 e3 => by
+    have e4 : Θ.φ.φ ⁻¹' P.W = W (κ c) := by
+      rw [e1]
+      exact Set.ext fun s => hξ _ s
+    refine PartKeys.near a p hpa Θ 𝓕 hp ha α e hα c P (e3.trans_le (hh _)) (fun y hy => ?_) ?_ ?_
+    · rw [hec, hW' _ y hy, ← e4]; rfl
+    · rw [e4, e2, e3]; exact hnext _
+    · have k1 : Building.pieceFloor (κ c) = Building.pieceFloor c := by
+        obtain ⟨g, hg⟩ := hg c
+        have k2 : e.φ.φ (Building.pieceBase c) ∈ Building.pieceSet (κ c) := (hec c).subset ⟨_, Building.pieceBase_mem_pieceSet c, rfl⟩
+        rw [← Building.floor_of_mem_pieceSet k2, e.floor]
+        exact Building.floor_of_mem_pieceSet (Building.pieceBase_mem_pieceSet c)
+      rw [e2, e3, ← k1]
+      exact ⟨hl' _, hh' _⟩
   -- the range on `p`
-  have key : ∀ d : hp.bld.floorPieces, ∃ i, partSet Φ (𝒞.P i) = W d ∧ (𝒞.P i).l = l d ∧ (𝒞.P i).h = h d := fun d => by
-    have k1 : p.data.IsRange (ξ.symm.φ ⁻¹' W d) (l d) (h d) := by
-      have := isRange_pull ξ.symm (hr d)
+  have key : ∀ c : α.floorPieces, ∃ i, partSet Φ (𝒞.P i) = W (κ c) ∧ (𝒞.P i).l = l (κ c) ∧ (𝒞.P i).h = h (κ c) ∧ PartKeys.Side a α c p (𝒞.P i) := fun c => by
+    have k1 : p.data.IsRange (ξ.symm.φ ⁻¹' W (κ c)) (l (κ c)) (h (κ c)) := by
+      have := isRange_pull ξ.symm (hr (κ c))
       rwa [partBase, BuildingData.pull_symm] at this
-    obtain ⟨y, hy, hy0⟩ := hnt d
-    obtain ⟨i, i1, i2, i3⟩ := 𝒞.all _ _ _ (hh d) k1 ⟨ξ.φ y, by change ξ.φ.symm (ξ.φ y) ∈ W d; rwa [ξ.φ.symm_apply_apply], fun h3 => hy0 ((isTrivialCyl_pull _ ξ y).2 h3)⟩
-    refine ⟨i, ?_, i2, i3⟩
+    obtain ⟨y, hy, hy0⟩ := hnt (κ c)
+    obtain ⟨i, i1, i2, i3⟩ := 𝒞.all _ _ _ (hh (κ c)) k1 ⟨ξ.φ y, (hξ _ y).2 hy, fun h3 => hy0 ((isTrivialCyl_pull _ ξ y).2 h3)⟩ fun P e1 e2 e3 => (hnear c P e1 e2 e3).1
+    refine ⟨i, ?_, i2, i3, (hnear c _ i1 i2 i3).2⟩
     ext s
     change ξ.φ s ∈ (𝒞.P i).W ↔ _
     rw [i1]
-    exact Iff.of_eq (congrArg (· ∈ W d) (ξ.φ.symm_apply_apply s))
-  choose i i1 i2 i3 using key
-  refine ⟨fun c => i (κ c), fun c => ?_, fun b => ?_⟩
-  · set d := κ c
-    have hpart : hp.bld.data.IsPart (MultiDisks.proj 𝓕.𝔅.𝒟 (gluePar p'.1) (𝓕.agrees_parO p') '' (partSet Φ (𝒞.P (i d)) ∩ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1))) (floorIndex p'.1.1 (𝒞.P (i d)).l) (floorIndex p'.1.1 (𝒞.P (i d)).h) := by
+    exact hξ _ s
+  choose i i1 i2 i3 i4 using key
+  refine ⟨i, fun c => ⟨i4 c, ?_⟩, fun b => ?_⟩
+  · have hpart : hp.bld.data.IsPart (MultiDisks.proj 𝓕.𝔅.𝒟 (gluePar p'.1) (𝓕.agrees_parO p') '' (partSet Φ (𝒞.P (i c)) ∩ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1))) (floorIndex p'.1.1 (𝒞.P (i c)).l) (floorIndex p'.1.1 (𝒞.P (i c)).h) := by
       rw [i1, i2, i3, hl', hh']
-      exact (hW d) ▸ Building.isPart_pieceSet d
-    have hq : IsPieceAt 𝓕 L β (partSet Φ (𝒞.P (i d))) (𝒞.P (i d)).l (𝒞.P (i d)).h p' :=
-      ⟨hp.dom.2, by rw [i1, i2, i3]; exact hnext d, hp.isBuilding, hp.value, hpart⟩
-    refine ⟨hq, (i3 d).trans_le (hh d), fun m hm hm' h0 => ?_, ?_⟩
+      exact (hW (κ c)) ▸ Building.isPart_pieceSet (κ c)
+    have hq : IsPieceAt 𝓕 L β (partSet Φ (𝒞.P (i c))) (𝒞.P (i c)).l (𝒞.P (i c)).h p' :=
+      ⟨hp.dom.2, by rw [i1, i2, i3]; exact hnext (κ c), hp.isBuilding, hp.value, hpart⟩
+    refine ⟨hq, (i3 c).trans_le (hh (κ c)), fun m hm hm' h0 => ?_, ?_⟩
     · have h3 := floorIndex_succ_of_eq h0
-      have h4 : Building.pieceFloor d ≤ floorIndex p'.1.1 m := by rw [← hl' d, ← i2 d]; exact floorIndex_mono p'.1.1 hm
-      have h5 : floorIndex p'.1.1 (m + 1) ≤ Building.pieceFloor d := by rw [← hh' d, ← i3 d]; exact floorIndex_mono p'.1.1 hm'
+      have h4 : Building.pieceFloor (κ c) ≤ floorIndex p'.1.1 m := by rw [← hl' (κ c), ← i2 c]; exact floorIndex_mono p'.1.1 hm
+      have h5 : floorIndex p'.1.1 (m + 1) ≤ Building.pieceFloor (κ c) := by rw [← hh' (κ c), ← i3 c]; exact floorIndex_mono p'.1.1 hm'
       omega
     · obtain ⟨g, hg⟩ := hg c
-      obtain ⟨g', hg'⟩ := Building.exists_iso_restrict hp.bld (Building.isPart_pieceSet d) hq.isPart (by rw [i1]; exact hW d) (by rw [i2, hl']) (by rw [i3, hh'])
+      obtain ⟨g', hg'⟩ := Building.exists_iso_restrict hp.bld (Building.isPart_pieceSet (κ c)) hq.isPart (by rw [i1]; exact hW (κ c)) (by rw [i2, hl']) (by rw [i3, hh'])
       exact ⟨g.trans g', fun y => (hg' _).trans (hg y)⟩
-  · have hb : ∀ d : hp.bld.floorPieces, Building.pieceSet b ⊆ (𝒞.P (i d)).W ↔ ξ.symm.φ (Building.pieceBase b) ∈ W d := fun d => by
+  · have hb : ∀ c, Building.pieceSet b ⊆ (𝒞.P (i c)).W ↔ ξ.symm.φ (Building.pieceBase b) ∈ W (κ c) := fun c => by
       rw [← i1]
-      change _ ↔ ξ.φ (ξ.φ.symm _) ∈ (𝒞.P (i d)).W
+      change _ ↔ ξ.φ (ξ.φ.symm _) ∈ (𝒞.P (i c)).W
       rw [ξ.φ.apply_symm_apply]
-      exact ⟨fun h3 => h3 rfl, fun h3 => Building.pieceSet_subset (𝒞.P (i d)).range.clopen (𝒞.P (i d)).range.node b rfl h3⟩
+      exact ⟨fun h3 => h3 (Building.pieceBase_mem_pieceSet b), fun h3 => PartKeys.subset_of_fits a p (𝒞.P (i c)) hpa (𝒞.fits _) b h3⟩
     obtain ⟨d, hd, hd'⟩ := h2 (ξ.symm.φ (Building.pieceBase b)) fun h3 => Building.pieceBase_not b (by
       have h4 := (isTrivialCyl_pull _ ξ _).1 h3
       rwa [show ξ.φ (ξ.symm.φ (Building.pieceBase b)) = _ from ξ.φ.apply_symm_apply _] at h4)

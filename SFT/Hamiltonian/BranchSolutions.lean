@@ -47,20 +47,23 @@ theorem pullΛ_isPair {R : CRRep δ} {w' : R.S.A.W} {β : Building H 3 (δ.δ 0)
   obtain ⟨m, h1⟩ := h
   exact congrArg Λ (h1.trans (π_pair_eq_formClass _ _))
 
-/-- The product formula for a vector of positive weight. -/
-theorem pullΛ_eq_prod {R : CRRep δ} {x y : R.S.A.Obj} {T : ChartTriv R x} (hy : y ∈ T.V) {Λ : FormSpace δ → ℚ≥0} (hp : ∀ e : (T.bld y).Forms, IsProductAt (Λ (formClass (T.bld y) e)) (fun _ => Λ) e) (w : R.S.A.P ⁻¹' {y}) (hw : 0 < pullΛ R Λ w.1) :
-    VanishesOnCyl (Forms.up _ (T.form y w)) ∧ pullΛ R Λ w.1 = ∏ p : (T.bld y).floorPieces, Λ (formClass ((T.bld y).piece p) (Forms.up _ (pieceForm p (T.form y w)))) := by
+/-- The product formula for a vector of positive weight, for a partition of the floors and a function for each part. -/
+theorem pullΛ_eq_prod {R : CRRep δ} {x y : R.S.A.Obj} {T : ChartTriv R x} [(T.bld y).Partition] (hy : y ∈ T.V) {Λ : FormSpace δ → ℚ≥0} {Θ : (T.bld y).floorPieces → FormSpace δ → ℚ≥0} (hp : ∀ e : (T.bld y).Forms, IsProductAt (Λ (formClass (T.bld y) e)) Θ e) (w : R.S.A.P ⁻¹' {y}) (hw : 0 < pullΛ R Λ w.1) :
+    VanishesOnCyl (Forms.up _ (T.form y w)) ∧ pullΛ R Λ w.1 = ∏ p : (T.bld y).floorPieces, Θ p (formClass ((T.bld y).piece p) (Forms.up _ (pieceForm p (T.form y w)))) := by
   classical
   have h1 := pullΛ_form hy Λ w
   have h2 := hp (Forms.up _ (T.form y w))
-  have h3 := (pos_of_isProductAt h2 (h1 ▸ hw)).1
-  refine ⟨h3, h1.trans ?_⟩
   unfold IsProductAt at h2
+  have h3 : VanishesOnCyl (Forms.up _ (T.form y w)) := by
+    by_contra h4
+    rw [if_neg h4] at h2
+    exact absurd (h1.trans h2) hw.ne'
+  refine ⟨h3, h1.trans ?_⟩
   rw [if_pos h3] at h2
-  exact h2.trans (Finset.prod_congr rfl fun p _ => congrArg (fun e => Λ (formClass ((T.bld y).piece p) e)) (up_pieceForm p (T.form y w)).symm)
+  exact h2.trans (Finset.prod_congr rfl fun p _ => congrArg (fun e => Θ p (formClass ((T.bld y).piece p) e)) (up_pieceForm p (T.form y w)).symm)
 
-/-- Two vectors whose forms vanish on the trivial cylinders are equal if the form of the difference vanishes on the pieces. -/
-theorem eq_of_forms {R : CRRep δ} {x y : R.S.A.Obj} {T : ChartTriv R x} (hy : y ∈ T.V) {w w' : R.S.A.P ⁻¹' {y}} (h : VanishesOnCyl (Forms.up _ (T.form y w))) (h' : VanishesOnCyl (Forms.up _ (T.form y w')))
+/-- Two vectors whose forms vanish on the trivial cylinders are equal if the form of the difference vanishes on the parts. -/
+theorem eq_of_forms {R : CRRep δ} {x y : R.S.A.Obj} {T : ChartTriv R x} [(T.bld y).Partition] (hy : y ∈ T.V) {w w' : R.S.A.P ⁻¹' {y}} (h : VanishesOnCyl (Forms.up _ (T.form y w))) (h' : VanishesOnCyl (Forms.up _ (T.form y w')))
     (hd : ∀ c : (T.bld y).floorPieces, ∀ z ∈ pieceSet c, (T.form y (w - w')).1 z = 0) : w = w' := by
   have h1 : T.form y (w - w') = 0 := by
     refine Building.eq_zero_of_pieces (fun z hz => ?_) hd
@@ -69,6 +72,28 @@ theorem eq_of_forms {R : CRRep δ} {x y : R.S.A.Obj} {T : ChartTriv R x} (hy : y
     have e3 : (T.form y (w - w')).1 z = (T.form y w).1 z - (T.form y w').1 z := by rw [map_sub]; rfl
     exact e3.trans (by rw [e1, e2, sub_zero])
   exact sub_eq_zero.1 (ChartTriv.form_injective hy (h1.trans (map_zero _).symm))
+
+set_option maxHeartbeats 1000000 in
+/-- **A product formula along a germ of variations**, for a partition of the floors: if along the germ `Λ` is the product of functions `Λ_b` at the parts, then the weight of a vector is the product of the weights of its restrictions to the parts, and a vector of positive weight is determined by these restrictions, since it vanishes on the trivial cylinders. -/
+theorem isProductAlong_of_isProductAt [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] {R : CRRep δ} {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} {𝒜 : Ambient J Φ} {x : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)} {B : Type} [Fintype B] {xb : B → R.S.A.X.PObj.Level 1}
+    {Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))} {𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι} (𝔓 : PieceVariations T xb Tb 𝒜 𝔤) {Λ : FormSpace δ → ℚ≥0} {Λb : B → FormSpace δ → ℚ≥0}
+    (hp : ∀ᶠ u in 𝓝 (0 : 𝔤.V 0), u ∈ 𝔤.U → ∃ e : B ≃ (T.bld (𝔤.pt u)).floorPieces, (∀ b, RestrictsTo T (Tb b) (𝔤.pt u) (𝔤.ptb b u) (e b) fun w w' => ((𝔤.cb b) w').2 = 𝔤.n b u (𝔤.c w).2) ∧
+      ∀ e₁ : (T.bld (𝔤.pt u)).Forms, IsProductAt (Λ (formClass (T.bld (𝔤.pt u)) e₁)) (fun p => Λb (e.symm p)) e₁) : 𝔤.IsProductAlong (pullΛ R Λ) fun b => pullΛ R (Λb b) := by
+  classical
+  filter_upwards [hp, 𝔤.isOpen.mem_nhds 𝔤.zero_mem] with u h1 hu
+  have hV := 𝔓.mem_V u hu
+  obtain ⟨e', he', h2⟩ := h1 hu
+  have hp := pullΛ_eq_prod hV h2
+  constructor
+  · intro w hw hpos
+    choose w' h6 h7 using fun b => (he' b).exists_isPair (𝔓.mem_Vb b u hu) ⟨w, hw⟩
+    refine ⟨fun b => (w' b).1, fun b => ⟨(w' b).2, h6 b⟩, (hp ⟨w, hw⟩ hpos).2.trans ((e'.prod_comp _).symm.trans (Finset.prod_congr rfl fun b _ => ?_))⟩
+    exact (congrFun (congrArg Λb (e'.symm_apply_apply b)) _).trans (pullΛ_isPair (h7 b) (Λb b)).symm
+  · intro w w' hw hw' hpos hpos' hn
+    have hy : 𝔤.pt u ∈ 𝔤.c.φ.source := 𝔤.c.φ.symm_mapsTo (𝔤.maps_g hu)
+    have key : ∀ c : (T.bld (𝔤.pt u)).floorPieces, ∀ z ∈ pieceSet c, (T.form (𝔤.pt u) (⟨w, hw⟩ - ⟨w', hw'⟩)).1 z = 0 := e'.surjective.forall.2 fun b z hz =>
+      (he' b).form_eq_zero_of_chart ((𝔤.cb b).φ.symm_mapsTo (𝔤.maps_gb b hu)) (Polyfold.SBLocalization.map_chart_sub 𝔤.c hy (𝔤.n b u) (w := ⟨w, hw⟩) (w' := ⟨w', hw'⟩) (hn b)) hz
+    exact congrArg Subtype.val (eq_of_forms (w := ⟨w, hw⟩) (w' := ⟨w', hw'⟩) hV (hp ⟨w, hw⟩ hpos).1 (hp ⟨w', hw'⟩ hpos').1 key)
 
 namespace ConsistentPerturbation
 
@@ -94,23 +119,13 @@ theorem isProductAlong (𝔓 : PieceVariations T xb Tb 𝒜 𝔤) (hface : IsFac
     have h3 := 𝔤.continuousAt_pt.tendsto
     rw [𝔤.pt_zero] at h3
     exact ((continuous_g R).continuousAt.tendsto.comp h3).eventually (h.isOpen.mem_nhds hx)
-  filter_upwards [h1, h2, 𝔤.isOpen.mem_nhds 𝔤.zero_mem] with u h3 h4 hu
-  have hV := 𝔓.mem_V u hu
+  refine isProductAlong_of_isProductAt 𝔓 ?_
+  filter_upwards [h1, h2] with u h3 h4 hu
   obtain ⟨e', he'⟩ := hface.pieces u hu
-  have h8 : buildingClass δ (T.bld (𝔤.pt u)) ∈ 𝒰 := (buildingClass_bld T hV).symm ▸ h4
-  have h9 : ∀ p : (T.bld (𝔤.pt u)).floorPieces, buildingClass δ ((T.bld (𝔤.pt u)).piece p) ∈ 𝒰 := fun p => by
+  have h8 : buildingClass δ (T.bld (𝔤.pt u)) ∈ 𝒰 := (buildingClass_bld T (𝔓.mem_V u hu)).symm ▸ h4
+  exact ⟨e', he', h.product (T.bld (𝔤.pt u)) h8 fun p => by
     obtain ⟨b, rfl⟩ := e'.surjective p
-    exact (g_of_restrictsTo (he' b) (𝔓.mem_Vb b u hu)) ▸ h3 b
-  have hp := pullΛ_eq_prod hV (h.product (T.bld (𝔤.pt u)) h8 h9)
-  constructor
-  · intro w hw hpos
-    choose w' h6 h7 using fun b => (he' b).exists_isPair (𝔓.mem_Vb b u hu) ⟨w, hw⟩
-    refine ⟨fun b => (w' b).1, fun b => ⟨(w' b).2, h6 b⟩, (hp ⟨w, hw⟩ hpos).2.trans ((e'.prod_comp _).symm.trans (Finset.prod_congr rfl fun b _ => (pullΛ_isPair (h7 b) Λ).symm))⟩
-  · intro w w' hw hw' hpos hpos' hn
-    have hy : 𝔤.pt u ∈ 𝔤.c.φ.source := 𝔤.c.φ.symm_mapsTo (𝔤.maps_g hu)
-    have key : ∀ c : (T.bld (𝔤.pt u)).floorPieces, ∀ z ∈ pieceSet c, (T.form (𝔤.pt u) (⟨w, hw⟩ - ⟨w', hw'⟩)).1 z = 0 := e'.surjective.forall.2 fun b z hz =>
-      (he' b).form_eq_zero_of_chart ((𝔤.cb b).φ.symm_mapsTo (𝔤.maps_gb b hu)) (Polyfold.SBLocalization.map_chart_sub 𝔤.c hy (𝔤.n b u) (w := ⟨w, hw⟩) (w' := ⟨w', hw'⟩) (hn b)) hz
-    exact congrArg Subtype.val (eq_of_forms (w := ⟨w, hw⟩) (w' := ⟨w', hw'⟩) hV (hp ⟨w, hw⟩ hpos).1 (hp ⟨w', hw'⟩ hpos').1 key)
+    exact (g_of_restrictsTo (he' b) (𝔓.mem_Vb b u hu)) ▸ h3 b⟩
 
 include h hR hF in
 /-- **The branches at a solution are the products of the branches at its pieces, and the weights multiply.** Let `𝔤` be a germ of variations of the solution over `x` together with its pieces, which lie over the `x_b`. Let `S`, `S_b` be functions of the operators with `S(L) = ∏_b S_b(L_b)` whenever the

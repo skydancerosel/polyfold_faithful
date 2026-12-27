@@ -32,11 +32,21 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [HasProperEmbedding E Q] [CompactSpace Q]
 
-/-! ## 1. One piece -/
+/-! ## 1. One part -/
+
+/-- **The members of a chart near its centre have one floor and no trivial cylinders**, if this holds for the centre. The chart need not be full: its members near the centre are isomorphic to members of a full chart (`ChartData.IsFull.eventually_isPlain`). -/
+theorem ChartData.eventually_isPlain_glued {Z : ChartData δ} (h : (Z.glued Z.center Z.center_mem).IsPlain) : ∀ᶠ r in 𝓝 Z.center, ∀ hr : r ∈ Z.O, (Z.glued r hr).IsPlain := by
+  obtain ⟨A, hA, ⟨Φ⟩⟩ := SFT.Perturbation.exists_center (Z.glued Z.center Z.center_mem)
+  let Φ₀ : Building.Iso (Z.toFam.glued Z.toFam.center Z.toFam.center_mem) (A.glued A.center A.center_mem) := Φ
+  let C : FamChange Z.toFam A A.center_mem Φ₀ := (FamChange.nonempty _ Φ₀).some
+  filter_upwards [C.eventually_iso, eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually (hA.eventually_isPlain (h.iso Φ)))] with r r1 r2 hr
+  obtain ⟨hp, -⟩ := mem_toFam hr
+  obtain ⟨-, -, hq, F, -⟩ := r1 hp
+  exact r2 hp hq (γ := Z.glued r hr) F
 
 section One
 
-variable {y : Building H 3 (δ.δ 0).δ} {A : ChartData δ} {Xb : y.floorPieces → ChartData δ} (Φ : Building.Iso y (A.glued A.center A.center_mem)) (Φb : ∀ b, Building.Iso (y.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+variable {y : Building H 3 (δ.δ 0).δ} [y.Partition] {A : ChartData δ} {Xb : y.floorPieces → ChartData δ} (Φ : Building.Iso y (A.glued A.center A.center_mem)) (Φb : ∀ b, Building.Iso (y.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
   (db : y.floorPieces → DiscFam δ) (Λb : y.floorPieces → FormSpace δ → ℚ≥0) (Λ : FormSpace δ → ℚ≥0) (d : DiscFam δ) (σ : ℝ) (U : ∀ b, Set ((Xb b).Sp 0)) (𝒩 : PieceTest Φ Φb) (L : ℝ) (𝒜 : Set (Σ b, (NodedSurface.sigma (Xb b).Y).S)) (T : ∀ (x : A.Sp 0) (b), (NodedSurface.sigma (Xb b).Y).S → (surf A x).S)
   {ρ : A.Sp 0} {hρ : ρ ∈ A.O} {Z : ChartData δ} {Φ₀ : Building.Iso (Z.toFam.glued Z.toFam.center Z.toFam.center_mem) (A.glued ρ hρ)} (C : FamChange Z.toFam A hρ Φ₀)
 
@@ -48,11 +58,11 @@ def PieceGood (a m : chartEnds Xb → ℝ) (r : Z.Sp 0) : Prop :=
 
 variable {Φ Φb db Λb Λ d σ U 𝒩 L 𝒜 T}
 
-/-- **The conditions hold near the centre**, if they hold near `ρ` for the chart `A`, and the members of `Z` are plain. -/
-theorem exists_pieceGood {W : Set (Building H 3 (δ.δ 0).δ)} (hd : IsDiscField W d) (hW : Z.glued Z.center Z.center_mem ∈ W) (hpl : ∀ (r : Z.Sp 0) (hr : r ∈ Z.O), (Z.glued r hr).IsPlain) (hG : ∀ᶠ s in 𝓝 ρ, GoodAt Φ Φb db Λb Λ d σ U 𝒩 L 𝒜 T s)
+/-- **The conditions hold near the centre**, if they hold near `ρ` for the chart `A`, and the centre of `Z` is plain. -/
+theorem exists_pieceGood {W : Set (Building H 3 (δ.δ 0).δ)} (hd : IsDiscField W d) (hW : Z.glued Z.center Z.center_mem ∈ W) (hpl : (Z.glued Z.center Z.center_mem).IsPlain) (hG : ∀ᶠ s in 𝓝 ρ, GoodAt Φ Φb db Λb Λ d σ U 𝒩 L 𝒜 T s)
     (hT : ∀ e : chartEnds Xb, e.1 ∉ 𝒜 → ∀ ζ : ℂ, ‖ζ‖ < 1 → ζ ≠ 0 → SurfCont A id (fun x => T x e.1.1) ρ (((Xb e.1.1).𝓕.𝔅.free e.1.2 (chartEnds_mem e)).symm ζ)) :
     ∃ a m : chartEnds Xb → ℝ, (∀ e, 0 < a e) ∧ ∀ᶠ r in 𝓝 Z.center, PieceGood Φ Φb db Λb Λ d σ U 𝒩 L 𝒜 T C a m r := by
-  have hplρ : (A.glued ρ hρ).IsPlain := (hpl Z.center Z.center_mem).iso (α' := A.glued ρ hρ) Φ₀
+  have hplρ : (A.glued ρ hρ).IsPlain := hpl.iso (α' := A.glued ρ hρ) Φ₀
   obtain ⟨G₀, -⟩ := hG.self_of_nhds hρ
   have h0 : ∀ e : chartEnds Xb, ∃ a m : ℝ, 0 < a ∧ (e.1 ∉ 𝒜 → ∀ᶠ r in 𝓝 Z.center, ∀ (hp : r ∈ Z.toFam.O) (hq : C.f r ∈ A.O) (F : Building.Iso (Z.toFam.glued r hp) (A.glued (C.f r) hq)) (hpO : r ∈ Z.O), C.Over hp hq F → (A.glued (C.f r) hq).IsPlain → Z.glued r hpO ∈ W →
       ∀ G : DecAt A Xb db σ L 𝒜 T (C.f r) hq, G.D.CarriesDiscs d → ∀ (σ' : ℝ) (x : (Z.glued r hpO).dom.S), x = F.φ.symm.φ (G.Ψ₀.φ.φ (G.D.Θ (endAt G.Ψ e))) → ∀ h' ∈ normDiscs Z d σ' r hpO x,
@@ -63,10 +73,10 @@ theorem exists_pieceGood {W : Set (Building H 3 (δ.δ 0).δ)} (hd : IsDiscField
       exact ⟨a, m, ha, fun _ => h⟩
   choose a m ha h1 using h0
   refine ⟨a, m, ha, ?_⟩
-  filter_upwards [eventually_all.2 fun e => eventually_imp_distrib_left.2 (h1 e), hd.near Z hW, C.eventually_iso, eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually hG)] with r r1 r2 r3 r4 hO
+  filter_upwards [eventually_all.2 fun e => eventually_imp_distrib_left.2 (h1 e), hd.near Z hW, C.eventually_iso, eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually hG), ChartData.eventually_isPlain_glued hpl] with r r1 r2 r3 r4 r5 hO
   obtain ⟨hp, -⟩ := mem_toFam hO
   obtain ⟨-, -, hq, F, hF⟩ := r3 hp
-  have hplr : (A.glued (C.f r) hq).IsPlain := (hpl r hO).iso (α' := A.glued (C.f r) hq) F
+  have hplr : (A.glued (C.f r) hq).IsPlain := (r5 hO).iso (α' := A.glued (C.f r) hq) F
   exact ⟨hp, hq, F, hF, hplr, r4 hp, fun e he G hG σ' w hw h' hh' => r1 e he hp hq F hO hF hplr (r2 hO) G hG σ' w hw h' hh'⟩
 
 end One
@@ -75,7 +85,7 @@ end One
 
 variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
   {db : p.floorPieces → DiscFam δ} {Λb : p.floorPieces → FormSpace δ → ℚ≥0}
-  {x₀ : X.Sp 0} (hx₀ : x₀ ∈ X.O) {y₀ : (X.glued x₀ hx₀).floorPieces → Building H 3 (δ.δ 0).δ} (κ : (Σ c, (y₀ c).floorPieces) ≃ p.floorPieces) {A : (X.glued x₀ hx₀).floorPieces → ChartData δ} {Φc : ∀ c, Building.Iso (y₀ c) ((A c).glued (A c).center (A c).center_mem)}
+  {x₀ : X.Sp 0} (hx₀ : x₀ ∈ X.O) [(X.glued x₀ hx₀).Partition] {y₀ : (X.glued x₀ hx₀).floorPieces → Building H 3 (δ.δ 0).δ} [∀ c, (y₀ c).Partition] (κ : (Σ c, (y₀ c).floorPieces) ≃ p.floorPieces) {A : (X.glued x₀ hx₀).floorPieces → ChartData δ} {Φc : ∀ c, Building.Iso (y₀ c) ((A c).glued (A c).center (A c).center_mem)}
   {Ψp : ∀ c b', Building.Iso ((y₀ c).piece b') ((Xb (κ ⟨c, b'⟩)).glued (Xb (κ ⟨c, b'⟩)).center (Xb (κ ⟨c, b'⟩)).center_mem)}
 
 /-- **The composition near `q`.** For all charts `Z` at `q` and `Z_c` at the pieces `q_c`, all large `σ'`, and all large `L'`: every exact decomposition near the identity at `(σ', L')` of a building near `q` can be composed with decompositions at `(σ, L)` of its pieces, which are near parts of `p`. The composition is near the identity of `p`, and it carries the same fields of discs as the outer decomposition. -/
@@ -100,7 +110,7 @@ theorem exists_composition {d : (X.glued x₀ hx₀).floorPieces → DiscFam δ}
   let C : FamChange Z.toFam X hx₀ Φq.symm := (FamChange.nonempty _ _).some
   let Cc : ∀ c, FamChange (Zc c).toFam (A c) (hρ c) ((Φqc c).symm.trans (Θ c).symm) := fun c => (FamChange.nonempty _ _).some
   obtain ⟨𝒩o, T₁, o1, o2⟩ := exists_outerTest hx₀ Φq Φqc Θ hK hKd hV hKV C Cc
-  choose a m ha hP using fun c => exists_pieceGood (Cc c) (hd c) ((hd c).invariant _ _ ⟨Φqc c⟩ (hW c)) (fun r hr => (ChartData.isPlain_of_iso (by rw [cls_eq_of_iso (Φqc c)]; exact Building.cls_pieceBuilding_isConn c) ((Φqc c).top.trans (Building.top_pieceBuilding _ _ c)) hr (Building.Iso.refl _)).1) (hG c) (hT c)
+  choose a m ha hP using fun c => exists_pieceGood (Cc c) (hd c) ((hd c).invariant _ _ ⟨Φqc c⟩ (hW c)) ((Building.isPlain_piece c).iso (Φqc c)) (hG c) (hT c)
   have hσ : ∀ᶠ σ' : ℝ in atTop, ∀ c e, 1 ≤ a c e * Real.exp (σ' - σ) := eventually_all.2 fun c => eventually_all.2 fun e =>
     ((Real.tendsto_exp_atTop.comp (tendsto_atTop_add_const_right _ (-σ) tendsto_id)).const_mul_atTop (ha c e)).eventually_ge_atTop 1
   filter_upwards [hσ] with σ' hσ

@@ -106,9 +106,9 @@ theorem _root_.SFT.Building.pieceSet_subset {α : Building H 3 (δ.δ 0).δ} {W 
     Building.pieceSet b ⊆ W := fun _ hy =>
   NodedSurface.mem_of_pieceOf_eq (X := α.data.inner) hW (fun z z' h => hn z z' (BuildingData.mem_inner_nodes.1 h)) ((hx : _ = _).trans (hy : _ = _).symm) hxW
 
-/-- **The pieces of a member of a family come from ranges of floors**, which do not consist of trivial cylinders only; every point of the building at the centre which does not lie on a trivial cylinder lies in the range of exactly one of them. -/
-theorem exists_pieceRange [CompactSpace Q] {P F : Set (NodedSurface.sigma Y).S} {𝓕 : BuildingFamily B P F} {p : (𝓕.PSp N hB) 0} (hp : IsMember 𝓕 L β p) (ha : SameAreas (𝓕.agrees_parO p) H B.u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p) p.1).u) :
-    ∃ W : hp.bld.floorPieces → Set (NodedSurface.sigma Y).S, (∀ c, (∃ y ∈ W c, ¬ B.IsTrivialCyl y) ∧ Building.pieceSet c = 𝓕.prP p '' (W c ∩ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p.1)) ∧
+/-- **The parts of a member of a family come from ranges of floors**, which do not consist of trivial cylinders only; every point of the building at the centre which does not lie on a trivial cylinder lies in the range of exactly one of them. -/
+theorem exists_pieceRange [CompactSpace Q] {P F : Set (NodedSurface.sigma Y).S} {𝓕 : BuildingFamily B P F} {p : (𝓕.PSp N hB) 0} (hp : IsMember 𝓕 L β p) (ha : SameAreas (𝓕.agrees_parO p) H B.u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p) p.1).u) [hp.bld.Partition] :
+    ∃ W : hp.bld.floorPieces → Set (NodedSurface.sigma Y).S, (∀ c, (∃ y ∈ W c, ¬ B.IsTrivialCyl y) ∧ Building.pieceSet c = 𝓕.prP p '' (W c ∩ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p.1)) ∧ (∀ y ∈ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p.1), 𝓕.prP p y ∈ Building.pieceSet c ↔ y ∈ W c) ∧
       ∃ l h, h ≤ B.top ∧ B.IsRange (W c) l h ∧ GluedNextTo (B.Kept (W c)) l h p.1.1 ∧ floorIndex p.1.1 l = Building.pieceFloor c ∧ floorIndex p.1.1 h = Building.pieceFloor c) ∧
       ∀ y, ¬ B.IsTrivialCyl y → ∃! c, y ∈ W c := by
   have hk := 𝓕.agrees_parO p
@@ -117,9 +117,9 @@ theorem exists_pieceRange [CompactSpace Q] {P F : Set (NodedSurface.sigma Y).S} 
   have hnt : ∀ c, ∃ y ∈ W c, ¬ B.IsTrivialCyl y := fun c => by
     by_contra h1
     push Not at h1
-    exact Building.pieceBase_not c ((trivial_iff_glued hk hp.isBuilding ha (hW c) (hcl c) (h c)).2 h1 _ rfl)
-  have hR : ∀ c, _ := fun c => exists_range_of_part (β := β) (L := L) hk hp.dom (hW c) ⟨_, (rfl : Building.pieceBase c ∈ Building.pieceSet c)⟩ (h c) (Building.isPart_pieceSet c).node (fun ζ hζ => Building.floor_of_mem_pieceSet hζ) (B.Kept (W c))
-  refine ⟨W, fun c => ⟨hnt c, ?_, hR c⟩, fun y hy => ?_⟩
+    exact Building.pieceBase_not c ((trivial_iff_glued hk hp.isBuilding ha (hW c) (hcl c) (h c)).2 h1 _ (Building.pieceBase_mem_pieceSet c))
+  have hR : ∀ c, _ := fun c => exists_range_of_part (β := β) (L := L) hk hp.dom (hW c) ⟨_, Building.pieceBase_mem_pieceSet c⟩ (h c) (Building.isPart_pieceSet c).node (fun ζ hζ => Building.floor_of_mem_pieceSet hζ) (B.Kept (W c))
+  refine ⟨W, fun c => ⟨hnt c, ?_, h c, hR c⟩, fun y hy => ?_⟩
   · ext ζ
     constructor
     · intro hζ

@@ -1,5 +1,6 @@
 import SFT.Perturbation.CollarExistsNest
 import SFT.Perturbation.InductionNearGood
+import SFT.Perturbation.PlainNear
 
 /-!
 # A building with one floor: the collar formula and the coherence
@@ -47,20 +48,31 @@ theorem NearDecompositionId.mono {ρ : EndStraightening H} {p : Building H 3 (δ
 
 variable [HasProperEmbedding E Q]
 
+/-- **The building `y` is its only part**: the inclusion of every part is an isomorphism. This holds for a connected building with one floor and its connected pieces, and also for a block with one floor. -/
+def Building.IsWhole (y : Building H 3 (δ.δ 0).δ) [y.Partition] : Prop := ∀ b : y.floorPieces, ∃ f : Building.Iso (y.piece b) y, ∀ z, f.φ.φ z = y.pieceIncl b z
+
+theorem Building.IsWhole.subsingleton {y : Building H 3 (δ.δ 0).δ} [y.Partition] (h : y.IsWhole) (b b' : y.floorPieces) : b = b' := by
+  have h1 : ∀ b : y.floorPieces, ∀ z, z ∈ Building.pieceSet b := fun b z => by
+    obtain ⟨f, hf⟩ := h b
+    obtain ⟨w, hw⟩ := f.φ.φ.surjective z
+    exact (show range (y.pieceIncl b) = Building.pieceSet b from y.dom.range_incl _) ▸ ⟨w, (hf w).symm.trans hw⟩
+  by_contra hne
+  exact disjoint_left.1 (Building.Partition.disjoint hne) (h1 b (Building.pieceBase b)) (h1 b' (Building.pieceBase b))
+
 /-- **The decompositions near a building with one floor**: into the straightened member. -/
-theorem nearDecomposition_oneFloor {R : CRRep δ} {D : ClassData δ} {a : BClass H} (h : EndBlind R D a) {y : Building H 3 (δ.δ 0).δ} (hc : y.cls.IsConn) (ht : y.data.top = 0) (hy : buildingClass δ y ∈ D.U) {V : Set (Building H 3 (δ.δ 0).δ)}
+theorem nearDecomposition_oneFloor {R : CRRep δ} {D : ClassData δ} {K : Type} [DataKeys δ K] {a : K} (h : EndBlind R D a) {y : Building H 3 (δ.δ 0).δ} [y.Partition] (hy₁ : y.IsPlain) (hy₂ : y.IsWhole) (hy : buildingClass δ y ∈ D.U) {V : Set (Building H 3 (δ.δ 0).δ)}
     (hd : IsDiscField V D.d) (hV : y ∈ V) (hM : ∀ X : ChartData δ, X.IsFull → HasStraightMembers X D.d) :
     NearDecompositionId stdRho y (fun _ => D.d) fun {_ _ α} D' => D'.CarriesDiscs D.d ∧ (∀ x, ¬ α.data.IsTrivialCyl x) ∧ ∀ e : α.Forms, D'.IsCollarValue (fun _ => D.Λ) e (D.Λ (formClass α e)) := by
   intro X Xb Φ Φb hX hXb
-  have hsub := Building.subsingleton_floorPieces hc ht
+  have hsub := hy₂.subsingleton
   let b₀ : y.floorPieces := Classical.arbitrary _
-  obtain ⟨f₀, hf₀⟩ := Building.exists_pieceIso hc ht b₀
+  obtain ⟨f₀, hf₀⟩ := hy₂ b₀
   let Y := Xb b₀
   let g : Building.Iso y (Y.glued Y.center Y.center_mem) := f₀.symm.trans (Φb b₀)
   let Φ₀ : Building.Iso (X.toFam.glued X.toFam.center X.toFam.center_mem) (Y.glued Y.center Y.center_mem) := Φ.symm.trans g
   let C : FamChange X.toFam Y Y.center_mem Φ₀ := (FamChange.nonempty _ Φ₀).some
   have hVY : Y.glued Y.center Y.center_mem ∈ V := hd.invariant _ _ ⟨g⟩ hV
-  have hpl : (Y.glued Y.center Y.center_mem).IsPlain := (ChartData.isPlain_of_iso (X := Y) (by rw [cls_eq_of_iso g]; exact hc) (g.top.trans ht) Y.center_mem (Building.Iso.refl _)).1
+  have hpl : (Y.glued Y.center Y.center_mem).IsPlain := hy₁.iso g
   have hVY' := hVY
   -- the members which are straightened have the same coordinates
   have hf : (Y.B.neg ∪ Y.B.pos).Finite := Y.hB.finite_neg.union Y.hB.finite_pos
@@ -91,7 +103,7 @@ theorem nearDecomposition_oneFloor {R : CRRep δ} {D : ClassData δ} {a : BClass
   have hC₀ : Core Y C₀ := ⟨isCompact_iUnion fun i => 𝒩.compact b₀ i, fun z hz => let ⟨i, hi⟩ := mem_iUnion.1 hz; 𝒩.off b₀ i z hi⟩
   have hvis := visible_center hC₀
   filter_upwards [h1 ℓ (U b₀ ∩ ((⋂ z, Uz z) ∩ {q | q ∈ Y.O → ∀ x ∈ C₀, x ∈ MultiDisks.dom Y.𝓕.𝔅.𝒟 (gluePar q.1)})) (inter_mem (hU b₀) (inter_mem hW (hvis.mono fun q hq hO x hx => (hq hO x hx).1)))] with L h2
-  filter_upwards [C.eventually_iso, eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually h2), eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually hW), hN] with x c1 c2 c3 c4 hx
+  filter_upwards [C.eventually_iso, eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually h2), eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually hW), hN, eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually ((hXb b₀).eventually_isPlain hpl))] with x c1 c2 c3 c4 c5 hx
   obtain ⟨hx', -⟩ := mem_toFam hx
   obtain ⟨-, -, hr, Ψx, hΨx⟩ := c1 hx'
   obtain ⟨q', hq', ⟨u1, u2, u3⟩, ha, D', hD', hΘ, hval⟩ := c2 hx' hr
@@ -126,16 +138,16 @@ theorem nearDecomposition_oneFloor {R : CRRep δ} {D : ClassData δ} {a : BClass
     refine ⟨h₂, h', k3, k5, eventually_of_pr hz ?_⟩
     filter_upwards [k2, k4, (MultiDisks.isOpen_core (𝒟 := Y.𝓕.𝔅.𝒟) (a := gluePar q'.1)).mem_nhds (free_mem_core hz q')] with w w1 w2 w3
     rw [hΘ w (MultiDisks.core_subset_dom w3), k6, w1, w2]
-  · exact (ChartData.isPlain_of_iso (X := Y) (by rw [cls_eq_of_iso g]; exact hc) (g.top.trans ht) hr (Building.Iso.refl _)).1.not_cyl
+  · exact (c5 hx' hr (Building.Iso.refl _)).not_cyl
 
 /-- **The collar formula near a connected building with one floor**, with the data of the class itself. -/
-theorem isCollarAt_oneFloor {R : CRRep δ} {D : ClassData δ} {a : BClass H} (h : EndBlind R D a) {y : Building H 3 (δ.δ 0).δ} (hc : y.cls.IsConn) (ht : y.data.top = 0) (hy : buildingClass δ y ∈ D.U) {V : Set (Building H 3 (δ.δ 0).δ)}
+theorem isCollarAt_oneFloor {R : CRRep δ} {D : ClassData δ} {K : Type} [DataKeys δ K] {a : K} (h : EndBlind R D a) {y : Building H 3 (δ.δ 0).δ} [y.Partition] (hy₁ : y.IsPlain) (hy₂ : y.IsWhole) (hy : buildingClass δ y ∈ D.U) {V : Set (Building H 3 (δ.δ 0).δ)}
     (hd : IsDiscField V D.d) (hV : y ∈ V) (hM : ∀ X : ChartData δ, X.IsFull → HasStraightMembers X D.d) : IsCollarAt stdRho y (fun _ => D.d) (fun _ => D.Λ) D.Λ :=
-  (nearDecomposition_oneFloor h hc ht hy hd hV hM).mono fun _ h => h.2.2
+  (nearDecomposition_oneFloor h hy₁ hy₂ hy hd hV hM).mono fun _ h => h.2.2
 
 /-- **The field of discs is coherent with itself** near a connected building with one floor. -/
-theorem isCoherentAt_oneFloor {R : CRRep δ} {D : ClassData δ} {a : BClass H} (h : EndBlind R D a) {y : Building H 3 (δ.δ 0).δ} (hc : y.cls.IsConn) (ht : y.data.top = 0) (hy : buildingClass δ y ∈ D.U) {V : Set (Building H 3 (δ.δ 0).δ)}
+theorem isCoherentAt_oneFloor {R : CRRep δ} {D : ClassData δ} {K : Type} [DataKeys δ K] {a : K} (h : EndBlind R D a) {y : Building H 3 (δ.δ 0).δ} [y.Partition] (hy₁ : y.IsPlain) (hy₂ : y.IsWhole) (hy : buildingClass δ y ∈ D.U) {V : Set (Building H 3 (δ.δ 0).δ)}
     (hd : IsDiscField V D.d) (hV : y ∈ V) (hM : ∀ X : ChartData δ, X.IsFull → HasStraightMembers X D.d) : IsCoherentAt stdRho y (fun _ => D.d) D.d :=
-  (nearDecomposition_oneFloor h hc ht hy hd hV hM).mono fun _ h => ⟨h.1, fun x _ hx => absurd hx (h.2.1 x)⟩
+  (nearDecomposition_oneFloor h hy₁ hy₂ hy hd hV hM).mono fun _ h => ⟨h.1, fun x _ hx => absurd hx (h.2.1 x)⟩
 
 end SFT

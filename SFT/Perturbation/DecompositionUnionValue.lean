@@ -31,7 +31,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 namespace PieceDecs
 
-variable {ρ : EndStraightening H} {L : ℝ} {α : Building H 3 (δ.δ 0).δ} {K : α.floorPieces → Type} {d : ∀ c, K c → DiscFam δ} {β : ∀ c, K c → Building H 3 (δ.δ 0).δ} {P : PieceDecs ρ L α d β}
+variable {ρ : EndStraightening H} {L : ℝ} {α : Building H 3 (δ.δ 0).δ} [α.Partition] {K : α.floorPieces → Type} {d : ∀ c, K c → DiscFam δ} {β : ∀ c, K c → Building H 3 (δ.δ 0).δ} {P : PieceDecs ρ L α d β}
   [∀ c, Finite (K c)]
 
 theorem mem_shallow_iff {M : ℝ} {c : α.floorPieces} {p : Σ b, (β c b).dom.S} : (ix c p : Pt β) ∈ P.union.shallow M ↔ p ∈ (P.inn c).shallow M := by

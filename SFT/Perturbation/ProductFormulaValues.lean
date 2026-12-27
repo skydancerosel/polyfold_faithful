@@ -51,7 +51,7 @@ variable [HasProperEmbedding E Q]
 /-! ## 2. The values of an end-blind functor -/
 
 /-- **A depth for one set `M`** of (EB). -/
-theorem EBSet.exists_depth {R : CRRep δ} {Λ : FormSpace δ → ℚ≥0} {Up : Set (BldSpace δ)} {a : BClass H} (C : EBSet R Λ Up a) (hUp : Up ⊆ classSet δ a) {X : ChartData δ} (hX : X.IsFull) (hqa : (X.glued X.center X.center_mem).cls = a) :
+theorem EBSet.exists_depth {R : CRRep δ} {Λ : FormSpace δ → ℚ≥0} {Up : Set (BldSpace δ)} {K : Type} [DataKeys δ K] {a : K} (C : EBSet R Λ Up a) (hUp : Up ⊆ DataKeys.memSet a) {X : ChartData δ} (hX : X.IsFull) (hqa : (X.glued X.center X.center_mem).cls = DataKeys.cls (δ := δ) a) :
     ∃ ℓ : ℝ, ∀ᶠ r in 𝓝 X.center, ∀ (hr : r ∈ X.O) (γ : Building H 3 (δ.δ 0).δ), buildingClass δ γ ∈ C.M → ∀ e : (X.glued r hr).dom.Iso γ.dom, BuildingData.AgreesAlong e (X.glued r hr).data γ.data (ChartData.hidden r ℓ) → SameAlong Λ e := by
   by_contra hcon
   have h1 : ∀ m : ℕ, ∃ r ∈ Metric.ball X.center (1 / ((m : ℝ) + 1)), ∃ (hr : r ∈ X.O) (γ : Building H 3 (δ.δ 0).δ), buildingClass δ γ ∈ C.M ∧ ∃ e : (X.glued r hr).dom.Iso γ.dom, BuildingData.AgreesAlong e (X.glued r hr).data γ.data (ChartData.hidden r (m : ℝ)) ∧ ¬ SameAlong Λ e := fun m => by
@@ -65,7 +65,7 @@ theorem EBSet.exists_depth {R : CRRep δ} {Λ : FormSpace δ → ℚ≥0} {Up : 
   exact hne m hm
 
 /-- **A depth for `U_a`**: the values of `Λ_a` at `Ψ(r)` and at the buildings of `U_a` which agree with `Ψ(r)` up to this depth are the same. -/
-theorem EndBlind.exists_depth {R : CRRep δ} {D : ClassData δ} {a : BClass H} (h : EndBlind R D a) (hUp : D.Up ⊆ classSet δ a) {X : ChartData δ} (hX : X.IsFull) (hqa : (X.glued X.center X.center_mem).cls = a) :
+theorem EndBlind.exists_depth {R : CRRep δ} {D : ClassData δ} {K : Type} [DataKeys δ K] {a : K} (h : EndBlind R D a) (hUp : D.Up ⊆ DataKeys.memSet a) {X : ChartData δ} (hX : X.IsFull) (hqa : (X.glued X.center X.center_mem).cls = DataKeys.cls (δ := δ) a) :
     ∃ ℓ : ℝ, ∀ᶠ r in 𝓝 X.center, ∀ (hr : r ∈ X.O) (γ : Building H 3 (δ.δ 0).δ), buildingClass δ γ ∈ D.U → ∀ e : (X.glued r hr).dom.Iso γ.dom, BuildingData.AgreesAlong e (X.glued r hr).data γ.data (ChartData.hidden r ℓ) → SameAlong D.Λ e := by
   obtain ⟨k, C, -, hcov⟩ := h
   choose ℓ hℓ using fun j => (C j).exists_depth hUp hX hqa
@@ -82,7 +82,7 @@ section Iso
 variable {α β : Building H 3 (δ.δ 0).δ}
 
 /-- **Restrictions to the pieces and isomorphisms.** -/
-theorem Building.resForm_act (f : Building.Iso α β) {c : α.floorPieces} {c' : β.floorPieces} (g : Building.Iso (α.piece c) (β.piece c')) (hg : ∀ y, β.pieceIncl c' (g.φ.φ y) = f.φ.φ (α.pieceIncl c y)) (e : α.Forms) : g.actCLE (α.resForm c e) = β.resForm c' (f.actCLE e) := by
+theorem Building.resForm_act [α.Partition] [β.Partition] (f : Building.Iso α β) {c : α.floorPieces} {c' : β.floorPieces} (g : Building.Iso (α.piece c) (β.piece c')) (hg : ∀ y, β.pieceIncl c' (g.φ.φ y) = f.φ.φ (α.pieceIncl c y)) (e : α.Forms) : g.actCLE (α.resForm c e) = β.resForm c' (f.actCLE e) := by
   refine (g.corr_act (α.resForm c e)).unique_right fun ζ v => ?_
   have hD : g.φ.D ζ v = f.φ.D (α.pieceIncl c ζ) v := by
     have a1 := tm_comp (X := (α.piece c).dom) (Y := (β.piece c').dom) (Z := β.dom) (g := β.pieceIncl c') (f := g.φ.φ) (x := ζ) ((β.agree_piece c').emb.mdiff _) (g.φ.φ.contMDiff.mdifferentiableAt (by simp)) v
@@ -97,19 +97,22 @@ theorem Building.resForm_act (f : Building.Iso α β) {c : α.floorPieces} {c' :
   exact (congrArg (fun z => (f.actCLE e).eval z (f.φ.D (α.pieceIncl c ζ) v)) (hg ζ)).trans (f.corr_act e (α.pieceIncl c ζ) v)
 
 /-- **The product formula is invariant under isomorphisms.** -/
-theorem isProductAt_of_iso {𝒟 : BClass H → ClassData δ} {Λ : FormSpace δ → ℚ≥0} (f : Building.Iso α β) {e : α.Forms} (h : IsProductAt (Λ (formClass β (f.actCLE e))) (fun c => (𝒟 (β.piece c).cls).Λ) (f.actCLE e)) :
-    IsProductAt (Λ (formClass α e)) (fun c => (𝒟 (α.piece c).cls).Λ) e := by
+theorem isProductAt_of_iso {K : Type} [DataKeys δ K] {a : K} {𝒟 : K → ClassData δ} {Λ : FormSpace δ → ℚ≥0} (hα : DataKeys.Mem a α) (f : Building.Iso α β) {e : α.Forms} (h : letI := DataKeys.part a β; IsProductAt (Λ (formClass β (f.actCLE e))) (fun c => (𝒟 (DataKeys.key a β c)).Λ) (f.actCLE e)) :
+    letI := DataKeys.part a α; IsProductAt (Λ (formClass α e)) (fun c => (𝒟 (DataKeys.key a α c)).Λ) e := by
   classical
-  obtain ⟨κ, hκ, hg⟩ := Building.exists_piecesEquiv f
+  letI := DataKeys.part a α
+  letI := DataKeys.part a β
+  obtain ⟨κ, hκ, hg⟩ := Building.exists_partsEquiv f (DataKeys.carries a α β hα f)
   choose g hg using hg
+  have hk : ∀ c, DataKeys.key a β (κ c) = DataKeys.key a α c := fun c => DataKeys.key_iso a α β hα f c (κ c) (g c) (hg c)
   unfold IsProductAt at h ⊢
   rw [formClass_iso] at h
   have h1 : Building.VanishesOnCyl (f.actCLE e) ↔ Building.VanishesOnCyl e := ⟨fun h => by
     have h2 := h.iso f.symm
     rwa [actCLE_symm] at h2, fun h => h.iso f⟩
-  have h2 : ∏ c : α.floorPieces, (𝒟 (α.piece c).cls).Λ (formClass (α.piece c) (α.resForm c e)) = ∏ c : β.floorPieces, (𝒟 (β.piece c).cls).Λ (formClass (β.piece c) (β.resForm c (f.actCLE e))) :=
+  have h2 : ∏ c : α.floorPieces, (𝒟 (DataKeys.key a α c)).Λ (formClass (α.piece c) (α.resForm c e)) = ∏ c : β.floorPieces, (𝒟 (DataKeys.key a β c)).Λ (formClass (β.piece c) (β.resForm c (f.actCLE e))) :=
     Fintype.prod_bijective κ hκ _ _ fun c => by
-      rw [cls_eq_of_iso (g c), ← Building.resForm_act f (g c) (hg c) e, formClass_iso]
+      rw [hk c, ← Building.resForm_act f (g c) (hg c) e, formClass_iso]
   rw [h, h2]
   exact if_congr h1 rfl rfl
 

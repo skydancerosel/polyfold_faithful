@@ -10,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 * `imageVec_tangentMor`: the derivative of an invariant map is invariant under `Tφ`;
 * `kerCarrier_conjOp`, `boundaryCarrier_tangentMor`: the kernels of the operators, and the reduced tangent vectors in them, are carried by `Tφ`;
-* **`IsRegularValue.face_all`**: at a regular value the condition at the boundary points holds at every object over the boundary point.
+* **`MarkedPerturbation.face_all`**: at a regular value the condition at the boundary points holds at every object over the boundary point.
 -/
 
 set_option autoImplicit false

@@ -133,9 +133,9 @@ theorem uniqueEndsNearId (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.f
 theorem uniqueNearId (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : UniqueNearId p db := (uniqueEndsNearId p db).uniqueNearId
 
 /-- **The collar formula defines one functor near `p`.** -/
-theorem collarUnique (R : CRRep δ) : CollarUnique R := collarUnique_of_uniqueNearId uniqueNearId
+theorem collarUnique {K : Type} [DataKeys δ K] (R : CRRep δ) : CollarUnique K R := collarUnique_of_uniqueNearId fun p => uniqueNearId p
 
 /-- **Coherent fields of discs exist.** -/
-theorem coherentDiscsExist (R : CRRep δ) : CoherentDiscsExist R := coherentDiscsExist_of_uniqueEnds fun p db _ _ _ => uniqueEndsNearId p db
+theorem coherentDiscsExist {K : Type} [PartKeys δ K] (R : CRRep δ) : CoherentDiscsExist K R := coherentDiscsExist_of_uniqueEnds fun p _ db _ _ _ => uniqueEndsNearId p db
 
 end SFT

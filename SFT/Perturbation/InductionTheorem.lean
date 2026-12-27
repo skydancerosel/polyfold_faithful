@@ -82,15 +82,15 @@ theorem ConsistentPerturbation.theta_eq_prod {R : CRRep δ} {𝒰 : Set (BldSpac
 /-! ## 3. The recursion -/
 
 /-- **The induction step for the class `a`**: if the classes without holomorphic buildings have the empty data, and the data of the other classes before `a` satisfy the conditions, then there are data `D` for `a` with which the conditions hold for `a`. The data of the other classes are not changed. -/
-def InductionStep (R : CRRep δ) (ρ : EndStraightening H) (a : BClass H) : Prop :=
-  ∀ 𝒟 : BClass H → ClassData δ, (∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) → (∀ b ∉ emptyClasses δ, BClass.Lt δ b a → IsGood R ρ 𝒟 b) →
+def InductionStep {K : Type} [DataKeys δ K] (R : CRRep δ) (ρ : EndStraightening H) (a : K) : Prop :=
+  ∀ 𝒟 : K → ClassData δ, (∀ b, DataKeys.IsEmpty (δ := δ) b → 𝒟 b = ClassData.empty) → (∀ b, ¬ DataKeys.IsEmpty (δ := δ) b → DataKeys.Lt δ b a → IsGood R ρ 𝒟 b) →
     ∃ D : ClassData δ, IsGood R ρ (open Classical in Function.update 𝒟 a D) a
 
 /-- **Data for all classes at once**, from the induction step. -/
-theorem exists_isGood (hc : ModuliCompact δ) {R : CRRep δ} {ρ : EndStraightening H} (hstep : ∀ a ∉ emptyClasses δ, InductionStep R ρ a) :
-    ∃ 𝒟 : BClass H → ClassData δ, (∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) ∧ ∀ a ∉ emptyClasses δ, IsGood R ρ 𝒟 a := by
+theorem exists_isGood {K : Type} [DataKeys δ K] (hc : ModuliCompact δ) {R : CRRep δ} {ρ : EndStraightening H} (hstep : ∀ a : K, ¬ DataKeys.IsEmpty (δ := δ) a → InductionStep R ρ a) :
+    ∃ 𝒟 : K → ClassData δ, (∀ b, DataKeys.IsEmpty (δ := δ) b → 𝒟 b = ClassData.empty) ∧ ∀ a, ¬ DataKeys.IsEmpty (δ := δ) a → IsGood R ρ 𝒟 a := by
   classical
-  refine exists_recursion (BClass.lt_wf δ) (emptyClasses δ) (fun _ => ClassData.empty) (IsGood R ρ) ?_ ?_ fun _ _ _ => BClass.Lt.trans
+  refine exists_recursion (DataKeys.lt_wf (δ := δ)) {b : K | DataKeys.IsEmpty (δ := δ) b} (fun _ => ClassData.empty) (IsGood R ρ) ?_ ?_ fun _ _ _ => DataKeys.Lt.trans
   · exact fun 𝒟 𝒟' a _ h0 h0' he hlt h => h.congr hc h0 h0' he hlt
   · intro 𝒟 a ha h0 h
     obtain ⟨D, hD⟩ := hstep a ha 𝒟 h0 h
@@ -131,14 +131,6 @@ include h0 hg in
 /-- The solutions of `Λ` are the solutions of the `Λ_a`, with `t = 1`. -/
 theorem solution_iff_mem_sols {α : Building H 3 (δ.δ 0).δ} : (buildingClass δ α ∈ unionU 𝒟 ∧ 0 < unionΛ 𝒟 (formClass α α.cr)) ↔ (buildingClass δ α, (1 : ℝ)) ∈ (𝒟 α.cls).sols := by
   rw [mem_unionU h0 hg, unionΛ_formClass, ClassData.mem_sols_one]
-
-/-- If all pieces of `α` have classes with holomorphic buildings, then so has `α`. -/
-theorem cls_notMem_of_pieces {α : Building H 3 (δ.δ 0).δ} (h : ∀ p : α.floorPieces, (α.piece p).cls ∉ emptyClasses δ) : α.cls ∉ emptyClasses δ := fun ha => by
-  have h1 : ∀ p : α.floorPieces, maxHeight δ (α.piece p).inv ≠ 0 := fun p => by rw [← Building.height_cls]; exact h p
-  have h2 := Building.sum_maxHeight_le h1
-  have h3 : maxHeight δ α.inv = 0 := by rw [← Building.height_cls]; exact ha
-  let p₀ : α.floorPieces := Classical.arbitrary _
-  exact h1 p₀ (le_antisymm (((Finset.single_le_sum (f := fun p : α.floorPieces => maxHeight δ (α.piece p).inv) (fun _ _ => zero_le) (Finset.mem_univ p₀)).trans h2).trans h3.le) zero_le)
 
 include h0 hg in
 /-- **(P3)** for all `t`: the solutions are the products of solutions. -/
@@ -202,6 +194,7 @@ theorem consistentPerturbation_union (hR : R.S.A.E.IsScFredholmSectionFunctor R.
     by_cases hct : α.cls.IsConn ∧ α.data.top = 0
     · exact isProductAt_of_isConn hct.1 hct.2 fun p => unionΛ_formClass 𝒟 α e
     · have h3 := (hg _ (notMem_emptyClasses h0 h1)).product α h1 (fun hc => Nat.one_le_iff_ne_zero.2 fun ht => hct ⟨hc, ht⟩) (fun p => (mem_unionU h0 hg).1 (h2 p)) e
+      change IsProductAt _ (fun p => (𝒟 (α.piece p).cls).Λ) e at h3
       unfold IsProductAt at h3 ⊢
       simpa only [unionΛ_formClass] using h3
   case solution_iff =>

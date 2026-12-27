@@ -162,7 +162,7 @@ end Frames
 
 section Fit
 
-open SFT.Filler (emC PairFrameAt exists_pairFrame_fit exists_pairFrame_fit_node)
+open SFT.Filler (emC PairFrameAt exists_pairFrame_fit_asy exists_pairFrame_fit_node_asy)
 
 variable [T2Space Q] {X : ChartData δ} (𝒜 : Ambient J (emC X.L)) (h : (endSystem δ X.hB).IsSmoothCylMap J.Jtilde X.B.a X.B.u)
 
@@ -179,28 +179,34 @@ theorem glTwist_iface {hB : B.IsBuilding 3 (δ.δ 0).δ} {x : (GSp δ hB N) 0} (
   have h5 : (0 : ℝ) < Real.exp 4 - Real.exp 1 := sub_pos.2 (Real.exp_lt_exp.2 (by norm_num))
   exact ((mul_pos hT h5).trans h4).le
 
-/-- **Frames at all necks which are fitted to the twists.** They can be used for all `x` with the twists of the building at the interfaces and with positive real gluing parameters, or `0`, at the nodes. -/
-theorem exists_pairFrames_twist (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hl : ∀ m, (bld X.hB).IsLevel δ m) : ∃ T : ∀ j, PairFrameAt 𝒜 h j, ∀ x : (GSp δ X.hB X.N) 0, x ∈ glueDom X.hB →
+/-- `exists_pairFrames_twist`, with frames which tend to their limits with all derivatives and all weights. -/
+theorem exists_pairFrames_twist_asy (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hl : ∀ m, (bld X.hB).IsLevel δ m) : ∃ T : ∀ j, PairFrameAt 𝒜 h j, (∀ j, (T j).IsAsy) ∧ ∀ x : (GSp δ X.hB X.N) 0, x ∈ glueDom X.hB →
     (∀ z, ((ZSp.par x.2.2).1 z).2.2.2 = ((ZSp.par X.v₀).1 z).2.2.2) → (∀ e, 0 ≤ (x.2.1 e).re ∧ (x.2.1 e).im = 0) → ∀ j : GluedPairs x, ∃ n : ℤ, (T j.1).ϑ₁ + (T j.1).ϑ₂ = glTwist (pairGl x j.1) + n := by
-  have key : ∀ j, ∃ T : PairFrameAt 𝒜 h j, ∀ x : (GSp δ X.hB X.N) 0, x ∈ glueDom X.hB → (∀ z, ((ZSp.par x.2.2).1 z).2.2.2 = ((ZSp.par X.v₀).1 z).2.2.2) → (∀ e, 0 ≤ (x.2.1 e).re ∧ (x.2.1 e).im = 0) →
+  have key : ∀ j, ∃ T : PairFrameAt 𝒜 h j, T.IsAsy ∧ ∀ x : (GSp δ X.hB X.N) 0, x ∈ glueDom X.hB → (∀ z, ((ZSp.par x.2.2).1 z).2.2.2 = ((ZSp.par X.v₀).1 z).2.2.2) → (∀ e, 0 ≤ (x.2.1 e).re ∧ (x.2.1 e).im = 0) →
       pairGl x j ≠ 0 → ∃ n : ℤ, T.ϑ₁ + T.ϑ₂ = glTwist (pairGl x j) + n := by
     rintro (z | e)
     · obtain ⟨P, hP⟩ := X.hB.exists_orbit (iface_punct z).1
       obtain ⟨γ, hγ, hγ'⟩ := X.L.mem _ P hP
       obtain ⟨ψ, hψ⟩ := lemma_18_13_std (J := J) P.2 γ hγ
-      obtain ⟨T, t1, t2, -⟩ := exists_pairFrame_fit 𝒜 h hB z hP hγ' hψ ⟨γ, hγ, hψ⟩
-      refine ⟨T, fun x hx h1 _ h0 => ?_⟩
+      obtain ⟨T, t1, t2, -, -, -, t6⟩ := exists_pairFrame_fit_asy 𝒜 h hB z hP hγ' hψ ⟨γ, hγ, hψ⟩
+      refine ⟨T, t6, fun x hx h1 _ h0 => ?_⟩
       obtain ⟨m, hm⟩ := glTwist_iface hx z h0
       refine ⟨-m, ?_⟩
       rw [hm, t1, t2, h1]; push_cast; ring
     · obtain ⟨g, l, Fr⟩ := exists_constFrame 𝒜 (X.B.u (nodeL e))
-      obtain ⟨T, t1, t2, -⟩ := exists_pairFrame_fit_node 𝒜 h hl e Fr
-      refine ⟨T, fun x _ _ h2 _ => ⟨0, ?_⟩⟩
+      obtain ⟨T, t1, t2, -, -, -, t6⟩ := exists_pairFrame_fit_node_asy 𝒜 h hl e Fr
+      refine ⟨T, t6, fun x _ _ h2 _ => ⟨0, ?_⟩⟩
       have h3 : Complex.arg (x.2.1 e) = 0 := Complex.arg_eq_zero_iff.2 (h2 e)
       change _ = -Complex.arg (x.2.1 e) / (2 * Real.pi) + _
       rw [t1, t2, h3]; simp
-  choose T hT using key
-  exact ⟨T, fun x h1 h2 h3 j => hT j.1 x h1 h2 h3 j.2⟩
+  choose T hT' hT using key
+  exact ⟨T, hT', fun x h1 h2 h3 j => hT j.1 x h1 h2 h3 j.2⟩
+
+/-- **Frames at all necks which are fitted to the twists.** They can be used for all `x` with the twists of the building at the interfaces and with positive real gluing parameters, or `0`, at the nodes. -/
+theorem exists_pairFrames_twist (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hl : ∀ m, (bld X.hB).IsLevel δ m) : ∃ T : ∀ j, PairFrameAt 𝒜 h j, ∀ x : (GSp δ X.hB X.N) 0, x ∈ glueDom X.hB →
+    (∀ z, ((ZSp.par x.2.2).1 z).2.2.2 = ((ZSp.par X.v₀).1 z).2.2.2) → (∀ e, 0 ≤ (x.2.1 e).re ∧ (x.2.1 e).im = 0) → ∀ j : GluedPairs x, ∃ n : ℤ, (T j.1).ϑ₁ + (T j.1).ϑ₂ = glTwist (pairGl x j.1) + n :=
+  let ⟨T, _, hT⟩ := exists_pairFrames_twist_asy 𝒜 h hB hl
+  ⟨T, hT⟩
 
 end Fit
 

@@ -1,5 +1,6 @@
 import SFT.Perturbation.InductionStatements
 import SFT.Perturbation.InductionCylOrbit
+import SFT.Perturbation.PartKeys
 import SFT.Building.DropCylinderDrop
 import SFT.Building.PartTransitionNat
 
@@ -37,16 +38,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-! ## 1. Parts of a building -/
 
-/-- **A part `y = p|_c` of `p`**: the building of the kept floors of a range of floors `W`, with the inclusion `ε`. -/
-structure PartData (p : Building H 3 (δ.δ 0).δ) where
-  W : Set p.dom.S
-  l : ℕ
-  h : ℕ
-  y : Building H 3 (δ.δ 0).δ
-  ε : y.dom.S → p.dom.S
-  range : p.data.IsRange W l h
-  drop : BuildingData.IsDrop p.data W h y.data ε
-
 variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem))
 
 /-- **The place of the part `p|_c` in `p`**, in the charts `X` at `p` and `X_c` at `p|_c`: the point `s` of the surface of `X` belongs to the point `z` of the surface of `X_c`, if `[s] = Φ(ε(Φ_c⁻¹([z])))` at the centres. -/
@@ -57,12 +48,15 @@ def partRel (P : PartData p) {Xc : ChartData δ} (Φc : Building.Iso P.y (Xc.glu
 abbrev PartTest (P : PartData p) {Xc : ChartData δ} (Φc : Building.Iso P.y (Xc.glued Xc.center Xc.center_mem)) : Type :=
   NearTest (fun _ : Unit => NodedSurface.sigma Xc.Y) (NodedSurface.sigma X.Y) (fun _ => Xc.B.punct ∪ (NodedSurface.sigma Xc.Y).nodalPts) (fun _ => partRel Φ P Φc)
 
-/-- **A finite family of parts which contains every range of floors** `[l, h]`, `h ≤ top` (without this bound a range without unpaired positive punctures would occur for all large `h`), with a full chart `X_i` at every part, a neighbourhood `U_i` of its centre, and a test. -/
-structure PartCover where
+variable {K : Type} [CompactSpace Q] [HasProperEmbedding E Q] [PartKeys δ K]
+
+/-- **A finite family of parts which contains every fitting range of floors** `[l, h]`, `h ≤ top` (without this bound a range without unpaired positive punctures would occur for all large `h`), with a full chart `X_i` at every part, a neighbourhood `U_i` of its centre, and a test. -/
+structure PartCover (a : K) where
   ι : Type
   fin : Finite ι
   P : ι → PartData p
-  all : ∀ W l h, h ≤ p.data.top → p.data.IsRange W l h → (∃ x ∈ W, ¬ p.data.IsTrivialCyl x) → ∃ i, (P i).W = W ∧ (P i).l = l ∧ (P i).h = h
+  fits : ∀ i, PartKeys.Fits a p (P i)
+  all : ∀ W l h, h ≤ p.data.top → p.data.IsRange W l h → (∃ x ∈ W, ¬ p.data.IsTrivialCyl x) → (∀ P : PartData p, P.W = W → P.l = l → P.h = h → PartKeys.Fits a p P) → ∃ i, (P i).W = W ∧ (P i).l = l ∧ (P i).h = h
   Xc : ι → ChartData δ
   full : ∀ i, (Xc i).IsFull
   Φc : ∀ i, Building.Iso (P i).y ((Xc i).glued (Xc i).center (Xc i).center_mem)
@@ -71,22 +65,21 @@ structure PartCover where
   𝒩 : ∀ i, PartTest Φ (P i) (Φc i)
 
 /-- **There are finite families of parts**, with charts, for all neighbourhoods and tests which are given for every part and every chart, if `p` is holomorphic on its trivial cylinders. -/
-theorem exists_partCover [CompactSpace Q] (hp : p.CylHolomorphic) (U : ∀ (P : PartData p) (Xc : ChartData δ), Building.Iso P.y (Xc.glued Xc.center Xc.center_mem) → Set (Xc.Sp 0)) (hU : ∀ P Xc Φc, U P Xc Φc ∈ 𝓝 Xc.center)
+theorem exists_partCover (a : K) (hp : p.CylHolomorphic) (U : ∀ (P : PartData p) (Xc : ChartData δ), Building.Iso P.y (Xc.glued Xc.center Xc.center_mem) → Set (Xc.Sp 0)) (hU : ∀ P Xc Φc, U P Xc Φc ∈ 𝓝 Xc.center)
     (𝒩 : ∀ (P : PartData p) (Xc : ChartData δ) (Φc : Building.Iso P.y (Xc.glued Xc.center Xc.center_mem)), PartTest Φ P Φc) :
-    ∃ 𝒞 : PartCover Φ, ∀ i, 𝒞.U i = U (𝒞.P i) (𝒞.Xc i) (𝒞.Φc i) ∧ 𝒞.𝒩 i = 𝒩 (𝒞.P i) (𝒞.Xc i) (𝒞.Φc i) := by
+    ∃ 𝒞 : PartCover Φ a, ∀ i, 𝒞.U i = U (𝒞.P i) (𝒞.Xc i) (𝒞.Φc i) ∧ 𝒞.𝒩 i = 𝒩 (𝒞.P i) (𝒞.Xc i) (𝒞.Φc i) := by
   have : Finite (ConnectedComponents p.dom.S) := inferInstance
   have := finite_isClopen (S := p.dom.S)
   let T := {W : Set p.dom.S // IsClopen W} × Fin (p.data.top + 1) × Fin (p.data.top + 1)
-  let ι := {t : T // p.data.IsRange t.1.1 t.2.1 t.2.2 ∧ ∃ x ∈ t.1.1, ¬ p.data.IsTrivialCyl x}
-  have h1 : ∀ i : ι, ∃ (y : Building H 3 (δ.δ 0).δ) (ε : y.dom.S → p.dom.S), BuildingData.IsDrop p.data i.1.1.1 i.1.2.2 y.data ε := fun i =>
-    Building.exists_drop le_rfl (δ.δ 0).pos p i.2.1 (fun z z' _ _ h => hp.isOrbitCyl z z' h) i.2.2
-  choose y ε hε using h1
-  let P : ι → PartData p := fun i => ⟨i.1.1.1, i.1.2.1, i.1.2.2, y i, ε i, i.2.1, hε i⟩
+  let ι := {t : T // ∃ P : PartData p, P.W = t.1.1 ∧ P.l = t.2.1 ∧ P.h = t.2.2 ∧ PartKeys.Fits a p P}
+  choose P hPW hPl hPh hPf using fun i : ι => i.2
   choose Xc hf hi using fun i => SFT.Perturbation.exists_center (P i).y
-  refine ⟨⟨ι, inferInstance, P, fun W l h hh hW hne => ?_, Xc, hf, fun i => (hi i).some, fun i => U _ _ (hi i).some, fun i => hU _ _ _, fun i => 𝒩 _ _ (hi i).some⟩, fun i => ⟨rfl, rfl⟩⟩
+  refine ⟨⟨ι, inferInstance, P, hPf, fun W l h hh hW hne hfit => ?_, Xc, hf, fun i => (hi i).some, fun i => U _ _ (hi i).some, fun i => hU _ _ _, fun i => 𝒩 _ _ (hi i).some⟩, fun i => ⟨rfl, rfl⟩⟩
   obtain ⟨x, hx, -⟩ := id hne
   have hl : l ≤ p.data.top := (hW.floor_ge x hx).trans (p.isBuilding.floor_le x)
-  exact ⟨⟨⟨⟨W, hW.clopen⟩, ⟨l, Nat.lt_succ_of_le hl⟩, ⟨h, Nat.lt_succ_of_le hh⟩⟩, hW, hne⟩, rfl, rfl, rfl⟩
+  obtain ⟨y, ε, hε⟩ := Building.exists_drop le_rfl (δ.δ 0).pos p hW (fun z z' _ _ h => hp.isOrbitCyl z z' h) hne
+  let i : ι := ⟨⟨⟨W, hW.clopen⟩, ⟨l, Nat.lt_succ_of_le hl⟩, ⟨h, Nat.lt_succ_of_le hh⟩⟩, ⟨W, l, h, y, ε, hW, hε⟩, rfl, rfl, rfl, hfit _ rfl rfl rfl⟩
+  exact ⟨i, hPW i, hPl i, hPh i⟩
 
 variable {Φ}
 
@@ -94,7 +87,7 @@ variable {Φ}
 
 namespace PartCover
 
-variable (𝒞 : PartCover Φ) (i : 𝒞.ι) {x : X.Sp 0} (hx : x ∈ X.O) (c : (X.glued x hx).floorPieces)
+variable {a : K} (𝒞 : PartCover Φ a) (i : 𝒞.ι) {x : X.Sp 0} (hx : x ∈ X.O) [(X.glued x hx).Partition] (c : (X.glued x hx).floorPieces)
 
 /-- **The identification `e` of the member `r` of `X_i` with the piece `q_c` is compatible with the inclusions** for the test: every point `z` of a set `C_j`, as a point `[z]` of the member `r`, is mapped by `e` and by the inclusion `q_c → q` to a point `[s]`, `s ∈ V_j`. So `e` followed by the inclusion is near `ε` in the compact-open topology, off the special points. -/
 def Compat {r : (𝒞.Xc i).Sp 0} (hr : r ∈ (𝒞.Xc i).O) (e : ((𝒞.Xc i).glued r hr).dom.Iso ((X.glued x hx).piece c).dom) : Prop :=
@@ -109,41 +102,34 @@ def VisiblyNear (ℓ : ℝ) : Prop :=
 def StronglyNear : Prop :=
   ∃ (r : (𝒞.Xc i).Sp 0) (hr : r ∈ (𝒞.Xc i).O) (Ψ : Building.Iso ((𝒞.Xc i).glued r hr) ((X.glued x hx).piece c)), r ∈ 𝒞.U i ∧ 𝒞.Compat i hx c hr Ψ.φ
 
-/-- **All pieces of `q` are near parts of `p`**, with the relation `G`; every piece of `p` belongs to the part of exactly one piece of `q`. -/
-def AllNear (G : 𝒞.ι → (X.glued x hx).floorPieces → Prop) : Prop :=
-  ∃ i : (X.glued x hx).floorPieces → 𝒞.ι, (∀ c, G (i c) c) ∧ ∀ b : p.floorPieces, ∃! c, Building.pieceSet b ⊆ (𝒞.P (i c)).W
+omit [(X.glued x hx).Partition] in
+/-- **All parts of `q` are near parts of `p`**, with the relation `G` and with the same position; every part of `p` belongs to the part of exactly one part of `q`. -/
+def AllNear (G : 𝒞.ι → (DataKeys.part a (X.glued x hx)).idx → Prop) : Prop :=
+  letI := DataKeys.part a p
+  ∃ i : (DataKeys.part a (X.glued x hx)).idx → 𝒞.ι, (∀ c, G (i c) c ∧ PartKeys.Side a (X.glued x hx) c p (𝒞.P (i c))) ∧ ∀ b : p.floorPieces, ∃! c, Building.pieceSet b ⊆ (𝒞.P (i c)).W
 
 end PartCover
 
 /-! ## 3. The statements -/
 
-/-- **The pieces of the parts are the pieces of `p`**, compatible with the inclusions. -/
-def PartData.PiecesOfPart (P : PartData p) : Prop :=
-  ∃ f : P.y.floorPieces → p.floorPieces, Injective f ∧ Set.range f = {b | Building.pieceSet b ⊆ P.W} ∧
-    ∀ b', ∃ Ψ : Building.Iso (P.y.piece b') (p.piece (f b')), ∀ z, p.pieceIncl (f b') (Ψ.φ.φ z) = P.ε (P.y.pieceIncl b' z)
-
-variable (p)
+variable (p) (a : K)
 
 /-- **Visible convergence of the pieces with their inclusions** (D1.10). Let the trivial cylinders of `p` be orbit cylinders. For every full chart `X` at `p`, every cover by parts with charts, neighbourhoods and tests, and every depth `ℓ`: for `x` near the centre all pieces of `Ψ(x)` are visibly near parts of `p`. -/
 def PiecesVisiblyNear : Prop :=
-  p.CylHolomorphic → ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∀ (𝒞 : PartCover Φ) (ℓ : ℝ),
-    ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, 𝒞.AllNear hx fun i c => 𝒞.VisiblyNear i hx c ℓ
-
-variable [HasProperEmbedding E Q]
+  DataKeys.Mem a p → p.CylHolomorphic → ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∀ (𝒞 : PartCover Φ a) (ℓ : ℝ),
+    ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, letI := DataKeys.part a (X.glued x hx); 𝒞.AllNear hx fun i c => 𝒞.VisiblyNear i hx c ℓ
 
 /-- **Convergence of the pieces with their inclusions, for buildings which are holomorphic at large depths** (D2.3, D2.4 (i)): for every `ℓ₀`, and `x` near the centre such that `∂̄_J̃` vanishes on `Ψ(x)` at the depth `> ℓ₀`, in the discs at the punctures and at the nodal points, and at the points of the trivial cylinders of the centre, all pieces of `Ψ(x)` are near parts of `p`. -/
 def PiecesNearOfHolomorphic : Prop :=
-  p.CylHolomorphic → ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∀ (𝒞 : PartCover Φ) (ℓ₀ : ℝ),
+  DataKeys.Mem a p → p.CylHolomorphic → ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∀ (𝒞 : PartCover Φ a) (ℓ₀ : ℝ),
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.B.punct ℓ₀ ∪ {y | X.B.IsTrivialCyl y}) (X.glued x hx).cr.down →
-      ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.Srf.nodalPts ℓ₀) (X.glued x hx).cr.down → 𝒞.AllNear hx fun i c => 𝒞.StronglyNear i hx c
-
-variable [CompactSpace Q]
+      ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.Srf.nodalPts ℓ₀) (X.glued x hx).cr.down → letI := DataKeys.part a (X.glued x hx); 𝒞.AllNear hx fun i c => 𝒞.StronglyNear i hx c
 
 variable (δ) in
 /-- **Convergence of the pieces with their inclusions, for products of solutions** (D2.4 (ii)): the same for the products of solutions `Ψ(x)` near a product of solutions `p`. -/
-def PiecesNearOfSolutions (R : CRRep δ) : Prop :=
-  ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
-    ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∀ 𝒞 : PartCover Φ,
-      ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, (∃ s, (buildingClass δ (X.glued x hx), s) ∈ prodSols 𝒟 a) → 𝒞.AllNear hx fun i c => 𝒞.StronglyNear i hx c
+def PiecesNearOfSolutions (K : Type) [PartKeys δ K] (R : CRRep δ) : Prop :=
+  ModuliCompact δ → ∀ (𝒟 : K → ClassData δ) (a : K), EarlierGood R stdRho 𝒟 a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
+    ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∀ 𝒞 : PartCover Φ a,
+      ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, (∃ s, (buildingClass δ (X.glued x hx), s) ∈ prodSols 𝒟 a) → letI := DataKeys.part a (X.glued x hx); 𝒞.AllNear hx fun i c => 𝒞.StronglyNear i hx c
 
 end SFT

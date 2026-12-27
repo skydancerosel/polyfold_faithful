@@ -54,11 +54,11 @@ theorem exists_piece_bounds {p : Building H 3 (δ.δ 0).δ} (hcyl : p.CylHolomor
   obtain ⟨X, hX, ⟨Φ⟩⟩ := SFT.Perturbation.exists_center p
   rw [show bldClass p = bldClass (X.glued X.center X.center_mem) from buildingClass_eq.2 ⟨Φ⟩] at h
   obtain ⟨r, hr, hiso⟩ := exists_params_of_tendsto hX hk h
-  obtain ⟨𝒞, -⟩ := exists_partCover (Φ := Φ) hcyl (fun _ _ _ => univ) (fun _ _ _ => univ_mem) fun _ _ _ =>
+  obtain ⟨𝒞, -⟩ := exists_partCover (Φ := Φ) p.cls hcyl (fun _ _ _ => univ) (fun _ _ _ => univ_mem) fun _ _ _ =>
     { m := fun _ => 0, C := fun _ j => j.elim0, V := fun _ j => j.elim0, compact := fun _ j => j.elim0, off := fun _ j => j.elim0, isOpen := fun _ j => j.elim0, mem := fun _ j => j.elim0 }
   have := 𝒞.fin
   refine ⟨range fun i => (𝒞.P i).y.inv, finite_range _, ?_⟩
-  filter_upwards [hr.eventually (piecesVisiblyNear_numbers hcyl 𝒞 0), hiso] with i h1 ⟨hx, ⟨f⟩⟩
+  filter_upwards [hr.eventually (piecesVisiblyNear_numbers rfl hcyl hX 𝒞 0), hiso] with i h1 ⟨hx, ⟨f⟩⟩
   obtain ⟨j, h2, h3⟩ := h1 hx
   obtain ⟨κ, hκ, hκ'⟩ := Building.exists_piecesEquiv f
   constructor
@@ -72,7 +72,7 @@ theorem exists_piece_bounds {p : Building H 3 (δ.δ 0).δ} (hcyl : p.CylHolomor
   · intro c'
     obtain ⟨c, rfl⟩ := hκ.2 c'
     obtain ⟨g, -⟩ := hκ' c
-    obtain ⟨⟨s, hs, e, -, he, -⟩, h4⟩ := h2 c
+    obtain ⟨⟨⟨s, hs, e, -, he, -⟩, h4⟩, -⟩ := h2 c
     refine ⟨j c, ?_⟩
     rw [Building.inv_iso g le_rfl (δ.δ 0).pos (δ.δ 0).lt]
     have h5 := agreesAlong_labels he

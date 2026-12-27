@@ -12,7 +12,6 @@ import SFT.Perturbation.PiecesNearHolomorphic
 Source: Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 9.2–9.3 and 12.3, §18.1; Hofer–Wysocki–Zehnder, *Polyfold and Fredholm Theory* (arXiv 1707.08941), Chapter 15.
 
 * `exists_params_of_tendsto`: if the classes of buildings `α_i` tend to the class of the centre of a full chart, then the `α_i` are members of the chart with parameters which tend to the centre;
-* `finite_classes_of_pieces`: only finitely many classes occur for the pieces of buildings of a given class, if all pieces have classes with holomorphic buildings;
 * `nonempty_iso_of_visible`, `exists_strong_of_visible`: buildings `α_i` which agree with members of a chart near the centre up to depths `ℓ_i → ∞`, and whose classes converge, converge to the centre, and are isomorphic to members near the centre by isomorphisms near the given identifications;
 * **`piecesNearOfSolutions`**: `PiecesNearOfSolutions δ R`.
 -/
@@ -81,15 +80,6 @@ theorem exists_params_of_tendsto {X : ChartData δ} (hX : X.IsFull) {ι : Type} 
   filter_upwards [h (h1'.mem_nhds h2)] with i hi
   obtain ⟨p, hp, h4, ⟨e⟩⟩ := h3 _ hi
   exact ⟨p, hrW h4, hp, ⟨e.symm⟩⟩
-
-/-- **Only finitely many classes occur for the pieces** of buildings of the class `a`, if the classes of all pieces have holomorphic buildings. -/
-theorem finite_classes_of_pieces (hc : ModuliCompact δ) (a : BClass H) :
-    {b : BClass H | ∃ (α : Building H 3 (δ.δ 0).δ) (c : α.floorPieces), α.cls = a ∧ (∀ c, (α.piece c).cls ∉ emptyClasses δ) ∧ (α.piece c).cls = b}.Finite := by
-  classical
-  refine ((hc.finite_piece_classes a.inv).biUnion fun m _ => m.toFinset.finite_toSet).subset ?_
-  rintro _ ⟨α, c, h1, h2, rfl⟩
-  refine mem_iUnion₂.2 ⟨_, ⟨α, by rw [← h1, Building.inv_cls], fun c => by rw [← Building.height_cls]; exact h2 c, rfl⟩, ?_⟩
-  exact Multiset.mem_toFinset.2 (Multiset.mem_map.2 ⟨c, Finset.mem_univ c, rfl⟩)
 
 /-- The number of the negative punctures of a glued building. -/
 theorem ncard_neg_glued {X : ChartData δ} {p : X.Sp 0} (hp : p ∈ X.O) : (X.glued p hp).data.neg.ncard = X.B.neg.ncard :=
@@ -188,9 +178,11 @@ end Visible
 /-! ## 3. The pieces of the products of solutions -/
 
 /-- **Convergence of the pieces with their inclusions, for products of solutions**: if `p` is a product of solutions of the perturbed equations, then all pieces of the products of solutions near `p` are near parts of `p`. The sets of solutions of the classes before `a` are compact, and the pieces converge visibly. -/
-theorem piecesNearOfSolutions [HasProperEmbedding E Q] (R : CRRep δ) : PiecesNearOfSolutions δ R := by
+theorem piecesNearOfSolutions [HasProperEmbedding E Q] {K' : Type} [PartKeys δ K'] (R : CRRep δ) : PiecesNearOfSolutions δ K' R := by
   intro hc 𝒟 a hg p t hp X Φ hX 𝒞
   have := 𝒞.fin
+  letI I : ∀ (x : X.Sp 0) (hx : x ∈ X.O), (X.glued x hx).Partition := fun x hx => DataKeys.part a (X.glued x hx)
+  have hpa := (mem_prodSols.1 hp).1
   have hcyl := (mem_prodSols.1 hp).2.2.1
   choose C' hC' using fun i => exists_test_sets Φ (𝒞.P i) (𝒞.Φc i) (𝒞.𝒩 i)
   let 𝒩' : ∀ i, PartTest Φ (𝒞.P i) (𝒞.Φc i) := fun i =>
@@ -201,26 +193,26 @@ theorem piecesNearOfSolutions [HasProperEmbedding E Q] (R : CRRep δ) : PiecesNe
       off := fun _ j => (hC' i j).2.2.1
       isOpen := (𝒞.𝒩 i).isOpen
       mem := fun _ j z hz s hs => (hC' i j).2.2.2 ⟨z, hz, ((partRel_iff Φ (𝒞.P i) (𝒞.Φc i) z s).1 hs).symm⟩ }
-  let 𝒞' : ℕ → PartCover Φ := fun k => { 𝒞 with U := fun i => ball (𝒞.Xc i).center (1 / ((k : ℝ) + 1)), mem_U := fun i => ball_mem_nhds _ Nat.one_div_pos_of_nat, 𝒩 := 𝒩' }
+  let 𝒞' : ℕ → PartCover Φ a := fun k => { 𝒞 with U := fun i => ball (𝒞.Xc i).center (1 / ((k : ℝ) + 1)), mem_U := fun i => ball_mem_nhds _ Nat.one_div_pos_of_nat, 𝒩 := 𝒩' }
   by_contra hcon
-  have h1 : ∀ k : ℕ, ∃ (i : 𝒞.ι) (b : BClass H) (x : X.Sp 0) (hx : x ∈ X.O) (s : ℝ) (_ : (buildingClass δ (X.glued x hx), s) ∈ prodSols 𝒟 a) (c : (X.glued x hx).floorPieces), ((X.glued x hx).piece c).cls = b ∧
+  have h1 : ∀ k : ℕ, ∃ (i : 𝒞.ι) (b : K') (x : X.Sp 0) (hx : x ∈ X.O) (s : ℝ) (_ : (buildingClass δ (X.glued x hx), s) ∈ prodSols 𝒟 a) (c : (X.glued x hx).floorPieces), DataKeys.key a (X.glued x hx) c = b ∧
       (𝒞' k).VisiblyNear i hx c k ∧ ((X.glued x hx).piece c).data.partInv univ = (𝒞.P i).y.data.partInv univ ∧ ¬ 𝒞.StronglyNear i hx c := fun k => by
-    obtain ⟨x, h1, h2⟩ := ((not_eventually.1 hcon).and_eventually (piecesVisiblyNear_numbers hcyl (𝒞' k) k)).exists
+    obtain ⟨x, h1, h2⟩ := ((not_eventually.1 hcon).and_eventually (piecesVisiblyNear_numbers hpa hcyl hX (𝒞' k) k)).exists
     push Not at h1
     obtain ⟨hx, ⟨s, hs⟩, h1⟩ := h1
     obtain ⟨i, h3, h4⟩ := h2 hx
     have h5 : ∃ c, ¬ 𝒞.StronglyNear (i c) hx c := by
       by_contra h5
       push Not at h5
-      exact h1 ⟨i, h5, h4⟩
+      exact h1 ⟨i, fun c => ⟨h5 c, (h3 c).2⟩, h4⟩
     obtain ⟨c, hc⟩ := h5
-    exact ⟨i c, _, x, hx, s, hs, c, rfl, (h3 c).1, (h3 c).2, hc⟩
+    exact ⟨i c, _, x, hx, s, hs, c, rfl, (h3 c).1.1, (h3 c).1.2, hc⟩
   choose i b h1 using h1
-  have hb : ∀ k, b k ∈ {b : BClass H | ∃ (α : Building H 3 (δ.δ 0).δ) (c : α.floorPieces), α.cls = a ∧ (∀ c, (α.piece c).cls ∉ emptyClasses δ) ∧ (α.piece c).cls = b} := fun k => by
+  have hb : ∀ k, b k ∈ {b : K' | ∃ (α : Building H 3 (δ.δ 0).δ) (c : (DataKeys.part a α).idx), DataKeys.Mem a α ∧ (∀ c, ¬ DataKeys.IsEmpty (δ := δ) (DataKeys.key a α c)) ∧ DataKeys.key a α c = b} := fun k => by
     obtain ⟨x, hx, s, hs, c, h2, -⟩ := h1 k
     exact ⟨_, c, (mem_prodSols.1 hs).1, fun c => (hg.isGood_piece hc hs c).1, h2⟩
   obtain ⟨i₀, hi₀⟩ := exists_eventually_eq (hyperfilter ℕ) (toFinite (univ : Set 𝒞.ι)) (f := i) fun _ => mem_univ _
-  obtain ⟨b₀, hb₀⟩ := exists_eventually_eq (hyperfilter ℕ) (finite_classes_of_pieces hc a) hb
+  obtain ⟨b₀, hb₀⟩ := exists_eventually_eq (hyperfilter ℕ) (DataKeys.finite_partKeys hc a) hb
   obtain ⟨𝒱, h𝒱⟩ := exists_ultrafilter_subtype (hi₀.and hb₀)
   have hk : Tendsto (fun t : {k // i k = i₀ ∧ b k = b₀} => t.1) 𝒱 atTop := h𝒱.mono_right Nat.hyperfilter_le_atTop
   have hℓ : Tendsto (fun t : {k // i k = i₀ ∧ b k = b₀} => ((t.1 : ℕ) : ℝ)) 𝒱 atTop := tendsto_natCast_atTop_atTop.comp hk
@@ -236,8 +228,8 @@ theorem piecesNearOfSolutions [HasProperEmbedding E Q] (R : CRRep δ) : PiecesNe
   obtain ⟨y, rfl⟩ := exists_buildingClass z
   have hql : Tendsto q 𝒱 (𝓝 (bldClass y, s₀)) := hzl
   have hy : Tendsto (fun t => bldClass ((X.glued (x t) (hx t)).piece (c t))) 𝒱 (𝓝 (bldClass y)) := (continuous_fst.tendsto (bldClass y, s₀)).comp hql
-  have hycls : y.cls = b₀ := mem_classSet_iff.1 (hgood.sub_class (hgood.sub hz.1))
-  have hinv : ∀ t, y.inv = ((X.glued (x t) (hx t)).piece (c t)).inv := fun t => by rw [← Building.inv_cls, ← Building.inv_cls, hycls, hcls t]
+  have hycls : y.cls = DataKeys.cls (δ := δ) b₀ := DataKeys.cls_eq b₀ y ((DataKeys.mem_memSet b₀ y).1 (hgood.sub_class (hgood.sub hz.1)))
+  have hinv : ∀ t, y.inv = ((X.glued (x t) (hx t)).piece (c t)).inv := fun t => by rw [← Building.inv_cls, ← Building.inv_cls, hycls, ← hcls t, DataKeys.cls_eq _ _ (DataKeys.mem_key a _ (mem_prodSols.1 (hs t)).1 (c t))]
   have hrl : Tendsto r 𝒱 (𝓝 (𝒞.Xc i₀).center) := tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun t => (mem_ball.1 (hrU t)).le) (tendsto_one_div_add_atTop_nhds_zero_nat.comp hk))
   have hnum' : ∀ t, ((X.glued (x t) (hx t)).piece (c t)).data.partInv univ = ((𝒞.Xc i₀).glued (𝒞.Xc i₀).center (𝒞.Xc i₀).center_mem).data.partInv univ := fun t =>
     (hnum t).trans (congrArg (fun t => t.1) (Building.inv_iso (𝒞.Φc i₀) le_rfl (δ.δ 0).pos (δ.δ 0).lt)).symm

@@ -52,20 +52,23 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
 
-/-- **The statements of the induction step** hold, for `Q` of dimension `2 n - 1`, `n ≥ 2`. -/
-theorem stepStatements (hn : 2 ≤ n) (R : CRRep δ) : StepStatements R := by
-  have h1 : CollarExists R := collarExists_of R (fun p V db hd hV => (nearDecompositionCont p hd hV).toId) (fun p => uniqueNearId p) (fun p => hasPieceForms p) hasStraightMembers
-  have h2 : CollarUnique R := collarUnique R
-  have hP : ProductFormulaNear R := productFormulaNear_of fun p => uniqueNearId p
+/-- **The statements of the induction step** hold for all keys of the parts, if the keys satisfy the conditions along the faces and the limits of the parts can be interleaved, for `Q` of dimension `2 n - 1`, `n ≥ 2`. -/
+theorem stepStatements_of {K : Type} [PartKeys δ K] (hn : 2 ≤ n) (R : CRRep δ) (hK : KeysAlongFaces K R) (hI : KeysInterleave δ K) : StepStatements K R := by
+  have h1 : CollarExists K R := collarExists_of R (fun p _ V db hd hV => (nearDecompositionCont p hd hV).toId) (fun p => uniqueNearId p) (fun p => hasPieceForms p) hasStraightMembers
+  have h2 : CollarUnique K R := collarUnique R
+  have hP : ProductFormulaNear K R := productFormulaNear_of fun p => uniqueNearId p
   exact
     { collar := h1
       unique := h2
-      propagates := collarPropagates_of (fun p db _ _ _ => uniqueEndsNearId p db) (fun p _ _ hd hV => nearDecompositionCont p hd hV) fun X _ d => hasStraightMembers X d
+      propagates := collarPropagates_of (fun p _ db _ _ _ => uniqueEndsNearId p db) (fun p _ _ _ hd hV => nearDecompositionCont p hd hV) fun X _ d => hasStraightMembers X d
       solutions := collarSolutions_of hn hP h1 h2
       product := hP
-      onto := productsReducedOnto_of_productFormulaNear hP
-      compact := productsCompact R
+      onto := productsReducedOnto_of_productFormulaNear hK hP
+      compact := productsCompact_of_interleave R hI
       discs := coherentDiscsExist R }
+
+/-- **The statements of the induction step** hold for the classes of buildings, for `Q` of dimension `2 n - 1`, `n ≥ 2`. -/
+theorem stepStatements (hn : 2 ≤ n) (R : CRRep δ) : StepStatements (BClass H) R := stepStatements_of hn R (keysAlongFaces_class R) (piecesInterleave δ).keys
 
 /-- **All data of the induction from the compactness theorem** for connected holomorphic buildings: for each class the sets `U ⊆ U⁺`, the functor `Λ_a` and the field of discs, with the conditions (I1)–(I6). -/
 theorem exists_perturbationData_of_compactness (hn : 2 ≤ n) (hc : SFTCompactness δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) :

@@ -201,13 +201,7 @@ theorem eventually_sh_mem : ∀ᶠ c : F.𝔓.LevelKer (D := F.D) in 𝓝 0, F.s
 include G in
 /-- A point which comes from a piece of the building does not lie on a trivial cylinder. -/
 theorem not_trivial_pr {u : F.X.Var 0} (hu : u ∈ U) (hp : F.X.var u ∈ F.X.O) {y : (NodedSurface.sigma F.Y).S} (hy : y ∈ MultiDisks.dom F.D.𝓕.𝔅.𝒟 (gluePar (F.X.var u).1)) (hz : (F.X.glued (F.X.var u) hp).data.IsTrivialCyl (ChartData.pr (X := F.X) (F.X.var u) y)) : F.B.IsTrivialCyl y := by
-  by_contra h
-  obtain ⟨b, z, rfl⟩ := F.𝔓.cover y h
-  obtain ⟨c, hc, -⟩ := restrictsTo_germ G (ι := Fin 0) (fun _ => 0) b hu
-  have key : ∀ (q : F.X.O) (_ : q.1 = F.X.var u) (c : (F.X.glued q.1 q.2).floorPieces), pieceSet c = ChartData.pr (X := F.X) q.1 '' (range (F.𝔓.e b) ∩ MultiDisks.dom F.D.𝓕.𝔅.𝒟 (gluePar q.1.1)) → False := by
-    rintro ⟨q, hq⟩ rfl c hc
-    exact not_isTrivialCyl_of_mem_pieceSet (hc.superset ⟨_, ⟨⟨z, rfl⟩, hy⟩, rfl⟩) hz
-  exact key (F.T.pt ((F.germ G (ι := Fin 0) fun _ => 0).pt u)) (pt_pt G _ hu) c hc
+  exact ChartData.trivial_of_pr (X := F.X) hp (G.area u hu _) hy hz
 
 include G in
 /-- **The values of `∂̄_J̃` on the trivial cylinders are `0` along the shifts.** -/

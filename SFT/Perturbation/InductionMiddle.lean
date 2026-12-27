@@ -41,7 +41,7 @@ theorem exists_core_between (X : ChartData δ) {K U : Set (NodedSurface.sigma X.
 section Middle
 
 variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
-  {P : PartData p} {Xc : ChartData δ} (Φc : Building.Iso P.y (Xc.glued Xc.center Xc.center_mem)) {f : P.y.floorPieces → p.floorPieces} (Ψ : ∀ b', Building.Iso (P.y.piece b') (p.piece (f b')))
+  {P : PartData p} [P.y.Partition] {Xc : ChartData δ} (Φc : Building.Iso P.y (Xc.glued Xc.center Xc.center_mem)) {f : P.y.floorPieces → p.floorPieces} (Ψ : ∀ b', Building.Iso (P.y.piece b') (p.piece (f b')))
 
 /-- The places in the part and in `p`. -/
 theorem partIncl_placeOf (hf : ∀ b' z, p.pieceIncl (f b') ((Ψ b').φ.φ z) = P.ε (P.y.pieceIncl b' z)) (b' : P.y.floorPieces) (y : (NodedSurface.sigma (Xb (f b')).Y).S) :
@@ -108,7 +108,7 @@ end Middle
 
 section Outer
 
-variable {X : ChartData δ} {x₀ : X.Sp 0} (hx₀ : x₀ ∈ X.O) {Z : ChartData δ} {Zc : (X.glued x₀ hx₀).floorPieces → ChartData δ} (Φq : Building.Iso (X.glued x₀ hx₀) (Z.glued Z.center Z.center_mem))
+variable {X : ChartData δ} {x₀ : X.Sp 0} (hx₀ : x₀ ∈ X.O) [(X.glued x₀ hx₀).Partition] {Z : ChartData δ} {Zc : (X.glued x₀ hx₀).floorPieces → ChartData δ} (Φq : Building.Iso (X.glued x₀ hx₀) (Z.glued Z.center Z.center_mem))
   (Φqc : ∀ c, Building.Iso ((X.glued x₀ hx₀).piece c) ((Zc c).glued (Zc c).center (Zc c).center_mem)) {A : (X.glued x₀ hx₀).floorPieces → ChartData δ} {ρ : ∀ c, (A c).Sp 0} {hρ : ∀ c, ρ c ∈ (A c).O} (Θ : ∀ c, Building.Iso ((A c).glued (ρ c) (hρ c)) ((X.glued x₀ hx₀).piece c))
 
 /-- **The test for the decompositions near `q`.** Let `q = Ψ(x₀)`, let the pieces `q_c` be isomorphic to members of charts `A_c`, and let `K_{c,j}` be compact sets in the cores of the `A_c` whose places in `q` lie in the open sets `V_{c,j}` of the surface of `X`.

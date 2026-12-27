@@ -37,7 +37,7 @@ theorem NodedSurface.IsEmb.intertwines {X Y : NodedSurface} {ι : Y.S → X.S} (
   ⟨mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, E2) ι y, (h.mdiff y).hasMFDerivAt, h.holo y⟩
 
 /-- **Exact decompositions of the pieces of `α`**, at the depth `L`. -/
-structure PieceDecs (ρ : EndStraightening H) (L : ℝ) (α : Building H 3 (δ.δ 0).δ) {K : α.floorPieces → Type} (d : ∀ c, K c → DiscFam δ) (β : ∀ c, K c → Building H 3 (δ.δ 0).δ) where
+structure PieceDecs (ρ : EndStraightening H) (L : ℝ) (α : Building H 3 (δ.δ 0).δ) [α.Partition] {K : α.floorPieces → Type} (d : ∀ c, K c → DiscFam δ) (β : ∀ c, K c → Building H 3 (δ.δ 0).δ) where
   inn : ∀ c, Decomposition ρ L (d c) (β c) (α.piece c)
   Ninn : ∀ c b, ∀ x : (β c b).dom.S, Set (CoordAt (β c b).dom x)
   inn_exact : ∀ c, (inn c).IsExact (Ninn c)
@@ -50,7 +50,7 @@ structure PieceDecs (ρ : EndStraightening H) (L : ℝ) (α : Building H 3 (δ.�
   inn_le : ∀ c, (inn c).r ≤ r
 
 /-- Exact decompositions of the pieces have a common radius. -/
-theorem PieceDecs.exists_of {ρ : EndStraightening H} {L : ℝ} {α : Building H 3 (δ.δ 0).δ} {K : α.floorPieces → Type} {d : ∀ c, K c → DiscFam δ} {β : ∀ c, K c → Building H 3 (δ.δ 0).δ} (D : ∀ c, Decomposition ρ L (d c) (β c) (α.piece c))
+theorem PieceDecs.exists_of {ρ : EndStraightening H} {L : ℝ} {α : Building H 3 (δ.δ 0).δ} [α.Partition] {K : α.floorPieces → Type} {d : ∀ c, K c → DiscFam δ} {β : ∀ c, K c → Building H 3 (δ.δ 0).δ} (D : ∀ c, Decomposition ρ L (d c) (β c) (α.piece c))
     {N : ∀ c b, ∀ x : (β c b).dom.S, Set (CoordAt (β c b).dom x)} (hD : ∀ c, (D c).IsExact (N c)) (hρ : IsStraightening ρ) (hL : 0 < L) : ∃ P : PieceDecs ρ L α d β, P.inn = D ∧ P.Ninn = N := by
   obtain ⟨r, h1, h2⟩ := Set.exists_max_image (insert (1 / 2 : ℝ) (range fun c => (D c).r)) id ((finite_range _).insert _) (insert_nonempty _ _)
   have h3 : 0 < r ∧ r < 1 := by
@@ -63,7 +63,7 @@ variable [HasProperEmbedding E Q]
 
 namespace PieceDecs
 
-variable {ρ : EndStraightening H} {L : ℝ} {α : Building H 3 (δ.δ 0).δ} {K : α.floorPieces → Type} {d : ∀ c, K c → DiscFam δ} {β : ∀ c, K c → Building H 3 (δ.δ 0).δ} (P : PieceDecs ρ L α d β)
+variable {ρ : EndStraightening H} {L : ℝ} {α : Building H 3 (δ.δ 0).δ} [α.Partition] {K : α.floorPieces → Type} {d : ∀ c, K c → DiscFam δ} {β : ∀ c, K c → Building H 3 (δ.δ 0).δ} (P : PieceDecs ρ L α d β)
 
 /-! ## 1. The pieces of `α` -/
 

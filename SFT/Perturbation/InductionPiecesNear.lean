@@ -27,10 +27,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [HasProperEmbedding E Q] [CompactSpace Q]
 
 /-- **The pieces of the solutions of the collar formula near `p`** are near the parts of `p`, for `2 ≤ n`; from `CollarExists` and `CollarUnique`. -/
-theorem piecesNear_of_collar' (hn : 2 ≤ n) {R : CRRep δ} (hE : CollarExists R) (hU : CollarUnique R) (hc : ModuliCompact δ) {𝒟 : BClass H → ClassData δ} {a : BClass H} (h𝒟 : EarlierGood R stdRho 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a)
-    {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCollar stdRho 𝒟 p Λ) :
-    ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull ∧ ∀ 𝒞 : PartCover Φ, ∀ᶠ r in 𝓝 X.center, ∀ hr : r ∈ X.O,
-      (∃ (s : ℝ) (e : (X.glued r hr).Forms), 0 < Λ (formClass (X.glued r hr) e) ∧ (X.glued r hr).cr = s • e) → 𝒞.AllNear hr fun i c => 𝒞.StronglyNear i hr c :=
-  piecesNear_of_collar hE hU hc h𝒟 hp (piecesNearOfHolomorphic hn p) hΛ
+theorem piecesNear_of_collar' (hn : 2 ≤ n) {K : Type} [PartKeys δ K] {R : CRRep δ} (hE : CollarExists K R) (hU : CollarUnique K R) (hc : ModuliCompact δ) {𝒟 : K → ClassData δ} {a : K} (h𝒟 : EarlierGood R stdRho 𝒟 a) {p : Building H 3 (δ.δ 0).δ} {t : ℝ} (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a)
+    {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCollar stdRho 𝒟 a p Λ) :
+    ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull ∧ ∀ 𝒞 : PartCover Φ a, ∀ᶠ r in 𝓝 X.center, ∀ hr : r ∈ X.O,
+      (∃ (s : ℝ) (e : (X.glued r hr).Forms), 0 < Λ (formClass (X.glued r hr) e) ∧ (X.glued r hr).cr = s • e) → letI := DataKeys.part a (X.glued r hr); 𝒞.AllNear hr fun i c => 𝒞.StronglyNear i hr c :=
+  piecesNear_of_collar hE hU hc h𝒟 hp (piecesNearOfHolomorphic hn p a) hΛ
 
 end SFT

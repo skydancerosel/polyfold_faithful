@@ -1,5 +1,6 @@
 import SFT.Orientation.BuildingFrames
 import SFT.Building.FilledNecksCentre
+import SFT.Orientation.FrameAsy
 
 /-!
 # Frames at the necks which are fitted to the decoration
@@ -12,6 +13,7 @@ At an interface over an orbit with the covering number `k` the loop `γ(kt)` det
 * `exists_orbitData_fit`: orbit data with the rotations `-m/k`, `m/k + ϑ` at the two points of an interface pair, `m` the phase and `ϑ` the decoration of the building.
 * **`exists_pairFrame_fit`**: frames at the pairs of the interfaces with these rotations, along the loop `G(t)` of a given trivialization of the orbit.
 * `exists_pairFrame_fit_node`: frames at the nodal pairs inside the floors, with rotations `0` and a constant limit.
+* `PairFrame.IsAsy`: the frames tend to their limits with all derivatives and all weights. The theorems `…_asy` give frames with this property.
 -/
 
 set_option autoImplicit false
@@ -114,17 +116,43 @@ section General
 variable {X : NodedSurface} {W : EndSystem X} {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {B : W.EndBundle F} {A : X.S → F →L[ℝ] E2 →L[ℝ] F}
   {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {J₀ : ComplexStr V} {x y : X.S} {φx φy : OpenPartialHomeomorph X.S ℂ}
 
-/-- **Frames at a neck from two asymptotic forms**, with their limits and rotations. -/
-theorem exists_pairFrame_forms (hA : B.IsZeroOrder A) (hx : x ∈ W.pts) (hy : y ∈ W.pts) (S : SmLoop V) (Ψ₁ : B.AsymForm V A x) (Ψ₂ : B.AsymForm V A y) (j₁ : Ψ₁.J₀ = J₀) (j₂ : Ψ₂.J₀ = J₀) (s₁ : Ψ₁.S = S.1) (s₂ : Ψ₂.S = negLoop S.1)
+/-- The frame at `x` tends to `G`, `L`, with all derivatives and all weights. -/
+def IsAsyAt (Φ : B.Frame V A) (x : X.S) (G : ℝ → V →L[ℝ] F) (L : ℝ → F →L[ℝ] V) : Prop :=
+  (∀ k m, P1WiEnd k (W.w m x) fun p => Φ.Λ (X.polar Φ.φ p) - G p.2) ∧ ∀ k m, P1WiEnd k (W.w m x) fun p => Φ.Λ' (X.polar Φ.φ p) - L p.2
+
+/-- **The frames at the two points tend to their limits** with all derivatives and all weights. -/
+def PairFrame.IsAsy (T : PairFrame B A J₀ x y φx φy) : Prop := IsAsyAt T.Φ₁ x T.G T.L ∧ IsAsyAt T.Φ₂ y (fun t => T.G (-t)) fun t => T.L (-t)
+
+/-- The frame of `exists_limAt`, with the decay to its limits. -/
+theorem exists_limAt_asy (Ψ : B.AsymForm V A x) (hA : B.IsZeroOrder A) (hx : x ∈ W.pts) :
+    ∃ Θ : B.Frame V A, Θ.x = x ∧ Θ.x ∈ Θ.U ∧ Θ.J₀ = Ψ.J₀ ∧ Θ.S = Ψ.S ∧ Θ.φ = Ψ.φ ∧ LimAt Θ (fun t => Ψ.G t ∘L (Ψ.J₀.J ∘L Ψ.L t)) Ψ.G Ψ.L ∧ IsAsyAt Θ x Ψ.G Ψ.L := by
+  obtain ⟨Θ, h1, h2, h3, h4, h5, h6, h7⟩ := Ψ.exists_frame_asy hA hx
+  have key : ∀ {V' : Type} [NormedAddCommGroup V'] [NormedSpace ℝ V'] [FiniteDimensional ℝ V'] {f : ℝ × ℝ → V'} {g : ℝ → V'}, P1WiEnd 2 (W.w 0 x) (fun p => f p - g p.2) → UL f g := fun hf ε hε => by
+    obtain ⟨T, hT, h8⟩ := (tendsto_of_end le_rfl (W.w_pos 0 x) hf).eventually (Metric.ball_mem_nhds 0 hε) |> Filter.mem_comap.1
+    obtain ⟨s, hs⟩ := mem_atTop_sets.1 hT
+    exact ⟨s, fun p hp => by simpa using h8 (hs p.1 hp)⟩
+  exact ⟨Θ, h1, h2, h3, h4, h5, ⟨Ψ.smooth_G.continuous, Ψ.smooth_L.continuous, Ψ.per_G, Ψ.per_L, Ψ.inv, fun t => by rw [h3], by rw [h5]; exact key (h6 2 0), by rw [h5]; exact key (h7 2 0)⟩,
+    by rw [IsAsyAt, h5]; exact ⟨h6, h7⟩⟩
+
+/-- **Frames at a neck from two asymptotic forms**, with their limits, the decay and the rotations. -/
+theorem exists_pairFrame_forms_asy (hA : B.IsZeroOrder A) (hx : x ∈ W.pts) (hy : y ∈ W.pts) (S : SmLoop V) (Ψ₁ : B.AsymForm V A x) (Ψ₂ : B.AsymForm V A y) (j₁ : Ψ₁.J₀ = J₀) (j₂ : Ψ₂.J₀ = J₀) (s₁ : Ψ₁.S = S.1) (s₂ : Ψ₂.S = negLoop S.1)
     {ϑ₁ ϑ₂ : ℝ} (c₁ : Ψ₁.φ = rotChart ϑ₁ φx) (c₂ : Ψ₂.φ = rotChart ϑ₂ φy) (hG : ∀ t, Ψ₂.G t = Ψ₁.G (-t)) (hL : ∀ t, Ψ₂.L t = Ψ₁.L (-t)) (hw : ∀ m, W.w m y = W.w m x)
-    (gap : ∀ m, ∀ ν ∈ specSet (SFT.Fredholm.asymOp J₀ S.1), |ν| ≤ W.w m x → ν = 0) : ∃ T : PairFrame B A J₀ x y φx φy, T.ϑ₁ = ϑ₁ ∧ T.ϑ₂ = ϑ₂ ∧ T.S = S ∧ T.G = Ψ₁.G ∧ T.L = Ψ₁.L := by
-  obtain ⟨Θ₁, a1, a2, a3, a4, a5, a6⟩ := exists_limAt Ψ₁ hA hx
-  obtain ⟨Θ₂, b1, b2, b3, b4, b5, b6⟩ := exists_limAt Ψ₂ hA hy
+    (gap : ∀ m, ∀ ν ∈ specSet (SFT.Fredholm.asymOp J₀ S.1), |ν| ≤ W.w m x → ν = 0) : ∃ T : PairFrame B A J₀ x y φx φy, T.ϑ₁ = ϑ₁ ∧ T.ϑ₂ = ϑ₂ ∧ T.S = S ∧ T.G = Ψ₁.G ∧ T.L = Ψ₁.L ∧ T.IsAsy := by
+  obtain ⟨Θ₁, a1, a2, a3, a4, a5, a6, r1⟩ := exists_limAt_asy Ψ₁ hA hx
+  obtain ⟨Θ₂, b1, b2, b3, b4, b5, b6, r2⟩ := exists_limAt_asy Ψ₂ hA hy
   have eG : Ψ₂.G = fun t => Ψ₁.G (-t) := funext hG
   have eL : Ψ₂.L = fun t => Ψ₁.L (-t) := funext hL
   rw [j₁] at a6
   rw [j₂, eG, eL] at b6
-  exact ⟨⟨S, Ψ₁.G, Ψ₁.L, Θ₁, Θ₂, a1, b1, a2, b2, a3.trans j₁, b3.trans j₂, a4.trans s₁, b4.trans s₂, ϑ₁, ϑ₂, a5.trans c₁, b5.trans c₂, a6, b6, hw, gap⟩, rfl, rfl, rfl, rfl, rfl⟩
+  rw [eG, eL] at r2
+  exact ⟨⟨S, Ψ₁.G, Ψ₁.L, Θ₁, Θ₂, a1, b1, a2, b2, a3.trans j₁, b3.trans j₂, a4.trans s₁, b4.trans s₂, ϑ₁, ϑ₂, a5.trans c₁, b5.trans c₂, a6, b6, hw, gap⟩, rfl, rfl, rfl, rfl, rfl, r1, r2⟩
+
+/-- **Frames at a neck from two asymptotic forms**, with their limits and rotations. -/
+theorem exists_pairFrame_forms (hA : B.IsZeroOrder A) (hx : x ∈ W.pts) (hy : y ∈ W.pts) (S : SmLoop V) (Ψ₁ : B.AsymForm V A x) (Ψ₂ : B.AsymForm V A y) (j₁ : Ψ₁.J₀ = J₀) (j₂ : Ψ₂.J₀ = J₀) (s₁ : Ψ₁.S = S.1) (s₂ : Ψ₂.S = negLoop S.1)
+    {ϑ₁ ϑ₂ : ℝ} (c₁ : Ψ₁.φ = rotChart ϑ₁ φx) (c₂ : Ψ₂.φ = rotChart ϑ₂ φy) (hG : ∀ t, Ψ₂.G t = Ψ₁.G (-t)) (hL : ∀ t, Ψ₂.L t = Ψ₁.L (-t)) (hw : ∀ m, W.w m y = W.w m x)
+    (gap : ∀ m, ∀ ν ∈ specSet (SFT.Fredholm.asymOp J₀ S.1), |ν| ≤ W.w m x → ν = 0) : ∃ T : PairFrame B A J₀ x y φx φy, T.ϑ₁ = ϑ₁ ∧ T.ϑ₂ = ϑ₂ ∧ T.S = S ∧ T.G = Ψ₁.G ∧ T.L = Ψ₁.L :=
+  let ⟨T, h1, h2, h3, h4, h5, _⟩ := exists_pairFrame_forms_asy hA hx hy S Ψ₁ Ψ₂ j₁ j₂ s₁ s₂ c₁ c₂ hG hL hw gap
+  ⟨T, h1, h2, h3, h4, h5⟩
 
 end General
 
@@ -192,11 +220,11 @@ theorem exists_orbitData_fit (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).�
 
 variable (𝒜 : Ambient J (emC X.L)) (h : (endSystem δ X.hB).IsSmoothCylMap J.Jtilde X.B.a X.B.u)
 
-/-- **Frames at a pair of an interface, fitted to the decoration**: `ϑ₁ + ϑ₂ = ϑ`; the limit is the frame of the trivialization `ψ` along `t ↦ γ(kt)`. -/
-theorem exists_pairFrame_fit (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (z : IfacePair X.B) {P : orbits H} (hP : X.B.orbit z.1.1 = some P) {γ : EmbeddedLoop E Q} (hγ : X.L.γ z.1.1 = γ.1)
+/-- **Frames at a pair of an interface, fitted to the decoration**: `ϑ₁ + ϑ₂ = ϑ`; the limit is the frame of the trivialization `ψ` along `t ↦ γ(kt)`. The frames tend to their limits with all weights. -/
+theorem exists_pairFrame_fit_asy (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (z : IfacePair X.B) {P : orbits H} (hP : X.B.orbit z.1.1 = some P) {γ : EmbeddedLoop E Q} (hγ : X.L.γ z.1.1 = γ.1)
     {ψ : SpecialCoord J (stdCS (n - 1))} (hψ : ψ.loop = γ.1) (hF : ψ.IsFor P.1) :
     ∃ T : PairFrameAt 𝒜 h (.inl z), T.ϑ₁ = -(((ZSp.par X.v₀).1 z).2.2.1 / P.1.k) ∧ T.ϑ₂ = ((ZSp.par X.v₀).1 z).2.2.1 / P.1.k + ((ZSp.par X.v₀).1 z).2.2.2 ∧
-      T.S = sumSmLoop (orbS P.2 hF) ∧ T.G = (fun t => oG 𝒜 P.1 ψ (P.1.k * t)) ∧ T.L = fun t => oL 𝒜 P.1 ψ (P.1.k * t) := by
+      T.S = sumSmLoop (orbS P.2 hF) ∧ T.G = (fun t => oG 𝒜 P.1 ψ (P.1.k * t)) ∧ T.L = (fun t => oL 𝒜 P.1 ψ (P.1.k * t)) ∧ T.IsAsy := by
   obtain ⟨𝒪, ⟨h1, ex, eP, eψ⟩, ⟨h2, ey, eP', eψ'⟩⟩ := exists_orbitData_fit hB z hP hγ hψ
   set x : (endSystem δ X.hB).Γ := ⟨z.1.1, (iface_punct z).1⟩
   set y : (endSystem δ X.hB).Γ := ⟨z.1.2, (iface_punct z).2⟩
@@ -211,7 +239,7 @@ theorem exists_pairFrame_fit (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).�
   have s2 : 𝒪.sk y = -P.1.k := by rw [OrbitData.sk, ey, eP', neg_one_mul]
   have g1 : Ψ₁.G = fun t => oG 𝒜 P.1 ψ (P.1.k * t) := by rw [a4, s1, eP, eψ]
   have g2 : Ψ₁.L = fun t => oL 𝒜 P.1 ψ (P.1.k * t) := by rw [a5, s1, eP, eψ]
-  obtain ⟨T, t1, t2, t3, t4, t5⟩ := exists_pairFrame_forms (isZeroOrder_mapTerm 𝒜 h).free (Or.inl (pairPt_mem_pts X (.inl z, false))) (Or.inl (pairPt_mem_pts X (.inl z, true))) (sumSmLoop (orbS P.2 hF)) (asymFree Ψ₁) (asymFree Ψ₂) a1 b1
+  obtain ⟨T, t1, t2, t3, t4, t5, t6⟩ := exists_pairFrame_forms_asy (isZeroOrder_mapTerm 𝒜 h).free (Or.inl (pairPt_mem_pts X (.inl z, false))) (Or.inl (pairPt_mem_pts X (.inl z, true))) (sumSmLoop (orbS P.2 hF)) (asymFree Ψ₁) (asymFree Ψ₂) a1 b1
     (a2.trans (congrArg Subtype.val l1)) (b2.trans (congrArg Subtype.val l2)) (a3.trans h1) (b3.trans h2) (fun t => by
       change Ψ₂.G t = Ψ₁.G (-t)
       rw [g1, b4, s2, eP', eψ']
@@ -221,12 +249,20 @@ theorem exists_pairFrame_fit (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).�
       rw [g2, b5, s2, eP', eψ']
       change oL 𝒜 _ _ _ = oL 𝒜 _ _ _
       rw [neg_mul, mul_neg]) (fun m => congrArg (δ.δ m).δ ho.symm) (fun m => SFT.Fredholm.spec_sum ((endSystem δ X.hB).lt m _) (spec_orbS P.2 hF (by have := (𝒪.end_ x).adm m; rwa [eP] at this)))
-  exact ⟨T, t1, t2, t3, t4.trans g1, t5.trans g2⟩
+  exact ⟨T, t1, t2, t3, t4.trans g1, t5.trans g2, t6⟩
 
-/-- **Frames at a nodal pair inside a floor**, with rotations `0` and a constant limit `g`, `l`, a complex linear frame of `T(ℝ × Q)` at the point of the node. -/
-theorem exists_pairFrame_fit_node (hl : ∀ m, (bld X.hB).IsLevel δ m) (e : FloorNode X.B) {g : SumV (GWMemoir.StdE (n - 1)) →L[ℝ] ℝ × (Fin X.N → ℝ)} {l : ℝ × (Fin X.N → ℝ) →L[ℝ] SumV (GWMemoir.StdE (n - 1))}
+/-- **Frames at a pair of an interface, fitted to the decoration**: `ϑ₁ + ϑ₂ = ϑ`; the limit is the frame of the trivialization `ψ` along `t ↦ γ(kt)`. -/
+theorem exists_pairFrame_fit (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (z : IfacePair X.B) {P : orbits H} (hP : X.B.orbit z.1.1 = some P) {γ : EmbeddedLoop E Q} (hγ : X.L.γ z.1.1 = γ.1)
+    {ψ : SpecialCoord J (stdCS (n - 1))} (hψ : ψ.loop = γ.1) (hF : ψ.IsFor P.1) :
+    ∃ T : PairFrameAt 𝒜 h (.inl z), T.ϑ₁ = -(((ZSp.par X.v₀).1 z).2.2.1 / P.1.k) ∧ T.ϑ₂ = ((ZSp.par X.v₀).1 z).2.2.1 / P.1.k + ((ZSp.par X.v₀).1 z).2.2.2 ∧
+      T.S = sumSmLoop (orbS P.2 hF) ∧ T.G = (fun t => oG 𝒜 P.1 ψ (P.1.k * t)) ∧ T.L = fun t => oL 𝒜 P.1 ψ (P.1.k * t) :=
+  let ⟨T, h1, h2, h3, h4, h5, _⟩ := exists_pairFrame_fit_asy 𝒜 h hB z hP hγ hψ hF
+  ⟨T, h1, h2, h3, h4, h5⟩
+
+/-- **Frames at a nodal pair inside a floor**, with rotations `0` and a constant limit `g`, `l`, a complex linear frame of `T(ℝ × Q)` at the point of the node. The frames tend to their limits with all weights. -/
+theorem exists_pairFrame_fit_node_asy (hl : ∀ m, (bld X.hB).IsLevel δ m) (e : FloorNode X.B) {g : SumV (GWMemoir.StdE (n - 1)) →L[ℝ] ℝ × (Fin X.N → ℝ)} {l : ℝ × (Fin X.N → ℝ) →L[ℝ] SumV (GWMemoir.StdE (n - 1))}
     (Fr : LoopFrame 𝒜 (sumCS (stdCS (n - 1))) (Mdl.zeroLoop (SumV (GWMemoir.StdE (n - 1)))).1 (fun _ => emC X.L (X.B.u (nodeL e))) (fun _ => g) fun _ => l) :
-    ∃ T : PairFrameAt 𝒜 h (.inr e), T.ϑ₁ = 0 ∧ T.ϑ₂ = 0 ∧ T.S = Mdl.zeroLoop _ ∧ T.G = (fun _ => g) ∧ T.L = fun _ => l := by
+    ∃ T : PairFrameAt 𝒜 h (.inr e), T.ϑ₁ = 0 ∧ T.ϑ₂ = 0 ∧ T.S = Mdl.zeroLoop _ ∧ T.G = (fun _ => g) ∧ T.L = (fun _ => l) ∧ T.IsAsy := by
   have hD : s(nodeL e, nodeR e) ∈ (endSystem δ X.hB).D := by rw [node_mk]; exact e.2
   have hu : X.B.u (nodeL e) = X.B.u (nodeR e) := h.pair _ _ hD
   have hn := isNode_nodeL e
@@ -242,9 +278,16 @@ theorem exists_pairFrame_fit_node (hl : ∀ m, (bld X.hB).IsLevel δ m) (e : Flo
   obtain ⟨Ψ₁, a1, a2, a3, a4, a5⟩ := c1.exists_asymForm_eq 𝒜 h (Mdl.zeroLoop _) (g1 _) Fr
   obtain ⟨Ψ₂, b1, b2, b3, b4, b5⟩ := c2.exists_asymForm_eq 𝒜 h (Mdl.zeroLoop _) (g1 _) Fr'
   have n0 : negLoop (Mdl.zeroLoop (SumV (GWMemoir.StdE (n - 1)))).1 = (Mdl.zeroLoop (SumV (GWMemoir.StdE (n - 1)))).1 := ContinuousMap.ext fun x => neg_zero
-  obtain ⟨T, t1, t2, t3, t4, t5⟩ := exists_pairFrame_forms (isZeroOrder_mapTerm 𝒜 h).free (Or.inl (pairPt_mem_pts X (.inr e, false))) (Or.inl (pairPt_mem_pts X (.inr e, true))) (Mdl.zeroLoop _) (asymFree Ψ₁) (asymFree Ψ₂) a1 b1 a2 (b2.trans n0.symm)
+  obtain ⟨T, t1, t2, t3, t4, t5, t6⟩ := exists_pairFrame_forms_asy (isZeroOrder_mapTerm 𝒜 h).free (Or.inl (pairPt_mem_pts X (.inr e, false))) (Or.inl (pairPt_mem_pts X (.inr e, true))) (Mdl.zeroLoop _) (asymFree Ψ₁) (asymFree Ψ₂) a1 b1 a2 (b2.trans n0.symm)
     (ϑ₁ := 0) (ϑ₂ := 0) a3 b3 (fun t => by change Ψ₂.G t = Ψ₁.G (-t); rw [a4, b4]) (fun t => by change Ψ₂.L t = Ψ₁.L (-t); rw [a5, b5])
     (fun m => congrArg (δ.δ m).δ (((X.hB.orbit_none _).2 (nodeR_notMem e)).trans ((X.hB.orbit_none _).2 (nodeL_notMem e)).symm)) (g0 _)
-  exact ⟨T, t1, t2, t3, t4.trans a4, t5.trans a5⟩
+  exact ⟨T, t1, t2, t3, t4.trans a4, t5.trans a5, t6⟩
+
+/-- **Frames at a nodal pair inside a floor**, with rotations `0` and a constant limit `g`, `l`, a complex linear frame of `T(ℝ × Q)` at the point of the node. -/
+theorem exists_pairFrame_fit_node (hl : ∀ m, (bld X.hB).IsLevel δ m) (e : FloorNode X.B) {g : SumV (GWMemoir.StdE (n - 1)) →L[ℝ] ℝ × (Fin X.N → ℝ)} {l : ℝ × (Fin X.N → ℝ) →L[ℝ] SumV (GWMemoir.StdE (n - 1))}
+    (Fr : LoopFrame 𝒜 (sumCS (stdCS (n - 1))) (Mdl.zeroLoop (SumV (GWMemoir.StdE (n - 1)))).1 (fun _ => emC X.L (X.B.u (nodeL e))) (fun _ => g) fun _ => l) :
+    ∃ T : PairFrameAt 𝒜 h (.inr e), T.ϑ₁ = 0 ∧ T.ϑ₂ = 0 ∧ T.S = Mdl.zeroLoop _ ∧ T.G = (fun _ => g) ∧ T.L = fun _ => l :=
+  let ⟨T, h1, h2, h3, h4, h5, _⟩ := exists_pairFrame_fit_node_asy 𝒜 h hl e Fr
+  ⟨T, h1, h2, h3, h4, h5⟩
 
 end SFT.Filler

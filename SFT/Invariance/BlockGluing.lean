@@ -10,7 +10,7 @@ A building with two floors is joined from a rigid curve and a rigid block. Each 
 
 * `blockSignOf hΦ o`: the signs for a choice `o` of orientations: at a rigid block the sign of the derivative of the value of the marked sphere on the oriented kernel, at a boundary point `valueSign`;
 * `IsJoinGerm`: a germ of variations of a joined building with two parts, the curve or block of the lower floor and the one of the upper floor;
-* `IsGluedAt`: the relation `IsFaceGluing` between the orientations at `x` and at the two parts, for one reference operator, with the sign `(-1)^j`, `j ≡ 1 + ind T_u + m`, `(-1)^m = r`;
+* `IsGluedAt`: the equation `IsFaceEquation` between the orientations at `x` and at the two parts, for one reference operator, with the sign `(-1)^j`, `j ≡ 1 + ind T_u + m`, `(-1)^m = r`;
 * `IsGluedAbove`, `IsGluedBelow`: the relation for all rigid curves and rigid blocks, all partial matchings, the empty one included, with `r = faceSign`;
 * `branchSum_two`: the signed count at a joined building is the product of the signed counts at the two parts;
 * **`valueSign_upp`**, **`valueSign_low`**: the sign at a boundary point is `+r` (block above), `-r` (block below) times the product of the signs at the block and at the curve;
@@ -71,14 +71,14 @@ structure IsJoinGerm {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu
   value : ∀ {k : ℕ} (Ψ : Q → EuclideanSpace ℝ (Fin k)), ∀ᶠ w in 𝓝 (0 : 𝔤.V 0), markVal R Ψ (𝔤.pt w) = markVal R Ψ (𝔤.ptb bm w)
 
 /-- **The orientations at `x` and at the two parts are related by the gluing of the floors**, with the factor `r = ±1` from the order of the ends. In coordinates `𝔉` at the face there are operators `T₀ ∈ Lin(∂̄_J̃, x)`, `T₀_b ∈ Lin(∂̄_J̃, x_b)` such that their orientations and the operator `L_C` over the trivial cylinders satisfy
-`IsFaceGluing` with the sign `(-1)^j`, `j ≡ 1 + ind T₀_u + m'`, `(-1)^{m'} = r`. No branch of the perturbation occurs. -/
+the equation `IsFaceEquation` with the sign `(-1)^j`, `j ≡ 1 + ind T₀_u + m'`, `(-1)^{m'} = r`. No branch of the perturbation occurs. -/
 def IsGluedAt {x : R.S.A.X.PObj.Level 1} {𝒥 : Type} [Fintype 𝒥] {xb : 𝒥 → R.S.A.X.PObj.Level 1} {Y : Type} {G : Y → ScBanach} (𝔤 : PartGerm R.S.A R.F x xb G) (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) {bv bu : 𝒥} (hne : bu ≠ bv) (hall : ∀ b, b = bu ∨ b = bv)
     (hys : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) (hyb : ∀ b, R.S.A.X.PObj.levelVal 1 (xb b) ∈ R.S.A.X.PObj.smoothSet) (w : Orx R.F hF.2 (R.S.A.X.PObj.levelVal 1 x) hys) (wu : Orx R.F hF.2 (R.S.A.X.PObj.levelVal 1 (xb bu)) (hyb bu))
     (wv : Orx R.F hF.2 (R.S.A.X.PObj.levelVal 1 (xb bv)) (hyb bv)) (r : ℚ) : Prop :=
   ∃ (honto : 𝔤.Onto) (ρ : ↥(𝔤.point hys).T →L[ℝ] ℝ) (hρ : ∀ t, ρ t = 0 ↔ ∃ v, 𝔤.dg hys v = t) (h0 : ∀ v, 𝔤.dg hys v = 0 → ∀ b, 𝔤.dgb hyb b v = 0) (h : ↥(𝔤.point hys).T) (𝔉 : FaceBlock (𝔤.blockData hys hyb honto ρ hρ h0) h) (hc : (𝔤.blockData hys hyb honto ρ hρ h0).constVec = ⊥)
     (T₀ : ↥(𝔤.point hys).T →L[ℝ] ↥(𝔤.point hys).K) (hT₀ : T₀ ∈ (𝔤.point hys).linSet R.F) (Tb₀ : ∀ b, ↥(𝔤.pointb hyb b).T →L[ℝ] ↥(𝔤.pointb hyb b).K) (hTb₀ : ∀ b, Tb₀ b ∈ (𝔤.pointb hyb b).linSet R.F) (j m' : ℕ),
     (∀ (α : R.S.A.X.PObj.tangentFiber x) (t : ↥(𝔤.point hys).T), t.1 = chartVec 𝔤.c.isChart α.1 → 0 < ρ t → ¬ R.S.A.X.PObj.IsInwardVec (R.S.A.X.PObj.levelVal 1 x) α.1) ∧ (-1 : ℚ) ^ m' = r ∧ Even (j + (1 + Orientation.par (ptOpr hF.2 (𝔤.pointb hyb bu) (hTb₀ bu)) + m')) ∧
-      Orientation.IsFaceGluing (Tc := 𝔉.opC hc) (𝔉.a₂ hne hall) (𝔉.g₂ hne hall) (readOr hF.2 hys w hT₀) (readOr hF.2 (hyb bu) wu (hTb₀ bu)) (readOr hF.2 (hyb bv) wv (hTb₀ bv)) j
+      Orientation.IsFaceEquation (𝔉.a₂ hne hall) (𝔉.g₂ hne hall) (𝔉.isIso_opC hc) (readOr hF.2 hys w hT₀) (readOr hF.2 (hyb bu) wu (hTb₀ bu)) (readOr hF.2 (hyb bv) wv (hTb₀ bv)) j
 
 /-- **The gluing relation at the join of `v` (below) and `u` (above)** with the decorations `d`, `d'`: there is a germ with two parts at an object over the joined building, and a decoration with the free ends in the order `P_u P_v'`, `N_u' N_v`, for which the orientations `o`, `ov`, `ou` satisfy `IsGluedAt` with `r = faceSign`.
 `up` says whether the marked sphere lies in the upper part.

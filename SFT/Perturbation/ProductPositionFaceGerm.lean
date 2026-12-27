@@ -40,7 +40,6 @@ structure FaceSetup (a : StrongPolyfoldBundle.SectionRep (crBundle 𝒬 h𝒞 H�
   hB : B.IsBuilding 3 (δ.δ 0).δ
   level : ∀ m, (bld hB).IsLevel δ m
   𝔓 : PieceSystem hB 𝒥
-  conn : ∀ b, (bld (𝔓.hC b)).cls.IsConn
   N : ℕ
   L : BaseLoops B N
   R : TargetProj L

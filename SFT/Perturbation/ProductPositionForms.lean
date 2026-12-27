@@ -119,13 +119,13 @@ theorem partForm_crSection [HasProperEmbedding E Q] (hp : α.data.IsPart W l h) 
     rfl
 
 /-- The restriction of a form to the piece `c`. -/
-def pieceForm (c : α.floorPieces) : α.mu δ 0 →ₗ[ℝ] (pieceBuilding le_rfl (δ.δ 0).pos c).mu δ 0 := partForm (isPart_pieceSet c)
+def pieceForm [α.Partition] (c : α.floorPieces) : α.mu δ 0 →ₗ[ℝ] (pieceBuilding le_rfl (δ.δ 0).pos c).mu δ 0 := partForm (isPart_pieceSet c)
 
-theorem pieceForm_crSection [HasProperEmbedding E Q] (c : α.floorPieces) :
+theorem pieceForm_crSection [HasProperEmbedding E Q] [α.Partition] (c : α.floorPieces) :
     pieceForm c ⟨α.crSection δ, α.crSection_mem⟩ = ⟨(pieceBuilding le_rfl (δ.δ 0).pos c).crSection δ, (pieceBuilding le_rfl (δ.δ 0).pos c).crSection_mem⟩ := partForm_crSection (isPart_pieceSet c)
 
 /-- If the restriction to the piece is `0`, the form is `0` on the piece. -/
-theorem eq_zero_of_pieceForm {c : α.floorPieces} {e : α.mu δ 0} (h : pieceForm c e = 0) {z : α.dom.S} (hz : z ∈ pieceSet c) : e.1 z = 0 := by
+theorem eq_zero_of_pieceForm [α.Partition] {c : α.floorPieces} {e : α.mu δ 0} (h : pieceForm c e = 0) {z : α.dom.S} (hz : z ∈ pieceSet c) : e.1 z = 0 := by
   obtain ⟨y, hy⟩ := exists_pval (hU := (isPart_pieceSet c).clopen.1) (show z ∈ (⟨pieceSet c, (isPart_pieceSet c).clopen.2⟩ : TopologicalSpace.Opens _) from hz)
   have h5 := congrFun (congrArg Subtype.val h) y
   rw [← hy]

@@ -107,11 +107,11 @@ theorem ontoCyl {𝒜 : Ambient J Φ} (F : FaceSetup a x 𝒥) (hO : OntoCylStat
   exact key _ F.pt_center h
 
 /-- Every piece occurs at the centre. -/
-theorem cover (Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.X.Fm 0 →L[ℝ] E2 →L[ℝ] ℝ × (ι → ℝ)) (c : (F.T.bld (a.S.A.X.PObj.levelVal 1 x)).floorPieces) :
+theorem cover [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] (hP : F.HasParts) (Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.X.Fm 0 →L[ℝ] E2 →L[ℝ] ℝ × (ι → ℝ)) (c : (F.T.bld (a.S.A.X.PObj.levelVal 1 x)).floorPieces) :
     ∃ b, RestrictsTo F.T (F.Tb b) (a.S.A.X.PObj.levelVal 1 x) (a.S.A.X.PObj.levelVal 1 (F.xb b)) c fun w w' => (((F.germ G Λ).cb b) w').2 = (F.germ G Λ).n b 0 ((F.germ G Λ).c w).2 := by
   let P : a.S.A.Obj → (𝒥 → a.S.A.Obj) → Prop := fun y y' => ∀ c : (F.T.bld y).floorPieces, ∃ b, RestrictsTo F.T (F.Tb b) y (y' b) c fun w w' => (((F.germ G Λ).cb b) w').2 = (F.germ G Λ).n b 0 ((F.germ G Λ).c w).2
   have h1 : P ((F.germ G Λ).pt 0) (fun b => (F.germ G Λ).ptb b 0) := fun c => by
-    obtain ⟨e, he⟩ := exists_pieces G Λ G.zero_mem
+    obtain ⟨e, -, he⟩ := exists_pieces G Λ hP G.zero_mem
     obtain ⟨b, rfl⟩ := e.surjective c
     exact ⟨b, he b⟩
   exact Eq.mp (congrArg₂ P (F.germ G Λ).pt_zero (funext fun b => (F.germ G Λ).ptb_zero b)) h1 c
@@ -163,7 +163,7 @@ theorem ontoPieces_germ {Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.
   exact ⟨v, hv, e₁, fun z => (dY_germ G Λ ha hF z v).trans (he z)⟩
 
 /-- The conditions of `PieceVariations` for the germ, from the properties of the maps `Λ_z`. -/
-theorem pieceVariations_germ {𝒜 : Ambient J Φ} {Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.X.Fm 0 →L[ℝ] E2 →L[ℝ] ℝ × (ι → ℝ)} (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (hF : IsSection a.S.A.P a.F)
+theorem pieceVariations_germ [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] (hP : F.HasParts) {𝒜 : Ambient J Φ} {Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.X.Fm 0 →L[ℝ] E2 →L[ℝ] ℝ × (ι → ℝ)} (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (hF : IsSection a.S.A.P a.F)
     (h1 : ∀ q : F.X.O, (∀ m, q.1.1.1 m = 0) → (∀ y, F.B.IsTrivialCyl y → (F.X.glued q.1 q.2).data.IsTrivialCyl (ChartData.pr (X := F.X) q.1 y)) → ∀ ξ : F.X.Fm.levelSub (F.K.model.fib q) 0,
       (∀ z, (F.X.glued q.1 q.2).data.IsTrivialCyl z → (F.K.fibreEquiv₀ q (m := 0) (Nat.zero_le 1) ξ).1 z = 0) → ∀ z, Λ z ξ.1 = 0)
     (h2 : ∀ (ξ : F.X.Fm.levelSub (F.K.model.fib (F.T.pt (a.S.A.X.PObj.levelVal 1 x))) 0) z, Λ z ξ.1 = hatV E Φ ((F.X.glued (F.T.pt (a.S.A.X.PObj.levelVal 1 x)).1 (F.T.pt (a.S.A.X.PObj.levelVal 1 x)).2).data.u z.1) ∘L (F.K.fibreEquiv₀ (F.T.pt (a.S.A.X.PObj.levelVal 1 x)) (m := 0) (Nat.zero_le 1) ξ).1 z.1)
@@ -173,20 +173,20 @@ theorem pieceVariations_germ {𝒜 : Ambient J Φ} {Λ : CylPt (F.T.bld (a.S.A.X
   mem_V _ hu := pt_mem G Λ hu
   mem_Vb b _ hu := ptb_mem G Λ b hu
   degIndex _ hu := degIndex_germ G Λ hu
-  piece b _ hu := (restrictsTo_germ G Λ b hu).imp fun _ h => h.2
-  cover := cover G Λ
+  piece b _ hu := (restrictsTo_germ G Λ hP b hu).imp fun _ h => h.2
+  cover := cover G hP Λ
   value _ hu w hw z := value_germ h1 (pt_mem G Λ hu) (pt_r G Λ hu) (areas_germ G Λ hu) w hw z
   value_zero w z := value_zero_germ z (fun ξ => h2 ξ z) w
   onto_pieces := ontoPieces_germ G ha hF h3
   onto_cyl d := isValue_germ G ha hF (h4 d)
 
 /-- **The germ of the variations of a building together with its pieces.** For a system of compatible charts at `x` there are maps `Λ` and a domain `U` such that the germ parametrizes the stratum of `x` with all pieces; if the building over `x` is holomorphic on its trivial cylinders, it satisfies all conditions of `PieceVariations`. -/
-theorem exists_pieceVariations (𝒜 : Ambient J Φ) (hO : OntoCylStatement (δ := δ) 𝒜) (F : FaceSetup a x 𝒥) (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (hF : IsSection a.S.A.P a.F) :
+theorem exists_pieceVariations (𝒜 : Ambient J Φ) (hO : OntoCylStatement (δ := δ) 𝒜) [∀ β : Building H 3 (δ.δ 0).δ, β.Partition] (F : FaceSetup a x 𝒥) (hP : F.HasParts) (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (hF : IsSection a.S.A.P a.F) :
     ∃ (Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.X.Fm 0 →L[ℝ] E2 →L[ℝ] ℝ × (ι → ℝ)) (U : Set (F.X.Var 0)) (G : F.GermDom U),
       IsFaceGerm F.T F.xb F.Tb (F.germ G Λ) ∧ (F.CylHol → PieceVariations F.T F.xb F.Tb 𝒜 (F.germ G Λ)) := by
   obtain ⟨Λ, h1, h2, h3, h4⟩ := ChartData.exists_cylMaps 𝒜 F.S F.K F.smooth_center (F.T.pt (a.S.A.X.PObj.levelVal 1 x)) F.pt_center
   obtain ⟨U, G, -⟩ := F.exists_germDom (W := univ) univ_mem
-  exact ⟨Λ, U, G, isFaceGerm G Λ, fun h0 => pieceVariations_germ G ha hF h1 h2 (h3 h0) (h4 (F.ontoCyl hO h0))⟩
+  exact ⟨Λ, U, G, isFaceGerm G Λ hP, fun h0 => pieceVariations_germ G hP ha hF h1 h2 (h3 h0) (h4 (F.ontoCyl hO h0))⟩
 
 end FaceSetup
 
