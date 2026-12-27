@@ -62,7 +62,7 @@ structure ConsistentPerturbation (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ :
   compact : ∀ a : BClass H, IsCompact {z : BldSpace δ | ∃ α : Building H 3 (δ.δ 0).δ, buildingClass δ α = z ∧ α.cls = a ∧ z ∈ 𝒰 ∧ 0 < Λ (formClass α α.cr)}
   /-- (P5): general position at the solutions. -/
   generalPos : ∀ x, R.g x ∈ 𝒰 → 0 < pullΛ R Λ (R.F x) → IsInGeneralPositionAt R.F (pullΛ R Λ) x
-  /-- (P6): if there is a solution with the invariants `ι` (type and area), then there is a holomorphic building with the invariants `ι`. -/
+  /-- (P6): if there is a solution with the invariants `ι`, then there is a holomorphic building with the invariants `ι`. Here `ι = α.inv` consists of the area, the Euler characteristic, the number of marked points and the periodic orbits at the free ends; for connected buildings this is the type and the area. -/
   maxHeight_ne_zero : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → 0 < Λ (formClass α α.cr) → maxHeight δ α.inv ≠ 0
 
 /-- (P6) in the form of a holomorphic building. -/

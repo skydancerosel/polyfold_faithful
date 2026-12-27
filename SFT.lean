@@ -176,6 +176,7 @@ import SFT.Building.EndModels
 import SFT.Building.EndOrbit
 import SFT.Building.EndParametrix
 import SFT.Building.EndPieces
+import SFT.Building.EndRate
 import SFT.Building.EndReading
 import SFT.Building.EndRegularityCylinder
 import SFT.Building.EndRegularityFrame
@@ -361,6 +362,7 @@ import SFT.Building.IndexSplice
 import SFT.Building.IndexSpliceCompact
 import SFT.Building.IndexSpliceCylinder
 import SFT.Building.IndexSpliceSurface
+import SFT.Building.InjectiveLimits
 import SFT.Building.InterfaceEstimate
 import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
@@ -479,6 +481,7 @@ import SFT.Building.NodeCoretraction
 import SFT.Building.NodeDecay
 import SFT.Building.NodeEstimate
 import SFT.Building.NodeRegularity
+import SFT.Building.NodeSmooth
 import SFT.Building.NodeTransition
 import SFT.Building.NodeValues
 import SFT.Building.OpenHomotopy
@@ -531,6 +534,8 @@ import SFT.Building.PiecesReplace
 import SFT.Building.PiecesTransfer
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
+import SFT.Building.PubBuilding
+import SFT.Building.PubBuildingIff
 import SFT.Building.PunctureTransition
 import SFT.Building.RegularizingCharts
 import SFT.Building.RelativePrimitive
