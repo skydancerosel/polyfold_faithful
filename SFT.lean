@@ -951,6 +951,7 @@ import SFT.Perturbation.PieceLimitsDrop
 import SFT.Perturbation.PieceLimitsDropEnds
 import SFT.Perturbation.PieceLimitsDropIso
 import SFT.Perturbation.PieceLimitsDropPar
+import SFT.Perturbation.PieceLimitsExample
 import SFT.Perturbation.PieceLimitsFamily
 import SFT.Perturbation.PieceLimitsFloors
 import SFT.Perturbation.PieceLimitsFree
@@ -961,6 +962,7 @@ import SFT.Perturbation.PieceLimitsPar
 import SFT.Perturbation.PieceLimitsPieces
 import SFT.Perturbation.PieceLimitsPull
 import SFT.Perturbation.PieceLimitsRange
+import SFT.Perturbation.PieceLimitsSeq
 import SFT.Perturbation.PieceLimitsSurface
 import SFT.Perturbation.PieceLimitsTransition
 import SFT.Perturbation.PieceLimitsTrivial
