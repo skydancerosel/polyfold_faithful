@@ -774,6 +774,16 @@ import SFT.Perturbation.LocalCompactness
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.ScaledPairs
 import SFT.Perturbation.TameFredholm
+import SFT.Perturbation.VisibleLimits
+import SFT.Perturbation.VisibleLimitsCount
+import SFT.Perturbation.VisibleLimitsExtend
+import SFT.Perturbation.VisibleLimitsFinal
+import SFT.Perturbation.VisibleLimitsGlobal
+import SFT.Perturbation.VisibleLimitsGlue
+import SFT.Perturbation.VisibleLimitsIso
+import SFT.Perturbation.VisibleLimitsMap
+import SFT.Perturbation.VisibleLimitsNecks
+import SFT.Perturbation.VisibleLimitsPlane
 import SFT.ReebFlow
 import SFT.ReebTube
 import SFT.SmoothFlow
