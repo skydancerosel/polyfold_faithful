@@ -1058,6 +1058,7 @@ import SFT.Perturbation.PiecesNearSolutions
 import SFT.Perturbation.PiecesNumbers
 import SFT.Perturbation.ProductPosition
 import SFT.Perturbation.ProductPositionAdapted
+import SFT.Perturbation.ProductPositionAssembly
 import SFT.Perturbation.ProductPositionBuildings
 import SFT.Perturbation.ProductPositionCharts
 import SFT.Perturbation.ProductPositionCyl
@@ -1075,12 +1076,17 @@ import SFT.Perturbation.ProductPositionCylVarTangent
 import SFT.Perturbation.ProductPositionCylVarTransition
 import SFT.Perturbation.ProductPositionCylVarValue
 import SFT.Perturbation.ProductPositionExt
+import SFT.Perturbation.ProductPositionFaceExists
+import SFT.Perturbation.ProductPositionFaceGerm
+import SFT.Perturbation.ProductPositionFaceLemmas
 import SFT.Perturbation.ProductPositionForms
 import SFT.Perturbation.ProductPositionGerm
 import SFT.Perturbation.ProductPositionInsert
+import SFT.Perturbation.ProductPositionOnto
 import SFT.Perturbation.ProductPositionPairs
 import SFT.Perturbation.ProductPositionPart
 import SFT.Perturbation.ProductPositionPiece
+import SFT.Perturbation.ProductPositionReduced
 import SFT.Perturbation.ProductPositionRestrCyl
 import SFT.Perturbation.ProductPositionRestrDeriv
 import SFT.Perturbation.ProductPositionRestrFibre
@@ -1090,7 +1096,9 @@ import SFT.Perturbation.ProductPositionRetr
 import SFT.Perturbation.ProductPositionSelf
 import SFT.Perturbation.ProductPositionSolutions
 import SFT.Perturbation.ProductPositionSystem
+import SFT.Perturbation.ProductPositionTrivAt
 import SFT.Perturbation.ProductPositionTrivChart
+import SFT.Perturbation.ProductPositionVariations
 import SFT.Perturbation.ProductsCompactOf
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.SameShapeClass
