@@ -128,9 +128,16 @@ import SFT.Building.FilledCoreSolve
 import SFT.Building.FilledCoreSubst
 import SFT.Building.FilledCoreValue
 import SFT.Building.FilledFredholm
+import SFT.Building.FilledFredholmAll
 import SFT.Building.FilledFredholmBase
 import SFT.Building.FilledFredholmCentre
+import SFT.Building.FilledFredholmConst
+import SFT.Building.FilledFredholmGlobal
+import SFT.Building.FilledFredholmKer
+import SFT.Building.FilledFredholmPlus
 import SFT.Building.FilledFredholmRestrict
+import SFT.Building.FilledFredholmTerm
+import SFT.Building.FilledFredholmTransfer
 import SFT.Building.FilledNecksAll
 import SFT.Building.FilledNecksCentre
 import SFT.Building.FilledNecksDiff

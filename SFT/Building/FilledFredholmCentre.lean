@@ -1,4 +1,5 @@
 import SFT.Building.FilledCoreLevel
+import SFT.Building.FilledFredholmPlus
 import SFT.Building.FilledNecksCentre
 import SFT.Building.NeckPatch
 
@@ -7,14 +8,13 @@ import SFT.Building.NeckPatch
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3.
 
-`f` satisfies `IsReadSection`, and the map `ũ₀ = (a, u)` at the centre is holomorphic. On the line `t ↦ kcen + t (0, 0, k, 0)`, `k ∈ ker conOp` without a change of the parameters, nothing is glued, so every point `y` off the
+`f` satisfies `IsReadSection`; the map `ũ₀ = (a, u)` at the centre need not be holomorphic. On the line `t ↦ kcen + t (0, 0, k, 0)`, `k ∈ ker conOp` without a change of the parameters, nothing is glued, so every point `y` off the
 punctures and the nodal points is on the core, and the value of `f` at `y` is given by the map `e_y(t η(y))`, `η` the section of `k` (`IsReadSection.value_solved`).
 
 * `hasDerivAt_fderiv_chart`: `t ↦ D_z (M(z, t g(z)))` has at `0` the derivative `D g`, if `D₂M(z, 0) g(z) = g(z)`; `M` is of class `C²`, `g` is only differentiable.
 * `coreW_line`: the map on the line.
-* **`IsReadSection.hasDerivAt_line`**: the derivative of `t ↦ f(kcen + t (0, 0, k, 0))(y)` at `0` is the linearized operator `cr (mapTerm 𝒜 a u) η y`.
-
-If `ũ₀` is not holomorphic, there is a further term of order zero in `η`; this case is not treated.
+* `IsReadSection.hasDerivAt_line_apply`: the derivative of `t ↦ f(kcen + t (0, 0, k, 0))(y)` at `0` is the linearized operator `cr (mapTerm 𝒜 a u) η y`, and the term of order zero `cenS(η) f(kcen)`.
+* **`IsReadSection.exists_hasDerivAt_line`**: the second summand is an sc⁺-operator, applied to `η`.
 -/
 
 set_option autoImplicit false
@@ -92,11 +92,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 variable {X : ChartData δ} {𝒜 : Ambient J (emC X.L)} {h : (endSystem δ X.hB).IsSmoothCylMap J.Jtilde X.B.a X.B.u} {C : SecCoord X 𝒜 h}
 
 /-! ## 2. The line -/
-
-variable (X 𝒜) in
-/-- **The map at the centre is holomorphic**: `dũ₀ + J̃ dũ₀ j = 0` off the punctures and the nodal points. -/
-def IsHolCentre : Prop := ∀ y ∉ (endSystem δ X.hB).pts, ∀ v,
-  X.Srf.d (ambMap (emC X.L) X.B.a X.B.u) y v + 𝒜.A (emC X.L (X.B.u y)) (X.Srf.d (ambMap (emC X.L) X.B.a X.B.u) y (X.Srf.j.J y v)) = 0
 
 /-- The line `t ↦ kcen + t (0, 0, k, 0)`. -/
 def lineK (k : (kerSp X 𝒜 h) 0) (t : ℝ) : (KSrc X 𝒜 h) 0 := ((0, 0, (kcen X 𝒜 h).1.2.2 + t • k), 0)
@@ -206,11 +201,12 @@ theorem hasDerivAt_d_map (y : X.Srf.S) (hy : y ∉ (endSystem δ X.hB).pts) (ξ 
 /-- `chV` at the centre is the identity. -/
 theorem chV_zero (y : X.Srf.S) (v : E2) : chV X 0 y v = v := shiftJ_eq_id (j := X.Srf.j) (κ := X.strJ 0) (strJ_zero y) v
 
-/-- **The derivative of the value on one vector `v`**, for the vectors for which the equation on the core is known. -/
+/-- **The derivative of the value on one vector `v`**, for the vectors for which the equation on the core is known: the linearized operator and the term `cenS` in the value of `f` at the centre. -/
 theorem IsReadSection.hasDerivAt_line_apply {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂)
-    (hhol : IsHolCentre X 𝒜) (k : (kerSp X 𝒜 h) 0) (hk : SecSp.par (kerIncl X 𝒜 h 0 k) = 0) {y : X.Srf.S} (hy : y ∉ (endSystem δ X.hB).pts) (v : E2)
+    (k : (kerSp X 𝒜 h) 0) (hk : SecSp.par (kerIncl X 𝒜 h 0 k) = 0) {y : X.Srf.S} (hy : y ∉ (endSystem δ X.hB).pts) (v : E2)
     (hv : Fc.χ y = 0 ∨ ∃ x ∈ (endSystem δ X.hB).pts, ∃ z : ℝ × ℝ, 1 ≤ z.1 ∧ y = X.Srf.polar (X.𝓕.𝔅.chart x) z ∧ v = X.Srf.ds (X.𝓕.𝔅.chart x) y) :
-    HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t)) v) ((mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y v) 0 := by
+    HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t)) v) ((mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y v +
+      cenS C (emC X.L (X.B.u y)) (Fc.χ y) (SecSp.val (kerIncl X 𝒜 h 0 k) y).2 (evM 𝒜 h y (f (kcen X 𝒜 h)) v)) 0 := by
   set ξ := kerIncl X 𝒜 h 0 k with hξ
   set U := ambMap (emC X.L) X.B.a X.B.u with hU
   let w : ℝ → Fin X.N → ℝ := fun t => (C.S.map X.B.a y (t • SecSp.val ξ y)).2
@@ -225,9 +221,13 @@ theorem IsReadSection.hasDerivAt_line_apply {Fc : FibreChange C} {D : X.CRData} 
     congr 2
     funext z; rw [zero_smul, C.S.map_zero]; rfl
   have hT : ∀ v, 𝒜.aP (emC X.L (X.B.u y)) (X.Srf.d U y v) = X.Srf.d U y v := aP_d_ambMap 𝒜 ha hu
-  have R0 : R 0 = 0 := by
-    change (1 / 2 : ℝ) • (d 0 v + 𝒜.aK (w 0) (d 0 (X.Srf.j.J y v))) = 0
-    rw [d0, d0, w0, 𝒜.aK_of (hT _), hhol y hy v, smul_zero]
+  set u := emC X.L (X.B.u y) with hu0
+  have R0 : (2 : ℝ) • R 0 = X.Srf.d U y v + 𝒜.A u (X.Srf.d U y (X.Srf.j.J y v)) := by
+    change (2 : ℝ) • (1 / 2 : ℝ) • (d 0 v + 𝒜.aK (w 0) (d 0 (X.Srf.j.J y v))) = _
+    rw [d0, d0, w0, 𝒜.aK_of (hT _)]; module
+  have hβ : 𝒜.aP u (R 0) = R 0 := by
+    change 𝒜.aP u ((1 / 2 : ℝ) • (d 0 v + 𝒜.aK (w 0) (d 0 (X.Srf.j.J y v)))) = (1 / 2 : ℝ) • (d 0 v + 𝒜.aK (w 0) (d 0 (X.Srf.j.J y v)))
+    rw [d0, d0, w0, map_smul, map_add, hT, 𝒜.aP_aK]
   -- the derivative of the right side
   have hw : HasDerivAt w (SecSp.val ξ y).2 0 := (hasDerivAt_map (C := C) y hy ξ).snd
   have hd : ∀ v, HasDerivAt (fun t => d t v) (X.Srf.d (SecSp.val ξ) y v) 0 := hasDerivAt_d_map y hy ξ
@@ -262,44 +262,82 @@ theorem IsReadSection.hasDerivAt_line_apply {Fc : FibreChange C} {D : X.CRData} 
     have h1 := hT2 y hy (emC X.L (X.B.u y)) (by rw [dist_self]; exact hε) z
     have h2 : fibG C (emC X.L (X.B.u y)) (emC X.L (X.B.u y)) (Fc.χ y) = 1 := fibM_diag (fibLaw_ambient 𝒜 _) fun j hj => chM_diag C (Fc.mem_K y hy j hj)
     rw [h2] at h1; exact h1
-  have h1 : HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t)) v) G 0 := by
+  set η := SecSp.val ξ y with hη0
+  have hcen : evM 𝒜 h y (f (kcen X 𝒜 h)) v = R 0 := by
+    have h1 := hg.self_of_nhds
+    rwa [lineK_zero, w0, hdiag] at h1
+  -- the derivative of the left inverse of the change of the fibre
+  set T' := fderiv ℝ T (u, u, Fc.χ y) (η.2, 0, 0) with hT'
+  have hdT : T' (R 0) = -dG C u (Fc.χ y) η.2 (R 0) := by
+    have a1 : HasDerivAt (fun t => fibG C (w t) u (Fc.χ y) (R 0)) (dG C u (Fc.χ y) η.2 (R 0)) 0 := by
+      have b1 := ((hasFDerivAt_fibG C u (Fc.χ y)).comp_hasDerivAt_of_eq (0 : ℝ) hw w0.symm).clm_apply (hasDerivAt_const (0 : ℝ) (R 0))
+      rw [map_zero, add_zero] at b1; exact b1
+    have a2 := hTc.clm_apply a1
+    have a3 : (fun t => T (w t, u, Fc.χ y) (fibG C (w t) u (Fc.χ y) (R 0))) =ᶠ[𝓝 0] fun _ => R 0 := hwε.mono fun t ht => hT2 y hy _ ht _
+    have a4 := a2.unique ((hasDerivAt_const (0 : ℝ) (R 0)).congr_of_eventuallyEq a3)
+    have a5 : fibG C (w 0) u (Fc.χ y) (R 0) = R 0 := by
+      have h1 := hT2 y hy (w 0) (by rw [w0, dist_self]; exact hε) (R 0)
+      rw [w0] at h1 ⊢
+      rwa [hdiag] at h1
+    rw [a5, w0, hdiag] at a4
+    exact eq_neg_of_add_eq_zero_left a4
+  have h1 : HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t)) v) (T' (R 0) + G) 0 := by
     have h2 := (hTc.clm_apply hR).congr_of_eventuallyEq hg
-    rw [R0, map_zero, zero_add, w0, hdiag] at h2
+    rw [w0, hdiag] at h2
     exact h2
   -- the values are in the fibre
-  have hP : 𝒜.aP (emC X.L (X.B.u y)) G = G := by
-    have h2 := (𝒜.aP (emC X.L (X.B.u y))).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h1
+  have hP : 𝒜.aP u (T' (R 0) + G) = T' (R 0) + G := by
+    have h2 := (𝒜.aP u).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h1
     refine (h2.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)).unique h1
     exact ((((mapBundle 𝒜 h).ev_mem_forms (f (lineK k t))).1.proj hy v)).symm
   have hη : MDifferentiableAt 𝓘(ℝ, E2) 𝓘(ℝ, ℝ × (Fin X.N → ℝ)) (SecSp.val ξ) y := mdiff_sev (hB := isMatched_mapBundle 𝒜 h) le_rfl (Nat.le_succ 2) 0 (SecSp.sect ξ) hy
   have hPη : ∀ z, 𝒜.aP (emC X.L (X.B.u z)) (SecSp.val ξ z) = SecSp.val ξ z := fun z => sev_proj (isMatched_mapBundle 𝒜 h) (SecSp.sect ξ) z
-  have hfin : (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val ξ) y v = G := by
-    rw [cr_eq_of_holomorphic 𝒜 h hy hη (Eventually.of_forall hPη) (hhol y hy), linExpr_eq 𝒜 h hy hη (Eventually.of_forall hPη), dbar_apply _ _ hy, mapBundle_P, mapBundle_K, 𝒜.zA_apply, ← hP, hG]
-    have e1 : fderiv ℝ 𝒜.aK (emC X.L (X.B.u y)) (SecSp.val ξ y).2 (X.Srf.d U y (X.Srf.j.J y v)) =
-        𝒜.dA (emC X.L (X.B.u y)) (SecSp.val ξ y) (X.Srf.d U y (X.Srf.j.J y v)) + 𝒜.A (emC X.L (X.B.u y)) (𝒜.dP (emC X.L (X.B.u y)) (X.Srf.d U y (X.Srf.j.J y v)) (SecSp.val ξ y)) := by
-      have e2 := ((𝒜.hasFDerivAt_A (emC X.L (X.B.u y))).clm_comp (𝒜.hasFDerivAt_aP (emC X.L (X.B.u y)))).fderiv
+  have hG' : 𝒜.aP u G = (mapBundle 𝒜 h).dbar (SecSp.val ξ) y v + (1 / 2 : ℝ) • 𝒜.zA u (X.Srf.d U y (X.Srf.j.J y v)) η := by
+    rw [dbar_apply _ _ hy, mapBundle_P, mapBundle_K, 𝒜.zA_apply, hG]
+    have e1 : fderiv ℝ 𝒜.aK u η.2 (X.Srf.d U y (X.Srf.j.J y v)) = 𝒜.dA u η (X.Srf.d U y (X.Srf.j.J y v)) + 𝒜.A u (𝒜.dP u (X.Srf.d U y (X.Srf.j.J y v)) η) := by
+      have e2 := ((𝒜.hasFDerivAt_A u).clm_comp (𝒜.hasFDerivAt_aP u)).fderiv
       rw [show 𝒜.aK = fun v => (𝒜.A v).comp (𝒜.aP v) from rfl, e2, ← 𝒜.fderiv_aP_symm (hPη y) (hT _), 𝒜.dA_apply, 𝒜.dP_apply]
       simp only [_root_.add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply, ContinuousLinearMap.flip_apply]
       rw [hT, add_comm]
     rw [e1, map_smul, map_add, map_add, map_add, map_add, 𝒜.aP_aK]
     module
+  have hfin : (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val ξ) y v + cenS C u (Fc.χ y) η.2 (evM 𝒜 h y (f (kcen X 𝒜 h)) v) = T' (R 0) + G := by
+    rw [hcen, ← hP, map_add, hG', hdT, cr_off _ _ hy, _root_.add_apply, mapTerm_apply, zB_eq_add 𝒜 (hT _) R0.symm (hPη y)]
+    change _ + 𝒜.aP u (dG C u 0 η.2 (R 0) - dG C u (Fc.χ y) η.2 (R 0)) = _
+    rw [map_sub, aP_dG_zero C hβ (hPη y), map_neg]
+    abel
   rw [hfin]
   exact h1
 
 /-- **The derivative of the filled section at the centre**, at every point off the punctures and the nodal points: along `k ∈ ker conOp` without a change of the parameters it is the linearized operator, applied to the
-section of `k`. The map at the centre is holomorphic. -/
-theorem IsReadSection.hasDerivAt_line {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂)
-    (hhol : IsHolCentre X 𝒜) (k : (kerSp X 𝒜 h) 0) (hk : SecSp.par (kerIncl X 𝒜 h 0 k) = 0) {y : X.Srf.S} (hy : y ∉ (endSystem δ X.hB).pts) :
-    HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t))) ((mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y) 0 := by
+section of `k`, and an sc⁺-operator, applied to this section. -/
+theorem IsReadSection.exists_hasDerivAt_line {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂)
+    (hs : ZSp.rest X.v₀ ∈ ((endSystem δ X.hB).sp (ℝ × RN X.N) 3 (Nat.le_succ 2)).smooth) (hb : f (kcen X 𝒜 h) ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth) :
+    ∃ Z : ScPlus (EndBundle.sec (isMatched_mapBundle 𝒜 h) 3 (Nat.le_succ 2)) ((mapBundle 𝒜 h).sp 2 le_rfl), ∀ k : (kerSp X 𝒜 h) 0, SecSp.par (kerIncl X 𝒜 h 0 k) = 0 → ∀ y ∉ (endSystem δ X.hB).pts,
+      HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t))) ((mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y +
+        (mapBundle 𝒜 h).ev le_rfl 1 y (Z 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)))) 0 := by
+  obtain ⟨Z, hZ⟩ := exists_cenPlus Fc hs hb
+  refine ⟨Z, fun k hk y hy => ?_⟩
+  have key : ∀ v, (Fc.χ y = 0 ∨ ∃ x ∈ (endSystem δ X.hB).pts, ∃ z : ℝ × ℝ, 1 ≤ z.1 ∧ y = X.Srf.polar (X.𝓕.𝔅.chart x) z ∧ v = X.Srf.ds (X.𝓕.𝔅.chart x) y) →
+      HasDerivAt (fun t : ℝ => evM 𝒜 h y (f (lineK k t)) v) (((mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y +
+        (mapBundle 𝒜 h).ev le_rfl 1 y (Z 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)))) v) 0 := fun v hv => by
+    have h1 := hf.hasDerivAt_line_apply k hk hy v hv
+    rw [_root_.add_apply, hZ _ y hy v hv]
+    exact h1
   have hd : ∀ x ∈ (endSystem δ X.hB).pts, (endSystem δ X.hB).IsDisk (X.𝓕.𝔅.chart x) x := fun x hx => X.𝓕.𝔅.isDisk X.hB hx
   rcases polar_or hd hy with h1 | ⟨x, hx, z, hz, rfl⟩
-  · exact hasDerivAt_clm_of_apply fun v => hf.hasDerivAt_line_apply hhol k hk hy v (Or.inl (Fc.cut.core y hy h1))
+  · exact hasDerivAt_clm_of_apply fun v => key v (Or.inl (Fc.cut.core y hy h1))
   · set y := X.Srf.polar (X.𝓕.𝔅.chart x) z with hyz
-    have h2 := hf.hasDerivAt_line_apply hhol k hk hy _ (Or.inr ⟨x, hx, z, hz, rfl, rfl⟩)
+    have h2 := key _ (Or.inr ⟨x, hx, z, hz, rfl, rfl⟩)
     obtain ⟨T, hT⟩ := exists_crOp (isMatched_mapBundle 𝒜 h) (isZeroOrder_mapTerm 𝒜 h) le_rfl
-    have hform : (mapBundle 𝒜 h).IsForm fun y => (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y := by
-      have h3 := ((mapBundle 𝒜 h).ev_mem_forms (T 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)))).1
-      exact (funext fun y => hT 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)) y) ▸ h3
+    have hform : (mapBundle 𝒜 h).IsForm fun y => (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y +
+        (mapBundle 𝒜 h).ev le_rfl 1 y (Z 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))) := by
+      have h3 := ((mapBundle 𝒜 h).ev_mem_forms (T 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)) + ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (Z 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))))).1
+      have h5 : (fun y => (mapBundle 𝒜 h).ev le_rfl 0 y (T 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)) + ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (Z 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))))) =
+          fun y => (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y + (mapBundle 𝒜 h).ev le_rfl 1 y (Z 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))) := funext fun y => by
+        rw [map_add, (mapBundle 𝒜 h).ev_base]
+        exact congrArg (· + _) (hT 0 (SecSp.sect (kerIncl X 𝒜 h 0 k)) y)
+      rw [← h5]; exact h3
     have hs : y ∈ (X.𝓕.𝔅.chart x).source ∧ X.𝓕.𝔅.chart x y ≠ 0  :=
       ⟨(hd x hx).polar_mem (by linarith), by rw [hyz, (hd x hx).apply_polar (by linarith)]; exact Complex.exp_ne_zero _⟩
     have h4 := ((mapBundle 𝒜 h).antiForm (X.𝓕.𝔅.chart x) y).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h2

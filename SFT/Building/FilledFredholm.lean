@@ -1,4 +1,5 @@
 import SFT.Building.FilledFredholmBase
+import SFT.Building.FilledFredholmConst
 import SFT.Building.BuildingContractionOver
 import SFT.Building.BuildingOneNeighbourhood
 
@@ -135,9 +136,29 @@ theorem srcE_line (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) (C : SecCoord X
   change Φ 0 (SecSp.cen 𝒜 h X.v₀ + mkM 𝒜 h 0 (nL ((0 : PV X), (0 : CV X 𝒜 h)), secV M χ x₀ 0 (0 : CV X 𝒜 h) (t • x))) = (kcen X 𝒜 h).1.2.2 + t • Φ 0 (incF 𝒜 h 0 x)
   rw [h3, map_add, map_smul, proj_cen C hΦ]; rfl
 
+/-- The sum of two sc⁺-operators. -/
+def addPlus {G G' : ScBanach} (Z Z' : ScPlus G G') : ScPlus G G' :=
+  ⟨fun m => Z m + Z' m, fun m x => by
+    rw [_root_.add_apply, _root_.add_apply, map_add]
+    exact congrArg₂ (· + ·) (Z.incl_comm m x) (Z'.incl_comm m x)⟩
+
+lemma addPlus_apply {G G' : ScBanach} (Z Z' : ScPlus G G') (m : ℕ) (x : G m) : (addPlus Z Z').toScOperator m x = Z.toScOperator m x + Z'.toScOperator m x :=
+  map_add (G'.incl m) (Z m x) (Z' m x)
+
+variable (X 𝒜 h) in
+/-- The centre is a smooth point. -/
+theorem kcen_smooth : kcen X 𝒜 h ∈ (KSrc X 𝒜 h).smooth := by
+  have h1 : (cen X 𝒜 h : (PSrc X 𝒜 h) 0) ∈ (PSrc X 𝒜 h).smooth := by
+    refine (ScScale.mem_smooth_iff _).2 fun m => ⟨((0, 0, (ZSp.par X.v₀, 0)), 0), ?_⟩
+    refine (ScBanach.prod_toBase _ _ m _).trans (Prod.ext ((ScBanach.prod_toBase _ _ m _).trans (Prod.ext (ScBanach.const_toBase _ m _) ((ScBanach.prod_toBase _ _ m _).trans (Prod.ext (ScBanach.const_toBase _ m _)
+      ((ScBanach.prod_toBase _ _ m _).trans (Prod.ext (ScBanach.const_toBase _ m _) (map_zero _))))))) (ScBanach.const_toBase _ m _))
+  exact (isScSmooth_projK 0).mem_smooth (mem_univ _) h1
+
+set_option maxHeartbeats 1000000 in
 include hx₀ hχ hf hΦ in
 /-- **The derivative of the values at the centre** in the direction of the sections is `D + Z`; `D` is the linearized operator on the sections which vanish at all ends, and `Z` is an sc⁺-operator. -/
-theorem exists_hasDerivAt_filN (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ 0 ξ)) = SecSp.par ξ) (hhol : IsHolCentre X 𝒜)
+theorem exists_hasDerivAt_filN (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ 0 ξ)) = SecSp.par ξ)
+    (hs : ZSp.rest X.v₀ ∈ ((endSystem δ X.hB).sp (ℝ × RN X.N) 3 (Nat.le_succ 2)).smooth) (hb : f (kcen X 𝒜 h) ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth)
     {D₀ : ScOperator (secFS 𝒜 h) ((mapBundle 𝒜 h.free).sp 2 le_rfl)}
     (hD : ∀ m v y, (mapBundle 𝒜 h.free).ev le_rfl m y (D₀ m v) = (mapBundle 𝒜 h.free).cr (mapTerm 𝒜 X.B.a X.B.u) (fun z => sev (mapBundle 𝒜 h).isMatched_free (Nat.le_succ 2) m z v) y) :
     ∃ Z : ScPlus (secFS 𝒜 h) ((mapBundle 𝒜 h.free).sp 2 le_rfl), ∀ m (x : secF 𝒜 h m), ∀ y ∉ (endSystem δ X.hB).free.pts,
@@ -167,18 +188,38 @@ theorem exists_hasDerivAt_filN (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ
       change ((mapBundle 𝒜 h.free).sp 2 le_rfl).incl m (-(A (m + 1) (R m (incF 𝒜 h m x)))) = _
       rw [map_neg, A.incl_comm, hR]; rfl
     rw [hD', h1, map_sub]; abel
-  refine ⟨Z, fun m x y hy => ?_⟩
+  -- the term of order zero from the value at the centre
+  obtain ⟨Z₁, hZ₁⟩ := hf.exists_hasDerivAt_line hs hb
+  let N : ScOperator (secFS 𝒜 h) (EndBundle.sec (isMatched_mapBundle 𝒜 h) 3 (Nat.le_succ 2)) := (sndF 𝒜 h).comp ((kerIncl X 𝒜 h).comp (Φ.comp (incF 𝒜 h)))
+  let Z₂ : ScPlus (secFS 𝒜 h) ((mapBundle 𝒜 h.free).sp 2 le_rfl) :=
+    ⟨fun m => (I.symm.toScOperator (m + 1)).comp ((Z₁ m).comp (N m)), fun m x => by
+      change ((mapBundle 𝒜 h.free).sp 2 le_rfl).incl (m + 1) (I.symm.toScOperator (m + 1 + 1) (Z₁ (m + 1) (N (m + 1) x))) = I.symm.toScOperator (m + 1) (Z₁ m (N m ((secFS 𝒜 h).incl m x)))
+      rw [I.symm.toScOperator.incl_comm, ← N.incl_comm]
+      exact congrArg (I.symm.toScOperator (m + 1)) (Z₁.incl_comm m _)⟩
+  refine ⟨addPlus Z Z₂, fun m x y hy => ?_⟩
   have hy' : y ∉ (endSystem δ X.hB).pts := fun h1 => hy ((EndSystem.free_pts (endSystem δ X.hB)).symm ▸ h1)
   set k := Φ 0 (incF 𝒜 h 0 ((secFS 𝒜 h).toBase m x)) with hk
   have hkm : (kerSp X 𝒜 h).toBase m (Φ m (incF 𝒜 h m x)) = k := by rw [Φ.toBase_comm, (incF 𝒜 h).toBase_comm]
-  have h1 := hf.hasDerivAt_line hhol k ((hpar _).trans rfl) hy'
-  have e1 : (mapBundle 𝒜 h.free).ev le_rfl m y (D₀ m x + Z.toScOperator m x) = (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y := by
+  have h1 := hZ₁ k ((hpar _).trans rfl) y hy'
+  have e0 : (mapBundle 𝒜 h.free).ev le_rfl m y (D₀ m x + Z.toScOperator m x) = (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y := by
     rw [hsum, evA]
     refine congrArg (fun g => (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) g y) (funext fun z => ?_)
     rw [← hkm, ← (kerIncl X 𝒜 h).toBase_comm, SecSp.val]
     refine (sev_base (isMatched_mapBundle 𝒜 h) (hℓ := Nat.le_succ 2) (sndF 𝒜 h m (kerIncl X 𝒜 h m (Φ m (incF 𝒜 h m x)))) z).symm.trans ?_
     exact congrArg (sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) 0 z) ((sndF 𝒜 h).toBase_comm m _)
-  rw [e1]
+  have e2 : (mapBundle 𝒜 h.free).ev le_rfl m y (Z₂.toScOperator m x) = (mapBundle 𝒜 h).ev le_rfl 1 y (Z₁ 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))) := by
+    have a0 : (mapBundle 𝒜 h.free).ev le_rfl m y (Z₂.toScOperator m x) = (mapBundle 𝒜 h.free).ev le_rfl (m + 1) y (Z₂ m x) :=
+      ((mapBundle 𝒜 h.free).ev_base (m := m) _ y).symm.trans ((mapBundle 𝒜 h.free).ev_base (m := m + 1) (Z₂ m x) y)
+    have a1 : (mapBundle 𝒜 h.free).ev le_rfl (m + 1) y (Z₂ m x) = (mapBundle 𝒜 h).ev le_rfl (m + 1) y (Z₁ m (N m x)) :=
+      ((mapBundle 𝒜 h).formsFree_ev le_rfl (m + 1) _ y).symm.trans (congrArg ((mapBundle 𝒜 h).ev le_rfl (m + 1) y) ((I (m + 1)).apply_symm_apply _))
+    have a2 : (EndBundle.sec (isMatched_mapBundle 𝒜 h) 3 (Nat.le_succ 2)).toBase m (N m x) = SecSp.sect (kerIncl X 𝒜 h 0 k) := N.toBase_comm m x
+    have a3 : ((mapBundle 𝒜 h).sp 2 le_rfl).toBase (m + 1) (Z₁ m (N m x)) = ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (Z₁ 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))) := by
+      rw [← a2, ← Z₁.toBase_comm]; exact ((mapBundle 𝒜 h).sp 2 le_rfl).shift_toBase m _
+    rw [a0, a1, ← (mapBundle 𝒜 h).ev_base, a3, (mapBundle 𝒜 h).ev_base]
+  have e1 : (mapBundle 𝒜 h.free).ev le_rfl m y (D₀ m x + (Z.toScOperator m x + Z₂.toScOperator m x)) = (mapBundle 𝒜 h).cr (mapTerm 𝒜 X.B.a X.B.u) (SecSp.val (kerIncl X 𝒜 h 0 k)) y +
+      (mapBundle 𝒜 h).ev le_rfl 1 y (Z₁ 0 (SecSp.sect (kerIncl X 𝒜 h 0 k))) := by
+    rw [← add_assoc, map_add, e0, e2]
+  rw [addPlus_apply, e1]
   refine h1.congr_of_eventuallyEq ?_
   obtain ⟨ε, hε, h2⟩ := eventually_ev_filN M hx₀ hχ hf hΦ m
   have h3 : Tendsto (fun t : ℝ => ‖((0, t • x) : CV X 𝒜 h × secF 𝒜 h m)‖) (𝓝 0) (𝓝 0) := by
@@ -201,30 +242,52 @@ variable {V : Pr X.B → Type} [∀ j, NormedAddCommGroup (V j)] [∀ j, NormedS
     (pairSc 2 ((pairSystem (h := h) 𝒯).δ j) ((pairSystem (h := h) 𝒯).h0 j) ((pairSystem (h := h) 𝒯).hmono j) (Option (Fin (finrank ℝ E))))}
   {e : PV X →L[ℝ] ∀ j, V j}
 
+/-- A linear map between spaces of finite dimension as an sc-operator. -/
+def cOp {V W : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] (l : V →L[ℝ] W) : ScOperator (ScBanach.const V) (ScBanach.const W) := ⟨fun _ => l, fun _ _ => rfl⟩
+
 /-- The restriction to a subspace `i : E' → {(c, x)}`, with the parameters. -/
 def withPar {E' : ScBanach} (i : ScOperator E' (VarS 𝒜 h)) : ScOperator (ScBanach.paramProd (PV X) E') (AllS 𝒜 h) :=
   ⟨fun m => (ContinuousLinearMap.id ℝ (PV X)).prodMap (i m), fun m x => Prod.ext rfl (i.incl_comm m x.2)⟩
 
+/-- The section `c ↦ -Sh_{-ϑ} w`, for a fixed form `w`. -/
+def shP (χ : Pr X.B → ℝ → ℝ) (w : ((mapBundle 𝒜 h).sp 2 le_rfl) 0) (c : CV X 𝒜 h) : ((mapBundle 𝒜 h.free).sp 2 le_rfl) 0 :=
+  -(pairSystem (h := h) 𝒯).formShear M χ (-thB c) 0 (((mapBundle 𝒜 h).formsFree le_rfl 0).symm w)
+
+theorem filE_const (w : ((mapBundle 𝒜 h).sp 2 le_rfl) 0) (q : (AllS 𝒜 h) 0) : filE M Φ χ x₀ (fun _ => w) q = -shP M χ w q.2.1 := (neg_neg _).symm
+
+include hχ in
+theorem isScSmooth_shP {w : ((mapBundle 𝒜 h).sp 2 le_rfl) 0} (hw : w ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth) :
+    IsScSmooth (E := ScBanach.const (CV X 𝒜 h)) (F := (mapBundle 𝒜 h.free).sp 2 le_rfl) univ (shP M χ w) := by
+  let I : ScIso ((mapBundle 𝒜 h.free).sp 2 le_rfl) ((mapBundle 𝒜 h).sp 2 le_rfl) := (mapBundle 𝒜 h).formsFree le_rfl
+  have hd := isScDomain_univ (ScBanach.const (CV X 𝒜 h))
+  have hw' : (I 0).symm w ∈ ((mapBundle 𝒜 h.free).sp 2 le_rfl).smooth := by
+    refine (ScScale.mem_smooth_iff _).2 fun m => ?_
+    obtain ⟨z, hz⟩ := (ScScale.mem_smooth_iff _).1 hw m
+    exact ⟨(I m).symm z, by rw [I.symm_toBase_comm, hz]⟩
+  have h1 := isScSmooth_family_comp hd isOpen_univ ((pairSystem (h := h) 𝒯).linAction_formShear M hχ).fam ((cOp (-(thL (X := X) (𝒜 := 𝒜) (h := h)))).isScSmooth hd) (isScSmooth_const_of_mem_smooth (G := ScBanach.const (CV X 𝒜 h)) hd hw') fun _ _ => mem_univ _
+  exact IsScSmooth.comp hd (isScDomain_univ _) ((smulSc (-1) (ScOperator.id ((mapBundle 𝒜 h.free).sp 2 le_rfl))).isScSmooth (isScDomain_univ _)) h1 (fun _ _ => mem_univ _) |>.congr hd fun c _ => neg_one_smul ℝ _
+
 set_option maxHeartbeats 1000000 in
 include hx₀ hχ hf hΦ in
-/-- **From the estimates to the basic germ.** Let `f` satisfy the conditions `IsReadSection`, let the map at the centre be holomorphic and the building be one of every class of the weight sequence, and let `Φ` be a projection
+/-- **From the estimates to the basic germ.** Let `f` satisfy the conditions `IsReadSection`, let the building be one of every class of the weight sequence, and let `Φ` be a projection
 onto `ker conOp` which keeps the parameters. If on every level `filN m` has the estimate on the core, and on every neck the form `NeckEstimateOver`, for some `σ ≥ σ₀`, then for every sc-operator `i : E' → {(c, x)}` with
-a left inverse `r`, `1 - i r` raising the level, the filled section `(b, z) ↦ filE f (b, i z)` minus its value at the centre is near the centre conjugate to a basic germ. -/
-theorem exists_isConjugateToBasicGerm_filE (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ 0 ξ)) = SecSp.par ξ) (hhol : IsHolCentre X 𝒜)
+a left inverse `r`, `1 - i r` raising the level, and for every smooth point `w`, the filled section of `f - w`, `(b, z) ↦ filE f (b, i z) - filE w (b, i z)`, minus its value at the centre is near the centre conjugate to a basic germ.
+With `w = f(kcen)` the value at the centre is `0`. -/
+theorem exists_isConjugateToBasicGerm_filE (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ 0 ξ)) = SecSp.par ξ)
     (hG : ∀ j, GluingFamily ((pairSystem (h := h) 𝒯).𝒯 j) (Ct j) (L j)) (he : ∀ b ∈ pvQ X, e b ∈ univ.pi Ct) :
     ∃ σ₀ : ℝ, ∀ σ, σ₀ ≤ σ → (∀ m, (pairSystem (h := h) 𝒯).CoreEstimate (hℓ := le_rfl) (mapBundle 𝒜 h).isMatched_free (pv₀ X) σ m (filN M χ x₀ Φ f m)) →
       (∀ m j, (pairSystem (h := h) 𝒯).NeckEstimateOver M Ct L he (pv₀ X) σ m j (filN M χ x₀ Φ f m)) →
       ∀ {E' : ScBanach} (i : ScOperator E' (VarS 𝒜 h)) (r : ScOperator (VarS 𝒜 h) E'), (∀ m x, r m (i m x) = x) → ∀ Z : ScPlus (VarS 𝒜 h) (VarS 𝒜 h), (∀ m x, (VarS 𝒜 h).incl m (Z m x) = x - i m (r m x)) →
-        ∃ O : Set ((ScBanach.paramProd (PV X) E') 0), IsOpen O ∧ (0 : (ScBanach.paramProd (PV X) E') 0) ∈ O ∧
-          IsConjugateToBasicGerm (withPar i 0 ⁻¹' domE M Φ χ x₀ W ∩ O) fun u => filE M Φ χ x₀ f (withPar i 0 u) - filE M Φ χ x₀ f 0 := by
+        ∀ w ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth, ∃ O : Set ((ScBanach.paramProd (PV X) E') 0), IsOpen O ∧ (0 : (ScBanach.paramProd (PV X) E') 0) ∈ O ∧
+          IsConjugateToBasicGerm (withPar i 0 ⁻¹' domE M Φ χ x₀ W ∩ O) fun u => (filE M Φ χ x₀ f (withPar i 0 u) - filE M Φ χ x₀ (fun _ => w) (withPar i 0 u)) - (filE M Φ χ x₀ f 0 - filE M Φ χ x₀ (fun _ => w) 0) := by
   have hA := isZeroOrder_mapTerm 𝒜 h.free
   obtain ⟨D₀, hD⟩ := exists_crOp (B := mapBundle 𝒜 h.free) (mapBundle 𝒜 h).isMatched_free hA le_rfl
   have hho : HasOrbitEnds (endSystem δ X.hB) J X.B.a X.B.u := IsBuilding.hasOrbitEnds hB _
   have hF := (isScFredholm_of_ends (mapBundle 𝒜 h).isMatched_free hA le_rfl (isAsymptotic_free 𝒜 h hho) hD).1
-  obtain ⟨Z₀, hZ₀⟩ := exists_hasDerivAt_filN M hx₀ hχ hf hΦ hpar hhol hD
+  obtain ⟨Z₀, hZ₀⟩ := exists_hasDerivAt_filN M hx₀ hχ hf hΦ hpar (rest_smooth hB) ((hf.smooth 0).mem_smooth ⟨hf.cen_mem, fun _ => le_refl (0 : ℝ)⟩ (kcen_smooth X 𝒜 h)) hD
   have h00 : (0 : PV X) ∈ pvQ X := (pv₀ X).2
   obtain ⟨σ₀, hσ₀⟩ := (pairSystem (h := h) 𝒯).exists_constFamilyOver (C := CV X 𝒜 h) M he hG isPartialQuadrant_pvQ D₀ Z₀ (pv₀ X) rfl
-  refine ⟨σ₀, fun σ hσ hcore hneck E' i r hri Z hZ => ?_⟩
+  refine ⟨σ₀, fun σ hσ hcore hneck E' i r hri Z hZ w hw => ?_⟩
   obtain ⟨k, hk1, hk2⟩ := hσ₀ σ hσ (fun m => filN M χ x₀ Φ f m) (filN_level M hx₀ hχ hf hΦ) hZ₀ hcore hneck
   obtain ⟨O₁, hO₁, hO₁0, hpm⟩ := (pairSystem (h := h) 𝒯).exists_hasParametrices le_rfl M hG hD hF (mem_free_Γ _)
   have hpm' : HasParametrices (fun b : ↥(pvQ X) => ((pairSystem (h := h) 𝒯).necks M L).op D₀ 0 (e b)) {b | b.1 ∈ e ⁻¹' O₁} := HasParametrices.of_forall fun q hq =>
@@ -240,8 +303,15 @@ theorem exists_isConjugateToBasicGerm_filE (hB : ∀ m, X.B.IsBuilding (2 + m + 
     obtain ⟨ε, hε, h1⟩ := eventually_filN M Φ hx₀ hχ hf hΦ 0
     have h2 := (h1.self_of_nhds 0 (by rw [norm_zero]; exact hε)).1
     rw [mem_preimage, map_zero]; exact h2
-  have key := (hk1.isConjugateToBasicGerm_of_subspace isPartialQuadrant_pvQ h00 (hO₁.preimage e.continuous) (by rw [mem_preimage, map_zero]; exact hO₁0) hpm' i r hri (fun m => Z m) hZ hU h0U hsm
-    (fun m => filN M χ x₀ Φ f m) hk2 fun m => ?_).2
+  let p := shP M χ w
+  have hp := isScSmooth_shP M hχ hw
+  have hwp : ∀ q : (AllS 𝒜 h) 0, filE M Φ χ x₀ (fun _ => w) q = -p q.2.1 := filE_const M w
+  let fst' : ScOperator (ScBanach.paramProd (PV X) E') (ScBanach.const (CV X 𝒜 h)) := (ScBanach.fstOp (ScBanach.const (CV X 𝒜 h)) (secFS 𝒜 h)).comp (i.comp ⟨fun m => ContinuousLinearMap.snd ℝ (PV X) (E' m), fun _ _ => rfl⟩)
+  have hsm' : IsScSmooth (E := ScBanach.paramProd (PV X) E') (F := (mapBundle 𝒜 h.free).sp 2 le_rfl) (withPar i 0 ⁻¹' domE M Φ χ x₀ W) fun u => filE M Φ χ x₀ f (withPar i 0 u) - filE M Φ χ x₀ (fun _ => w) (withPar i 0 u) :=
+    (hsm.add hU.isScDomain (IsScSmooth.comp hU.isScDomain (isScDomain_univ _) hp (fst'.isScSmooth hU.isScDomain) fun _ _ => mem_univ _)).congr hU.isScDomain fun u _ => by
+      rw [hwp, sub_neg_eq_add]; rfl
+  have key := hk1.isConjugateToBasicGerm_of_subspace_add isPartialQuadrant_pvQ h00 (hO₁.preimage e.continuous) (by rw [mem_preimage, map_zero]; exact hO₁0) hpm' hp i r hri (fun m => Z m) hZ hU h0U hsm'
+    (fun m => filN M χ x₀ Φ f m) hk2 fun m => ?_
   · obtain ⟨O, h1, h2, h3⟩ := key
     refine ⟨O, h1, h2, ?_⟩
     rwa [map_zero] at h3
@@ -249,21 +319,30 @@ theorem exists_isConjugateToBasicGerm_filE (hB : ∀ m, X.B.IsBuilding (2 + m + 
     have h2 : Tendsto (fun x : E' m => ‖i m x‖) (𝓝 0) (𝓝 0) := by simpa using ((i m).continuous.norm).tendsto 0
     obtain ⟨ρ, hρ, h3⟩ := Metric.eventually_nhds_iff.1 (h2.eventually_lt_const hε)
     refine ⟨ρ, hρ, h1.mono fun b hb x hx => levelMap_eq_of_toBase_eq ?_⟩
-    exact (hb (i m x) (h3 (by rw [dist_zero_right]; exact hx))).2.trans (congrArg (filE M Φ χ x₀ f) ((withPar i).toBase_comm m (b.1, x)))
+    have h4 := (hb (i m x) (h3 (by rw [dist_zero_right]; exact hx))).2.trans (congrArg (filE M Φ χ x₀ f) ((withPar i).toBase_comm m (b.1, x)))
+    have h5 : ((mapBundle 𝒜 h.free).sp 2 le_rfl).toBase m (levelMap (E := ScBanach.const (CV X 𝒜 h)) (F := (mapBundle 𝒜 h.free).sp 2 le_rfl) p m (i m x).1) = p (i m x).1 :=
+      ((hp 1).isSc0.toBase_levelMap (x := ((i m x).1 : (ScBanach.const (CV X 𝒜 h)) m)) (mem_univ _)).trans (congrArg p (ScBanach.const_toBase _ m _))
+    have h6 : (withPar i 0 ((ScBanach.paramProd (PV X) E').toBase m (b.1, x))).2.1 = (i m x).1 := by
+      rw [← (withPar i).toBase_comm m (b.1, x)]
+      exact congrArg (fun q : (AllS 𝒜 h) 0 => q.2.1) (toBase_all m b.1 (i m x))
+    refine (map_add (((mapBundle 𝒜 h.free).sp 2 le_rfl).toBase m) _ _).trans ?_
+    refine (congrArg₂ (· + ·) h4 h5).trans ?_
+    refine (sub_neg_eq_add _ _).symm.trans (congrArg (filE M Φ χ x₀ f (withPar i 0 ((ScBanach.paramProd (PV X) E').toBase m (b.1, x))) - ·) ?_)
+    exact (congrArg (fun c => -p c) h6).symm.trans (hwp _).symm
 
 set_option maxHeartbeats 1000000 in
 include hx₀ hχ hf hΦ in
 /-- **The case of a kernel.** `A` is a bounded linear map on the space of all `(c, x)` to a space of finite dimension, for example the linear conditions. The kernel of `A` is the image of an sc-Banach space `E'`, and under the conditions of
-`exists_isConjugateToBasicGerm_filE` the filled section on `E'` minus its value at the centre is near the centre conjugate to a basic germ. -/
-theorem exists_isConjugateToBasicGerm_ker (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ 0 ξ)) = SecSp.par ξ) (hhol : IsHolCentre X 𝒜)
+`exists_isConjugateToBasicGerm_filE` the filled section of `f - w` on `E'` minus its value at the centre is near the centre conjugate to a basic germ. -/
+theorem exists_isConjugateToBasicGerm_ker (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) (hpar : ∀ ξ, SecSp.par (kerIncl X 𝒜 h 0 (Φ 0 ξ)) = SecSp.par ξ)
     (hG : ∀ j, GluingFamily ((pairSystem (h := h) 𝒯).𝒯 j) (Ct j) (L j)) (he : ∀ b ∈ pvQ X, e b ∈ univ.pi Ct) {R : Type} [NormedAddCommGroup R] [NormedSpace ℝ R] [FiniteDimensional ℝ R] (A : (VarS 𝒜 h) 0 →L[ℝ] R) :
     ∃ (E' : ScBanach) (i : ScOperator E' (VarS 𝒜 h)) (σ₀ : ℝ), (∀ m, Injective (i m)) ∧ (∀ m x, x ∈ range (i m) ↔ A ((VarS 𝒜 h).toBase m x) = 0) ∧ ∀ σ, σ₀ ≤ σ →
       (∀ m, (pairSystem (h := h) 𝒯).CoreEstimate (hℓ := le_rfl) (mapBundle 𝒜 h).isMatched_free (pv₀ X) σ m (filN M χ x₀ Φ f m)) →
       (∀ m j, (pairSystem (h := h) 𝒯).NeckEstimateOver M Ct L he (pv₀ X) σ m j (filN M χ x₀ Φ f m)) →
-        ∃ O : Set ((ScBanach.paramProd (PV X) E') 0), IsOpen O ∧ (0 : (ScBanach.paramProd (PV X) E') 0) ∈ O ∧
-          IsConjugateToBasicGerm (withPar i 0 ⁻¹' domE M Φ χ x₀ W ∩ O) fun u => filE M Φ χ x₀ f (withPar i 0 u) - filE M Φ χ x₀ f 0 := by
+        ∀ w ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth, ∃ O : Set ((ScBanach.paramProd (PV X) E') 0), IsOpen O ∧ (0 : (ScBanach.paramProd (PV X) E') 0) ∈ O ∧
+          IsConjugateToBasicGerm (withPar i 0 ⁻¹' domE M Φ χ x₀ W ∩ O) fun u => (filE M Φ χ x₀ f (withPar i 0 u) - filE M Φ χ x₀ (fun _ => w) (withPar i 0 u)) - (filE M Φ χ x₀ f 0 - filE M Φ χ x₀ (fun _ => w) 0) := by
   obtain ⟨E', i, r, Z, h1, h2, h3⟩ := exists_kernelSpace A
-  obtain ⟨σ₀, h4⟩ := exists_isConjugateToBasicGerm_filE M hx₀ hχ hf hΦ hB hpar hhol hG he
+  obtain ⟨σ₀, h4⟩ := exists_isConjugateToBasicGerm_filE M hx₀ hχ hf hΦ hB hpar hG he
   exact ⟨E', i, σ₀, fun m => LeftInverse.injective (g := r m) (h1 m), h3, fun σ hσ h5 h6 => h4 σ hσ h5 h6 i r h1 Z h2⟩
 
 end SFT.Filler
