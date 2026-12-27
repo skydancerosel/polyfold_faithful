@@ -819,6 +819,12 @@ import SFT.Perturbation.LevelSmoothIntegral
 import SFT.Perturbation.LevelSmoothMaps
 import SFT.Perturbation.LevelSmoothPoints
 import SFT.Perturbation.LocalCompactness
+import SFT.Perturbation.ProductPosition
+import SFT.Perturbation.ProductPositionBuildings
+import SFT.Perturbation.ProductPositionCyl
+import SFT.Perturbation.ProductPositionForms
+import SFT.Perturbation.ProductPositionPairs
+import SFT.Perturbation.ProductPositionSelf
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.ScaledPairs
 import SFT.Perturbation.TameFredholm
