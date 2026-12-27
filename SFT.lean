@@ -459,7 +459,9 @@ import SFT.Building.NaturalSystem
 import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
 import SFT.Building.NearbyUnglued
+import SFT.Building.NeckCoord
 import SFT.Building.NeckCorrection
+import SFT.Building.NeckCut
 import SFT.Building.NeckEmbedding
 import SFT.Building.NeckEnergy
 import SFT.Building.NeckGradient
@@ -473,6 +475,7 @@ import SFT.Building.NeckPatchingAt
 import SFT.Building.NeckRatio
 import SFT.Building.NeckRead
 import SFT.Building.NeckSections
+import SFT.Building.NeckSphere
 import SFT.Building.NeckTrivialization
 import SFT.Building.NeckTube
 import SFT.Building.NeckVariables
@@ -537,6 +540,7 @@ import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
 import SFT.Building.PubBuilding
 import SFT.Building.PubBuildingIff
+import SFT.Building.PubLim
 import SFT.Building.PunctureTransition
 import SFT.Building.RegularizingCharts
 import SFT.Building.RelativePrimitive
@@ -1136,6 +1140,7 @@ import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.ModelBounds
+import SFT.Orientation.NeckCapV
 import SFT.Orientation.NeckCoef
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCutEnds
@@ -1144,6 +1149,7 @@ import SFT.Orientation.NeckFit
 import SFT.Orientation.NeckFrameModel
 import SFT.Orientation.NeckFredholm
 import SFT.Orientation.NeckLaw
+import SFT.Orientation.NeckLocal
 import SFT.Orientation.NeckPairChange
 import SFT.Orientation.NeckPairOps
 import SFT.Orientation.NeckPairValues
@@ -1179,6 +1185,7 @@ import SFT.Orientation.SurfaceOr
 import SFT.Orientation.SurfaceRot
 import SFT.Orientation.ThreeLoops
 import SFT.Orientation.TotGlueComm
+import SFT.Orientation.TotPath
 import SFT.Orientation.Transport
 import SFT.Orientation.TwoFloors
 import SFT.Orientation.TwoFloorsExample
