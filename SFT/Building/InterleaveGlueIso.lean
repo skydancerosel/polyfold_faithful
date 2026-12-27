@@ -72,7 +72,7 @@ theorem exists_gluedIso_punct {K S : Type} {I : Type} [Finite I] {Y : I → Noda
     (hk' : ∀ c c', ((𝔅' c).𝒟 c').AgreesOn (k' c c')) {ε : ∀ c, (NodedSurface.sigma (Y' c)).S → (NodedSurface.sigma Y).S} (hG : ∀ c, DropGluing B (W c) 0 B.top 𝔅 a k (C c) (𝔅' c) (a' c) (k' c) (ε c) Λ)
     (cyl : ∀ q p, B.IsCylPair q p → ∃ (φ φ' : OpenPartialHomeomorph (NodedSurface.sigma Y).S ℂ) (d₁ d₂ : ℂ), (MultiDisks.withK k).IsCylCoord q p φ φ' ∧ d₁ ≠ 0 ∧ d₂ ≠ 0 ∧ d₁ * d₂ = Λ q p ∧
       (∀ w : ℂ, ‖w‖ < 1 → (𝔅.chart q).symm w = φ.symm (w / d₁)) ∧ ∀ w : ℂ, ‖w‖ < 1 → (𝔅.chart p).symm w = φ'.symm (w / d₂)) (ha : ∀ z z', B.IsIface z z' → a.at' z ≠ 0)
-    {α : Building H 3 (δ.δ 0).δ} (h0 : α.data.top = 0) (e : K ≃ α.floorPieces) (θ : ∀ c, (MultiDisks.glued (𝔅' c).𝒟 (a' c) (hk' c)).Iso (α.piece (e c)).dom) {κ : S → CylEnd.Sp.S → α.dom.S} (hκ : HasColumns α col κ)
+    {α : Building H 3 (δ.δ 0).δ} (h0 : α.data.top = 0) [α.Partition] (e : K ≃ α.floorPieces) (θ : ∀ c, (MultiDisks.glued (𝔅' c).𝒟 (a' c) (hk' c)).Iso (α.piece (e c)).dom) {κ : S → CylEnd.Sp.S → α.dom.S} (hκ : HasColumns α col κ)
     (hθp : ∀ c ζ, (θ c).φ ζ ∈ (α.piece (e c)).data.posAll ↔ ζ ∈ MultiDisks.proj (𝔅' c).𝒟 (a' c) (hk' c) '' ((C c).posAll ∩ MultiDisks.dom (𝔅' c).𝒟 (a' c)))
     (hθn : ∀ c ζ, (θ c).φ ζ ∈ (α.piece (e c)).data.negAll ↔ ζ ∈ MultiDisks.proj (𝔅' c).𝒟 (a' c) (hk' c) '' ((C c).negAll ∩ MultiDisks.dom (𝔅' c).𝒟 (a' c)))
     (hθm : ∀ c ζ, (θ c).φ ζ ∈ (α.piece (e c)).data.mark ↔ ζ ∈ MultiDisks.proj (𝔅' c).𝒟 (a' c) (hk' c) '' (C c).mark)
@@ -281,7 +281,7 @@ end FamConv
 
 namespace InterleaveData
 
-variable {K S : Type} [Finite K] {𝒰 : Ultrafilter ℕ} {α : ℕ → Building H 3 (δ.δ 0).δ} {e : ∀ i, K ≃ (α i).floorPieces} {col : S → orbits H} {β : ℝ → ℝ} {hβ : IsCutoff β}
+variable {K S : Type} [Finite K] {𝒰 : Ultrafilter ℕ} {α : ℕ → Building H 3 (δ.δ 0).δ} [∀ i, (α i).Partition] {e : ∀ i, K ≃ (α i).floorPieces} {col : S → orbits H} {β : ℝ → ℝ} {hβ : IsCutoff β}
   (D : InterleaveData 𝒰 (fun c i => (α i).piece (e i c)) col hβ) {βs : ℕ → Building H 3 (δ.δ 0).δ} (C₀ : FamConv D.𝓕 D.L β D.v₀ (𝒰 : Filter ℕ) βs)
 
 /-- The isomorphism with the piece `c`, with the constant between the heights, the punctures, the marked points and the orbits. -/

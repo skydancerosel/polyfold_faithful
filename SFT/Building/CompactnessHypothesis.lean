@@ -17,20 +17,21 @@ This file contains definitions and remarks; compactness itself is a hypothesis.
 Remarks: `BuildingLim.toGeometricLim`, `GlueSeq.convergesTo`: the convergence of glued buildings is stronger; `exists_convergesTo_ellipsoid`: an example in which a floor breaks;
 `WeightSequence.isNondegenerate`; `SFTCompactnessAll.connected`; `CompactForType.exists_ultrafilter`.
 
-**How the hypothesis is related to [BEHWZ], Theorem 10.1.**
+**How the hypothesis is related to [BEHWZ], Theorem 10.1.** `SFTCompactness δ` follows from compactness with the convergence of [BEHWZ], 4.5 and 7.3, `PubCompactness J`; this is `sftCompactness_of` in
+`SFT/Building/PubCompactness.lean`. `PubCompactness J` follows from the statement `OrderedCompactness J`, Theorem 10.1 with ordered marked points and punctures, bounded energy and bounded height
+(`SFT/Building/OrderedCompactness.lean`); this is `pubCompactness_of_ordered` in `SFT/Building/PubFromOrdered.lean`, and `sftCompactness_of_ordered` is the composition, for `2 ≤ n`. The points in detail:
 
 * c1. `(Q, λ, ω)` is a closed manifold with a stable Hamiltonian structure and `J` is compatible with `ω` on `ker λ`. This is a symmetric cylindrical `J̃` adjusted to `ω` (2.1, 2.2). All periodic orbits
   are non-degenerate, since there is a weight sequence (`WeightSequence.isNondegenerate`): the Morse case of 2.3.
-* c2. In [BEHWZ] the energy `E = E_ω + E_λ` is bounded. Here the periodic orbits at the free punctures are fixed and `∫ u*ω ≤ A`. By Proposition 5.13, applied to the floors from the top to the bottom, this bounds `E`.
-* c3. The marked points and free punctures are ordered there and not ordered here. One orders them for each member of the sequence and forgets the orders in the limit.
+* c2. In [BEHWZ] the energy `E = E_ω + E_λ` and the height are bounded. Here the periodic orbits at the free punctures are fixed and `∫ u*ω ≤ A`. This bounds `E`, as in Proposition 5.13 there
+  (`exists_energyLE_bound`), and also the height (`OrderedCompactness.exists_height_bound`, from `OrderedCompactness J` for height one).
+* c3. The marked points and free punctures are ordered there and not ordered here. One orders them for each member of the sequence and forgets the orders in the limit, `OrderedCompactness.exists_pubLim`.
 * c4. Connected buildings: in [BEHWZ] the moduli spaces are introduced for connected curves in height one, and the genus, formula (6), is that of a connected surface; the single floors of a building may be
   disconnected. `SFTCompactness` is stated for buildings whose underlying noded surface is connected. For several connected pieces the floors of the limits have to be ordered in common, as in Step 4 of
   10.2; this is `SFTCompactnessAll`.
-* c5. For holomorphic maps the stability conditions agree. A component with `∫ u*ω = 0` is mapped to one trajectory of `R`; if it has too few special points it is constant or a trivial cylinder. Unstable
-  constant components are excluded, and a floor of trivial cylinders only is excluded, here and in [BEHWZ].
-* c6. The limit is a building of class `(3, δ₀)`, so the ends converge exponentially with the rates `δ₀`, which are below the spectral gap. [BEHWZ], Proposition 5.6, states the convergence in `C^∞(S¹)` without a rate. The rate is a separate
-  theorem on finite energy half-cylinders at a non-degenerate orbit: Hofer–Wysocki–Zehnder, *Properties of pseudoholomorphic curves in symplectisations I*, and E. Mora's thesis; see the introduction
-  of R. Siefring, *The relative asymptotic behavior of pseudoholomorphic half-cylinders*. So the hypothesis is Theorem 10.1 together with this theorem.
+* c5. For holomorphic maps the stability conditions agree: `BuildingData.isPubBuilding_iff_stab`. An unstable component with `∫ u*ω = 0` is constant or a trivial cylinder.
+* c6. The limit is a building of class `(3, δ₀)`, so the ends converge exponentially with the rates `δ₀`, which are below the spectral gap. [BEHWZ], Proposition 5.6, states the convergence in `C^∞(S¹)` without a rate.
+  The rate is proved, `BuildingData.isPubBuilding_iff`; it is not part of the hypothesis.
 * c7. Nodes inside a floor carry no decoration, here and in [BEHWZ]. The decorations used there for the convergence of the domains are forgotten.
 -/
 
@@ -161,10 +162,9 @@ def CompactForType (δ : WeightSequence J) (τ : Multiset ℤ × ℕ × Multiset
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ α₀ : Building H 3 (δ.δ 0).δ, (α₀.IsHolomorphic ∧ α₀.type = τ ∧ α₀.totalArea ≤ A) ∧
       ∀ 𝒰 : Ultrafilter ℕ, ↑𝒰 ≤ (atTop : Filter ℕ) → Building.ConvergesTo 𝒰 (fun n => α (φ n)) α₀
 
-/-- **Compactness in symplectic field theory**, as a hypothesis: [BEHWZ], Theorem 10.1, for a closed manifold `Q` and non-degenerate periodic orbits, for connected buildings with fixed periodic orbits at the
-free punctures and bounded area, together with the exponential convergence at the punctures. The passage from Theorem 10.1 to this statement is an argument by hand, not proved in Lean: in [BEHWZ], 4.5 and 7.3,
-the domains are compared by diffeomorphisms (CRS1 to CRS3), and here by coordinates in which the necks are `z w = c_n` (`Degeneration`); the bounds of the energy, the order of the marked points and the stability
-conditions are compared in c2 to c5, the rate at the punctures in c6, at the beginning of this file. -/
+/-- **Compactness in symplectic field theory**, as a hypothesis: for a closed manifold `Q` and non-degenerate periodic orbits, for connected buildings with fixed periodic orbits at the free punctures and
+bounded area. It is a consequence of [BEHWZ], Theorem 10.1, in the form `PubCompactness J`, by `sftCompactness_of`: in [BEHWZ], 4.5 and 7.3, the domains are compared by diffeomorphisms, and here by
+coordinates in which the necks are `z w = c_n` (`Degeneration`). The other differences are c1 to c7 at the beginning of this file. -/
 def SFTCompactness [CompactSpace Q] (δ : WeightSequence J) : Prop :=
   ∀ (τ : Multiset ℤ × ℕ × Multiset (OrbitsStar H) × Multiset (OrbitsStar H)) (A : ℝ), τ.1.card = 1 → CompactForType δ τ A
 

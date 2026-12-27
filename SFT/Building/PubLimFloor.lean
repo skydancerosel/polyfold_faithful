@@ -7,9 +7,8 @@ import SFT.Building.PubBuilding
 Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), 7.3 and 10.2.
 
 * `PubMap.exists_shadow`: near each point of the neighbourhood of a neck there are points `φ(q)` with `q` in the small discs.
-* `PubLim.floor_nbhd`: the floor on the neighbourhood of a neck; `PubLim.Deg.floor_near`.
-* `PubLim.pt_iface`: an interface of `B_n` comes from an interface of `B`, in the same order.
-* `PubLim.Deg.punct_near`: the punctures of `B_n` converge to punctures of `B` with the same sign.
+* `PubMap.floor_nbhd`, `PubMap.floor_pt`: the floor on the neighbourhood of a neck and at a nodal point.
+* `PubMap.iface_of`: an interface of `B_n` comes from an interface of `B`, in the same order.
 -/
 
 set_option autoImplicit false

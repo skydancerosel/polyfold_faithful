@@ -86,7 +86,7 @@ theorem _root_.SFT.exists_maps {ι : Type} {l : Filter ι} {X X' : ι → NodedS
   exact ⟨a₂, u₂, h.mono h2⟩
 
 /-- **A surface which is put together from the pieces and the trivial cylinders of `α`** is isomorphic to the domain of `α`. -/
-theorem HasColumns.exists_iso {K S : Type} {α : Building H 3 (δ.δ 0).δ} {col : S → orbits H} {κ : S → CylEnd.Sp.S → α.dom.S} (h2 : HasColumns α col κ) (h0 : α.data.top = 0) (e : K ≃ α.floorPieces) {X : NodedSurface} {Z : K → NodedSurface}
+theorem HasColumns.exists_iso {K S : Type} {α : Building H 3 (δ.δ 0).δ} {col : S → orbits H} {κ : S → CylEnd.Sp.S → α.dom.S} (h2 : HasColumns α col κ) (h0 : α.data.top = 0) [α.Partition] (e : K ≃ α.floorPieces) {X : NodedSurface} {Z : K → NodedSurface}
     (θ : ∀ c, (Z c).Iso (α.piece (e c)).dom) {Φ : ∀ c, (Z c).S → X.S} {Ψ : S → CylEnd.Sp.S → X.S} (p1 : ∀ c, NodedSurface.IsEmb (X := X) (Y := Z c) (Φ c)) (q1 : ∀ s, NodedSurface.IsEmb (X := X) (Y := CylEnd.Sp) (Ψ s))
     (g3 : ∀ x, (∃ c z, Φ c z = x) ∨ ∃ s z, Ψ s z = x) (g5 : ∀ c c' z z', Φ c z = Φ c' z' → c = c') (g5' : ∀ s s' z z', Ψ s z = Ψ s' z' → s = s') (g5'' : ∀ c s z z', Φ c z ≠ Ψ s z')
     (g6 : ∀ x x', s(x, x') ∈ X.nodes → ∃ c z z', Φ c z = x ∧ Φ c z' = x') (p3 : ∀ c z z', s(Φ c z, Φ c z') ∈ X.nodes ↔ s(z, z') ∈ (Z c).nodes) :
@@ -136,7 +136,7 @@ theorem exists_gluedIso {K S : Type} {I : Type} [Finite I] {Y : I → NodalSurfa
     (hk' : ∀ c c', ((𝔅' c).𝒟 c').AgreesOn (k' c c')) {ε : ∀ c, (NodedSurface.sigma (Y' c)).S → (NodedSurface.sigma Y).S} (hG : ∀ c, DropGluing B (W c) 0 B.top 𝔅 a k (C c) (𝔅' c) (a' c) (k' c) (ε c) Λ)
     (cyl : ∀ q p, B.IsCylPair q p → ∃ (φ φ' : OpenPartialHomeomorph (NodedSurface.sigma Y).S ℂ) (d₁ d₂ : ℂ), (MultiDisks.withK k).IsCylCoord q p φ φ' ∧ d₁ ≠ 0 ∧ d₂ ≠ 0 ∧ d₁ * d₂ = Λ q p ∧
       (∀ w : ℂ, ‖w‖ < 1 → (𝔅.chart q).symm w = φ.symm (w / d₁)) ∧ ∀ w : ℂ, ‖w‖ < 1 → (𝔅.chart p).symm w = φ'.symm (w / d₂)) (ha : ∀ z z', B.IsIface z z' → a.at' z ≠ 0)
-    {α : Building H 3 (δ.δ 0).δ} (h0 : α.data.top = 0) (e : K ≃ α.floorPieces) (θ : ∀ c, (MultiDisks.glued (𝔅' c).𝒟 (a' c) (hk' c)).Iso (α.piece (e c)).dom) {κ : S → CylEnd.Sp.S → α.dom.S} (hκ : HasColumns α col κ)
+    {α : Building H 3 (δ.δ 0).δ} (h0 : α.data.top = 0) [α.Partition] (e : K ≃ α.floorPieces) (θ : ∀ c, (MultiDisks.glued (𝔅' c).𝒟 (a' c) (hk' c)).Iso (α.piece (e c)).dom) {κ : S → CylEnd.Sp.S → α.dom.S} (hκ : HasColumns α col κ)
     {γ : ∀ s, ColumnData B (U s) 𝔅 a k → EmbeddedLoop E Q} (hγ : ∀ s T, γ s T ∈ (col s).1.reps) (τ : ∀ s, ColumnData B (U s) 𝔅 a k → ℝ) :
     ∃ F : (MultiDisks.glued 𝔅.𝒟 a hk).Iso α.dom,
       (∀ c, ∃ Φ : (MultiDisks.glued (𝔅' c).𝒟 (a' c) (hk' c)).S → (MultiDisks.glued 𝔅.𝒟 a hk).S, NodedSurface.IsEmb (X := MultiDisks.glued 𝔅.𝒟 a hk) (Y := MultiDisks.glued (𝔅' c).𝒟 (a' c) (hk' c)) Φ ∧
@@ -163,7 +163,7 @@ theorem exists_gluedIso {K S : Type} {I : Type} [Finite I] {Y : I → NodalSurfa
 
 namespace InterleaveData
 
-variable {K S : Type} [Finite K] {𝒰 : Ultrafilter ℕ} {α : ℕ → Building H 3 (δ.δ 0).δ} {e : ∀ i, K ≃ (α i).floorPieces} {col : S → orbits H} {β : ℝ → ℝ} {hβ : IsCutoff β}
+variable {K S : Type} [Finite K] {𝒰 : Ultrafilter ℕ} {α : ℕ → Building H 3 (δ.δ 0).δ} [∀ i, (α i).Partition] {e : ∀ i, K ≃ (α i).floorPieces} {col : S → orbits H} {β : ℝ → ℝ} {hβ : IsCutoff β}
   (D : InterleaveData 𝒰 (fun c i => (α i).piece (e i c)) col hβ) {βs : ℕ → Building H 3 (δ.δ 0).δ} (C₀ : FamConv D.𝓕 D.L β D.v₀ (𝒰 : Filter ℕ) βs)
 
 /-- The hypotheses on the coordinates of the cylinders, at the parameters of the sequence. -/
