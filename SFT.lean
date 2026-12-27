@@ -19,6 +19,8 @@ import SFT.Building.AreaInvariance
 import SFT.Building.AreaLocal
 import SFT.Building.AreaStrip
 import SFT.Building.AreaTarget
+import SFT.Building.BreakingBuilding
+import SFT.Building.BreakingEnds
 import SFT.Building.BreakingMaps
 import SFT.Building.BreakingSequence
 import SFT.Building.Building
@@ -163,6 +165,7 @@ import SFT.Building.DropCylinderGerm
 import SFT.Building.DropCylinderInsert
 import SFT.Building.DropCylinderInterface
 import SFT.Building.DropCylinderSteps
+import SFT.Building.EllipsoidEnds
 import SFT.Building.EllipsoidPlane
 import SFT.Building.EmbeddingChange
 import SFT.Building.EndAsymptotics
@@ -547,6 +550,7 @@ import SFT.Building.PiecesTransfer
 import SFT.Building.PlaneExample
 import SFT.Building.PolarSets
 import SFT.Building.PreUniformizer
+import SFT.Building.PubArea
 import SFT.Building.PubBuilding
 import SFT.Building.PubBuildingIff
 import SFT.Building.PubDegInput
