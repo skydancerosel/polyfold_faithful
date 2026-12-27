@@ -871,6 +871,11 @@ import SFT.Hamiltonian.ConstVarTools
 import SFT.Hamiltonian.ConstVarValue
 import SFT.Hamiltonian.CylinderWords
 import SFT.Hamiltonian.DecoOrder
+import SFT.Hamiltonian.FaceBlock
+import SFT.Hamiltonian.FaceBlockBranches
+import SFT.Hamiltonian.FaceBlockBuildings
+import SFT.Hamiltonian.FaceBlockChart
+import SFT.Hamiltonian.FaceBlockOrientation
 import SFT.Hamiltonian.Hamiltonian
 import SFT.Hamiltonian.HamiltonianExample
 import SFT.Hamiltonian.IndexFace
