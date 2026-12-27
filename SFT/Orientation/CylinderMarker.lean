@@ -12,7 +12,7 @@ At a puncture over a bad orbit the orientation `mapOr` changes its sign when the
 * `NodedSurface.IsCylCoord.exists_int_angle`: two aligned pairs of markers on one cylinder differ by angles with an integral sum;
 * **`exists_mapOr_eq_isCylinder_sgn`**: the change to the coordinates of the cylinder gives the sign `(-1)^t`; `t` is even if the orbit is good or if the markers are aligned;
 * **`exists_constrOr_eq_sgn_cyl`**: one trivial cylinder with one constraint point has the orientation `(-1)^t (1 ⊗ 1*)`, over every orbit; `exists_constrOr_eq_unitOr_cyl_of_aligned`: it is `1 ⊗ 1*` if the markers are aligned over a bad orbit;
-* `OrbitData.IsAligned.restr`: the condition passes to a part of the surface; `OrbitData.isAligned_of_marked`: it holds for rays which lie on one line.
+* `OrbitData.isAligned_of_marked`: the markers are aligned if the coordinates are adapted to rays which lie on one line.
 -/
 
 set_option autoImplicit false
