@@ -96,6 +96,7 @@ import SFT.Building.CylinderDegree
 import SFT.Building.CylinderMaps
 import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
+import SFT.Building.DegenerationParams
 import SFT.Building.EmbeddingChange
 import SFT.Building.EndAsymptotics
 import SFT.Building.EndClass
@@ -281,6 +282,7 @@ import SFT.Building.MapSpaceGroup
 import SFT.Building.MapSpaceShift
 import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
+import SFT.Building.MarksStable
 import SFT.Building.ModelBundle
 import SFT.Building.MovedFunction
 import SFT.Building.MovedGerm
