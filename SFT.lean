@@ -1180,6 +1180,7 @@ import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
+import SFT.Orientation.CylinderUnit
 import SFT.Orientation.DecoFree
 import SFT.Orientation.DecoSign
 import SFT.Orientation.DetSum
@@ -1252,6 +1253,9 @@ import SFT.Orientation.GlueLevels
 import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
 import SFT.Orientation.JoinedFloors
+import SFT.Orientation.LineCylinder
+import SFT.Orientation.LineExchange
+import SFT.Orientation.LineRotation
 import SFT.Orientation.Linearize
 import SFT.Orientation.LocalFrames
 import SFT.Orientation.LocalGlue
@@ -1317,6 +1321,7 @@ import SFT.Orientation.NeckSurf
 import SFT.Orientation.NeckSurfGlue
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.NeckWindow
+import SFT.Orientation.OddPairs
 import SFT.Orientation.OrbitFrames
 import SFT.Orientation.OrbitUnique
 import SFT.Orientation.PairEnds
