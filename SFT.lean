@@ -217,6 +217,17 @@ import SFT.Building.IndexNormalAll
 import SFT.Building.IndexNormalExample
 import SFT.Building.IndexNormalFrame
 import SFT.Building.IndexNormalTerm
+import SFT.Building.IndexOrbit
+import SFT.Building.IndexOrbitAdd
+import SFT.Building.IndexOrbitClosed
+import SFT.Building.IndexOrbitCompare
+import SFT.Building.IndexOrbitConst
+import SFT.Building.IndexOrbitDeform
+import SFT.Building.IndexOrbitExample
+import SFT.Building.IndexOrbitFormula
+import SFT.Building.IndexOrbitLocal
+import SFT.Building.IndexOrbitReverse
+import SFT.Building.IndexOrbitVar
 import SFT.Building.IndexSplice
 import SFT.Building.IndexSpliceCompact
 import SFT.Building.IndexSpliceCylinder
