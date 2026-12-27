@@ -847,9 +847,12 @@ import SFT.Lift.DecoratedClass
 import SFT.Lift.DecoratedOrientation
 import SFT.Lift.FiberFunctor
 import SFT.Lift.IndexPart
+import SFT.Lift.IsoForms
 import SFT.Lift.LocalSystem
 import SFT.Lift.LocallyConstant
+import SFT.Lift.ModelDeco
 import SFT.Lift.OpenSupport
+import SFT.Lift.OrderedDeco
 import SFT.Lift.PerturbationOriented
 import SFT.Lift.PerturbationPart
 import SFT.Lift.PullbackBundle
@@ -970,11 +973,14 @@ import SFT.Orientation.ConstraintNormal
 import SFT.Orientation.ConstraintOr
 import SFT.Orientation.ConstraintPoints
 import SFT.Orientation.ConstraintShift
+import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
+import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
+import SFT.Orientation.EndUnion
 import SFT.Orientation.Family
 import SFT.Orientation.FillGlue
 import SFT.Orientation.FillLines
@@ -983,6 +989,7 @@ import SFT.Orientation.FillPairs
 import SFT.Orientation.FillPoints
 import SFT.Orientation.FillShift
 import SFT.Orientation.FiniteOrder
+import SFT.Orientation.FlatMap
 import SFT.Orientation.FloorConst
 import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorEnds
@@ -992,6 +999,7 @@ import SFT.Orientation.FloorPoints
 import SFT.Orientation.FloorSections
 import SFT.Orientation.FloorTypes
 import SFT.Orientation.FrameAsy
+import SFT.Orientation.FrameChart
 import SFT.Orientation.FrameEnds
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueExample
@@ -999,6 +1007,7 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
+import SFT.Orientation.MapOr
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
@@ -1009,6 +1018,7 @@ import SFT.Orientation.NeckDecay
 import SFT.Orientation.NeckFredholm
 import SFT.Orientation.NeckPath
 import SFT.Orientation.NeckTransport
+import SFT.Orientation.OrbitFrames
 import SFT.Orientation.PairEnds
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
@@ -1022,12 +1032,15 @@ import SFT.Orientation.StrongConj
 import SFT.Orientation.StrongConjExample
 import SFT.Orientation.SumFamily
 import SFT.Orientation.SumLaws
+import SFT.Orientation.SurfaceCompare
 import SFT.Orientation.SurfaceEnds
 import SFT.Orientation.SurfaceExample
 import SFT.Orientation.SurfaceExchange
 import SFT.Orientation.SurfaceGlue
 import SFT.Orientation.SurfaceModel
 import SFT.Orientation.SurfaceNeck
+import SFT.Orientation.SurfaceOr
+import SFT.Orientation.SurfaceRot
 import SFT.Orientation.ThreeLoops
 import SFT.Orientation.Transport
 import SFT.PeriodMap
@@ -1065,6 +1078,7 @@ import SFT.Perturbation.DecompositionChart
 import SFT.Perturbation.DecompositionCoherent
 import SFT.Perturbation.DecompositionCompose
 import SFT.Perturbation.DecompositionContinuous
+import SFT.Perturbation.DecompositionContinuousMaps
 import SFT.Perturbation.DecompositionCoord
 import SFT.Perturbation.DecompositionDepth
 import SFT.Perturbation.DecompositionDiscs
