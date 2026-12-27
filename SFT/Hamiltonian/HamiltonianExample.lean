@@ -8,7 +8,7 @@ import SFT.Building.PlaneExample
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.2. The structures `RigidCount` and `BoundaryIdentity` have members which are not zero.
 
 * **`Building.RigidCount.single`**: one connected curve `α₀` of height one without marked points, not a trivial cylinder, with one positive end over a good odd orbit and no negative ends, counted with the weight `c`.
-* `Building.RigidCount.boundary_single`: the boundary identity holds, since no two such curves can be joined. **`Building.RigidCount.hamiltonian_single`**: `H = ± (c / #Aut α₀) p_γ ħ^{g-1} T^A`, which is not zero for `c ≠ 0`.
+* `Building.RigidCount.boundary_single`: the boundary identity holds, since no two such curves can be joined: every term of the sum is zero, so this example does not test a cancellation between boundary points. **`Building.RigidCount.hamiltonian_single`**: `H = ± (c / #Aut α₀) p_γ ħ^{g-1} T^A`, which is not zero for `c ≠ 0`.
 * **`exists_rigidCount_ellipsoid`**: such a curve is the plane in the symplectization of the ellipsoid of `PlaneExample.lean`.
 
 The weights here are formal: they are not obtained from a perturbation, and the parity of the orbit is chosen. An example in which several contributions to the boundary identity are not zero and cancel is the square of four cylinders in
@@ -177,7 +177,7 @@ open Building Ellipsoid BuildingDisks NodedSurface
 
 variable {b : ℝ}
 
-/-- **An example**: for the contact form of an irrational ellipsoid there are base points, a parity, and weights of rigid curves which satisfy the boundary identity, with `H ≠ 0`. -/
+/-- **An example**: for the contact form of an irrational ellipsoid there are base points, a parity, and weights of rigid curves which satisfy the boundary identity, with `H ≠ 0`. All terms of the boundary identity are zero here. -/
 theorem exists_rigidCount_ellipsoid (hb : 1 ≤ b) (hirr : Irrational b) :
     ∃ (δ : WeightSequence (ellCJ hb)) (par : orbits (ellSH hb) → ZMod 2) (bp : orbits (ellSH hb) → S3) (C : RigidCount δ par bp) (dec : ∀ α : Building (ellSH hb) 3 (δ.δ 0).δ, Deco bp α),
       IsBase (ellSH hb) bp ∧ BoundaryIdentity (isNondegenerate_ell hb hirr) C ∧ C.hamiltonian (isNondegenerate_ell hb hirr) dec ≠ 0 ∧

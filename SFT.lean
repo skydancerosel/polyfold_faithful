@@ -783,6 +783,8 @@ import SFT.Index.OrbitIndexExample
 import SFT.Index.PolarDecomposition
 import SFT.Index.ReturnSigns
 import SFT.Index.SymplecticGroup
+import SFT.Lift.AdmissibleExample
+import SFT.Lift.AdmissiblePart
 import SFT.Lift.BasePoints
 import SFT.Lift.CentredCovering
 import SFT.Lift.ChartMarkers
@@ -795,6 +797,8 @@ import SFT.Lift.DecoratedClass
 import SFT.Lift.FiberFunctor
 import SFT.Lift.LocalSystem
 import SFT.Lift.LocallyConstant
+import SFT.Lift.OpenSupport
+import SFT.Lift.PerturbationPart
 import SFT.Lift.PullbackBundle
 import SFT.Lift.PullbackExample
 import SFT.Lift.PullbackFredholm
