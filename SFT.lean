@@ -788,6 +788,11 @@ import SFT.Perturbation.EndDepth
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
 import SFT.Perturbation.GermGluing
+import SFT.Perturbation.InductionClasses
+import SFT.Perturbation.InductionCollar
+import SFT.Perturbation.InductionData
+import SFT.Perturbation.InductionForms
+import SFT.Perturbation.InductionTheorem
 import SFT.Perturbation.LevelSmooth
 import SFT.Perturbation.LevelSmoothExample
 import SFT.Perturbation.LevelSmoothIntegral
