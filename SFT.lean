@@ -95,6 +95,7 @@ import SFT.Building.CoreSmoothClosed
 import SFT.Building.CoreSmoothFamily
 import SFT.Building.CoreSmoothOperations
 import SFT.Building.CoreSmoothUnique
+import SFT.Building.CoreTransport
 import SFT.Building.CylRegular
 import SFT.Building.CylRegularConst
 import SFT.Building.CylRegularKernel
@@ -421,9 +422,14 @@ import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
 import SFT.Building.RegularizingCharts
 import SFT.Building.RelativePrimitive
+import SFT.Building.RestrictFamily
+import SFT.Building.RestrictMaps
+import SFT.Building.RestrictPieces
+import SFT.Building.RestrictTransition
 import SFT.Building.RetractBundle
 import SFT.Building.RetractionEquivariance
 import SFT.Building.SliceChart
+import SFT.Building.SmoothFamilyTransition
 import SFT.Building.SmoothLevels
 import SFT.Building.SmoothPatching
 import SFT.Building.SmoothPointLevels
