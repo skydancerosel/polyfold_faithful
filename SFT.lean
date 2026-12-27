@@ -1123,6 +1123,7 @@ import SFT.Orientation.FloorTransit
 import SFT.Orientation.FloorTypes
 import SFT.Orientation.FrameAsy
 import SFT.Orientation.FrameChart
+import SFT.Orientation.FrameComplex
 import SFT.Orientation.FrameEnds
 import SFT.Orientation.FreeEnds
 import SFT.Orientation.Glue
@@ -1194,6 +1195,9 @@ import SFT.Orientation.TwoFloorsExample
 import SFT.Orientation.UnionMap
 import SFT.Orientation.UnionSurf
 import SFT.Orientation.ValueChange
+import SFT.Orientation.VariationsOr
+import SFT.Orientation.VariationsSum
+import SFT.Orientation.VariationsTwist
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
