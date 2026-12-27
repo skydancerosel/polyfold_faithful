@@ -83,6 +83,10 @@ import SFT.Building.CoreSmoothClosed
 import SFT.Building.CoreSmoothFamily
 import SFT.Building.CoreSmoothOperations
 import SFT.Building.CoreSmoothUnique
+import SFT.Building.CylRegular
+import SFT.Building.CylRegularConst
+import SFT.Building.CylRegularKernel
+import SFT.Building.CylRegularTransfer
 import SFT.Building.CylinderCriterion
 import SFT.Building.CylinderDegree
 import SFT.Building.CylinderMaps
@@ -203,6 +207,11 @@ import SFT.Building.HatProjection
 import SFT.Building.HatRetraction
 import SFT.Building.HeightChange
 import SFT.Building.HeightNecks
+import SFT.Building.IndexAdd
+import SFT.Building.IndexAddConst
+import SFT.Building.IndexAddFloor
+import SFT.Building.IndexAddPart
+import SFT.Building.IndexAddSum
 import SFT.Building.IndexBundle
 import SFT.Building.IndexBundleFrame
 import SFT.Building.IndexBundleMap
