@@ -17,7 +17,8 @@ Let `p` be a building with the pieces `b`, and let `Λ_b` be functors and `d_b` 
 * **`Decomposition.IsExact D N`**: the conditions with which `α` determines the `β_b`: the coordinates are taken out of given sets `N`, unique up to factors of absolute value `1`, and free punctures, interfaces, marked points and
   nodes of `α` are those of the `β_b`. `normDiscs X d σ p`: such sets for a chart `X`, a field of discs `d` and a scale `σ`.
 * `Decomposition.IsCoreForm`: the forms `e_b` on the `β_b` which belong to a form `e` on `α` with support in the cores.
-* **`IsCollarAt`**: `Λ` is given near `p` by the collar formula. The order of choice is: charts at the pieces, a large scale `σ` of the coordinates, neighbourhoods of the centres, which contain the `β_b`; then a large `L`; then the neighbourhood of `p`.
+* **`IsCollarAt`**: `Λ` is given near `p` by the collar formula. The order of choice is: charts at the pieces, a large scale `σ` of the coordinates, neighbourhoods of the centres, which contain the `β_b`, and tests; then a large `L`; then the neighbourhood of `p`.
+  The decompositions are near the identity (`Decomposition.IsNearId`): `Θ` is near the inclusions of the pieces in the compact-open topology on the cores. So for two decompositions over the same point of a chart no permutation of the pieces and no automorphism of `p` occurs.
 * **`IsCoherentAt`**: the field of discs `d` is given near `p` by the fields `d_b`.
 
 These are definitions. The existence and the uniqueness of the decomposition are not proved here.
@@ -236,25 +237,65 @@ def IsCylDisc (α : Building H 3 (δ.δ 0).δ) (x : α.dom.S) (D : DiscAt α.dom
 
 /-! ## 4. The formula near a building -/
 
+namespace Perturbation
+
+/-- **A test for maps of the pieces**, in the compact-open topology: for every piece `b` finitely many pairs `(C_i, V_i)` of a compact set `C_i` of the surface `Z_b`, disjoint from the exceptional set `N_b`, and an open set `V_i` of `S` which contains the points belonging to the points of `C_i` under the relation `r_b`. -/
+structure NearTest {K : Type} (Z : K → NodedSurface) (S : NodedSurface) (N : ∀ b, Set (Z b).S) (r : ∀ b, (Z b).S → S.S → Prop) where
+  m : K → ℕ
+  C : ∀ b, Fin (m b) → Set (Z b).S
+  V : ∀ b, Fin (m b) → Set S.S
+  compact : ∀ b i, IsCompact (C b i)
+  off : ∀ b i, ∀ y ∈ C b i, y ∉ N b
+  isOpen : ∀ b i, IsOpen (V b i)
+  mem : ∀ b i, ∀ y ∈ C b i, ∀ s, r b y s → s ∈ V b i
+
+/-- The empty test. -/
+def NearTest.empty {K : Type} (Z : K → NodedSurface) (S : NodedSurface) (N : ∀ b, Set (Z b).S) (r : ∀ b, (Z b).S → S.S → Prop) : NearTest Z S N r :=
+  ⟨fun _ => 0, fun _ i => i.elim0, fun _ i => i.elim0, fun _ i => i.elim0, fun _ i => i.elim0, fun _ i => i.elim0, fun _ i => i.elim0⟩
+
+section Place
+
+variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+
+/-- **The place of the piece `b` in `p`**, in the charts `X` at `p` and `X_b` at `b`: the point `s` of the surface of `X` belongs to the point `y` of the surface of `X_b`, if `[s] = Φ(Φ_b⁻¹([y]))` at the centres. -/
+def pieceRel (b : p.floorPieces) (y : (NodedSurface.sigma (Xb b).Y).S) (s : (NodedSurface.sigma X.Y).S) : Prop :=
+  X.pr X.center s = Φ.φ.φ (p.pieceIncl b ((Φb b).φ.symm.φ ((Xb b).pr (Xb b).center y)))
+
+/-- The tests for the charts `X` at `p` and `X_b` at the pieces; the compact sets are disjoint from the punctures and the nodal points. -/
+abbrev PieceTest : Type := NearTest (fun b => NodedSurface.sigma (Xb b).Y) (NodedSurface.sigma X.Y) (fun b => (Xb b).B.punct ∪ (NodedSurface.sigma (Xb b).Y).nodalPts) (pieceRel Φ Φb)
+
+/-- **The decomposition is near the identity** for the test `𝒩`: every point `y` of a set `C_i` of the piece `b`, as a point `[y]` of `β_b`, is mapped by `Θ` to a point `[s]` of the member `x` of `X`, `s ∈ V_i`. So `Θ` is near the inclusions of the pieces in the compact-open topology on the cores. -/
+def _root_.SFT.Decomposition.IsNearId {ρ : EndStraightening H} {L : ℝ} {d : p.floorPieces → DiscFam δ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} (D : Decomposition ρ L d β α) (𝒩 : PieceTest Φ Φb)
+    {x : X.Sp 0} {hx : x ∈ X.O} (Ψ₀ : Building.Iso α (X.glued x hx)) {q : ∀ b, (Xb b).Sp 0} {hq : ∀ b, q b ∈ (Xb b).O} (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) : Prop :=
+  ∀ b i, ∀ y ∈ 𝒩.C b i, ∃ s ∈ 𝒩.V b i, Ψ₀.φ.φ (D.Θ ⟨b, (Ψ b).φ.symm.φ ((Xb b).pr (q b) y)⟩) = X.pr x s
+
+end Place
+
+end Perturbation
+
 section Collar
 
 variable [CompactSpace Q] (ρ : EndStraightening H) (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
 
-/-- For all full charts `X_b` at the pieces `b` of `p`, all large scales `σ`, all neighbourhoods `U_b` of the centres and all large `L` there is a neighbourhood `W` of `p`, such that every building in `W` is isomorphic to a building `α` which has an exact decomposition with the property `G`,
-at the depth `L`, into buildings `β_b`, isomorphic to members of `X_b` with parameters in `U_b`; the coordinates are those of `d_b`, normalized in `X_b` with the scale `σ`. An isomorphism may shift the floors separately, so the decomposition is asked for one representative. -/
-def NearDecomposition (G : ∀ {L : ℝ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}, Decomposition ρ L db β α → Prop) : Prop :=
-  ∀ X : p.floorPieces → ChartData δ, (∀ b, (X b).IsFull ∧ Nonempty (Building.Iso (p.piece b) ((X b).glued (X b).center (X b).center_mem))) → ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((X b).Sp 0), (∀ b, U b ∈ 𝓝 (X b).center) → ∀ᶠ L in atTop,
-    ∃ W : Set (buildingsData δ).gct.toGroupoidStr.OrbitSpace, IsOpen W ∧ buildingClass δ p ∈ W ∧ ∀ γ : Building H 3 (δ.δ 0).δ, buildingClass δ γ ∈ W →
-      ∃ (α : Building H 3 (δ.δ 0).δ) (q : ∀ b, (X b).Sp 0) (hq : ∀ b, q b ∈ (X b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((X b).glued (q b) (hq b))), Nonempty (Building.Iso γ α) ∧ (∀ b, q b ∈ U b) ∧
-        ∃ D : Decomposition ρ L db β α, D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (X b) (db b) σ (q b) (hq b))) ∧ G D
+/-- **Decompositions near `p`, near the identity.** For all full charts `X` at `p` and `X_b` at the pieces, with given isomorphisms `Φ`, `Φ_b`, all large scales `σ`, all neighbourhoods `U_b` of the centres, all tests `𝒩` and all large `L`: for every point `x` of `X` near the centre a building `α ≅ Ψ(x)` has an exact
+decomposition with the property `G`, at the depth `L`, into buildings `β_b`, isomorphic to members of `X_b` with parameters in `U_b`, and `Θ` is near the inclusions of the pieces on compact parts of the cores, in the sense of `𝒩`; the coordinates are those of `d_b`, normalized in `X_b` with the scale `σ`.
+An isomorphism may shift the floors separately, so the decomposition is asked for one representative `α`.
 
-/-- **`Λ` is given near `p` by the collar formula** `Λ(α, e) = ∏_b Λ_b(β_b, e|_b)`, that is `Λ = Λ^p` near `p`. -/
+*The isomorphisms `Φ`, `Φ_b` are arbitrary.* If `g` is an automorphism of `p`, then the condition is asked for `Φ` and for `Φ ∘ g`; if `g` maps the piece `b` to another piece `b'`, then the field `d_b` is used at the place of `b` and at the place of `b'`. So with independent data `d_b`, `d_{b'}` for isomorphic pieces the condition cannot be
+satisfied in general. It is used only with data which depend on the class of the piece, `d_b = d_{[b]}` (`IsCollar`, `IsCoherent`), and for these it is no restriction. -/
+def NearDecompositionId (G : ∀ {L : ℝ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}, Decomposition ρ L db β α → Prop) : Prop :=
+  ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
+    ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
+      ∃ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))), (∀ b, q b ∈ U b) ∧
+        ∃ D : Decomposition ρ L db β α, D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) ∧ D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ ∧ G D
+
+/-- **`Λ` is given near `p` by the collar formula** `Λ(α, e) = ∏_b Λ_b(β_b, e|_b)`, that is `Λ = Λ^p` near `p`. For isomorphic pieces the data `d_b`, `Λ_b` have to be equal, see `NearDecompositionId`; in `IsCollar` they depend on the class of the piece only. -/
 def IsCollarAt [HasProperEmbedding E Q] (Λb : p.floorPieces → FormSpace δ → ℚ≥0) (Λ : FormSpace δ → ℚ≥0) : Prop :=
-  NearDecomposition ρ p db fun {_ _ α} D => ∀ e : α.Forms, D.IsCollarValue Λb e (Λ (formClass α e))
+  NearDecompositionId ρ p db fun {_ _ α} D => ∀ e : α.Forms, D.IsCollarValue Λb e (Λ (formClass α e))
 
-/-- **The field `d` is coherent near `p`**: at a free puncture on a piece `β_b` it is given by `d_b`, and at a free puncture on a trivial cylinder it is the coordinate `w` of the cylinder. -/
+/-- **The field `d` is coherent near `p`**: at a free puncture on a piece `β_b` it is given by `d_b`, and at a free puncture on a trivial cylinder it is the coordinate `w` of the cylinder. For isomorphic pieces the fields `d_b` have to be equal, see `NearDecompositionId`; in `IsCoherent` they depend on the class of the piece only. -/
 def IsCoherentAt (d : DiscFam δ) : Prop :=
-  NearDecomposition ρ p db fun {_ _ α} D => D.CarriesDiscs d ∧ ∀ x ∈ α.data.neg ∪ α.data.pos, α.data.IsTrivialCyl x → IsCylDisc α x (d α x)
+  NearDecompositionId ρ p db fun {_ _ α} D => D.CarriesDiscs d ∧ ∀ x ∈ α.data.neg ∪ α.data.pos, α.data.IsTrivialCyl x → IsCylDisc α x (d α x)
 
 end Collar
 

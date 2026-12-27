@@ -1,4 +1,5 @@
 import SFT.Perturbation.DecompositionNearId
+import SFT.Perturbation.InductionStepBasics
 
 /-!
 # Equivalent decompositions give the same collar formula
@@ -9,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `Decomposition.Equiv.isCoreForm`: the forms `e|_b` correspond to each other.
 * **`Decomposition.Equiv.isCollarValue`**: the collar formula has the same value for both.
 * `UniqueNearId`: the uniqueness of the exact decompositions near the identity, as a statement.
-* **`collar_unique_of_uniqueNearId`**: with it, two functors which are given near `p` by the collar formula, for decompositions near the identity, agree near `p`.
+* **`collar_unique_of_uniqueNearId`**: with it, two functors which are given near `p` by the collar formula, for decompositions near the identity, agree near `p`; `collarUnique_of_uniqueNearId`: this is `CollarUnique`.
 -/
 
 set_option autoImplicit false
@@ -150,28 +151,31 @@ theorem Decomposition.IsExact.mdifferentiableAt {D : Decomposition ρ L d β α}
 
 section Collar
 
-variable [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) (ρ) (db : p.floorPieces → DiscFam δ)
+variable [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
 
-/-- **Uniqueness of the exact decompositions near the identity**, a statement: for full charts `X` at `p` and `X_b` at the pieces, with given isomorphisms, and for all large `σ` there are neighbourhoods `U_b` and a test `𝒩`, such that for all large `L` and all points `x` of `X` near the centre two exact decompositions of buildings
-`α ≅ Ψ(x)` and `α' ≅ Ψ(x)`, with parameters in `U_b` and near the identity for `𝒩`, are equivalent. It is not proved here. -/
+/-- **Uniqueness of the exact decompositions near the identity**, a statement: let `d_b` be fields of discs near the pieces of `p`. For full charts `X` at `p` and `X_b` at the pieces, with given isomorphisms, and for all large `σ` there are neighbourhoods `U_b` and a test `𝒩`, such that for all large `L` and all points `x` of `X` near the centre
+two exact decompositions of buildings `α ≅ Ψ(x)` and `α' ≅ Ψ(x)`, with parameters in `U_b` and near the identity for `𝒩`, are equivalent. It is not proved here.
+
+*The hypotheses are needed.* That the `d_b` are fields of discs: otherwise `d_b` could take two values at two buildings `β`, `β'` which arise from one `α` by straightening in two different coordinates, and both would be pieces of `α`. The straightening `stdRho` commutes with rotations; the coordinates are unique only up to a factor of absolute value `1`. -/
 def UniqueNearId : Prop :=
+  ∀ V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
   ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
-    ∀ᶠ σ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : NearTest Φ Φb, ∀ᶠ L in atTop, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
-      ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) (D : Decomposition ρ L db β α)
-        (α' : Building H 3 (δ.δ 0).δ) (Ψ₀' : Building.Iso α' (X.glued x hx)) (q' : ∀ b, (Xb b).Sp 0) (hq' : ∀ b, q' b ∈ (Xb b).O) (β' : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ' : ∀ b, Building.Iso (β' b) ((Xb b).glued (q' b) (hq' b))) (D' : Decomposition ρ L db β' α'),
+    ∀ᶠ σ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
+      ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) (D : Decomposition stdRho L db β α)
+        (α' : Building H 3 (δ.δ 0).δ) (Ψ₀' : Building.Iso α' (X.glued x hx)) (q' : ∀ b, (Xb b).Sp 0) (hq' : ∀ b, q' b ∈ (Xb b).O) (β' : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ' : ∀ b, Building.Iso (β' b) ((Xb b).glued (q' b) (hq' b))) (D' : Decomposition stdRho L db β' α'),
         (∀ b, q b ∈ U b) → (∀ b, q' b ∈ U b) → D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) → D'.IsExact (fun b => pullDiscs (Ψ' b) (normDiscs (Xb b) (db b) σ (q' b) (hq' b))) →
         D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → D'.IsNearId Φ Φb 𝒩 Ψ₀' Ψ' → Nonempty (D.Equiv D' (Ψ₀.trans Ψ₀'.symm))
 
-variable {p ρ db}
+variable {p db}
 
 /-- **The collar formula determines the functor near `p`**, if the decompositions are near the identity and unique (`UniqueNearId`). No permutation of the pieces and no automorphism of `p` occurs, since both decompositions belong to the same point of the chart `X`. -/
-theorem collar_unique_of_uniqueNearId (hU : UniqueNearId ρ p db) {Λb : p.floorPieces → FormSpace δ → ℚ≥0} {Λ Λ' : FormSpace δ → ℚ≥0}
-    (h : NearDecompositionId p ρ db fun {_ _ α} D => ∀ e : α.Forms, D.IsCollarValue Λb e (Λ (formClass α e))) (h' : NearDecompositionId p ρ db fun {_ _ α} D => ∀ e : α.Forms, D.IsCollarValue Λb e (Λ' (formClass α e))) :
+theorem collar_unique_of_uniqueNearId (hU : UniqueNearId p db) {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) {Λb : p.floorPieces → FormSpace δ → ℚ≥0} {Λ Λ' : FormSpace δ → ℚ≥0}
+    (h : IsCollarAt stdRho p db Λb Λ) (h' : IsCollarAt stdRho p db Λb Λ') :
     ∃ V : Set (BldSpace δ), IsOpen V ∧ buildingClass δ p ∈ V ∧ ∀ w, formBase w ∈ V → Λ w = Λ' w := by
   obtain ⟨X, hX, ⟨Φ⟩⟩ := SFT.Perturbation.exists_center p
   choose Xb hf hi using fun b => SFT.Perturbation.exists_center (p.piece b)
   have Φb := fun b => (hi b).some
-  obtain ⟨σ, h1, h2, h3⟩ := ((hU X Xb Φ Φb hX hf).and ((h X Xb Φ Φb hX hf).and (h' X Xb Φ Φb hX hf))).exists
+  obtain ⟨σ, h1, h2, h3⟩ := ((hU V hd hV X Xb Φ Φb hX hf).and ((h X Xb Φ Φb hX hf).and (h' X Xb Φ Φb hX hf))).exists
   obtain ⟨U, hUn, 𝒩, h4⟩ := h1
   obtain ⟨L, h5, h6, h7, hL⟩ := (h4.and ((h2 U hUn 𝒩).and ((h3 U hUn 𝒩).and (eventually_ge_atTop (0 : ℝ))))).exists
   obtain ⟨r, r1, r2⟩ := Metric.eventually_nhds_iff_ball.1 (h5.and (h6.and h7))
@@ -188,6 +192,19 @@ theorem collar_unique_of_uniqueNearId (hU : UniqueNearId ρ p db) {Λb : p.floor
   have c2 := b4 ((Ψ₀.trans Ψ₀'.symm).actCLE ((f.trans Ψ₀.symm).actCLE e))
   have c3 := (D'.existsUnique_collarValue Λb _).unique c1 c2
   rwa [formClass_iso, formClass_iso, formClass_iso] at c3
+
+/-- **`CollarUnique` follows from the uniqueness of the decompositions near the identity.** The fields `d_b` of the classes of the pieces of a product of solutions are fields of discs near the pieces, by the induction hypothesis. -/
+theorem collarUnique_of_uniqueNearId {R : CRRep δ} (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ), UniqueNearId p db) : CollarUnique R := by
+  intro hc 𝒟 a h𝒟 p t hp Λ Λ' h h'
+  obtain ⟨h1, h2, -, h3⟩ := mem_prodSols.1 hp
+  have h4 : ∀ b, (p.piece b).cls ∉ emptyClasses δ := fun b hb => by
+    have h5 := h3 b
+    rw [h𝒟.1 _ hb, ClassData.sols_empty] at h5; exact h5
+  have h5 : ∀ b, ∃ V, IsDiscField V (𝒟 (p.piece b).cls).d ∧ p.piece b ∈ V := fun b => by
+    obtain ⟨V, v1, v2⟩ := (h𝒟.2 _ (h4 b) (piece_lt hc h1 h2 h4 b)).disc (Building.cls_pieceBuilding_isConn b)
+    exact ⟨V, v1, v2 _ ⟨_, h3 b, rfl⟩⟩
+  choose V v1 v2 using h5
+  exact collar_unique_of_uniqueNearId (hU p _) v1 v2 h h'
 
 end Collar
 

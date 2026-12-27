@@ -240,14 +240,14 @@ theorem mem_prodSols_zero (hc : ModuliCompact δ) (h : EarlierGood R ρ 𝒟 a) 
 
 /-- The collar formula near `p` depends only on `Λ` near `p`. -/
 theorem IsCollar.congr {p : Building H 3 (δ.δ 0).δ} {Λ Λ' : FormSpace δ → ℚ≥0} (h : IsCollar ρ 𝒟 p Λ) {V : Set (BldSpace δ)} (hV : IsOpen V) (hp : buildingClass δ p ∈ V) (he : ∀ w, formBase w ∈ V → Λ' w = Λ w) : IsCollar ρ 𝒟 p Λ' := by
-  intro X hX
-  filter_upwards [h X hX] with σ hσ U hU
-  filter_upwards [hσ U hU] with L hL
-  obtain ⟨W, h1, h2, h3⟩ := hL
-  refine ⟨W ∩ V, h1.inter hV, ⟨h2, hp⟩, fun γ hγ => ?_⟩
-  obtain ⟨α, q, hq, β, Ψ, ⟨f⟩, hU', D, hD, hG⟩ := h3 γ hγ.1
-  refine ⟨α, q, hq, β, Ψ, ⟨f⟩, hU', D, hD, fun e => ?_⟩
-  rw [he _ (by rw [formBase_formClass, ← buildingClass_eq.2 ⟨f⟩]; exact hγ.2)]
+  intro X Xb Φ Φb hX hXb
+  obtain ⟨ε, h1, h2⟩ := ChartData.exists_ball_class hX hV (by rwa [← buildingClass_eq.2 ⟨Φ⟩])
+  filter_upwards [h X Xb Φ Φb hX hXb] with σ hσ U hU 𝒩
+  filter_upwards [hσ U hU 𝒩] with L hL
+  filter_upwards [hL, Metric.ball_mem_nhds _ h1] with x h3 h4 hx
+  obtain ⟨α, Ψ₀, q, hq, β, Ψ, hU', D, hD, hN, hG⟩ := h3 hx
+  refine ⟨α, Ψ₀, q, hq, β, Ψ, hU', D, hD, hN, fun e => ?_⟩
+  rw [he _ (by rw [formBase_formClass, buildingClass_eq.2 ⟨Ψ₀⟩]; exact h2 x hx h4)]
   exact hG e
 
 theorem IsNeckBlind.mono {x : R.S.A.Obj} {T : ChartTriv R x} {d : T.i.X.Srf.S → OpenPartialHomeomorph T.i.X.Srf.S ℂ} {L : ℝ} {O O' : Set R.S.A.Obj} {s : R.S.A.Obj → R.S.A.W} (h : IsNeckBlind T d L O s) (hO : O' ⊆ O) : IsNeckBlind T d L O' s :=

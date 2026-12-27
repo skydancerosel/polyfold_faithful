@@ -67,21 +67,21 @@ def HasNeckRep (R : CRRep δ) (Λ : FormSpace δ → ℚ≥0) (z : BldSpace δ) 
 
 /-- **The collar formula gives a multisection** (D1.4). Near every product of solutions `p` there is a functor `Λ` given by the collar formula which is an end-blind sc⁺-multisection over a neighbourhood of `p`, and which has near `p` one section structure that does not see the large depths, in the necks at the interfaces of `p` as well. *Used for*: the multisection near `𝒫_a`, and (EB) at the points of `𝒫_a`.
 
-*What the proof uses.* The existence of the decompositions with the maps `(α, e) ↦ (β_b, e|_b)` near `p` in the charts (B3, κ4), so that the branches `θ_L · s^b_i ∘ κ_b` of the products are sc⁺-sections; `multi` and `blind` for the pieces; `stdRho_of_le`, `stdRho_congr`, and that `ρ_L(w)` is near `w`. -/
+*What the proof uses.* The existence of the decompositions with the maps `(α, e) ↦ (β_b, e|_b)` near `p` in the charts (B3, κ4), so that the branches `θ_L · s^b_i ∘ κ_b` of the products are sc⁺-sections; `multi` for the pieces; `stdRho_of_le`, `stdRho_congr`, and that `ρ_L(w)` is near `w`. `blind` for the pieces is used already for the existence of `Λ`: `IsCollar` asks for the formula for all isomorphisms `Φ` of `p` with the centre of the chart; for `Φ` and `Φ ∘ g`, where `g` is an automorphism of `p` which permutes pieces, the depths of the two decompositions of the same building differ by a bounded amount, and the two values agree because the `Λ_b` are end-blind. -/
 def CollarExists (R : CRRep δ) : Prop :=
   ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
     ∃ (V : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), IsOpen V ∧ buildingClass δ p ∈ V ∧ (ebClass R).IsOver (R.over V) (pullΛ R Λ) ∧ IsCollar stdRho 𝒟 p Λ ∧ HasNeckRep R Λ (buildingClass δ p)
 
 /-- **The collar formula determines the functor near `p`** (D1.C3, uniqueness of the decomposition). *Used for*: the gluing of the functors near `𝒫_a`.
 
-*What the proof uses.* The existence of a decomposition of each building near `p`, and the uniqueness (U) of exact decompositions, up to a permutation of isomorphic pieces and an automorphism of the building (D1.C3); the charts at isomorphic pieces are chosen equal, and the neighbourhoods `U_b` small. The product does not see the permutation, since the data depend on the class of the piece only. -/
+*What the proof uses.* The existence of a decomposition of each building near `p`, and the uniqueness (U) of exact decompositions near the identity (D1.C3, `UniqueNearId`), in one chart at `p` and charts at the pieces. No permutation of the pieces and no automorphism of `p` occurs, since the decompositions are near the identity (`collarUnique_of_uniqueNearId`). -/
 def CollarUnique (R : CRRep δ) : Prop :=
   ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
     ∀ Λ Λ' : FormSpace δ → ℚ≥0, IsCollar stdRho 𝒟 p Λ → IsCollar stdRho 𝒟 p Λ' → ∃ V : Set (BldSpace δ), IsOpen V ∧ buildingClass δ p ∈ V ∧ ∀ w, formBase w ∈ V → Λ w = Λ' w
 
 /-- **Comparison** (D1.7): a functor given by the collar formula near `p` is given by the collar formula of `q` near `q`, for all products of solutions `q` near `p`. *Used for*: the gluing of the functors near `𝒫_a`.
 
-*What the proof uses.* The pieces `q_c` tend to the parts `p|_c` of `p` (`compact` for the pieces, uniqueness of visible limits); `collar` and `coherent` for the class of `q_c` at `p|_c`; the existence of decompositions near `q`; the composition of nested decompositions, with `stdRho_stdRho`; `blind`, since forms below the depth `L` have the value `0` on both sides; and the uniqueness (U) of exact decompositions, up to a permutation of isomorphic pieces and an automorphism of the building (D1.C3). -/
+*What the proof uses.* The pieces `q_c` tend to the parts `p|_c` of `p` (`compact` for the pieces, uniqueness of visible limits); `collar` and `coherent` for the class of `q_c` at `p|_c`; the existence of decompositions near `q`; the composition of nested decompositions, with `stdRho_stdRho`; `blind`, since forms below the depth `L` have the value `0` on both sides; and the uniqueness (U) of exact decompositions near the identity (D1.C3, `UniqueNearId`). -/
 def CollarPropagates (R : CRRep δ) : Prop :=
   ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
     ∀ Λ : FormSpace δ → ℚ≥0, IsCollar stdRho 𝒟 p Λ → ∃ V : Set (BldSpace δ), IsOpen V ∧ buildingClass δ p ∈ V ∧
@@ -97,7 +97,7 @@ def CollarSolutions (R : CRRep δ) : Prop :=
 
 /-- **The product formula near `p`** (D1.11, D1.12): if `Λ` is given by the collar formula near `p`, then for `α` near `p`, with at least two floors if `a` is connected, whose pieces lie in the sets `U_c` of their classes, `Λ(α, e) = ∏_c Λ_c(α_c, e|_c)` if `e = 0` on the trivial cylinders, and `Λ(α, e) = 0` otherwise. *Used for*: (I5).
 
-*What the proof uses.* The visible limits (`visibleLimitsNear`; D1.10) and `blind`: a piece `α_c` in `U_c` is near `p|_c` up to large depths only, not in the norm of `Q`-valued maps on the ends; then `collar` for the class of `α_c`, the composition of nested decompositions as for `CollarPropagates`, and the uniqueness (U) of exact decompositions, up to a permutation of isomorphic pieces and an automorphism of the building (D1.C3). -/
+*What the proof uses.* The visible limits (`visibleLimitsNear`; D1.10) and `blind`: a piece `α_c` in `U_c` is near `p|_c` up to large depths only, not in the norm of `Q`-valued maps on the ends; then `collar` for the class of `α_c`, the composition of nested decompositions as for `CollarPropagates`, and the uniqueness (U) of exact decompositions near the identity (D1.C3, `UniqueNearId`). -/
 def ProductFormulaNear (R : CRRep δ) : Prop :=
   ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a →
     ∀ Λ : FormSpace δ → ℚ≥0, IsCollar stdRho 𝒟 p Λ → ∃ V : Set (BldSpace δ), IsOpen V ∧ buildingClass δ p ∈ V ∧
