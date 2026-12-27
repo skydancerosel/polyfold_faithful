@@ -1178,6 +1178,7 @@ import SFT.Orientation.CoordSwap
 import SFT.Orientation.CrossChange
 import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
+import SFT.Orientation.CylinderFrames
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.CylinderUnit
@@ -1376,6 +1377,8 @@ import SFT.Orientation.VariationsFam
 import SFT.Orientation.VariationsFill
 import SFT.Orientation.VariationsGerm
 import SFT.Orientation.VariationsGlue
+import SFT.Orientation.VariationsNeck
+import SFT.Orientation.VariationsNeckFamily
 import SFT.Orientation.VariationsOnto
 import SFT.Orientation.VariationsOr
 import SFT.Orientation.VariationsPar
