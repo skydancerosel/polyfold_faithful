@@ -952,6 +952,8 @@ import SFT.Invariance.FacePath
 import SFT.Invariance.FacePathGerm
 import SFT.Invariance.FacePathTangent
 import SFT.Invariance.FacePathValues
+import SFT.Invariance.FibreColumns
+import SFT.Invariance.FibreSection
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
@@ -963,6 +965,7 @@ import SFT.Invariance.FloorLimit
 import SFT.Invariance.FloorPartition
 import SFT.Invariance.FloorSigns
 import SFT.Invariance.FloorValues
+import SFT.Invariance.FormsRestrGam
 import SFT.Invariance.FrameBasePoints
 import SFT.Invariance.FrameSign
 import SFT.Invariance.GeometricExample
@@ -1001,6 +1004,7 @@ import SFT.Invariance.MarkedStepLaws
 import SFT.Invariance.MarkedValue
 import SFT.Invariance.MorphismValue
 import SFT.Invariance.OrderedCompactnessCorollaries
+import SFT.Invariance.PathReadStrong
 import SFT.Invariance.PathReadVar
 import SFT.Invariance.PerturbationInvariance
 import SFT.Invariance.ProductCount
@@ -1228,6 +1232,7 @@ import SFT.Orientation.CentreZ
 import SFT.Orientation.ChainExample
 import SFT.Orientation.ChangeDeriv
 import SFT.Orientation.ChangeLift
+import SFT.Orientation.ChartCylinders
 import SFT.Orientation.ChartFloors
 import SFT.Orientation.ChartIndep
 import SFT.Orientation.ChartLocal
@@ -1316,6 +1321,7 @@ import SFT.Orientation.FloorConst
 import SFT.Orientation.FloorConstants
 import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorCoord
+import SFT.Orientation.FloorCylinderOr
 import SFT.Orientation.FloorDense
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FloorFlow
@@ -1481,10 +1487,12 @@ import SFT.Orientation.NeckWindow
 import SFT.Orientation.NeckWords
 import SFT.Orientation.NormFamily
 import SFT.Orientation.OddPairs
+import SFT.Orientation.OnePointCylinders
 import SFT.Orientation.OrbitFrames
 import SFT.Orientation.OrbitUnique
 import SFT.Orientation.PairEnds
 import SFT.Orientation.PairExchange
+import SFT.Orientation.PathColumns
 import SFT.Orientation.PathConstraints
 import SFT.Orientation.PathFactor
 import SFT.Orientation.PathFibre
@@ -1519,6 +1527,7 @@ import SFT.Orientation.RelatedIso
 import SFT.Orientation.RelatedPush
 import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetrPathCommon
+import SFT.Orientation.RetrPathFace
 import SFT.Orientation.RetrPathPoint
 import SFT.Orientation.RetractRead
 import SFT.Orientation.RetractStab
