@@ -10,6 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 * `PieceMaps.HasCont`, **`HasPieceCont`**, a statement: the ends which are paired are the same for all `(τ, p)`, and off these ends and the nodal points `Θ` is given by maps which depend continuously on `(τ, p)`.
 * `FamChange.exists_lift`: the isomorphisms over a transition of charts on compact sets which may contain free punctures.
+* `NearDecompositionContAt`: the statement `NearDecompositionCont` for one chart at `p`; **`nearDecompositionContAt_of_hasPieceCont`**: it follows from `HasPieceCont` at this chart.
 * **`nearDecompositionCont_of_hasPieceCont`**: so the decompositions near a building can be chosen such that they depend continuously on the point of the chart (`NearDecompositionCont`).
 * `hasPieceCont_refl`: one piece without free punctures.
 -/
@@ -193,16 +194,29 @@ theorem closedDisc_special {X : ChartData δ} {z : (NodedSurface.sigma X.Y).S} (
     rw [← h5.2.1]; exact (X.𝓕.𝔅.free y h3).left_inv h5.1
   · exact absurd (mem_nodalPts_sigma.2 h3) hn
 
+/-- **The statement `NearDecompositionCont` for one chart `X` at `p`** and one isomorphism `Φ`. -/
+def NearDecompositionContAt [CompactSpace Q] (ρ : EndStraightening H) {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (db : p.floorPieces → DiscFam δ) : Prop :=
+  ∀ (Xb : p.floorPieces → ChartData δ) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), (∀ b, (Xb b).IsFull) →
+    ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop,
+      ∃ (𝒜 : Set (Σ b, (NodedSurface.sigma (Xb b).Y).S)) (T : ∀ (x : X.Sp 0) (b), (NodedSurface.sigma (Xb b).Y).S → (surf X x).S),
+        (∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
+          ∃ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))), (∀ b, q b ∈ U b) ∧
+            ∃ D : Decomposition ρ L db β α, D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) ∧ D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ ∧
+              ∀ b z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), ((⟨b, (Ψ b).φ.symm.φ ((Xb b).pr (q b) z)⟩ : Σ b, (β b).dom.S) ∈ D.𝔓.A ↔ (⟨b, z⟩ : Σ b, (NodedSurface.sigma (Xb b).Y).S) ∈ 𝒜) ∧
+                ((⟨b, z⟩ : Σ b, (NodedSurface.sigma (Xb b).Y).S) ∉ 𝒜 → ∀ y ∈ ((Xb b).𝓕.𝔅.free z hz).source, ‖(Xb b).𝓕.𝔅.free z hz y‖ < 1 → Ψ₀.φ.φ (D.Θ ⟨b, (Ψ b).φ.symm.φ ((Xb b).pr (q b) y)⟩) = T x b y)) ∧
+        ∀ᶠ x₀ in 𝓝 X.center, x₀ ∈ X.O → ∀ b z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), (⟨b, z⟩ : Σ b, (NodedSurface.sigma (Xb b).Y).S) ∉ 𝒜 →
+          ∀ y ∈ ((Xb b).𝓕.𝔅.free z hz).source, ‖(Xb b).𝓕.𝔅.free z hz y‖ < 1 → y ≠ z → SurfCont X id (fun x => T x b) x₀ y
+
 set_option maxHeartbeats 3200000 in
-/-- **The decompositions near `p` depend continuously on the point of the chart**, if for all full charts `X` at `p`, with given isomorphisms `Φ`, there are families `A_b` at the pieces which give the decompositions for discs with free parameters, with gluing maps which depend continuously on the member (`HasPieceCont`).
+/-- **The decompositions near `p` depend continuously on the point of the chart**, for one chart `X` at `p` and one isomorphism `Φ`, if there are families `A_b` at the pieces which give the decompositions for discs with free parameters, with gluing maps which depend continuously on the member (`HasPieceCont`).
 The parameters of the discs `d_b` are functions `τ(x)` of the point `x`, and the charts of the pieces are reached by the transitions; both are continuous. -/
-theorem nearDecompositionCont_of_hasPieceCont [CompactSpace Q] (ρ : EndStraightening H) {p : Building H 3 (δ.δ 0).δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ}
+theorem nearDecompositionContAt_of_hasPieceCont [CompactSpace Q] (ρ : EndStraightening H) {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ}
     (hd : ∀ b, IsDiscField (V b) (d b)) (hV : ∀ b, p.piece b ∈ V b)
-    (hM : ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceCont ρ X A (famRel Φ ΦA)) :
-    NearDecompositionCont ρ p d := by
+    (hM : ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceCont ρ X A (famRel Φ ΦA)) :
+    NearDecompositionContAt ρ Φ d := by
   classical
-  intro X Xb Φ Φb hX hXb
-  obtain ⟨A, ΦA, hM⟩ := hM X Φ hX
+  intro Xb Φb hXb
+  obtain ⟨A, ΦA, hM⟩ := hM
   let Φ' : ∀ b, Building.Iso ((A b).glued (A b).center (A b).center_mem) ((Xb b).glued (Xb b).center (Xb b).center_mem) := fun b => (ΦA b).symm.trans (Φb b)
   have hR : ∀ b y₀ y s, (Φ' b).φ.φ ((A b).pr (A b).center y₀) = (Xb b).pr (Xb b).center y → famRel Φ ΦA b y₀ s → pieceRel Φ Φb b y s := fun b y₀ y s h hs => by
     have h1 : (Φb b).φ.symm.φ ((Xb b).pr (Xb b).center y) = (ΦA b).φ.symm.φ ((A b).pr (A b).center y₀) := by rw [← h]; exact (Φb b).φ.symm_φ_apply _
@@ -336,5 +350,12 @@ theorem nearDecompositionCont_of_hasPieceCont [CompactSpace Q] (ρ : EndStraight
     obtain ⟨P₁, hP₁, P₂, hP₂, s5⟩ := eventually_prod_iff.1 (s4.eventually (g5 s hs hsn e W' hW'))
     rw [nhds_prod_eq]
     exact eventually_prod_iff.2 ⟨_, eventually_nhdsWithin_iff.1 hP₁, P₂, hP₂, fun h1 _ h2 hw => s5 (h1 hw) h2 hw⟩
+
+/-- **The decompositions near `p` depend continuously on the point of the chart**, if for all full charts `X` at `p`, with given isomorphisms `Φ`, there are families `A_b` at the pieces with `HasPieceCont`. One chart is sufficient, see `nearDecompositionCont_of_chart`. -/
+theorem nearDecompositionCont_of_hasPieceCont [CompactSpace Q] (ρ : EndStraightening H) {p : Building H 3 (δ.δ 0).δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ}
+    (hd : ∀ b, IsDiscField (V b) (d b)) (hV : ∀ b, p.piece b ∈ V b)
+    (hM : ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceCont ρ X A (famRel Φ ΦA)) :
+    NearDecompositionCont ρ p d :=
+  fun X Xb Φ Φb hX hXb => nearDecompositionContAt_of_hasPieceCont ρ Φ hd hV (hM X Φ hX) Xb Φb hXb
 
 end SFT.Perturbation

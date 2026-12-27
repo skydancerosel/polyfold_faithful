@@ -1106,6 +1106,7 @@ import SFT.Perturbation.CylinderGerm
 import SFT.Perturbation.CylinderGermFamily
 import SFT.Perturbation.CylinderKept
 import SFT.Perturbation.Decomposition
+import SFT.Perturbation.DecompositionAllPieces
 import SFT.Perturbation.DecompositionAssembly
 import SFT.Perturbation.DecompositionCarries
 import SFT.Perturbation.DecompositionChart
@@ -1136,6 +1137,8 @@ import SFT.Perturbation.DecompositionNear
 import SFT.Perturbation.DecompositionNearId
 import SFT.Perturbation.DecompositionNested
 import SFT.Perturbation.DecompositionOneChart
+import SFT.Perturbation.DecompositionOneChartCont
+import SFT.Perturbation.DecompositionPieceIso
 import SFT.Perturbation.DecompositionPieces
 import SFT.Perturbation.DecompositionRadii
 import SFT.Perturbation.DecompositionRatio

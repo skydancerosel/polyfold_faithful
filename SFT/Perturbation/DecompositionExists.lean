@@ -1,4 +1,5 @@
 import SFT.Perturbation.DecompositionMain
+import SFT.Perturbation.DecompositionPieceIso
 import SFT.Building.RestrictTransition
 import SFT.Building.PartTransitionNat
 import SFT.Building.GivenFamilies
@@ -11,6 +12,7 @@ Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*
 
 * `PieceModel`: a piece of a floor, on a surface `⨆ Y'`, with neighbourhoods of its punctures and nodal points such that the glued data are buildings, if the discs lie in them.
 * **`exists_pieceInput`**: for charts with natural families and sufficiently small discs the data `PieceInput` exist, for the pieces of the floors which are not trivial cylinders.
+* **`exists_fullChart_pieceInput`**: every building is the centre of a full chart with these data, and the families are those of its pieces (`PieceInput.IsPieces`).
 * **`exists_chart_hasPieceMaps`**: every building is the centre of a chart for which the pieces exist (`HasPieceMaps`).
 * `exists_hasPieceMaps_plane`: the plane in the ellipsoid, with one free puncture.
 -/
@@ -57,6 +59,8 @@ structure PieceModel (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : (bld hB).floorPiece
   top : C.top = 0
   same : ∀ y y', C.IsIface y y' → (e y).1 = (e y').1
   range_e : range e = pieceSet c
+  /-- the building on `⨆ Y'` is isomorphic to the piece, and `e` is the inclusion of the piece -/
+  iso : ∃ g : Building.Iso ((bld hB).piece c) (bld hC), ∀ y, (bld hB).pieceIncl c (g.φ.symm.φ y) = e y
   V : (NodedSurface.sigma Y').S → Set (NodedSurface.sigma Y').S
   hV : ∀ z, V z ∈ 𝓝 z
   good : ∀ {P F : Set (NodedSurface.sigma Y').S} (𝓕 : BuildingFamily C P F) (_ : ∀ z ∈ C.punct ∪ (NodedSurface.sigma Y').nodalPts, (𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ V z)
@@ -68,7 +72,7 @@ theorem nonempty_pieceModel [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) 
   have hp : B.IsPart (pieceSet c) (pieceFloor c) (pieceFloor c) := isPart_pieceSet c
   obtain ⟨I₁, hI, Y₁, φ, h1, h2, h3⟩ := exists_sigma_part hB hp
   obtain ⟨V, hV, hg⟩ := exists_isBuilding_values h1
-  refine ⟨⟨I₁, hI, Y₁, _, h1, _, h2, Nat.sub_self _, h3, ?_, V, hV, hg⟩⟩
+  refine ⟨⟨I₁, hI, Y₁, _, h1, _, h2, Nat.sub_self _, h3, ?_, ⟨(Building.Iso.ofRel (α := bld h1) (β := (bld hB).piece c) φ (BuildingData.Rel.refl _)).symm, fun _ => rfl⟩, V, hV, hg⟩⟩
   ext x
   constructor
   · rintro ⟨z, rfl⟩
@@ -107,10 +111,10 @@ def targetProj_restr {I' : Type} [Fintype I'] {Y' : I' → NodalSurface 0} {C : 
   apply_emb := h ▸ R.apply_emb
   mem_range := h ▸ R.mem_range
 
-/-- **The data of the pieces exist** for charts with natural families and discs in the neighbourhoods `pieceNhd`. -/
+/-- **The data of the pieces exist** for charts with natural families and discs in the neighbourhoods `pieceNhd`, with isomorphisms to the pieces of the building. -/
 theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.𝓕.IsNat ρ) (hdisc : ∀ z ∈ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts, (X.𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ pieceNhd X.hB z)
     (hA : X.AreaNear) :
-    Nonempty (PieceInput X (bld X.hB).floorPieces) := by
+    ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
   obtain ⟨ρ, h𝓕⟩ := hX
   let M := fun c => pieceModel X.hB c
   have ex := fun c => X.exists_restriction h𝓕 (M c).hC (M c).hR (M c).same
@@ -141,7 +145,7 @@ theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.�
     inj := ?_
     area := hA
     floor := fun c y y' => ?_
-    good := fun c => ?_ }⟩
+    good := fun c => ?_ }, fun c => (M c).iso⟩
   · filter_upwards [eventually_all.2 h6] with v hv c ⟨c', y⟩
     have e1 : Intertwines ((𝓕' c).S.G c' |>.𝔡.j (lam c v c')) ((X.𝓕.S.G ((𝔭 c).κ c')).𝔡.j (v ((𝔭 c).κ c'))) ((𝔭 c).f c').f y :=
       ⟨tf ((𝔭 c).f c').f y, (((𝔭 c).f c').smooth.mdifferentiable (by simp) y).hasMFDerivAt, h7 c v (hv c).1 (hv c).2 c' y⟩
@@ -173,15 +177,22 @@ theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.�
 
 /-! ## 3. Existence -/
 
-/-- **Every building is the centre of a chart with the data of the pieces.** -/
-theorem exists_chart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
-    ∃ X : ChartData δ, Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ Nonempty (PieceInput X (bld X.hB).floorPieces) := by
+/-- **Every building is the centre of a full chart with the data of the pieces**, with isomorphisms to the pieces of the building. -/
+theorem exists_fullChart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
+    ∃ X : ChartData δ, X.IsFull ∧ Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
   have area : ∀ {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} (hB : B.IsBuilding 3 (δ.δ 0).δ), _ := fun {I} _ {Y B} hB => exists_integral_model (H := H) (I := I) (Y := Y) (B := B) hB
   obtain ⟨X, -, ⟨f⟩, h2, h3, h4⟩ := Building.exists_nat_chartData_discs δ (fun hB z => pieceNhd hB z ∩ (area hB).choose z) (fun hB z => inter_mem (pieceNhd_mem hB z) ((area hB).choose_spec.1 z)) α isCutoff_stdCutoff
   have hA : X.AreaNear := by
     refine ((area X.hB).choose_spec.2 X.𝓕 (fun z hz => (h4 z hz).trans inter_subset_right) X.L X.R X.hβ X.h₀).mono fun p hp hpO => ?_
     exact hp (ChartData.r_nonneg hpO) (ChartData.mem_O_iff.1 hpO).1.2.2.2.1
-  exact ⟨X, ⟨f⟩, h2, exists_pieceInput X h3 (fun z hz => (h4 z hz).trans inter_subset_left) hA⟩
+  obtain ⟨U, a1, a2, a3, a4, -, -, h5⟩ := X.exists_isFull univ_mem
+  exact ⟨X.withU U a1 a2 a3 a4, h5, ⟨f⟩, h2, exists_pieceInput (X.withU U a1 a2 a3 a4) h3 (fun z hz => (h4 z hz).trans inter_subset_left) (hA.withU a1 a2 a3 a4)⟩
+
+/-- **Every building is the centre of a chart with the data of the pieces.** -/
+theorem exists_chart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
+    ∃ X : ChartData δ, Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ Nonempty (PieceInput X (bld X.hB).floorPieces) :=
+  let ⟨X, _, h1, h2, 𝔛, _⟩ := exists_fullChart_pieceInput α
+  ⟨X, h1, h2, ⟨𝔛⟩⟩
 
 /-- **The pieces exist** for a chart at every building. -/
 theorem exists_chart_hasPieceMaps [CompactSpace Q] [HasProperEmbedding E Q] [Nonempty Q] (α : Building H 3 (δ.δ 0).δ) :
