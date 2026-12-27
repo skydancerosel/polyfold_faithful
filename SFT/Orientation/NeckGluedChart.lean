@@ -149,6 +149,7 @@ theorem exists_good_centre (c₀ : Csts (fun _ : Fin M => sumCS (stdCS (n - 1)))
 end Main
 
 set_option maxHeartbeats 1600000 in
+-- the statement contains the spaces of sections and forms of a chart with all their instances, and they are unfolded several times
 /-- **The glued orientation near the centre of a chart.** There are fitted frames at all pairs, with any choice `μ₀` of the coordinates at the interface pairs. For all cut-off functions `(ρ, θ)` and averages `lam` there are constants `b₀` with columns `c₀`, and a family `𝒢` with parameters `w`, all small positive `(r, a)`, each once, whose surfaces are those of the chart at `P(r, a, v₀)`; it is a family of surfaces with necks `𝒟`. Let `𝒮` be good at `T₀ = c₀ + D`, by forms which vanish near the punctures of the pairs and by finite sums of evaluations off them. Let `Q'` be compact perturbations of the operators `D_t` of the glued surfaces with `‖Q'_t - D_t‖ → 0`, read on the surface of the centre, and `𝒮'` stabilizations which tend to `𝒮`. Then for small `(r, a)` the stabilization `𝒮'` is good at `Q'`, and the glued orientation has the reading by `𝒮'` which `o` has by `𝒮`. -/
 theorem exists_glued_chart [CompactSpace Q] [Nonempty (NodedSurface.sigma X.Y).S] (𝒜 : Ambient J (emC X.L)) (h : (endSystem δ X.hB).IsSmoothCylMap J.Jtilde X.B.a X.B.u) (μ₀ : Marking X) (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) {M : ℕ} (e : Fin M ≃ Pr X.B) {ℓ : ℕ} (hℓ : 2 ≤ ℓ) (m : ℕ) :
     ∃ (T : ∀ j, PairFrameAt 𝒜 h j) (_ : ∀ j, IsFitted 𝒜 h (T j)) (_ : IsMarked μ₀ T), ∀ {ρ θ : ℝ → ℝ} (hM : NeckMatrix ρ θ) {lam : ∀ i, Mdl.Sp (SumV (GWMemoir.StdE (n - 1))) (ℓ + m + 1) ((fun i => ((framePairs_nbF e T m).pos i).le) i) →L[ℝ] kerLoops (sumCS (stdCS (n - 1))) (T (e i)).S.1} {μ : Fin M → (ℝ → ℝ) → ℝ}
@@ -198,6 +199,7 @@ theorem exists_glued_chart [CompactSpace Q] [Nonempty (NodedSurface.sigma X.Y).S
 /-! ## 3. The data exist -/
 
 set_option maxHeartbeats 1600000 in
+-- the statement contains the spaces of sections and forms of a chart with all their instances, and they are unfolded several times
 /-- **The glued orientation, for the operators of the glued surfaces.** All data in `exists_glued_chart` exist: cut-off functions, averages, a stabilization at the centre and the stabilizations made of it by the gluing maps. For small `(r, a)` they are good at the operators of the glued surfaces, and the glued orientation has the reading of `o`. -/
 theorem exists_glued_chart_op [CompactSpace Q] [Nonempty (NodedSurface.sigma X.Y).S] (𝒜 : Ambient J (emC X.L)) (h : (endSystem δ X.hB).IsSmoothCylMap J.Jtilde X.B.a X.B.u) (μ₀ : Marking X) (hB : ∀ m, X.B.IsBuilding (2 + m + 1) (δ.δ m).δ) {M : ℕ} (e : Fin M ≃ Pr X.B) {ℓ : ℕ} (hℓ : 2 ≤ ℓ) (m : ℕ) :
     ∃ (T : ∀ j, PairFrameAt 𝒜 h j) (_ : ∀ j, IsFitted 𝒜 h (T j)) (_ : IsMarked μ₀ T) (ρ θ : ℝ → ℝ) (hM : NeckMatrix ρ θ) (lam : ∀ i, Mdl.Sp (SumV (GWMemoir.StdE (n - 1))) (ℓ + m + 1) ((fun i => ((framePairs_nbF e T m).pos i).le) i) →L[ℝ] kerLoops (sumCS (stdCS (n - 1))) (T (e i)).S.1)

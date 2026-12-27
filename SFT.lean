@@ -1235,6 +1235,7 @@ import SFT.Orientation.ComplexGluing
 import SFT.Orientation.ComplexPart
 import SFT.Orientation.ComplexSign
 import SFT.Orientation.ComplexSum
+import SFT.Orientation.CondOnto
 import SFT.Orientation.ConstAverage
 import SFT.Orientation.ConstExample
 import SFT.Orientation.ConstGlue
@@ -1287,6 +1288,7 @@ import SFT.Orientation.FaceProduct
 import SFT.Orientation.FaceRead
 import SFT.Orientation.FaceReference
 import SFT.Orientation.FaceStab
+import SFT.Orientation.FaceTransport
 import SFT.Orientation.Family
 import SFT.Orientation.FillDeriv
 import SFT.Orientation.FillGlue
@@ -1344,6 +1346,7 @@ import SFT.Orientation.FullContinuity
 import SFT.Orientation.FullRead
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
+import SFT.Orientation.GlueConditions
 import SFT.Orientation.GlueExample
 import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
@@ -1385,6 +1388,7 @@ import SFT.Orientation.MapUnion
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchClose
 import SFT.Orientation.MatchCloseNear
+import SFT.Orientation.MatchCloseVary
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchGluing
 import SFT.Orientation.MatchLevels
@@ -1459,6 +1463,7 @@ import SFT.Orientation.NeckRetrPath
 import SFT.Orientation.NeckRingMap
 import SFT.Orientation.NeckSections
 import SFT.Orientation.NeckSolve
+import SFT.Orientation.NeckStabJoin
 import SFT.Orientation.NeckStabRead
 import SFT.Orientation.NeckStabValue
 import SFT.Orientation.NeckSupport
@@ -1507,6 +1512,8 @@ import SFT.Orientation.ReadKernel
 import SFT.Orientation.RelatedIso
 import SFT.Orientation.RelatedPush
 import SFT.Orientation.RemovePoints
+import SFT.Orientation.RetrPathCommon
+import SFT.Orientation.RetrPathPoint
 import SFT.Orientation.RetractRead
 import SFT.Orientation.RetractStab
 import SFT.Orientation.RotatedOperator
