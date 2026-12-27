@@ -459,6 +459,7 @@ import SFT.Building.NaturalSystem
 import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
 import SFT.Building.NearbyUnglued
+import SFT.Building.NeckCorrection
 import SFT.Building.NeckEmbedding
 import SFT.Building.NeckEnergy
 import SFT.Building.NeckGradient
@@ -1032,6 +1033,8 @@ import SFT.Orbit.StrongImprinting
 import SFT.Orbit.StrongImprintingPullback
 import SFT.Orbit.Submersion
 import SFT.Orbit.TraceTerms
+import SFT.Orientation.BlockAtFace
+import SFT.Orientation.BlockKernel
 import SFT.Orientation.BuildingEnds
 import SFT.Orientation.BuildingFrames
 import SFT.Orientation.BuildingIface
@@ -1048,6 +1051,7 @@ import SFT.Orientation.CentreOp
 import SFT.Orientation.CentreOr
 import SFT.Orientation.CentreParam
 import SFT.Orientation.CentreRead
+import SFT.Orientation.CentreSplit
 import SFT.Orientation.ChartIndep
 import SFT.Orientation.ChartLocal
 import SFT.Orientation.ChartRoot
@@ -1079,6 +1083,7 @@ import SFT.Orientation.EmbeddingChange
 import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
 import SFT.Orientation.EndUnion
+import SFT.Orientation.FaceProduct
 import SFT.Orientation.Family
 import SFT.Orientation.FillGlue
 import SFT.Orientation.FillLines
@@ -1098,12 +1103,16 @@ import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorCoord
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FloorFlow
+import SFT.Orientation.FloorForm
 import SFT.Orientation.FloorIndep
+import SFT.Orientation.FloorIso
 import SFT.Orientation.FloorKodaira
 import SFT.Orientation.FloorMove
 import SFT.Orientation.FloorPoints
+import SFT.Orientation.FloorPull
 import SFT.Orientation.FloorSections
 import SFT.Orientation.FloorSurfOr
+import SFT.Orientation.FloorTransfer
 import SFT.Orientation.FloorTransit
 import SFT.Orientation.FloorTypes
 import SFT.Orientation.FrameAsy
@@ -1116,11 +1125,13 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
+import SFT.Orientation.JoinedFloors
 import SFT.Orientation.Linearize
 import SFT.Orientation.LocalFrames
 import SFT.Orientation.LocalGlue
 import SFT.Orientation.MapIso
 import SFT.Orientation.MapOr
+import SFT.Orientation.MapUnion
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
@@ -1141,6 +1152,8 @@ import SFT.Orientation.NeckTransport
 import SFT.Orientation.OrbitFrames
 import SFT.Orientation.OrbitUnique
 import SFT.Orientation.PairEnds
+import SFT.Orientation.PathConstraints
+import SFT.Orientation.PathGlue
 import SFT.Orientation.ProductKernel
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
@@ -1167,6 +1180,10 @@ import SFT.Orientation.SurfaceRot
 import SFT.Orientation.ThreeLoops
 import SFT.Orientation.TotGlueComm
 import SFT.Orientation.Transport
+import SFT.Orientation.TwoFloors
+import SFT.Orientation.TwoFloorsExample
+import SFT.Orientation.UnionMap
+import SFT.Orientation.UnionSurf
 import SFT.Orientation.ValueChange
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
