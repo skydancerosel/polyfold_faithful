@@ -116,6 +116,11 @@ import SFT.Building.EndSpacesLocal
 import SFT.Building.EndStokes
 import SFT.Building.EndTrivialization
 import SFT.Building.ExponentialTerms
+import SFT.Building.Faces
+import SFT.Building.FacesArea
+import SFT.Building.FacesEuler
+import SFT.Building.FacesInvariants
+import SFT.Building.FacesTopology
 import SFT.Building.FamilyPull
 import SFT.Building.FilledCollarCore
 import SFT.Building.FilledCollarEstimate
