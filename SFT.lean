@@ -198,6 +198,10 @@ import SFT.Building.HatProjection
 import SFT.Building.HatRetraction
 import SFT.Building.HeightChange
 import SFT.Building.HeightNecks
+import SFT.Building.IndexBundle
+import SFT.Building.IndexBundleFrame
+import SFT.Building.IndexBundleMap
+import SFT.Building.IndexBundleTerm
 import SFT.Building.IndexClose
 import SFT.Building.IndexCloseDense
 import SFT.Building.IndexCloseFormula
