@@ -80,6 +80,14 @@ import SFT.Building.Constraints
 import SFT.Building.ConstraintsExample
 import SFT.Building.ConstraintsExist
 import SFT.Building.ConstraintsRetraction
+import SFT.Building.ConvergesCore
+import SFT.Building.ConvergesDomains
+import SFT.Building.ConvergesElliptic
+import SFT.Building.ConvergesFields
+import SFT.Building.ConvergesHolomorphic
+import SFT.Building.ConvergesIso
+import SFT.Building.ConvergesMaps
+import SFT.Building.ConvergesPoints
 import SFT.Building.CoreCorrection
 import SFT.Building.CoreEstimate
 import SFT.Building.CoreOperator
@@ -100,6 +108,8 @@ import SFT.Building.CylinderDegree
 import SFT.Building.CylinderMaps
 import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
+import SFT.Building.DegenerationChange
+import SFT.Building.DegenerationNecks
 import SFT.Building.DegenerationParams
 import SFT.Building.DropCylinder
 import SFT.Building.DropCylinderAngle

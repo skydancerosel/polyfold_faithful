@@ -162,7 +162,9 @@ def CompactForType (δ : WeightSequence J) (τ : Multiset ℤ × ℕ × Multiset
       ∀ 𝒰 : Ultrafilter ℕ, ↑𝒰 ≤ (atTop : Filter ℕ) → Building.ConvergesTo 𝒰 (fun n => α (φ n)) α₀
 
 /-- **Compactness in symplectic field theory**, as a hypothesis: [BEHWZ], Theorem 10.1, for a closed manifold `Q` and non-degenerate periodic orbits, for connected buildings with fixed periodic orbits at the
-free punctures and bounded area, together with the exponential convergence at the punctures. The items c1 to c7 at the beginning of this file explain the relation. -/
+free punctures and bounded area, together with the exponential convergence at the punctures. The passage from Theorem 10.1 to this statement is an argument by hand, not proved in Lean: in [BEHWZ], 4.5 and 7.3,
+the domains are compared by diffeomorphisms (CRS1 to CRS3), and here by coordinates in which the necks are `z w = c_n` (`Degeneration`); the bounds of the energy, the order of the marked points and the stability
+conditions are compared in c2 to c5, the rate at the punctures in c6, at the beginning of this file. -/
 def SFTCompactness [CompactSpace Q] (δ : WeightSequence J) : Prop :=
   ∀ (τ : Multiset ℤ × ℕ × Multiset (OrbitsStar H) × Multiset (OrbitsStar H)) (A : ℝ), τ.1.card = 1 → CompactForType δ τ A
 
