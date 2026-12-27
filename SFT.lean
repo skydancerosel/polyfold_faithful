@@ -161,6 +161,7 @@ import SFT.Building.DropCylinderGerm
 import SFT.Building.DropCylinderInsert
 import SFT.Building.DropCylinderInterface
 import SFT.Building.DropCylinderSteps
+import SFT.Building.EllipsoidPlane
 import SFT.Building.EmbeddingChange
 import SFT.Building.EndAsymptotics
 import SFT.Building.EndClass
@@ -1052,9 +1053,12 @@ import SFT.Orientation.CapPaths
 import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
+import SFT.Orientation.CentreDeco
 import SFT.Orientation.CentreFamily
 import SFT.Orientation.CentreFloor
+import SFT.Orientation.CentreLaws
 import SFT.Orientation.CentreMarker
+import SFT.Orientation.CentreMor
 import SFT.Orientation.CentreOp
 import SFT.Orientation.CentreOr
 import SFT.Orientation.CentreParam
@@ -1086,6 +1090,7 @@ import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
+import SFT.Orientation.DecoSign
 import SFT.Orientation.DetSum
 import SFT.Orientation.EmbeddingChange
 import SFT.Orientation.EndCoord
