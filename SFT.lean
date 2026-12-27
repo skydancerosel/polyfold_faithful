@@ -776,6 +776,10 @@ import SFT.Perturbation.DiscFieldGerm
 import SFT.Perturbation.DiscFieldLift
 import SFT.Perturbation.EndBlindChart
 import SFT.Perturbation.EndBlindClass
+import SFT.Perturbation.EndBlindCutoff
+import SFT.Perturbation.EndBlindCutoffChart
+import SFT.Perturbation.EndBlindCutoffFun
+import SFT.Perturbation.EndBlindCutoffTransport
 import SFT.Perturbation.EndBlindDeep
 import SFT.Perturbation.EndBlindIndependent
 import SFT.Perturbation.EndBlindSame
