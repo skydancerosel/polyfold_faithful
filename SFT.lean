@@ -363,7 +363,14 @@ import SFT.Building.InterfaceTransitionCylinder
 import SFT.Building.InterfaceTransitionLift
 import SFT.Building.InterfaceTransitionPair
 import SFT.Building.InteriorRegularity
+import SFT.Building.InterleaveAngles
+import SFT.Building.InterleaveInsert
+import SFT.Building.InterleaveInsertAngles
+import SFT.Building.InterleaveInsertBuilding
+import SFT.Building.InterleaveInsertDrop
+import SFT.Building.InterleaveInsertPieces
 import SFT.Building.InterleaveScales
+import SFT.Building.InterleaveTails
 import SFT.Building.JoinClasses
 import SFT.Building.JoinCount
 import SFT.Building.LevelFunctions
