@@ -983,7 +983,11 @@ import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
 import SFT.Perturbation.CoherentDiscsCompose
+import SFT.Perturbation.CoherentDiscsEnds
 import SFT.Perturbation.CoherentDiscsGlue
+import SFT.Perturbation.CoherentDiscsLocal
+import SFT.Perturbation.CoherentDiscsPropagate
+import SFT.Perturbation.CoherentDiscsRefine
 import SFT.Perturbation.CoherentDiscsUnique
 import SFT.Perturbation.CollarExistsBranch
 import SFT.Perturbation.CollarExistsCompare
@@ -1195,6 +1199,7 @@ import SFT.Perturbation.SameShapeRatio
 import SFT.Perturbation.SameShapeReach
 import SFT.Perturbation.SameShapeThin
 import SFT.Perturbation.SameShapeWalk
+import SFT.Perturbation.SameShapeWitness
 import SFT.Perturbation.ScaledPairs
 import SFT.Perturbation.StackLimits
 import SFT.Perturbation.StdStraightening
