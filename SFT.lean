@@ -1429,6 +1429,7 @@ import SFT.Orientation.ValueChange
 import SFT.Orientation.VariationsAnchors
 import SFT.Orientation.VariationsFam
 import SFT.Orientation.VariationsFill
+import SFT.Orientation.VariationsFree
 import SFT.Orientation.VariationsGerm
 import SFT.Orientation.VariationsGlue
 import SFT.Orientation.VariationsLevel
@@ -1442,8 +1443,11 @@ import SFT.Orientation.VariationsRemove
 import SFT.Orientation.VariationsRing
 import SFT.Orientation.VariationsShort
 import SFT.Orientation.VariationsSmall
+import SFT.Orientation.VariationsSplit
 import SFT.Orientation.VariationsSum
 import SFT.Orientation.VariationsSupport
+import SFT.Orientation.VariationsThin
+import SFT.Orientation.VariationsTransfer
 import SFT.Orientation.VariationsTranslate
 import SFT.Orientation.VariationsTwist
 import SFT.PeriodMap
