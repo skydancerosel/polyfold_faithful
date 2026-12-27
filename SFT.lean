@@ -824,12 +824,16 @@ import SFT.Index.OrbitIndexExample
 import SFT.Index.PolarDecomposition
 import SFT.Index.ReturnSigns
 import SFT.Index.SymplecticGroup
+import SFT.Invariance.BlockAlgebra
+import SFT.Invariance.BlockCount
 import SFT.Invariance.CompletedHat
 import SFT.Invariance.Conjugation
+import SFT.Invariance.DecoWeights
 import SFT.Invariance.GeometricExample
 import SFT.Invariance.GeometricInverse
 import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HolomorphicMonomials
+import SFT.Invariance.ProductCount
 import SFT.Lift.AdmissibleExample
 import SFT.Lift.AdmissiblePart
 import SFT.Lift.BasePoints
