@@ -100,8 +100,15 @@ import SFT.Building.DegenerationParams
 import SFT.Building.DropCylinder
 import SFT.Building.DropCylinderAngle
 import SFT.Building.DropCylinderBuilding
+import SFT.Building.DropCylinderCentre
+import SFT.Building.DropCylinderChain
+import SFT.Building.DropCylinderDrop
+import SFT.Building.DropCylinderExample
 import SFT.Building.DropCylinderFamily
 import SFT.Building.DropCylinderGerm
+import SFT.Building.DropCylinderInsert
+import SFT.Building.DropCylinderInterface
+import SFT.Building.DropCylinderSteps
 import SFT.Building.EmbeddingChange
 import SFT.Building.EndAsymptotics
 import SFT.Building.EndClass

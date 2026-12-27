@@ -17,7 +17,7 @@ sphere is attached.
 * **`DiscAt.DropPar.eq_prod`**: the constant is the product `a₁ ⋯ a_{k+1}` of the constants of the chain, divided by `4 ^ k`; the discs on the spheres are `2 ζ` and `2 / ζ`, so with the coordinates `ζ` and
   `1 / ζ` on the spheres in place of them it is the product.
 * **`DiscAt.exists_stabilizesTo_chain`**: the surface glued with the chain has the surface glued without it as its stabilization, for all constants of absolute value `< 1`, also if some of them are `0`.
-* `contDiff_discThrough`: a disc `z e^{g(z)}`, continued through a neck `z w = a`, is `a · ω e^{g(a ω)}`, `ω = 1 / w`, smooth in `(a, ω)` also at `a = 0`.
+* `contDiffAt_discThrough`: a disc `z e^{g(z)}`, continued through a neck `z w = a`, is `a · ω e^{g(a ω)}`, `ω = 1 / w`, smooth in `(a, ω)` also at `a = 0`.
 -/
 
 set_option autoImplicit false
