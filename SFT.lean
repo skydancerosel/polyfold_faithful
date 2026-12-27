@@ -1189,6 +1189,7 @@ import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
 import SFT.Orientation.EndExchangeMap
 import SFT.Orientation.EndUnion
+import SFT.Orientation.ExchangePath
 import SFT.Orientation.FaceExample
 import SFT.Orientation.FacePoint
 import SFT.Orientation.FaceProduct
@@ -1323,6 +1324,7 @@ import SFT.Orientation.PairExchange
 import SFT.Orientation.PathConstraints
 import SFT.Orientation.PathGlue
 import SFT.Orientation.PathShift
+import SFT.Orientation.PointChoice
 import SFT.Orientation.ProductKernel
 import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetractRead
@@ -1339,6 +1341,10 @@ import SFT.Orientation.StackExt
 import SFT.Orientation.StackOrder
 import SFT.Orientation.StrongConj
 import SFT.Orientation.StrongConjExample
+import SFT.Orientation.StructureContinuity
+import SFT.Orientation.StructureExchange
+import SFT.Orientation.StructureFamily
+import SFT.Orientation.StructureShift
 import SFT.Orientation.SumFamily
 import SFT.Orientation.SumLaws
 import SFT.Orientation.SurfaceCompare
