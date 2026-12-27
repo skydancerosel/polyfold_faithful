@@ -645,6 +645,10 @@ import SFT.Orbit.StraightenMap
 import SFT.Orbit.StraightenSpace
 import SFT.Orbit.StraightenSwap
 import SFT.Orbit.StraightenUpper
+import SFT.Orbit.StraightenVary
+import SFT.Orbit.StraightenVaryClose
+import SFT.Orbit.StraightenVaryFamily
+import SFT.Orbit.StraightenVaryMap
 import SFT.Orbit.StrongImprintingPullback
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
