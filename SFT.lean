@@ -1347,13 +1347,16 @@ import SFT.Perturbation.StraightMembersPoint
 import SFT.Perturbation.StraightMembersValue
 import SFT.Perturbation.TameFredholm
 import SFT.Perturbation.TwoFloors
+import SFT.Perturbation.TwoFloorsDecomposition
 import SFT.Perturbation.UniqueSurfaces
+import SFT.Perturbation.UniqueSurfacesArea
 import SFT.Perturbation.UniqueSurfacesCentre
 import SFT.Perturbation.UniqueSurfacesCutDiscs
 import SFT.Perturbation.UniqueSurfacesDisc
 import SFT.Perturbation.UniqueSurfacesGlue
 import SFT.Perturbation.UniqueSurfacesIso
 import SFT.Perturbation.UniqueSurfacesLemmas
+import SFT.Perturbation.UniqueSurfacesMaps
 import SFT.Perturbation.UniqueSurfacesMarks
 import SFT.Perturbation.UniqueSurfacesMember
 import SFT.Perturbation.UniqueSurfacesNear
