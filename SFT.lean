@@ -338,6 +338,10 @@ import SFT.Filler.SectionFibreRetract
 import SFT.Filler.SectionFields
 import SFT.Filler.SectionFilled
 import SFT.Filler.SectionFixed
+import SFT.Filler.SectionGauge
+import SFT.Filler.SectionGaugeBundle
+import SFT.Filler.SectionGaugeOp
+import SFT.Filler.SectionGaugeRead
 import SFT.Filler.SectionInsert
 import SFT.Filler.SectionInverse
 import SFT.Filler.SectionKernel
