@@ -1309,6 +1309,7 @@ import SFT.Orientation.NeckCaps
 import SFT.Orientation.NeckChoice
 import SFT.Orientation.NeckCoef
 import SFT.Orientation.NeckCoefRate
+import SFT.Orientation.NeckCoefSmall
 import SFT.Orientation.NeckConstGlue
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCstFields
@@ -1337,6 +1338,7 @@ import SFT.Orientation.NeckLawSurf
 import SFT.Orientation.NeckLocal
 import SFT.Orientation.NeckLoopEq
 import SFT.Orientation.NeckMapBundle
+import SFT.Orientation.NeckMapRate
 import SFT.Orientation.NeckNear
 import SFT.Orientation.NeckOpLim
 import SFT.Orientation.NeckOperator
