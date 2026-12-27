@@ -776,6 +776,11 @@ import SFT.Index.OrbitIndexExample
 import SFT.Index.PolarDecomposition
 import SFT.Index.ReturnSigns
 import SFT.Index.SymplecticGroup
+import SFT.Lift.CoveringExamples
+import SFT.Lift.CoveringPolyfold
+import SFT.Lift.FiberFunctor
+import SFT.Lift.LocalSystem
+import SFT.Lift.TotalPolyfold
 import SFT.LoopConjugation
 import SFT.LoopDerivative
 import SFT.LoopOperator
