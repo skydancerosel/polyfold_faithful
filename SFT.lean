@@ -1155,6 +1155,7 @@ import SFT.Orientation.CentreRead
 import SFT.Orientation.CentreRelated
 import SFT.Orientation.CentreSplit
 import SFT.Orientation.CentreTrue
+import SFT.Orientation.CentreTwist
 import SFT.Orientation.ChainExample
 import SFT.Orientation.ChangeDeriv
 import SFT.Orientation.ChangeLift
@@ -1350,6 +1351,7 @@ import SFT.Orientation.PathSection
 import SFT.Orientation.PathShift
 import SFT.Orientation.PointChoice
 import SFT.Orientation.ProductKernel
+import SFT.Orientation.PunctureTwist
 import SFT.Orientation.ReadKernel
 import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetractRead
@@ -1370,6 +1372,7 @@ import SFT.Orientation.StrongConjExample
 import SFT.Orientation.StructureContinuity
 import SFT.Orientation.StructureExchange
 import SFT.Orientation.StructureFamily
+import SFT.Orientation.StructureMap
 import SFT.Orientation.StructureShift
 import SFT.Orientation.SumFamily
 import SFT.Orientation.SumLaws
@@ -1387,6 +1390,7 @@ import SFT.Orientation.ThreeLoops
 import SFT.Orientation.TotGlueComm
 import SFT.Orientation.TotPath
 import SFT.Orientation.Transport
+import SFT.Orientation.TwistStructure
 import SFT.Orientation.TwoFloors
 import SFT.Orientation.TwoFloorsExample
 import SFT.Orientation.UnionMap
