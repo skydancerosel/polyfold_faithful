@@ -1,4 +1,5 @@
 import SFT.Perturbation.InductionData
+import SFT.Perturbation.StdStraightening
 
 /-!
 # Consistent perturbations from the induction step
@@ -74,12 +75,12 @@ theorem ConsistentPerturbation.theta_eq_prod {R : CRRep δ} {𝒰 : Set (BldSpac
 /-! ## 3. The recursion -/
 
 /-- **The induction step for the class `a`**: if the classes without holomorphic buildings have the empty data, and the data of the other classes before `a` satisfy the conditions, then there are data `D` for `a` with which the conditions hold for `a`. The data of the other classes are not changed. -/
-def InductionStep (R : CRRep δ) (ρ : Straightening Q) (a : BClass H) : Prop :=
+def InductionStep (R : CRRep δ) (ρ : EndStraightening H) (a : BClass H) : Prop :=
   ∀ 𝒟 : BClass H → ClassData δ, (∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) → (∀ b ∉ emptyClasses δ, BClass.Lt δ b a → IsGood R ρ 𝒟 b) →
     ∃ D : ClassData δ, IsGood R ρ (open Classical in Function.update 𝒟 a D) a
 
 /-- **Data for all classes at once**, from the induction step. -/
-theorem exists_isGood (hc : ModuliCompact δ) {R : CRRep δ} {ρ : Straightening Q} (hstep : ∀ a ∉ emptyClasses δ, InductionStep R ρ a) :
+theorem exists_isGood (hc : ModuliCompact δ) {R : CRRep δ} {ρ : EndStraightening H} (hstep : ∀ a ∉ emptyClasses δ, InductionStep R ρ a) :
     ∃ 𝒟 : BClass H → ClassData δ, (∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) ∧ ∀ a ∉ emptyClasses δ, IsGood R ρ 𝒟 a := by
   classical
   refine exists_recursion (BClass.lt_wf δ) (emptyClasses δ) (fun _ => ClassData.empty) (IsGood R ρ) ?_ ?_ fun _ _ _ => BClass.Lt.trans
@@ -104,7 +105,7 @@ theorem unionΛ_formClass (𝒟 : BClass H → ClassData δ) (α : Building H 3 
 
 section Union
 
-variable {𝒟 : BClass H → ClassData δ} (h0 : ∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) {R : CRRep δ} {ρ : Straightening Q} (hg : ∀ a ∉ emptyClasses δ, IsGood R ρ 𝒟 a)
+variable {𝒟 : BClass H → ClassData δ} (h0 : ∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) {R : CRRep δ} {ρ : EndStraightening H} (hg : ∀ a ∉ emptyClasses δ, IsGood R ρ 𝒟 a)
 
 include h0 in
 theorem notMem_emptyClasses {a : BClass H} {z : BldSpace δ} (h : z ∈ (𝒟 a).U) : a ∉ emptyClasses δ := fun ha => by
@@ -229,9 +230,9 @@ theorem consistentPerturbation_union (hR : R.S.A.E.IsScFredholmSectionFunctor R.
 
 end Union
 
-/-- **Consistent perturbations from the induction step.** Let `Q` be a closed manifold of dimension `2 n - 1`, `n ≥ 2`, with a stable Hamiltonian structure, and assume the compactness of the spaces of holomorphic buildings of bounded type and area. If the induction step holds for every class `a` for which there is a holomorphic building with the invariants of `a`, then every representative of `∂̄_J̃` has a consistent perturbation over an open neighbourhood of the holomorphic buildings. -/
-theorem exists_consistentPerturbation (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (ρ : Straightening Q)
-    (hstep : ∀ a ∉ emptyClasses δ, InductionStep R ρ a) : ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), ConsistentPerturbation R 𝒰 Λ := by
+/-- **Consistent perturbations from the induction step.** Let `Q` be a closed manifold of dimension `2 n - 1`, `n ≥ 2`, with a stable Hamiltonian structure, and assume the compactness of the spaces of holomorphic buildings of bounded type and area. If the induction step, with the straightening `stdRho`, holds for every class `a` for which there is a holomorphic building with the invariants of `a`, then every representative of `∂̄_J̃` has a consistent perturbation over an open neighbourhood of the holomorphic buildings. -/
+theorem exists_consistentPerturbation (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
+    (hstep : ∀ a ∉ emptyClasses δ, InductionStep R stdRho a) : ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), ConsistentPerturbation R 𝒰 Λ := by
   obtain ⟨𝒟, h0, hg⟩ := exists_isGood hc hstep
   exact ⟨_, _, consistentPerturbation_union h0 hg (isTameFredholm_dbarJ hn δ R hR).1⟩
 

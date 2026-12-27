@@ -830,6 +830,7 @@ import SFT.Perturbation.ProductPositionPairs
 import SFT.Perturbation.ProductPositionSelf
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.ScaledPairs
+import SFT.Perturbation.StdStraightening
 import SFT.Perturbation.TameFredholm
 import SFT.Perturbation.VisibleLimits
 import SFT.Perturbation.VisibleLimitsCount

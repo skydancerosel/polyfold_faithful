@@ -151,7 +151,7 @@ def EndBlind (R : CRRep δ) (D : ClassData δ) (a : BClass H) : Prop :=
 /-! ## 4. The induction hypothesis -/
 
 /-- **The conditions (I1)–(I6)** for the data `𝒟 a` of the class `a`. The sets `𝒫̂_a`, the collar formula, the fields of discs near the products and the product formula are formed with the data of the classes of the pieces. -/
-structure IsGood (R : CRRep δ) (ρ : Straightening Q) (𝒟 : BClass H → ClassData δ) (a : BClass H) : Prop where
+structure IsGood (R : CRRep δ) (ρ : EndStraightening H) (𝒟 : BClass H → ClassData δ) (a : BClass H) : Prop where
   isOpen_U : IsOpen (𝒟 a).U
   isOpen_Up : IsOpen (𝒟 a).Up
   sub : (𝒟 a).U ⊆ (𝒟 a).Up
@@ -183,7 +183,7 @@ structure IsGood (R : CRRep δ) (ρ : Straightening Q) (𝒟 : BClass H → Clas
     ∀ e : α.Forms, IsProductAt ((𝒟 a).Λ (formClass α e)) (fun p => (𝒟 (α.piece p).cls).Λ) e
 
 /-- **The conditions can be met**: the empty data satisfy them for the classes without holomorphic buildings. -/
-theorem isGood_empty (R : CRRep δ) (ρ : Straightening Q) {a : BClass H} (ha : a ∈ emptyClasses δ) : IsGood R ρ (fun _ => ClassData.empty) a := by
+theorem isGood_empty (R : CRRep δ) (ρ : EndStraightening H) {a : BClass H} (ha : a ∈ emptyClasses δ) : IsGood R ρ (fun _ => ClassData.empty) a := by
   have hP : prodSols (fun _ => (ClassData.empty : ClassData δ)) a = ∅ := eq_empty_of_forall_notMem fun _ ⟨_, _, _, _, _, h⟩ => (h (Classical.arbitrary _)).1
   constructor
   case isOpen_U => exact isOpen_empty
@@ -226,7 +226,7 @@ theorem prodSols_subset (hc : ModuliCompact δ) (h0 : ∀ b ∈ emptyClasses δ,
   exact ⟨α, h1, h2, h3, h4, fun p => data_piece_eq hc h0 he hlt h2 (fun p => ⟨_, (h5 p).1⟩) p ▸ h5 p⟩
 
 /-- **The conditions for `a` depend only on the data of `a` and of the classes before `a`**, if the classes without holomorphic buildings have the empty data. -/
-theorem IsGood.congr {R : CRRep δ} {ρ : Straightening Q} (hc : ModuliCompact δ) (h0 : ∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) (h0' : ∀ b ∈ emptyClasses δ, 𝒟' b = ClassData.empty)
+theorem IsGood.congr {R : CRRep δ} {ρ : EndStraightening H} (hc : ModuliCompact δ) (h0 : ∀ b ∈ emptyClasses δ, 𝒟 b = ClassData.empty) (h0' : ∀ b ∈ emptyClasses δ, 𝒟' b = ClassData.empty)
     (he : 𝒟 a = 𝒟' a) (hlt : ∀ b, BClass.Lt δ b a → 𝒟 b = 𝒟' b) (h : IsGood R ρ 𝒟 a) : IsGood R ρ 𝒟' a := by
   have hP : prodSols 𝒟 a = prodSols 𝒟' a := (prodSols_subset hc h0 he hlt).antisymm (prodSols_subset hc h0' he.symm fun b hb => (hlt b hb).symm)
   have hp : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → (fun b => 𝒟 (p.piece b).cls) = fun b => 𝒟' (p.piece b).cls := fun p t hp => by
