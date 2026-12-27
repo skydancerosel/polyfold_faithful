@@ -821,6 +821,7 @@ import SFT.Perturbation.DiscFieldChart
 import SFT.Perturbation.DiscFieldForm
 import SFT.Perturbation.DiscFieldGerm
 import SFT.Perturbation.DiscFieldLift
+import SFT.Perturbation.EndBlindBuildings
 import SFT.Perturbation.EndBlindChart
 import SFT.Perturbation.EndBlindClass
 import SFT.Perturbation.EndBlindCutoff
@@ -839,7 +840,11 @@ import SFT.Perturbation.InductionClasses
 import SFT.Perturbation.InductionCollar
 import SFT.Perturbation.InductionData
 import SFT.Perturbation.InductionForms
+import SFT.Perturbation.InductionStatements
+import SFT.Perturbation.InductionStepBasics
+import SFT.Perturbation.InductionStepProof
 import SFT.Perturbation.InductionTheorem
+import SFT.Perturbation.InductionZero
 import SFT.Perturbation.LevelSmooth
 import SFT.Perturbation.LevelSmoothExample
 import SFT.Perturbation.LevelSmoothIntegral
