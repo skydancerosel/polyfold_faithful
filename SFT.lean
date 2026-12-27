@@ -105,6 +105,10 @@ import SFT.Building.EndOrbit
 import SFT.Building.EndParametrix
 import SFT.Building.EndPieces
 import SFT.Building.EndReading
+import SFT.Building.EndRegularityCylinder
+import SFT.Building.EndRegularityFrame
+import SFT.Building.EndRegularityLoop
+import SFT.Building.EndRegularityOrbit
 import SFT.Building.EndSections
 import SFT.Building.EndSpaces
 import SFT.Building.EndSpacesExample
@@ -113,6 +117,14 @@ import SFT.Building.EndStokes
 import SFT.Building.EndTrivialization
 import SFT.Building.ExponentialTerms
 import SFT.Building.FamilyPull
+import SFT.Building.FilledCollarCore
+import SFT.Building.FilledCollarEstimate
+import SFT.Building.FilledCollarKer
+import SFT.Building.FilledCollarMean
+import SFT.Building.FilledCollarPair
+import SFT.Building.FilledCollarPoint
+import SFT.Building.FilledCollarShear
+import SFT.Building.FilledCollarSubst
 import SFT.Building.FilledCoreAverage
 import SFT.Building.FilledCoreChart
 import SFT.Building.FilledCoreCoef
@@ -163,6 +175,7 @@ import SFT.Building.FormTransfer
 import SFT.Building.FormTransport
 import SFT.Building.FormWriting
 import SFT.Building.FormsAlong
+import SFT.Building.FredholmTheorem
 import SFT.Building.Fullness
 import SFT.Building.GluedBundle
 import SFT.Building.GluedCenter
