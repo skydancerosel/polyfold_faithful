@@ -1344,9 +1344,13 @@ import SFT.Orientation.PairEnds
 import SFT.Orientation.PairExchange
 import SFT.Orientation.PathConstraints
 import SFT.Orientation.PathGlue
+import SFT.Orientation.PathPush
+import SFT.Orientation.PathRead
+import SFT.Orientation.PathSection
 import SFT.Orientation.PathShift
 import SFT.Orientation.PointChoice
 import SFT.Orientation.ProductKernel
+import SFT.Orientation.ReadKernel
 import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetractRead
 import SFT.Orientation.SectionLimit
