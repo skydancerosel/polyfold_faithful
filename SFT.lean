@@ -1141,6 +1141,7 @@ import SFT.Orientation.BuildingNecks
 import SFT.Orientation.BuildingPath
 import SFT.Orientation.BuildingShift
 import SFT.Orientation.BuildingSplit
+import SFT.Orientation.BuildingStab
 import SFT.Orientation.BundleMaps
 import SFT.Orientation.CapFrames
 import SFT.Orientation.CapPaths
@@ -1193,6 +1194,7 @@ import SFT.Orientation.ConstraintShift
 import SFT.Orientation.CoordShift
 import SFT.Orientation.CoordSwap
 import SFT.Orientation.CrossChange
+import SFT.Orientation.CurveCylinders
 import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderFrames
@@ -1273,6 +1275,7 @@ import SFT.Orientation.GlueLaws
 import SFT.Orientation.GlueLevels
 import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
+import SFT.Orientation.JoinCylinders
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.LimitDeco
 import SFT.Orientation.LimitOrientation
@@ -1376,6 +1379,7 @@ import SFT.Orientation.StabFamily
 import SFT.Orientation.StabLocal
 import SFT.Orientation.StabNeck
 import SFT.Orientation.StabSplit
+import SFT.Orientation.StabStrong
 import SFT.Orientation.StackExt
 import SFT.Orientation.StackOrder
 import SFT.Orientation.StrongConj
@@ -1425,6 +1429,7 @@ import SFT.Orientation.VariationsRing
 import SFT.Orientation.VariationsShort
 import SFT.Orientation.VariationsSmall
 import SFT.Orientation.VariationsSum
+import SFT.Orientation.VariationsSupport
 import SFT.Orientation.VariationsTranslate
 import SFT.Orientation.VariationsTwist
 import SFT.PeriodMap
