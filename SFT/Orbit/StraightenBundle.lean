@@ -79,7 +79,7 @@ section Defs
 variable {N : ℕ} {D : DiskPair} (o : WOrbitRN N) {β : ℝ → ℝ} (hβ : IsCutoff β) (x₀ : D.X.Dec) (y₀ : D.Y.Dec) (ℓ : ℕ) (ι : Type) [Fintype ι]
 
 /-- The pairs of functions on the two half-cylinders, of class `H^{ℓ+m,δ_m}`, for the weights of the orbit. -/
-abbrev formSc : ScBanach := pairSc ℓ o.δ o.δ_pos.le o.δ_mono ι
+abbrev gluedFormSc : ScBanach := pairSc ℓ o.δ o.δ_pos.le o.δ_mono ι
 
 /-- The fibre `F`, `F_m = H^{ℓ+m,δ_m}(ℝ⁺ × S¹, ℝ^ι)`. -/
 abbrev endSc : ScBanach := vecSc ι (scHalfPosOff ℓ o.δ o.δ_pos.le o.δ_mono)
@@ -152,14 +152,14 @@ variable {N : ℕ} {D : DiskPair} {o : WOrbitRN N} {β : ℝ → ℝ} (hβ : IsC
   {γ₀ : S1 → RN N} (hγ₀ : γ₀ ∈ o.cls) (A : AveragingCoordinate (orbitLoop hγ₀)) {L : ℝ}
 
 /-- The point `(ũ, ξ)`, `ξ = (ξ^x, ξ^y)`, over the nodal element `(0, u)`. -/
-def formNode (u : ZD D o) (ξ : (formSc o ℓ ι) 0) : FormTot o hβ x₀ y₀ ℓ ι := ⟨(YD.node hβ u, X0.node hβ ξ), aD_node u⟩
+def formNode (u : ZD D o) (ξ : (gluedFormSc o ℓ ι) 0) : FormTot o hβ x₀ y₀ ℓ ι := ⟨(YD.node hβ u, X0.node hβ ξ), aD_node u⟩
 
 /-- The point `(y, ζ)`, `ζ ∈ H^ℓ(Z_a, ℝ^ι)`, over a point with `a ≠ 0`. -/
 def formCyl (y : YD D o hβ) (ha : (aD hβ x₀ y₀ y : ℂ) ≠ 0) (ζ : (finSc ℓ o.δ o.δ_pos.le o.δ_mono ι (aD hβ x₀ y₀ y)) 0) :
     FormTot o hβ x₀ y₀ ℓ ι := ⟨(y, X0.cyl hβ (aD hβ x₀ y₀ y) ha ζ), rfl⟩
 
 /-- **Over `(0, u)`**: `(ξ^x, ξ^y) ↦ (ρ_L(ũ^x), θ_L ξ^x)`. -/
-theorem formX_node (u : ZD D o) (ξ : (formSc o ℓ ι) 0) : formX hβ x₀ y₀ hγ₀ A L (formNode hβ x₀ y₀ u ξ) =
+theorem formX_node (u : ZD D o) (ξ : (gluedFormSc o ℓ ι) 0) : formX hβ x₀ y₀ hγ₀ A L (formNode hβ x₀ y₀ u ξ) =
     TrivOver.mk (rhoX hβ hγ₀ A x₀ L (resX u)) (thetaOp o hβ ℓ ι L 0 ξ.1) := by
   change TrivOver.mk _ (thetaOp o hβ ℓ ι L 0 (hatCo hβ (X0.node hβ ξ)).2.1) = _
   rw [hatCo_node]; rfl
@@ -206,7 +206,7 @@ theorem extX_cyl {y : YD D o hβ} (hy : y ∈ kapDom hβ hγ₀ A x₀ y₀ L) (
       formCyl hβ x₀ y₀ y ha (finMk ℓ o.δ o.δ_pos.le o.δ_mono ι _ 0 (thetaRep hβ L w)) := by
   refine Subtype.ext (Prod.ext rfl ?_)
   change hatPlus hβ (aD hβ x₀ y₀ y, (thetaOp o hβ ℓ ι L 0 (endMk w), 0)) = X0.cyl hβ _ ha _
-  have e : ((thetaOp o hβ ℓ ι L 0 (endMk w), 0) : (formSc o ℓ ι) 0) = pairMk 0 (thetaRep hβ L w) 0 :=
+  have e : ((thetaOp o hβ ℓ ι L 0 (endMk w), 0) : (gluedFormSc o ℓ ι) 0) = pairMk 0 (thetaRep hβ L w) 0 :=
     Prod.ext (thetaOp_mk hβ L w) (funext fun i => (map_zero _).symm)
   rw [e, hatPlus_cyl hβ _ ha]
   refine congrArg _ (congrArg _ (funext fun i => ?_))
