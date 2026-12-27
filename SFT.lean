@@ -627,10 +627,13 @@ import SFT.Orbit.StandardMapsExample
 import SFT.Orbit.StandardMapsManifold
 import SFT.Orbit.StraightenBundle
 import SFT.Orbit.StraightenDepth
+import SFT.Orbit.StraightenDiscs
 import SFT.Orbit.StraightenExample
 import SFT.Orbit.StraightenLimit
 import SFT.Orbit.StraightenMap
 import SFT.Orbit.StraightenSpace
+import SFT.Orbit.StraightenSwap
+import SFT.Orbit.StraightenUpper
 import SFT.Orbit.StrongImprintingPullback
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
