@@ -98,6 +98,7 @@ import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
 import SFT.Building.DegenerationParams
 import SFT.Building.DropCylinder
+import SFT.Building.DropCylinderAngle
 import SFT.Building.DropCylinderBuilding
 import SFT.Building.DropCylinderFamily
 import SFT.Building.DropCylinderGerm
@@ -134,6 +135,7 @@ import SFT.Building.FacesArea
 import SFT.Building.FacesEuler
 import SFT.Building.FacesInvariants
 import SFT.Building.FacesTopology
+import SFT.Building.FamilyConverge
 import SFT.Building.FamilyPull
 import SFT.Building.FilledCollarCore
 import SFT.Building.FilledCollarEstimate
@@ -343,12 +345,20 @@ import SFT.Building.ParamAction
 import SFT.Building.Pieces
 import SFT.Building.PiecesAgree
 import SFT.Building.PiecesEmbedding
+import SFT.Building.PiecesNearChain
+import SFT.Building.PiecesNearCoord
+import SFT.Building.PiecesNearCore
 import SFT.Building.PiecesNearCyl
 import SFT.Building.PiecesNearElement
+import SFT.Building.PiecesNearGrad
 import SFT.Building.PiecesNearHol
+import SFT.Building.PiecesNearIface
+import SFT.Building.PiecesNearLocal
 import SFT.Building.PiecesNearLoops
 import SFT.Building.PiecesNearNeck
 import SFT.Building.PiecesNearRead
+import SFT.Building.PiecesNearThrough
+import SFT.Building.PiecesNearWitness
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
