@@ -977,6 +977,9 @@ import SFT.Orientation.CapPaths
 import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
+import SFT.Orientation.ChartIndep
+import SFT.Orientation.ChartLocal
+import SFT.Orientation.ChartRoot
 import SFT.Orientation.ColumnChange
 import SFT.Orientation.ColumnOr
 import SFT.Orientation.ComplexPart
@@ -994,6 +997,8 @@ import SFT.Orientation.ConstraintNormal
 import SFT.Orientation.ConstraintOr
 import SFT.Orientation.ConstraintPoints
 import SFT.Orientation.ConstraintShift
+import SFT.Orientation.CoordShift
+import SFT.Orientation.CoordSwap
 import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
@@ -1033,6 +1038,7 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
+import SFT.Orientation.Linearize
 import SFT.Orientation.MapIso
 import SFT.Orientation.MapOr
 import SFT.Orientation.MarkerSign
@@ -1070,6 +1076,7 @@ import SFT.Orientation.SurfaceNeck
 import SFT.Orientation.SurfaceOr
 import SFT.Orientation.SurfaceRot
 import SFT.Orientation.ThreeLoops
+import SFT.Orientation.TotGlueComm
 import SFT.Orientation.Transport
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
