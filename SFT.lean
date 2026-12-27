@@ -730,6 +730,12 @@ import SFT.Fredholm.TwoEnds
 import SFT.Fredholm.TwoWeights
 import SFT.Fredholm.UniformDerivative
 import SFT.Fredholm.WeakUniqueness
+import SFT.Hamiltonian.Angles
+import SFT.Hamiltonian.Hamiltonian
+import SFT.Hamiltonian.HamiltonianExample
+import SFT.Hamiltonian.Markers
+import SFT.Hamiltonian.Positions
+import SFT.Hamiltonian.RigidCount
 import SFT.Index.CirclePaths
 import SFT.Index.ComplexDet
 import SFT.Index.Components
