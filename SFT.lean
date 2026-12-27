@@ -199,6 +199,7 @@ import SFT.Building.EndSpacesExample
 import SFT.Building.EndSpacesLocal
 import SFT.Building.EndStokes
 import SFT.Building.EndTrivialization
+import SFT.Building.EnergyBound
 import SFT.Building.EnoughSections
 import SFT.Building.EnoughSectionsMap
 import SFT.Building.ExponentialTerms
@@ -512,6 +513,8 @@ import SFT.Building.NodeValues
 import SFT.Building.OpenHomotopy
 import SFT.Building.OrbitDeformation
 import SFT.Building.OrbitsCountable
+import SFT.Building.OrderedBreaking
+import SFT.Building.OrderedCompactness
 import SFT.Building.PairCoretraction
 import SFT.Building.PairReading
 import SFT.Building.PairRotation
@@ -566,6 +569,7 @@ import SFT.Building.PubBuildingIff
 import SFT.Building.PubCompactness
 import SFT.Building.PubDegInput
 import SFT.Building.PubDegeneration
+import SFT.Building.PubFromOrdered
 import SFT.Building.PubLim
 import SFT.Building.PubLimAngles
 import SFT.Building.PubLimFloor
