@@ -1161,7 +1161,10 @@ import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.ModelBounds
+import SFT.Orientation.NeckCapBlock
+import SFT.Orientation.NeckCapMap
 import SFT.Orientation.NeckCapV
+import SFT.Orientation.NeckCaps
 import SFT.Orientation.NeckCoef
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCutEnds
