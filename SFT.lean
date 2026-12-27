@@ -160,6 +160,9 @@ import SFT.Building.FacesArea
 import SFT.Building.FacesEuler
 import SFT.Building.FacesInvariants
 import SFT.Building.FacesTopology
+import SFT.Building.FamConvChange
+import SFT.Building.FamConvOne
+import SFT.Building.FamConvParams
 import SFT.Building.FamilyConverge
 import SFT.Building.FamilyPull
 import SFT.Building.FilledCollarCore
@@ -416,11 +419,15 @@ import SFT.Building.PiecesNearThrough
 import SFT.Building.PiecesNearWalk
 import SFT.Building.PiecesNearWalkBack
 import SFT.Building.PiecesNearWalkConst
+import SFT.Building.PiecesNearWalkCurve
 import SFT.Building.PiecesNearWalkEnds
 import SFT.Building.PiecesNearWalkExists
+import SFT.Building.PiecesNearWalkFix
+import SFT.Building.PiecesNearWalkHol
 import SFT.Building.PiecesNearWalkNatural
 import SFT.Building.PiecesNearWalkNecks
 import SFT.Building.PiecesNearWalkPhase
+import SFT.Building.PiecesNearWalkSupport
 import SFT.Building.PiecesNearWitness
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
