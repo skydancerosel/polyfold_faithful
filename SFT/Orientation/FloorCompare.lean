@@ -5,12 +5,12 @@ import SFT.Orientation.FloorMove
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3–18.4 and Lecture 11.1.
 
-`(a, u)` is a holomorphic map of a floor, `Z₀` a finite set which contains the points with weights, and `P₁`, `P₂` are two sets of points outside `Z₀` with constraints to which the map is transversal. For `Z_i = Z₀ ∪ P_i` there are no holomorphic
+`(a, u)` is a smooth map of a floor, not necessarily holomorphic, `Z₀` a finite set which contains the points with weights, and `P₁`, `P₂` are two sets of points outside `Z₀` with constraints to which the map is transversal. For `Z_i = Z₀ ∪ P_i` there are no holomorphic
 vector fields which vanish on `Z_i`. The sets `P₁` and `P₂` may have common points, with different constraints.
 
 * `eventually_transversal`, `eventually_holFields`: transversality, and the condition on the holomorphic vector fields, are preserved if the points are moved a little.
 * `PointCon.exists_near`: so there is a third set of points with constraints, disjoint from any given finite set.
-* **`floorOr_compare`**: there is exactly one isomorphism `Θ : {e₁ = 0} ≃ {e₂ = 0}` for which `Θ x` is obtained from `x` by moving points (`IsMoved`). It intertwines the operators, and takes the orientation `floorOr` for `P₁` to the one for `P₂`, for every
+* **`floorOr_compare`**: there is exactly one isomorphism `Θ : {e₁ = 0} ≃ {e₂ = 0}` for which `Θ x` is obtained from `x` by moving points (`IsMoved`). It intertwines the operators up to a compact operator, exactly if the map is holomorphic, and takes the orientation `floorOr` for `P₁` to the one for `P₂`, for every
   orientation of `D`.
 * **`floorLevelOr_compare`**: the same for the spaces `{e = 0, ℓ = 0}`, up to the shifts of the floors.
 -/
@@ -153,52 +153,53 @@ variable [Fintype W.Γ] (ho : HasOrbitEnds W J a u) (D₀ : PunctChoice W J a u)
   (𝒱₁ : DomainVar X.j Z₁ V₁) (𝒱₂ : DomainVar X.j Z₂ V₂) {X₁ X₂ : Type} [NormedAddCommGroup X₁] [NormedSpace ℝ X₁] [CompleteSpace X₁] [NormedAddCommGroup X₂] [NormedSpace ℝ X₂] [CompleteSpace X₂]
 
 /-- **The orientation of a floor does not depend on the points with constraints.** There is an isomorphism `Θ : {e₁ = 0} ≃ {e₂ = 0}` for which `Θ x` is obtained from `x` by moving points; `Θ x` is the only element of `{e₂ = 0}` with this property. `Θ`
-intertwines the operators, and takes the orientation for `P₁` to the one for `P₂`, for every orientation `o` of `D`. -/
-theorem floorOr_compare [Nonempty X.S] (hJ : IsHolAmb W 𝒜 a u) (hZ₀ : Z₀.Finite) (hW : W.pts ⊆ Z₀) (hZ₁ : Z₁ = Z₀ ∪ range 𝒦₁.pt) (hZ₂ : Z₂ = Z₀ ∪ range 𝒦₂.pt) (hP₁ : ∀ p, 𝒦₁.pt p ∉ Z₀) (hP₂ : ∀ p, 𝒦₂.pt p ∉ Z₀)
+intertwines the operators up to a compact operator (exactly, if the map is holomorphic), and takes the orientation for `P₁` to the one for `P₂`, for every orientation `o` of `D`. -/
+theorem floorOr_compare [Nonempty X.S] (hZ₀ : Z₀.Finite) (hW : W.pts ⊆ Z₀) (hZ₁ : Z₁ = Z₀ ∪ range 𝒦₁.pt) (hZ₂ : Z₂ = Z₀ ∪ range 𝒦₂.pt) (hP₁ : ∀ p, 𝒦₁.pt p ∉ Z₀) (hP₂ : ∀ p, 𝒦₂.pt p ∉ Z₀)
     (hol₁ : holFields X.j Z₁ = ⊥) (hol₂ : holFields X.j Z₂ = ⊥) (ht₁ : 𝒦₁.IsTransversal Φ a u) (ht₂ : 𝒦₂.IsTransversal Φ a u) (hW₁ : W.pts ⊆ Z₁) (hW₂ : W.pts ⊆ Z₂)
     (c₁ : ConstraintCut (𝒦₁.conV 𝒜 h D₀ hℓ m V₁) X₁) (c₂ : ConstraintCut (𝒦₂.conV 𝒜 h D₀ hℓ m V₂) X₂) :
-    ∃ (Θ : X₁ ≃L[ℝ] X₂) (hΘ : ∀ x, (c₂.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₀ hℓ m)).1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((c₁.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m)).1 x)),
+    ∃ (Θ : X₁ ≃L[ℝ] X₂) (hΘ : Orientation.Near Θ (ContinuousLinearEquiv.refl ℝ _) (c₁.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m)) (c₂.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₀ hℓ m))),
+      (IsHolAmb W 𝒜 a u → ∀ x, (c₂.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₀ hℓ m)).1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((c₁.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m)).1 x)) ∧
       (∀ x y, IsMoved (𝓁 := 𝓁) 𝒜 h D₀ hℓ m 𝒱₂ 𝒱₁ Z₀ (c₁.incl x) (c₂.incl y) ↔ y = Θ x) ∧
-      ∀ o : Or (floorMapOp 𝒜 h ho D₀ hℓ m), conjOr Θ (ContinuousLinearEquiv.refl ℝ _) hΘ (floorOr 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ ht₁ c₁ o) = floorOr 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ ht₂ c₂ o := by
+      ∀ o : Or (floorMapOp 𝒜 h ho D₀ hℓ m), glue hΘ (floorOr 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ ht₁ c₁ o) = floorOr 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ ht₂ c₂ o := by
   -- a third set of points, disjoint from both
   obtain ⟨𝒦₃, g1, hol₃, ht₃⟩ := 𝒦₁.exists_near 𝒜 h hZ₀ (hZ₁ ▸ hol₁) ht₁ ((hZ₀.union (finite_range 𝒦₁.pt)).union (finite_range 𝒦₂.pt))
   have hP₃ : ∀ p, 𝒦₃.pt p ∉ Z₀ := fun p hp => g1 p (Or.inl (Or.inl hp))
   have hW₃ : W.pts ⊆ Z₀ ∪ range 𝒦₃.pt := hW.trans subset_union_left
   obtain ⟨d, ⟨𝒱₃⟩⟩ := exists_domainVar (X := X) (hZ₀.union (finite_range 𝒦₃.pt))
   obtain ⟨c₃, -⟩ := ConstraintCut.exists_ofKer (𝒦₃.conV_surjective (V := EuclideanSpace ℝ (Fin d)) 𝒜 h D₀ hℓ m ht₃)
-  obtain ⟨Θ₁, hΘ₁, m₁, r₁⟩ := floorOr_compare_disjoint 𝒜 h ho D₀ hℓ m 𝒦₁ 𝒦₃ 𝒱₁ 𝒱₃ hJ hZ₀ hW hZ₁ rfl hP₁ hP₃ (fun p p' h' => g1 p' (Or.inl (Or.inr ⟨p, h'⟩))) hol₁ hol₃ ht₁ ht₃ hW₁ hW₃ c₁ c₃
-  obtain ⟨Θ₂, hΘ₂, m₂, r₂⟩ := floorOr_compare_disjoint 𝒜 h ho D₀ hℓ m 𝒦₃ 𝒦₂ 𝒱₃ 𝒱₂ hJ hZ₀ hW rfl hZ₂ hP₃ hP₂ (fun p p' h' => g1 p (Or.inr ⟨p', h'.symm⟩)) hol₃ hol₂ ht₃ ht₂ hW₃ hW₂ c₃ c₂
-  have hΘ : ∀ x, (c₂.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₀ hℓ m)).1 ((Θ₁.trans Θ₂) x) = ContinuousLinearEquiv.refl ℝ _ ((c₁.op (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m)).1 x) := fun x => (hΘ₂ (Θ₁ x)).trans (hΘ₁ x)
+  obtain ⟨Θ₁, hΘ₁, x₁, m₁, r₁⟩ := floorOr_compare_disjoint 𝒜 h ho D₀ hℓ m 𝒦₁ 𝒦₃ 𝒱₁ 𝒱₃ hZ₀ hW hZ₁ rfl hP₁ hP₃ (fun p p' h' => g1 p' (Or.inl (Or.inr ⟨p, h'⟩))) hol₁ hol₃ ht₁ ht₃ hW₁ hW₃ c₁ c₃
+  obtain ⟨Θ₂, hΘ₂, x₂, m₂, r₂⟩ := floorOr_compare_disjoint 𝒜 h ho D₀ hℓ m 𝒦₃ 𝒦₂ 𝒱₃ 𝒱₂ hZ₀ hW rfl hZ₂ hP₃ hP₂ (fun p p' h' => g1 p (Or.inr ⟨p', h'.symm⟩)) hol₃ hol₂ ht₃ ht₂ hW₃ hW₂ c₃ c₂
   have hm : ∀ x, IsMoved (𝓁 := 𝓁) 𝒜 h D₀ hℓ m 𝒱₂ 𝒱₁ Z₀ (c₁.incl x) (c₂.incl ((Θ₁.trans Θ₂) x)) := fun x => (m₁ x).trans (m₂ (Θ₁ x))
-  refine ⟨Θ₁.trans Θ₂, hΘ, fun x y => ⟨fun hy => c₂.incl_injective ?_, fun hy => hy ▸ hm x⟩, fun o => ?_⟩
+  refine ⟨Θ₁.trans Θ₂, near_comp hΘ₁ hΘ₂, fun hhol x => (x₂ hhol (Θ₁ x)).trans (x₁ hhol x), fun x y => ⟨fun hy => c₂.incl_injective ?_, fun hy => hy ▸ hm x⟩, fun o => ?_⟩
   · exact IsMoved.eq (𝓁 := 𝓁) (Z₀ := Z₀) ho 𝒦₂ hZ₂ hol₂ ht₂ (c₂.e_incl _) (c₂.e_incl _) (hy.sub (hm x))
-  · rw [← r₂ o, ← r₁ o, conjOr_conjOr_congr hΘ₁ hΘ₂ hΘ (fun _ => rfl) (fun _ => rfl)]
+  · rw [← r₂ o, ← r₁ o, glue_comp]
 
 /-- **The same with the levels.** The isomorphism `Θ : {e₁ = 0, ℓ = 0} ≃ {e₂ = 0, ℓ = 0}` is the only one for which `Θ x` is obtained from `x` by moving points and by a shift of the floors. -/
-theorem floorLevelOr_compare [Nonempty X.S] (hJ : IsHolAmb W 𝒜 a u) (hZ₀ : Z₀.Finite) (hW : W.pts ⊆ Z₀) (hZ₁ : Z₁ = Z₀ ∪ range 𝒦₁.pt) (hZ₂ : Z₂ = Z₀ ∪ range 𝒦₂.pt) (hP₁ : ∀ p, 𝒦₁.pt p ∉ Z₀) (hP₂ : ∀ p, 𝒦₂.pt p ∉ Z₀)
+theorem floorLevelOr_compare [Nonempty X.S] (hZ₀ : Z₀.Finite) (hW : W.pts ⊆ Z₀) (hZ₁ : Z₁ = Z₀ ∪ range 𝒦₁.pt) (hZ₂ : Z₂ = Z₀ ∪ range 𝒦₂.pt) (hP₁ : ∀ p, 𝒦₁.pt p ∉ Z₀) (hP₂ : ∀ p, 𝒦₂.pt p ∉ Z₀)
     (hol₁ : holFields X.j Z₁ = ⊥) (hol₂ : holFields X.j Z₂ = ⊥) (ht₁ : 𝒦₁.IsTransversal Φ a u) (ht₂ : 𝒦₂.IsTransversal Φ a u) (hW₁ : W.pts ⊆ Z₁) (hW₂ : W.pts ⊆ Z₂)
     (c₁ : ConstraintCut (𝒦₁.conV 𝒜 h D₀ hℓ m V₁) X₁) (c₂ : ConstraintCut (𝒦₂.conV 𝒜 h D₀ hℓ m V₂) X₂) :
     ∃ (Θ : LinearMap.ker (cutLevel c₁ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ) : X₁ →ₗ[ℝ] I → ℝ) ≃L[ℝ] LinearMap.ker (cutLevel c₂ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ) : X₂ →ₗ[ℝ] I → ℝ))
-      (hΘ : ∀ x, (floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hJ hW₂ c₂).op.1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hJ hW₁ c₁).op.1 x)),
-      (∀ x y, (∃ r : I → ℝ, IsMoved (𝓁 := 𝓁) 𝒜 h D₀ hℓ m 𝒱₂ 𝒱₁ Z₀ (c₁.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hJ hW₁ c₁).incl x))
-        (c₂.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hJ hW₂ c₂).incl y) + (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 hJ r))) ↔ y = Θ x) ∧
+      (hΘ : Orientation.Near Θ (ContinuousLinearEquiv.refl ℝ _) (floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ c₁).op (floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ c₂).op),
+      (IsHolAmb W 𝒜 a u → ∀ x, (floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ c₂).op.1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ c₁).op.1 x)) ∧
+      (∀ x y, (∃ r : I → ℝ, IsMoved (𝓁 := 𝓁) 𝒜 h D₀ hℓ m 𝒱₂ 𝒱₁ Z₀ (c₁.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ c₁).incl x))
+        (c₂.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ c₂).incl y) + (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 r))) ↔ y = Θ x) ∧
       ∀ (τ : Or (zK (I → ℝ))) (o : Or (floorMapOp 𝒜 h ho D₀ hℓ m)),
-        conjOr Θ (ContinuousLinearEquiv.refl ℝ _) hΘ (floorLevelOr 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hJ hW₁ ht₁ c₁ τ o) = floorLevelOr 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hJ hW₂ ht₂ c₂ τ o := by
-  obtain ⟨Θ, hΘ, h1, h2⟩ := floorOr_compare 𝒜 h ho D₀ hℓ m 𝒦₁ 𝒦₂ 𝒱₁ 𝒱₂ hJ hZ₀ hW hZ₁ hZ₂ hP₁ hP₂ hol₁ hol₂ ht₁ ht₂ hW₁ hW₂ c₁ c₂
-  let d₁ := floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hJ hW₁ c₁
-  let d₂ := floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hJ hW₂ c₂
-  have s₁ : ∀ w, c₁.incl (d₁.shift w) = (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 hJ w) := fun w => by
+        glue hΘ (floorLevelOr 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ ht₁ c₁ τ o) = floorLevelOr 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ ht₂ c₂ τ o := by
+  obtain ⟨Θ, hΘ, h0, h1, h2⟩ := floorOr_compare 𝒜 h ho D₀ hℓ m 𝒦₁ 𝒦₂ 𝒱₁ 𝒱₂ hZ₀ hW hZ₁ hZ₂ hP₁ hP₂ hol₁ hol₂ ht₁ ht₂ hW₁ hW₂ c₁ c₂
+  let d₁ := floorSplit 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ c₁
+  let d₂ := floorSplit 𝒜 h ho D₀ hℓ m 𝒱₂ 𝒦₂ hW₂ c₂
+  have s₁ : ∀ w, c₁.incl (d₁.shift w) = (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 w) := fun w => by
     have e : d₁.shift w = cutShift c₁ _ w := cutSplit_shift ..
-    rw [e]; exact incl_cutShift c₁ _ (conV_shift 𝒜 h D₀ hℓ m 𝒦₁ hJ) _
-  have s₂ : ∀ w, c₂.incl (d₂.shift w) = (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 hJ w) := fun w => by
+    rw [e]; exact incl_cutShift c₁ _ (conV_shift 𝒜 h D₀ hℓ m 𝒦₁) _
+  have s₂ : ∀ w, c₂.incl (d₂.shift w) = (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 w) := fun w => by
     have e : d₂.shift w = cutShift c₂ _ w := cutSplit_shift ..
-    rw [e]; exact incl_cutShift c₂ _ (conV_shift 𝒜 h D₀ hℓ m 𝒦₂ hJ) _
+    rw [e]; exact incl_cutShift c₂ _ (conV_shift 𝒜 h D₀ hℓ m 𝒦₂) _
   have hs : ∀ w, Θ (d₁.shift w) = d₂.shift w := fun w => ((h1 _ _).1 (by
     rw [s₁, s₂]
     exact isMoved_of_eq (by rw [map_zero, map_zero]) rfl)).symm
   -- the elements of `{e₂ = 0}` with a shift
-  have hadd : ∀ y r, c₂.incl (d₂.incl y) + (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 hJ r) = c₂.incl (d₂.incl y + d₂.shift r) := fun y r => by rw [map_add, s₂]
-  refine ⟨d₁.trans d₂ Θ hs, d₁.trans_op d₂ Θ hs hΘ, fun x y => ⟨?_, ?_⟩, fun τ o => ?_⟩
+  have hadd : ∀ y r, c₂.incl (d₂.incl y) + (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 r) = c₂.incl (d₂.incl y + d₂.shift r) := fun y r => by rw [map_add, s₂]
+  refine ⟨d₁.trans d₂ Θ hs, near_trans d₁ d₂ Θ hΘ hs, fun hhol => d₁.trans_op d₂ Θ hs (h0 hhol), fun x y => ⟨?_, ?_⟩, fun τ o => ?_⟩
   · rintro ⟨r, hr⟩
     have e1 : d₂.incl y + d₂.shift r = Θ (d₁.incl x) := (h1 _ _).1 ((congrArg (IsMoved (𝓁 := 𝓁) 𝒜 h D₀ hℓ m 𝒱₂ 𝒱₁ Z₀ (c₁.incl (d₁.incl x))) (hadd y r)).mp hr)
     have e2 : d₁.trans d₂ Θ hs x = (d₂.toE (Θ (d₁.incl x))).2 := rfl
@@ -208,7 +209,7 @@ theorem floorLevelOr_compare [Nonempty X.S] (hJ : IsHolAmb W 𝒜 a u) (hZ₀ : 
     refine ⟨(d₂.toE (Θ (d₁.incl x))).1, ?_⟩
     have e1 : d₂.incl (d₁.trans d₂ Θ hs x) + d₂.shift (d₂.toE (Θ (d₁.incl x))).1 = Θ (d₁.incl x) := (add_comm _ _).trans (d₂.shift_add_incl (Θ (d₁.incl x)))
     exact (congrArg (IsMoved (𝓁 := 𝓁) 𝒜 h D₀ hℓ m 𝒱₂ 𝒱₁ Z₀ (c₁.incl (d₁.incl x))) (hadd _ _)).mpr ((h1 _ _).2 e1)
-  · have e := levelOr_natural d₁ d₂ Θ hs hΘ τ (floorOr 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ ht₁ c₁ o)
+  · have e := levelOr_near d₁ d₂ Θ hΘ hs τ (floorOr 𝒜 h ho D₀ hℓ m 𝒱₁ 𝒦₁ hW₁ ht₁ c₁ o)
     rw [h2] at e
     exact e
 

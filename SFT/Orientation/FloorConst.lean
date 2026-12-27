@@ -132,11 +132,11 @@ theorem floorConstOr_sgn (o : Or (floorSec 𝒜 h ho hℓ m)) (k : ℕ) : floorC
 /-! ## 4. The orientation of a floor -/
 
 variable {Z : Set X.S} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CompleteSpace V] (𝒱 : DomainVar X.j Z V) {I : Type} [Fintype I] [DecidableEq I] {𝓁 : FloorLevels W I} {P : Type} [Fintype P]
-  {N : P → Type} [∀ p, NormedAddCommGroup (N p)] [∀ p, NormedSpace ℝ (N p)] [∀ p, FiniteDimensional ℝ (N p)] [∀ p, CompleteSpace (N p)] (𝒦 : PointCon 𝓁 ι P N) (hJ : IsHolAmb W 𝒜 a u)
+  {N : P → Type} [∀ p, NormedAddCommGroup (N p)] [∀ p, NormedSpace ℝ (N p)] [∀ p, FiniteDimensional ℝ (N p)] [∀ p, CompleteSpace (N p)] (𝒦 : PointCon 𝓁 ι P N)
 
 /-- **The orientation of the operator of a floor from `o (D)` alone**, `D` the operator on the sections which decay at the punctures: on the space `{e = 0, ℓ = 0}` of the variations of `j`, the constants and the sections. The order is:
 the shifts of the floors, the variations of `j`, the constants, the sections. -/
 def floorSecOr (hW : W.pts ⊆ Z) (ht : 𝒦.IsTransversal Φ a u) {X₁ : Type} [NormedAddCommGroup X₁] [NormedSpace ℝ X₁] [CompleteSpace X₁] (c : ConstraintCut (𝒦.conV 𝒜 h D₀ hℓ m V) X₁) (τ : Or (zK (I → ℝ)))
-    (o : Or (floorSec 𝒜 h ho hℓ m)) : Or (floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW c).op := floorLevelOr 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW ht c τ (floorConstOr 𝒜 h ho D₀ hℓ m o)
+    (o : Or (floorSec 𝒜 h ho hℓ m)) : Or (floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW c).op := floorLevelOr 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW ht c τ (floorConstOr 𝒜 h ho D₀ hℓ m o)
 
 end SFT

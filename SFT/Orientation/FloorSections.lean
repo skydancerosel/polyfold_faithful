@@ -226,9 +226,19 @@ theorem hasLimits_shiftOn (h : W.IsSmoothCylMap J.Jtilde a u) (D : PunctChoice W
     · rw [shiftOn_mem hx, shiftOn_mem ((hp x y hxy).1 hx)]
     · rw [shiftOn_notMem hx, shiftOn_notMem fun h' => hx ((hp x y hxy).2 h')]
 
-/-- **The operator is zero on `∂_a`** along a holomorphic map. -/
-theorem cr_shiftOn (h : W.IsSmoothCylMap J.Jtilde a u) (hJ : ∀ y ∉ W.pts, ∀ v, X.d (ambMap Φ a u) y v + 𝒜.A (Φ (u y)) (X.d (ambMap Φ a u) y (X.j.J y v)) = 0) {S : Set X.S} (hS : IsClopen S) :
-    (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) (shiftOn ι S) = 0 := funext fun y => by
+/-- The term of order zero is zero on `∂_a`: `P` and `J̃` do not depend on the `ℝ`-coordinate. -/
+theorem zA_one (v : ι → ℝ) (w : ℝ × (ι → ℝ)) (r : ℝ) : 𝒜.zA v w (r, 0) = 0 := by
+  have h1 : 𝒜.dP v w (r, 0) = 0 := by
+    have h2 := (𝒜.hasFDerivAt_aP v).clm_apply (hasFDerivAt_const ((r, 0) : ℝ × (ι → ℝ)) v)
+    have h3 : (fun v' => 𝒜.aP v' ((r, 0) : ℝ × (ι → ℝ))) = fun _ => (r, 0) := funext fun v' => aP_one 𝒜 v' r
+    rw [h3] at h2
+    have h4 := congrArg (fun T : (ι → ℝ) →L[ℝ] ℝ × (ι → ℝ) => T w.2) (h2.unique (hasFDerivAt_const _ v))
+    rw [𝒜.dP_apply]; simpa using h4
+  rw [𝒜.zA_apply, h1, 𝒜.dA_apply]
+  simp
+
+/-- **The operator is zero on `∂_a`.** The map need not be holomorphic. -/
+theorem cr_shiftOn (h : W.IsSmoothCylMap J.Jtilde a u) {S : Set X.S} (hS : IsClopen S) : (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) (shiftOn ι S) = 0 := funext fun y => by
   by_cases hy : y ∈ W.pts
   · exact cr_pt _ _ hy
   have e := shiftOn_eventually (ι := ι) hS y
@@ -238,12 +248,14 @@ theorem cr_shiftOn (h : W.IsSmoothCylMap J.Jtilde a u) (hJ : ∀ y ∉ W.pts, �
     by_cases hz : z ∈ S
     · rw [shiftOn_mem hz]; exact aP_one 𝒜 _ _
     · rw [shiftOn_notMem hz, map_zero]
-  have h2 : (shiftOn ι S y).2 = 0 := by
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, shiftOn ι S y = (r, 0) := by
     by_cases hz : y ∈ S
-    · rw [shiftOn_mem hz]
-    · rw [shiftOn_notMem hz]; rfl
+    · exact ⟨1, shiftOn_mem hz⟩
+    · exact ⟨0, shiftOn_notMem hz⟩
   ext1 v
-  rw [cr_eq_of_holomorphic 𝒜 h hy (hs.mdifferentiableAt (by simp)) (Eventually.of_forall hP) (hJ y hy), linExpr, hd, 𝒜.dA_apply, h2]
+  have h1 := linExpr_eq 𝒜 h hy (hs.mdifferentiableAt (by simp)) (Eventually.of_forall hP) v
+  rw [hr, zA_one, smul_zero, add_zero, linExpr, hd, hr, 𝒜.dA_apply] at h1
+  rw [cr_off _ _ hy, _root_.add_apply, ← h1, mapTerm_apply, hr, Ambient.zB, _root_.smul_apply, _root_.sub_apply, ContinuousLinearMap.comp_apply, zA_one, zA_one]
   simp
 
 end SFT

@@ -222,7 +222,7 @@ theorem floorConstOr_coord (o : Or (floorSec 𝒜 h ho hℓ m)) : conjOr (coordE
 /-! ## 3. The operator of a floor -/
 
 variable {Z : Set X.S} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CompleteSpace V] (𝒱 : DomainVar X.j Z V) {I : Type} [Fintype I] [DecidableEq I] {𝓁 : FloorLevels W I} {P : Type} [Fintype P]
-  {N : P → Type} [∀ p, NormedAddCommGroup (N p)] [∀ p, NormedSpace ℝ (N p)] [∀ p, FiniteDimensional ℝ (N p)] [∀ p, CompleteSpace (N p)] (𝒦 : PointCon 𝓁 ι P N) (hJ : IsHolAmb W 𝒜 a u) (hW : W.pts ⊆ Z) (ht : 𝒦.IsTransversal Φ a u)
+  {N : P → Type} [∀ p, NormedAddCommGroup (N p)] [∀ p, NormedSpace ℝ (N p)] [∀ p, FiniteDimensional ℝ (N p)] [∀ p, CompleteSpace (N p)] (𝒦 : PointCon 𝓁 ι P N) (hW : W.pts ⊆ Z) (ht : 𝒦.IsTransversal Φ a u)
   {X₁ X₂ : Type} [NormedAddCommGroup X₁] [NormedSpace ℝ X₁] [CompleteSpace X₁] [NormedAddCommGroup X₂] [NormedSpace ℝ X₂] [CompleteSpace X₂]
   (c₁ : ConstraintCut (𝒦.conV 𝒜 h D₀ hℓ m V) X₁) (c₂ : ConstraintCut (𝒦.conV 𝒜 h D₁ hℓ m V) X₂)
 
@@ -253,23 +253,23 @@ theorem floorOr_coord : ∃ (Θ : X₁ ≃L[ℝ] X₂) (hΘ : ∀ x, (c₂.op (v
 /-- **The orientation of the operator of a floor does not depend on the coordinates at the punctures**, the parametrizations of the limit loops and the cut-off functions. `Θ x` has the same variation of `j` as `x`, and the same values up to a shift of the floors. -/
 theorem floorSecOr_coord (τ : Or (Orientation.zK (I → ℝ))) :
     ∃ (Θ : LinearMap.ker (cutLevel c₁ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ) : X₁ →ₗ[ℝ] I → ℝ) ≃L[ℝ] LinearMap.ker (cutLevel c₂ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₁.fields 𝒜 h) hℓ) : X₂ →ₗ[ℝ] I → ℝ))
-      (hΘ : ∀ x, (floorSplit 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hJ hW c₂).op.1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW c₁).op.1 x)),
-      (∀ x, c₂.incl ((floorSplit 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hJ hW c₂).incl (Θ x)) = ((c₁.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW c₁).incl x)).1, coordE 𝒜 h ho D₀ D₁ hℓ m (c₁.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW c₁).incl x)).2)) ∧
-      ∀ o : Or (floorSec 𝒜 h ho hℓ m), conjOr Θ (ContinuousLinearEquiv.refl ℝ _) hΘ (floorSecOr 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW ht c₁ τ o) = floorSecOr 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hJ hW ht c₂ τ o := by
+      (hΘ : ∀ x, (floorSplit 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hW c₂).op.1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW c₁).op.1 x)),
+      (∀ x, c₂.incl ((floorSplit 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hW c₂).incl (Θ x)) = ((c₁.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW c₁).incl x)).1, coordE 𝒜 h ho D₀ D₁ hℓ m (c₁.incl ((floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW c₁).incl x)).2)) ∧
+      ∀ o : Or (floorSec 𝒜 h ho hℓ m), conjOr Θ (ContinuousLinearEquiv.refl ℝ _) hΘ (floorSecOr 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW ht c₁ τ o) = floorSecOr 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hW ht c₂ τ o := by
   obtain ⟨Θ, hΘ, h1, h2⟩ := floorOr_coord 𝒜 h ho D₀ D₁ hℓ m 𝒱 𝒦 hW ht c₁ c₂
-  let d₁ := floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hJ hW c₁
-  let d₂ := floorSplit 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hJ hW c₂
-  have s₁ : ∀ w, c₁.incl (d₁.shift w) = (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 hJ w) := fun w => by
+  let d₁ := floorSplit 𝒜 h ho D₀ hℓ m 𝒱 𝒦 hW c₁
+  let d₂ := floorSplit 𝒜 h ho D₁ hℓ m 𝒱 𝒦 hW c₂
+  have s₁ : ∀ w, c₁.incl (d₁.shift w) = (0, floorShiftMap 𝒜 h D₀ hℓ m 𝓁 w) := fun w => by
     have e : d₁.shift w = cutShift c₁ _ w := cutSplit_shift ..
-    rw [e]; exact incl_cutShift c₁ _ (conV_shift 𝒜 h D₀ hℓ m 𝒦 hJ) _
-  have s₂ : ∀ w, c₂.incl (d₂.shift w) = (0, floorShiftMap 𝒜 h D₁ hℓ m 𝓁 hJ w) := fun w => by
+    rw [e]; exact incl_cutShift c₁ _ (conV_shift 𝒜 h D₀ hℓ m 𝒦) _
+  have s₂ : ∀ w, c₂.incl (d₂.shift w) = (0, floorShiftMap 𝒜 h D₁ hℓ m 𝓁 w) := fun w => by
     have e : d₂.shift w = cutShift c₂ _ w := cutSplit_shift ..
-    rw [e]; exact incl_cutShift c₂ _ (conV_shift 𝒜 h D₁ hℓ m 𝒦 hJ) _
+    rw [e]; exact incl_cutShift c₂ _ (conV_shift 𝒜 h D₁ hℓ m 𝒦) _
   have hs : ∀ w, Θ (d₁.shift w) = d₂.shift w := fun w => c₂.incl_injective (by
     rw [h1, s₁, s₂]
     refine Prod.ext rfl (sub_eq_zero.1 (fullEv_injective (D₀ := D₁) ho fun y hy => ?_))
-    change fullEv m (isMatched_mapBundle 𝒜 h) (D₁.fields 𝒜 h) hℓ y (coordE 𝒜 h ho D₀ D₁ hℓ m (floorShiftMap 𝒜 h D₀ hℓ m 𝓁 hJ w) - floorShiftMap 𝒜 h D₁ hℓ m 𝓁 hJ w) = 0
-    rw [map_sub, reps_coordE 𝒜 h ho D₀ D₁ hℓ m (reps_floorShift 𝒜 h D₀ hℓ m 𝓁 hJ w) y hy, reps_floorShift 𝒜 h D₁ hℓ m 𝓁 hJ w y hy, sub_self])
+    change fullEv m (isMatched_mapBundle 𝒜 h) (D₁.fields 𝒜 h) hℓ y (coordE 𝒜 h ho D₀ D₁ hℓ m (floorShiftMap 𝒜 h D₀ hℓ m 𝓁 w) - floorShiftMap 𝒜 h D₁ hℓ m 𝓁 w) = 0
+    rw [map_sub, reps_coordE 𝒜 h ho D₀ D₁ hℓ m (reps_floorShift 𝒜 h D₀ hℓ m 𝓁 w) y hy, reps_floorShift 𝒜 h D₁ hℓ m 𝓁 w y hy, sub_self])
   -- the levels are the same, so there is no shift
   have hl : ∀ x, d₂.incl (d₁.trans d₂ Θ hs x) = Θ (d₁.incl x) := fun x => by
     have e0 : cutLevel c₂ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₁.fields 𝒜 h) hℓ) (Θ (d₁.incl x)) = 0 := by
@@ -290,11 +290,11 @@ theorem floorSecOr_coord (τ : Or (Orientation.zK (I → ℝ))) :
 /-- **The same for the orientation from the trivializations of the orbits.** -/
 theorem floorSurfOr_coord [DecidableEq W.Γ] {𝒪 : OrbitData W J a u} {d : WeightSelector J} {𝔉 : OrbitFrames d (ℓ + m)} (hU : 𝒪.Uses 𝔉 m) {l : List W.Γ} (hl : l.Nodup) (hl' : ∀ x, x ∈ l) (τ : Or (Orientation.zK (I → ℝ))) :
     ∃ (Θ : LinearMap.ker (cutLevel c₁ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ) : X₁ →ₗ[ℝ] I → ℝ) ≃L[ℝ] LinearMap.ker (cutLevel c₂ (𝓁.lev m (isMatched_mapBundle 𝒜 h) (D₁.fields 𝒜 h) hℓ) : X₂ →ₗ[ℝ] I → ℝ))
-      (hΘ : ∀ x, (floorSplit 𝒜 h 𝒪.hasOrbitEnds D₁ hℓ m 𝒱 𝒦 hJ hW c₂).op.1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱 𝒦 hJ hW c₁).op.1 x)),
-      (∀ x, c₂.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₁ hℓ m 𝒱 𝒦 hJ hW c₂).incl (Θ x)) =
-        ((c₁.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱 𝒦 hJ hW c₁).incl x)).1, coordE 𝒜 h 𝒪.hasOrbitEnds D₀ D₁ hℓ m (c₁.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱 𝒦 hJ hW c₁).incl x)).2)) ∧
-      conjOr Θ (ContinuousLinearEquiv.refl ℝ _) hΘ (floorSurfOr 𝒜 h D₀ hℓ m 𝒱 𝒦 hJ hW ht c₁ τ hU hl hl') = floorSurfOr 𝒜 h D₁ hℓ m 𝒱 𝒦 hJ hW ht c₂ τ hU hl hl' := by
-  obtain ⟨Θ, hΘ, h1, h2⟩ := floorSecOr_coord 𝒜 h 𝒪.hasOrbitEnds D₀ D₁ hℓ m 𝒱 𝒦 hJ hW ht c₁ c₂ τ
+      (hΘ : ∀ x, (floorSplit 𝒜 h 𝒪.hasOrbitEnds D₁ hℓ m 𝒱 𝒦 hW c₂).op.1 (Θ x) = ContinuousLinearEquiv.refl ℝ _ ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱 𝒦 hW c₁).op.1 x)),
+      (∀ x, c₂.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₁ hℓ m 𝒱 𝒦 hW c₂).incl (Θ x)) =
+        ((c₁.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱 𝒦 hW c₁).incl x)).1, coordE 𝒜 h 𝒪.hasOrbitEnds D₀ D₁ hℓ m (c₁.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱 𝒦 hW c₁).incl x)).2)) ∧
+      conjOr Θ (ContinuousLinearEquiv.refl ℝ _) hΘ (floorSurfOr 𝒜 h D₀ hℓ m 𝒱 𝒦 hW ht c₁ τ hU hl hl') = floorSurfOr 𝒜 h D₁ hℓ m 𝒱 𝒦 hW ht c₂ τ hU hl hl' := by
+  obtain ⟨Θ, hΘ, h1, h2⟩ := floorSecOr_coord 𝒜 h 𝒪.hasOrbitEnds D₀ D₁ hℓ m 𝒱 𝒦 hW ht c₁ c₂ τ
   exact ⟨Θ, hΘ, h1, h2 _⟩
 
 end SFT

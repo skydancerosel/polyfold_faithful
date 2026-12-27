@@ -265,9 +265,8 @@ theorem PointCon.con_surjective [Fintype P] (ht : 𝒦.IsTransversal Φ a u) (Z 
     have h1 := h.smooth _ (𝒦.off p)
     exact aP_d_ambMap 𝒜 (h1.1.mdifferentiableAt (by simp)) (h1.2.mdifferentiableAt (by simp)) v
 
-variable [DecidableEq I] (hJ : IsHolAmb W 𝒜 a u) (D : PunctChoice W J a u) (hℓ : 2 ≤ ℓ)
+variable [DecidableEq I] (D : PunctChoice W J a u) (hℓ : 2 ≤ ℓ)
 
-include hJ in
 /-- An open and closed family of components: representatives of the shifts, in the kernel of the operator. -/
 theorem exists_shift_aux (S : I → Set X.S) (hS : ∀ i, IsClopen (S i)) (hp : ∀ i x y, s(x, y) ∈ W.D → (x ∈ S i ↔ y ∈ S i)) (ξ : (I → ℝ) →ₗ[ℝ] X.S → ℝ × (ι → ℝ)) (hξ : ∀ i, ξ (Pi.basisFun ℝ I i) = shiftOn ι (S i)) :
     ∃ s : (I → ℝ) →L[ℝ] Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ, (∀ w, Reps m (isMatched_mapBundle 𝒜 h) (D.fields 𝒜 h) hℓ (s w) (ξ w)) ∧
@@ -279,23 +278,21 @@ theorem exists_shift_aux (S : I → Set X.S) (hS : ∀ i, IsClopen (S i)) (hp : 
   let T : (I → ℝ) →ₗ[ℝ] (mapBundle 𝒜 h).sp ℓ hℓ m := ((D.fields 𝒜 h).crFull (isMatched_mapBundle 𝒜 h) (isZeroOrder_mapTerm 𝒜 h) hℓ m ∘L s : (I → ℝ) →L[ℝ] _)
   have hT : T = 0 := (Pi.basisFun ℝ I).ext fun i => EndSystem.EndBundle.ev_inj (B := mapBundle 𝒜 h) fun y => by
     have h1 := (hs (Pi.basisFun ℝ I i)).crFull (isZeroOrder_mapTerm 𝒜 h) y
-    rw [hξ, cr_shiftOn 𝒜 h hJ (hS i)] at h1
+    rw [hξ, cr_shiftOn 𝒜 h (hS i)] at h1
     exact h1.trans (by rw [LinearMap.zero_apply, map_zero]; rfl)
   exact congrArg (fun T : (I → ℝ) →ₗ[ℝ] (mapBundle 𝒜 h).sp ℓ hℓ m => T w) hT
 
-include hJ in
 variable (𝓁) (m) in
 /-- **The shifts of the floors** are elements of the kernel of the operator. -/
 theorem FloorLevels.exists_shift : ∃ s : (I → ℝ) →L[ℝ] Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ, (∀ w, Reps m (isMatched_mapBundle 𝒜 h) (D.fields 𝒜 h) hℓ (s w) (𝓁.shiftF ι w)) ∧
       ∀ w, (D.fields 𝒜 h).crFull (isMatched_mapBundle 𝒜 h) (isZeroOrder_mapTerm 𝒜 h) hℓ m (s w) = 0 :=
-  exists_shift_aux h hJ D hℓ _ 𝓁.clopen (fun i x y hxy => by rw [mem_preimage, mem_preimage, 𝓁.pair x y hxy]) _ 𝓁.shiftF_single
+  exists_shift_aux h D hℓ _ 𝓁.clopen (fun i x y hxy => by rw [mem_preimage, mem_preimage, 𝓁.pair x y hxy]) _ 𝓁.shiftF_single
 
-include hJ in
 variable (𝓁) (m) in
 /-- **The shifts of the trivial cylinders** alone. -/
 theorem FloorLevels.exists_cylShift : ∃ s : (I → ℝ) →L[ℝ] Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ, (∀ w, Reps m (isMatched_mapBundle 𝒜 h) (D.fields 𝒜 h) hℓ (s w) (𝓁.cylF ι w)) ∧
       ∀ w, (D.fields 𝒜 h).crFull (isMatched_mapBundle 𝒜 h) (isZeroOrder_mapTerm 𝒜 h) hℓ m (s w) = 0 :=
-  exists_shift_aux h hJ D hℓ _ (fun i => (𝓁.clopen i).inter 𝓁.cyl_clopen) (fun i x y hxy => by rw [mem_inter_iff, mem_inter_iff, mem_preimage, mem_preimage, 𝓁.pair x y hxy, 𝓁.cyl_pair x y hxy]) _ 𝓁.cylF_single
+  exists_shift_aux h D hℓ _ (fun i => (𝓁.clopen i).inter 𝓁.cyl_clopen) (fun i x y hxy => by rw [mem_inter_iff, mem_inter_iff, mem_preimage, mem_preimage, 𝓁.pair x y hxy, 𝓁.cyl_pair x y hxy]) _ 𝓁.cylF_single
 
 end MapBundle
 
