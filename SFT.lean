@@ -918,6 +918,7 @@ import SFT.Invariance.BlockFaces
 import SFT.Invariance.BlockIndex
 import SFT.Invariance.BlockJoin
 import SFT.Invariance.BlockLimit
+import SFT.Invariance.BlockLimitExample
 import SFT.Invariance.BlockSigns
 import SFT.Invariance.BlockStokes
 import SFT.Invariance.BoundaryDegree
@@ -942,6 +943,7 @@ import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HolomorphicMonomials
 import SFT.Invariance.MarkedBlock
 import SFT.Invariance.MarkedConstant
+import SFT.Invariance.MarkedGermValue
 import SFT.Invariance.MarkedMean
 import SFT.Invariance.MarkedOpen
 import SFT.Invariance.MarkedPart
