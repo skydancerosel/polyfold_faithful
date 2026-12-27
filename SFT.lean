@@ -366,6 +366,14 @@ import SFT.Building.SplitFamily
 import SFT.Building.StabilizingPoints
 import SFT.Building.Stack
 import SFT.Building.StackCut
+import SFT.Building.StraightenDomain
+import SFT.Building.StraightenDomainCore
+import SFT.Building.StraightenDomainDiscs
+import SFT.Building.StraightenDomainForm
+import SFT.Building.StraightenDomainGerm
+import SFT.Building.StraightenDomainInverse
+import SFT.Building.StraightenDomainNeck
+import SFT.Building.StraightenDomainPre
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
 import SFT.Building.TargetRetraction
