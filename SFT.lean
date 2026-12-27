@@ -796,6 +796,13 @@ import SFT.Orientation.Transport
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
+import SFT.Perturbation.Decomposition
+import SFT.Perturbation.DecompositionCoherent
+import SFT.Perturbation.DecompositionDiscs
+import SFT.Perturbation.DecompositionFamily
+import SFT.Perturbation.DecompositionForm
+import SFT.Perturbation.DecompositionPieces
+import SFT.Perturbation.DecompositionSolve
 import SFT.Perturbation.DiscCombination
 import SFT.Perturbation.DiscField
 import SFT.Perturbation.DiscFieldChart

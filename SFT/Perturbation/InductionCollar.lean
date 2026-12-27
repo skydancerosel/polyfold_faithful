@@ -15,9 +15,9 @@ Let `p` be a building with the pieces `b`, and let `Λ_b` be functors and `d_b` 
 * `Straightening Q`: a rule `(L, w) ↦ ρ_L(w)` for maps `w` from a half-cylinder to `ℝ × Q`; `EndStraightening H`: such a rule for every orbit and every sign. It is a parameter here; see `stdRho`.
 * **`Decomposition ρ L d β α`**: `α` is glued from the `β_b`; `Decomposition.single` is the trivial example.
 * **`Decomposition.IsExact D N`**: the conditions with which `α` determines the `β_b`: the coordinates are taken out of given sets `N`, unique up to factors of absolute value `1`, and free punctures, interfaces, marked points and
-  nodes of `α` are those of the `β_b`. `normDiscs X d p`: such sets for a chart `X` and a field of discs `d`.
+  nodes of `α` are those of the `β_b`. `normDiscs X d σ p`: such sets for a chart `X`, a field of discs `d` and a scale `σ`.
 * `Decomposition.IsCoreForm`: the forms `e_b` on the `β_b` which belong to a form `e` on `α` with support in the cores.
-* **`IsCollarAt`**: `Λ` is given near `p` by the collar formula. The order of choice is: charts at the pieces and neighbourhoods of their centres, which contain the `β_b`; then a large `L`; then the neighbourhood of `p`.
+* **`IsCollarAt`**: `Λ` is given near `p` by the collar formula. The order of choice is: charts at the pieces, a large scale `σ` of the coordinates, neighbourhoods of the centres, which contain the `β_b`; then a large `L`; then the neighbourhood of `p`.
 * **`IsCoherentAt`**: the field of discs `d` is given near `p` by the fields `d_b`.
 
 These are definitions. The existence and the uniqueness of the decomposition are not proved here.
@@ -159,10 +159,10 @@ end Decomposition
 def Perturbation.CylJoined {X : NodedSurface} (B : BuildingData H X) : X.S → X.S → Prop :=
   Relation.ReflTransGen fun x y => (B.IsIface x y ∨ B.IsIface y x) ∨ B.IsCylPair x y ∨ B.IsCylPair y x
 
-/-- **The coordinates of the class `d`** at the free punctures `[z]` of the member `p` of the chart `X`, with leading coefficient of absolute value `1` in the disc `h_z` of the chart.
-The depth of a straightening refers to these coordinates. -/
-def Perturbation.normDiscs (X : ChartData δ) (d : DiscFam δ) (p : X.Sp 0) (hp : p ∈ X.O) (x : (X.glued p hp).dom.S) : Set (CoordAt (X.glued p hp).dom x) :=
-  {h | d (X.glued p hp) x = DiscAt.mk h ∧ ∀ z (hz : z ∈ X.B.neg ∪ X.B.pos), X.pr p z = x → Tendsto (fun y => ‖h.1 (X.pr p y)‖ / ‖X.𝓕.𝔅.free z hz y‖) (𝓝[≠] z) (𝓝 1)}
+/-- **The coordinates of the class `d`** at the free punctures `[z]` of the member `p` of the chart `X`, with leading coefficient of absolute value `e^σ` in the disc `h_z` of the chart.
+The depth of a straightening refers to these coordinates; `σ` shifts it by `σ / 2π`. For large `σ` the coordinates map discs onto `{|z| < 1}`. -/
+def Perturbation.normDiscs (X : ChartData δ) (d : DiscFam δ) (σ : ℝ) (p : X.Sp 0) (hp : p ∈ X.O) (x : (X.glued p hp).dom.S) : Set (CoordAt (X.glued p hp).dom x) :=
+  {h | d (X.glued p hp) x = DiscAt.mk h ∧ ∀ z (hz : z ∈ X.B.neg ∪ X.B.pos), X.pr p z = x → Tendsto (fun y => ‖h.1 (X.pr p y)‖ / ‖X.𝓕.𝔅.free z hz y‖) (𝓝[≠] z) (𝓝 (Real.exp σ))}
 
 /-- Coordinates which correspond to each other under an isomorphism, as germs. -/
 def Perturbation.pullDiscs {α β : Building H 3 (δ.δ 0).δ} (Ψ : Building.Iso α β) (D : ∀ x : β.dom.S, Set (CoordAt β.dom x)) (x : α.dom.S) : Set (CoordAt α.dom x) :=
@@ -202,13 +202,13 @@ section Collar
 
 variable [CompactSpace Q] (ρ : EndStraightening H) (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
 
-/-- For all full charts `X_b` at the pieces `b` of `p`, all neighbourhoods `U_b` of their centres and all large `L` there is a neighbourhood `W` of `p`, all of whose buildings `α` have an exact decomposition with the property `G`, at the depth `L`, into buildings `β_b`, isomorphic to
-members of `X_b` with parameters in `U_b`; the coordinates are those of `d_b`, normalized in `X_b`. -/
+/-- For all full charts `X_b` at the pieces `b` of `p`, all large scales `σ`, all neighbourhoods `U_b` of the centres and all large `L` there is a neighbourhood `W` of `p`, such that every building in `W` is isomorphic to a building `α` which has an exact decomposition with the property `G`,
+at the depth `L`, into buildings `β_b`, isomorphic to members of `X_b` with parameters in `U_b`; the coordinates are those of `d_b`, normalized in `X_b` with the scale `σ`. An isomorphism may shift the floors separately, so the decomposition is asked for one representative. -/
 def NearDecomposition (G : ∀ {L : ℝ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}, Decomposition ρ L db β α → Prop) : Prop :=
-  ∀ X : p.floorPieces → ChartData δ, (∀ b, (X b).IsFull ∧ Nonempty (Building.Iso (p.piece b) ((X b).glued (X b).center (X b).center_mem))) → ∀ U : ∀ b, Set ((X b).Sp 0), (∀ b, U b ∈ 𝓝 (X b).center) → ∀ᶠ L in atTop,
-    ∃ W : Set (buildingsData δ).gct.toGroupoidStr.OrbitSpace, IsOpen W ∧ buildingClass δ p ∈ W ∧ ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ W →
-      ∃ (q : ∀ b, (X b).Sp 0) (hq : ∀ b, q b ∈ (X b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((X b).glued (q b) (hq b))), (∀ b, q b ∈ U b) ∧
-        ∃ D : Decomposition ρ L db β α, D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (X b) (db b) (q b) (hq b))) ∧ G D
+  ∀ X : p.floorPieces → ChartData δ, (∀ b, (X b).IsFull ∧ Nonempty (Building.Iso (p.piece b) ((X b).glued (X b).center (X b).center_mem))) → ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((X b).Sp 0), (∀ b, U b ∈ 𝓝 (X b).center) → ∀ᶠ L in atTop,
+    ∃ W : Set (buildingsData δ).gct.toGroupoidStr.OrbitSpace, IsOpen W ∧ buildingClass δ p ∈ W ∧ ∀ γ : Building H 3 (δ.δ 0).δ, buildingClass δ γ ∈ W →
+      ∃ (α : Building H 3 (δ.δ 0).δ) (q : ∀ b, (X b).Sp 0) (hq : ∀ b, q b ∈ (X b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((X b).glued (q b) (hq b))), Nonempty (Building.Iso γ α) ∧ (∀ b, q b ∈ U b) ∧
+        ∃ D : Decomposition ρ L db β α, D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (X b) (db b) σ (q b) (hq b))) ∧ G D
 
 /-- **`Λ` is given near `p` by the collar formula** `Λ(α, e) = ∏_b Λ_b(β_b, e|_b)`, that is `Λ = Λ^p` near `p`. -/
 def IsCollarAt [HasProperEmbedding E Q] (Λb : p.floorPieces → FormSpace δ → ℚ≥0) (Λ : FormSpace δ → ℚ≥0) : Prop :=
