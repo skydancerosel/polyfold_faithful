@@ -30,7 +30,7 @@ namespace SFT.Orientation
 
 open EndSystem EndSystem.EndBundle EndSystem.EndBundle.Frame
 
-variable {X : NodedSurface} {W : EndSystem X} {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {B B' : W.EndBundle F} {A A' : X.S → F →L[ℝ] E2 →L[ℝ] F} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
+variable {X : NodedSurface} {W : EndSystem X} {F F' : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] {B : W.EndBundle F} {B' : W.EndBundle F'} {A : X.S → F →L[ℝ] E2 →L[ℝ] F} {A' : X.S → F' →L[ℝ] E2 →L[ℝ] F'} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
 
 lemma two_le {ℓ : ℕ} (h : 2 ≤ ℓ) (m : ℕ) : 2 ≤ ℓ + m := h.trans (Nat.le_add_right ℓ m)
 
@@ -113,7 +113,7 @@ theorem forms_flat (e : W.w m Φ.x = W.w m Φ'.x) (v) :
       simp only [_root_.sub_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply, map_smul, b1]
       rw [hφ, b2, push, push, pval_mapE, hφ, map_smul, flat_frame (C := C) g hfl hs hy (hC hs)]; rfl
     · rw [map_sub, map_sub, map_sub, BunMap.formMap_apply, BunMap.formMap_apply, M.cF_apply, M.eF_apply, M'.cF_apply, M'.eF_apply, BunMap.formMap_apply, Φ.pushF_off C.χ hk _ hs, Φ'.pushF_off (cutFor C Φ' hφ hx hC).χ hk _ hs, smul_zero,
-        ContinuousLinearMap.comp_zero, ContinuousLinearMap.comp_smul]; rfl
+        ContinuousLinearMap.comp_zero, ContinuousLinearMap.comp_smul, smul_zero]; rfl
   · change Mdl.val hk (mapE hk γ e _ _ (M.rF h + M.kF u)) p = Mdl.val hk (M'.rF (g.formMap m hℓ h) + M'.kF (mapE hk γ e _ _ u)) p
     have a1 : Mdl.val hk (M.rF h + M.kF u) p = Mdl.val hk (M.rF h) p + Mdl.val hk (M.kF u) p := map_add (Mdl.valL hk p) _ _
     have a2 : Mdl.val hk (M'.rF (g.formMap m hℓ h) + M'.kF (mapE hk γ e _ (W.w_pos m Φ'.x).le u)) p = Mdl.val hk (M'.rF (g.formMap m hℓ h)) p + Mdl.val hk (M'.kF (mapE hk γ e _ _ u)) p := map_add (Mdl.valL hk p) _ _
@@ -186,14 +186,14 @@ theorem lim_one (hB : B.IsMatched) : (one 𝓕).Lim (BunMap.one hB) := fun x k m
 variable {e} {g : BunMap B B'}
 
 /-- **The map takes the operators to each other**, up to compact operators. -/
-theorem Lim.decays (hl : e.Lim g) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') : Decays W (g.term A A') := BunMap.decays_of_punct hA hA' fun x hx => by
+theorem Lim.decays (hl : e.Lim g) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') : DecaysTo W (g.term A A') := BunMap.decays_of_punct hA hA' fun x hx => by
   have h1 := BunMap.decaysAt_term (g := g) (𝓕.Φ ⟨x, hx⟩) (𝓕'.Φ ⟨x, hx⟩) (e.chart _) (e.pt_eq _) hA hA' (𝓕.mem _) (𝓕'.mem _) (Or.inl (𝓕.mem_Γ _)) (hl _) fun t => ContinuousLinearMap.ext fun v => (e.loop _ t v).symm
   rwa [𝓕.at_x] at h1
 
 variable [DecidableEq W.Γ] [Fintype W.Γ]
 
 /-- The same for the operators with the loops `0` at some of the punctures. -/
-theorem Lim.decays_term (hl : e.Lim g) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (𝒞 : Cuts 𝓕 hB hℓ m) (𝒞' : Cuts 𝓕' hB' hℓ m) (s : Finset W.Γ) : Decays W (g.term (𝒞.term s) (𝒞'.term s)) :=
+theorem Lim.decays_term (hl : e.Lim g) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (𝒞 : Cuts 𝓕 hB hℓ m) (𝒞' : Cuts 𝓕' hB' hℓ m) (s : Finset W.Γ) : DecaysTo W (g.term (𝒞.term s) (𝒞'.term s)) :=
   BunMap.decays_of_punct (𝒞.isZeroOrder hA s) (𝒞'.isZeroOrder hA' s) fun x hx => by
     have h1 := BunMap.decaysAt_term (g := g) (𝒞.fr s ⟨x, hx⟩) (𝒞'.fr s ⟨x, hx⟩) (e.chart _) (e.pt_eq _) (𝒞.isZeroOrder hA s) (𝒞'.isZeroOrder hA' s) (𝓕.mem _) (𝓕'.mem _) (Or.inl (𝓕.mem_Γ _)) (hl _) fun t => ContinuousLinearMap.ext fun v => by
       by_cases hs : (⟨x, hx⟩ : W.Γ) ∈ s
@@ -221,7 +221,7 @@ lemma formE_one (i i') (v : (B.sp ℓ hℓ) m) : BunMap.formE m (g := BunMap.one
     rw [BunMap.formMap_apply]; exact BunMap.ev_P v hy u
 
 /-- Two terms of order zero with the same limits give operators which differ by a compact operator. -/
-theorem cpt_of_decays {A₁ A₂ : X.S → F →L[ℝ] E2 →L[ℝ] F} (h1 : B.IsZeroOrder A₁) (h2 : B.IsZeroOrder A₂) (e1 e2) (hd : Decays W ((BunMap.one hB).term A₁ A₂)) : Cpt (crF m hB hℓ h1 e1) (crF m hB hℓ h2 e2) :=
+theorem cpt_of_decays {A₁ A₂ : X.S → F →L[ℝ] E2 →L[ℝ] F} (h1 : B.IsZeroOrder A₁) (h2 : B.IsZeroOrder A₂) (e1 e2) (hd : DecaysTo W ((BunMap.one hB).term A₁ A₂)) : Cpt (crF m hB hℓ h1 e1) (crF m hB hℓ h2 e2) :=
   (BunMap.near_crF (isInv_one hB) (isInv_one hB) h1 h2 e1 e2 hd).congr (A' := .refl ℝ _) (Γ' := .refl ℝ _) (secE_one (hℓ := hℓ) _ _) (formE_one (hℓ := hℓ) _ _)
 
 theorem tr_surfCx (h : IsCxMatched B) {A₁ A₂ : X.S → F →L[ℝ] E2 →L[ℝ] F} (h1 : B.IsZeroOrder A₁) (h2 : B.IsZeroOrder A₂) (e1 e2) (hZ : ZeroEnds B A₁) (hZ' : ZeroEnds B A₂) (hc : Cpt (crF m hB hℓ h1 e1) (crF m hB hℓ h2 e2)) :

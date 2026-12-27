@@ -6,8 +6,9 @@ import SFT.Building.IndexBundleFrame
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory*, §1.8 (the operators on the surfaces are determined by their ends up to compact operators); Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory*, §15.
 
-`B`, `B'` are two bundles over a surface with ends, `G` a complex linear map from `B` to `B'` with bounded derivatives in the coordinates of the ends, which has limits at the nodal points.
+`B`, `B'` are two bundles over a surface with ends, with fibres in `F` and `F'`, `G` a complex linear map from `B` to `B'` with bounded derivatives in the coordinates of the ends, which has limits at the nodal points.
 
+* `DecaysTo`, `IsTermTo`: terms of order zero with values in another fibre; `exists_form_of_decaysTo`.
 * `BunMap`: these maps; `BunMap.one`: the identity of `B`; `BunMap.J`: the complex structure of `B`, if it has limits at the nodal points (`IsCxMatched`).
 * `BunMap.secMap`, `BunMap.formMap`: the operators `h ↦ G h`, `ξ ↦ G ξ`.
 * `BunMap.term`: the term of order zero `N` with `(∂̄ + A') G h - G (∂̄ + A) h = N h` (`cr_map`); `isZeroOrder_term`.
@@ -31,7 +32,7 @@ namespace SFT.Orientation
 
 open EndSystem EndSystem.EndBundle
 
-variable {X : NodedSurface} {W : EndSystem X} {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {B B' B'' : W.EndBundle F} {A A' : X.S → F →L[ℝ] E2 →L[ℝ] F} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
+variable {X : NodedSurface} {W : EndSystem X} {F F' : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] {B : W.EndBundle F} {B' : W.EndBundle F'} {A : X.S → F →L[ℝ] E2 →L[ℝ] F} {A' : X.S → F' →L[ℝ] E2 →L[ℝ] F'} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
 
 /-! ## 1. The maps -/
 
@@ -50,10 +51,59 @@ theorem smooth_chart (hA : B.IsZeroOrder A) {x x' z : X.S} {φ φ' : OpenPartial
   rw [mul_one, hφ'.vec_dφ hw] at h2
   exact h2
 
+/-! ### Terms with values in another fibre -/
+
+/-- **The term `a` with values in the fibre `F'` decays at `x`** faster than all weights of the system, with all derivatives. For `F' = F` this is `DecaysAt`. -/
+def DecaysAtTo (W : EndSystem X) (a : X.S → F →L[ℝ] E2 →L[ℝ] F') (x : X.S) : Prop := ∃ φ, X.IsHolChart φ x ∧
+    ∀ k m, P1WiEnd k (W.w m x) fun p => ContinuousLinearMap.apply ℝ F' (X.ds φ (X.polar φ p)) ∘L a (X.polar φ p)
+
+/-- The term `a` decays at all ends. -/
+def DecaysTo (W : EndSystem X) (a : X.S → F →L[ℝ] E2 →L[ℝ] F') : Prop := ∀ x ∈ W.pts, DecaysAtTo W a x
+
+/-- **Terms of order zero** on maps with values in `F`, with values in the forms of `B'`. For `F' = F` this is `IsZeroOrder`. -/
+structure IsTermTo (B' : W.EndBundle F') (a : X.S → F →L[ℝ] E2 →L[ℝ] F') : Prop where
+  anti : ∀ y ∉ W.pts, ∀ u v, a y u (X.j.J y v) = -B'.K y (a y u v)
+  smooth : ∀ y ∉ W.pts, ∃ φ, X.IsHolChart φ y ∧
+    ∀ᶠ z in 𝓝 y, ContMDiffAt 𝓘(ℝ, E2) 𝓘(ℝ, F →L[ℝ] F') ∞ (fun z => ContinuousLinearMap.apply ℝ F' (X.vec φ z 1) ∘L a z) z
+  bdd : ∀ x ∈ W.pts, ∃ φ, X.IsHolChart φ x ∧
+    BddEnd (fun p => ContinuousLinearMap.apply ℝ F' (X.ds φ (X.polar φ p)) ∘L a (X.polar φ p)) ∧
+    (x ∉ W.Γ → ∀ k m, P1WiEnd k (W.w m x) fun p => ContinuousLinearMap.apply ℝ F' (X.ds φ (X.polar φ p)) ∘L a (X.polar φ p))
+
+variable (F) in
+/-- The bundle `0 ⊕ B'` in `F × F'`. -/
+def zeroSum (B' : W.EndBundle F') : W.EndBundle (F × F') :=
+  let L : (F' →L[ℝ] F') →L[ℝ] (F × F') →L[ℝ] F × F' := ContinuousLinearMap.compL ℝ (F × F') F' (F × F') (.inr ℝ F F') ∘L (ContinuousLinearMap.compL ℝ (F × F') F' F').flip (.snd ℝ F F')
+  ⟨fun y => L (B'.P y), fun y => L (B'.K y), fun y hy v => Prod.ext rfl (B'.P_P y hy v.2), fun y hy v => Prod.ext (neg_zero (G := F)).symm (B'.K_K y hy v.2), fun y hy v => Prod.ext rfl (B'.P_K y hy v.2), fun y hy v => Prod.ext rfl (B'.K_P y hy v.2),
+    B'.P_coeff.clm L, B'.K_coeff.clm L⟩
+
+/-- **`a h` is a form of the next level**, if `a` decays. -/
+theorem exists_form_of_decaysTo {a : X.S → F →L[ℝ] E2 →L[ℝ] F'} (ha : IsTermTo B' a) (hd : DecaysTo W a) {h : X.S → F} (hh : h ∈ W.maps F (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ)) m) :
+    ∃ w : (B'.sp ℓ hℓ) (m + 1), ∀ y ∉ W.pts, B'.ev hℓ (m + 1) y w = a y (h y) := by
+  let L : (F →L[ℝ] F') →L[ℝ] (F × F') →L[ℝ] F × F' := ContinuousLinearMap.compL ℝ (F × F') F' (F × F') (.inr ℝ F F') ∘L (ContinuousLinearMap.compL ℝ (F × F') F F').flip (.fst ℝ F F')
+  let b : X.S → (F × F') →L[ℝ] E2 →L[ℝ] F × F' := fun y => ContinuousLinearMap.compL ℝ E2 F' (F × F') (.inr ℝ F F') ∘L (a y ∘L .fst ℝ F F')
+  have hb : (zeroSum F B').IsZeroOrder b := by
+    refine ⟨fun y hy u v => Prod.ext (neg_zero (G := F)).symm (ha.anti y hy u.1 v), fun y hy => ?_, fun x hx => ?_⟩
+    · obtain ⟨φ, hφ, h1⟩ := ha.smooth y hy
+      exact ⟨φ, hφ, h1.mono fun z hz => L.contDiff.contMDiff.contMDiffAt.comp z hz⟩
+    · obtain ⟨φ, hφ, h1, h2⟩ := ha.bdd x hx
+      exact ⟨φ, hφ, h1.clm L, fun hΓ k m => (h2 hΓ k m).clm L⟩
+  have db : Decays W (b - 0) := fun x hx => by
+    obtain ⟨φ, hφ, h1⟩ := hd x hx
+    rw [sub_zero]; exact ⟨φ, hφ, fun k m => (h1 k m).clm L⟩
+  have hh' : (fun y => ContinuousLinearMap.inl ℝ F F' (h y)) ∈ W.maps (F × F') (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ)) m :=
+    mul_maps (.const _) (fun x hx _ => by
+      obtain ⟨φ, hφ⟩ := X.exists_isHolChart x
+      exact ⟨φ, hφ, fun k m _ => EndClass.const (W.w_pos m x).le _⟩) (fun _ _ _ => rfl) hh
+  obtain ⟨w, hw⟩ := exists_form_of_decays hb (isZeroOrder_zero (zeroSum F B')) db (hℓ := hℓ) hh'
+  obtain ⟨T, hT⟩ := (zeroSum F B').exists_mapOp B' (C := fun _ => .snd ℝ F F') (.const _) (fun _ _ _ => rfl) hℓ
+  refine ⟨T (m + 1) w, fun y hy => ContinuousLinearMap.ext fun u => ?_⟩
+  rw [hT, hw y hy]
+  exact congrArg (fun q : F × F' => q.2) (sub_zero (b y (h y, 0) u))
+
 variable (B B') in
 /-- **A complex linear map of bundles** with bounded derivatives at the ends and with limits at the nodal points, which agree at the two points of a pair. -/
 structure BunMap where
-  G : X.S → F →L[ℝ] F
+  G : X.S → F →L[ℝ] F'
   coeff : W.IsCoeff G
   cplx : ∀ y ∉ W.pts, ∀ v, G y (B.K y v) = B'.K y (G y v)
   lim : ∀ x ∈ W.pts, x ∉ W.Γ → ∃ φ, X.IsHolChart φ x ∧ ∀ k m, 2 ≤ k → EndClass k (W.w m x) (fun p => G (X.polar φ p)) (G x)
@@ -115,14 +165,14 @@ lemma ev_P (v : (B.sp ℓ hℓ) m) {y : X.S} (hy : y ∉ W.pts) (w : E2) : B.P y
 /-! ## 2. The term of order zero -/
 
 /-- `½ (P' (dG · v) + K' (dG j · v))` for `v` replaced by `P v`. -/
-def dG (y : X.S) : F →L[ℝ] E2 →L[ℝ] F :=
-  (1 / 2 : ℝ) • (ContinuousLinearMap.compL ℝ E2 F F (B'.P y) ∘L (X.d g.G y).flip + ContinuousLinearMap.compL ℝ E2 F F (B'.K y) ∘L (X.d g.G y ∘L X.j.J y).flip)
+def dG (y : X.S) : F →L[ℝ] E2 →L[ℝ] F' :=
+  (1 / 2 : ℝ) • (ContinuousLinearMap.compL ℝ E2 F' F' (B'.P y) ∘L (X.d g.G y).flip + ContinuousLinearMap.compL ℝ E2 F' F' (B'.K y) ∘L (X.d g.G y ∘L X.j.J y).flip)
 
 lemma dG_apply (y : X.S) (v : F) (w : E2) : g.dG y v w = (1 / 2 : ℝ) • (B'.P y (X.d g.G y w v) + B'.K y (X.d g.G y (X.j.J y w) v)) := rfl
 
 /-- **The term `N` with `(∂̄ + A') G h - G (∂̄ + A) h = N h`.** -/
-def term (A A' : X.S → F →L[ℝ] E2 →L[ℝ] F) (y : X.S) : F →L[ℝ] E2 →L[ℝ] F :=
-  (A' y ∘L g.G y + g.dG y - ContinuousLinearMap.compL ℝ E2 F F (g.G y) ∘L A y) ∘L B.P y
+def term (A : X.S → F →L[ℝ] E2 →L[ℝ] F) (A' : X.S → F' →L[ℝ] E2 →L[ℝ] F') (y : X.S) : F →L[ℝ] E2 →L[ℝ] F' :=
+  (A' y ∘L g.G y + g.dG y - ContinuousLinearMap.compL ℝ E2 F F' (g.G y) ∘L A y) ∘L B.P y
 
 lemma term_apply (y : X.S) (v : F) (w : E2) : g.term A A' y v w = A' y (g.G y (B.P y v)) w + g.dG y (B.P y v) w - g.G y (A y (B.P y v) w) := rfl
 
@@ -130,7 +180,7 @@ lemma dG_anti {y : X.S} (hy : y ∉ W.pts) (v : F) (w : E2) : g.dG y v (X.j.J y 
   rw [dG_apply, dG_apply, EndBundle.J_J, map_smul, map_add, B'.K_P y hy, B'.K_K y hy, map_neg, _root_.neg_apply, map_neg, ← smul_neg]
   congr 1; abel
 
-lemma smooth_G {y : X.S} (hy : y ∉ W.pts) : ∀ᶠ z in 𝓝 y, ContMDiffAt 𝓘(ℝ, E2) 𝓘(ℝ, F →L[ℝ] F) ∞ g.G z :=
+lemma smooth_G {y : X.S} (hy : y ∉ W.pts) : ∀ᶠ z in 𝓝 y, ContMDiffAt 𝓘(ℝ, E2) 𝓘(ℝ, F →L[ℝ] F') ∞ g.G z :=
   (EndSystem.eventually_notMem hy).mono fun z hz => g.coeff.smooth z hz
 
 /-- **`(∂̄ + A') (G h) = G (∂̄ + A) h + N h`** for maps with values in `B`. -/
@@ -144,22 +194,22 @@ theorem cr_map {h : X.S → F} {y : X.S} (hy : y ∉ W.pts) (hh : MDifferentiabl
 
 /-- The value of `N` on `∂_s`, in polar coordinates. -/
 theorem term_ds {x : X.S} {φ : OpenPartialHomeomorph X.S ℂ} (hφ : X.IsHolChart φ x) : ∃ s : ℝ, ∀ p : ℝ × ℝ, s ≤ p.1 →
-    ((ContinuousLinearMap.apply ℝ F (X.ds φ (X.polar φ p)) ∘L A' (X.polar φ p)) ∘L g.G (X.polar φ p) +
+    ((ContinuousLinearMap.apply ℝ F' (X.ds φ (X.polar φ p)) ∘L A' (X.polar φ p)) ∘L g.G (X.polar φ p) +
       (1 / 2 : ℝ) • (B'.P (X.polar φ p) ∘L fderiv ℝ (fun q => g.G (X.polar φ q)) p (1, 0) + B'.K (X.polar φ p) ∘L fderiv ℝ (fun q => g.G (X.polar φ q)) p (0, 1)) -
       g.G (X.polar φ p) ∘L (ContinuousLinearMap.apply ℝ F (X.ds φ (X.polar φ p)) ∘L A (X.polar φ p))) ∘L B.P (X.polar φ p) =
-    ContinuousLinearMap.apply ℝ F (X.ds φ (X.polar φ p)) ∘L g.term A A' (X.polar φ p) := by
+    ContinuousLinearMap.apply ℝ F' (X.ds φ (X.polar φ p)) ∘L g.term A A' (X.polar φ p) := by
   obtain ⟨s, hs⟩ := hφ.exists_polar_mem (EndSystem.eventually_ne_notMem (W := W) x)
   refine ⟨s, fun p hp => ?_⟩
   obtain ⟨h1, h2⟩ := hs p hp
   obtain ⟨h3, h4⟩ := hφ.fderiv_st h1 ((g.smooth_G h2).self_of_nhds.mdifferentiableAt (by simp))
   rw [h3, h4]; rfl
 
-theorem isZeroOrder_term (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') : B'.IsZeroOrder (g.term A A') := by
+theorem isZeroOrder_term (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') : IsTermTo B' (g.term A A') := by
   refine ⟨fun y hy u v => ?_, fun y hy => ?_, fun x hx => ?_⟩
   · rw [term_apply, term_apply, g.dG_anti hy, hA.anti y hy, hA'.anti y hy, map_neg, g.cplx y hy, map_sub, map_add]; abel
   · obtain ⟨φ, hφ⟩ := X.exists_isHolChart y
     refine ⟨φ, hφ, ?_⟩
-    have a1 : ∀ {B₀ : W.EndBundle F} {A₀ : X.S → F →L[ℝ] E2 →L[ℝ] F}, B₀.IsZeroOrder A₀ → ∀ᶠ z in 𝓝 y, ContMDiffAt 𝓘(ℝ, E2) 𝓘(ℝ, F →L[ℝ] F) ∞ (fun z => ContinuousLinearMap.apply ℝ F (X.vec φ z 1) ∘L A₀ z) z := fun {B₀ A₀} h₀ => by
+    have a1 : ∀ {F₀ : Type} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀] [FiniteDimensional ℝ F₀] {B₀ : W.EndBundle F₀} {A₀ : X.S → F₀ →L[ℝ] E2 →L[ℝ] F₀}, B₀.IsZeroOrder A₀ → ∀ᶠ z in 𝓝 y, ContMDiffAt 𝓘(ℝ, E2) 𝓘(ℝ, F₀ →L[ℝ] F₀) ∞ (fun z => ContinuousLinearMap.apply ℝ F₀ (X.vec φ z 1) ∘L A₀ z) z := fun {F₀ _ _ _ B₀ A₀} h₀ => by
       obtain ⟨φ', hφ', h1⟩ := h₀.smooth y hy
       filter_upwards [h1, EndSystem.eventually_notMem hy, φ.open_source.eventually_mem hφ.1, φ'.open_source.eventually_mem hφ'.1] with z hz hzW hzs hzs'
       exact smooth_chart h₀ hφ hφ' hz hzW hzs hzs'
@@ -175,13 +225,14 @@ theorem isZeroOrder_term (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') : B'.I
   · by_cases hΓ : x ∈ W.Γ
     · obtain ⟨φ, hφ⟩ := X.exists_isHolChart x
       obtain ⟨s, hs⟩ := g.term_ds (A := A) (A' := A') hφ
-      let C := ContinuousLinearMap.compL ℝ F F F
+      let C := ContinuousLinearMap.compL ℝ F F' F'
+      let C' := ContinuousLinearMap.compL ℝ F F F'
       have bG := g.coeff.bdd x hx φ hφ
       have b1 := (hA'.bdd_any hx hφ).bilin C bG
       have b2 := (B'.P_coeff.bdd x hx φ hφ).bilin C (bG.fderiv_end (1, 0)).1
       have b3 := (B'.K_coeff.bdd x hx φ hφ).bilin C (bG.fderiv_end (0, 1)).1
-      have b4 := (bG.bilin C (hA.bdd_any hx hφ)).clm (-ContinuousLinearMap.id ℝ (F →L[ℝ] F))
-      have b5 := ((b1.add ((b2.add b3).clm ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ (F →L[ℝ] F)))).add b4).bilin C (B.P_coeff.bdd x hx φ hφ)
+      have b4 := (bG.bilin C' (hA.bdd_any hx hφ)).clm (-ContinuousLinearMap.id ℝ (F →L[ℝ] F'))
+      have b5 := ((b1.add ((b2.add b3).clm ((1 / 2 : ℝ) • ContinuousLinearMap.id ℝ (F →L[ℝ] F')))).add b4).bilin C' (B.P_coeff.bdd x hx φ hφ)
       exact ⟨φ, hφ, b5.congr fun p hp => (by rw [← hs p hp, sub_eq_add_neg]; rfl), fun h => absurd hΓ h⟩
     · obtain ⟨φ, hφ, h1, h2⟩ := hA.bdd x hx
       obtain ⟨φ'', hφ'', h1', h2'⟩ := hA'.bdd x hx
@@ -193,9 +244,9 @@ theorem isZeroOrder_term (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') : B'.I
         ⟨bG, .const _, fun k m => P1WiEnd.mono (Nat.le_add_right k 2) (NodedSurface.endClass_change hφ' hφ (h3 (k + 2) m (by omega)))⟩
       have aA : Asy (fun m => W.w m x) (fun p => ContinuousLinearMap.apply ℝ F (X.ds φ (X.polar φ p)) ∘L A (X.polar φ p)) fun _ => 0 :=
         ⟨h1, .const _, fun k m => (h2 hΓ k m).congr (s₁ := 0) fun p _ => (sub_zero _).symm⟩
-      have aA' : Asy (fun m => W.w m x) (fun p => ContinuousLinearMap.apply ℝ F (X.ds φ (X.polar φ p)) ∘L A' (X.polar φ p)) fun _ => 0 := by
+      have aA' : Asy (fun m => W.w m x) (fun p => ContinuousLinearMap.apply ℝ F' (X.ds φ (X.polar φ p)) ∘L A' (X.polar φ p)) fun _ => 0 := by
         obtain ⟨M, hM, s', hs'⟩ := hA'.change hx hφ'' hφ
-        exact ⟨hA'.bdd_any hx hφ, .const _, fun k m => (end_change hφ hφ'' (g := fun y => ContinuousLinearMap.apply ℝ F (X.ds φ'' y) ∘L A' y) hM (fun k => h2' hΓ k m) k).congr (s₁ := s') fun p hp => by rw [sub_zero, ← hs' p hp]⟩
+        exact ⟨hA'.bdd_any hx hφ, .const _, fun k m => (end_change hφ hφ'' (g := fun y => ContinuousLinearMap.apply ℝ F' (X.ds φ'' y) ∘L A' y) hM (fun k => h2' hΓ k m) k).congr (s₁ := s') fun p hp => by rw [sub_zero, ← hs' p hp]⟩
       have aP : Asy (fun m => W.w m x) (fun p => B'.P (X.polar φ p)) fun p => B'.P (X.polar φ p) := .refl hw (B'.P_coeff.bdd x hx φ hφ)
       have aQ : Asy (fun m => W.w m x) (fun p => B.P (X.polar φ p)) fun p => B.P (X.polar φ p) := .refl hw (B.P_coeff.bdd x hx φ hφ)
       have aK : Asy (fun m => W.w m x) (fun p => B'.K (X.polar φ p)) fun p => B'.K (X.polar φ p) := .refl hw (B'.K_coeff.bdd x hx φ hφ)
@@ -240,7 +291,7 @@ def inFrames (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (y : X.S) : V →L[ℝ] V
 
 /-- **The term `N` in the frames**: `2 N(∂_s) = Λ₁ (∂_s γ + J' ∂_t γ + Z' γ - γ Z) Λ⁻¹`, where `γ` is `G` in the frames. -/
 theorem term_frames (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ.φ) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') {p : ℝ × ℝ} (hp : p ∈ EndBundle.cyl X Φ.φ Φ.U) (hp' : p ∈ EndBundle.cyl X Φ.φ Φ'.U) :
-    ContinuousLinearMap.apply ℝ F (X.ds Φ.φ (X.polar Φ.φ p)) ∘L g.term A A' (X.polar Φ.φ p) =
+    ContinuousLinearMap.apply ℝ F' (X.ds Φ.φ (X.polar Φ.φ p)) ∘L g.term A A' (X.polar Φ.φ p) =
       (1 / 2 : ℝ) • (Φ'.Λ (X.polar Φ.φ p) ∘L ((fderiv ℝ (fun q => g.inFrames Φ Φ' (X.polar Φ.φ q)) p (1, 0) + Φ'.J₀.J ∘L fderiv ℝ (fun q => g.inFrames Φ Φ' (X.polar Φ.φ q)) p (0, 1) +
         Φ'.zo (X.polar Φ.φ p) ∘L g.inFrames Φ Φ' (X.polar Φ.φ p) - g.inFrames Φ Φ' (X.polar Φ.φ p) ∘L Φ.zo (X.polar Φ.φ p)) ∘L Φ.Λ' (X.polar Φ.φ p))) := by
   set y := X.polar Φ.φ p with hy
@@ -256,7 +307,7 @@ theorem term_frames (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ
   ext u
   set v := Φ.Λ' y u with hv
   have hh : MDifferentiableAt 𝓘(ℝ, E2) 𝓘(ℝ, F) (fun z => Φ.Λ z v) y := (m1.clm_apply contMDiffAt_const).mdifferentiableAt (by simp)
-  have hh' : MDifferentiableAt 𝓘(ℝ, E2) 𝓘(ℝ, F) (fun z => g.G z (Φ.Λ z v)) y := (m3.clm_apply (m1.clm_apply contMDiffAt_const)).mdifferentiableAt (by simp)
+  have hh' : MDifferentiableAt 𝓘(ℝ, E2) 𝓘(ℝ, F') (fun z => g.G z (Φ.Λ z v)) y := (m3.clm_apply (m1.clm_apply contMDiffAt_const)).mdifferentiableAt (by simp)
   have k1 := Φ.cr_frame (h := fun z => Φ.Λ z v) (v := fun _ => v) hp hh (differentiableAt_const v) (Eventually.of_forall fun _ => rfl)
   have k2 := Φ'.cr_frame (h := fun z => g.G z (Φ.Λ z v)) (v := fun q => g.inFrames Φ Φ' (X.polar Φ.φ q) v) (p := p) (hφ.symm ▸ hp') (hφ.symm ▸ hh') (dγ.clm_apply (differentiableAt_const v)) (by
     rw [hφ]
@@ -269,7 +320,7 @@ theorem term_frames (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ
   rw [e1, e1, ← hy] at k2
   rw [← hy] at k1
   simp only [fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, map_zero, add_zero, zero_add] at k1
-  have k3 := congrArg (fun T : E2 →L[ℝ] F => T (X.ds Φ.φ y)) (g.cr_map (A := A) (A' := A') hW hh (Φ.proj_frame hp.2 hW v))
+  have k3 := congrArg (fun T : E2 →L[ℝ] F' => T (X.ds Φ.φ y)) (g.cr_map (A := A) (A' := A') hW hh (Φ.proj_frame hp.2 hW v))
   have e2 : g.term A A' y (Φ.Λ y v) = g.term A A' y u := by
     ext w; rw [term_apply, term_apply, hv, Φ.proj y hp.2 hW, B.P_P y hW]
   simp only [_root_.add_apply, ContinuousLinearMap.comp_apply] at k3
@@ -287,13 +338,13 @@ theorem term_frames (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ
 
 /-- **The term `N` decays at a puncture** if `G` tends in the frames to a constant `γ₀` with `S' γ₀ = γ₀ S`. -/
 theorem decaysAt_term (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ.φ) (hx : Φ'.x = Φ.x) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hU : Φ.x ∈ Φ.U) (hU' : Φ'.x ∈ Φ'.U) (hW : Φ.x ∈ W.pts)
-    {γ₀ : V →L[ℝ] V'} (hγ : ∀ k m, P1WiEnd k (W.w m Φ.x) fun p => g.inFrames Φ Φ' (X.polar Φ.φ p) - γ₀) (hS : ∀ t, Φ'.S t ∘L γ₀ = γ₀ ∘L Φ.S t) : DecaysAt W (g.term A A') Φ.x := by
+    {γ₀ : V →L[ℝ] V'} (hγ : ∀ k m, P1WiEnd k (W.w m Φ.x) fun p => g.inFrames Φ Φ' (X.polar Φ.φ p) - γ₀) (hS : ∀ t, Φ'.S t ∘L γ₀ = γ₀ ∘L Φ.S t) : DecaysAtTo W (g.term A A') Φ.x := by
   have hw : ∀ m, 0 ≤ W.w m Φ.x := fun m => (W.w_pos m Φ.x).le
   have hW' : Φ'.x ∈ W.pts := hx ▸ hW
   obtain ⟨s, hs⟩ := Φ.exists_ge (Filter.inter_mem (Φ.isOpen.mem_nhds hU) (Φ'.isOpen.mem_nhds (hx ▸ hU')))
   have b1 : BddEnd fun p => Φ'.Λ (X.polar Φ.φ p) := hφ ▸ Φ'.bdd hW'
   have b2 : BddEnd fun p => Φ'.Λ' (X.polar Φ.φ p) := hφ ▸ Φ'.bdd' hW'
-  have b3 : BddEnd fun p => g.inFrames Φ Φ' (X.polar Φ.φ p) := b2.bilin (ContinuousLinearMap.compL ℝ V F V') ((g.coeff.bdd Φ.x hW Φ.φ Φ.hφ).bilin (ContinuousLinearMap.compL ℝ V F F) (Φ.bdd hW))
+  have b3 : BddEnd fun p => g.inFrames Φ Φ' (X.polar Φ.φ p) := b2.bilin (ContinuousLinearMap.compL ℝ V F' V') ((g.coeff.bdd Φ.x hW Φ.φ Φ.hφ).bilin (ContinuousLinearMap.compL ℝ V F F') (Φ.bdd hW))
   have b4 : BddEnd fun p => Φ'.zo (X.polar Φ.φ p) := by have := bdd_zo Φ' hA' hU' hW'; rwa [hφ] at this
   have r4 : ∀ k m, P1WiEnd k (W.w m Φ.x) fun p => Φ'.zo (X.polar Φ.φ p) - Φ'.S (p.2 : AddCircle (1 : ℝ)) := fun k m => by have := Φ'.rest hW' k m; rw [hx, hφ] at this; simpa only [Frame.zo, hφ] using this
   have per : ∀ (S : C(AddCircle (1 : ℝ), V →L[ℝ] V)) (t : ℝ), S ((t + 1 : ℝ) : AddCircle (1 : ℝ)) = S (t : AddCircle (1 : ℝ)) := fun S t => by rw [AddCircle.coe_add_period]
@@ -315,24 +366,22 @@ end Frames
 /-! ## 4. The commutator with the operators -/
 
 /-- **`(∂̄ + A') G - G (∂̄ + A)` is a compact operator**, if the term `N` decays. -/
-theorem isCompactOperator_comm (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hd : Decays W (g.term A A'))
+theorem isCompactOperator_comm (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hd : DecaysTo W (g.term A A'))
     {D : (sec hB (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ))) m →L[ℝ] (B.sp ℓ hℓ) m} {D' : (sec hB' (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ))) m →L[ℝ] (B'.sp ℓ hℓ) m}
     (hD : ∀ v y, B.ev hℓ m y (D v) = B.cr A (fun z => sev hB (hℓ.trans (Nat.le_succ ℓ)) m z v) y)
     (hD' : ∀ v y, B'.ev hℓ m y (D' v) = B'.cr A' (fun z => sev hB' (hℓ.trans (Nat.le_succ ℓ)) m z v) y) :
     IsCompactOperator (D' ∘L g.secMap m hB hB' (hℓ.trans (Nat.le_succ ℓ)) - g.formMap m hℓ ∘L D) := by
   refine EndBundle.Frame.isCompactOperator_of_raises (SFT.Fredholm.raises_of_forall fun v => ?_)
-  have h0 : Decays W (g.term A A' - 0) := by rw [sub_zero]; exact hd
-  obtain ⟨w, hw⟩ := exists_form_of_decays (g.isZeroOrder_term hA hA') (isZeroOrder_zero B') h0 (hℓ := hℓ) (sev_mem hB v).1
+  obtain ⟨w, hw⟩ := exists_form_of_decaysTo (g.isZeroOrder_term hA hA') hd (hℓ := hℓ) (sev_mem hB v).1
   refine ⟨w, ev_ext fun y hy u => ?_⟩
   have h1 : MDifferentiableAt 𝓘(ℝ, E2) 𝓘(ℝ, F) (fun z => sev hB (hℓ.trans (Nat.le_succ ℓ)) m z v) y := mdiff_of_maps (show 3 ≤ ℓ + 1 by omega) (sev_mem hB v).1 hy
   change _ = B'.ev hℓ m y (D' (g.secMap m hB hB' (hℓ.trans (Nat.le_succ ℓ)) v) - g.formMap m hℓ (D v)) u
   rw [ev_incl_form, hw y hy, map_sub (B'.ev hℓ m y), hD', formMap_apply, hD]
   simp only [secMap_apply]
   rw [g.cr_map (A := A) hy h1 (sev_proj hB v y), add_sub_cancel_left]
-  simp
 
 /-- With the operators as Fredholm operators. -/
-theorem isCompactOperator_crF (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hE hE') (hd : Decays W (g.term A A')) :
+theorem isCompactOperator_crF (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hE hE') (hd : DecaysTo W (g.term A A')) :
     IsCompactOperator ((crF m hB' hℓ hA' hE').1 ∘L g.secMap m hB hB' (hℓ.trans (Nat.le_succ ℓ)) - g.formMap m hℓ ∘L (crF m hB hℓ hA hE).1) :=
   g.isCompactOperator_comm hA hA' hd (crF_apply hA hE) (crF_apply hA' hE')
 
@@ -362,7 +411,7 @@ def formE (h : IsInv g g') (h' : IsInv g' g) (hℓ : 2 ≤ ℓ) : (B.sp ℓ hℓ
   .equivOfInverse (g.formMap m hℓ) (g'.formMap m hℓ) (formMap_formMap h hℓ) (formMap_formMap h' hℓ)
 
 /-- **An isomorphism of the bundles takes the operators to each other**, up to compact operators. -/
-theorem near_crF (h : IsInv g g') (h' : IsInv g' g) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hE hE') (hd : Decays W (g.term A A')) :
+theorem near_crF (h : IsInv g g') (h' : IsInv g' g) (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hE hE') (hd : DecaysTo W (g.term A A')) :
     Near (secE m hB hB' h h' (hℓ.trans (Nat.le_succ ℓ))) (formE m h h' hℓ) (crF m hB hℓ hA hE) (crF m hB' hℓ hA' hE') :=
   near_of_isCompact (g.isCompactOperator_crF hA hA' hE hE' hd)
 

@@ -93,7 +93,7 @@ end Abstract
 
 open EndSystem EndSystem.EndBundle
 
-variable {X : NodedSurface} {W : EndSystem X} {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {B B' : W.EndBundle F} {A A' : X.S → F →L[ℝ] E2 →L[ℝ] F} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
+variable {X : NodedSurface} {W : EndSystem X} {F F' : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] {B : W.EndBundle F} {B' : W.EndBundle F'} {A : X.S → F →L[ℝ] E2 →L[ℝ] F} {A' : X.S → F' →L[ℝ] E2 →L[ℝ] F'} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
 
 variable (m hB) in
 /-- **`h ↦ K h`** on the sections. -/
@@ -116,18 +116,18 @@ lemma formJ_sq (h : IsCxMatched B) (hℓ : 2 ≤ ℓ) (v : (B.sp ℓ hℓ) m) : 
 /-! ## 3. The operator with the loops `0` -/
 
 /-- Decay at the punctures is enough. -/
-theorem BunMap.decays_of_punct {g : BunMap B B'} (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (h : ∀ x ∈ W.Γ, DecaysAt W (g.term A A') x) : Decays W (g.term A A') := fun x hx => by
+theorem BunMap.decays_of_punct {g : BunMap B B'} (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (h : ∀ x ∈ W.Γ, DecaysAtTo W (g.term A A') x) : DecaysTo W (g.term A A') := fun x hx => by
   by_cases hΓ : x ∈ W.Γ
   · exact h x hΓ
-  · have := decaysAt_node (g.isZeroOrder_term hA hA') (isZeroOrder_zero B') hx hΓ
-    rwa [sub_zero] at this
+  · obtain ⟨φ, hφ, -, h1⟩ := (g.isZeroOrder_term hA hA').bdd x hx
+    exact ⟨φ, hφ, h1 hΓ⟩
 
 /-- **The operator has the loop `0` at every puncture**, in some frame. -/
 def ZeroEnds (B : W.EndBundle F) (A : X.S → F →L[ℝ] E2 →L[ℝ] F) : Prop :=
   ∀ x ∈ W.Γ, ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V) (_ : FiniteDimensional ℝ V) (Φ : B.Frame V A), Φ.x = x ∧ Φ.x ∈ Φ.U ∧ Φ.S = 0
 
 /-- The commutator with the complex structure decays. -/
-theorem decays_J (h : IsCxMatched B) (hA : B.IsZeroOrder A) (hZ : ZeroEnds B A) : Decays W ((BunMap.J h).term A A) :=
+theorem decays_J (h : IsCxMatched B) (hA : B.IsZeroOrder A) (hZ : ZeroEnds B A) : DecaysTo W ((BunMap.J h).term A A) :=
   BunMap.decays_of_punct hA hA fun x hx => by
     obtain ⟨V, _, _, _, Φ, rfl, hU, hS⟩ := hZ x hx
     refine BunMap.decaysAt_term Φ Φ rfl rfl hA hA hU hU (Or.inl hx) (γ₀ := Φ.J₀.J) (fun k m => ?_) fun t => by rw [hS]; ext v; simp
@@ -150,7 +150,7 @@ def surfCx (h : IsCxMatched B) (hA : B.IsZeroOrder A) (hE) (hZ : ZeroEnds B A) :
 
 /-- **An isomorphism of the bundles takes these orientations to each other.** -/
 theorem glue_surfCx {g : BunMap B B'} {g' : BunMap B' B} (i : BunMap.IsInv g g') (i' : BunMap.IsInv g' g) (h : IsCxMatched B) (h' : IsCxMatched B') (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hE hE') (hZ : ZeroEnds B A) (hZ' : ZeroEnds B' A')
-    (hd : Decays W (g.term A A')) : glue (BunMap.near_crF (m := m) (hB := hB) (hB' := hB') (hℓ := hℓ) i i' hA hA' hE hE' hd) (surfCx m hB hℓ h hA hE hZ) = surfCx m hB' hℓ h' hA' hE' hZ' :=
+    (hd : DecaysTo W (g.term A A')) : glue (BunMap.near_crF (m := m) (hB := hB) (hB' := hB') (hℓ := hℓ) i i' hA hA' hE hE' hd) (surfCx m hB hℓ h hA hE hZ) = surfCx m hB' hℓ h' hA' hE' hZ' :=
   glue_cplxOr _ _ _ _ _ _ _ (fun v => BunMap.sev_ext fun y hy => by
     change sev hB' _ m y (g.secMap m hB hB' _ ((BunMap.J h).secMap m hB hB _ v)) = sev hB' _ m y ((BunMap.J h').secMap m hB' hB' _ (g.secMap m hB hB' _ v))
     simp only [BunMap.secMap_apply]

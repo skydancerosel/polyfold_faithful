@@ -81,7 +81,7 @@ end Path
 
 open EndSystem EndSystem.EndBundle
 
-variable {X : NodedSurface} {W : EndSystem X} {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {B B' : W.EndBundle F} {A A' : X.S → F →L[ℝ] E2 →L[ℝ] F} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
+variable {X : NodedSurface} {W : EndSystem X} {F F' : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] {B : W.EndBundle F} {B' : W.EndBundle F'} {A : X.S → F →L[ℝ] E2 →L[ℝ] F} {A' : X.S → F' →L[ℝ] E2 →L[ℝ] F'} {ℓ m : ℕ} {hB : B.IsMatched} {hB' : B'.IsMatched} {hℓ : 2 ≤ ℓ}
   {V V' : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] [FiniteDimensional ℝ V']
 
 namespace BunMap
@@ -97,20 +97,20 @@ def atEnd (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ.φ) (hx :
   refine ⟨fun y => χ.χ y • (Φ'.Λ y ∘L (N y ∘L Φ.Λ' y)), isCoeff_iff_exists.2 ⟨fun y hy => ?_, fun x hx => ?_⟩, fun y hy v => ?_, fun x hx hxΓ => ?_, fun x x' h => ?_⟩
   · by_cases hs : y ∈ tsupport χ.χ
     · exact (χ.smooth y).smul ((Φ'.smooth y (χ.supp hs).2 hy).clm_comp ((hN y hs hy).clm_comp (Φ.smooth' y (χ.supp hs).1 hy)))
-    · refine (contMDiffAt_const (c := (0 : F →L[ℝ] F))).congr_of_eventuallyEq ?_
+    · refine (contMDiffAt_const (c := (0 : F →L[ℝ] F'))).congr_of_eventuallyEq ?_
       filter_upwards [(isClosed_tsupport χ.χ).isOpen_compl.mem_nhds hs] with z hz using z0 z hz
   · by_cases h : x = Φ.x
     · subst h
       refine ⟨Φ.φ, Φ.hφ, ?_⟩
       obtain ⟨s, hs⟩ := Φ.exists_ge (χ.near _ hx)
       have b1 : BddEnd fun p => Φ'.Λ (X.polar Φ.φ p) := hφ ▸ Φ'.bdd (hx' hx)
-      have b2 := (b1.bilin (ContinuousLinearMap.compL ℝ F V' F) (hb.bilin (ContinuousLinearMap.compL ℝ F V V') (Φ.bdd' hx))).clm (χ.χ Φ.x • ContinuousLinearMap.id ℝ (F →L[ℝ] F))
+      have b2 := (b1.bilin (ContinuousLinearMap.compL ℝ F V' F') (hb.bilin (ContinuousLinearMap.compL ℝ F V V') (Φ.bdd' hx))).clm (χ.χ Φ.x • ContinuousLinearMap.id ℝ (F →L[ℝ] F'))
       refine b2.congr (s₁ := s) fun p hp => ?_
       have h1 : χ.χ (X.polar Φ.φ p) = χ.χ Φ.x := (hs p hp).2.1
       rw [h1]; rfl
     · obtain ⟨φ, hφ⟩ := X.exists_isHolChart x
       obtain ⟨s, hs⟩ := hφ.exists_polar_nhds (near0 x hx h)
-      exact ⟨φ, hφ, (BddEnd.const (0 : F →L[ℝ] F)).congr (s₁ := s) fun p hp => (hs p hp).2.symm⟩
+      exact ⟨φ, hφ, (BddEnd.const (0 : F →L[ℝ] F')).congr (s₁ := s) fun p hp => (hs p hp).2.symm⟩
   · by_cases hs : y ∈ tsupport χ.χ
     · change χ.χ y • Φ'.Λ y (N y (Φ.Λ' y (B.K y v))) = B'.K y (χ.χ y • Φ'.Λ y (N y (Φ.Λ' y v)))
       have h1 : Φ.Λ' y (B.K y v) = Φ.J₀.J (Φ.Λ' y v) := by
@@ -134,14 +134,14 @@ lemma atEnd_apply (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ hx hΓ χ N hN 
 /-- `g + t δ`. -/
 def addSmul (g δ : BunMap B B') (t : ℝ) : BunMap B B' where
   G y := g.G y + t • δ.G y
-  coeff := g.coeff.add (δ.coeff.clm (t • ContinuousLinearMap.id ℝ (F →L[ℝ] F)))
+  coeff := g.coeff.add (δ.coeff.clm (t • ContinuousLinearMap.id ℝ (F →L[ℝ] F')))
   cplx y hy v := by simp only [_root_.add_apply, _root_.smul_apply, g.cplx y hy, δ.cplx y hy, map_add, map_smul]
   lim x hx hΓ := by
     obtain ⟨φ, hφ, h1⟩ := g.lim x hx hΓ
     obtain ⟨φ', hφ', h2⟩ := δ.lim x hx hΓ
     refine ⟨φ, hφ, fun k m hk => ?_⟩
     have h3 : EndClass k (W.w m x) (fun p => δ.G (X.polar φ p)) (δ.G x) := P1WiEnd.mono (Nat.le_add_right k 2) (NodedSurface.endClass_change hφ' hφ (h2 (k + 2) m (Nat.le_add_left 2 k)))
-    refine ((h1 k m hk).add (h3.clm (t • ContinuousLinearMap.id ℝ (F →L[ℝ] F)))).congr (s₁ := 0) fun p _ => ?_
+    refine ((h1 k m hk).add (h3.clm (t • ContinuousLinearMap.id ℝ (F →L[ℝ] F')))).congr (s₁ := 0) fun p _ => ?_
     rfl
   pair x y h := by rw [g.pair x y h, δ.pair x y h]
 
@@ -187,14 +187,15 @@ variable (g) in
 lemma bdd_inFrames (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ.φ) (hx : Φ'.x = Φ.x) (hW : Φ.x ∈ W.pts) : BddEnd fun p => g.inFrames Φ Φ' (X.polar Φ.φ p) := by
   have hW' : Φ'.x ∈ W.pts := hx ▸ hW
   have b2 : BddEnd fun p => Φ'.Λ' (X.polar Φ.φ p) := hφ ▸ Φ'.bdd' hW'
-  exact b2.bilin (ContinuousLinearMap.compL ℝ V F V') ((g.coeff.bdd Φ.x hW Φ.φ Φ.hφ).bilin (ContinuousLinearMap.compL ℝ V F F) (Φ.bdd hW))
+  exact b2.bilin (ContinuousLinearMap.compL ℝ V F' V') ((g.coeff.bdd Φ.x hW Φ.φ Φ.hφ).bilin (ContinuousLinearMap.compL ℝ V F F') (Φ.bdd hW))
 
+set_option maxHeartbeats 800000 in
 /-- **Isomorphisms which are equal to `γ` near the puncture.** `G` tends in the frames to `γ`; then there is an isomorphism `Ĝ` which is `γ` in the frames near the puncture, is `G` near the other points of `W`, and acts in the same way on the
 orientations of the operators. -/
 theorem exists_flat (i : IsInv g g') (i' : IsInv g' g) (Φ : B.Frame V A) (Φ' : B'.Frame V' A') (hφ : Φ'.φ = Φ.φ) (hx : Φ'.x = Φ.x) (hU : Φ.x ∈ Φ.U) (hU' : Φ'.x ∈ Φ'.U) (hΓ : Φ.x ∈ W.Γ) (γ : V ≃L[ℝ] V')
     (hJ : ∀ v, γ (Φ.J₀.J v) = Φ'.J₀.J (γ v)) (hS : ∀ t v, γ (Φ.S t v) = Φ'.S t (γ v)) (hγ : ∀ k m, P1WiEnd k (W.w m Φ.x) fun p => g.inFrames Φ Φ' (X.polar Φ.φ p) - (γ : V →L[ℝ] V'))
-    (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hd : Decays W (g.term A A')) :
-    ∃ (q : BunMap B B') (q' : BunMap B' B) (j : IsInv q q') (j' : IsInv q' q) (hd' : Decays W (q.term A A')), (∀ᶠ y in 𝓝 Φ.x, y ∉ W.pts → q.inFrames Φ Φ' y = γ) ∧ (∀ z ∈ W.pts, z ≠ Φ.x → ∀ᶠ y in 𝓝 z, q.G y = g.G y) ∧
+    (hA : B.IsZeroOrder A) (hA' : B'.IsZeroOrder A') (hd : DecaysTo W (g.term A A')) :
+    ∃ (q : BunMap B B') (q' : BunMap B' B) (j : IsInv q q') (j' : IsInv q' q) (hd' : DecaysTo W (q.term A A')), (∀ᶠ y in 𝓝 Φ.x, y ∉ W.pts → q.inFrames Φ Φ' y = γ) ∧ (∀ z ∈ W.pts, z ≠ Φ.x → ∀ᶠ y in 𝓝 z, q.G y = g.G y) ∧
       ∀ (hE hE') (r : Or (crF m hB hℓ hA hE)), glue (near_crF (hB' := hB') i i' hA hA' hE hE' hd) r = glue (near_crF (hB' := hB') j j' hA hA' hE hE' hd') r := by
   have hW : Φ.x ∈ W.pts := Or.inl hΓ
   obtain ⟨ι, hι, ε, hε, hinv⟩ := exists_smooth_inverse γ
@@ -293,7 +294,7 @@ theorem exists_flat (i : IsInv g g') (i' : IsInv g' g) (Φ : B.Frame V A) (Φ' :
   have in_q : ∀ t, ∀ y ∈ O, y ∉ W.pts → (q t).inFrames Φ Φ' y = f t y := fun t y hy hyW => ContinuousLinearMap.ext fun v => by
     change Φ'.Λ' y ((q t).G y (Φ.Λ y v)) = _
     rw [q_frame t y hy hyW, Φ'.inv y (hOU hy).2 hyW]
-  have dq : ∀ t, Decays W ((q t).term A A') := fun t z hz => by
+  have dq : ∀ t, DecaysTo W ((q t).term A A') := fun t z hz => by
     by_cases hne : z = Φ.x
     · subst hne
       refine decaysAt_term Φ Φ' hφ hx hA hA' hU hU' hW (γ₀ := (γ : V →L[ℝ] V')) (fun k m => ?_) fun t => ContinuousLinearMap.ext fun v => (hS t v).symm
