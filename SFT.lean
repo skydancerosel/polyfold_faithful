@@ -355,8 +355,14 @@ import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
 import SFT.Building.MultiUniversal
 import SFT.Building.NamedBuildings
+import SFT.Building.NaturalCharts
+import SFT.Building.NaturalCoord
+import SFT.Building.NaturalCyl
+import SFT.Building.NaturalDiscs
+import SFT.Building.NaturalFamily
 import SFT.Building.NaturalPull
 import SFT.Building.NaturalSection
+import SFT.Building.NaturalSystem
 import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
 import SFT.Building.NearbyUnglued
