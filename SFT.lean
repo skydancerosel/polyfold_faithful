@@ -795,6 +795,9 @@ import SFT.Lift.DecoratedClass
 import SFT.Lift.FiberFunctor
 import SFT.Lift.LocalSystem
 import SFT.Lift.LocallyConstant
+import SFT.Lift.PullbackBundle
+import SFT.Lift.PullbackExample
+import SFT.Lift.PullbackFredholm
 import SFT.Lift.SystemIso
 import SFT.Lift.TotalPolyfold
 import SFT.Lift.TotalProperties
