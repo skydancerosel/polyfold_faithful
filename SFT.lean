@@ -1369,10 +1369,15 @@ import SFT.Perturbation.TameFredholm
 import SFT.Perturbation.TwoFloors
 import SFT.Perturbation.TwoFloorsDecomposition
 import SFT.Perturbation.UniqueSurfaces
+import SFT.Perturbation.UniqueSurfacesAnchor
 import SFT.Perturbation.UniqueSurfacesArea
 import SFT.Perturbation.UniqueSurfacesCentre
+import SFT.Perturbation.UniqueSurfacesCompare
 import SFT.Perturbation.UniqueSurfacesCutDiscs
 import SFT.Perturbation.UniqueSurfacesDisc
+import SFT.Perturbation.UniqueSurfacesFinal
+import SFT.Perturbation.UniqueSurfacesForms
+import SFT.Perturbation.UniqueSurfacesGiven
 import SFT.Perturbation.UniqueSurfacesGlue
 import SFT.Perturbation.UniqueSurfacesIso
 import SFT.Perturbation.UniqueSurfacesLemmas
@@ -1383,8 +1388,10 @@ import SFT.Perturbation.UniqueSurfacesNear
 import SFT.Perturbation.UniqueSurfacesNodes
 import SFT.Perturbation.UniqueSurfacesOver
 import SFT.Perturbation.UniqueSurfacesPackage
+import SFT.Perturbation.UniqueSurfacesPair
 import SFT.Perturbation.UniqueSurfacesPairs
 import SFT.Perturbation.UniqueSurfacesPar
+import SFT.Perturbation.UniqueSurfacesPartial
 import SFT.Perturbation.UniqueSurfacesPieceMap
 import SFT.Perturbation.UniqueSurfacesPlaced
 import SFT.Perturbation.UniqueSurfacesPoints
