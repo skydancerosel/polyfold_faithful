@@ -206,6 +206,13 @@ import SFT.Building.IndexClose
 import SFT.Building.IndexCloseDense
 import SFT.Building.IndexCloseFormula
 import SFT.Building.IndexCloseSec
+import SFT.Building.IndexGlobal
+import SFT.Building.IndexGlobalChange
+import SFT.Building.IndexGlobalLoop
+import SFT.Building.IndexGlobalMap
+import SFT.Building.IndexGlobalModel
+import SFT.Building.IndexGlobalSard
+import SFT.Building.IndexGlobalWind
 import SFT.Building.IndexNormalAll
 import SFT.Building.IndexNormalExample
 import SFT.Building.IndexNormalFrame
