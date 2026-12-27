@@ -9,8 +9,9 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `hatPar_eq_aK`: the gluing parameter of a neck of `C.fwd (inclK p)` is the one of its pair.
 * `RetractBundle.fibLin_of_isFibRead`: a map `(u, ξ) ↦ (τ(u), A(u) ξ)` is linear on the fibres.
 * `scDeriv_kfix_injective`: the linearization of the retraction `kfix` at the centre is injective: it keeps the parameters and is the identity for `r = 0`, `a = 0`.
-* **`IsFilledSection.isScFredholmGermTame_hat`**: the Cauchy–Riemann section in the bundle with the fibres given by `HatEq` is an sc-Fredholm germ at the centre, if `v ↦ g(c + v) - g(c)`, `g = Θ' f`, is conjugate to a basic germ.
-* **`IsFilledSection.isScFredholmGermTame_model`**: the same for the Cauchy–Riemann section `D.s` of the strong bundle over the space `X.O` of the chart, at `X.center`.
+* **`IsFilledSection.isScFredholmGermTame_hat`**: the Cauchy–Riemann section in the bundle with the fibres given by `HatEq` is an sc-Fredholm germ at the centre, if `v ↦ g(c + v) - s₁(v)`, `g = Θ' f`, is conjugate to a basic germ
+  for an sc⁺-section `s₁` with `s₁(0) = g(c)`.
+* **`IsFilledSection.isScFredholmGermTame_model_of_scPlus`**, **`IsFilledSection.isScFredholmGermTame_model`** (`s₁` constant): the same for the Cauchy–Riemann section `D.s` of the strong bundle over the space `X.O` of the chart, at `X.center`.
 -/
 
 set_option autoImplicit false
@@ -164,12 +165,15 @@ theorem scDeriv_kfix_injective (r : ScRetraction (KSrc X 𝒜 h) (kquad X 𝒜 h
 
 variable {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W W₀ : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ}
 
-/-- **The Cauchy–Riemann section is an sc-Fredholm germ at the centre, in the coordinates by sections.** Let `f` be a filled section, `g = Θ' f`, and suppose that `v ↦ g(c + v) - g(c)` is conjugate to a basic germ near `0`. Let `𝓜` be a
+/-- **The Cauchy–Riemann section is an sc-Fredholm germ at the centre, in the coordinates by sections.** Let `f` be a filled section, `g = Θ' f`, and suppose that `v ↦ g(c + v) - s₁(v)`
+is conjugate to a basic germ near `0`, for an sc⁺-section `s₁` with `s₁(0) = f(c)`. Let `𝓜` be a
 strong bundle over the model near the centre whose fibre over `p` consists of the forms with `HatEq` on all necks with `a ≠ 0` (`SecCoord.exists_bundle_hat`). Then `p ↦ A(p) s(p)` is an sc-Fredholm germ at the centre `c`, in a tame
-strong bundle chart; the filled version is `v ↦ f(c + v)`, the sc⁺-section `v ↦ Θ(c + v) f(c)`. -/
+strong bundle chart; the filled version is `v ↦ f(c + v)`, the sc⁺-section `v ↦ Θ(c + v) s₁(v)`. -/
 theorem IsFilledSection.isScFredholmGermTame_hat (hf : IsFilledSection Fc D f W s₂) (G : GaugeOps Fc) (hW₀ : IsOpen W₀) (hcW₀ : kcen X 𝒜 h ∈ W₀)
+    {s₁ : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl).shift 0} (hs₁ : IsScSmooth (E := KSrc X 𝒜 h) (F := ((mapBundle 𝒜 h).sp 2 le_rfl).shift) ({v | kcen X 𝒜 h + v ∈ W₀} ∩ kquad X 𝒜 h) s₁)
+    (h01 : ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (s₁ 0) = f (kcen X 𝒜 h))
     (hg : IsConjugateToBasicGerm (E := KSrc X 𝒜 h) (F := (mapBundle 𝒜 h).sp 2 le_rfl) ({v | kcen X 𝒜 h + v ∈ W₀} ∩ kquad X 𝒜 h)
-      fun v => G.tgtInv (kcen X 𝒜 h + v) 0 (f (kcen X 𝒜 h + v)) - G.tgtInv (kcen X 𝒜 h) 0 (f (kcen X 𝒜 h)))
+      fun v => G.tgtInv (kcen X 𝒜 h + v) 0 (f (kcen X 𝒜 h + v)) - ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (s₁ v))
     {V O : Set ((KSrc X 𝒜 h) 0)} (hV : IsOpen V) (hO : O = V ∩ kquad X 𝒜 h ∩ C.kcore) (hc : kcen X 𝒜 h ∈ O) (𝓜 : RetractBundle (KSrc X 𝒜 h) ((mapBundle 𝒜 h).sp 2 le_rfl) (kquad X 𝒜 h) O)
     (hfib : ∀ (p : O) (η : ((mapBundle 𝒜 h).sp 2 le_rfl) 0), η ∈ 𝓜.fib p ↔
       ∀ i, hatPar (C.fwd (inclK p.1)).1 i ≠ 0 → HatEq X.β (hatPar (C.fwd (inclK p.1)).1 i) (side C i true η) (side C i false η))
@@ -197,19 +201,13 @@ theorem IsFilledSection.isScFredholmGermTame_hat (hf : IsFilledSection Fc D f W 
   have hz : ∀ {S : Set ((KSrc X 𝒜 h) 0)}, kcen X 𝒜 h ∈ S → (0 : (KSrc X 𝒜 h) 0) ∈ {v | kcen X 𝒜 h + v ∈ S} ∩ kquad X 𝒜 h := fun hS => ⟨(congrArg (· ∈ _) (add_zero (kcen X 𝒜 h))).mpr hS, fun _ => le_rfl⟩
   have hd : ∀ p ∈ (W₀ ∩ W₁) ∩ kquad X 𝒜 h, GaugeDom C (Fc.s₀ + 3) p := fun p hp => a3 p ⟨hp.1.2, hp.2⟩
   have g1 := hg.of_subset q1 (hz hcW₀) q3 (fun v hv => ⟨hv.1.1, hv.2⟩) (hz ⟨hcW₀, a2⟩)
-  have g2 := (G.isConjugateToBasicGerm_center hW₃ ⟨hcW₀, a2⟩ le_rfl hd g1).of_subset q3 (hz ⟨hcW₀, a2⟩) hr0 hU h0
+  have g2 := (G.isConjugateToBasicGerm hW₃ le_rfl hd q3 (hz ⟨hcW₀, a2⟩) kcen_mem_smooth q4 g1).of_subset q3 (hz ⟨hcW₀, a2⟩) hr0 hU h0
   -- the sc⁺-section
-  have hfc : f (kcen X 𝒜 h) ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth := mem_smooth_kcen hf.smooth hf.cen_mem
-  obtain ⟨η, hη, hη'⟩ : ∃ η : ((mapBundle 𝒜 h).sp 2 le_rfl) 1, ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 η = f (kcen X 𝒜 h) ∧ (η : ((mapBundle 𝒜 h).sp 2 le_rfl).shift 0) ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).shift.smooth := by
-    obtain ⟨η, hη⟩ := (ScScale.mem_smooth_iff _).1 hfc 1
-    refine ⟨η, hη, (ScScale.mem_smooth_iff _).2 fun m => ?_⟩
-    obtain ⟨y, hy⟩ := (ScScale.mem_smooth_iff _).1 hfc (m + 1)
-    refine ⟨y, ((mapBundle 𝒜 h).sp 2 le_rfl).toBase_injective 1 ?_⟩
-    rw [hη, ← hy]; exact (((mapBundle 𝒜 h).sp 2 le_rfl).shift_toBase m y).symm
-  have hs₁ := G.isScSmooth_tgt_one (c := kcen X 𝒜 h) hW₃ (fun p hp => (hd p hp).1) hr0 kcen_mem_smooth (fun v hv => q4 (hU hv)) (isScSmooth_const_of_mem_smooth hr0.isScDomain hη')
-  have hcomm : ∀ v, ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (G.tgt (kcen X 𝒜 h + v) 1 η) = G.tgt (kcen X 𝒜 h + v) 0 (f (kcen X 𝒜 h)) := fun v => by rw [← hη]; exact (G.tgt _).toBase_comm 1 η
+  have hU' : (trRetr r kcen_mem_smooth kcen_add_mem).U ⊆ {v | kcen X 𝒜 h + v ∈ W₀} ∩ kquad X 𝒜 h := fun v hv => ⟨(hU hv).1.1, (hU hv).2⟩
+  have hs₂ := G.isScSmooth_tgt_one (c := kcen X 𝒜 h) hW₃ (fun p hp => (hd p hp).1) hr0 kcen_mem_smooth (fun v hv => q4 (hU hv)) (hs₁.of_subset hr0.isScDomain hU')
+  have hcomm : ∀ v, ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (G.tgt (kcen X 𝒜 h + v) 1 (s₁ v)) = G.tgt (kcen X 𝒜 h + v) 0 (((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (s₁ v)) := fun v => (G.tgt _).toBase_comm 1 (s₁ v)
   refine ⟨hs, hc, fun o₀ => 𝓜.isScFredholmGermTame_of_filled r kcen_mem_smooth kcen_add_mem hrO r7 hrU o₀ hs (f := f) (hf.smooth.of_subset r.isScDomain fun p hp => ?_) (fun p hp => ?_) (fun p hp e => ?_)
-    (scDeriv_kfix_injective r r1 r2 r5 r8 r7) (fun ξ => ?_) hs₁ ?_ ?_ (fun p hp => ?_) ?_⟩
+    (scDeriv_kfix_injective r r1 r2 r5 r8 r7) (fun ξ => ?_) hs₂ ?_ ?_ (fun p hp => ?_) ?_⟩
   · rw [r2] at hp; exact ⟨b1 (r4 hp.1).1.2, hp.2⟩
   · rw [r8, r2] at hp; exact hf.eq_sec p ⟨b1 (r4 hp.1.1).1.2, hp.2⟩
   · have h1 : r p ∈ O := hrO (r.apply_mem_retract hp)
@@ -223,7 +221,7 @@ theorem IsFilledSection.isScFredholmGermTame_hat (hf : IsFilledSection Fc D f W 
     change HatEq X.β (hatPar (C.fwd (inclK (r p))).1 i) _ _ at h5
     rwa [h4] at h5
   · exact 𝓜.gam_fib (u := ⟨kcen X 𝒜 h, hc⟩) ((hfib _ _).2 fun i hi => absurd ((hatPar_eq_aK i _).trans (aK_kcen _)) hi)
-  · rw [hcomm, add_zero]; exact (G.tgt_kcen 0 _).1
+  · rw [hcomm, add_zero, h01]; exact (G.tgt_kcen 0 _).1
   · simp only [hcomm]; exact g2
   · rw [hO] at hp; exact hp.1.2
   · refine (isTameWith_of_coord (trRetr r kcen_mem_smooth kcen_add_mem) fun v _ => ?_).isTame quadrant_assoc
@@ -234,19 +232,39 @@ theorem IsFilledSection.isScFredholmGermTame_hat (hf : IsFilledSection Fc D f W 
 /-! ## 3. The germ in the strong bundle over the space of the chart -/
 
 /-- **The Cauchy–Riemann section is an sc-Fredholm germ at the centre** (HWZ, Definitions 3.1.11 and 3.6.3; Fish–Hofer, §18.3), as a section of the strong bundle over the space `X.O` of the chart, if for a filled section `f` and
-`g = Θ' f` the map `v ↦ g(c + v) - g(c)` is conjugate to a basic germ near `0` in the partial quadrant `{r ≥ 0}`; `c` is the centre in the coordinates by sections. -/
-theorem IsFilledSection.isScFredholmGermTame_model (hf : IsFilledSection Fc D f W s₂) (G : GaugeOps Fc) (hW₀ : IsOpen W₀) (hcW₀ : kcen X 𝒜 h ∈ W₀)
+`g = Θ' f` an sc⁺-section `s₁` with `s₁(0) = f(c) = g(c)` the map `v ↦ g(c + v) - s₁(v)` is conjugate to a basic germ near `0` in the partial quadrant `{r ≥ 0}`; `c` is the centre in the coordinates by sections. -/
+theorem IsFilledSection.isScFredholmGermTame_model_of_scPlus (hf : IsFilledSection Fc D f W s₂) (G : GaugeOps Fc) (hW₀ : IsOpen W₀) (hcW₀ : kcen X 𝒜 h ∈ W₀)
+    {s₁ : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl).shift 0} (hs₁ : IsScSmooth (E := KSrc X 𝒜 h) (F := ((mapBundle 𝒜 h).sp 2 le_rfl).shift) ({v | kcen X 𝒜 h + v ∈ W₀} ∩ kquad X 𝒜 h) s₁)
+    (h01 : ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (s₁ 0) = f (kcen X 𝒜 h))
     (hg : IsConjugateToBasicGerm (E := KSrc X 𝒜 h) (F := (mapBundle 𝒜 h).sp 2 le_rfl) ({v | kcen X 𝒜 h + v ∈ W₀} ∩ kquad X 𝒜 h)
-      fun v => G.tgtInv (kcen X 𝒜 h + v) 0 (f (kcen X 𝒜 h + v)) - G.tgtInv (kcen X 𝒜 h) 0 (f (kcen X 𝒜 h))) (o₀ : X.O) :
+      fun v => G.tgtInv (kcen X 𝒜 h + v) 0 (f (kcen X 𝒜 h + v)) - ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 (s₁ v)) (o₀ : X.O) :
     (D.model.bundle o₀).IsScFredholmGermTame (D.model.sec D.model_sec) (ULift.up ⟨X.center, X.center_mem⟩) := by
   obtain ⟨R, 𝒱, 𝓑, 𝓜, hO, -, -, r3, r4, -, -, -, v4, -, -, -, b2, b3, m1, m2, m3⟩ := C.exists_bundle_hat Fc D (Filter.univ_mem)
   obtain ⟨-, V, hV, eV⟩ := R.relOpen
-  have h1 := hf.isScFredholmGermTame_hat G hW₀ hcW₀ hg hV (by rw [r3, eV]) r4 𝓜 m1 m3.choose
+  have h1 := hf.isScFredholmGermTame_hat G hW₀ hcW₀ hs₁ h01 hg hV (by rw [r3, eV]) r4 𝓜 m1 m3.choose
   have h2 := m2.isFredholmGermAt b3.choose h1
   have h3 := b2.isFredholmGermAt D.model_sec (c := kcen X 𝒜 h) (by rw [v4]; exact X.center_mem) h2
   rw [v4] at h3
   obtain ⟨_, _, h4⟩ := h3
   exact h4 o₀
+
+/-- **The case of the constant section `s₁ = g(c)`**: the Cauchy–Riemann section is an sc-Fredholm germ at the centre, as a section of the strong bundle over the space `X.O` of the chart, if for a filled section `f` and
+`g = Θ' f` the map `v ↦ g(c + v) - g(c)` is conjugate to a basic germ near `0` in the partial quadrant `{r ≥ 0}`; `c` is the centre in the coordinates by sections. -/
+theorem IsFilledSection.isScFredholmGermTame_model (hf : IsFilledSection Fc D f W s₂) (G : GaugeOps Fc) (hW₀ : IsOpen W₀) (hcW₀ : kcen X 𝒜 h ∈ W₀)
+    (hg : IsConjugateToBasicGerm (E := KSrc X 𝒜 h) (F := (mapBundle 𝒜 h).sp 2 le_rfl) ({v | kcen X 𝒜 h + v ∈ W₀} ∩ kquad X 𝒜 h)
+      fun v => G.tgtInv (kcen X 𝒜 h + v) 0 (f (kcen X 𝒜 h + v)) - G.tgtInv (kcen X 𝒜 h) 0 (f (kcen X 𝒜 h))) (o₀ : X.O) :
+    (D.model.bundle o₀).IsScFredholmGermTame (D.model.sec D.model_sec) (ULift.up ⟨X.center, X.center_mem⟩) := by
+  have hfc : f (kcen X 𝒜 h) ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).smooth := mem_smooth_kcen hf.smooth hf.cen_mem
+  obtain ⟨η, hη, hη'⟩ : ∃ η : ((mapBundle 𝒜 h).sp 2 le_rfl) 1, ((mapBundle 𝒜 h).sp 2 le_rfl).toBase 1 η = f (kcen X 𝒜 h) ∧ (η : ((mapBundle 𝒜 h).sp 2 le_rfl).shift 0) ∈ ((mapBundle 𝒜 h).sp 2 le_rfl).shift.smooth := by
+    obtain ⟨η, hη⟩ := (ScScale.mem_smooth_iff _).1 hfc 1
+    refine ⟨η, hη, (ScScale.mem_smooth_iff _).2 fun m => ?_⟩
+    obtain ⟨y, hy⟩ := (ScScale.mem_smooth_iff _).1 hfc (m + 1)
+    refine ⟨y, ((mapBundle 𝒜 h).sp 2 le_rfl).toBase_injective 1 ?_⟩
+    rw [hη, ← hy]; exact (((mapBundle 𝒜 h).sp 2 le_rfl).shift_toBase m y).symm
+  have hr := (GaugeOps.isRelOpen_kcen (X := X) (𝒜 := 𝒜) (h := h) hW₀).1
+  refine hf.isScFredholmGermTame_model_of_scPlus G hW₀ hcW₀ (isScSmooth_const_of_mem_smooth hr.isScDomain hη') hη ?_ o₀
+  rw [(G.tgt_kcen 0 _).2, ← hη] at hg
+  exact hg
 
 end Filler
 end SFT

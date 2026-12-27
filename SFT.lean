@@ -15,6 +15,7 @@ import SFT.Building.BuildingCountable
 import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
 import SFT.Building.BuildingForms
+import SFT.Building.BuildingFredholm
 import SFT.Building.BuildingGlue
 import SFT.Building.BuildingInvariants
 import SFT.Building.BuildingIso
@@ -350,6 +351,7 @@ import SFT.Filler.SectionFredholm
 import SFT.Filler.SectionFredholmCR
 import SFT.Filler.SectionFredholmFibre
 import SFT.Filler.SectionFredholmGerm
+import SFT.Filler.SectionFredholmGlobal
 import SFT.Filler.SectionGauge
 import SFT.Filler.SectionGaugeBundle
 import SFT.Filler.SectionGaugeOp
