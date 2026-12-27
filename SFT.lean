@@ -916,6 +916,10 @@ import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
 import SFT.Orientation.Family
 import SFT.Orientation.FillGlue
+import SFT.Orientation.FillLines
+import SFT.Orientation.FillNear
+import SFT.Orientation.FillPairs
+import SFT.Orientation.FillPoints
 import SFT.Orientation.FiniteOrder
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FrameEnds
