@@ -68,6 +68,7 @@ import SFT.Building.ChartFrame
 import SFT.Building.ChartMovedPoints
 import SFT.Building.ClassCongr
 import SFT.Building.Collapse
+import SFT.Building.CompactnessHypothesis
 import SFT.Building.ComponentGerm
 import SFT.Building.ComponentSurface
 import SFT.Building.ConstraintDerivative
