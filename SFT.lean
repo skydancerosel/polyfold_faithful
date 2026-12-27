@@ -157,6 +157,7 @@ import SFT.Building.EnoughSectionsMap
 import SFT.Building.ExponentialTerms
 import SFT.Building.Faces
 import SFT.Building.FacesArea
+import SFT.Building.FacesComponents
 import SFT.Building.FacesEuler
 import SFT.Building.FacesInvariants
 import SFT.Building.FacesTopology
@@ -400,6 +401,10 @@ import SFT.Building.PairCoretraction
 import SFT.Building.PairReading
 import SFT.Building.PairRotation
 import SFT.Building.ParamAction
+import SFT.Building.PartGlueMap
+import SFT.Building.PartGlueSurface
+import SFT.Building.PartTransition
+import SFT.Building.PartTransitionNat
 import SFT.Building.Pieces
 import SFT.Building.PiecesAgree
 import SFT.Building.PiecesEmbedding
