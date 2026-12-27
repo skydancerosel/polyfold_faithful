@@ -19,6 +19,9 @@ import SFT.Building.AreaInvariance
 import SFT.Building.AreaLocal
 import SFT.Building.AreaStrip
 import SFT.Building.AreaTarget
+import SFT.Building.AreaZeroComponent
+import SFT.Building.AreaZeroLocal
+import SFT.Building.AreaZeroStable
 import SFT.Building.BreakingBuilding
 import SFT.Building.BreakingEnds
 import SFT.Building.BreakingMaps
@@ -108,6 +111,7 @@ import SFT.Building.ConvergesElliptic
 import SFT.Building.ConvergesFamConv
 import SFT.Building.ConvergesFields
 import SFT.Building.ConvergesHolomorphic
+import SFT.Building.ConvergesInvariants
 import SFT.Building.ConvergesIso
 import SFT.Building.ConvergesMaps
 import SFT.Building.ConvergesNeckCyl
