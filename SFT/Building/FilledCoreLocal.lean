@@ -8,7 +8,7 @@ import SFT.Building.NeckPatch
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3.
 
 * `KPar`: the gluing parameters `(r, a)` with `r ≥ 0`.
-* `srcB m b ((n, v), x)`: **the change of variables**: the point `(r, a, k, v)` of `KSrc`, `(r, a) = b`, where `k` is the projection of `(n₀ + n, x)` onto the kernel of the linear conditions. `kMap m`: this projection on the level `m`; `kerIncl_srcB`: `k = (n₀ + n', x')` with `(n', x') = kMap m (n, x)`. `tendsto_srcB`.
+* `srcB m b ((n, v), x)`: **the change of variables**: the point `(r, a, k, v)` of `KSrc`, `(r, a) = b`, where `k = Φ(n₀ + n, x)`, for a projection `Φ` onto the kernel of the linear conditions, e.g. `kerProj` or that of `exists_neckProj`. `kMap m`: this projection on the level `m`; `kerIncl_srcB`: `k = (n₀ + n', x')` with `(n', x') = kMap m (n, x)`. `tendsto_srcB`.
 * **`coreLocalAt_off`**: for a filled section `f`, read in these variables on the level `m`, the estimate `CoreLocalAt` near every point which is in none of the closed discs.
 -/
 
@@ -55,44 +55,52 @@ def mkM (m : ℕ) : (NPar X.B × secM 𝒜 h m) →L[ℝ] (SecSp 𝒜 h) m := Co
 
 variable (𝒜 h) in
 /-- **The projection onto the kernel of the linear conditions**, on the level `m`. -/
-def kMap (m : ℕ) : (NPar X.B × secM 𝒜 h m) →L[ℝ] NPar X.B × secM 𝒜 h m := ((kerIncl X 𝒜 h m).comp (kerProj X 𝒜 h m)).comp (mkM 𝒜 h m)
+def kMap (Φ : ScOperator (SecSp 𝒜 h) (kerSp X 𝒜 h)) (m : ℕ) : (NPar X.B × secM 𝒜 h m) →L[ℝ] NPar X.B × secM 𝒜 h m := ((kerIncl X 𝒜 h m).comp (Φ m)).comp (mkM 𝒜 h m)
 
 variable (𝒜 h) in
 /-- **The change of variables**: `((r, a), ((n, v), x)) ↦ (r, a, k, v)`, `k` the projection of `(n₀ + n, x)`. -/
-def srcB (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) : (KSrc X 𝒜 h) 0 :=
-  ((b.1.1, b.1.2, kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (x.1.1, x.2)))), x.1.2)
+def srcB (Φ : ScOperator (SecSp 𝒜 h) (kerSp X 𝒜 h)) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) : (KSrc X 𝒜 h) 0 :=
+  ((b.1.1, b.1.2, Φ 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (x.1.1, x.2)))), x.1.2)
 
-theorem kerIncl_srcB (C : SecCoord X 𝒜 h) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) :
-    kerIncl X 𝒜 h 0 (srcB 𝒜 h m b x).1.2.2 = SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (kMap 𝒜 h m (x.1.1, x.2))) := by
+variable {Φ : ScOperator (SecSp 𝒜 h) (kerSp X 𝒜 h)}
+
+/-- A projection onto the kernel keeps the centre. -/
+theorem proj_cen (C : SecCoord X 𝒜 h) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) : Φ 0 (SecSp.cen 𝒜 h X.v₀) = kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀) := by
   have h1 : kerIncl X 𝒜 h 0 (kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀)) = SecSp.cen 𝒜 h X.v₀ := kerIncl_proj C.cen_mem_core.2.2
-  change kerIncl X 𝒜 h 0 (kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (x.1.1, x.2)))) = _
+  conv_lhs => rw [← h1]
+  exact hΦ _
+
+theorem kerIncl_srcB (C : SecCoord X 𝒜 h) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) :
+    kerIncl X 𝒜 h 0 (srcB 𝒜 h Φ m b x).1.2.2 = SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (kMap 𝒜 h Φ m (x.1.1, x.2))) := by
+  have h1 : kerIncl X 𝒜 h 0 (Φ 0 (SecSp.cen 𝒜 h X.v₀)) = SecSp.cen 𝒜 h X.v₀ := by rw [proj_cen C hΦ]; exact kerIncl_proj C.cen_mem_core.2.2
+  change kerIncl X 𝒜 h 0 (Φ 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (x.1.1, x.2)))) = _
   rw [map_add, map_add, h1, ← ScOperator.toBase_comm, ← ScOperator.toBase_comm]; rfl
 
 /-- The parameter `n` of the point. -/
-theorem par_srcB (C : SecCoord X 𝒜 h) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) : SecSp.par (kerIncl X 𝒜 h 0 (srcB 𝒜 h m b x).1.2.2) = ZSp.par X.v₀ + (kMap 𝒜 h m (x.1.1, x.2)).1 := by
-  rw [kerIncl_srcB C]
-  change ZSp.par X.v₀ + SecSp.par ((SecSp 𝒜 h).toBase m (mkM 𝒜 h m (kMap 𝒜 h m (x.1.1, x.2)))) = _
+theorem par_srcB (C : SecCoord X 𝒜 h) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) : SecSp.par (kerIncl X 𝒜 h 0 (srcB 𝒜 h Φ m b x).1.2.2) = ZSp.par X.v₀ + (kMap 𝒜 h Φ m (x.1.1, x.2)).1 := by
+  rw [kerIncl_srcB C hΦ]
+  change ZSp.par X.v₀ + SecSp.par ((SecSp 𝒜 h).toBase m (mkM 𝒜 h m (kMap 𝒜 h Φ m (x.1.1, x.2)))) = _
   exact congrArg (ZSp.par X.v₀ + ·) ((congrArg Prod.fst (ScBanach.prod_toBase _ _ m _)).trans (ScBanach.const_toBase _ m _))
 
 /-- The values of the section of the point. -/
-theorem val_srcB (C : SecCoord X 𝒜 h) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) (y : X.Srf.S) :
-    SecSp.val (kerIncl X 𝒜 h 0 (srcB 𝒜 h m b x).1.2.2) y = EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m y (kMap 𝒜 h m (x.1.1, x.2)).2 := by
-  rw [kerIncl_srcB C]
-  have h1 : SecSp.sect (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (kMap 𝒜 h m (x.1.1, x.2)))) = (EndBundle.sec (isMatched_mapBundle 𝒜 h) 3 (Nat.le_succ 2)).toBase m (kMap 𝒜 h m (x.1.1, x.2)).2 :=
+theorem val_srcB (C : SecCoord X 𝒜 h) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) (m : ℕ) (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) (y : X.Srf.S) :
+    SecSp.val (kerIncl X 𝒜 h 0 (srcB 𝒜 h Φ m b x).1.2.2) y = EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m y (kMap 𝒜 h Φ m (x.1.1, x.2)).2 := by
+  rw [kerIncl_srcB C hΦ]
+  have h1 : SecSp.sect (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (kMap 𝒜 h Φ m (x.1.1, x.2)))) = (EndBundle.sec (isMatched_mapBundle 𝒜 h) 3 (Nat.le_succ 2)).toBase m (kMap 𝒜 h Φ m (x.1.1, x.2)).2 :=
     (zero_add _).trans (congrArg Prod.snd (ScBanach.prod_toBase _ _ m _))
   rw [SecSp.val, h1, sev_base]
 
 /-- **For `(r, a) → 0`, `(n, v, x) → 0` the points tend to the centre**, in the quadrant. -/
-theorem tendsto_srcB (m : ℕ) : Tendsto (fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => srcB 𝒜 h m q.1 q.2) (𝓝 (kPar₀ X, 0)) (𝓝[kquad X 𝒜 h] (kcen X 𝒜 h)) := by
+theorem tendsto_srcB (C : SecCoord X 𝒜 h) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) (m : ℕ) : Tendsto (fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => srcB 𝒜 h Φ m q.1 q.2) (𝓝 (kPar₀ X, 0)) (𝓝[kquad X 𝒜 h] (kcen X 𝒜 h)) := by
   refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun q => q.1.2⟩
-  have h1 : Continuous fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => srcB 𝒜 h m q.1 q.2 := by
-    have a1 : Continuous fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (q.2.1.1, q.2.2))) :=
-      (kerProj X 𝒜 h 0).continuous.comp (continuous_const.add (((SecSp 𝒜 h).toBase m).continuous.comp ((mkM 𝒜 h m).continuous.comp (continuous_snd.fst.fst.prodMk continuous_snd.snd))))
+  have h1 : Continuous fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => srcB 𝒜 h Φ m q.1 q.2 := by
+    have a1 : Continuous fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => Φ 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (q.2.1.1, q.2.2))) :=
+      (Φ 0).continuous.comp (continuous_const.add (((SecSp 𝒜 h).toBase m).continuous.comp ((mkM 𝒜 h m).continuous.comp (continuous_snd.fst.fst.prodMk continuous_snd.snd))))
     exact ((continuous_subtype_val.comp continuous_fst).fst.prodMk ((continuous_subtype_val.comp continuous_fst).snd.prodMk a1)).prodMk continuous_snd.fst.snd
-  have h2 : srcB 𝒜 h m (kPar₀ X) 0 = kcen X 𝒜 h := by
+  have h2 : srcB 𝒜 h Φ m (kPar₀ X) 0 = kcen X 𝒜 h := by
     refine Prod.ext (Prod.ext rfl (Prod.ext rfl ?_)) rfl
-    change kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (0, 0))) = kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀)
-    rw [show ((0, 0) : NPar X.B × secM 𝒜 h m) = 0 from rfl, map_zero, map_zero, add_zero]
+    change Φ 0 (SecSp.cen 𝒜 h X.v₀ + (SecSp 𝒜 h).toBase m (mkM 𝒜 h m (0, 0))) = kerProj X 𝒜 h 0 (SecSp.cen 𝒜 h X.v₀)
+    rw [show ((0, 0) : NPar X.B × secM 𝒜 h m) = 0 from rfl, map_zero, map_zero, add_zero, proj_cen C hΦ]
   exact h2 ▸ h1.tendsto (kPar₀ X, 0)
 
 /-! ## 2. Points off the discs -/
@@ -148,28 +156,28 @@ theorem exists_chart_ne {Y : NodedSurface} (W : EndSystem Y) {y : Y.S} (hy : y �
     exact h3 ▸ x.2
 
 /-- The section after the retraction off the discs. -/
-theorem tot_off {m : ℕ} (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) {y : X.Srf.S} (hy : y ∈ offDiscs X) :
-    SecSp.tot C.D (kerIncl X 𝒜 h 0 (kfix C (srcB 𝒜 h m b x)).1.2.2) y = EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m y (kMap 𝒜 h m (x.1.1, x.2)).2 := by
+theorem tot_off (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) {m : ℕ} (b : KPar X) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) {y : X.Srf.S} (hy : y ∈ offDiscs X) :
+    SecSp.tot C.D (kerIncl X 𝒜 h 0 (kfix C (srcB 𝒜 h Φ m b x)).1.2.2) y = EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m y (kMap 𝒜 h Φ m (x.1.1, x.2)).2 := by
   have hp := notMem_pts_of_off hy
-  rw [tot_kfix_off _ (fun h1 => hp ((mem_pts_iff X.hB).2 (Or.inl h1))) fun q => hy _ (pairPt_mem_pts X q), SecSp.tot, C.D.fld_off 𝒜 _ fun e => hy _ ((mem_pts_iff X.hB).2 (Or.inl e.pt_mem)), zero_add, val_srcB C]
+  rw [tot_kfix_off _ (fun h1 => hp ((mem_pts_iff X.hB).2 (Or.inl h1))) fun q => hy _ (pairPt_mem_pts X q), SecSp.tot, C.D.fld_off 𝒜 _ fun e => hy _ ((mem_pts_iff X.hB).2 (Or.inl e.pt_mem)), zero_add, val_srcB C hΦ]
 
 /-- **The value of the filled section on `∂_s` off the discs**, in one holomorphic coordinate. -/
-theorem IsReadSection.value_off {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂) (m : ℕ) :
+theorem IsReadSection.value_off {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) (m : ℕ) :
     ∃ T : (Fin X.N → ℝ) × (Fin X.N → ℝ) × (Pr X.B → ℝ) → (ℝ × (Fin X.N → ℝ)) →L[ℝ] ℝ × (Fin X.N → ℝ), ContDiff ℝ ∞ T ∧
       ∀ᶠ q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) in 𝓝 (kPar₀ X, 0), ∀ (φ : OpenPartialHomeomorph X.Srf.S ℂ) (c : X.Srf.S), X.Srf.IsHolChart φ c → ∀ z ∈ offDiscs X, z ∈ φ.source →
-        evM 𝒜 h z (f (srcB 𝒜 h m q.1 q.2)) (X.Srf.ds φ z) = crG C T Fc.χ φ (fun _ : PUnit.{1} × ℂ => (0 : ℝ × (Fin X.N → ℝ))) ((q.2.1.2, PUnit.unit), φ z,
-          EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m z (kMap 𝒜 h m (q.2.1.1, q.2.2)).2, (X.Srf.d (fun z => EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m z (kMap 𝒜 h m (q.2.1.1, q.2.2)).2) z).comp (X.Srf.vec φ z)) := by
+        evM 𝒜 h z (f (srcB 𝒜 h Φ m q.1 q.2)) (X.Srf.ds φ z) = crG C T Fc.χ φ (fun _ : PUnit.{1} × ℂ => (0 : ℝ × (Fin X.N → ℝ))) ((q.2.1.2, PUnit.unit), φ z,
+          EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m z (kMap 𝒜 h Φ m (q.2.1.1, q.2.2)).2, (X.Srf.d (fun z => EndBundle.sev (isMatched_mapBundle 𝒜 h) (Nat.le_succ 2) m z (kMap 𝒜 h Φ m (q.2.1.1, q.2.2)).2) z).comp (X.Srf.vec φ z)) := by
   obtain ⟨T, hT, hv⟩ := hf.value_solved
   refine ⟨T, hT, ?_⟩
   have hc2 : X.center.2 = 0 := (congrArg Prod.snd C.fwd_cen).symm
   have hi : ∀ᶠ v : X.VS in 𝓝 0, ∀ z, Injective (shiftJ X.Srf.j (X.strJ v) z) := by rw [← hc2]; exact (eventually_strJ D.toFormData X.center_mem).mono fun _ h1 => h1.2
   have hc : Continuous fun q : KPar X × ((NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) => q.2.1.2 := continuous_snd.fst.snd
-  filter_upwards [(tendsto_srcB (𝒜 := 𝒜) (h := h) m).eventually hv, (tendsto_srcB (𝒜 := 𝒜) (h := h) m).eventually ((tendsto_fwd C).eventually (eventually_neckLength X 4)), (hc.tendsto (kPar₀ X, 0)).eventually hi] with q c1 c2 c3 φ c hφ z hz hzs
+  filter_upwards [(tendsto_srcB C hΦ m).eventually hv, (tendsto_srcB C hΦ m).eventually ((tendsto_fwd C).eventually (eventually_neckLength X 4)), (hc.tendsto (kPar₀ X, 0)).eventually hi] with q c1 c2 c3 φ c hφ z hz hzs
   have hzW := notMem_pts_of_off hz
   rw [c1 z hzW (isLow_off hz c2) _ (Or.inl (chi_off Fc hz))]
-  refine crCo_ds_eq (C := C) hφ T Fc.χ hzs hzW (c3 z) (π := PUnit.unit) (differentiableAt_const _) (mdiff_sev (isMatched_mapBundle 𝒜 h) le_rfl (Nat.le_succ 2) m (kMap 𝒜 h m (q.2.1.1, q.2.2)).2 hzW) ?_
+  refine crCo_ds_eq (C := C) hφ T Fc.χ hzs hzW (c3 z) (π := PUnit.unit) (differentiableAt_const _) (mdiff_sev (isMatched_mapBundle 𝒜 h) le_rfl (Nat.le_succ 2) m (kMap 𝒜 h Φ m (q.2.1.1, q.2.2)).2 hzW) ?_
   filter_upwards [(isOpen_offDiscs X).mem_nhds hz] with z' hz'
-  exact congrArg (C.S.map X.B.a z') ((tot_off q.1 q.2 hz').trans (zero_add _).symm)
+  exact congrArg (C.S.map X.B.a z') ((tot_off hΦ q.1 q.2 hz').trans (zero_add _).symm)
 
 variable (C) in
 /-- The value of `crG` for `Φ = 0`, as a function of the variables of `CoreLocalAt.of_chart_subst`. -/
@@ -199,27 +207,27 @@ theorem exists_smooth_off (Fc : FibreChange C) (D : X.CRData) {T : (Fin X.N → 
 
 variable (𝒜 h) in
 /-- The linear map `((n, v), x) ↦ ((n', v), x')`, `(n', x') = kMap m (n, x)`. -/
-def subL (m : ℕ) : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m →L[ℝ] (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m :=
-  let K := (kMap 𝒜 h m).comp (((ContinuousLinearMap.fst ℝ (NPar X.B) X.𝓕.DefPar).comp (ContinuousLinearMap.fst ℝ _ _)).prod (ContinuousLinearMap.snd ℝ _ _))
+def subL (Φ : ScOperator (SecSp 𝒜 h) (kerSp X 𝒜 h)) (m : ℕ) : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m →L[ℝ] (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m :=
+  let K := (kMap 𝒜 h Φ m).comp (((ContinuousLinearMap.fst ℝ (NPar X.B) X.𝓕.DefPar).comp (ContinuousLinearMap.fst ℝ _ _)).prod (ContinuousLinearMap.snd ℝ _ _))
   (((ContinuousLinearMap.fst ℝ _ _).comp K).prod ((ContinuousLinearMap.snd ℝ (NPar X.B) X.𝓕.DefPar).comp (ContinuousLinearMap.fst ℝ _ _))).prod ((ContinuousLinearMap.snd ℝ _ _).comp K)
 
-lemma subL_apply (m : ℕ) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) : subL 𝒜 h m x = (((kMap 𝒜 h m (x.1.1, x.2)).1, x.1.2), (kMap 𝒜 h m (x.1.1, x.2)).2) := rfl
+lemma subL_apply (m : ℕ) (x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m) : subL 𝒜 h Φ m x = (((kMap 𝒜 h Φ m (x.1.1, x.2)).1, x.1.2), (kMap 𝒜 h Φ m (x.1.1, x.2)).2) := rfl
 
 /-- **The estimate for the filled section off the discs.** Here `f'` is the filled section `f` on the level `m`, in the variables `(r, a)`, `((n, v), x)` of `srcB`. -/
-theorem IsReadSection.coreLocalAt_off {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂) {m : ℕ}
-    {f' : KPar X → (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m → ((mapBundle 𝒜 h).sp 2 le_rfl) m} (hf' : ∃ ε > 0, ∀ᶠ b in 𝓝 (kPar₀ X), ∀ x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m, ‖x‖ < ε → ∀ z, (mapBundle 𝒜 h).ev le_rfl m z (f' b x) = evM 𝒜 h z (f (srcB 𝒜 h m b x)))
+theorem IsReadSection.coreLocalAt_off {Fc : FibreChange C} {D : X.CRData} {f : (KSrc X 𝒜 h) 0 → ((mapBundle 𝒜 h).sp 2 le_rfl) 0} {W : Set ((KSrc X 𝒜 h) 0)} {s₂ : ℝ} (hf : IsReadSection Fc D f W s₂) (hΦ : ∀ k, Φ 0 (kerIncl X 𝒜 h 0 k) = k) {m : ℕ}
+    {f' : KPar X → (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m → ((mapBundle 𝒜 h).sp 2 le_rfl) m} (hf' : ∃ ε > 0, ∀ᶠ b in 𝓝 (kPar₀ X), ∀ x : (NPar X.B × X.𝓕.DefPar) × secM 𝒜 h m, ‖x‖ < ε → ∀ z, (mapBundle 𝒜 h).ev le_rfl m z (f' b x) = evM 𝒜 h z (f (srcB 𝒜 h Φ m b x)))
     {y : X.Srf.S} (hy : y ∈ offDiscs X) : CoreLocalAt (mapBundle 𝒜 h) le_rfl m (kPar₀ X) f' y := by
   have hyW := notMem_pts_of_off hy
   obtain ⟨φ, c, hφ, hys, h0⟩ := exists_chart_ne (endSystem δ X.hB) hyW
-  obtain ⟨T, hT, hv⟩ := hf.value_off m
+  obtain ⟨T, hT, hv⟩ := hf.value_off hΦ m
   obtain ⟨O, V, o1, o2, v1, v2, hG⟩ := exists_smooth_off (C := C) Fc D hT hφ hy hys
   rw [nhds_prod_eq, eventually_prod_iff] at hv
   obtain ⟨pa, ha, pb, hb, hab⟩ := hv
   obtain ⟨ε₁, hε₁, hb'⟩ := Metric.eventually_nhds_iff.1 hb
   obtain ⟨ε₂, hε₂, hf₂⟩ := hf'
-  have hs : Contracts (fun (_ : KPar X) x => subL 𝒜 h m x) (fun _ => subL 𝒜 h m) (kPar₀ X) := fun η hη => ⟨1, one_pos, Eventually.of_forall fun _ k k' _ _ => by
+  have hs : Contracts (fun (_ : KPar X) x => subL 𝒜 h Φ m x) (fun _ => subL 𝒜 h Φ m) (kPar₀ X) := fun η hη => ⟨1, one_pos, Eventually.of_forall fun _ k k' _ _ => by
     rw [← map_sub, sub_self, norm_zero]; positivity⟩
-  have hs0 : Tendsto (fun _ : KPar X => subL 𝒜 h m 0) (𝓝 (kPar₀ X)) (𝓝 0) := by rw [map_zero]; exact tendsto_const_nhds
+  have hs0 : Tendsto (fun _ : KPar X => subL 𝒜 h Φ m 0) (𝓝 (kPar₀ X)) (𝓝 0) := by rw [map_zero]; exact tendsto_const_nhds
   refine CoreLocalAt.of_chart_subst (θ := fun _ : KPar X => PUnit.unit.{1}) continuousAt_const hyW hφ hys h0 o1 o2 one_pos v1 v2 hG hs hs0 ((isOpen_offDiscs X).inter φ.open_source) ⟨hy, hys⟩ ⟨min ε₁ ε₂, lt_min hε₁ hε₂, ?_⟩
   filter_upwards [ha, hf₂] with b b1 b2 x hx z hz hzW
   rw [b2 x (hx.trans_le (min_le_right _ _))]
