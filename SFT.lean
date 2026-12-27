@@ -1122,6 +1122,7 @@ import SFT.Orbit.TraceTerms
 import SFT.Orientation.BlockAtFace
 import SFT.Orientation.BlockKernel
 import SFT.Orientation.BreakChange
+import SFT.Orientation.BreakCorr
 import SFT.Orientation.BreakCorrect
 import SFT.Orientation.BreakCylinder
 import SFT.Orientation.BreakFace
@@ -1297,6 +1298,7 @@ import SFT.Orientation.MatchGluing
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.ModelBounds
 import SFT.Orientation.MovingGluing
+import SFT.Orientation.NearbyMap
 import SFT.Orientation.NeckAlgebra
 import SFT.Orientation.NeckAvgCplx
 import SFT.Orientation.NeckBuildingDisks
@@ -1310,6 +1312,7 @@ import SFT.Orientation.NeckCoefRate
 import SFT.Orientation.NeckConstGlue
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCstFields
+import SFT.Orientation.NeckCstValues
 import SFT.Orientation.NeckCutEnds
 import SFT.Orientation.NeckDecay
 import SFT.Orientation.NeckFill
