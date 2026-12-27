@@ -119,7 +119,7 @@ namespace BlockSigns
 
 section Neg
 
-variable {par : orbits H → ZMod 2} {S₀ : OrientationSigns R 𝒰₀ Λ₀ par bp} {S₁ : OrientationSigns R 𝒰₁ Λ₁ par bp}
+variable {par : orbits H → ZMod 2} {S₀ : CurveSigns R 𝒰₀ Λ₀ par bp} {S₁ : CurveSigns R 𝒰₁ Λ₁ par bp}
 
 theorem branchSum_neg {x : R.S.A.X.PObj.Level 1} (s : Op R x → ℚ) : branchSum R Λ (fun L => -s L) = -branchSum R Λ s :=
   (OrientationSigns.branchSum_smul (c := -1) fun L _ => (neg_one_mul (s L)).symm).trans (neg_one_mul _)
@@ -148,7 +148,7 @@ end Neg
 
 section Positive
 
-variable {S₀ : OrientationSigns R 𝒰₀ Λ₀ (czParity J) bp} {S₁ : OrientationSigns R 𝒰₁ Λ₁ (czParity J) bp}
+variable {S₀ : CurveSigns R 𝒰₀ Λ₀ (czParity J) bp} {S₁ : CurveSigns R 𝒰₁ Λ₁ (czParity J) bp}
 
 /-- A decoration of a building without ends has empty lists. -/
 theorem _root_.SFT.Deco.eq_nil_of_inv {α : Building H 3 (δ.δ 0).δ} (hα : α.inv = sphereInv) (d : Deco bp α) : d.N = [] ∧ d.P = [] := by

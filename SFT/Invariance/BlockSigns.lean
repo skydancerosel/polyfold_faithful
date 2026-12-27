@@ -9,6 +9,8 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 `Λ` is a perturbation for the buildings with a marked sphere, given by `Λ₀` below the block and by `Λ₁` above it (`MarkedPerturbation`); `q₀` is a generic value of the marked sphere. The signs of the linearized branches at the rigid blocks, and at the boundary points `IsBlockFace`, are described as in `OrientationSigns`.
 
 * **`BranchSigns R Λ par bp P`**: signs of the linearized branches at the buildings with a property `P`, with their behaviour under isomorphisms and changes of the decorations; `BranchSigns.count`, **`BranchSigns.count_eq`**, `BranchSigns.weight`: the signed counts;
+* **`CurveSigns R 𝒰 Λ par bp`**: the signs at the rigid curves and at the boundary points `IsFace`, without conditions on products and sums; `BranchSigns.rigidCount`, `BranchSigns.hamiltonian`: the counts of the rigid curves and their generating series;
+* `BranchSigns.isProductCount_of_join`: the product rule holds at all objects if it holds at one object;
 * **`BlockSigns S₀ S₁ 𝒰 Λ q₀`**: the signs at the rigid blocks and at the boundary points, with the product rules `IsAboveProduct`, `IsBelowProduct` and the vanishing sum `IsBlockSumZero`;
 * `BlockSigns.blockCount`: the signed counts of the rigid blocks, as a `BlockCount`;
 * **`BlockSigns.blockBoundaryIdentity`**: the boundary identity with one block;
@@ -139,7 +141,61 @@ theorem weight_zero (hα : ¬ P α) (d : Deco bp α) : (S.weight hP hF).σ α d 
 
 end BranchSigns
 
-/-! ## 2. The signs at the blocks -/
+/-! ## 2. The rigid curves -/
+
+variable (R 𝒰 Λ par bp) in
+/-- **Signs at the rigid curves and at the boundary points** of the solution spaces of dimension one. These are the fields of `OrientationSigns` without `product` and `stokes`. -/
+abbrev CurveSigns : Type _ := BranchSigns R Λ par bp fun α => IsRigid R 𝒰 Λ α ∨ IsFace R 𝒰 Λ α
+
+theorem ConsistentPerturbation.isCountable (h : ConsistentPerturbation R 𝒰 Λ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) : IsCountable R Λ fun α => IsRigid R 𝒰 Λ α ∨ IsFace R 𝒰 Λ α where
+  iso h1 f := h1.imp (fun h => h.iso f) fun h => h.iso f
+  exists_triv h1 := h.exists_triv hR hF (isSolutionFor_of h1)
+  lin {_ T} h1 := h.nonempty_localLinData (buildingClass_bld T T.mem ▸ (isSolutionFor_of h1).1)
+
+namespace BranchSigns
+
+variable (S : CurveSigns R 𝒰 Λ par bp) (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hF : R.S.A.E.IsScFredholmSectionFunctor R.F)
+
+open Classical in
+include hn hR in
+/-- **The signed counts of the rigid curves.** -/
+def rigidCount (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hp : IndOdd R par bp) : RigidCount δ par bp where
+  σ α d := if IsRigid R 𝒰 Λ α then S.count α d else 0
+  rigid α d hd := by
+    have h1 : IsRigid R 𝒰 Λ α := by_contra fun h1 => hd (if_neg h1)
+    have h2 := (h.of_ind_one hR hF h1.1.1 h1.1.2).1
+    exact ⟨h2, h1.2.2, h1.2.1, Building.not_isTrivialCyl_of_isConn h1.2.1 h2⟩
+  finite := RigidCount.finite_of_hol hc hN _ (fun α d hd => (by_contra fun h1 => hd (if_neg h1) : IsRigid R 𝒰 Λ α).2.2)
+    (fun α d hd => have h1 : IsRigid R 𝒰 Λ α := by_contra fun h1 => hd (if_neg h1); h.maxHeight_ne_zero α h1.1.1.1 h1.1.1.2)
+    fun a => (OrientationSigns.finite_rigid h hn hR a).subset fun z ⟨⟨d, hd⟩, hz⟩ => ⟨by_contra fun h1 => hd (if_neg h1), hz⟩
+  odd α d hd := hp α d (by_contra fun h1 => hd (if_neg h1) : IsRigid R 𝒰 Λ α).1.2
+  iso {α β} f d d' h1 h2 h3 := by
+    by_cases hα : IsRigid R 𝒰 Λ α
+    · rw [if_pos hα, if_pos (hα.iso f)]
+      exact S.count_iso (h.isCountable hR hF) hF (Or.inl hα) ⟨h1, h2, h3⟩
+    · rw [if_neg hα, if_neg fun h => hα (h.iso f.symm)]
+  renumber α d d' hr := by
+    by_cases hα : IsRigid R 𝒰 Λ α
+    · have h1 := (S.weight (h.isCountable hR hF) hF).renumber α d d' hr
+      rwa [S.weight_apply (h.isCountable hR hF) hF (Or.inl hα), S.weight_apply (h.isCountable hR hF) hF (Or.inl hα), ← if_pos (c := IsRigid R 𝒰 Λ α) (t := S.count α d') (e := 0) hα, ← if_pos (c := IsRigid R 𝒰 Λ α) (t := S.count α d) (e := 0) hα] at h1
+    · rw [if_neg hα, if_neg hα, mul_zero]
+  rotate α d d' z o hN hP hz ho hy hr := by
+    by_cases hα : IsRigid R 𝒰 Λ α
+    · have h1 := (S.weight (h.isCountable hR hF) hF).rotate α d d' z o hN hP hz ho hy hr
+      rwa [S.weight_apply (h.isCountable hR hF) hF (Or.inl hα), S.weight_apply (h.isCountable hR hF) hF (Or.inl hα), ← if_pos (c := IsRigid R 𝒰 Λ α) (t := S.count α d') (e := 0) hα, ← if_pos (c := IsRigid R 𝒰 Λ α) (t := S.count α d) (e := 0) hα] at h1
+    · rw [if_neg hα, if_neg hα, mul_zero]
+
+theorem rigidCount_apply (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hp : IndOdd R par bp) {α : Building H 3 (δ.δ 0).δ} (hα : IsRigid R 𝒰 Λ α) (d : Deco bp α) : (S.rigidCount h hn hR hF hc hN hp).σ α d = S.count α d := if_pos hα
+
+theorem rigidCount_zero (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hp : IndOdd R par bp) {α : Building H 3 (δ.δ 0).δ} (hα : ¬ IsRigid R 𝒰 Λ α) (d : Deco bp α) : (S.rigidCount h hn hR hF hc hN hp).σ α d = 0 := if_neg hα
+
+/-- **The Hamiltonian of a consistent perturbation** `Λ` with the signs `S`: the generating series of the signed counts of the rigid curves. The decorations `dec` play no role (`Building.RigidCount.hamiltonian_indep`). -/
+def hamiltonian (S : CurveSigns R 𝒰 Λ (czParity J) bp) (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hc : ModuliCompact δ) (hN : H.IsNondegenerate)
+    (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α) : Weyl.W (vars hN (czParity J)) := (S.rigidCount h hn hR (isTameFredholm_rep hn hR).1 hc hN (indOdd_czParity hn hR)).hamiltonian hN dec
+
+end BranchSigns
+
+/-! ## 3. The signs at the blocks -/
 
 /-- The buildings where signs are needed: the rigid blocks over `q₀` and the boundary points. -/
 def IsBlockPoint (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (q₀ : Q) (α : Building H 3 (δ.δ 0).δ) : Prop := IsRigidBlock R 𝒰 Λ q₀ α ∨ IsBlockFace R 𝒰 Λ q₀ α
@@ -150,6 +206,24 @@ def IsProductCount (Λ Λv Λu : FormSpace δ → ℚ≥0) (par : orbits H → Z
     Nonempty (Building.Iso (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) (T.bld (R.S.A.X.PObj.levelVal 1 x))) →
       ∃ e : Deco bp (T.bld (R.S.A.X.PObj.levelVal 1 x)), e.N.map (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.orbit = (freeNeg M d').map u.data.orbit ++ d.N.map v.data.orbit ∧ e.P.map (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.orbit = d'.P.map u.data.orbit ++ (freePos M d).map v.data.orbit ∧
         branchSum R Λ (s x T e) = ε * faceSign M d d' par * branchSum R Λu (su xu Tu (d'.map fu)) * branchSum R Λv (sv xv Tv (d.map fv))
+
+/-- **The product rule at all objects from the product rule at one object** over the joined building and one object over each floor. The signed counts at the floors have to be independent of the objects over them. -/
+theorem BranchSigns.isProductCount_of_join {P : Building H 3 (δ.δ 0).δ → Prop} (S : BranchSigns R Λ par bp P) (hP : IsCountable R Λ P) (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) {Λv Λu : FormSpace δ → ℚ≥0} {sv su : SignFn R bp} {ε : ℚ} {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (d : Deco bp v) (d' : Deco bp u)
+    (hα : P (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
+    (hsv : ∀ {z z' : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 z)} {T' : ChartTriv R (R.S.A.X.PObj.levelVal 1 z')} (f : Building.Iso v (T.bld (R.S.A.X.PObj.levelVal 1 z))) (f' : Building.Iso v (T'.bld (R.S.A.X.PObj.levelVal 1 z'))), branchSum R Λv (sv z T (d.map f)) = branchSum R Λv (sv z' T' (d.map f')))
+    (hsu : ∀ {z z' : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 z)} {T' : ChartTriv R (R.S.A.X.PObj.levelVal 1 z')} (f : Building.Iso u (T.bld (R.S.A.X.PObj.levelVal 1 z))) (f' : Building.Iso u (T'.bld (R.S.A.X.PObj.levelVal 1 z'))), branchSum R Λu (su z T (d'.map f)) = branchSum R Λu (su z' T' (d'.map f')))
+    {x xv xu : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)} {Tv : ChartTriv R (R.S.A.X.PObj.levelVal 1 xv)} {Tu : ChartTriv R (R.S.A.X.PObj.levelVal 1 xu)} (fv : Building.Iso v (Tv.bld (R.S.A.X.PObj.levelVal 1 xv))) (fu : Building.Iso u (Tu.bld (R.S.A.X.PObj.levelVal 1 xu)))
+    (hw : Nonempty (Building.Iso (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) (T.bld (R.S.A.X.PObj.levelVal 1 x)))) (e : Deco bp (T.bld (R.S.A.X.PObj.levelVal 1 x)))
+    (heN : e.N.map (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.orbit = (freeNeg M d').map u.data.orbit ++ d.N.map v.data.orbit) (heP : e.P.map (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.orbit = d'.P.map u.data.orbit ++ (freePos M d).map v.data.orbit)
+    (key : branchSum R Λ (S.sgn x T e) = ε * faceSign M d d' par * branchSum R Λu (su xu Tu (d'.map fu)) * branchSum R Λv (sv xv Tv (d.map fv))) : IsProductCount Λ Λv Λu par S.sgn sv su ε hv hu M d d' := by
+  intro z zv zu T' Tv' Tu' fv' fu' hw'
+  obtain ⟨f⟩ := hw
+  obtain ⟨f'⟩ := hw'
+  have ha := Deco.Along.map (f.symm.trans f') e
+  refine ⟨e.map (f.symm.trans f'), ha.orbits.1.trans heN, ha.orbits.2.trans heP, ?_⟩
+  have hP' : P (T.bld (R.S.A.X.PObj.levelVal 1 x)) := hP.iso hα f
+  obtain ⟨φ, h1, h2, h3⟩ := S.natural T T' (f.symm.trans f') e _ ha hP'
+  rw [branchSum_mor_of hF φ (hP.lin hP') h1 h2 h3, key, hsv fv fv', hsu fu fu']
 
 variable (𝒰₀ Λ₀ 𝒰 Λ par q₀) in
 /-- **A rigid curve of `Λ₀` below a rigid block**: the factor is `(-1)^{2 n} = 1`, since the operator of the block has the index `2 n` before the division by the shift. -/
@@ -176,8 +250,8 @@ At a rigid block over `q₀` the kernel of `L` has the dimension `2 n - 1` and i
 * `above`, `below`: the product rules, for all partial matchings, also for `M = ∅`. They are stated for the signed counts of the branches, not for the single operators; their derivation from the gluing of the operators is not part of this file;
 * `stokes`: the signed number of the boundary points with a given invariant is zero.
 
-*The signs `S₀` and `S₁` have to come from the same orientations at the orbits.* The structures `OrientationSigns` for `Λ₀` and for `Λ₁` do not contain a relation between `S₀` and `S₁`, so a `BlockSigns S₀ S₁` need not exist. Example: let `Λ₁ = Λ₀`, and let `S₁` be `S₀` with the opposite signs at the rigid curves and the same signs at the boundary points. Then `S₁` also satisfies `OrientationSigns`, and `H₁ = -H₀`. The identity `H₀ U = U H₁` with `U = 1 + N` would give `2 H₀ = -(H₀ N + N H₀)`, which is not possible if `H₀` is one monomial different from zero. In the same way the orientation at one orbit can be changed for `S₁` only. -/
-structure BlockSigns (S₀ : OrientationSigns R 𝒰₀ Λ₀ par bp) (S₁ : OrientationSigns R 𝒰₁ Λ₁ par bp) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (q₀ : Q) extends BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀) where
+*The signs `S₀` and `S₁` have to come from the same orientations at the orbits.* The signs at the rigid curves of `Λ₀` and of `Λ₁`, also if they are `OrientationSigns`, do not contain a relation between `S₀` and `S₁`, so a `BlockSigns S₀ S₁` need not exist. Example: let `Λ₁ = Λ₀`, and let `S₁` be `S₀` with the opposite signs at the rigid curves and the same signs at the boundary points. Then `S₁` also satisfies `OrientationSigns`, and `H₁ = -H₀`. The identity `H₀ U = U H₁` with `U = 1 + N` would give `2 H₀ = -(H₀ N + N H₀)`, which is not possible if `H₀` is one monomial different from zero. In the same way the orientation at one orbit can be changed for `S₁` only. -/
+structure BlockSigns (S₀ : CurveSigns R 𝒰₀ Λ₀ par bp) (S₁ : CurveSigns R 𝒰₁ Λ₁ par bp) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (q₀ : Q) extends BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀) where
   above : IsAboveProduct 𝒰₀ 𝒰 Λ₀ Λ par q₀ S₀.sgn sgn
   below : IsBelowProduct 𝒰₁ 𝒰 Λ₁ Λ par q₀ S₁.sgn sgn
   stokes : IsBlockSumZero 𝒰 Λ par q₀ sgn
@@ -211,11 +285,11 @@ theorem isCountable (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true 
 
 end MarkedPerturbation
 
-/-! ## 3. The counts -/
+/-! ## 4. The counts -/
 
 namespace BlockSigns
 
-variable {S₀ : OrientationSigns R 𝒰₀ Λ₀ (czParity J) bp} {S₁ : OrientationSigns R 𝒰₁ Λ₁ (czParity J) bp} (S : BlockSigns S₀ S₁ 𝒰 Λ q₀)
+variable {S₀ : CurveSigns R 𝒰₀ Λ₀ (czParity J) bp} {S₁ : CurveSigns R 𝒰₁ Λ₁ (czParity J) bp} (S : BlockSigns S₀ S₁ 𝒰 Λ q₀)
   (h : MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ) (h₀ : ConsistentPerturbation R 𝒰₀ Λ₀) (h₁ : ConsistentPerturbation R 𝒰₁ Λ₁)
   (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hq : NoLowIndex R 𝒰 Λ q₀) (hg : IsGenericValue R 𝒰 Λ q₀)
 
@@ -241,7 +315,7 @@ theorem blockCount_apply {β : Building H 3 (δ.δ 0).δ} (hβ : IsRigidBlock R 
 
 theorem isRigidBlock_of_blockCount {β : Building H 3 (δ.δ 0).δ} {d : Deco bp β} (hd : (S.blockCount h hn hR hc hN hg).σ β d ≠ 0) : IsRigidBlock R 𝒰 Λ q₀ β := by_contra fun h1 => hd (if_neg h1)
 
-/-! ## 4. The term of a boundary point -/
+/-! ## 5. The term of a boundary point -/
 
 variable (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α)
 
@@ -296,7 +370,7 @@ theorem blockTerm_of_product {Λv Λu : FormSpace δ → ℚ≥0} {sv su : SignF
   have h4 : ∀ {w : Building H 3 (δ.δ 0).δ} (L : List w.dom.S), goodWord w L = (L.map w.data.orbit).filterMap toGood := fun L => by rw [List.filterMap_map]; rfl
   rw [joinWord, h4 e.N, h4 e.P, eN, eP, List.filterMap_append, List.filterMap_append, ← h4, ← h4, ← h4, ← h4]
 
-/-! ## 5. The boundary identity -/
+/-! ## 6. The boundary identity -/
 
 include h hn hR in
 /-- **The sum of the terms of the boundary points with a given invariant is zero.** -/
@@ -338,10 +412,10 @@ theorem blockBoundaryIdentity : BlockBoundaryIdentity hN (S₀.rigidCount h₀ h
   have hF := (isTameFredholm_rep hn hR).1
   have r₀ : ∀ {v : Building H 3 (δ.δ 0).δ} (rv : IsRigid R 𝒰₀ Λ₀ v) (d : Deco bp v), ∃ (x : R.S.A.X.PObj.Level 1) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (f : Building.Iso v (T.bld (R.S.A.X.PObj.levelVal 1 x))), S₀.count v d = branchSum R Λ₀ (S₀.sgn x T (d.map f)) := fun rv d => by
     obtain ⟨x, T, ⟨f⟩⟩ := h₀.exists_triv hR hF rv.1.1
-    exact ⟨x, T, f, S₀.count_eq h₀ hF (Or.inl rv) (Deco.Along.map f d)⟩
+    exact ⟨x, T, f, S₀.count_eq (h₀.isCountable hR hF) hF (Or.inl rv) (Deco.Along.map f d)⟩
   have r₁ : ∀ {v : Building H 3 (δ.δ 0).δ} (rv : IsRigid R 𝒰₁ Λ₁ v) (d : Deco bp v), ∃ (x : R.S.A.X.PObj.Level 1) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (f : Building.Iso v (T.bld (R.S.A.X.PObj.levelVal 1 x))), S₁.count v d = branchSum R Λ₁ (S₁.sgn x T (d.map f)) := fun rv d => by
     obtain ⟨x, T, ⟨f⟩⟩ := h₁.exists_triv hR hF rv.1.1
-    exact ⟨x, T, f, S₁.count_eq h₁ hF (Or.inl rv) (Deco.Along.map f d)⟩
+    exact ⟨x, T, f, S₁.count_eq (h₁.isCountable hR hF) hF (Or.inl rv) (Deco.Along.map f d)⟩
   have rb : ∀ {v : Building H 3 (δ.δ 0).δ} (rv : IsRigidBlock R 𝒰 Λ q₀ v) (d : Deco bp v), ∃ (x : R.S.A.X.PObj.Level 1) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (f : Building.Iso v (T.bld (R.S.A.X.PObj.levelVal 1 x))), S.count v d = branchSum R Λ (S.sgn x T (d.map f)) := fun rv d => by
     obtain ⟨x, T, ⟨f⟩⟩ := h.exists_triv hR hF rv.1
     exact ⟨x, T, f, S.count_eq (h.isCountable hR hF) hF (Or.inl rv) (Deco.Along.map f d)⟩
@@ -366,7 +440,7 @@ theorem blockBoundaryIdentity : BlockBoundaryIdentity hN (S₀.rigidCount h₀ h
     rw [hset i, ← S.sum_blockTerm h hn hR hN dec i g1 g2, finsum_subtype_eq_finsum_cond (fun z : Cl H 3 (δ.δ 0).δ => z.out.inv = i ∧ IsBlockFace R 𝒰 Λ q₀ z.out) (f := fun z => Building.wt z.out • S.blockTerm hN dec z.out)]
     rfl
 
-/-! ## 6. The conditions on the signs can be satisfied -/
+/-! ## 7. The conditions on the signs can be satisfied -/
 
 include h hn hR h₀ h₁ hq in
 /-- **All signs `1`**: if there are no rigid curves for `Λ₀` and `Λ₁`, and the rigid blocks over `q₀` have no ends, for example if the constant sphere is the only one, then the conditions on the signs at the blocks are satisfied. -/

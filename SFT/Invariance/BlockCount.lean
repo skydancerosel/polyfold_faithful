@@ -459,8 +459,8 @@ theorem _root_.SFT.Weyl.Elementary.mono {O : Type*} {V : Weyl.Vars O} {K K' : �
   finite := h.finite
 
 /-- **Invariance of the homology from one count.** There is a constant `K` which depends only on `Q`, `λ`, `ω`, `J`, with the following property. Let `C₀`, `C₁` be two counts of rigid curves with `H₀ H₀ = 0`, `H₁ H₁ = 0`, in classes with holomorphic buildings, and `B` a count of blocks which satisfies the boundary identity between them, is normalized and has its solutions only near holomorphic buildings. Then there is an even `N` in the second completion with monomials in `holMons` such that `1 + N` is invertible and `H₀ (1 + N) = (1 + N) H₁`. So conjugation with `1 + N` is an isomorphism of the homology rings. -/
-theorem exists_intertwines (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : orbits H → ZMod 2) (bp : orbits H → Q) :
-    ∃ K : ℝ≥0, ∀ (δ : WeightSequence J), ModuliCompact δ → ∀ (C₀ C₁ : RigidCount δ par bp) (B : BlockCount δ par bp) (c₀ : Building H 3 (δ.δ 0).δ) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
+theorem exists_intertwines (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : orbits H → ZMod 2) :
+    ∃ K : ℝ≥0, ∀ (bp : orbits H → Q) (δ : WeightSequence J), ModuliCompact δ → ∀ (C₀ C₁ : RigidCount δ par bp) (B : BlockCount δ par bp) (c₀ : Building H 3 (δ.δ 0).δ) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
       (∀ α d, C₀.σ α d ≠ 0 → maxHeight δ α.inv ≠ 0) → (∀ α d, C₁.σ α d ≠ 0 → maxHeight δ α.inv ≠ 0) → B.IsHol → B.IsNormalized c₀ →
       ∀ (b₀ : BoundaryIdentity hN C₀) (b₁ : BoundaryIdentity hN C₁), BlockBoundaryIdentity hN C₀ B C₁ →
       ∃ (h₀ : C₀.hamiltonian hN dec ∈ Weyl.hatSub (vars hN par) K) (h₁ : C₁.hamiltonian hN dec ∈ Weyl.hatSub (vars hN par) K) (hM : Weyl.Elementary (vars hN par) K (holMons δ)) (hK : B.toDecoWeight.PeriodBound K)
@@ -468,7 +468,7 @@ theorem exists_intertwines (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : o
         Weyl.Intertwines (C₀.hamiltonianHat hN dec h₀ b₀) (C₁.hamiltonianHat hN dec h₁ b₁) (Weyl.geomUnit hM hf) := by
   obtain ⟨K₁, hK₁, hp⟩ := exists_period_bound J
   obtain ⟨K₂, he⟩ := exists_elementary_holMons J hN par
-  refine ⟨max ⟨K₁, hK₁⟩ K₂, fun δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
+  refine ⟨max ⟨K₁, hK₁⟩ K₂, fun bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
   have hbd : ∀ t : Invariants H, maxHeight δ t ≠ 0 → totalPeriod t.2.1 ≤ totalPeriod t.2.2 + (max ⟨K₁, hK₁⟩ K₂ : ℝ≥0) * t.1.1 := fun t ht => by
     obtain ⟨γ, h1, rfl⟩ := maxHeight_ne_zero_iff.1 ht
     have h2 := (abs_le.1 (hp δ γ h1)).1
@@ -490,15 +490,15 @@ theorem exists_intertwines (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : o
   exact h4
 
 /-- **The homology rings of two counts are isomorphic**, if there is a count of blocks between them. -/
-theorem exists_homologyEquiv (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : orbits H → ZMod 2) (bp : orbits H → Q) :
-    ∃ K : ℝ≥0, ∀ (δ : WeightSequence J), ModuliCompact δ → ∀ (C₀ C₁ : RigidCount δ par bp) (B : BlockCount δ par bp) (c₀ : Building H 3 (δ.δ 0).δ) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
+theorem exists_homologyEquiv (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : orbits H → ZMod 2) :
+    ∃ K : ℝ≥0, ∀ (bp : orbits H → Q) (δ : WeightSequence J), ModuliCompact δ → ∀ (C₀ C₁ : RigidCount δ par bp) (B : BlockCount δ par bp) (c₀ : Building H 3 (δ.δ 0).δ) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
       (∀ α d, C₀.σ α d ≠ 0 → maxHeight δ α.inv ≠ 0) → (∀ α d, C₁.σ α d ≠ 0 → maxHeight δ α.inv ≠ 0) → B.IsHol → B.IsNormalized c₀ →
       ∀ (b₀ : BoundaryIdentity hN C₀) (b₁ : BoundaryIdentity hN C₁), BlockBoundaryIdentity hN C₀ B C₁ →
       ∃ (h₀ : C₀.hamiltonian hN dec ∈ Weyl.hatSub (vars hN par) K) (h₁ : C₁.hamiltonian hN dec ∈ Weyl.hatSub (vars hN par) K),
         Nonempty ((C₀.hamiltonianHat hN dec h₀ b₀).homology ≃+* (C₁.hamiltonianHat hN dec h₁ b₁).homology) := by
-  obtain ⟨K, hK⟩ := exists_intertwines J hN par bp
-  refine ⟨K, fun δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
-  obtain ⟨h₀, h₁, _, _, _, _, _, h⟩ := hK δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB
+  obtain ⟨K, hK⟩ := exists_intertwines J hN par
+  refine ⟨K, fun bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
+  obtain ⟨h₀, h₁, _, _, _, _, _, h⟩ := hK bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB
   exact ⟨h₀, h₁, ⟨h.homologyEquiv⟩⟩
 
 end Building

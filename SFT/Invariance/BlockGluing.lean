@@ -305,19 +305,12 @@ theorem isProductCount_of_join (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) (S 
     {x xv xu : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)} {Tv : ChartTriv R (R.S.A.X.PObj.levelVal 1 xv)} {Tu : ChartTriv R (R.S.A.X.PObj.levelVal 1 xu)} (fv : Building.Iso v (Tv.bld (R.S.A.X.PObj.levelVal 1 xv))) (fu : Building.Iso u (Tu.bld (R.S.A.X.PObj.levelVal 1 xu)))
     (hw : Nonempty (Building.Iso (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) (T.bld (R.S.A.X.PObj.levelVal 1 x)))) (e : Deco bp (T.bld (R.S.A.X.PObj.levelVal 1 x)))
     (heN : e.N.map (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.orbit = (freeNeg M d').map u.data.orbit ++ d.N.map v.data.orbit) (heP : e.P.map (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.orbit = d'.P.map u.data.orbit ++ (freePos M d).map v.data.orbit)
-    (key : branchSum R Λ (S.sgn x T e) = ε * faceSign M d d' par * branchSum R Λu (su xu Tu (d'.map fu)) * branchSum R Λv (sv xv Tv (d.map fv))) : IsProductCount Λ Λv Λu par S.sgn sv su ε hv hu M d d' := by
-  intro z zv zu T' Tv' Tu' fv' fu' hw'
-  obtain ⟨f⟩ := hw
-  obtain ⟨f'⟩ := hw'
-  have ha := Deco.Along.map (f.symm.trans f') e
-  refine ⟨e.map (f.symm.trans f'), ha.orbits.1.trans heN, ha.orbits.2.trans heP, ?_⟩
-  have hP : IsBlockPoint R 𝒰 Λ q₀ (T.bld (R.S.A.X.PObj.levelVal 1 x)) := Or.inr (hα.iso f)
-  obtain ⟨φ, h1, h2, h3⟩ := S.natural T T' (f.symm.trans f') e _ ha hP
-  rw [branchSum_mor_of hF φ ((h.isCountable hR hF).lin hP) h1 h2 h3, key, hsv fv fv', hsu fu fu']
+    (key : branchSum R Λ (S.sgn x T e) = ε * faceSign M d d' par * branchSum R Λu (su xu Tu (d'.map fu)) * branchSum R Λv (sv xv Tv (d.map fv))) : IsProductCount Λ Λv Λu par S.sgn sv su ε hv hu M d d' :=
+  S.isProductCount_of_join (h.isCountable hR hF) hF hv hu M d d' (Or.inr hα) hsv hsu fv fu hw e heN heP key
 
 include h hn hR h₀ hreg hΦq in
 /-- **The product rule `above`** (factor `+K`) from the gluing of the floors. -/
-theorem isAboveProduct_of_gluing (S₀ : OrientationSigns R 𝒰₀ Λ₀ par bp) (S : BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀)) {o₀ o : DecoOrientation hF bp} (hS₀ : S₀.sgn = signOf o₀) (hS : S.sgn = blockSignOf hΦ o)
+theorem isAboveProduct_of_gluing (S₀ : CurveSigns R 𝒰₀ Λ₀ par bp) (S : BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀)) {o₀ o : DecoOrientation hF bp} (hS₀ : S₀.sgn = signOf o₀) (hS : S.sgn = blockSignOf hΦ o)
     (ho : IsGluedAbove 𝒰₀ 𝒰 Λ₀ Λ par q₀ o₀ o) : IsAboveProduct 𝒰₀ 𝒰 Λ₀ Λ par q₀ S₀.sgn S.sgn := by
   intro v β hv hu M d d' rv rβ hfit
   obtain ⟨x, T, 𝒥, _, xb, Tb, Y, G, 𝔤, Λb, bv, bu, fv, fu, e, hg, rfl, hΛu, heN, heP, hgl⟩ := ho hv hu M d d' rv rβ hfit
@@ -339,12 +332,12 @@ theorem isAboveProduct_of_gluing (S₀ : OrientationSigns R 𝒰₀ Λ₀ par bp
     rw [dif_pos hys, dif_pos (hyb bu), if_neg (by rw [h1]; exact Nat.succ_ne_self m), if_pos h2, h3, one_mul]
   rw [hΛu] at key
   refine fun {_ _ _} => isProductCount_of_join h hR hF S hv hu M d d' hα
-    (fun f f' => (S₀.count_eq h₀ hF (Or.inl rv) (Deco.Along.map f d)).symm.trans (S₀.count_eq h₀ hF (Or.inl rv) (Deco.Along.map f' d)))
+    (fun f f' => (S₀.count_eq (h₀.isCountable hR hF) hF (Or.inl rv) (Deco.Along.map f d)).symm.trans (S₀.count_eq (h₀.isCountable hR hF) hF (Or.inl rv) (Deco.Along.map f' d)))
     (fun f f' => (S.count_eq (h.isCountable hR hF) hF (Or.inl rβ) (Deco.Along.map f d')).symm.trans (S.count_eq (h.isCountable hR hF) hF (Or.inl rβ) (Deco.Along.map f' d'))) fv fu hg.iso e heN heP key
 
 include h hn hR h₁ hreg hΦq in
 /-- **The product rule `below`** (factor `-K`) from the gluing of the floors. -/
-theorem isBelowProduct_of_gluing (S₁ : OrientationSigns R 𝒰₁ Λ₁ par bp) (S : BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀)) {o₁ o : DecoOrientation hF bp} (hS₁ : S₁.sgn = signOf o₁) (hS : S.sgn = blockSignOf hΦ o)
+theorem isBelowProduct_of_gluing (S₁ : CurveSigns R 𝒰₁ Λ₁ par bp) (S : BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀)) {o₁ o : DecoOrientation hF bp} (hS₁ : S₁.sgn = signOf o₁) (hS : S.sgn = blockSignOf hΦ o)
     (ho : IsGluedBelow 𝒰₁ 𝒰 Λ₁ Λ par q₀ o₁ o) : IsBelowProduct 𝒰₁ 𝒰 Λ₁ Λ par q₀ S₁.sgn S.sgn := by
   intro β u hv hu M d d' rβ ru hfit
   obtain ⟨x, T, 𝒥, _, xb, Tb, Y, G, 𝔤, Λb, bv, bu, fv, fu, e, hg, hΛv, rfl, heN, heP, hgl⟩ := ho hv hu M d d' rβ ru hfit
@@ -367,7 +360,7 @@ theorem isBelowProduct_of_gluing (S₁ : OrientationSigns R 𝒰₁ Λ₁ par bp
   rw [hΛv] at key
   refine fun {_ _ _} => isProductCount_of_join h hR hF S hv hu M d d' hα
     (fun f f' => (S.count_eq (h.isCountable hR hF) hF (Or.inl rβ) (Deco.Along.map f d)).symm.trans (S.count_eq (h.isCountable hR hF) hF (Or.inl rβ) (Deco.Along.map f' d)))
-    (fun f f' => (S₁.count_eq h₁ hF (Or.inl ru) (Deco.Along.map f d')).symm.trans (S₁.count_eq h₁ hF (Or.inl ru) (Deco.Along.map f' d'))) fv fu hg.iso e heN heP key
+    (fun f f' => (S₁.count_eq (h₁.isCountable hR hF) hF (Or.inl ru) (Deco.Along.map f d')).symm.trans (S₁.count_eq (h₁.isCountable hR hF) hF (Or.inl ru) (Deco.Along.map f' d'))) fv fu hg.iso e heN heP key
 
 end Main
 

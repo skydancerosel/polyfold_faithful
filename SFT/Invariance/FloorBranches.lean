@@ -129,6 +129,7 @@ theorem exists_branch_product_floor {ι : Type} [Fintype ι] [DecidableEq ι] {�
     letI P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (e : 𝒥 ≃ Fin (α.data.top + 1)), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ (∀ w, scDeriv 𝔤.U 𝔤.g 0 w = 0 → ∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 w = 0) ∧ (∀ b, R.g (R.S.A.X.PObj.levelVal 1 (xb b)) = buildingClass δ (α.floorBlock (Nat.lt_succ_iff.1 (e b).2))) ∧
+        (∀ u ∈ 𝔤.U, ∀ b, ∃ c : (T.bld (𝔤.pt u)).floorPieces, pieceFloor c = (e b).1 ∧ RestrictsTo T (Tb b) (𝔤.pt u) (𝔤.ptb b u) c fun w w' => ((𝔤.cb b) w').2 = 𝔤.n b u (𝔤.c w).2) ∧
         (∀ u ∈ 𝔤.U, ∀ b (hb : (e b).1 ≤ (T.bld (𝔤.pt u)).data.top), R.g (𝔤.ptb b u) = buildingClass δ ((T.bld (𝔤.pt u)).floorBlock hb)) ∧
         (𝔤.IsProductAlong (pullΛ R Λ) fun b => pullΛ R (blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e b))) ∧ (∀ 𝔓 : PieceVariations T xb Tb 𝒜 𝔤, (𝔓.toPartGerm hR hF.1.1.1).Supports (pullΛ R Λ) fun b => pullΛ R (blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e b))) ∧
         ∀ {K : Type} [CommSemiring K] (c : ℚ≥0 →+* K) (S : (R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.P ⁻¹' {R.S.A.X.PObj.levelVal 1 x}) → K) (Sb : ∀ b, (R.S.A.X.PObj.tangentFiber (xb b) →ₗ[ℝ] R.S.A.P ⁻¹' {R.S.A.X.PObj.levelVal 1 (xb b)}) → K),
@@ -189,11 +190,14 @@ theorem exists_branch_product_floor {ι : Type} [Fintype ι] [DecidableEq ι] {�
     have h4 : (fun p => blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e (e'.symm p))) = fun i : γ.floorPieces => blockWeight Λ₀ Λ₁ Λ α.sphereFloor (Fin.val (n := γ.data.top + 1) i) := funext fun p => by
       exact congrArg (blockWeight Λ₀ Λ₁ Λ α.sphereFloor) ((hf' _).symm.trans ((congrArg pieceFloor (e'.apply_symm_apply p)).trans (floor_base_floor p)))
     exact h4 ▸ h3
+  have hres : ∀ u ∈ 𝔤.U, ∀ b, ∃ c : (T.bld (𝔤.pt u)).floorPieces, pieceFloor c = (e b).1 ∧ RestrictsTo T (Tb b) (𝔤.pt u) (𝔤.ptb b u) c fun w w' => ((𝔤.cb b) w').2 = 𝔤.n b u (𝔤.c w).2 := fun u hu b => by
+    obtain ⟨e', hf', he', -⟩ := hfl u hu
+    exact ⟨e' b, hf' b, he' b⟩
   have hcls : ∀ u ∈ 𝔤.U, ∀ b (hb : (e b).1 ≤ (T.bld (𝔤.pt u)).data.top), R.g (𝔤.ptb b u) = buildingClass δ ((T.bld (𝔤.pt u)).floorBlock hb) := fun u hu => by
     obtain ⟨-, -, -, h3⟩ := hfl u hu
     exact h3
   have hprod := isProductAlong_of_isProductAt (Λ := Λ) (Λb := fun b => blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e b)) 𝔓 hpa
-  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, h1, 𝔓, hdg, hxb, hcls, hprod, fun 𝔓' => supports_of_isProductAt (Λ := Λ) (Λb := fun b => blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e b)) 𝔓' hR hs hpa, fun c S Sb hS => ?_⟩
+  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, h1, 𝔓, hdg, hxb, hres, hcls, hprod, fun 𝔓' => supports_of_isProductAt (Λ := Λ) (Λb := fun b => blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e b)) 𝔓' hR hs hpa, fun c S Sb hS => ?_⟩
   exact 𝔤.sum_linearization_eq_prod hF (fun b _ hu => 𝔓.n_f hR hs b hu) hprod (nonempty_localLinData_of_hasRepNear hrepx).some (fun b => (nonempty_localLinData_of_hasRepNear (hrep b)).some) hpos c hS
 
 set_option maxHeartbeats 8000000 in
@@ -204,6 +208,8 @@ theorem exists_branch_product_join {ι : Type} [Fintype ι] [DecidableEq ι] {Φ
     letI P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (bv bu : 𝒥), bv ≠ bu ∧ (∀ b, b = bv ∨ b = bu) ∧ IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ (∀ w, scDeriv 𝔤.U 𝔤.g 0 w = 0 → ∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 w = 0) ∧ R.g (R.S.A.X.PObj.levelVal 1 (xb bv)) = buildingClass δ v ∧ R.g (R.S.A.X.PObj.levelVal 1 (xb bu)) = buildingClass δ u ∧
+        (∀ u ∈ 𝔤.U, (∃ c : (T.bld (𝔤.pt u)).floorPieces, pieceFloor c = 0 ∧ RestrictsTo T (Tb bv) (𝔤.pt u) (𝔤.ptb bv u) c fun w w' => ((𝔤.cb bv) w').2 = 𝔤.n bv u (𝔤.c w).2) ∧
+          ∃ c : (T.bld (𝔤.pt u)).floorPieces, pieceFloor c = 1 ∧ RestrictsTo T (Tb bu) (𝔤.pt u) (𝔤.ptb bu u) c fun w w' => ((𝔤.cb bu) w').2 = 𝔤.n bu u (𝔤.c w).2) ∧
         (∀ u ∈ 𝔤.U, R.g (𝔤.ptb bv u) = buildingClass δ ((T.bld (𝔤.pt u)).floorBlock (Nat.zero_le _)) ∧ ∀ h1 : 1 ≤ (T.bld (𝔤.pt u)).data.top, R.g (𝔤.ptb bu u) = buildingClass δ ((T.bld (𝔤.pt u)).floorBlock h1)) ∧
         (∃ Λb : 𝒥 → FormSpace δ → ℚ≥0, Λb bv = blockWeight Λ₀ Λ₁ Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor 0 ∧ Λb bu = blockWeight Λ₀ Λ₁ Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor 1 ∧ (𝔤.IsProductAlong (pullΛ R Λ) fun b => pullΛ R (Λb b)) ∧
           ∀ 𝔓 : PieceVariations T xb Tb 𝒜 𝔤, (𝔓.toPartGerm hR hF.1.1.1).Supports (pullΛ R Λ) fun b => pullΛ R (Λb b)) ∧
@@ -215,7 +221,7 @@ theorem exists_branch_product_join {ι : Type} [Fintype ι] [DecidableEq ι] {Φ
               ((linearization R.F (pullΛ R (blockWeight Λ₀ Λ₁ Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor 0)) (xb bv)).sum fun L q => c q * Sv L) *
                 (linearization R.F (pullΛ R (blockWeight Λ₀ Λ₁ Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor 1)) (xb bu)).sum fun L q => c q * Su L := by
   classical
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, h1, h2, hdg, h3, hfl, hprod, hsupp, h4⟩ := h.exists_branch_product_floor h₀ h₁ hR hF 𝒜 hα hx
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, h1, h2, hdg, h3, hres, hfl, hprod, hsupp, h4⟩ := h.exists_branch_product_floor h₀ h₁ hR hF 𝒜 hα hx
   obtain ⟨bv, hbv⟩ := e.surjective (⟨0, Nat.succ_pos _⟩ : Fin (1 + 1))
   obtain ⟨bu, hbu⟩ := e.surjective (⟨1, Nat.lt_succ_self _⟩ : Fin (1 + 1))
   have hv0 : (e bv).1 = 0 := congrArg Fin.val hbv
@@ -230,7 +236,7 @@ theorem exists_branch_product_join {ι : Type} [Fintype ι] [DecidableEq ι] {Φ
     rintro β i j hi hj rfl; rfl
   have hcl : ∀ (i j : ℕ) (hi : i ≤ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top) (hj : j ≤ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top), i = j → buildingClass δ ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).floorBlock hi) = buildingClass δ ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).floorBlock hj) := by
     rintro i j hi hj rfl; rfl
-  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, bv, bu, hne, hall, h1, h2, hdg, ?_, ?_, fun w hw => ⟨?_, fun h6 => ?_⟩, ⟨fun b => blockWeight Λ₀ Λ₁ Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor (e b), congrArg _ hv0, congrArg _ hu1, hprod, hsupp⟩, fun {K} _ c S Sv Su hS => ?_⟩
+  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, bv, bu, hne, hall, h1, h2, hdg, ?_, ?_, fun w hw => ⟨(hres w hw bv).imp fun _ h5 => ⟨h5.1.trans hv0, h5.2⟩, (hres w hw bu).imp fun _ h5 => ⟨h5.1.trans hu1, h5.2⟩⟩, fun w hw => ⟨?_, fun h6 => ?_⟩, ⟨fun b => blockWeight Λ₀ Λ₁ Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor (e b), congrArg _ hv0, congrArg _ hu1, hprod, hsupp⟩, fun {K} _ c S Sv Su hS => ?_⟩
   · exact (h3 bv).trans ((hcl _ 0 _ (Nat.zero_le _) hv0).trans (buildingClass_eq.2 (floorBlock_join_low hv hu M nv)))
   · exact (h3 bu).trans ((hcl _ 1 _ le_rfl hu1).trans (buildingClass_eq.2 (floorBlock_join_upp hv hu M nu)))
   · have h7 : (e bv).1 ≤ (T.bld (𝔤.pt w)).data.top := hv0.trans_le (Nat.zero_le _)

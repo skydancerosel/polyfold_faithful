@@ -16,7 +16,7 @@ end is at the interface, for a cylinder of the lower floor the positive end is a
 * `IsCylUnion.exists_constrOr_eq_sgZ`: any other order of the ends; for (negative end, positive end) at one cylinder over an odd orbit the sign is `-1`.
 * **`exists_constrOr_eq_unitOr_cylConV`**: the statement for the part of a floor which consists of trivial cylinders, with the constraints of the floor. No cylinder at all is allowed.
 * **`Orientation.tr_glue_eq_unitOr`**, `exists_clause_cylinders`: the clause `tr cc oc = 1 ⊗ 1*` for an operator which corresponds to the operator of the cylinders in some coordinates.
-* `exists_isCylUnion`: the hypotheses can be satisfied, for every good orbit.
+* `exists_isCylUnion`: the hypotheses can be satisfied, for every orbit.
 -/
 
 set_option autoImplicit false
@@ -112,7 +112,7 @@ theorem PointCon.isPtTransversal_ptAt (ht : 𝒦.IsTransversal Φ a u) (i : Bool
   rw [h3]
   exact ht q.1
 
-/-- **The trivial cylinders of a floor.** The part `false` of the floor consists of trivial cylinders over good orbits, with exactly one of the constraint points of the floor on each; no cylinder at all is allowed. The punctures have the order (positive end, negative end) at every cylinder, as in `Building.uppSplit` and `Building.lowSplit`; the
+/-- **The trivial cylinders of a floor.** The part `false` of the floor consists of trivial cylinders, over bad orbits with aligned markers, with exactly one of the constraint points of the floor on each; no cylinder at all is allowed. The punctures have the order (positive end, negative end) at every cylinder, as in `Building.uppSplit` and `Building.lowSplit`; the
 order of the cylinders is arbitrary. The variations of the complex structure are `0` on this part. Then the operator on the kernel of the constraints is an isomorphism with the orientation `1 ⊗ 1*`. -/
 theorem exists_constrOr_eq_unitOr_cylConV {d : WeightSelector J} {𝔉 : OrbitFrames d (ℓ + m)} [DecidableEq (𝒰.sys false).Γ] {𝒪 : OrbitData (𝒰.sys false) J (fun y => a (𝒰.val false y)) fun y => u (𝒰.val false y)} (hU : 𝒪.Uses 𝔉 m) (ht : 𝒦.IsTransversal Φ a u)
     {p n' : {p // 𝒦.pt p ∈ 𝒰.U false} → (𝒰.sys false).Γ} (hC : IsCylUnion 𝒪 p n' (𝒦.ptAt 𝒰 false)) {lC : List {p // 𝒦.pt p ∈ 𝒰.U false}} (hn : lC.Nodup) (hm : ∀ q, q ∈ lC) {l : List (𝒰.sys false).Γ} (el : l = pairList p n' lC) (hl : l.Nodup) (hl' : ∀ x, x ∈ l)
@@ -140,8 +140,8 @@ end Floor
 
 /-! ## 4. The hypotheses can be satisfied -/
 
-/-- A trivial cylinder over a good orbit with a point off the punctures. -/
-theorem OrbitData.IsCylinder.isCylUnion {X : NodedSurface} {W : EndSystem X} {a : X.S → ℝ} {u : X.S → Q} {𝒪 : OrbitData W J a u} {p n' : W.Γ} (hC : 𝒪.IsCylinder p n') (hg : ¬ IsBad H (𝒪.P p)) {z : X.S} (hz : z ∉ W.pts) : IsCylUnion 𝒪 (fun _ : Unit => p) (fun _ => n') fun _ => z where
+/-- A trivial cylinder with a point off the punctures. -/
+theorem OrbitData.IsCylinder.isCylUnion {X : NodedSurface} {W : EndSystem X} {a : X.S → ℝ} {u : X.S → Q} {𝒪 : OrbitData W J a u} {p n' : W.Γ} (hC : 𝒪.IsCylinder p n') {z : X.S} (hz : z ∉ W.pts) : IsCylUnion 𝒪 (fun _ : Unit => p) (fun _ => n') fun _ => z where
   cover x := ⟨(), hC.conn ▸ mem_univ x⟩
   disj _ _ _ := rfl
   pts y hy := ⟨(), hC.pts y hy⟩
@@ -149,7 +149,7 @@ theorem OrbitData.IsCylinder.isCylUnion {X : NodedSurface} {W : EndSystem X} {a 
   neg _ := hC.conn ▸ mem_univ _
   cyl _ := ⟨_, _, hC.coord, 𝒪.γ p, (𝒪.end_ p).mem, 𝒪.c p, fun r => ⟨hC.a_eq r, hC.u_eq r⟩⟩
   weight _ := hC.w_eq
-  good _ := hg
+  mark _ _ := hC.isAligned
   mem _ := hC.conn ▸ mem_univ _
   off _ := hz
 
@@ -164,11 +164,11 @@ theorem OrbitData.IsCylinder.exists_off {X : NodedSurface} {W : EndSystem X} {a 
     rw [hC.source, e] at h2
     exact h2 rfl
 
-/-- **The hypotheses `IsCylUnion` can be satisfied**: by the trivial cylinder over every good orbit. -/
-theorem exists_isCylUnion {P : PeriodicOrbit E Q} {γ : EmbeddedLoop E Q} {δ : ℕ → ℝ} (h0 : 0 < δ 0) (hmono : StrictMono δ) (hlt : ∀ m, δ m < 2 * Real.pi) (hP : IsReebOrbit H P) (hγ : γ ∈ P.reps) (ha : ∀ m, IsAdmissibleWeight J P (δ m)) (hg : ¬ IsBad H P) (ψ : SpecialCoord J (stdCS (n - 1))) (hψ : ψ.loop = γ.1) :
+/-- **The hypotheses `IsCylUnion` can be satisfied**: by the trivial cylinder over every orbit. -/
+theorem exists_isCylUnion {P : PeriodicOrbit E Q} {γ : EmbeddedLoop E Q} {δ : ℕ → ℝ} (h0 : 0 < δ 0) (hmono : StrictMono δ) (hlt : ∀ m, δ m < 2 * Real.pi) (hP : IsReebOrbit H P) (hγ : γ ∈ P.reps) (ha : ∀ m, IsAdmissibleWeight J P (δ m)) (ψ : SpecialCoord J (stdCS (n - 1))) (hψ : ψ.loop = γ.1) :
     ∃ (𝒪 : OrbitData (cylSys δ h0 hmono hlt) J (cylA P) (cylU P γ)) (p n' : Unit → (cylSys δ h0 hmono hlt).Γ) (z : Unit → (spheres Unit).S), IsCylUnion 𝒪 p n' z := by
-  obtain ⟨𝒪, hC, hP', -⟩ := exists_isCylinder (h0 := h0) (hmono := hmono) (hlt := hlt) hP hγ ha ψ hψ
+  obtain ⟨𝒪, hC, -, -⟩ := exists_isCylinder (h0 := h0) (hmono := hmono) (hlt := hlt) hP hγ ha ψ hψ
   obtain ⟨z, hz⟩ := hC.exists_off
-  exact ⟨𝒪, _, _, fun _ => z, hC.isCylUnion (by rw [hP']; exact hg) hz⟩
+  exact ⟨𝒪, _, _, fun _ => z, hC.isCylUnion hz⟩
 
 end SFT

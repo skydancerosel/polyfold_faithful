@@ -1,11 +1,11 @@
-import SFT.Orientation.CylinderPoints
+import SFT.Orientation.CylinderMarker
 
 /-!
 # Several trivial cylinders
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), §1.8 and Proposition 1.7.1; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3–18.4.
 
-A surface all of whose components are trivial cylinders over good orbits, with one constraint point on each component. For the order of the punctures in which the two punctures of every cylinder stand next to each other, the positive one first, the orientation of the operator on the kernel of the constraints is `1 ⊗ 1*`. The order of the
+A surface all of whose components are trivial cylinders, with one constraint point on each component. Over a bad orbit the markers at the two punctures of a cylinder lie on one line `t = const`; over a good orbit they are arbitrary. For the order of the punctures in which the two punctures of every cylinder stand next to each other, the positive one first, the orientation of the operator on the kernel of the constraints is `1 ⊗ 1*`. The order of the
 cylinders does not matter, since the two ends of a cylinder have the same parity.
 
 * `IsCylUnion`: the hypotheses. `IsCylUnion.restr`: they pass to a part of the surface.
@@ -73,7 +73,19 @@ section Def
 
 variable {X : NodedSurface} {W : EndSystem X} {a : X.S → ℝ} {u : X.S → Q}
 
-/-- **Every component of the surface is a trivial cylinder over a good orbit, with one constraint point.** The components are numbered by `C`; the cylinder `q` has the positive puncture `p q`, the negative puncture `n' q` and the point `z q`. In some coordinates `φ`, `1/φ` it is `(T s + c, γ (k t))`. The data `𝒪` at the punctures may
+/-- **The condition passes to a part of the surface.** -/
+theorem OrbitData.IsAligned.restr {I : Type} [Fintype I] (𝒰 : W.Partition I) {𝒪 : OrbitData W J a u} {p n' : W.Γ} (h : 𝒪.IsAligned p n') {i : I} {p₁ n₁ : (𝒰.sys i).Γ} (e1 : Partition.IsSplit.pt 𝒰 i p₁ = p) (e2 : Partition.IsSplit.pt 𝒰 i n₁ = n')
+    (hn : n'.1 ∈ connectedComponent p.1) (hne : p₁ ≠ n₁) : (𝒰.orbits 𝒪 i).IsAligned p₁ n₁ := by
+  subst e1 e2
+  obtain ⟨φ, φ', hc, ϑ, ⟨r, hr, h1⟩, ⟨r', hr', h2⟩⟩ := h
+  obtain ⟨k1, -⟩ := NodedSurface.IsCylCoord.down (hU := 𝒰.closed i) hc hn fun e => hne (Subtype.ext e)
+  refine ⟨_, _, k1, ϑ, ⟨r, hr, Eq.trans ?_ h1⟩, ⟨r', hr', Eq.trans ?_ h2⟩⟩
+  · refine congrArg (fun f : ℂ → ℂ => deriv f 0) (funext fun w => ?_)
+    exact congrArg (𝒪.φ (Partition.IsSplit.pt 𝒰 i p₁)) (down_symm (k1.target ▸ mem_univ w))
+  · refine congrArg (fun f : ℂ → ℂ => deriv f 0) (funext fun w => ?_)
+    exact congrArg (𝒪.φ (Partition.IsSplit.pt 𝒰 i n₁)) (down_symm (k1.target' ▸ mem_univ w))
+
+/-- **Every component of the surface is a trivial cylinder, with one constraint point; over a bad orbit the two markers are aligned.** The components are numbered by `C`; the cylinder `q` has the positive puncture `p q`, the negative puncture `n' q` and the point `z q`. In some coordinates `φ`, `1/φ` it is `(T s + c, γ (k t))`. The data `𝒪` at the punctures may
 have other coordinates. -/
 structure IsCylUnion (𝒪 : OrbitData W J a u) {C : Type} (p n' : C → W.Γ) (z : C → X.S) : Prop where
   cover : ∀ x, ∃ q, x ∈ connectedComponent (p q).1
@@ -83,7 +95,7 @@ structure IsCylUnion (𝒪 : OrbitData W J a u) {C : Type} (p n' : C → W.Γ) (
   neg : ∀ q, (n' q).1 ∈ connectedComponent (p q).1
   cyl : ∀ q, ∃ φ φ', X.IsCylCoord (p q).1 (n' q).1 φ φ' ∧ ∃ γ ∈ (𝒪.P (p q)).reps, ∃ c : ℝ, ∀ r : ℝ × ℝ, a (X.polar φ r) = (𝒪.P (p q)).T * r.1 + c ∧ u (X.polar φ r) = γ.1 (((𝒪.P (p q)).k * r.2 : ℝ) : S¹)
   weight : ∀ q m, W.w m (p q).1 = W.w m (n' q).1
-  good : ∀ q, ¬ IsBad H (𝒪.P (p q))
+  mark : ∀ q, IsBad H (𝒪.P (p q)) → 𝒪.IsAligned (p q) (n' q)
   mem : ∀ q, z q ∈ connectedComponent (p q).1
   off : ∀ q, z q ∉ W.pts
 
@@ -116,7 +128,7 @@ theorem IsCylUnion.reindex (hC : IsCylUnion 𝒪 p n' z) {C' : Type} (f : C' ≃
   neg _ := hC.neg _
   cyl _ := hC.cyl _
   weight _ := hC.weight _
-  good _ := hC.good _
+  mark _ := hC.mark _
   mem _ := hC.mem _
   off _ := hC.off _
 
@@ -155,7 +167,7 @@ theorem IsCylUnion.restr (hC : IsCylUnion 𝒪 p n' z) {i : I} {C' : Type} {f : 
     exact ⟨(congrArg a (k2 r)).trans (h2 r).1, (congrArg u (k2 r)).trans (h2 r).2⟩
   · change W.w m (𝒰.val i (p₁ q).1) = W.w m (𝒰.val i (n₁ q).1)
     rw [e1, e2]; exact hC.weight _ m
-  · rw [gP]; exact hC.good _
+  · rw [gP]; exact fun hb => (hC.mark _ hb).restr 𝒰 (g1 q) (Subtype.ext (e2 q)) (hC.neg _) (hne q)
   · exact (hcc _ _).2 (by rw [e1, e3]; exact hC.mem _)
   · exact hC.off (f q) (e3 q ▸ (pts_restr (𝒰.sat i)).1 h)
 
@@ -333,7 +345,7 @@ theorem exists_constrOr_eq_unitOr_fin (𝒜 : Ambient J Φ) {ℓ m : ℕ} (hℓ 
     -- the two parts
     have hc₁ : connectedComponent P₁.1 = univ := eq_univ_of_forall fun x => (hC₁.cover x).choose_spec
     obtain ⟨φ, φ', k1, γ, hγ, c₀, k2⟩ := hC₁.cyl ()
-    have i₁ := exists_constrOr_eq_unitOr_cyl 𝒜 (𝒰.restr_map h true) (hℓ := hℓ) (hU.part true) (𝒰.choice D₀ true) hk (hn true) (hn' true) hc₁ k1 (fun y hy => (hC₁.pts y hy).choose_spec) hγ (fun r => (k2 r).1) (fun r => (k2 r).2) (hC₁.weight ()) (hC₁.good ()) h0 0 (hC₁.off ()) (Λ 0) T₁
+    have i₁ := exists_constrOr_eq_unitOr_cyl_of_aligned 𝒜 (𝒰.restr_map h true) (hℓ := hℓ) (hU.part true) (𝒰.choice D₀ true) hk (hn true) (hn' true) hc₁ k1 (fun y hy => (hC₁.pts y hy).choose_spec) hγ (fun r => (k2 r).1) (fun r => (k2 r).2) (hC₁.weight ()) (hC₁.mark ()) h0 0 (hC₁.off ()) (Λ 0) T₁
       (fun v => by rw [hd₁]; rfl) (e := e₁) (fun _ => rfl) c₁
     have i₂ := ih (𝒰.restr_map h false) (hU.part false) (𝒰.choice D₀ false) hC₂ rfl (hn false) (hn' false) ht₂ h0 0 c₂
     -- the variations are `0`
@@ -352,7 +364,7 @@ theorem exists_constrOr_eq_unitOr_fin (𝒜 : Ambient J Φ) {ℓ m : ℕ} (hℓ 
         rw [← ez₂]
         exact congrArg (Λ q.succ) (pairDom_false 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒰 w (hC₂.off q))
 
-/-- **Trivial cylinders with one constraint point on each.** Every component of the surface is a trivial cylinder over a good orbit, `Λ_q ∘ T(a,u)` is an isomorphism at the point `z_q` of the cylinder `q`, and the punctures have the order `p⁺_{q₁}, p⁻_{q₁}, p⁺_{q₂}, p⁻_{q₂}, …` for any order `q₁, q₂, …` of the cylinders. There are no
+/-- **Trivial cylinders with one constraint point on each.** Every component of the surface is a trivial cylinder, over a bad orbit with aligned markers, `Λ_q ∘ T(a,u)` is an isomorphism at the point `z_q` of the cylinder `q`, and the punctures have the order `p⁺_{q₁}, p⁻_{q₁}, p⁺_{q₂}, p⁻_{q₂}, …` for any order `q₁, q₂, …` of the cylinders. There are no
 other variations: `V = 0`. Then the operator on the kernel of the constraints is an isomorphism, and its orientation is `1 ⊗ 1*`. The values of the constraints have the image of the complex orientation of `∏ T_{z_q} S`. -/
 theorem IsCylUnion.exists_constrOr_eq_unitOr (𝒜 : Ambient J Φ) {ℓ m : ℕ} (hℓ : 2 ≤ ℓ) {d : WeightSelector J} {𝔉 : OrbitFrames d (ℓ + m)} {X : NodedSurface} {W : EndSystem X} {a : X.S → ℝ} {u : X.S → Q} (h : W.IsSmoothCylMap J.Jtilde a u) [Fintype W.Γ] [DecidableEq W.Γ] {𝒪 : OrbitData W J a u}
     (hU : 𝒪.Uses 𝔉 m) (D₀ : PunctChoice W J a u) {C : Type} [Fintype C] {p n' : C → W.Γ} {z : C → X.S} (hC : IsCylUnion 𝒪 p n' z) {lC : List C} (hn : lC.Nodup) (hm : ∀ q, q ∈ lC) {l : List W.Γ} (el : l = pairList p n' lC) (hl : l.Nodup) (hl' : ∀ x, x ∈ l)

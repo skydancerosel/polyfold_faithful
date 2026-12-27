@@ -18,7 +18,7 @@ and the compactness of the spaces of stable holomorphic buildings for every weig
 * **`exists_perturbation_hamiltonian_mul_self_of_ordered`**: there is a consistent perturbation such that `H H = 0` for each system of signs of it.
 * **`exists_intertwines_of_ordered`**, **`exists_homologyEquiv_of_ordered`**: the comparison of two consistent perturbations.
 
-**What is assumed besides, and not proved**: the systems of signs (`OrientationSigns`, `BlockSigns`), that is, the results on orientations, and for the comparison the perturbation for the buildings with one marked sphere (`MarkedPerturbation`).
+**What is assumed besides, and not proved**: the systems of signs (`CountSigns`, `BlockSigns`), that is, the results on orientations, and for the comparison the perturbation for the buildings with one marked sphere (`MarkedPerturbation`).
 -/
 
 set_option autoImplicit false
@@ -62,16 +62,16 @@ theorem exists_consistentPerturbation_of_ordered (hn : 2 ≤ n) (hO : OrderedCom
 /-! ## 2. The Hamiltonian -/
 
 /-- **`H H = 0`** for each consistent perturbation `Λ` of `∂̄_J̃` and each system `S` of signs of its linearized branches, where `H` is the generating series of the signed counts of the rigid curves.
-Assumed: `OrderedCompactness J`, and the signs `S` with the properties in `OrientationSigns`.  Neither is proved here. -/
-theorem ConsistentPerturbation.hamiltonian_mul_self_of_ordered {δ : WeightSequence J} {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} {bp : orbits H → Q} (h : ConsistentPerturbation R 𝒰 Λ) (S : OrientationSigns R 𝒰 Λ (czParity J) bp) (hn : 2 ≤ n)
+Assumed: `OrderedCompactness J`, and the signs `S` with the properties in `CountSigns`.  Neither is proved here. -/
+theorem ConsistentPerturbation.hamiltonian_mul_self_of_ordered {δ : WeightSequence J} {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} {bp : orbits H → Q} (h : ConsistentPerturbation R 𝒰 Λ) (S : CountSigns R 𝒰 Λ (czParity J) bp) (hn : 2 ≤ n)
     (hO : OrderedCompactness J) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α) :
     S.hamiltonian h hn hR (moduliCompact_of_ordered hn hO δ) δ.isNondegenerate dec * S.hamiltonian h hn hR (moduliCompact_of_ordered hn hO δ) δ.isNondegenerate dec = 0 :=
-  h.hamiltonian_mul_self S hn hR (moduliCompact_of_ordered hn hO δ) δ.isNondegenerate dec
+  S.hamiltonian_mul_self h hn hR δ.isNondegenerate dec (moduliCompact_of_ordered hn hO δ)
 
 /-- **There is a consistent perturbation `Λ` of `∂̄_J̃` such that `H H = 0` for each system `S` of signs of its linearized branches**, for all base points on the periodic orbits.
 Assumed: `OrderedCompactness J`, which is not proved here.  That there is a system of signs `S` for this `Λ` is not proved and not stated. -/
 theorem exists_perturbation_hamiltonian_mul_self_of_ordered (hn : 2 ≤ n) (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) :
-    ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (h : ConsistentPerturbation R 𝒰 Λ), ∀ (bp : orbits H → Q) (S : OrientationSigns R 𝒰 Λ (czParity J) bp) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
+    ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (h : ConsistentPerturbation R 𝒰 Λ), ∀ (bp : orbits H → Q) (S : CountSigns R 𝒰 Λ (czParity J) bp) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
       S.hamiltonian h hn hR (moduliCompact_of_ordered hn hO δ) δ.isNondegenerate dec * S.hamiltonian h hn hR (moduliCompact_of_ordered hn hO δ) δ.isNondegenerate dec = 0 := by
   obtain ⟨𝒰, Λ, h⟩ := exists_consistentPerturbation_of_ordered hn hO δ R hR
   exact ⟨𝒰, Λ, h, fun bp S dec => h.hamiltonian_mul_self_of_ordered S hn hO hR dec⟩
@@ -82,29 +82,29 @@ theorem exists_perturbation_hamiltonian_mul_self_of_ordered (hn : 2 ≤ n) (hO :
 for the buildings with one marked sphere which is given by `Λ₀` below and by `Λ₁` above the block, with signs `S` at a regular value `q₀` with `NoLowIndex`.  Then there is an even `N` in the second completion of the Weyl algebra, with monomials in `holMons`, such that `1 + N` is
 invertible and `H₀ (1 + N) = (1 + N) H₁`; here `1 + N` is the generating series of the rigid blocks over `q₀`, for the signs `S` or `-S`.
 Assumed: `OrderedCompactness J`; the perturbation `Λ` (`MarkedPerturbation`); the signs `S₀`, `S₁`, `S`.  None of these is proved here. -/
-theorem exists_intertwines_of_ordered (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) (bp : orbits H → Q) :
-    ∃ K : ℝ≥0, ∀ (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α)
+theorem exists_intertwines_of_ordered (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
+    ∃ K : ℝ≥0, ∀ (bp : orbits H → Q) (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α)
       (𝒰₀ 𝒰₁ 𝒰 : Set (BldSpace δ)) (Λ₀ Λ₁ Λ : FormSpace δ → ℚ≥0) (h₀ : ConsistentPerturbation R 𝒰₀ Λ₀) (h₁ : ConsistentPerturbation R 𝒰₁ Λ₁) (h : MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ) (q₀ : Q) (_ : NoLowIndex R 𝒰 Λ q₀) (hq : IsRegularValue R 𝒰 Λ q₀)
-      (S₀ : OrientationSigns R 𝒰₀ Λ₀ (czParity J) bp) (S₁ : OrientationSigns R 𝒰₁ Λ₁ (czParity J) bp) (S : BlockSigns S₀ S₁ 𝒰 Λ q₀) (P : Set S2) (hP : P.ncard = 3),
+      (S₀ : CountSigns R 𝒰₀ Λ₀ (czParity J) bp) (S₁ : CountSigns R 𝒰₁ Λ₁ (czParity J) bp) (S : BlockSigns S₀.toBranchSigns S₁.toBranchSigns 𝒰 Λ q₀) (P : Set S2) (hP : P.ncard = 3),
       ∃ (b₀ : BoundaryIdentity hN (S₀.rigidCount h₀ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR))) (b₁ : BoundaryIdentity hN (S₁.rigidCount h₁ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)))
         (k₀ : S₀.hamiltonian h₀ hn hR (moduliCompact_of_ordered hn hO δ) hN dec ∈ Weyl.hatSub (vars hN (czParity J)) K) (k₁ : S₁.hamiltonian h₁ hn hR (moduliCompact_of_ordered hn hO δ) hN dec ∈ Weyl.hatSub (vars hN (czParity J)) K)
         (hM : Weyl.Elementary (vars hN (czParity J)) K (holMons δ)) (N : Weyl.WHat (vars hN (czParity J)) K) (hf : Weyl.HasFactors (holMons δ) N),
         Weyl.Intertwines ((S₀.rigidCount h₀ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)).hamiltonianHat hN dec k₀ b₀) ((S₁.rigidCount h₁ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)).hamiltonianHat hN dec k₁ b₁) (Weyl.geomUnit hM hf) ∧
-          ∃ S' : BlockSigns S₀ S₁ 𝒰 Λ q₀, (S' = S ∨ S' = S.neg) ∧ ∃ hK : (S'.blockCount h hn hR (moduliCompact_of_ordered hn hO δ) hN (hq.isGenericValue h hn hR)).toDecoWeight.PeriodBound K,
+          ∃ S' : BlockSigns S₀.toBranchSigns S₁.toBranchSigns 𝒰 Λ q₀, (S' = S ∨ S' = S.neg) ∧ ∃ hK : (S'.blockCount h hn hR (moduliCompact_of_ordered hn hO δ) hN (hq.isGenericValue h hn hR)).toDecoWeight.PeriodBound K,
             (S'.blockCount h hn hR (moduliCompact_of_ordered hn hO δ) hN (hq.isGenericValue h hn hR)).series hN (wt (constSphere (H := H) q₀ hP (δ.δ 0).δ))⁻¹ dec hK = 1 + N := by
-  obtain ⟨K, hK⟩ := exists_intertwines_of_marked J hn hN bp
-  exact ⟨K, fun hO δ => hK δ (sftCompactness_of_ordered hn hO δ)⟩
+  obtain ⟨K, hK⟩ := exists_intertwines_of_marked J hn hN
+  exact ⟨K, fun bp hO δ => hK bp δ (sftCompactness_of_ordered hn hO δ)⟩
 
 /-- **The homology does not depend on the perturbation.**  In the situation of `exists_intertwines_of_ordered` the homology rings of the Hamiltonians of `Λ₀` and of `Λ₁` in the second completion are isomorphic, by an isomorphism which is linear over the powers of `ħ` and of `T`.
 Assumed: `OrderedCompactness J`; the perturbation `Λ` for the buildings with one marked sphere; the signs `S₀`, `S₁` and `S`.  None of these is proved here, and it is not shown that the isomorphism is independent of `Λ`, `q₀` and `S`.  `λ`, `ω`, `J`, `δ`, `R` and the base points are fixed. -/
-theorem exists_homologyEquiv_of_ordered (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) (bp : orbits H → Q) :
-    ∃ K : ℝ≥0, ∀ (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α)
+theorem exists_homologyEquiv_of_ordered (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
+    ∃ K : ℝ≥0, ∀ (bp : orbits H → Q) (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α)
       (𝒰₀ 𝒰₁ 𝒰 : Set (BldSpace δ)) (Λ₀ Λ₁ Λ : FormSpace δ → ℚ≥0) (h₀ : ConsistentPerturbation R 𝒰₀ Λ₀) (h₁ : ConsistentPerturbation R 𝒰₁ Λ₁) (_ : MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ) (q₀ : Q) (_ : NoLowIndex R 𝒰 Λ q₀) (_ : IsRegularValue R 𝒰 Λ q₀)
-      (S₀ : OrientationSigns R 𝒰₀ Λ₀ (czParity J) bp) (S₁ : OrientationSigns R 𝒰₁ Λ₁ (czParity J) bp) (_ : BlockSigns S₀ S₁ 𝒰 Λ q₀),
+      (S₀ : CountSigns R 𝒰₀ Λ₀ (czParity J) bp) (S₁ : CountSigns R 𝒰₁ Λ₁ (czParity J) bp) (_ : BlockSigns S₀.toBranchSigns S₁.toBranchSigns 𝒰 Λ q₀),
       ∃ (b₀ : BoundaryIdentity hN (S₀.rigidCount h₀ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR))) (b₁ : BoundaryIdentity hN (S₁.rigidCount h₁ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)))
         (k₀ : S₀.hamiltonian h₀ hn hR (moduliCompact_of_ordered hn hO δ) hN dec ∈ Weyl.hatSub (vars hN (czParity J)) K) (k₁ : S₁.hamiltonian h₁ hn hR (moduliCompact_of_ordered hn hO δ) hN dec ∈ Weyl.hatSub (vars hN (czParity J)) K),
         ((S₀.rigidCount h₀ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)).hamiltonianHat hN dec k₀ b₀).IsoOverHT ((S₁.rigidCount h₁ hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)).hamiltonianHat hN dec k₁ b₁) := by
-  obtain ⟨K, hK⟩ := exists_homologyEquiv_of_marked J hn hN bp
-  exact ⟨K, fun hO δ => hK δ (sftCompactness_of_ordered hn hO δ)⟩
+  obtain ⟨K, hK⟩ := exists_homologyEquiv_of_marked J hn hN
+  exact ⟨K, fun bp hO δ => hK bp δ (sftCompactness_of_ordered hn hO δ)⟩
 
 end SFT
