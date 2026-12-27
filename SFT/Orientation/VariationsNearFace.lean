@@ -7,7 +7,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 * `ChartData.eventually_const_le`: near the centre of a chart the constants of the plumbing are small.
 * `CentreSetup.hasThinNecks`: at a building with one floor and without nodes they are different from `0`.
-* **`eventually_near_injective`**: the compensation of the values at the anchors keeps the orientation class: `1 + t R` is injective for `0 ≤ t ≤ 1`, for all `p₀' = (r, a, v₀)` near the centre with `r_l ≠ 0`.
+* **`eventually_near_injective`**: the compensation of the values at the anchors keeps the orientation class: `1 + t R` is injective for `0 ≤ t ≤ 1`, for all `p₀'` near the centre with `r_l ≠ 0`, whose maps off the discs and deformation parameters are those of the centre.
 -/
 
 set_option autoImplicit false
@@ -64,16 +64,16 @@ variable {𝒞 : ChartData δ → Prop} [HasProperEmbedding E Q] {𝒬 : Polyfol
 
 include S in
 /-- **The necks of `p₀'` are thin**: `y` has no nodes, so all constants of the plumbing are different from `0`. -/
-theorem CentreSetup.hasThinNecks (C : Perturbation.Change S.T.i.X X' hp' Φ₀) (hv : p₀'.1.2.2 = X'.v₀) (h0 : p₀'.2 = 0) {ε : ℝ}
+theorem CentreSetup.hasThinNecks (C : Perturbation.Change S.T.i.X X' hp' Φ₀) (hv : ∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) (h0 : p₀'.2 = 0) {ε : ℝ}
     (hε : ∀ c' x, ‖(frozenBase (short_exponential (X'.𝓕.T.F c')) (X'.𝓕.parO p₀' c')).c₀.at' x‖ ≤ ε) : X'.HasThinNecks p₀' ε := by
   have := S.node; have := S.iface
   refine ⟨hv, h0, fun c' x => ⟨fun h => ?_, hε c' x⟩⟩
   obtain ⟨c, rfl⟩ := C.D.e.surjective c'
   exact Perturbation.Change.par_ne_zero_of_nodalPts (C.nodalPts_glued S.T.i.X.nodalPts_eq_empty c) (nodeOf x) (gluingConst_eq_zero_iff.1 ((frozenBase_at_eq_zero (short_exponential (X'.𝓕.T.F (C.D.e c))) (X'.𝓕.parO p₀' (C.D.e c))).1 h))
 
-/-- **`1 + t R` is injective near the face.** Let `F` be a set of points with constraints on the trivial cylinders of `X'`. For all `p₀'` near the centre of `X'` whose maps and deformation parameters are those of the centre and whose parameters `r_l` are different from `0`: `1 + t R` is injective for `0 ≤ t ≤ 1`, `R` the compensation of the values at the anchors at the building `y ≅ Ψ'(p₀')`. The neighbourhood depends only on `X'` and `F`. -/
+/-- **`1 + t R` is injective near the face.** Let `F` be a set of points with constraints on the trivial cylinders of `X'`. For all `p₀'` near the centre of `X'` whose maps off the discs and deformation parameters are those of the centre and whose parameters `r_l` are different from `0`: `1 + t R` is injective for `0 ≤ t ≤ 1`, `R` the compensation of the values at the anchors at the building `y ≅ Ψ'(p₀')`. The neighbourhood depends only on `X'` and `F`. -/
 theorem eventually_near_injective (X' : ChartData δ) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) (hsp : ∀ c, IsSplit (X'.𝓕.S.G c).𝔡) (F : Finset (NodedSurface.sigma X'.Y).S) (hF : F ⊆ X'.K.pts) (hFc : ∀ z ∈ F, X'.B.IsTrivialCyl z) :
-    ∀ᶠ p₀' in 𝓝 X'.center, p₀'.1.2.2 = X'.v₀ → p₀'.2 = 0 → (∀ l, p₀'.1.1 l ≠ 0) → ∀ {y₀ : a.S.A.Obj} {hy₀ : y₀ ∈ a.S.A.X.PObj.smoothSet} (S : CentreSetup a 𝔉 bp hy₀) {hp' : p₀' ∈ X'.O} {Φ₀ : Building.Iso (S.T.i.X.glued S.T.i.X.center S.T.i.X.center_mem) (X'.glued p₀' hp')} (C : Perturbation.Change S.T.i.X X' hp' Φ₀)
+    ∀ᶠ p₀' in 𝓝 X'.center, (∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) → p₀'.2 = 0 → (∀ l, p₀'.1.1 l ≠ 0) → ∀ {y₀ : a.S.A.Obj} {hy₀ : y₀ ∈ a.S.A.X.PObj.smoothSet} (S : CentreSetup a 𝔉 bp hy₀) {hp' : p₀' ∈ X'.O} {Φ₀ : Building.Iso (S.T.i.X.glued S.T.i.X.center S.T.i.X.center_mem) (X'.glued p₀' hp')} (C : Perturbation.Change S.T.i.X X' hp' Φ₀)
       [Nonempty S.T.i.X.Srf.S] [Nonempty (NodedSurface.sigma (X'.glPieces p₀')).S],
       ∀ {Z : Set S.T.i.X.Srf.S} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CompleteSpace V] {𝒱 : DomainVar S.T.i.X.Srf.j Z V} {R : NeckVars X'.𝓕 p₀' →L[ℝ] NeckVars X'.𝓕 p₀'},
       IsAnchorMap 𝒱 C.glVar (S.glFree C F hF) (emC S.T.i.X.L) S.T.i.X.B.a S.T.i.X.B.u R → Z.Finite → C.glIso.φ ⁻¹' {x | x.2 ∈ ((X'.𝓕.T.F x.1).surf .exponential (X'.𝓕.parO p₀' x.1)).Z} = Z ∪ range (S.glFree C F hF).pt → (∀ p, (S.glFree C F hF).pt p ∉ Z) →

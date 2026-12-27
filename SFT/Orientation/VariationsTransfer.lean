@@ -10,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 Let `y` be a building with one floor and without nodes, isomorphic to the member `Ψ'(p₀')` of a chart `X'` centred at a building with several floors.
 
 * **`exists_glBack`**: the derivative of the local inverse of the projection to a glued surface, off the discs.
-* **`CentreSetup.map_glPoint`**: if the maps of `p₀'` are those of the centre, then the maps of `y` off the discs are those of the centre, up to a shift on every floor.
+* **`CentreSetup.map_glPoint`**: if the maps of `p₀'` off the discs are those of the centre, then the maps of `y` off the discs are those of the centre, up to a shift on every floor.
 * `CentreSetup.glFld`: the field on the pieces of `X'` which comes from a field on `y`; **`CentreSetup.exists_deriv_glPoint`**: the derivatives of the maps of `y` are those of the maps at the centre of `X'`, composed with an isomorphism which takes a field `Y` to `glFld Y`.
 -/
 
@@ -122,15 +122,14 @@ theorem _root_.SFT.ChartData.eventually_offDiscs {x : (NodedSurface.sigma X'.Y).
   refine (congrArg (Filter.Eventually _) (nhds_pieceMk c p)).mpr (eventually_map.2 ?_)
   exact (X'.𝓕.S.G c).𝒟.isClosed_union.isOpen_compl.mem_nhds hx
 
-/-- **The maps of `y` at the points off the discs**, if the maps of `p₀'` are those of the centre of `X'`: they are the maps of the building at the centre of `X'`, up to a shift on every floor. -/
-theorem map_glPoint (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : p₀'.1.2.2 = X'.v₀) {x : (NodedSurface.sigma X'.Y).S} (hx : Perturbation.Change.OffDiscs X' x) (hxp : x ∉ X'.B.punct) :
+/-- **The maps of `y` at the points off the discs**, if the maps of `p₀'` off the discs are those of the centre of `X'`: they are the maps of the building at the centre of `X'`, up to a shift on every floor. -/
+theorem map_glPoint (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : ∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) {x : (NodedSurface.sigma X'.Y).S} (hx : Perturbation.Change.OffDiscs X' x) (hxp : x ∉ X'.B.punct) :
     S.T.i.X.B.a (S.glPoint C x) = X'.B.a x + (gluedShift p₀'.1.1 (flo X'.hB x) + C.M.lev X'.lam S.T.i.X.center 0) ∧ S.T.i.X.B.u (S.glPoint C x) = X'.B.u x := by
   have := S.top; have := S.node; have := S.iface
   let p : S.Corr C := S.corrOf C hx hxp
   have hp : p.1.2 ∉ S.T.i.X.B.punct := fun h => Corr.notMem_pts S C p ((mem_pts_iff S.T.i.X.hB).2 (Or.inl h))
   have e0 : uOf p₀' x = (X'.B.a x, X'.L.emb (X'.B.u x)) := by
-    have h : uOf p₀' x = mapOf δ X'.𝓕.𝔅 X'.L X'.hB p₀'.1.2.2 x := rfl
-    rw [h, hv]; exact X'.h₀.1 _ hxp
+    rw [hv x hx hxp]; exact X'.h₀.1 _ hxp
   constructor
   · have h1 := (C.eventually_value S.T.i.X.nodalPts_eq_empty hr S.top_eq p.2.1 p.2.2.1 p.2.2.2).self_of_nhds S.T.i.X.center_mem
     rw [C.f_center, C.parAt_center, sub_self, (C.tendsto_bkB S.T.i.X.nodalPts_eq_empty p.1.2).1] at h1
@@ -160,7 +159,7 @@ theorem _root_.SFT.ChartData.parO_snd_eq_zero (hp' : p₀' ∈ X'.O) (h0 : p₀'
   exact congrFun h0 c'
 
 /-- **The derivatives of the maps of `y`** at a point off the discs: there is an isomorphism `T` of the tangent spaces which takes the fields on `y` to the fields on the pieces of `X'`, and the derivatives of the maps of `y` are those of the maps at the centre of `X'`, composed with `T`. -/
-theorem exists_deriv_glPoint (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : p₀'.1.2.2 = X'.v₀) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) {x : (NodedSurface.sigma X'.Y).S} (hx : Perturbation.Change.OffDiscs X' x) (hxp : x ∉ X'.B.punct) :
+theorem exists_deriv_glPoint (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : ∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) {x : (NodedSurface.sigma X'.Y).S} (hx : Perturbation.Change.OffDiscs X' x) (hxp : x ∉ X'.B.punct) :
     ∃ T : E2 →L[ℝ] E2, Bijective T ∧ (∀ Y : S.T.i.X.Srf.S → E2, T ((1 / 2 : ℝ) • S.T.i.X.Srf.j.J (S.glPoint C x) (Y (S.glPoint C x))) = (1 / 2 : ℝ) • (NodedSurface.sigma X'.Y).j.J x (S.glFld C Y x)) ∧
       (∀ v : E2, (mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) S.T.i.X.B.a (S.glPoint C x) : E2 →L[ℝ] ℝ) v = (mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) X'.B.a x : E2 →L[ℝ] ℝ) (T v)) ∧
       ∀ {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] (h : Q → G), ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ h →

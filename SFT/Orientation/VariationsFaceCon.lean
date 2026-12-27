@@ -7,7 +7,7 @@ import SFT.Orientation.BreakConstraints
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3; Hofer–Wysocki–Zehnder, *Applications of Polyfold Theory I* (Memoirs AMS 248, no. 1179), §2.1.
 
 * `CentreSetup.NearFaceCon`: the conditions under which the variations and the constants of the glued building are functions of those of the floors: transversality, the marked points, no holomorphic vector fields, and the compensation of the values at the anchors.
-* **`eventually_nearFaceCon`**: they hold for all `p₀' = (r, a, v₀)` near the centre of the chart at the face with `r_l ≠ 0`.
+* **`eventually_nearFaceCon`**: they hold for all `p₀'` near the centre of the chart at the face with `r_l ≠ 0`, whose maps off the discs and deformation parameters are those of the centre.
 -/
 
 set_option autoImplicit false
@@ -66,9 +66,9 @@ structure CentreSetup.NearFaceCon [Nonempty S.T.i.X.Srf.S] [Nonempty (NodedSurfa
   level : ∀ {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CompleteSpace V] (𝒱 : DomainVar S.T.i.X.Srf.j (S.T.i.X.B.special ∪ range (S.glCon C hc X'.keptF_subset X'.lev_keptF j).pt) V) (ju jv : Fin (X'.B.top + 1)),
     ∃ μ : NeckVars X'.𝓕 p₀' →L[ℝ] (Fin (S.T.i.X.B.top + 1) → ℝ), IsLevelMap 𝒱 C.glVar (S.glLevels C hc ju) (S.glLevels C hc jv) (emC S.T.i.X.L) S.T.i.X.B.a S.T.i.X.B.u μ
 
-/-- **The conditions hold near the face.** Let `X'` be a chart whose centre is smooth, with deformations chosen component by component, and let each trivial cylinder of its centre meet a component which is not a trivial cylinder at an interface. For all `p₀' = (r, a, v₀)` near the centre with `r_l ≠ 0`, and every building `y ≅ Ψ'(p₀')` with one floor, without nodes and without trivial cylinders: the conditions `NearFaceCon` hold. The neighbourhood depends only on `X'`. -/
+/-- **The conditions hold near the face.** Let `X'` be a chart whose centre is smooth, with deformations chosen component by component, and let each trivial cylinder of its centre meet a component which is not a trivial cylinder at an interface. For all `p₀'` near the centre with `r_l ≠ 0`, whose maps off the discs and deformation parameters are those of the centre, and every building `y ≅ Ψ'(p₀')` with one floor, without nodes and without trivial cylinders: the conditions `NearFaceCon` hold. The neighbourhood depends only on `X'`. -/
 theorem eventually_nearFaceCon (X' : ChartData δ) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) (hsp : ∀ c, IsSplit (X'.𝓕.S.G c).𝔡) (hs : X'.B.CylSeparated) :
-    ∀ᶠ p₀' in 𝓝 X'.center, p₀'.1.2.2 = X'.v₀ → p₀'.2 = 0 → (∀ l, p₀'.1.1 l ≠ 0) → ∀ {y₀ : a.S.A.Obj} {hy₀ : y₀ ∈ a.S.A.X.PObj.smoothSet} (S : CentreSetup a 𝔉 bp hy₀) {hp' : p₀' ∈ X'.O} {Φ₀ : Building.Iso (S.T.i.X.glued S.T.i.X.center S.T.i.X.center_mem) (X'.glued p₀' hp')} (C : Perturbation.Change S.T.i.X X' hp' Φ₀)
+    ∀ᶠ p₀' in 𝓝 X'.center, (∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) → p₀'.2 = 0 → (∀ l, p₀'.1.1 l ≠ 0) → ∀ {y₀ : a.S.A.Obj} {hy₀ : y₀ ∈ a.S.A.X.PObj.smoothSet} (S : CentreSetup a 𝔉 bp hy₀) {hp' : p₀' ∈ X'.O} {Φ₀ : Building.Iso (S.T.i.X.glued S.T.i.X.center S.T.i.X.center_mem) (X'.glued p₀' hp')} (C : Perturbation.Change S.T.i.X X' hp' Φ₀)
       (hc : S.T.i.X.floorLev.cyl = ∅) (j : Fin (X'.B.top + 1)) [Nonempty S.T.i.X.Srf.S] [Nonempty (NodedSurface.sigma (X'.glPieces p₀')).S], S.NearFaceCon C hc j := by
   classical
   filter_upwards [eventually_near_injective (a := a) (bp := bp) (𝔉 := 𝔉) X' h' hsp X'.cylF X'.cylF_subset fun z hz => (Finset.mem_filter.1 hz).2] with p₀' hp hv h0 hr y₀ hy₀ S hp' Φ₀ C hc j _ _

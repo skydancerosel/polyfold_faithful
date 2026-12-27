@@ -9,7 +9,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 Let `y` be a building with one floor and without nodes, isomorphic to the member `Ψ'(p₀')` of a chart `X'` centred at a building with several floors, and let `F` be a set of points with constraints on the trivial cylinders of `X'`.
 
-* `ChartData.HasThinNecks`: the maps and the deformation parameters of `p₀'` are those of the centre, and the constants of the plumbing are at most `ε` and not `0`.
+* `ChartData.HasThinNecks`: the maps of `p₀'` off the discs and its deformation parameters are those of the centre, and the constants of the plumbing are at most `ε` and not `0`.
 * **`ChartData.exists_piece_bound`**: the bound for the fields on the pieces of `X'`.
 * **`CentreSetup.bijective_glConL`**, `CentreSetup.glFree_isTransversal`: the maps of `y` are transversal to the constraints which come from points of `X'`.
 * **`exists_thin_anchorVal`**: the values which come from the anchors are at most half of the constraints at the points `F`, if the necks are thin; **`exists_thin_injective`**: then `1 + t R` is injective for `0 ≤ t ≤ 1`, `R` the compensation of these values.
@@ -41,9 +41,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 namespace ChartData
 
-/-- **The member `p₀'` of the chart has thin necks**: the maps and the deformation parameters are those of the centre, all nodal pairs are glued, and the constants of the plumbing are at most `ε`. -/
+/-- **The member `p₀'` of the chart has thin necks**: the maps off the discs and the deformation parameters are those of the centre, all nodal pairs are glued, and the constants of the plumbing are at most `ε`. -/
 def HasThinNecks (X' : ChartData δ) (p₀' : X'.Sp 0) (ε : ℝ) : Prop :=
-  p₀'.1.2.2 = X'.v₀ ∧ p₀'.2 = 0 ∧ ∀ c' x, (frozenBase (short_exponential (X'.𝓕.T.F c')) (X'.𝓕.parO p₀' c')).c₀.at' x ≠ 0 ∧ ‖(frozenBase (short_exponential (X'.𝓕.T.F c')) (X'.𝓕.parO p₀' c')).c₀.at' x‖ ≤ ε
+  (∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) ∧ p₀'.2 = 0 ∧ ∀ c' x, (frozenBase (short_exponential (X'.𝓕.T.F c')) (X'.𝓕.parO p₀' c')).c₀.at' x ≠ 0 ∧ ‖(frozenBase (short_exponential (X'.𝓕.T.F c')) (X'.𝓕.parO p₀' c')).c₀.at' x‖ ≤ ε
 
 /-- **The bound on the pieces of the building at the face.** -/
 theorem exists_piece_bound (X' : ChartData δ) (hsp : ∀ c, IsSplit (X'.𝓕.S.G c).𝔡) :
@@ -125,7 +125,7 @@ namespace CentreSetup
 /-! ## 2. Transversality at the points of the glued building -/
 
 /-- **The constraint at the point of `y` which corresponds to `z`**, on the derivative of the maps of `y`: it is the constraint at `z` for the maps at the centre of `X'`, composed with an isomorphism. -/
-theorem exists_glConL_tan (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : p₀'.1.2.2 = X'.v₀) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) {z : (NodedSurface.sigma X'.Y).S} (hz : z ∈ X'.K.pts) :
+theorem exists_glConL_tan (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : ∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) {z : (NodedSurface.sigma X'.Y).S} (hz : z ∈ X'.K.pts) :
     ∃ T : E2 →L[ℝ] E2, Bijective T ∧ (∀ Y : S.T.i.X.Srf.S → E2, T ((1 / 2 : ℝ) • S.T.i.X.Srf.j.J (S.glPoint C z) (Y (S.glPoint C z))) = (1 / 2 : ℝ) • (NodedSurface.sigma X'.Y).j.J z (S.glFld C Y z)) ∧
       ∀ v : E2, S.glConL C z (S.T.i.X.Srf.d (ambMap (emC S.T.i.X.L) S.T.i.X.B.a S.T.i.X.B.u) (S.glPoint C z) v) = X'.conTan z (T v) := by
   obtain ⟨h1, h2⟩ := ChartData.off_con hz
@@ -140,12 +140,12 @@ theorem exists_glConL_tan (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : p₀'.1.2.2 = X'
   exact congrArg (fun T : E2 →L[ℝ] _ => T v) ((((X'.K.type z).H.hasMFDerivAt (S.T.i.X.B.u (S.glPoint C z))).comp (S.glPoint C z) hu.hasMFDerivAt).mfderiv).symm
 
 /-- **The maps of `y` are transversal to the constraints which come from points of `X'`.** -/
-theorem bijective_glConL (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : p₀'.1.2.2 = X'.v₀) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) {z : (NodedSurface.sigma X'.Y).S} (hz : z ∈ X'.K.pts) :
+theorem bijective_glConL (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : ∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) {z : (NodedSurface.sigma X'.Y).S} (hz : z ∈ X'.K.pts) :
     Bijective (S.glConL C z ∘L (S.T.i.X.Srf.d (ambMap (emC S.T.i.X.L) S.T.i.X.B.a S.T.i.X.B.u) (S.glPoint C z) : E2 →L[ℝ] ℝ × (Fin S.T.i.X.N → ℝ))) := by
   obtain ⟨T, t1, -, t3⟩ := S.exists_glConL_tan C hr hv h0 h' hz
   exact (show ⇑(S.glConL C z ∘L (S.T.i.X.Srf.d (ambMap (emC S.T.i.X.L) S.T.i.X.B.a S.T.i.X.B.u) (S.glPoint C z) : E2 →L[ℝ] ℝ × (Fin S.T.i.X.N → ℝ))) = X'.conTan z ∘ T from funext t3) ▸ (X'.conTan_bijective h' hz).comp t1
 
-theorem glFree_isTransversal {F : Finset (NodedSurface.sigma X'.Y).S} (hF : F ⊆ X'.K.pts) (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : p₀'.1.2.2 = X'.v₀) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) :
+theorem glFree_isTransversal {F : Finset (NodedSurface.sigma X'.Y).S} (hF : F ⊆ X'.K.pts) (hr : ∀ l, p₀'.1.1 l ≠ 0) (hv : ∀ x, Perturbation.Change.OffDiscs X' x → x ∉ X'.B.punct → uOf p₀' x = uOf X'.center x) (h0 : p₀'.2 = 0) (h' : (endSystem δ X'.hB).IsSmoothCylMap J.Jtilde X'.B.a X'.B.u) :
     (S.glFree C F hF).IsTransversal (emC S.T.i.X.L) S.T.i.X.B.a S.T.i.X.B.u := fun z => S.bijective_glConL C hr hv h0 h' (hF z.2)
 
 /-! ## 3. The bound at the glued building -/

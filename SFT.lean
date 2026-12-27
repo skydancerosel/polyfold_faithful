@@ -947,9 +947,11 @@ import SFT.Invariance.DegreeSign
 import SFT.Invariance.FaceCoordinates
 import SFT.Invariance.FaceEquation
 import SFT.Invariance.FloorBranches
+import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
 import SFT.Invariance.FloorLimit
 import SFT.Invariance.FloorPartition
+import SFT.Invariance.FloorValues
 import SFT.Invariance.FrameBasePoints
 import SFT.Invariance.FrameSign
 import SFT.Invariance.GeometricExample
@@ -1183,6 +1185,7 @@ import SFT.Orientation.CapSum
 import SFT.Orientation.CentreConst
 import SFT.Orientation.CentreDeco
 import SFT.Orientation.CentreDeriv
+import SFT.Orientation.CentreEmbedding
 import SFT.Orientation.CentreFamily
 import SFT.Orientation.CentreFloor
 import SFT.Orientation.CentreForms
@@ -1257,10 +1260,14 @@ import SFT.Orientation.EndExchangeMap
 import SFT.Orientation.EndRates
 import SFT.Orientation.EndUnion
 import SFT.Orientation.ExchangePath
+import SFT.Orientation.FaceCentre
+import SFT.Orientation.FaceCentreRead
 import SFT.Orientation.FaceExample
 import SFT.Orientation.FacePoint
 import SFT.Orientation.FaceProduct
+import SFT.Orientation.FaceRead
 import SFT.Orientation.FaceReference
+import SFT.Orientation.FaceStab
 import SFT.Orientation.Family
 import SFT.Orientation.FillDeriv
 import SFT.Orientation.FillGlue
@@ -1287,6 +1294,7 @@ import SFT.Orientation.FloorDense
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FloorFlow
 import SFT.Orientation.FloorForm
+import SFT.Orientation.FloorGluingLevels
 import SFT.Orientation.FloorIndep
 import SFT.Orientation.FloorIso
 import SFT.Orientation.FloorKodaira
@@ -1322,6 +1330,8 @@ import SFT.Orientation.GlueLaws
 import SFT.Orientation.GlueLevels
 import SFT.Orientation.GlueLevelsAnchor
 import SFT.Orientation.GlueRotation
+import SFT.Orientation.GluedCentre
+import SFT.Orientation.GluedConstraintOr
 import SFT.Orientation.GluedLine
 import SFT.Orientation.GluedLineLimit
 import SFT.Orientation.GluedMatch
@@ -1330,6 +1340,7 @@ import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
 import SFT.Orientation.InterfaceConstants
 import SFT.Orientation.JoinCylinders
+import SFT.Orientation.JoinDeco
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.KeptPoints
 import SFT.Orientation.LevelShear
@@ -1343,6 +1354,7 @@ import SFT.Orientation.LocalFrames
 import SFT.Orientation.LocalGlue
 import SFT.Orientation.LocalMap
 import SFT.Orientation.LocalPoints
+import SFT.Orientation.LoopChart
 import SFT.Orientation.ManyCylinders
 import SFT.Orientation.MapIso
 import SFT.Orientation.MapOr
@@ -1369,6 +1381,7 @@ import SFT.Orientation.NeckCapBlock
 import SFT.Orientation.NeckCapMap
 import SFT.Orientation.NeckCapV
 import SFT.Orientation.NeckCaps
+import SFT.Orientation.NeckChartStab
 import SFT.Orientation.NeckChoice
 import SFT.Orientation.NeckCoef
 import SFT.Orientation.NeckCoefRate
@@ -1405,6 +1418,7 @@ import SFT.Orientation.NeckLocal
 import SFT.Orientation.NeckLoopEq
 import SFT.Orientation.NeckMapBundle
 import SFT.Orientation.NeckMapRate
+import SFT.Orientation.NeckMarkers
 import SFT.Orientation.NeckMatchStab
 import SFT.Orientation.NeckNear
 import SFT.Orientation.NeckOffForms
@@ -1435,13 +1449,16 @@ import SFT.Orientation.PairEnds
 import SFT.Orientation.PairExchange
 import SFT.Orientation.PathConstraints
 import SFT.Orientation.PathFactor
+import SFT.Orientation.PathFibre
 import SFT.Orientation.PathGlue
+import SFT.Orientation.PathIndep
 import SFT.Orientation.PathMultiply
 import SFT.Orientation.PathPush
 import SFT.Orientation.PathRead
 import SFT.Orientation.PathSection
 import SFT.Orientation.PathSections
 import SFT.Orientation.PathShift
+import SFT.Orientation.PathSub
 import SFT.Orientation.PointChoice
 import SFT.Orientation.PointConst
 import SFT.Orientation.PointConstraint
@@ -1463,6 +1480,7 @@ import SFT.Orientation.RelatedIso
 import SFT.Orientation.RelatedPush
 import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetractRead
+import SFT.Orientation.RetractStab
 import SFT.Orientation.RotatedOperator
 import SFT.Orientation.RotationFamily
 import SFT.Orientation.RotationNear
@@ -1478,6 +1496,7 @@ import SFT.Orientation.StabLocal
 import SFT.Orientation.StabNeck
 import SFT.Orientation.StabSplit
 import SFT.Orientation.StabStrong
+import SFT.Orientation.StabVary
 import SFT.Orientation.StackExt
 import SFT.Orientation.StackOrder
 import SFT.Orientation.StrongConj
