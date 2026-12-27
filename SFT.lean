@@ -318,6 +318,9 @@ import SFT.Building.PairCoretraction
 import SFT.Building.PairReading
 import SFT.Building.PairRotation
 import SFT.Building.ParamAction
+import SFT.Building.Pieces
+import SFT.Building.PiecesAgree
+import SFT.Building.PiecesEmbedding
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
@@ -333,6 +336,8 @@ import SFT.Building.SphereSurface
 import SFT.Building.SplitDeformation
 import SFT.Building.SplitFamily
 import SFT.Building.StabilizingPoints
+import SFT.Building.Stack
+import SFT.Building.StackCut
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
 import SFT.Building.TargetRetraction
