@@ -464,7 +464,9 @@ import SFT.Building.NeckCorrection
 import SFT.Building.NeckCut
 import SFT.Building.NeckEmbedding
 import SFT.Building.NeckEnergy
+import SFT.Building.NeckExample
 import SFT.Building.NeckGradient
+import SFT.Building.NeckLimit
 import SFT.Building.NeckLinFill
 import SFT.Building.NeckNear
 import SFT.Building.NeckPair
