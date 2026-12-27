@@ -1298,6 +1298,7 @@ import SFT.Perturbation.PieceFormsBundleChange
 import SFT.Perturbation.PieceFormsChange
 import SFT.Perturbation.PieceFormsCut
 import SFT.Perturbation.PieceFormsInverse
+import SFT.Perturbation.PieceFormsJoin
 import SFT.Perturbation.PieceFormsOneChart
 import SFT.Perturbation.PieceFormsOp
 import SFT.Perturbation.PieceFormsPoint
