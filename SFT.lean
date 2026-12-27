@@ -19,6 +19,8 @@ import SFT.Building.AreaInvariance
 import SFT.Building.AreaLocal
 import SFT.Building.AreaStrip
 import SFT.Building.AreaTarget
+import SFT.Building.BreakingMaps
+import SFT.Building.BreakingSequence
 import SFT.Building.Building
 import SFT.Building.BuildingAut
 import SFT.Building.BuildingChangeJ
@@ -547,6 +549,7 @@ import SFT.Building.PubBuildingIff
 import SFT.Building.PubLim
 import SFT.Building.PubLimSides
 import SFT.Building.PunctureTransition
+import SFT.Building.RadialCompression
 import SFT.Building.RegularizingCharts
 import SFT.Building.RelativePrimitive
 import SFT.Building.RestrictFamily
