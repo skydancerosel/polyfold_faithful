@@ -755,6 +755,11 @@ import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
 import SFT.Perturbation.DiscCombination
+import SFT.Perturbation.DiscField
+import SFT.Perturbation.DiscFieldChart
+import SFT.Perturbation.DiscFieldForm
+import SFT.Perturbation.DiscFieldGerm
+import SFT.Perturbation.DiscFieldLift
 import SFT.Perturbation.EndBlindChart
 import SFT.Perturbation.EndBlindClass
 import SFT.Perturbation.EndBlindDeep
