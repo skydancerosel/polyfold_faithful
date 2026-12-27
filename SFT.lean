@@ -407,6 +407,14 @@ import SFT.Building.PiecesNearLoops
 import SFT.Building.PiecesNearNeck
 import SFT.Building.PiecesNearRead
 import SFT.Building.PiecesNearThrough
+import SFT.Building.PiecesNearWalk
+import SFT.Building.PiecesNearWalkBack
+import SFT.Building.PiecesNearWalkConst
+import SFT.Building.PiecesNearWalkEnds
+import SFT.Building.PiecesNearWalkExists
+import SFT.Building.PiecesNearWalkNatural
+import SFT.Building.PiecesNearWalkNecks
+import SFT.Building.PiecesNearWalkPhase
 import SFT.Building.PiecesNearWitness
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
