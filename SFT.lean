@@ -1119,6 +1119,7 @@ import SFT.Orbit.Submersion
 import SFT.Orbit.TraceTerms
 import SFT.Orientation.BlockAtFace
 import SFT.Orientation.BlockKernel
+import SFT.Orientation.BreakCylinder
 import SFT.Orientation.BreakFace
 import SFT.Orientation.BreakLevels
 import SFT.Orientation.BreakPoints
@@ -1393,6 +1394,7 @@ import SFT.Orientation.VariationsPar
 import SFT.Orientation.VariationsPieces
 import SFT.Orientation.VariationsRemove
 import SFT.Orientation.VariationsRing
+import SFT.Orientation.VariationsShort
 import SFT.Orientation.VariationsSmall
 import SFT.Orientation.VariationsSum
 import SFT.Orientation.VariationsTwist
