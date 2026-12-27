@@ -350,6 +350,7 @@ import SFT.Building.MapSpaceShift
 import SFT.Building.MapSpaceTransition
 import SFT.Building.MapSuperposition
 import SFT.Building.MarksStable
+import SFT.Building.MatchCount
 import SFT.Building.ModelBundle
 import SFT.Building.MovedFunction
 import SFT.Building.MovedGerm
@@ -456,7 +457,9 @@ import SFT.Building.SplitDeformation
 import SFT.Building.SplitFamily
 import SFT.Building.StabilizingPoints
 import SFT.Building.Stack
+import SFT.Building.StackCount
 import SFT.Building.StackCut
+import SFT.Building.StackIso
 import SFT.Building.StraightenDomain
 import SFT.Building.StraightenDomainCore
 import SFT.Building.StraightenDomainDiscs
