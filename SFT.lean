@@ -947,6 +947,7 @@ import SFT.Invariance.HolomorphicMonomials
 import SFT.Invariance.MarkedBlock
 import SFT.Invariance.MarkedConstant
 import SFT.Invariance.MarkedGermValue
+import SFT.Invariance.MarkedInterleave
 import SFT.Invariance.MarkedLaws
 import SFT.Invariance.MarkedMean
 import SFT.Invariance.MarkedOpen
@@ -966,6 +967,7 @@ import SFT.Invariance.Scalars
 import SFT.Invariance.SheetOperator
 import SFT.Invariance.SheetRegular
 import SFT.Invariance.SheetSard
+import SFT.Invariance.SphereFloorStratum
 import SFT.Invariance.SphereSign
 import SFT.Lift.AdmissibleExample
 import SFT.Lift.AdmissiblePart
