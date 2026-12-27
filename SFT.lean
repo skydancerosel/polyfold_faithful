@@ -951,6 +951,7 @@ import SFT.Invariance.FaceEquationRead
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
+import SFT.Invariance.FloorGermCompare
 import SFT.Invariance.FloorGermShift
 import SFT.Invariance.FloorGluing
 import SFT.Invariance.FloorJoin
@@ -971,6 +972,7 @@ import SFT.Invariance.HomologyInvariance
 import SFT.Invariance.IndexForms
 import SFT.Invariance.JoinGerm
 import SFT.Invariance.JoinSplitting
+import SFT.Invariance.JoinWitness
 import SFT.Invariance.KernelSplitting
 import SFT.Invariance.MarkedBlock
 import SFT.Invariance.MarkedConstant
@@ -1171,11 +1173,13 @@ import SFT.Orientation.BreakCorrect
 import SFT.Orientation.BreakCylinder
 import SFT.Orientation.BreakFace
 import SFT.Orientation.BreakField
+import SFT.Orientation.BreakFormValues
 import SFT.Orientation.BreakFredholm
 import SFT.Orientation.BreakGerm
 import SFT.Orientation.BreakLevels
 import SFT.Orientation.BreakPoints
 import SFT.Orientation.BreakRead
+import SFT.Orientation.BreakReal
 import SFT.Orientation.BreakRelated
 import SFT.Orientation.BreakValues
 import SFT.Orientation.BreakVelocity
@@ -1198,6 +1202,7 @@ import SFT.Orientation.CentreConst
 import SFT.Orientation.CentreDeco
 import SFT.Orientation.CentreDeriv
 import SFT.Orientation.CentreEmbedding
+import SFT.Orientation.CentreEmbeddingChange
 import SFT.Orientation.CentreFamily
 import SFT.Orientation.CentreFloor
 import SFT.Orientation.CentreForms
@@ -1331,6 +1336,7 @@ import SFT.Orientation.FrameChart
 import SFT.Orientation.FrameComplex
 import SFT.Orientation.FrameEnds
 import SFT.Orientation.FreeBase
+import SFT.Orientation.FreeConstants
 import SFT.Orientation.FreeEnds
 import SFT.Orientation.FreePoints
 import SFT.Orientation.FullChart
@@ -1351,11 +1357,13 @@ import SFT.Orientation.GluedLine
 import SFT.Orientation.GluedLineLimit
 import SFT.Orientation.GluedMatch
 import SFT.Orientation.GluedSectionDeriv
+import SFT.Orientation.GluingBefore
 import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
 import SFT.Orientation.InterfaceConstants
 import SFT.Orientation.JoinCylinders
 import SFT.Orientation.JoinDeco
+import SFT.Orientation.JoinWords
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.KeptPoints
 import SFT.Orientation.LevelShear
@@ -1459,6 +1467,7 @@ import SFT.Orientation.NeckSurfGlue
 import SFT.Orientation.NeckTail
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.NeckWindow
+import SFT.Orientation.NeckWords
 import SFT.Orientation.NormFamily
 import SFT.Orientation.OddPairs
 import SFT.Orientation.OrbitFrames
@@ -1493,6 +1502,7 @@ import SFT.Orientation.PointTransfer
 import SFT.Orientation.PointVelocity
 import SFT.Orientation.ProductKernel
 import SFT.Orientation.PunctureTwist
+import SFT.Orientation.ReadChange
 import SFT.Orientation.ReadKernel
 import SFT.Orientation.RelatedIso
 import SFT.Orientation.RelatedPush
