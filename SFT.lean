@@ -1132,6 +1132,8 @@ import SFT.Orientation.CentreDeco
 import SFT.Orientation.CentreDeriv
 import SFT.Orientation.CentreFamily
 import SFT.Orientation.CentreFloor
+import SFT.Orientation.CentreForms
+import SFT.Orientation.CentreGlue
 import SFT.Orientation.CentreLaws
 import SFT.Orientation.CentreMarker
 import SFT.Orientation.CentreMor
@@ -1174,6 +1176,7 @@ import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
+import SFT.Orientation.DecoFree
 import SFT.Orientation.DecoSign
 import SFT.Orientation.DetSum
 import SFT.Orientation.DisjointExample
