@@ -90,9 +90,9 @@ section Pieces
 variable (α : Building H 3 (δ.δ 0).δ)
 
 /-- The inclusion of the piece `α_p`. -/
-abbrev pieceIncl (p : α.floorPieces) : (α.piece p).dom.S → α.dom.S := α.dom.incl (isPart_pieceSet p).clopen
+abbrev pieceIncl [α.Partition] (p : α.floorPieces) : (α.piece p).dom.S → α.dom.S := α.dom.incl (isPart_pieceSet p).clopen
 
-theorem agree_piece (p : α.floorPieces) : BuildingData.Agree (α.pieceIncl p) (α.piece p).data α.data (pieceFloor p) := (isPart_pieceSet p).agree
+theorem agree_piece [α.Partition] (p : α.floorPieces) : BuildingData.Agree (α.pieceIncl p) (α.piece p).data α.data (pieceFloor p) := (isPart_pieceSet p).agree
 
 variable {α} {β : Building H 3 (δ.δ 0).δ}
 
@@ -113,7 +113,7 @@ theorem exists_iso_piece (f : Iso α β) (q : β.floorPieces) : ∃ p : α.floor
   let p : α.floorPieces := ⟨α.data.inner.pieceOf x, α.mem_floorPieces.2 ⟨x, rfl, hx0⟩⟩
   have hp : α.data.inner.pieceOf (pieceBase p) = α.data.inner.pieceOf x := pieceBase_mem p
   have hs : ∀ y, f.φ.φ y ∈ pieceSet q ↔ y ∈ pieceSet p := fun y => by
-    change β.data.inner.pieceOf _ = β.data.inner.pieceOf _ ↔ α.data.inner.pieceOf y = α.data.inner.pieceOf _
+    change β.data.inner.pieceOf _ = β.data.inner.pieceOf (pieceBase q) ↔ α.data.inner.pieceOf y = α.data.inner.pieceOf (pieceBase p)
     rw [hp, ← hx]
     refine ⟨fun h => ?_, key f hn y x⟩
     have h1 := key f.symm (fun a b => by
@@ -155,7 +155,7 @@ end Pieces
 variable [HasProperEmbedding E Q]
 
 /-- **The restriction of forms to the piece `α_p`.** -/
-def resForm (α : Building H 3 (δ.δ 0).δ) (p : α.floorPieces) (e : α.Forms) : (α.piece p).Forms :=
+def resForm (α : Building H 3 (δ.δ 0).δ) [α.Partition] (p : α.floorPieces) (e : α.Forms) : (α.piece p).Forms :=
   Forms.up _ ⟨fun y => e.down.1 (α.pieceIncl p y) ∘L tm _ _ (α.pieceIncl p) y, by
     have hA := α.agree_piece p
     have hp : ∀ y, α.pieceIncl p y ∈ (α.ends δ).pts ↔ y ∈ ((α.piece p).ends δ).pts := fun y => by
@@ -170,10 +170,10 @@ def resForm (α : Building H 3 (δ.δ 0).δ) (p : α.floorPieces) (e : α.Forms)
 
 variable {α : Building H 3 (δ.δ 0).δ}
 
-theorem resForm_eval (p : α.floorPieces) (e : α.Forms) (y : (α.piece p).dom.S) (v : E2) : (α.resForm p e).eval y v = e.eval (α.pieceIncl p y) v := by
+theorem resForm_eval [α.Partition] (p : α.floorPieces) (e : α.Forms) (y : (α.piece p).dom.S) (v : E2) : (α.resForm p e).eval y v = e.eval (α.pieceIncl p y) v := by
   exact congrArg (fun L : E2 →L[ℝ] E2 => e.eval (α.pieceIncl p y) (L v)) (NodedSurface.tm_incl α.dom (isPart_pieceSet p).clopen y)
 
-theorem resForm_smul (p : α.floorPieces) (r : ℝ) (e : α.Forms) : α.resForm p (r • e) = r • α.resForm p e := Forms.ext_eval fun y v => by
+theorem resForm_smul [α.Partition] (p : α.floorPieces) (r : ℝ) (e : α.Forms) : α.resForm p (r • e) = r • α.resForm p e := Forms.ext_eval fun y v => by
   rw [resForm_eval]
   exact (congrArg (r • ·) (resForm_eval p e y v)).symm
 
@@ -188,7 +188,7 @@ theorem actCLE_cr {β : Building H 3 (δ.δ 0).δ} (f : Iso α β) : f.actCLE α
 theorem cr_eq_zero_iff : α.cr = 0 ↔ α.IsHolomorphic := (crFamily_eq_zero_iff _).trans crSection_eq_zero_iff
 
 /-- **The Cauchy–Riemann form of a piece is the restriction.** -/
-theorem resForm_cr (p : α.floorPieces) : α.resForm p α.cr = (α.piece p).cr := Forms.ext_eval fun y v => by
+theorem resForm_cr [α.Partition] (p : α.floorPieces) : α.resForm p α.cr = (α.piece p).cr := Forms.ext_eval fun y v => by
   have hA := α.agree_piece p
   rw [resForm_eval, cr_eval, cr_eval]
   by_cases h1 : y ∈ (α.piece p).data.punct ∨ y ∈ (α.piece p).dom.nodalPts
@@ -230,7 +230,7 @@ theorem CylHolomorphic.iso {β : Building H 3 (δ.δ 0).δ} (f : Iso α β) (h :
   rwa [actCLE_cr] at h2
 
 /-- The pieces have no trivial cylinders. -/
-theorem not_isTrivialCyl_piece (p : α.floorPieces) (y : (α.piece p).dom.S) : ¬ (α.piece p).data.IsTrivialCyl y := fun h =>
+theorem not_isTrivialCyl_piece [α.Partition] (p : α.floorPieces) (y : (α.piece p).dom.S) : ¬ (α.piece p).data.IsTrivialCyl y := fun h =>
   not_isTrivialCyl_of_mem_pieceSet (α.dom.incl_mem (isPart_pieceSet p).clopen y) (((α.agree_piece p).isTrivialCyl_iff α.isBuilding.floor_node y).1 h)
 
 theorem not_isTrivialCyl_of_isConn (hc : α.cls.IsConn) (ht : α.data.top = 0) (x : α.dom.S) : ¬ α.data.IsTrivialCyl x := by
@@ -239,9 +239,9 @@ theorem not_isTrivialCyl_of_isConn (hc : α.cls.IsConn) (ht : α.data.top = 0) (
   exact not_isTrivialCyl_of_mem_pieceSet (pieceSet_eq_univ hc ht p ▸ mem_univ x)
 
 /-- There are pieces. -/
-instance : Nonempty α.floorPieces := by
+instance [α.Partition] : Nonempty α.floorPieces := by
   obtain ⟨x₀, -, h0⟩ := α.isBuilding.nontrivial 0 (Nat.zero_le _)
-  exact ⟨⟨α.data.inner.pieceOf x₀, α.mem_floorPieces.2 ⟨x₀, rfl, h0⟩⟩⟩
+  exact ⟨(exists_pieceSet h0).choose⟩
 
 theorem subsingleton_floorPieces (hc : α.cls.IsConn) (ht : α.data.top = 0) (p q : α.floorPieces) : p = q := by
   by_contra h
@@ -295,7 +295,7 @@ theorem formClass_piece {α : Building H 3 (δ.δ 0).δ} (hc : α.cls.IsConn) (h
 
 open Classical in
 /-- **The product formula** at `(α, e)` for the value `x` and the values `Λ_p` on the pieces: `x = ∏_p Λ_p(α_p, e|_p)` if `e = 0` on the trivial cylinders, and `x = 0` otherwise. -/
-def IsProductAt {α : Building H 3 (δ.δ 0).δ} (x : ℚ≥0) (Λ : α.floorPieces → FormSpace δ → ℚ≥0) (e : α.Forms) : Prop :=
+def IsProductAt {α : Building H 3 (δ.δ 0).δ} [α.Partition] (x : ℚ≥0) (Λ : α.floorPieces → FormSpace δ → ℚ≥0) (e : α.Forms) : Prop :=
   x = if Building.VanishesOnCyl e then ∏ p : α.floorPieces, Λ p (formClass (α.piece p) (α.resForm p e)) else 0
 
 /-- The product formula holds for a connected building with one floor. -/

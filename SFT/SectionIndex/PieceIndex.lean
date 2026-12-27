@@ -271,7 +271,7 @@ theorem indNum_pieces [CompactSpace Q] (hl : ∀ m, α.IsLevel δ m) (hcyl : α.
   have h1 : α.indNum 𝒪 (𝒪.c1 𝒜 (isSmoothCylMap hl)) = ∑ i, t i := by
     rw [indNum_eq_sysNum 𝒜 hl h𝒪, sysNum_add 𝒜 h 𝒰 𝒪 (𝒰.orbits 𝒪), hm, Finset.sum_add_distrib, ← Finset.mul_sum, Nat.cast_sum]
   -- the trivial cylinders
-  have h2 : ∀ i ∉ α.floorPieces, t i = 0 := fun i hi => by
+  have h2 : ∀ i ∉ α.connPieces, t i = 0 := fun i hi => by
     obtain ⟨x, hx⟩ := hsurj i
     have ht : α.data.IsTrivialCyl x := by
       by_contra ht
@@ -301,7 +301,7 @@ theorem indNum_pieces [CompactSpace Q] (hl : ∀ m, α.IsLevel δ m) (hcyl : α.
       exact ncard_image_of_injective _ (pval_injective (U := ⟨pieceSet c, (isPart_pieceSet c).clopen.2⟩) (hU := (isPart_pieceSet c).clopen.1))
     rw [indNum_eq_sysNum 𝒜 (hlp c) (h𝒪p c), ← e3]
     exact congrArg (· + 2 * ((𝒰.val c.1 ⁻¹' α.data.mark).ncard : ℤ)) (sysNum_piece 𝒜 c (𝒰.closed c.1) hU _ _ _ _)
-  rw [h1, ← Finset.sum_subset (Finset.subset_univ α.floorPieces) fun i _ hi => h2 i hi, ← Finset.sum_coe_sort]
+  rw [h1, ← Finset.sum_subset (Finset.subset_univ α.connPieces) fun i _ hi => h2 i hi, ← Finset.sum_coe_sort]
   exact Finset.sum_congr rfl fun c _ => h3 c
 
 end Building

@@ -151,8 +151,8 @@ theorem InterleaveAt.succ {𝒰 : Ultrafilter ℕ} (h𝒰 : (𝒰 : Filter ℕ) 
     filter_upwards [hsum, hL'] with i hi hi'
     refine Prod.ext ((Building.inv_fst_eq_sum le_rfl (δ.δ 0).pos _).trans hi.2) (Prod.ext ?_ (congrArg (fun t : Invariants H => t.2.2) (hcomp i)).symm)
     exact (M i).labels_eq.symm.trans (by rw [hi'])
-  have card_le : ∀ {T : Type} [Fintype T] {β : Building H 3 (δ.δ 0).δ}, (T ≃ β.floorPieces) → β.floorPieces.card ≤ Fintype.card T := fun {T} _ {β} f => by
-    rw [Fintype.card_congr f, Fintype.card_coe]
+  have card_le : ∀ {T : Type} [Fintype T] {β : Building H 3 (δ.δ 0).δ}, (T ≃ β.floorPieces) → Fintype.card β.floorPieces ≤ Fintype.card T := fun {T} _ {β} f => by
+    rw [Fintype.card_congr f]
   obtain ⟨aL, -, hcL⟩ := exists_eventually_eq' 𝒰 (Building.finite_cls (δ.δ 0).δ tL' (Fintype.card S)) (f := fun i => (L i).cls) (by
     filter_upwards [hsplit, hL'] with i ⟨⟨f, _⟩, _⟩ hi
     exact ⟨L i, hi, card_le f, rfl⟩)

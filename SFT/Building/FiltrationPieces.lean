@@ -7,7 +7,8 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 * **`maxHeight δ t`**: the supremum of the heights (numbers of floors) of the holomorphic buildings with the invariant `t`; it is `0` if there are none.
 * **`maxHeight_comp`**: `h(t) + h(t') ≤ h(t ∘ t')`, and **`maxHeight_add`**: `h(t) + h(t') ≤ h(t + t')`, if holomorphic buildings with the invariants `t` and `t'` exist.
-* `Building.floorPieces`, `Building.pieceBuilding`: the connected pieces of the floors which are not trivial cylinders, as buildings with one floor.
+* `Building.Partition`: partitions of the floors, up to trivial cylinders, into parts, each inside one floor; `Building.connPartition`: the connected pieces, which are meant wherever no partition is named (`Building.floorPieces_eq`).
+* `Building.floorPieces`, `Building.pieceBuilding`: the parts of a partition, by default the connected pieces of the floors which are not trivial cylinders, as buildings with one floor.
 * **`Building.sum_maxHeight_le`**: let `α` be a stable building, not necessarily holomorphic, such that for every piece `α_c` there is a holomorphic building with the same invariant. Then `∑_c h(t(α_c)) ≤ h(t(α))`.
   **`Building.maxHeight_piece_lt`**: if `α` has at least two such pieces and `h(t(α)) < ∞`, then `h(t(α_c)) < h(t(α))` for every piece.
 * `IsRealized δ t i`: `t` is the invariant of a holomorphic building with `i ≥ 1` floors, or of trivial cylinders, `i = 0`. `Building.isRealized_inv`, `Building.exists_split`: the invariant of `α` is composed from the invariants of the pieces.
@@ -207,42 +208,82 @@ section Pieces
 
 variable {k : ℕ} {δ : OrbitsStar H → ℝ} (α : Building H k δ)
 
-/-- **The pieces of the floors which are not trivial cylinders.** -/
-def floorPieces : Finset α.data.inner.PieceIdx := by
+/-- **A partition of the floors of `α` into parts**, up to trivial cylinders: finitely many disjoint parts, each of them inside one floor and without trivial cylinders, which contain all points not on trivial cylinders. A part need not be connected.
+
+**Where a statement names no partition, the connected pieces of the floors are meant**: `connPartition` is the only instance with global scope (`floorPieces_eq`, `mem_pieceSet_iff`). Every other partition is given explicitly, as a local instance or as an argument. -/
+class Partition where
+  idx : Type
+  [fintype : Fintype idx]
+  /-- a point of the part -/
+  base : idx → α.dom.S
+  set : idx → Set α.dom.S
+  base_mem : ∀ c, base c ∈ set c
+  isPart : ∀ c, α.data.IsPart (set c) (α.data.floor (base c)) (α.data.floor (base c))
+  disjoint : ∀ {c c'}, c ≠ c' → Disjoint (set c) (set c')
+  not_cyl : ∀ {c x}, x ∈ set c → ¬ α.data.IsTrivialCyl x
+  exists_mem : ∀ {x}, ¬ α.data.IsTrivialCyl x → ∃ c, x ∈ set c
+
+/-- **The connected pieces of the floors which are not trivial cylinders.** -/
+def connPieces : Finset α.data.inner.PieceIdx := by
   classical
   exact (Set.toFinite {c | ∃ x, α.data.inner.pieceOf x = c ∧ ¬ α.data.IsTrivialCyl x}).toFinset
 
-theorem mem_floorPieces {c : α.data.inner.PieceIdx} : c ∈ α.floorPieces ↔ ∃ x, α.data.inner.pieceOf x = c ∧ ¬ α.data.IsTrivialCyl x := by
-  rw [floorPieces, Finite.mem_toFinset]; rfl
+theorem mem_floorPieces {c : α.data.inner.PieceIdx} : c ∈ α.connPieces ↔ ∃ x, α.data.inner.pieceOf x = c ∧ ¬ α.data.IsTrivialCyl x := by
+  rw [connPieces, Finite.mem_toFinset]; rfl
+
+/-- **The partition of the floors into their connected pieces.** -/
+instance (priority := low) connPartition : α.Partition where
+  idx := α.connPieces
+  base c := (α.mem_floorPieces.1 c.2).choose
+  set c := {x | α.data.inner.pieceOf x = α.data.inner.pieceOf (α.mem_floorPieces.1 c.2).choose}
+  base_mem _ := rfl
+  isPart c := α.isBuilding.isPart_piece (α.mem_floorPieces.1 c.2).choose_spec.2
+  disjoint {c c'} h := disjoint_left.2 fun _ hx hx' => h (Subtype.ext ((α.mem_floorPieces.1 c.2).choose_spec.1.symm.trans ((hx.symm.trans hx').trans (α.mem_floorPieces.1 c'.2).choose_spec.1)))
+  not_cyl {c _} hx h := (α.mem_floorPieces.1 c.2).choose_spec.2 ((α.isBuilding.isTrivialCyl_iff_of_pieceOf hx).1 h)
+  exists_mem {x} hx := ⟨⟨α.data.inner.pieceOf x, α.mem_floorPieces.2 ⟨x, rfl, hx⟩⟩, (α.mem_floorPieces.1 (α.mem_floorPieces.2 ⟨x, rfl, hx⟩)).choose_spec.1.symm⟩
+
+/-- **The parts of the floors** in a partition; by default the connected pieces. -/
+abbrev floorPieces [P : α.Partition] : Type := P.idx
+
+instance [P : α.Partition] : Fintype α.floorPieces := P.fintype
 
 variable {α}
 
 /-- A point of the piece `c`. -/
-def pieceBase (c : α.floorPieces) : α.dom.S := (α.mem_floorPieces.1 c.2).choose
+def pieceBase [P : α.Partition] (c : α.floorPieces) : α.dom.S := P.base c
 
+/-- For the partition into the connected pieces: the piece of the point `pieceBase c` is `c`. -/
 theorem pieceBase_mem (c : α.floorPieces) : α.data.inner.pieceOf (pieceBase c) = c.1 := (α.mem_floorPieces.1 c.2).choose_spec.1
 
-theorem pieceBase_not (c : α.floorPieces) : ¬ α.data.IsTrivialCyl (pieceBase c) := (α.mem_floorPieces.1 c.2).choose_spec.2
+variable (α) in
+/-- **If no partition is named, the parts are the connected pieces** of the floors which are not trivial cylinders. -/
+theorem floorPieces_eq : α.floorPieces = α.connPieces := rfl
+
+variable [P : α.Partition]
 
 /-- The floor of the piece `c`. -/
 def pieceFloor (c : α.floorPieces) : ℕ := α.data.floor (pieceBase c)
 
 /-- The points of the piece `c`. -/
-def pieceSet (c : α.floorPieces) : Set α.dom.S := {x | α.data.inner.pieceOf x = α.data.inner.pieceOf (pieceBase c)}
+def pieceSet (c : α.floorPieces) : Set α.dom.S := P.set c
 
-theorem floor_of_mem_pieceSet {c : α.floorPieces} {x : α.dom.S} (hx : x ∈ pieceSet c) : α.data.floor x = pieceFloor c := α.isBuilding.floor_eq_of_pieceOf hx
+/-- The points of the connected piece `c`, if no partition is named. -/
+theorem mem_pieceSet_iff (α : Building H k δ) (c : α.floorPieces) (x : α.dom.S) : x ∈ pieceSet c ↔ α.data.inner.pieceOf x = c.1 := by
+  rw [← pieceBase_mem c]; exact Iff.rfl
 
-theorem isPart_pieceSet (c : α.floorPieces) : α.data.IsPart (pieceSet c) (pieceFloor c) (pieceFloor c) := α.isBuilding.isPart_piece (pieceBase_not c)
+theorem pieceBase_mem_pieceSet (c : α.floorPieces) : pieceBase c ∈ pieceSet c := P.base_mem c
 
-theorem pieceSet_disjoint {c c' : α.floorPieces} (h : c ≠ c') : Disjoint (pieceSet c) (pieceSet c') := disjoint_left.2 fun x hx hx' =>
-  h (Subtype.ext (by rw [← pieceBase_mem c, ← pieceBase_mem c']; exact (hx : _ = _).symm.trans hx'))
+theorem isPart_pieceSet (c : α.floorPieces) : α.data.IsPart (pieceSet c) (pieceFloor c) (pieceFloor c) := P.isPart c
 
-theorem not_isTrivialCyl_of_mem_pieceSet {c : α.floorPieces} {x : α.dom.S} (hx : x ∈ pieceSet c) : ¬ α.data.IsTrivialCyl x := fun h =>
-  pieceBase_not c ((α.isBuilding.isTrivialCyl_iff_of_pieceOf hx).1 h)
+theorem not_isTrivialCyl_of_mem_pieceSet {c : α.floorPieces} {x : α.dom.S} (hx : x ∈ pieceSet c) : ¬ α.data.IsTrivialCyl x := P.not_cyl hx
 
-theorem exists_pieceSet {x : α.dom.S} (hx : ¬ α.data.IsTrivialCyl x) : ∃ c : α.floorPieces, x ∈ pieceSet c := by
-  let c : α.floorPieces := ⟨α.data.inner.pieceOf x, α.mem_floorPieces.2 ⟨x, rfl, hx⟩⟩
-  exact ⟨c, (pieceBase_mem c).symm⟩
+theorem pieceBase_not (c : α.floorPieces) : ¬ α.data.IsTrivialCyl (pieceBase c) := not_isTrivialCyl_of_mem_pieceSet (pieceBase_mem_pieceSet c)
+
+theorem floor_of_mem_pieceSet {c : α.floorPieces} {x : α.dom.S} (hx : x ∈ pieceSet c) : α.data.floor x = pieceFloor c := ((isPart_pieceSet c).floor_le x hx).antisymm ((isPart_pieceSet c).floor_ge x hx)
+
+theorem pieceSet_disjoint {c c' : α.floorPieces} (h : c ≠ c') : Disjoint (pieceSet c) (pieceSet c') := P.disjoint h
+
+theorem exists_pieceSet {x : α.dom.S} (hx : ¬ α.data.IsTrivialCyl x) : ∃ c : α.floorPieces, x ∈ pieceSet c := P.exists_mem hx
 
 variable [T2Space Q] (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o)
 
@@ -289,7 +330,7 @@ end Pieces
 
 section Holomorphic
 
-variable [T2Space Q] [CompactSpace Q] {J : H.CompatibleJ} {δ : WeightSequence J} {α : Building H 3 (δ.δ 0).δ}
+variable [T2Space Q] [CompactSpace Q] {J : H.CompatibleJ} {δ : WeightSequence J} {α : Building H 3 (δ.δ 0).δ} [α.Partition]
 
 /-- The numbers of floors of the pieces on the floor `i`. -/
 theorem isRealized_floor (c : α.floorPieces → ℕ) (hc : ∀ p, IsRealized δ (pieceBuilding le_rfl (δ.δ 0).pos p).inv (c p)) (i : ℕ) :
@@ -332,9 +373,9 @@ theorem maxHeight_piece_lt (h : ∀ p : α.floorPieces, maxHeight δ (pieceBuild
   exact Order.one_le_iff_ne_zero.2 (h p')
 
 /-- The number of the pieces is at most `h(t(α))`. -/
-theorem card_floorPieces_le (h : ∀ p : α.floorPieces, maxHeight δ (pieceBuilding le_rfl (δ.δ 0).pos p).inv ≠ 0) : (α.floorPieces.card : ℕ∞) ≤ maxHeight δ α.inv := by
+theorem card_floorPieces_le (h : ∀ p : α.floorPieces, maxHeight δ (pieceBuilding le_rfl (δ.δ 0).pos p).inv ≠ 0) : (Fintype.card α.floorPieces : ℕ∞) ≤ maxHeight δ α.inv := by
   refine le_trans ?_ (sum_maxHeight_le h)
-  rw [← Fintype.card_coe, ← Finset.card_univ, Finset.card_eq_sum_ones, Nat.cast_sum]
+  rw [← Finset.card_univ, Finset.card_eq_sum_ones, Nat.cast_sum]
   exact Finset.sum_le_sum fun p _ => by rw [Nat.cast_one]; exact Order.one_le_iff_ne_zero.2 (h p)
 
 /-- **The invariant of one piece `b` as a difference.** `t(α) = x ∘ ((b + (0, 0, 0, s, s)) ∘ y)`, where `x`, `y` are invariants of holomorphic buildings or of trivial cylinders. -/

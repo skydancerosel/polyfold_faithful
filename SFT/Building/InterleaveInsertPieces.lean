@@ -84,7 +84,7 @@ theorem exists_piece (b : (limit h).floorPieces) : ∃ (c : K) (b' : (y c).floor
     have h1 : b ∈ {b | Building.pieceSet b ⊆ (part h c).W} := by
       have hW := isClopen_W (T := T) c
       intro x hx
-      refine NodedSurface.mem_of_pieceOf_eq (X := (limit h).data.inner) hW (fun a a' haa ha => (isRange_W c).node a a' (Building.floor_inner haa) ha) (Eq.symm hx) ?_
+      refine NodedSurface.mem_of_pieceOf_eq (X := (limit h).data.inner) hW (fun a a' haa ha => (isRange_W c).node a a' (Building.floor_inner haa) ha) (((Building.mem_pieceSet_iff _ b x).1 hx).trans (Building.pieceBase_mem b).symm).symm ?_
       rw [e]; exact pt_mem_W.2 rfl
     rw [← hf] at h1
     obtain ⟨b', rfl⟩ := h1

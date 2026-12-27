@@ -255,7 +255,7 @@ def NearTest.empty {K : Type} (Z : K → NodedSurface) (S : NodedSurface) (N : �
 
 section Place
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-- **The place of the piece `b` in `p`**, in the charts `X` at `p` and `X_b` at `b`: the point `s` of the surface of `X` belongs to the point `y` of the surface of `X_b`, if `[s] = Φ(Φ_b⁻¹([y]))` at the centres. -/
 def pieceRel (b : p.floorPieces) (y : (NodedSurface.sigma (Xb b).Y).S) (s : (NodedSurface.sigma X.Y).S) : Prop :=
@@ -275,7 +275,7 @@ end Perturbation
 
 section Collar
 
-variable [CompactSpace Q] (ρ : EndStraightening H) (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
+variable [CompactSpace Q] (ρ : EndStraightening H) (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ)
 
 /-- **Decompositions near `p`, near the identity.** For all full charts `X` at `p` and `X_b` at the pieces, with given isomorphisms `Φ`, `Φ_b`, all large scales `σ`, all neighbourhoods `U_b` of the centres, all tests `𝒩` and all large `L`: for every point `x` of `X` near the centre a building `α ≅ Ψ(x)` has an exact
 decomposition with the property `G`, at the depth `L`, into buildings `β_b`, isomorphic to members of `X_b` with parameters in `U_b`, and `Θ` is near the inclusions of the pieces on compact parts of the cores, in the sense of `𝒩`; the coordinates are those of `d_b`, normalized in `X_b` with the scale `σ`.

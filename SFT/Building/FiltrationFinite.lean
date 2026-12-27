@@ -260,7 +260,6 @@ theorem finite_pieces (hc : ModuliCompact δ) (t : Invariants H) :
     have h1 := Building.card_floorPieces_le h
     rw [← hN] at h1
     change Fintype.card α.floorPieces ≤ N
-    rw [Fintype.card_coe]
     exact_mod_cast h1
 
 end ModuliCompact

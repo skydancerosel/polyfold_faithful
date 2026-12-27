@@ -124,7 +124,7 @@ theorem exists_neg_of_trivial (α : Building H k δ) (d : α.dom.PieceIdx) (h : 
     omega
 
 /-- The number of the connected parts of the domain. -/
-theorem card_pieceIdx_le (α : Building H k δ) : Nat.card α.dom.PieceIdx ≤ α.floorPieces.card + Multiset.card α.inv.2.1 := by
+theorem card_pieceIdx_le (α : Building H k δ) : Nat.card α.dom.PieceIdx ≤ Fintype.card α.floorPieces + Multiset.card α.inv.2.1 := by
   classical
   have : Finite α.data.neg := α.isBuilding.finite_neg.to_subtype
   have h1 : ∀ d : α.dom.PieceIdx, ∃ t : α.floorPieces ⊕ α.data.neg, Sum.elim (fun c : α.floorPieces => α.dom.pieceOf (pieceBase c)) (fun z => α.dom.pieceOf z.1) t = d := fun d => by
@@ -143,7 +143,7 @@ theorem card_pieceIdx_le (α : Building H k δ) : Nat.card α.dom.PieceIdx ≤ �
 
 variable (δ) in
 /-- **Finitely many classes** occur for the buildings with a given invariant and a bounded number of pieces. -/
-theorem finite_cls (t : Invariants H) (N : ℕ) : {a : BClass H | ∃ α : Building H k δ, α.inv = t ∧ α.floorPieces.card ≤ N ∧ α.cls = a}.Finite := by
+theorem finite_cls (t : Invariants H) (N : ℕ) : {a : BClass H | ∃ α : Building H k δ, α.inv = t ∧ Fintype.card α.floorPieces ≤ N ∧ α.cls = a}.Finite := by
   classical
   set m := N + Multiset.card t.2.1 with hm
   set g : ℤ := 2 * m + |t.1.2.1| + Multiset.card t.2.1 + Multiset.card t.2.2 with hg

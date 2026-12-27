@@ -151,7 +151,7 @@ theorem Decomposition.IsExact.mdifferentiableAt {D : Decomposition ρ L d β α}
 
 section Collar
 
-variable [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
+variable [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ)
 
 /-- **Uniqueness of the exact decompositions near the identity**, a statement: let `d_b` be fields of discs near the pieces of `p`. For full charts `X` at `p` and `X_b` at the pieces, with given isomorphisms, and for all large `σ` there are neighbourhoods `U_b` and a test `𝒩`, such that for all large `L` and all points `x` of `X` near the centre
 two exact decompositions of buildings `α ≅ Ψ(x)` and `α' ≅ Ψ(x)`, with parameters in `U_b` and near the identity for `𝒩`, are equivalent. It is not proved here.

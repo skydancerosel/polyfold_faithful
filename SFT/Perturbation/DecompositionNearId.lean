@@ -30,7 +30,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
 
-variable [CompactSpace Q] {ρ : EndStraightening H} {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ}
+variable [CompactSpace Q] {ρ : EndStraightening H} {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ}
 
 variable (ρ p db) in
 /-- For all full charts `X_b` at the pieces `b` of `p`, all large scales `σ`, all neighbourhoods `U_b` of the centres and all large `L` there is a neighbourhood `W` of `p`, such that every building in `W` is isomorphic to a building `α` which has an exact decomposition with the property `G`,

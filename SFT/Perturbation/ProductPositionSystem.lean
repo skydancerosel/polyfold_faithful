@@ -46,7 +46,7 @@ theorem exists_iso_piece_apply {α β : Building H 3 (δ.δ 0).δ} (f : Iso α �
   have hq : β.data.inner.pieceOf (pieceBase q) = β.data.inner.pieceOf (f.φ.φ (pieceBase p)) := pieceBase_mem q
   have e : ∀ z, f.symm.φ.φ (f.φ.φ z) = z := fun z => f.φ.symm_φ_apply z
   have hs : ∀ y, f.φ.φ y ∈ pieceSet q ↔ y ∈ pieceSet p := fun y => by
-    change β.data.inner.pieceOf _ = β.data.inner.pieceOf _ ↔ α.data.inner.pieceOf y = α.data.inner.pieceOf _
+    change β.data.inner.pieceOf _ = β.data.inner.pieceOf (pieceBase q) ↔ α.data.inner.pieceOf y = α.data.inner.pieceOf (pieceBase p)
     rw [hq]
     refine ⟨fun h => ?_, key f hn y _⟩
     have h1 := key f.symm (fun a b => by

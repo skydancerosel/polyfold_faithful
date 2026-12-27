@@ -199,7 +199,7 @@ namespace Building
 variable (α : Building H 3 (δ.δ 0).δ)
 
 /-- The piece `α_p` as a building of height one. -/
-abbrev piece (p : α.floorPieces) : Building H 3 (δ.δ 0).δ := pieceBuilding le_rfl (δ.δ 0).pos p
+abbrev piece [α.Partition] (p : α.floorPieces) : Building H 3 (δ.δ 0).δ := pieceBuilding le_rfl (δ.δ 0).pos p
 
 variable {α} in
 /-- If the domain of `α` is connected and `α` has only one floor, then every piece is everything. -/
