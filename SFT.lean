@@ -355,6 +355,8 @@ import SFT.Building.MultiIso
 import SFT.Building.MultiSurface
 import SFT.Building.MultiUniversal
 import SFT.Building.NamedBuildings
+import SFT.Building.NaturalPull
+import SFT.Building.NaturalSection
 import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
 import SFT.Building.NearbyUnglued
@@ -425,6 +427,13 @@ import SFT.Building.StraightenDomainGerm
 import SFT.Building.StraightenDomainInverse
 import SFT.Building.StraightenDomainNeck
 import SFT.Building.StraightenDomainPre
+import SFT.Building.StraightenSplit
+import SFT.Building.StraightenSplitChain
+import SFT.Building.StraightenSplitCyl
+import SFT.Building.StraightenSplitDrop
+import SFT.Building.StraightenSplitEnds
+import SFT.Building.StraightenSplitPieces
+import SFT.Building.StraightenSplitWitness
 import SFT.Building.SurfaceClasses
 import SFT.Building.TargetReading
 import SFT.Building.TargetRetraction
