@@ -519,6 +519,7 @@ import SFT.Building.SmoothFamilyTransition
 import SFT.Building.SmoothLevels
 import SFT.Building.SmoothPatching
 import SFT.Building.SmoothPointLevels
+import SFT.Building.SphereCoord
 import SFT.Building.SphereSurface
 import SFT.Building.SplitDeformation
 import SFT.Building.SplitFamily
@@ -939,11 +940,16 @@ import SFT.Orbit.StrongImprintingPullback
 import SFT.Orientation.BuildingEnds
 import SFT.Orientation.BuildingFrames
 import SFT.Orientation.BuildingIface
+import SFT.Orientation.BundleMaps
 import SFT.Orientation.CapFrames
 import SFT.Orientation.CapPaths
 import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
+import SFT.Orientation.CapSum
+import SFT.Orientation.ColumnOr
+import SFT.Orientation.ComplexPart
 import SFT.Orientation.ComplexSign
+import SFT.Orientation.ComplexSum
 import SFT.Orientation.ConstAverage
 import SFT.Orientation.ConstExample
 import SFT.Orientation.ConstGlue
@@ -951,6 +957,7 @@ import SFT.Orientation.ConstLoops
 import SFT.Orientation.ConstModel
 import SFT.Orientation.ConstNeck
 import SFT.Orientation.ConstTrace
+import SFT.Orientation.ConstraintConj
 import SFT.Orientation.ConstraintNormal
 import SFT.Orientation.ConstraintOr
 import SFT.Orientation.ConstraintPoints
@@ -959,6 +966,7 @@ import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
+import SFT.Orientation.EndExchange
 import SFT.Orientation.Family
 import SFT.Orientation.FillGlue
 import SFT.Orientation.FillLines
@@ -967,8 +975,14 @@ import SFT.Orientation.FillPairs
 import SFT.Orientation.FillPoints
 import SFT.Orientation.FillShift
 import SFT.Orientation.FiniteOrder
+import SFT.Orientation.FloorConst
+import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorEnds
+import SFT.Orientation.FloorFlow
+import SFT.Orientation.FloorKodaira
+import SFT.Orientation.FloorPoints
 import SFT.Orientation.FloorSections
+import SFT.Orientation.FloorTypes
 import SFT.Orientation.FrameAsy
 import SFT.Orientation.FrameEnds
 import SFT.Orientation.Glue
@@ -1002,6 +1016,7 @@ import SFT.Orientation.SumFamily
 import SFT.Orientation.SumLaws
 import SFT.Orientation.SurfaceEnds
 import SFT.Orientation.SurfaceExample
+import SFT.Orientation.SurfaceExchange
 import SFT.Orientation.SurfaceGlue
 import SFT.Orientation.SurfaceModel
 import SFT.Orientation.SurfaceNeck
