@@ -96,6 +96,7 @@ import SFT.Building.CoreSmoothFamily
 import SFT.Building.CoreSmoothOperations
 import SFT.Building.CoreSmoothUnique
 import SFT.Building.CoreTransport
+import SFT.Building.CurveLimit
 import SFT.Building.CylRegular
 import SFT.Building.CylRegularConst
 import SFT.Building.CylRegularKernel
@@ -368,7 +369,10 @@ import SFT.Building.NearIdentity
 import SFT.Building.NearIdentityPoints
 import SFT.Building.NearbyUnglued
 import SFT.Building.NeckEmbedding
+import SFT.Building.NeckEnergy
+import SFT.Building.NeckGradient
 import SFT.Building.NeckLinFill
+import SFT.Building.NeckNear
 import SFT.Building.NeckPair
 import SFT.Building.NeckPairAt
 import SFT.Building.NeckPatch
@@ -378,6 +382,7 @@ import SFT.Building.NeckRatio
 import SFT.Building.NeckRead
 import SFT.Building.NeckSections
 import SFT.Building.NeckTrivialization
+import SFT.Building.NeckTube
 import SFT.Building.NeckVariables
 import SFT.Building.NoEscape
 import SFT.Building.NodalSplit
