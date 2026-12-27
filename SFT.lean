@@ -1158,6 +1158,7 @@ import SFT.Orientation.CentreGlue
 import SFT.Orientation.CentreLaws
 import SFT.Orientation.CentreMarker
 import SFT.Orientation.CentreMor
+import SFT.Orientation.CentreNear
 import SFT.Orientation.CentreOp
 import SFT.Orientation.CentreOr
 import SFT.Orientation.CentreParam
@@ -1253,6 +1254,7 @@ import SFT.Orientation.FloorPath
 import SFT.Orientation.FloorPoints
 import SFT.Orientation.FloorPull
 import SFT.Orientation.FloorSections
+import SFT.Orientation.FloorSpec
 import SFT.Orientation.FloorSurfForm
 import SFT.Orientation.FloorSurfOr
 import SFT.Orientation.FloorTransfer
