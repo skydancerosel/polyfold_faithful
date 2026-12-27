@@ -910,6 +910,10 @@ import SFT.Orientation.ConstLoops
 import SFT.Orientation.ConstModel
 import SFT.Orientation.ConstNeck
 import SFT.Orientation.ConstTrace
+import SFT.Orientation.ConstraintNormal
+import SFT.Orientation.ConstraintOr
+import SFT.Orientation.ConstraintPoints
+import SFT.Orientation.ConstraintShift
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
@@ -932,6 +936,7 @@ import SFT.Orientation.Homotopy
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
+import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckDecay
 import SFT.Orientation.NeckPath
 import SFT.Orientation.NeckTransport
