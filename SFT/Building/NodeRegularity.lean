@@ -3,7 +3,7 @@ import SFT.Building.InteriorRegularity
 /-!
 # Regularity of the Cauchy–Riemann equation at the nodal points
 
-HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Proposition 4.18; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4.
+HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Proposition 4.18; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3.
 
 * `exists_dTest_eq`: near a point of `Q` the coordinates of a vector of `ℝ × TQ` in a chart are values of differentials of smooth functions `c a + f(q)`.
 * `end_formRd`: the values in the chart of a form of class `(k, δ)` at a point.

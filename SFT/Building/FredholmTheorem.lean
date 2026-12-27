@@ -4,12 +4,15 @@ import SFT.Building.FilledFredholmGlobal
 /-!
 # The Fredholm theorem for stable buildings over a closed manifold
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.16, 16.6.1.
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorems 3.4 and 11.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.16, 16.6.1.
 
 Let `Q` be a closed manifold of dimension `2 n - 1`, `n ≥ 2`, with a stable Hamiltonian structure, `J` a compatible almost complex structure and `δ` a weight sequence for `J`.
 
 * **`fredholm_theorem`**: the Cauchy–Riemann section `[α] ↦ [α, ½ (T ũ + J̃ T ũ j)]` of the strong bundle over the space of stable buildings is an sc-Fredholm section, and its zeros are the classes of the `J̃`-holomorphic buildings. All
   genera, all numbers of marked points and punctures, and all heights are included. There is no hypothesis besides those on `Q`, `J` and `δ`.
+  *Conventions and range.* A weight sequence exists if and only if the structure is non-degenerate (`exists_weightSequence`, `IsAdmissibleWeight.isNondegenerate`). The conditions on stable buildings are those of `SFT/Building/Building`,
+  in particular b1 (punctures count as special points), b2 (every component which is not a trivial cylinder has positive area or is stable) and b3 (no negative area). `IsFredholm` is Definition 16.6.1 of the book; the compactness of the
+  space of holomorphic buildings is not part of the statement.
 * `fredholm_theorem_ellipsoid`: it applies to the ellipsoid `S³` with an irrational parameter.
 -/
 

@@ -4,7 +4,7 @@ import SFT.Fredholm.MapIndexWeights
 /-!
 # Regularity at an end of a cylinder: the weight and the derivative
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4 and §18.3; HWZ, *Applications of Polyfold Theory I*,
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3 and §18.3; HWZ, *Applications of Polyfold Theory I*,
 Memoirs AMS 248, no. 1179, §4.4, Proposition 4.18 (the case of the nodal points).
 
 * **`cylClass_weight`**: if `Y` is of class `(n + 1, δ)` on `ℝ × S¹` and `∂_s Y + J ∂_t Y + S(t) Y` is of class `(n, δ')`, `0 < δ ≤ δ'`, and

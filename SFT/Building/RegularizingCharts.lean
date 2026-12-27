@@ -4,7 +4,7 @@ import SFT.Filler.SectionLocal
 /-!
 # The regularizing property of the Cauchy–Riemann section, from the regularity of the buildings
 
-HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definition 3.1.16 (1); HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Proposition 4.7; Fish–Hofer (arXiv 1808.07147), Theorem 11.4.
+HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definition 3.1.16 (1); HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Proposition 4.7; Fish–Hofer (arXiv 1808.07147), Theorem 11.3.
 
 * `HasRegularity δ`: the regularity of the Cauchy–Riemann equation for buildings: a building of class `(3 + m, δ_m)` whose form `½ (T ũ + J̃ T ũ j)` is of class `(3 + m, δ_{m+1})` is of class `(4 + m, δ_{m+1})`.
 * `ChartData.center_mem_levelSet`: if the building of the centre is on level `l`, then the centre is on level `l`.

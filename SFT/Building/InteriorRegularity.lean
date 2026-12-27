@@ -4,7 +4,7 @@ import GWMemoir.General.RegularityEquation
 /-!
 # Interior regularity of the Cauchy–Riemann equation for maps into `ℝ × Q`
 
-HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Theorem 4.17; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4.
+HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Theorem 4.17; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3.
 
 * `chartRd q₀ q`: the vectors of `ℝ × T_qQ` in the chart at `q₀`; `cylChart_chartRd`: `J̃` in the chart.
 * **`polar_equation`**: in a chart of `Q` and in polar coordinates `v = (a, u)` satisfies `v_s + J̃(v) v_t = 2 e(∂_s)`, `e = ½ (T ũ + J̃ T ũ j)`.

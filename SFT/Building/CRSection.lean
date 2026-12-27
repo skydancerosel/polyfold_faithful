@@ -3,7 +3,7 @@ import SFT.Building.BundlePolyfold
 /-!
 # The Cauchy–Riemann section of the strong bundle `ℰ_J → 𝒮`
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4, first part; HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, §1.2 and Theorem 1.11;
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3; HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, §1.2 and Theorem 1.11;
 blueprint for the stable buildings, 15.1 and 15.2.
 
 * **`Building.IsHolomorphic`**: `T ũ ∘ j = J̃ ∘ T ũ` at the points which are not punctures or nodal points; **`Building.crSection_eq_zero_iff`**: this is `½ (T ũ + J̃ T ũ j) = 0`.
@@ -101,7 +101,7 @@ theorem CRChart.obj_sec (i : CRChart δ 𝒞) (x : i.X.Space) :
 
 variable [CompactSpace Q] (h𝒞 : HoldsForSmall 𝒞) (H₃ : FibreTransitions δ 𝒞)
 
-/-- **The Cauchy–Riemann section** (Theorem 11.4 of the Lectures, first part): there is exactly one sc-smooth section `f` of `|ℰ_J| → |𝒮|` with `f([α]) = [α, ½ (T ũ + J̃ T ũ j)]`. So the class on the
+/-- **The Cauchy–Riemann section** (Theorem 11.3 of the Lectures, without the Fredholm property): there is exactly one sc-smooth section `f` of `|ℰ_J| → |𝒮|` with `f([α]) = [α, ½ (T ũ + J̃ T ũ j)]`. So the class on the
 right side does not depend on the representative, and it is sc-smooth in the sense of polyfolds. -/
 theorem existsUnique_dbarJ : ∃! f : StrongPolyfoldBundle.ScSection (crBundle 𝒬 h𝒞 H₃),
     ∀ a : (buildings δ).Obj, f.toFun (𝒬.gct.toGroupoidStr.π a) = (formsFunctor δ).groupoid.π ((formsFunctor δ).objMk a (crFamily δ a)) :=

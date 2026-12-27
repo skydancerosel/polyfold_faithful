@@ -4,7 +4,7 @@ import SFT.Filler.SectionFredholmCR
 /-!
 # The germ at a building from a basic germ of the filled section
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.7, 3.1.11, 3.6.3.
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.7, 3.1.11, 3.6.3.
 
 * `HasBasicGerms δ`: the hypothesis on the filled sections: in every full chart around a building of all classes, with coordinates by sections, some filled section is conjugate to a basic germ after subtraction of an sc⁺-section.
 * **`hasCentredGerm_of_hasBasicGerms`**: then every building of all classes has the property `HasCentredGerm` of `BuildingFredholm.lean`, for `n ≥ 2`.

@@ -5,7 +5,7 @@ import GWMemoir.G2C7
 /-!
 # The Cauchy–Riemann section over the space of stable buildings is sc-Fredholm, given the germs at the centres of charts and the regularity in the charts
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.16, 3.6.4 and 16.6.1;
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.16, 3.6.4 and 16.6.1;
 HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, Theorem 1.11.
 
 * **`isFredholm_naturalSection`**: the section of a strong polyfold bundle which is given by a natural family of vectors is sc-Fredholm if it is a tame sc-Fredholm section in every chart.
@@ -169,7 +169,7 @@ theorem CRChart.isScFredholmSectionTame (H₃ : FibreTransitions δ 𝒞) (hreg 
 
 /-! ## 3. The section of the strong polyfold bundle -/
 
-/-- **`∂̄_J̃` is an sc-Fredholm section** of the strong polyfold bundle `|ℰ_J| → |𝒮|` (HWZ, Definition 16.6.1; Fish–Hofer, Theorem 11.4), if the section is regularizing in the charts, the smooth points of the charts are buildings of
+/-- **`∂̄_J̃` is an sc-Fredholm section** of the strong polyfold bundle `|ℰ_J| → |𝒮|` (HWZ, Definition 16.6.1; Fish–Hofer, Theorem 11.3), if the section is regularizing in the charts, the smooth points of the charts are buildings of
 all classes, and every building of all classes has a chart centred at it in which the germ at the centre is tame sc-Fredholm. -/
 theorem isFredholm_dbarJ [CompactSpace Q] (h𝒞 : HoldsForSmall 𝒞) (H₃ : FibreTransitions δ 𝒞) (hreg : IsRegularizingInCharts δ 𝒞) (hsm : SmoothPointsAreSmooth δ 𝒞)
     (hgerm : ∀ α : Building H 3 (δ.δ 0).δ, (∀ m, α.IsLevel δ m) → HasCentredGerm δ 𝒞 α) : (dbarJ 𝒬 h𝒞 H₃).IsFredholm :=

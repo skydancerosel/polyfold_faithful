@@ -7,7 +7,7 @@ import SFT.Building.SphereSurface
 /-!
 # The theorem on the space of stable buildings over a closed manifold
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorems 3.2, 3.4, 11.2–11.4; HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, §§3.3–3.6;
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorems 3.2, 3.4, 11.2, 11.3; HWZ, *Applications of Polyfold Theory I*, Memoirs AMS 248, no. 1179, §§3.3–3.6;
 blueprint for the stable buildings, 13.4–13.6, 14.5, 15.2.
 
 `Q` is a closed manifold with a stable Hamiltonian structure, `J` a compatible almost complex structure, `δ` a sequence of weights. The category is `buildings δ`, the uniformizers are those of all full
@@ -95,7 +95,7 @@ theorem buildings_theorem_ellipsoid {b : ℝ} (hb : 1 ≤ b) (hirr : Irrational 
 theorem fibreTransitions {𝒞 : ChartData δ → Prop} : FibreTransitions δ 𝒞 := fibreTransitions_of fun _ _ D D' _ _ => D.hasFibreMaps D'
 
 variable (δ) in
-/-- **The strong bundle and the Cauchy–Riemann section over the space of stable buildings over a closed manifold** (Theorems 11.2, 11.3 and the first part of 11.4 of the Lectures). The space `|ℰ_J|` of
+/-- **The strong bundle and the Cauchy–Riemann section over the space of stable buildings over a closed manifold** (Theorems 11.2 and 11.3 of the Lectures, without the Fredholm property). The space `|ℰ_J|` of
 the classes of pairs `(α, e)` is metrizable, `ℰ = crBundle` is a strong polyfold bundle over the polyfold of `buildings_theorem`, there is exactly one sc-smooth section `f` of it with
 `f([α]) = [α, ½ (T ũ + J̃ T ũ j)]` for all stable buildings `α`, and its zeros are the classes of the `J̃`-holomorphic buildings. -/
 theorem dbar_theorem [CompactSpace Q] :

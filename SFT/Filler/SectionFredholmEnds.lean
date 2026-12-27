@@ -4,7 +4,7 @@ import SFT.Building.NodeRegularity
 /-!
 # The Fredholm theorem from the filled sections and the regularity at the ends
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definition 3.1.16.
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definition 3.1.16.
 
 * **`isFredholm_dbarJ_of_ends`**: the Cauchy–Riemann section is sc-Fredholm under `HasBasicGerms δ`, `HasOrbitRegularity J` and `HasNodeRegularity J`. The smooth points of the charts are buildings of all classes, and the interior regularity is proved.
 * **`isFredholm_dbarJ_of_orbits`**: the same without `HasNodeRegularity J`, which is proved in `NodeRegularity.lean`.

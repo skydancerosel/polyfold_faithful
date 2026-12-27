@@ -5,7 +5,7 @@ import SFT.Filler.TubeMaps
 /-!
 # Regularity at the periodic orbits
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4, Definition 18.21 and §18.3; HWZ, *Applications of Polyfold Theory I*,
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3, Definition 18.21 and §18.3; HWZ, *Applications of Polyfold Theory I*,
 Memoirs AMS 248, no. 1179, Proposition 4.18, for the corresponding statement at the nodal points.
 
 * `exists_tubeFun`: a smooth map `Ψ : Q → ℝ^d`, `d = dim Q`, which is the coordinate of a tube near the orbit, an endomorphism `𝐉` of `ℝ × ℝ^d` which corresponds to `J̃`, and the inverse

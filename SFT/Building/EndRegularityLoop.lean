@@ -5,7 +5,7 @@ import SFT.Fredholm.EndCalculus
 /-!
 # Regularity at an end of a cylinder, along a loop
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4 and §18.3.
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3 and §18.3.
 
 Let `J : F → End(F)` be smooth, `q : ℝ → F` a smooth loop, `J² = -1` near `q`, and `G(t) : E ≅ F` a frame along `q` with `J(q) G = G J₀` and
 `J(q) G' u + DJ(q)(G u) q' = G S u`, `S` a loop of symmetric endomorphisms (`FrameLoop`).  Let `h` be of class `(k, δ)` at the end, `k ≥ 3`, and

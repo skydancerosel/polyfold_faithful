@@ -4,7 +4,7 @@ import SFT.Filler.SectionFredholmEnds
 /-!
 # The Fredholm theorem for the Cauchy–Riemann section over the space of buildings
 
-Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.4 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.7, 3.1.11, 3.6.3.
+Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 11.3 and §18.3; HWZ, *Polyfold and Fredholm Theory* (Springer 2021), Definitions 3.1.7, 3.1.11, 3.6.3.
 
 * **`exists_isConjugateToBasicGerm_tgtInv`**: for a filled section `f` and the change `Θ` of the target, `v ↦ Θ'(c + v) f(c + v) - Θ'(c) f(c)` is conjugate to a basic germ.
 * **`hasBasicGerms`**: `HasBasicGerms δ` holds; the sc⁺-section is the constant `f(c)`.
