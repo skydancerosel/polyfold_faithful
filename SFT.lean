@@ -1395,6 +1395,8 @@ import SFT.Orientation.StackExt
 import SFT.Orientation.StackOrder
 import SFT.Orientation.StrongConj
 import SFT.Orientation.StrongConjExample
+import SFT.Orientation.StrongFamily
+import SFT.Orientation.StrongFamily2
 import SFT.Orientation.StructureContinuity
 import SFT.Orientation.StructureExchange
 import SFT.Orientation.StructureFamily
