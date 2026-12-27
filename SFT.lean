@@ -846,6 +846,14 @@ import SFT.Perturbation.LevelSmoothIntegral
 import SFT.Perturbation.LevelSmoothMaps
 import SFT.Perturbation.LevelSmoothPoints
 import SFT.Perturbation.LocalCompactness
+import SFT.Perturbation.PieceLimitsConst
+import SFT.Perturbation.PieceLimitsDomain
+import SFT.Perturbation.PieceLimitsDrop
+import SFT.Perturbation.PieceLimitsDropIso
+import SFT.Perturbation.PieceLimitsDropPar
+import SFT.Perturbation.PieceLimitsFree
+import SFT.Perturbation.PieceLimitsLocal
+import SFT.Perturbation.PieceLimitsSurface
 import SFT.Perturbation.ProductPosition
 import SFT.Perturbation.ProductPositionBuildings
 import SFT.Perturbation.ProductPositionCyl
