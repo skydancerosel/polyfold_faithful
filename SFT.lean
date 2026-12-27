@@ -1005,6 +1005,7 @@ import SFT.Perturbation.CollarExistsSection
 import SFT.Perturbation.CollarExistsSupport
 import SFT.Perturbation.CollarExistsTest
 import SFT.Perturbation.CollarExistsVisible
+import SFT.Perturbation.ColumnGluing
 import SFT.Perturbation.CutGluing
 import SFT.Perturbation.CutPieces
 import SFT.Perturbation.Decomposition
