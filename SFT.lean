@@ -1069,6 +1069,7 @@ import SFT.Perturbation.InductionCoreDepth
 import SFT.Perturbation.InductionCylOrbit
 import SFT.Perturbation.InductionData
 import SFT.Perturbation.InductionDiscEnds
+import SFT.Perturbation.InductionExamples
 import SFT.Perturbation.InductionForms
 import SFT.Perturbation.InductionGoodAt
 import SFT.Perturbation.InductionInnerRatio
@@ -1080,6 +1081,7 @@ import SFT.Perturbation.InductionPartGood
 import SFT.Perturbation.InductionPieceLimits
 import SFT.Perturbation.InductionPiecesNear
 import SFT.Perturbation.InductionPropagates
+import SFT.Perturbation.InductionSolutions
 import SFT.Perturbation.InductionSolutionsVanish
 import SFT.Perturbation.InductionStatements
 import SFT.Perturbation.InductionStepBasics
