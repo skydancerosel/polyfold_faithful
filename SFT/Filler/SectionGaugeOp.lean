@@ -43,7 +43,7 @@ attribute [local instance] fintypeFreeX
 variable {X : ChartData δ} {𝒜 : Ambient J (emC X.L)} {h : (endSystem δ X.hB).IsSmoothCylMap J.Jtilde X.B.a X.B.u} {C : SecCoord X 𝒜 h}
 
 /-- The pairs are finitely many. -/
-local instance fintypePr : Fintype (Pr X.B) := Fintype.ofFinite _
+local instance fintypePairs : Fintype (Pr X.B) := Fintype.ofFinite _
 
 /-! ## 1. Reading and insertion -/
 
