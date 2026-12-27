@@ -308,7 +308,9 @@ theorem exists_stepData (I : StepStatements R) (hc : ModuliCompact δ) (h : Earl
   have hd : ∃ d : DiscFam δ, a.IsConn → (∃ V, IsDiscField V d ∧ ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ K → α ∈ V) ∧
       ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCoherent stdRho 𝒟 p d := by
     by_cases hca : a.IsConn
-    · obtain ⟨V, d, d1, d2, d3⟩ := I.discs hc 𝒟 a h hca K hKc (hKU.trans hUa) (image_mono hPt)
+    · obtain ⟨V, d, d1, d2, d3⟩ := I.discs hc 𝒟 a h hca K hKc (hKU.trans hUa) (image_mono hPt) fun α hα ht => by
+        obtain ⟨p, t, h1, h2⟩ := hP _ hα fun _ => ht
+        exact ⟨t, h1 ▸ h2⟩
       exact ⟨d, fun _ => ⟨⟨V, d1, d2⟩, d3⟩⟩
     · exact ⟨fun _ _ => Classical.arbitrary _, fun h => absurd h hca⟩
   obtain ⟨d, hd⟩ := hd

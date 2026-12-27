@@ -122,9 +122,12 @@ def ProductsCompact (R : CRRep δ) : Prop :=
 
 /-- **Coherent fields of discs** (D1.C5): for a connected class `a` and a compact set `K` of buildings of the class there is a field of discs near `K` which is coherent near every product of solutions in `K`. *Used for*: (I6).
 
+The set `K` contains the products of solutions, and its buildings with at least two floors are products of solutions, as for the set of all solutions of the class (I3): the cut-off functions for the extension are constant near the buildings with interfaces, so the field has to be given near all of these.
+
 *What the proof uses.* The existence of the decompositions near `p`, with coordinates on the glued surface, which are `d_b` at the ends of the pieces and tend to the coordinate of the cylinder at its free punctures; `disc` and `coherent` for the pieces; (U); and the extension of fields of discs from a neighbourhood of the compact set of the products (`DiscFieldFactor.lean`). -/
 def CoherentDiscsExist (R : CRRep δ) : Prop :=
   ModuliCompact δ → ∀ (𝒟 : BClass H → ClassData δ) (a : BClass H), EarlierGood R stdRho 𝒟 a → a.IsConn → ∀ K : Set (BldSpace δ), IsCompact K → K ⊆ classSet δ a → Prod.fst '' prodSols 𝒟 a ⊆ K →
+    (∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ K → 1 ≤ α.data.top → ∃ t : ℝ, (buildingClass δ α, t) ∈ prodSols 𝒟 a) →
     ∃ (V : Set (Building H 3 (δ.δ 0).δ)) (d : DiscFam δ), IsDiscField V d ∧ (∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ K → α ∈ V) ∧
       ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 a → IsCoherent stdRho 𝒟 p d
 
