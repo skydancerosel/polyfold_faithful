@@ -1311,6 +1311,7 @@ import SFT.Orientation.NeckGlueExample
 import SFT.Orientation.NeckGlueFree
 import SFT.Orientation.NeckGlueLocal
 import SFT.Orientation.NeckGlueNear
+import SFT.Orientation.NeckGluedHyp
 import SFT.Orientation.NeckGluedNear
 import SFT.Orientation.NeckGluedOp
 import SFT.Orientation.NeckLaw
