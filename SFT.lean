@@ -1216,6 +1216,8 @@ import SFT.Orientation.FrameEnds
 import SFT.Orientation.FreeBase
 import SFT.Orientation.FreeEnds
 import SFT.Orientation.FreePoints
+import SFT.Orientation.FullChart
+import SFT.Orientation.FullContinuity
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueExample
 import SFT.Orientation.GlueFamily
@@ -1266,6 +1268,7 @@ import SFT.Orientation.NeckLawSec
 import SFT.Orientation.NeckLawStack
 import SFT.Orientation.NeckLawSurf
 import SFT.Orientation.NeckLocal
+import SFT.Orientation.NeckMapBundle
 import SFT.Orientation.NeckNear
 import SFT.Orientation.NeckOperator
 import SFT.Orientation.NeckPairChange
