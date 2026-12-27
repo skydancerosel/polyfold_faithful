@@ -880,6 +880,10 @@ import SFT.Orbit.StraightenVaryFamily
 import SFT.Orbit.StraightenVaryMap
 import SFT.Orbit.StrongImprintingPullback
 import SFT.Orientation.BuildingIface
+import SFT.Orientation.CapFrames
+import SFT.Orientation.CapPaths
+import SFT.Orientation.CapReverse
+import SFT.Orientation.CapShift
 import SFT.Orientation.ComplexSign
 import SFT.Orientation.ConstAverage
 import SFT.Orientation.ConstExample
@@ -888,11 +892,13 @@ import SFT.Orientation.ConstLoops
 import SFT.Orientation.ConstModel
 import SFT.Orientation.ConstNeck
 import SFT.Orientation.ConstTrace
+import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
 import SFT.Orientation.Family
 import SFT.Orientation.FillGlue
+import SFT.Orientation.FiniteOrder
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FrameEnds
 import SFT.Orientation.Glue
@@ -901,6 +907,7 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
+import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.NeckDecay
