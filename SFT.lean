@@ -799,6 +799,7 @@ import SFT.Orientation.ConstGlue
 import SFT.Orientation.ConstLoops
 import SFT.Orientation.ConstModel
 import SFT.Orientation.ConstNeck
+import SFT.Orientation.ConstTrace
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
@@ -809,6 +810,8 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
+import SFT.Orientation.MatchConst
+import SFT.Orientation.MatchNeck
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
