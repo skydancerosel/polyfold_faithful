@@ -562,6 +562,7 @@ import SFT.Building.PubDegInput
 import SFT.Building.PubDegeneration
 import SFT.Building.PubLim
 import SFT.Building.PubLimFloor
+import SFT.Building.PubLimLength
 import SFT.Building.PubLimMaps
 import SFT.Building.PubLimNecks
 import SFT.Building.PubLimPunctures
@@ -951,6 +952,7 @@ import SFT.Lift.IsotropyCount
 import SFT.Lift.LocalSystem
 import SFT.Lift.LocallyConstant
 import SFT.Lift.ModelDeco
+import SFT.Lift.MorphismGerm
 import SFT.Lift.OpenSupport
 import SFT.Lift.OperatorSign
 import SFT.Lift.OrderedDeco
@@ -1097,6 +1099,7 @@ import SFT.Orientation.CentreOp
 import SFT.Orientation.CentreOr
 import SFT.Orientation.CentreParam
 import SFT.Orientation.CentreRead
+import SFT.Orientation.CentreRelated
 import SFT.Orientation.CentreSplit
 import SFT.Orientation.CentreTrue
 import SFT.Orientation.ChainExample
@@ -1126,6 +1129,7 @@ import SFT.Orientation.ConstraintPoints
 import SFT.Orientation.ConstraintShift
 import SFT.Orientation.CoordShift
 import SFT.Orientation.CoordSwap
+import SFT.Orientation.CrossChange
 import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
@@ -1157,6 +1161,7 @@ import SFT.Orientation.FloorCompare
 import SFT.Orientation.FloorConst
 import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorCoord
+import SFT.Orientation.FloorDense
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FloorFlow
 import SFT.Orientation.FloorForm
