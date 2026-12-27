@@ -84,6 +84,7 @@ import SFT.Building.ChartData
 import SFT.Building.ChartFrame
 import SFT.Building.ChartMovedPoints
 import SFT.Building.ClassCongr
+import SFT.Building.ClassicalPatching
 import SFT.Building.Collapse
 import SFT.Building.CompactModuli
 import SFT.Building.CompactnessHypothesis
@@ -199,6 +200,8 @@ import SFT.Building.FamConvParams
 import SFT.Building.FamConvPoints
 import SFT.Building.FamilyConverge
 import SFT.Building.FamilyPull
+import SFT.Building.FilledClassical
+import SFT.Building.FilledClassicalExample
 import SFT.Building.FilledCollarCore
 import SFT.Building.FilledCollarEstimate
 import SFT.Building.FilledCollarKer
