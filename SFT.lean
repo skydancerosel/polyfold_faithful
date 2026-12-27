@@ -1115,6 +1115,9 @@ import SFT.Perturbation.DecompositionRead
 import SFT.Perturbation.DecompositionSolve
 import SFT.Perturbation.DecompositionSurface
 import SFT.Perturbation.DecompositionTransport
+import SFT.Perturbation.DecompositionUnion
+import SFT.Perturbation.DecompositionUnionChain
+import SFT.Perturbation.DecompositionUnionValue
 import SFT.Perturbation.DecompositionUnique
 import SFT.Perturbation.DecompositionValue
 import SFT.Perturbation.DiscCombination
@@ -1235,6 +1238,9 @@ import SFT.Perturbation.PiecesNearHolomorphic
 import SFT.Perturbation.PiecesNearPart
 import SFT.Perturbation.PiecesNearSolutions
 import SFT.Perturbation.PiecesNumbers
+import SFT.Perturbation.ProductFormulaMain
+import SFT.Perturbation.ProductFormulaPart
+import SFT.Perturbation.ProductFormulaValues
 import SFT.Perturbation.ProductPosition
 import SFT.Perturbation.ProductPositionAdapted
 import SFT.Perturbation.ProductPositionAssembly
@@ -1319,6 +1325,15 @@ import SFT.Perturbation.VisibleLimitsLift
 import SFT.Perturbation.VisibleLimitsMap
 import SFT.Perturbation.VisibleLimitsNecks
 import SFT.Perturbation.VisibleLimitsPlane
+import SFT.Perturbation.VisibleRigidAgree
+import SFT.Perturbation.VisibleRigidDisc
+import SFT.Perturbation.VisibleRigidForms
+import SFT.Perturbation.VisibleRigidGerm
+import SFT.Perturbation.VisibleRigidLimit
+import SFT.Perturbation.VisibleRigidPoints
+import SFT.Perturbation.VisibleRigidSame
+import SFT.Perturbation.VisibleRigidTends
+import SFT.Perturbation.VisibleRigidValues
 import SFT.ReebFlow
 import SFT.ReebTube
 import SFT.SectionIndex.BuildingIndex

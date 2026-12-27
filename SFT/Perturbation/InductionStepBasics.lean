@@ -275,14 +275,19 @@ def ChartTriv.restrict {x : R.S.A.Obj} (T : ChartTriv R x) {O : Set R.S.A.Obj} (
 theorem ChartTriv.form_restrict {x : R.S.A.Obj} (T : ChartTriv R x) {O : Set R.S.A.Obj} (hO : IsOpen O) (hs : O ⊆ T.V) (hx : x ∈ O) {y : R.S.A.Obj} (hy : y ∈ O) (w : R.S.A.P ⁻¹' {y}) : (T.restrict hO hs hx).form y w = T.form y w :=
   ((T.restrict hO hs hx).form_apply hy w (ChartTriv.proj_Φ (hs hy) w)).trans (T.form_apply (hs hy) w (ChartTriv.proj_Φ (hs hy) w)).symm
 
-/-- **One of the sets of (EB)** around a point with the neck condition: the statement on visible limits gives the smaller set `M`. -/
+/-- The class of the building at a point of the chart. -/
+theorem g_ψinv {x : R.S.A.Obj} (T : ChartTriv R x) {P : T.i.X.Space} (hP : P ∈ T.V') : R.g (T.ψinv P) = buildingClass δ (ChartData.glued P.down.1 P.down.2) :=
+  (buildingClass_bld T (T.iso.base.mapsTo_inv hP)).symm.trans (congrArg (fun P : T.i.X.Space => buildingClass δ (ChartData.glued P.down.1 P.down.2)) (T.iso.base.right_inv P hP))
+
+/-- **One of the sets of (EB)** around a point with the neck condition: the statement on visible limits gives the smaller set `M`, inside a ball of the chart. -/
 theorem HasNeckRep.exists_EBSet {z : BldSpace δ} {Λ : FormSpace δ → ℚ≥0} {Up : Set (BldSpace δ)} (h : HasNeckRep R Λ z) (hUp : IsOpen Up) (hz : z ∈ Up) (ha : Up ⊆ classSet δ a) : ∃ C : EBSet R Λ Up a, R.g C.x = z := by
   obtain ⟨x, T, d, L, O, rfl, hcen, h1, h2, h3, h4, k, s, σ, h5, h6⟩ := h
   let G : Set (BldSpace δ) := Up ∩ {z' | floors δ z' ≤ floors δ (R.g x)}
   have hG : IsOpen G := hUp.inter (isOpen_floors_le _)
   have hO : IsOpen (O ∩ R.over G) := h2.inter (R.isOpen_over hG)
   have hx : x ∈ O ∩ R.over G := ⟨h3, hz, le_refl (floors δ (R.g x))⟩
-  let T' := T.restrict hO (inter_subset_left.trans h4) hx
+  have hOT : O ∩ R.over G ⊆ T.V := inter_subset_left.trans h4
+  let T' := T.restrict hO hOT hx
   let V : Set (BldSpace δ) := R.g '' (O ∩ R.over G)
   have hV : IsOpen V := isOpen_image_g R hO
   have hVG : V ⊆ G := by rintro _ ⟨y, hy, rfl⟩; exact hy.2
@@ -291,7 +296,31 @@ theorem HasNeckRep.exists_EBSet {z : BldSpace δ} {Λ : FormSpace δ → ℚ≥0
   have hαa : α.cls = a := mem_classSet_iff.1 (by rw [hα]; exact ha hz)
   have hsub : T'.V ∩ R.over V ⊆ O := fun y hy => hy.1.1
   have hTV : IsOpen (T'.V ∩ R.over V) := hO.inter (R.isOpen_over hV)
-  refine ⟨{ x := x, T := T', d := d, isDisc := h1, L := L, M := M ∩ V, V := V, isOpen_M := IsOpen.inter m1 hV, isOpen_V := hV, mem := ⟨hα ▸ m2, mem_image_of_mem _ hx⟩, sub := inter_subset_right, sub_Up := hVG.trans inter_subset_left, chart := fun _ h => h, visible := ?_, rep := ?_, interior := ?_ }, rfl⟩
+  -- the ball
+  have hV' : IsOpen (T.V' ∩ T.ψinv ⁻¹' (O ∩ R.over G)) := T.iso.base.isScSmoothOn_inv.continuousOn.isOpen_inter_preimage T.iso.base.isScSmoothOn_inv.isOpen hO
+  have hc : T.i.X.centerPt ∈ T.V' ∩ T.ψinv ⁻¹' (O ∩ R.over G) := by
+    rw [← hcen]
+    exact ⟨T.iso.base.mapsTo T.mem, by rw [mem_preimage, T.iso.base.left_inv x T.mem]; exact hx⟩
+  obtain ⟨ε, hε, b1⟩ := Metric.isOpen_iff.1 (hV'.preimage continuous_uliftUp) (⟨T.i.X.center, T.i.X.center_mem⟩ : T.i.X.O) hc
+  obtain ⟨r, hr, b2, b3⟩ := T.i.X.retr.exists_ball T.i.X.center_mem hε
+  have hO₂ : IsOpen ((O ∩ R.over G) ∩ T.ψ ⁻¹' {P : T.i.X.Space | P.down.1 ∈ Metric.ball T.i.X.center (r / 2)}) :=
+    (T.iso.base.isScSmoothOn.continuousOn.mono hOT).isOpen_inter_preimage hO (Metric.isOpen_ball.preimage (continuous_subtype_val.comp Homeomorph.ulift.continuous))
+  have hx₂ : x ∈ (O ∩ R.over G) ∩ T.ψ ⁻¹' {P : T.i.X.Space | P.down.1 ∈ Metric.ball T.i.X.center (r / 2)} :=
+    ⟨hx, by rw [mem_preimage, hcen]; change T.i.X.center ∈ Metric.ball T.i.X.center (r / 2); exact Metric.mem_ball_self (half_pos hr)⟩
+  obtain ⟨M₂, n1, n2, n3, n4⟩ : ∃ M₂ : Set (BldSpace δ), IsOpen M₂ ∧ R.g x ∈ M₂ ∧ M₂ ⊆ V ∧ ∀ c ∈ M₂, ∃ y ∈ O ∩ R.over G, R.g y = c ∧ (T.pt y).1 ∈ Metric.closedBall T.i.X.center (r / 2) :=
+    ⟨_, isOpen_image_g R hO₂, mem_image_of_mem _ hx₂, image_mono inter_subset_left, fun c ⟨y, hy, h⟩ => ⟨y, hy.1, h, Metric.ball_subset_closedBall hy.2⟩⟩
+  have hball : ∀ z ∈ Metric.closedBall T.i.X.center (r / 2), (∀ m, 0 ≤ z.1.1 m) → z ∈ T.i.X.retr.U ∧ ∀ h : T.i.X.retr z ∈ T.i.X.O, (ULift.up ⟨_, h⟩ : T.i.X.Space) ∈ T.V' ∩ T.ψinv ⁻¹' (O ∩ R.over G) ∧ buildingClass δ (ChartData.glued (T.i.X.retr z) h) ∈ V := fun z hz h0 => by
+    have hzr : z ∈ Metric.ball T.i.X.center r := Metric.closedBall_subset_ball (half_lt_self hr) hz
+    have hzU : z ∈ T.i.X.retr.U := b2 z hzr h0
+    refine ⟨hzU, fun hO => ?_⟩
+    have b4 : (ULift.up ⟨_, hO⟩ : T.i.X.Space) ∈ T.V' ∩ T.ψinv ⁻¹' (O ∩ R.over G) := b1 (show (⟨_, hO⟩ : T.i.X.O) ∈ Metric.ball _ ε from b3 z hzU hzr)
+    refine ⟨b4, ?_⟩
+    rw [← g_ψinv T (P := ULift.up ⟨_, hO⟩) b4.1]
+    exact mem_image_of_mem _ b4.2
+  let C : EBSet R Λ Up a :=
+    { x := x, T := T', d := d, isDisc := h1, L := L, M := M ∩ M₂, V := V, isOpen_M := IsOpen.inter m1 n1, isOpen_V := hV, mem := ⟨hα ▸ m2, n2⟩, sub := inter_subset_right.trans n3, sub_Up := hVG.trans inter_subset_left, chart := fun _ h => h, visible := ?_, rep := ?_, interior := ?_,
+      ball := ⟨r / 2, hball, fun c hc => n4 c hc.2⟩ }
+  · exact ⟨C, rfl⟩
   · intro c y hc hy hya
     refine m4 c y (fun i => (hc i).1) hy ?_
     rw [← Building.inv_cls, ← Building.inv_cls, hya, hαa]

@@ -11,7 +11,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * **`ClassData δ`**: the data of a class: open sets `U ⊆ U⁺` of the space of stable buildings, a functor `Λ`, and a field of discs `d` (used for connected classes only). `ClassData.empty`: the data of the classes without holomorphic buildings.
 * **`ClassData.sols`**: the set `𝒦̂` of the pairs `(x, t)`, `x ∈ U`, `t ∈ [0, 1]`, with `∂̄x = t e`, `Λ(x, e) > 0`.
 * **`prodSols 𝒟 a`**: the set `𝒫̂_a` of the pairs `(p, t)`, `p` of the class `a`, whose trivial cylinders are holomorphic and whose pieces `b` have `(b, t) ∈ 𝒦̂_b`; for connected `a` only buildings with at least two floors are taken.
-* **`EndBlind`**: the condition (EB): `U` is covered by finitely many sets `M_j ⊆ V_j ⊆ U⁺`, such that visible limits of sequences in `M_j` lie in `V_j`, and over each `V_j` there is one section structure which does not see the large depths.
+* **`EndBlind`**: the condition (EB): `U` is covered by finitely many sets `M_j ⊆ V_j ⊆ U⁺`, such that visible limits of sequences in `M_j` lie in `V_j`, over each `V_j` there is one section structure which does not see the large depths, and the buildings of `M_j` belong to a ball of the chart.
 * **`IsGood R ρ 𝒟 a`**: the conditions (I1)–(I6) for the data `𝒟 a`, formed with the data of the pieces. `R` is a representative of the section `∂̄_J̃`.
 * `isGood_empty`: the conditions hold for the empty data and a class without holomorphic buildings.
 * **`IsGood.congr`**: the conditions for `a` read only the data of `a`, of the classes before `a`, and of the classes without holomorphic buildings.
@@ -122,7 +122,7 @@ theorem isNeckBlind_fiberZero {R : CRRep δ} {x : R.S.A.Obj} (T : ChartTriv R x)
   · rw [key y w hw]; exact .zero _
   · rw [key y w hw, key y' w' hw']; exact .zero
 
-/-- **One of the sets of (EB)**, for the class `a` and the functor `Λ` over `U⁺`: a trivialization `T` near `x`, discs `d` at the punctures of the centre, a depth `L`, and open sets `M ⊆ V ⊆ U⁺`, `x ∈ M`, `V` covered by the chart. -/
+/-- **One of the sets of (EB)**, for the class `a` and the functor `Λ` over `U⁺`: a trivialization `T` near `x`, discs `d` at the punctures of the centre, a depth `L`, and open sets `M ⊆ V ⊆ U⁺`, `x ∈ M`, `V` covered by the chart; the buildings of `M` belong to a ball of the chart. -/
 structure EBSet (R : CRRep δ) (Λ : FormSpace δ → ℚ≥0) (Up : Set (BldSpace δ)) (a : BClass H) where
   x : R.S.A.Obj
   T : ChartTriv R x
@@ -143,6 +143,9 @@ structure EBSet (R : CRRep δ) (Λ : FormSpace δ → ℚ≥0) (Up : Set (BldSpa
   rep : ∃ (k : ℕ) (s : Fin k → R.S.A.Obj → R.S.A.W) (σ : Fin k → ℚ≥0), IsLocalRepOn R.S.A (pullΛ R Λ) (T.V ∩ R.over V) s σ ∧ ∀ j, IsNeckBlind T d L (T.V ∩ R.over V) (s j)
   /-- **(EB2)**: if `x` has one floor, then so have all buildings of `V`. -/
   interior : floors δ (R.g x) = 0 → ∀ z ∈ V, floors δ z = 0
+  /-- **The buildings of `M` belong to a ball of the chart** around the centre; and for the points `z` of this ball with nonnegative gluing parameters the retraction is defined, and `retr(z)`, if it lies in the chart, lies in the domain of the trivialization, over `V`. -/
+  ball : ∃ r : ℝ, (∀ z ∈ Metric.closedBall T.i.X.center r, (∀ m, 0 ≤ z.1.1 m) → z ∈ T.i.X.retr.U ∧ ∀ h : T.i.X.retr z ∈ T.i.X.O, (ULift.up ⟨_, h⟩ : T.i.X.Space) ∈ T.V' ∧ buildingClass δ (ChartData.glued (T.i.X.retr z) h) ∈ V) ∧
+    ∀ c ∈ M, ∃ y ∈ T.V, R.g y = c ∧ (T.pt y).1 ∈ Metric.closedBall T.i.X.center r
 
 /-- **The condition (EB)** for `(U, U⁺, Λ)` and the set `𝒦` of solutions, in the class `a`: finitely many sets `M_j` as in `EBSet`, with `x_j ∈ 𝒦`, cover `U`. -/
 def EndBlind (R : CRRep δ) (D : ClassData δ) (a : BClass H) : Prop :=
