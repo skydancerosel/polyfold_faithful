@@ -999,6 +999,7 @@ import SFT.Orientation.CylinderCover
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
+import SFT.Orientation.EmbeddingChange
 import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
 import SFT.Orientation.EndUnion
@@ -1032,6 +1033,7 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
+import SFT.Orientation.MapIso
 import SFT.Orientation.MapOr
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
@@ -1062,6 +1064,7 @@ import SFT.Orientation.SurfaceEnds
 import SFT.Orientation.SurfaceExample
 import SFT.Orientation.SurfaceExchange
 import SFT.Orientation.SurfaceGlue
+import SFT.Orientation.SurfaceIso
 import SFT.Orientation.SurfaceModel
 import SFT.Orientation.SurfaceNeck
 import SFT.Orientation.SurfaceOr
