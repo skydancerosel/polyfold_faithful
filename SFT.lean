@@ -876,6 +876,7 @@ import SFT.Hamiltonian.FaceBlockBranches
 import SFT.Hamiltonian.FaceBlockBuildings
 import SFT.Hamiltonian.FaceBlockChart
 import SFT.Hamiltonian.FaceBlockOrientation
+import SFT.Hamiltonian.FaceCoordinates
 import SFT.Hamiltonian.Hamiltonian
 import SFT.Hamiltonian.HamiltonianExample
 import SFT.Hamiltonian.IndexFace
@@ -1105,6 +1106,7 @@ import SFT.Orientation.BreakRead
 import SFT.Orientation.BuildingEnds
 import SFT.Orientation.BuildingFrames
 import SFT.Orientation.BuildingIface
+import SFT.Orientation.BuildingSplit
 import SFT.Orientation.BundleMaps
 import SFT.Orientation.CapFrames
 import SFT.Orientation.CapPaths
@@ -1202,6 +1204,7 @@ import SFT.Orientation.FloorSurfOr
 import SFT.Orientation.FloorTransfer
 import SFT.Orientation.FloorTransit
 import SFT.Orientation.FloorTypes
+import SFT.Orientation.FloorsSplit
 import SFT.Orientation.FrameAsy
 import SFT.Orientation.FrameChart
 import SFT.Orientation.FrameComplex
@@ -1214,6 +1217,7 @@ import SFT.Orientation.GlueExample
 import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
+import SFT.Orientation.GlueLevels
 import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
 import SFT.Orientation.JoinedFloors
@@ -1227,8 +1231,10 @@ import SFT.Orientation.MapOr
 import SFT.Orientation.MapUnion
 import SFT.Orientation.MarkerSign
 import SFT.Orientation.MatchConst
+import SFT.Orientation.MatchGluing
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.ModelBounds
+import SFT.Orientation.MovingGluing
 import SFT.Orientation.NeckAvgCplx
 import SFT.Orientation.NeckCapBlock
 import SFT.Orientation.NeckCapMap
