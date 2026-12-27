@@ -1,12 +1,12 @@
 import SFT.Perturbation.ProductPositionPairs
 import SFT.Building.DropCylinderChain
+import SFT.Perturbation.InductionForms
 
 /-!
 # The linearized equation on the trivial cylinders of a building
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3.
 
-* `Building.ZeroOnCyl`: the form is `0` on the trivial cylinders;
 * **`Building.exists_cyl_solution`**: if `(a, u)` is `J̃`-holomorphic on a trivial cylinder `U` of the building `α`, then for every form `ε ∈ μ(α)` there are asymptotic constants at both ends and a section over `U`, of class `(3, δ₀)`, which the linearized operator over `U`
   carries to `ε|_U` (regularity of the trivial cylinders, on the level `0`);
 * `Building.CylDatum`: a trivial cylinder of `α` with asymptotic constants and a section over it, `CylDatum.IsValue`: a family of values at the points of the trivial cylinders is the value of the linearized operator over this cylinder, and `0` on the others;
@@ -35,9 +35,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 namespace Building
 
 variable {α : Building H 3 (δ.δ 0).δ}
-
-/-- **The form vanishes on the trivial cylinders of the building.** -/
-def ZeroOnCyl (e : α.mu δ 0) : Prop := ∀ z, α.data.IsTrivialCyl z → e.1 z = 0
 
 /-- `(a, u)` is `J̃`-holomorphic at a point where `½(Tũ + J̃ Tũ j)` vanishes. -/
 theorem holomorphicAt_of_crSection_eq_zero {y : α.dom.S} (h : α.crSection δ y = 0) (h1 : y ∉ α.data.punct) (h2 : y ∉ α.dom.nodalPts) (v : E2) :

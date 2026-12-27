@@ -860,11 +860,15 @@ import SFT.Perturbation.PieceLimitsFree
 import SFT.Perturbation.PieceLimitsLocal
 import SFT.Perturbation.PieceLimitsSurface
 import SFT.Perturbation.ProductPosition
+import SFT.Perturbation.ProductPositionAdapted
 import SFT.Perturbation.ProductPositionBuildings
+import SFT.Perturbation.ProductPositionCharts
 import SFT.Perturbation.ProductPositionCyl
 import SFT.Perturbation.ProductPositionForms
 import SFT.Perturbation.ProductPositionPairs
 import SFT.Perturbation.ProductPositionSelf
+import SFT.Perturbation.ProductPositionSolutions
+import SFT.Perturbation.ProductPositionSystem
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.ScaledPairs
 import SFT.Perturbation.StdStraightening

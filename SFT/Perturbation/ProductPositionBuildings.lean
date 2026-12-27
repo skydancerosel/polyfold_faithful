@@ -44,7 +44,10 @@ def IsPair (a : StrongPolyfoldBundle.SectionRep (crBundle 𝒬 h𝒞 H₃)) (w' 
 /-- **`Λ` is near `x` a product over the pieces**, on the objects with the degeneracy index of `x`: a vector of positive weight has a form which vanishes on the trivial cylinders, and the restrictions of the form to the pieces have positive weight for `Θ`. -/
 def IsProductNear {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)) (Λ Θ : a.S.A.W → ℚ≥0) : Prop :=
   ∀ᶠ y in 𝓝 (a.S.A.X.PObj.levelVal 1 x), a.S.A.X.PObj.degIndex y = a.S.A.X.PObj.degIndex (a.S.A.X.PObj.levelVal 1 x) → ∀ w : a.S.A.P ⁻¹' {y}, 0 < Λ w →
-    ZeroOnCyl (T.form y w) ∧ ∀ (c : (T.bld y).floorPieces) (w' : a.S.A.W), IsPair a w' (pieceBuilding le_rfl (δ.δ 0).pos c) (pieceForm c (T.form y w)) → 0 < Θ w'
+    VanishesOnCyl (Forms.up _ (T.form y w)) ∧ ∀ (c : (T.bld y).floorPieces) (w' : a.S.A.W), IsPair a w' (pieceBuilding le_rfl (δ.δ 0).pos c) (pieceForm c (T.form y w)) → 0 < Θ w'
+
+theorem IsProductNear.vanishes {x : a.S.A.X.PObj.Level 1} {T : ChartTriv a (a.S.A.X.PObj.levelVal 1 x)} {Λ Θ : a.S.A.W → ℚ≥0} (h : IsProductNear T Λ Θ) {w : a.S.A.W} (hw : w ∈ a.S.A.P ⁻¹' {a.S.A.X.PObj.levelVal 1 x}) (h0 : 0 < Λ w) :
+    VanishesOnCyl (Forms.up _ (T.form (a.S.A.X.PObj.levelVal 1 x) ⟨w, hw⟩)) := (mem_of_mem_nhds (show _ ∈ 𝓝 _ from h) rfl ⟨w, hw⟩ h0).1
 
 /-- The space of the values of a form at a point. -/
 abbrev valSp (ι : Type) [Fintype ι] : ScBanach := ScBanach.const (E2 →L[ℝ] ℝ × (ι → ℝ))
@@ -58,7 +61,7 @@ theorem eq_zero_of_hatV_comp (𝒜 : Ambient J Φ) {q : Q} {L : E2 →L[ℝ] ℝ
   ContinuousLinearMap.ext fun v => 𝒜.emb.hatV_injective q ((congrArg (fun L : E2 →L[ℝ] ℝ × (ι → ℝ) => L v) h).trans (map_zero _).symm)
 
 /-- A form which vanishes on the trivial cylinders and on all other pieces is `0`. -/
-theorem Building.eq_zero_of_pieces {α : Building H 3 (δ.δ 0).δ} {e : α.mu δ 0} (h : ZeroOnCyl e) (h' : ∀ c : α.floorPieces, ∀ z ∈ pieceSet c, e.1 z = 0) : e = 0 := by
+theorem Building.eq_zero_of_pieces {α : Building H 3 (δ.δ 0).δ} {e : α.mu δ 0} (h : VanishesOnCyl (Forms.up _ e)) (h' : ∀ c : α.floorPieces, ∀ z ∈ pieceSet c, e.1 z = 0) : e = 0 := by
   refine Subtype.ext (funext fun z => ?_)
   by_cases hz : α.data.IsTrivialCyl z
   · exact h z hz
@@ -118,7 +121,7 @@ structure PieceVariations {x : a.S.A.X.PObj.Level 1} (T : ChartTriv a (a.S.A.X.P
   degIndex : ∀ u ∈ 𝔤.U, a.S.A.X.PObj.degIndex (𝔤.pt u) = a.S.A.X.PObj.degIndex (a.S.A.X.PObj.levelVal 1 x)
   piece : ∀ b, ∀ u ∈ 𝔤.U, ∃ c : (T.bld (𝔤.pt u)).floorPieces, RestrictsTo T (Tb b) (𝔤.pt u) (𝔤.ptb b u) c fun w w' => ((𝔤.cb b) w').2 = 𝔤.n b u (𝔤.c w).2
   cover : ∀ c : (T.bld (a.S.A.X.PObj.levelVal 1 x)).floorPieces, ∃ b, RestrictsTo T (Tb b) (a.S.A.X.PObj.levelVal 1 x) (a.S.A.X.PObj.levelVal 1 (xb b)) c fun w w' => ((𝔤.cb b) w').2 = 𝔤.n b 0 (𝔤.c w).2
-  value : ∀ u ∈ 𝔤.U, ∀ w : a.S.A.P ⁻¹' {𝔤.pt u}, ZeroOnCyl (T.form _ w) → ∀ z, 𝔤.nY z u (𝔤.c w.1).2 = 0
+  value : ∀ u ∈ 𝔤.U, ∀ w : a.S.A.P ⁻¹' {𝔤.pt u}, VanishesOnCyl (Forms.up _ (T.form _ w)) → ∀ z, 𝔤.nY z u (𝔤.c w.1).2 = 0
   value_zero : ∀ (w : a.S.A.P ⁻¹' {a.S.A.X.PObj.levelVal 1 x}) z, 𝔤.nY z 0 (𝔤.c w.1).2 = hatV E Φ ((T.bld (a.S.A.X.PObj.levelVal 1 x)).data.u z.1) ∘L (T.form _ w).1 z.1
   onto_pieces : ∀ τ : ∀ b, a.S.A.X.PObj.tangentFiber (xb b), ∃ v : 𝔤.V 0, (∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 v = fiberCoord (𝔤.cb b).isChart (𝔤.memb b) (τ b)) ∧
     ∃ e₁ : (T.bld (a.S.A.X.PObj.levelVal 1 x)).mu δ 0, ∀ z, 𝔤.dY a.F z v = hatV E Φ ((T.bld (a.S.A.X.PObj.levelVal 1 x)).data.u z.1) ∘L e₁.1 z.1
@@ -196,12 +199,15 @@ theorem onto (𝔓 : PieceVariations T xb Tb 𝒜 𝔤) (ha : ⟦a⟧ = dbarJ �
 
 theorem hf_section (hF : a.S.A.E.IsScFredholmSectionFunctor a.F) : IsSection a.S.A.P a.F := hF.1.1.1
 
+theorem crSection_eq_zero_of_vanishes {x : a.S.A.Obj} {T : ChartTriv a x} {y : a.S.A.Obj} (hy : y ∈ T.V) (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (h : a.F y ∈ a.S.A.P ⁻¹' {y}) (h1 : VanishesOnCyl (Forms.up _ (T.form y ⟨a.F y, h⟩))) :
+    ∀ z, (T.bld y).data.IsTrivialCyl z → (T.bld y).crSection δ z = 0 := by
+  rw [ChartTriv.form_section ha hy h] at h1
+  exact h1
+
 /-- If `Λ(∂̄_J̃(x)) > 0`, the building over `x` is holomorphic on its trivial cylinders. -/
 theorem vanishes_of_pos (ha : ⟦a⟧ = dbarJ 𝒬 h𝒞 H₃) (hs : IsSection a.S.A.P a.F) {Λ Θ : a.S.A.W → ℚ≥0} (hΛ : IsProductNear T Λ Θ) (h : 0 < Λ (a.F (a.S.A.X.PObj.levelVal 1 x))) :
     ∀ z, (T.bld (a.S.A.X.PObj.levelVal 1 x)).data.IsTrivialCyl z → (T.bld (a.S.A.X.PObj.levelVal 1 x)).crSection δ z = 0 := by
-  have h1 := ((show ∀ᶠ y in 𝓝 (a.S.A.X.PObj.levelVal 1 x), _ from hΛ).self_of_nhds rfl ⟨_, hs _⟩ h).1
-  rw [ChartTriv.form_section ha T.mem (hs _)] at h1
-  exact h1
+  exact crSection_eq_zero_of_vanishes T.mem ha (hs _) (hΛ.vanishes (hs _) h)
 
 /-- **Products are in general position.** Let `x` be an object over a building of level `m` for all `m`, `𝔤` a germ of variations of the building together with its pieces, and `Λ` near `x` a product over the pieces. If `(∂̄_J̃, Θ)` is in general position at every piece, then `(∂̄_J̃, Λ)` is in general position at `x`. The trivial
 cylinders of the building contribute no condition. -/
