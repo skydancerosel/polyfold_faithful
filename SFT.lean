@@ -490,6 +490,7 @@ import SFT.Building.NeckPairAt
 import SFT.Building.NeckPatch
 import SFT.Building.NeckPatching
 import SFT.Building.NeckPatchingAt
+import SFT.Building.NeckPhase
 import SFT.Building.NeckRatio
 import SFT.Building.NeckRead
 import SFT.Building.NeckSections
@@ -562,10 +563,13 @@ import SFT.Building.PreUniformizer
 import SFT.Building.PubArea
 import SFT.Building.PubBuilding
 import SFT.Building.PubBuildingIff
+import SFT.Building.PubCompactness
 import SFT.Building.PubDegInput
 import SFT.Building.PubDegeneration
 import SFT.Building.PubLim
+import SFT.Building.PubLimAngles
 import SFT.Building.PubLimFloor
+import SFT.Building.PubLimGeometric
 import SFT.Building.PubLimLength
 import SFT.Building.PubLimMaps
 import SFT.Building.PubLimNecks
@@ -1263,6 +1267,7 @@ import SFT.Orientation.PathGlue
 import SFT.Orientation.ProductKernel
 import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetractRead
+import SFT.Orientation.SectionLimit
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
 import SFT.Orientation.SplicingCompare
@@ -1568,6 +1573,7 @@ import SFT.Perturbation.ProductPositionTrivAt
 import SFT.Perturbation.ProductPositionTrivChart
 import SFT.Perturbation.ProductPositionVariations
 import SFT.Perturbation.ProductsCompactOf
+import SFT.Perturbation.PubCompactnessPerturbation
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.RestrictFamilyDiscs
 import SFT.Perturbation.SameShapeClass
