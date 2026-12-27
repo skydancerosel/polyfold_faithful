@@ -195,6 +195,7 @@ import SFT.Building.FacesEuler
 import SFT.Building.FacesInvariants
 import SFT.Building.FacesTopology
 import SFT.Building.FamConvChange
+import SFT.Building.FamConvLimit
 import SFT.Building.FamConvOne
 import SFT.Building.FamConvParams
 import SFT.Building.FamConvPoints
@@ -454,7 +455,9 @@ import SFT.Building.PartialMatchingIso
 import SFT.Building.PeriodBound
 import SFT.Building.Pieces
 import SFT.Building.PiecesAgree
+import SFT.Building.PiecesConverge
 import SFT.Building.PiecesEmbedding
+import SFT.Building.PiecesLink
 import SFT.Building.PiecesNearChain
 import SFT.Building.PiecesNearCoord
 import SFT.Building.PiecesNearCore
@@ -481,6 +484,8 @@ import SFT.Building.PiecesNearWalkNecks
 import SFT.Building.PiecesNearWalkPhase
 import SFT.Building.PiecesNearWalkSupport
 import SFT.Building.PiecesNearWitness
+import SFT.Building.PiecesReplace
+import SFT.Building.PiecesTransfer
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
@@ -941,6 +946,7 @@ import SFT.Perturbation.EndBlindIndependent
 import SFT.Perturbation.EndBlindSame
 import SFT.Perturbation.EndBlindSections
 import SFT.Perturbation.EndBlindSectionsTriv
+import SFT.Perturbation.EndBlindSupport
 import SFT.Perturbation.EndBlindTransition
 import SFT.Perturbation.EndDepth
 import SFT.Perturbation.EndGluingNested
@@ -998,6 +1004,13 @@ import SFT.Perturbation.PieceLimitsTrivial
 import SFT.Perturbation.PieceLimitsVisible
 import SFT.Perturbation.PieceMapCont
 import SFT.Perturbation.PieceMapOne
+import SFT.Perturbation.PiecesNearChart
+import SFT.Perturbation.PiecesNearFamily
+import SFT.Perturbation.PiecesNearHol
+import SFT.Perturbation.PiecesNearHolomorphic
+import SFT.Perturbation.PiecesNearPart
+import SFT.Perturbation.PiecesNearSolutions
+import SFT.Perturbation.PiecesNumbers
 import SFT.Perturbation.ProductPosition
 import SFT.Perturbation.ProductPositionAdapted
 import SFT.Perturbation.ProductPositionBuildings
@@ -1033,6 +1046,7 @@ import SFT.Perturbation.ProductPositionSelf
 import SFT.Perturbation.ProductPositionSolutions
 import SFT.Perturbation.ProductPositionSystem
 import SFT.Perturbation.ProductPositionTrivChart
+import SFT.Perturbation.ProductsCompactOf
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.ScaledPairs
 import SFT.Perturbation.StdStraightening
@@ -1044,6 +1058,7 @@ import SFT.Perturbation.VisibleLimitsFinal
 import SFT.Perturbation.VisibleLimitsGlobal
 import SFT.Perturbation.VisibleLimitsGlue
 import SFT.Perturbation.VisibleLimitsIso
+import SFT.Perturbation.VisibleLimitsLift
 import SFT.Perturbation.VisibleLimitsMap
 import SFT.Perturbation.VisibleLimitsNecks
 import SFT.Perturbation.VisibleLimitsPlane
