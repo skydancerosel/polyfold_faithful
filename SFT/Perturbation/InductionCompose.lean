@@ -101,6 +101,31 @@ theorem exists_composed {C : Type} [Fintype C] {K : C → Type} [∀ c, Fintype 
   rw [h2, formClass_iso] at h1
   exact h1
 
+/-- **Other names for the pieces, with the ends**: the relations `R_b` may also depend on the parameter `q_b` and on whether the point is a paired end. The new decomposition carries the same fields of discs. -/
+theorem exists_renamed_ends {K K' : Type} [Fintype K] [Fintype K'] (ε : K ≃ K') {Xb : K' → ChartData δ} {db : K' → DiscFam δ} {σ L : ℝ} {α : Building H 3 (δ.δ 0).δ} {q : ∀ k, (Xb (ε k)).Sp 0} {hq : ∀ k, q k ∈ (Xb (ε k)).O} {β : K → Building H 3 (δ.δ 0).δ}
+    (Ψ : ∀ k, Building.Iso (β k) ((Xb (ε k)).glued (q k) (hq k))) {D : Decomposition stdRho L (fun k => db (ε k)) β α} (hD : D.IsExact fun k => pullDiscs (Ψ k) (normDiscs (Xb (ε k)) (db (ε k)) σ (q k) (hq k))) :
+    ∃ (q' : ∀ b, (Xb b).Sp 0) (hq' : ∀ b, q' b ∈ (Xb b).O) (β' : K' → Building H 3 (δ.δ 0).δ) (Ψ' : ∀ b, Building.Iso (β' b) ((Xb b).glued (q' b) (hq' b))) (D' : Decomposition stdRho L db β' α), D'.IsExact (fun b => pullDiscs (Ψ' b) (normDiscs (Xb b) (db b) σ (q' b) (hq' b))) ∧
+      (∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ k, q k ∈ U (ε k)) → ∀ b, q' b ∈ U b) ∧
+      (∀ R : ∀ b, (Xb b).Sp 0 → (NodedSurface.sigma (Xb b).Y).S → α.dom.S → Prop → Prop, (∀ k z, R (ε k) (q k) z (D.Θ ⟨k, (Ψ k).φ.symm.φ ((Xb (ε k)).pr (q k) z)⟩) ((⟨k, (Ψ k).φ.symm.φ ((Xb (ε k)).pr (q k) z)⟩ : Σ k, (β k).dom.S) ∈ D.𝔓.A)) →
+        ∀ b z, R b (q' b) z (D'.Θ ⟨b, (Ψ' b).φ.symm.φ ((Xb b).pr (q' b) z)⟩) ((⟨b, (Ψ' b).φ.symm.φ ((Xb b).pr (q' b) z)⟩ : Σ b, (β' b).dom.S) ∈ D'.𝔓.A)) ∧
+      (∀ d₀ : DiscFam δ, D'.CarriesDiscs d₀ ↔ D.CarriesDiscs d₀) ∧
+      ∀ (Λb : K' → FormSpace δ → ℚ≥0) e v, D.IsCollarValue (fun k => Λb (ε k)) e v → D'.IsCollarValue Λb e v := by
+  have key : ∀ k b, ε k = b → ∃ (q' : (Xb b).Sp 0) (hq' : q' ∈ (Xb b).O) (Ψ' : Building.Iso (β k) ((Xb b).glued q' hq')), (∀ x, pullDiscs (Ψ k) (normDiscs (Xb (ε k)) (db (ε k)) σ (q k) (hq k)) x ⊆ pullDiscs Ψ' (normDiscs (Xb b) (db b) σ q' hq') x) ∧
+      (∀ U : ∀ b, Set ((Xb b).Sp 0), q k ∈ U (ε k) → q' ∈ U b) ∧ ∀ R : ∀ b, (Xb b).Sp 0 → (NodedSurface.sigma (Xb b).Y).S → (β k).dom.S → Prop, (∀ z, R (ε k) (q k) z ((Ψ k).φ.symm.φ ((Xb (ε k)).pr (q k) z))) → ∀ z, R b q' z (Ψ'.φ.symm.φ ((Xb b).pr q' z)) := by
+    rintro k _ rfl; exact ⟨q k, hq k, Ψ k, fun _ => Subset.rfl, fun _ h => h, fun _ h => h⟩
+  choose q' hq' Ψ' k1 k2 k3 using fun b => key (ε.symm b) b (ε.apply_symm_apply b)
+  have key2 : ∀ d' : K' → DiscFam δ, (fun b => db (ε (ε.symm b))) = d' → ∃ D' : Decomposition stdRho L d' (fun b => β (ε.symm b)) α, (∀ N, (D.reindex ε.symm).IsExact N → D'.IsExact N) ∧ (∀ b x, D'.Θ ⟨b, x⟩ = D.Θ ⟨ε.symm b, x⟩) ∧ (∀ b x, (⟨b, x⟩ : Σ b, (β (ε.symm b)).dom.S) ∈ D'.𝔓.A ↔ (⟨ε.symm b, x⟩ : Σ b, (β b).dom.S) ∈ D.𝔓.A) ∧
+      (∀ d₀ : DiscFam δ, D'.CarriesDiscs d₀ ↔ (D.reindex ε.symm).CarriesDiscs d₀) ∧ ∀ (Λ : K' → FormSpace δ → ℚ≥0) e v, (D.reindex ε.symm).IsCollarValue Λ e v → D'.IsCollarValue Λ e v := by
+    rintro _ rfl; exact ⟨D.reindex ε.symm, fun _ h => h, fun _ _ => rfl, fun _ _ => Iff.rfl, fun _ => Iff.rfl, fun _ _ _ h => h⟩
+  obtain ⟨D', a1, a2, a4, a5, a3⟩ := key2 db (funext fun b => congrArg db (ε.apply_symm_apply b))
+  refine ⟨q', hq', fun b => β (ε.symm b), Ψ', D', (a1 _ (reindex_isExact ε.symm hD)).mono fun b x _ => k1 b x, fun U hU b => k2 b U (hU _), fun R hR b z => ?_, fun d₀ => (a5 d₀).trans ⟨fun h k => ?_, fun h b => h (ε.symm b)⟩, fun Λb e v h => a3 _ _ _ ?_⟩
+  · rw [a2, propext (a4 b _)]
+    exact k3 b (fun b₁ r z x => R b₁ r z (D.Θ ⟨ε.symm b, x⟩) ((⟨ε.symm b, x⟩ : Σ b, (β b).dom.S) ∈ D.𝔓.A)) (fun z => hR (ε.symm b) z) z
+  · obtain ⟨b, rfl⟩ := ε.symm.surjective k
+    exact h b
+  · have h1 := (reindex_isCollarValue ε.symm (D := D) (Λ := fun k => Λb (ε k))).2 h
+    rwa [show (fun b => Λb (ε (ε.symm b))) = Λb from funext fun b => congrArg Λb (ε.apply_symm_apply b)] at h1
+
 /-- **Other names for the pieces**, for data which depend on the charts `X_b` at the pieces. The relations `R_b` and the sets `U_b` stand for the conditions of nearness. -/
 theorem exists_renamed_pieces {K K' : Type} [Fintype K] [Fintype K'] (ε : K ≃ K') {Xb : K' → ChartData δ} {db : K' → DiscFam δ} {σ L : ℝ} {α : Building H 3 (δ.δ 0).δ} {q : ∀ k, (Xb (ε k)).Sp 0} {hq : ∀ k, q k ∈ (Xb (ε k)).O} {β : K → Building H 3 (δ.δ 0).δ}
     (Ψ : ∀ k, Building.Iso (β k) ((Xb (ε k)).glued (q k) (hq k))) {D : Decomposition stdRho L (fun k => db (ε k)) β α} (hD : D.IsExact fun k => pullDiscs (Ψ k) (normDiscs (Xb (ε k)) (db (ε k)) σ (q k) (hq k))) :
@@ -108,19 +133,8 @@ theorem exists_renamed_pieces {K K' : Type} [Fintype K] [Fintype K'] (ε : K ≃
       (∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ k, q k ∈ U (ε k)) → ∀ b, q' b ∈ U b) ∧
       (∀ R : ∀ b, (NodedSurface.sigma (Xb b).Y).S → α.dom.S → Prop, (∀ k z, R (ε k) z (D.Θ ⟨k, (Ψ k).φ.symm.φ ((Xb (ε k)).pr (q k) z)⟩)) → ∀ b z, R b z (D'.Θ ⟨b, (Ψ' b).φ.symm.φ ((Xb b).pr (q' b) z)⟩)) ∧
       ∀ (Λb : K' → FormSpace δ → ℚ≥0) e v, D.IsCollarValue (fun k => Λb (ε k)) e v → D'.IsCollarValue Λb e v := by
-  have key : ∀ k b, ε k = b → ∃ (q' : (Xb b).Sp 0) (hq' : q' ∈ (Xb b).O) (Ψ' : Building.Iso (β k) ((Xb b).glued q' hq')), (∀ x, pullDiscs (Ψ k) (normDiscs (Xb (ε k)) (db (ε k)) σ (q k) (hq k)) x ⊆ pullDiscs Ψ' (normDiscs (Xb b) (db b) σ q' hq') x) ∧
-      (∀ U : ∀ b, Set ((Xb b).Sp 0), q k ∈ U (ε k) → q' ∈ U b) ∧ ∀ R : ∀ b, (NodedSurface.sigma (Xb b).Y).S → (β k).dom.S → Prop, (∀ z, R (ε k) z ((Ψ k).φ.symm.φ ((Xb (ε k)).pr (q k) z))) → ∀ z, R b z (Ψ'.φ.symm.φ ((Xb b).pr q' z)) := by
-    rintro k _ rfl; exact ⟨q k, hq k, Ψ k, fun _ => Subset.rfl, fun _ h => h, fun _ h => h⟩
-  choose q' hq' Ψ' k1 k2 k3 using fun b => key (ε.symm b) b (ε.apply_symm_apply b)
-  have key2 : ∀ d' : K' → DiscFam δ, (fun b => db (ε (ε.symm b))) = d' → ∃ D' : Decomposition stdRho L d' (fun b => β (ε.symm b)) α, (∀ N, (D.reindex ε.symm).IsExact N → D'.IsExact N) ∧ (∀ b x, D'.Θ ⟨b, x⟩ = D.Θ ⟨ε.symm b, x⟩) ∧
-      ∀ (Λ : K' → FormSpace δ → ℚ≥0) e v, (D.reindex ε.symm).IsCollarValue Λ e v → D'.IsCollarValue Λ e v := by
-    rintro _ rfl; exact ⟨D.reindex ε.symm, fun _ h => h, fun _ _ => rfl, fun _ _ _ h => h⟩
-  obtain ⟨D', a1, a2, a3⟩ := key2 db (funext fun b => congrArg db (ε.apply_symm_apply b))
-  refine ⟨q', hq', fun b => β (ε.symm b), Ψ', D', (a1 _ (reindex_isExact ε.symm hD)).mono fun b x _ => k1 b x, fun U hU b => k2 b U (hU _), fun R hR b z => ?_, fun Λb e v h => a3 _ _ _ ?_⟩
-  · rw [a2]
-    exact k3 b (fun b₁ z x => R b₁ z (D.Θ ⟨ε.symm b, x⟩)) (fun z => hR (ε.symm b) z) z
-  · have h1 := (reindex_isCollarValue ε.symm (D := D) (Λ := fun k => Λb (ε k))).2 h
-    rwa [show (fun b => Λb (ε (ε.symm b))) = Λb from funext fun b => congrArg Λb (ε.apply_symm_apply b)] at h1
+  obtain ⟨q', hq', β', Ψ', D', h1, h2, h3, -, h4⟩ := exists_renamed_ends ε (Xb := Xb) (db := db) Ψ hD
+  exact ⟨q', hq', β', Ψ', D', h1, h2, fun R hR => h3 (fun b _ z u _ => R b z u) hR, h4⟩
 
 end Decomposition
 
