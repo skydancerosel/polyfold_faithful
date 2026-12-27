@@ -83,10 +83,10 @@ theorem hasFormMaps_of_pushMaps {ρ : EndStraightening H} {X : ChartData δ} {DX
 
 /-- **`HasPieceForms` for all buildings** from the two steps: the push-forward from the pieces, for the charts with families at the pieces, and the transport along the transitions from the families into the charts of the pieces. -/
 theorem hasPieceForms_of_pushMaps
-    (hP : ∀ (p : Building H 3 (δ.δ 0).δ) (X : ChartData δ) (DX : X.CRData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)), X.IsFull →
+    (hP : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (X : ChartData δ) (DX : X.CRData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)), X.IsFull →
       (∀ b y s, famRel (A := 𝔛.fam) Φ ΦA b y s ↔ s = 𝔛.e b y) → HasPushMaps stdRho X DX.toFormData 𝔛.fam (famRel Φ ΦA))
     (hC : ∀ (A : CenterFam δ) (X' : ChartData δ) (Φ₀ : Building.Iso (A.glued A.center A.center_mem) (X'.glued X'.center X'.center_mem)) (C : FamChange A X' X'.center_mem Φ₀) (D' : X'.FormData) (X : ChartData δ), X'.IsFull → C.HasReadMaps D' X.L.emb)
-    (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : HasPieceForms p db :=
-  hasPieceForms_of_formMaps (fun p X DX Φ 𝔛 ΦA hX h1 Xb DXb Φb hXb => ⟨fun b => (FamChange.nonempty _ _).some, hasFormMaps_of_pushMaps (hP p X DX Φ 𝔛 ΦA hX h1) fun b => hC _ _ _ _ _ X (hXb b)⟩) p db
+    (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : HasPieceForms p db :=
+  hasPieceForms_of_formMaps (fun p _ X DX Φ 𝔛 ΦA hX h1 Xb DXb Φb hXb => ⟨fun b => (FamChange.nonempty _ _).some, hasFormMaps_of_pushMaps (hP p X DX Φ 𝔛 ΦA hX h1) fun b => hC _ _ _ _ _ X (hXb b)⟩) p db
 
 end SFT.Perturbation

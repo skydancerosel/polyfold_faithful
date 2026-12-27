@@ -1,6 +1,6 @@
 import SFT.Perturbation.InductionDiscEnds
 import SFT.Perturbation.DecompositionContinuous
-import SFT.Perturbation.UniqueSurfaces
+import SFT.Perturbation.OneFloorNear
 
 /-!
 # Decompositions near a building with all properties at once
@@ -33,7 +33,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [HasProperEmbedding E Q] [CompactSpace Q]
 
 /-- **Uniqueness of the surfaces of the pieces, with the names of the ends**, a statement; the quantifiers are those of `UniqueSurfacesNearId`. The isomorphisms map the puncture `[z]` to `[z]`, and the ends of both decompositions are paired as in `p`. -/
-def UniqueEndsNearId (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : Prop :=
+def UniqueEndsNearId (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : Prop :=
   ∀ V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
   ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
     ∀ᶠ σ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
@@ -42,7 +42,7 @@ def UniqueEndsNearId (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → Dis
         (∀ b, q b ∈ U b) → (∀ b, q' b ∈ U b) → D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) → D'.IsExact (fun b => pullDiscs (Ψ' b) (normDiscs (Xb b) (db b) σ (q' b) (hq' b))) →
         D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → D'.IsNearId Φ Φb 𝒩 Ψ₀' Ψ' → ∃ F : ∀ b, (β b).dom.Iso (β' b).dom, D.SurfaceIso D' (Ψ₀.trans Ψ₀'.symm) F ∧ (∀ e ∈ chartEnds Xb, (F e.1).φ (pieceAt Ψ e.1 e.2).2 = (pieceAt Ψ' e.1 e.2).2) ∧ D.IsAdapted Φb Ψ ∧ D'.IsAdapted Φb Ψ'
 
-theorem UniqueEndsNearId.uniqueNearId {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} (h : UniqueEndsNearId p db) : UniqueNearId p db := by
+theorem UniqueEndsNearId.uniqueNearId {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} (h : UniqueEndsNearId p db) : UniqueNearId p db := by
   refine uniqueNearId_of_surfaces fun V hd hV X Xb Φ Φb hX hXb => ?_
   filter_upwards [h V hd hV X Xb Φ Φb hX hXb] with σ ⟨U, hU, 𝒩, h1⟩
   refine ⟨U, hU, 𝒩, ?_⟩
@@ -52,7 +52,7 @@ theorem UniqueEndsNearId.uniqueNearId {p : Building H 3 (δ.δ 0).δ} {db : p.fl
   exact ⟨F, T⟩
 
 /-- **Decompositions near `p` with all properties**: as in `NearDecompositionCont`, and in addition `Θ` carries the coordinates `d_b` to `d` and the collar formula holds for `Λ`. -/
-def NearGood (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (Λb : p.floorPieces → FormSpace δ → ℚ≥0) (Λ : FormSpace δ → ℚ≥0) (d : DiscFam δ) : Prop :=
+def NearGood (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (Λb : p.floorPieces → FormSpace δ → ℚ≥0) (Λ : FormSpace δ → ℚ≥0) (d : DiscFam δ) : Prop :=
   ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
     ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop,
       ∃ (𝒜 : Set (Σ b, (NodedSurface.sigma (Xb b).Y).S)) (T : ∀ (x : X.Sp 0) (b), (NodedSurface.sigma (Xb b).Y).S → (surf X x).S),
@@ -66,7 +66,7 @@ def NearGood (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
           ∀ y ∈ ((Xb b).𝓕.𝔅.free z hz).source, ‖(Xb b).𝓕.𝔅.free z hz y‖ < 1 → y ≠ z → SurfCont X id (fun x => T x b) x₀ y
 
 /-- **The three statements for one decomposition.** -/
-theorem nearGood_of {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) {W : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (hd : IsDiscField W d) (hW : p ∈ W)
+theorem nearGood_of {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hdb : ∀ b, IsDiscField (V b) (db b)) (hVb : ∀ b, p.piece b ∈ V b) {W : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (hd : IsDiscField W d) (hW : p ∈ W)
     {Λb : p.floorPieces → FormSpace δ → ℚ≥0} {Λ : FormSpace δ → ℚ≥0} (hU : UniqueEndsNearId p db) (hC : NearDecompositionCont stdRho p db) (h1 : IsCollarAt stdRho p db Λb Λ) (h2 : IsCoherentAt stdRho p db d) : NearGood p db Λb Λ d := by
   intro X Xb Φ Φb hX hXb
   have hWX : ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, X.glued x hx ∈ W := hd.near X (hd.invariant _ _ ⟨Φ⟩ hW)

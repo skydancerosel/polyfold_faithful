@@ -85,7 +85,7 @@ end Perturbation
 
 section Ends
 
-variable {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ}
   {ρ : EndStraightening H} {L σ : ℝ} {q : ∀ b, (Xb b).Sp 0} {hq : ∀ b, q b ∈ (Xb b).O} (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b)))
 
 theorem chartEnds_mem {Xb : p.floorPieces → ChartData δ} (e : chartEnds Xb) : e.1.2 ∈ (Xb e.1.1).B.neg ∪ (Xb e.1.1).B.pos := e.2

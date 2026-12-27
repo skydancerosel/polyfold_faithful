@@ -1,4 +1,5 @@
 import SFT.Perturbation.SameShapePoints
+import SFT.Perturbation.OneFloorNear
 import SFT.Perturbation.CollarExistsSame
 import SFT.Perturbation.UniqueSurfacesLemmas
 
@@ -28,20 +29,7 @@ open NodedSurface SFT.Perturbation ChartData BuildingFamily
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
-  {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {ρ : EndStraightening H}
-
-/-- The coordinates at the free punctures are bounded below on compact parts of the core. -/
-theorem exists_free_lower (X : ChartData δ) {K : Set (NodedSurface.sigma X.Y).S} (hK : Perturbation.Core X K) : ∃ η : ℝ, 0 < η ∧ ∀ z (hz : z ∈ X.B.neg ∪ X.B.pos) (ζ : ℂ), (X.𝓕.𝔅.free z hz).symm ζ ∈ K → η ≤ ‖ζ‖ := by
-  have hf : (X.B.neg ∪ X.B.pos).Finite := X.hB.finite_neg.union X.hB.finite_pos
-  have h1 : ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ z ∈ X.B.neg ∪ X.B.pos, ∀ hz : z ∈ X.B.neg ∪ X.B.pos, ∀ ζ : ℂ, (X.𝓕.𝔅.free z hz).symm ζ ∈ K → η ≤ ‖ζ‖ := hf.eventually_all.2 fun z hz => by
-    have h2 : (0 : ℂ) ∈ (X.𝓕.𝔅.free z hz).target := X.𝓕.𝔅.free_target z hz (mem_closedBall_self zero_le_one)
-    have h3 := ((X.𝓕.𝔅.free z hz).continuousAt_symm h2).eventually (hK.1.isClosed.isOpen_compl.mem_nhds (by
-      rw [free_symm_zero]; exact fun h => hK.2 _ h (Or.inl (hz.elim (fun h => Or.inr (Or.inl h)) fun h => Or.inl (Or.inl h)))))
-    obtain ⟨ε, hε, h4⟩ := Metric.eventually_nhds_iff_ball.1 h3
-    filter_upwards [Ioo_mem_nhdsGT hε] with η hη hz ζ hζ
-    exact not_lt.1 fun h => h4 ζ (mem_ball_zero_iff.2 (h.trans hη.2)) hζ
-  obtain ⟨η, h2, h3⟩ := (h1.and self_mem_nhdsWithin).exists
-  exact ⟨η, h3, fun z hz => h2 z hz hz⟩
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {ρ : EndStraightening H}
 
 /-- **Compact parts of the cores of the pieces lie in the domain of `Θ`**, if the depth is large. -/
 theorem exists_depth_dom (b : p.floorPieces) {K : Set (NodedSurface.sigma (Xb b).Y).S} (hK : Perturbation.Core (Xb b) K) (σ : ℝ) :

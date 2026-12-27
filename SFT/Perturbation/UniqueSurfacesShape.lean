@@ -52,7 +52,7 @@ def Perturbation.RatioDiscs (X : ChartData δ) (σ : ℝ) (q : X.Sp 0) (hq : q �
 variable [HasProperEmbedding E Q] [CompactSpace Q]
 
 /-- **Two exact decompositions near the centre and near the identity have the same shape**, a statement. The fields `d`, `d'` and the sets `N`, `N'` of coordinates are arbitrary, up to `RatioDiscs`. The depths `L`, `L'` may be different too. The order of the choices is `σ`; `U`, `𝒩`; `L`, `L'`; the neighbourhood of the centre of `X`. -/
-def ShapeOfRatio (p : Building H 3 (δ.δ 0).δ) : Prop :=
+def ShapeOfRatio (p : Building H 3 (δ.δ 0).δ) [p.Partition] : Prop :=
   ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
     ∀ᶠ σ : ℝ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∃ L₀ : ℝ, ∀ L ≥ L₀, ∀ L' ≥ L₀, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
       ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b)))
@@ -64,7 +64,7 @@ def ShapeOfRatio (p : Building H 3 (δ.δ 0).δ) : Prop :=
         D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → D'.IsNearId Φ Φb 𝒩 Ψ₀' Ψ' → D.IsAdapted Φb Ψ ∧ D'.IsAdapted Φb Ψ' ∧ D.SameShape D' (Ψ₀.trans Ψ₀'.symm) Ψ Ψ'
 
 /-- **`SameShapeNearId` follows**, since the coordinates of a field of discs have bounded ratio near the centre. -/
-theorem sameShapeNearId_of_ratio {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} (h : ShapeOfRatio p) : SameShapeNearId p db := by
+theorem sameShapeNearId_of_ratio {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} (h : ShapeOfRatio p) : SameShapeNearId p db := by
   intro V hd hV X Xb Φ Φb hX hXb
   have h1 : ∀ b, ∀ᶠ σ : ℝ in atTop, ∀ᶠ q in 𝓝 (Xb b).center, ∀ z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), IsRatio (Xb b) (db b) σ hz q := fun b =>
     eventually_isRatio (Xb b) (hd b) ((hd b).invariant _ _ ⟨Φb b⟩ (hV b))

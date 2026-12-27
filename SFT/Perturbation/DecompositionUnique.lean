@@ -194,7 +194,7 @@ theorem collar_unique_of_uniqueNearId (hU : UniqueNearId p db) {V : p.floorPiece
   rwa [formClass_iso, formClass_iso, formClass_iso] at c3
 
 /-- **`CollarUnique` follows from the uniqueness of the decompositions near the identity.** The fields `d_b` of the classes of the pieces of a product of solutions are fields of discs near the pieces, by the induction hypothesis. -/
-theorem collarUnique_of_uniqueNearId {R : CRRep δ} (hU : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ), UniqueNearId p db) : CollarUnique R := by
+theorem collarUnique_of_uniqueNearId {R : CRRep δ} (hU : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ), UniqueNearId p db) : CollarUnique R := by
   intro hc 𝒟 a h𝒟 p t hp Λ Λ' h h'
   obtain ⟨h1, h2, -, h3⟩ := mem_prodSols.1 hp
   have h4 : ∀ b, (p.piece b).cls ∉ emptyClasses δ := fun b hb => by

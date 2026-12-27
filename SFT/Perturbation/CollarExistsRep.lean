@@ -28,7 +28,7 @@ open BuildingDisks NodedSurface ChartData SFT.Perturbation StrongPolyfoldBundle 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
-  {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)}
 
 theorem nearExact_of_hasPieceForms (hF : HasPieceForms p db) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) {X : ChartData δ} (DX : X.FormData) {Xb : p.floorPieces → ChartData δ} (DXb : ∀ b, (Xb b).FormData) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull)
     (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)) : NearExact Φ Φb db := by

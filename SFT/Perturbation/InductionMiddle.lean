@@ -40,7 +40,7 @@ theorem exists_core_between (X : ChartData δ) {K U : Set (NodedSurface.sigma X.
 
 section Middle
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
   {P : PartData p} {Xc : ChartData δ} (Φc : Building.Iso P.y (Xc.glued Xc.center Xc.center_mem)) {f : P.y.floorPieces → p.floorPieces} (Ψ : ∀ b', Building.Iso (P.y.piece b') (p.piece (f b')))
 
 /-- The places in the part and in `p`. -/

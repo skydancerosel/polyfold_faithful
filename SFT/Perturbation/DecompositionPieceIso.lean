@@ -1,3 +1,4 @@
+import SFT.Perturbation.PartitionIso
 import SFT.Perturbation.DecompositionInput
 import SFT.Perturbation.DecompositionPieces
 import SFT.Perturbation.PieceLimitsAssembly
@@ -13,6 +14,7 @@ Let `X` be a chart with centre `B` and `𝔛 : PieceInput X K` the families of i
 * `PieceInput.reindex`: other names of the pieces.
 * `PieceInput.IsPieces`: `K` is the set of the pieces of `B`, and `e_b` is the inclusion of the piece `b`, up to an isomorphism.
 * **`PieceInput.IsPieces.exists_rel`**: let `p` be a building with an isomorphism `f` to `B`. With names from `p` the families are families at the pieces of `p`, with isomorphisms `Φ_A`, and the relation `famRel` is `s = e_b(y)`.
+* `PieceInput.IsPieces.exists_rel_parts`, `exists_rel_of_parts`: the same for a partition of the floors, if `f` carries the parts to parts, and for the partition of `B` which corresponds to the given one of `p`.
 -/
 
 set_option autoImplicit false
@@ -89,15 +91,15 @@ def PieceInput.reindex {K K' : Type} (𝔛 : PieceInput X K) (ε : K' ≃ K) : P
   good b := 𝔛.good (ε b)
 
 /-- **The families are those of the pieces of the building at the centre**: there are isomorphisms `g_c` of the piece `c` to the building on `⨆ Y'_c`, such that `e_c ∘ g_c` is the inclusion of the piece. -/
-def PieceInput.IsPieces (𝔛 : PieceInput X (bld X.hB).floorPieces) : Prop :=
+def PieceInput.IsPieces [(bld X.hB).Partition] (𝔛 : PieceInput X (bld X.hB).floorPieces) : Prop :=
   ∀ c, ∃ g : Building.Iso ((bld X.hB).piece c) (bld (𝔛.hC c)), ∀ y, (bld X.hB).pieceIncl c (g.φ.symm.φ y) = 𝔛.e c y
 
-/-- **The families at the pieces of a building `p ≅ B`**, with names from `p`. -/
-theorem PieceInput.IsPieces.exists_rel {𝔛 : PieceInput X (bld X.hB).floorPieces} (h : 𝔛.IsPieces) {p : Building H 3 (δ.δ 0).δ} (f : Building.Iso p (bld X.hB)) :
+/-- **The families at the pieces of a building `p ≅ B`**, with names from `p`. For partitions other than the connected pieces it is assumed that the isomorphism carries the parts to parts. -/
+theorem PieceInput.IsPieces.exists_rel_parts [(bld X.hB).Partition] {𝔛 : PieceInput X (bld X.hB).floorPieces} (h : 𝔛.IsPieces) {p : Building H 3 (δ.δ 0).δ} [p.Partition] (f : Building.Iso p (bld X.hB)) (hf : f.CarriesParts) :
     ∃ (Φ : Building.Iso p (X.glued X.center X.center_mem)) (ε : p.floorPieces ≃ (bld X.hB).floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) (((𝔛.reindex ε).fam b).glued ((𝔛.reindex ε).fam b).center ((𝔛.reindex ε).fam b).center_mem)),
       ∀ b y s, famRel (A := (𝔛.reindex ε).fam) Φ ΦA b y s ↔ s = (𝔛.reindex ε).e b y := by
   obtain ⟨Φc, hc⟩ := X.exists_isoCenter
-  obtain ⟨κ, hκ, hg⟩ := Building.exists_piecesEquiv f
+  obtain ⟨κ, hκ, hg⟩ := Building.exists_partsEquiv f hf
   choose g hg using hg
   choose g' hg' using h
   choose Ψ hΨ using fun c => (𝔛.fam c).exists_isoCenter_apply
@@ -110,5 +112,19 @@ theorem PieceInput.IsPieces.exists_rel {𝔛 : PieceInput X (bld X.hB).floorPiec
     exact CenterFam.pr_center_injective (A := X.toFam) ((show X.pr X.center s = _ from hs).trans h1)
   · rintro rfl
     exact h1.symm
+
+/-- `exists_rel_parts` for the connected pieces. -/
+theorem PieceInput.IsPieces.exists_rel {𝔛 : PieceInput X (bld X.hB).floorPieces} (h : 𝔛.IsPieces) {p : Building H 3 (δ.δ 0).δ} (f : Building.Iso p (bld X.hB)) :
+    ∃ (Φ : Building.Iso p (X.glued X.center X.center_mem)) (ε : p.floorPieces ≃ (bld X.hB).floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) (((𝔛.reindex ε).fam b).glued ((𝔛.reindex ε).fam b).center ((𝔛.reindex ε).fam b).center_mem)),
+      ∀ b y s, famRel (A := (𝔛.reindex ε).fam) Φ ΦA b y s ↔ s = (𝔛.reindex ε).e b y := h.exists_rel_parts f f.carriesParts
+
+/-- **A full chart at `p` with families at the parts of `p`**, for a chart which has them for every partition of its floors. -/
+theorem exists_rel_of_parts {p : Building H 3 (δ.δ 0).δ} [P : p.Partition] (f : Building.Iso (bld X.hB) p) (h : ∀ [(bld X.hB).Partition], ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces) :
+    ∃ (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)),
+      ∀ b y s, famRel (A := 𝔛.fam) Φ ΦA b y s ↔ s = 𝔛.e b y := by
+  letI := P.map f.symm
+  obtain ⟨𝔛, h𝔛⟩ := h
+  obtain ⟨Φ, ε, ΦA, h1⟩ := h𝔛.exists_rel_parts f.symm (P.map_carriesParts f.symm)
+  exact ⟨Φ, 𝔛.reindex ε, ΦA, h1⟩
 
 end SFT.Perturbation

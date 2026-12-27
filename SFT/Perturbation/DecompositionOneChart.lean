@@ -29,10 +29,12 @@ namespace SFT.Perturbation
 
 open SFT SmallDiskStructure BuildingDisks NodedSurface BuildingFamily ChartData Decomposition
 
+section Tests
+
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q]
-  {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X₁ : ChartData δ} {Xb : p.floorPieces → ChartData δ}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X₁ : ChartData δ} {Xb : p.floorPieces → ChartData δ}
   (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φ₁ : Building.Iso p (X₁.glued X₁.center X₁.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-! ## 1. The tests -/
@@ -90,6 +92,14 @@ theorem exists_movedTest_symm (C : FamChange X.toFam X₁ X₁.center_mem (Φ.sy
   obtain ⟨s, s1, s2⟩ := hD b i y hy
   obtain ⟨t, t4, t5⟩ := h2 b i hx hx₁ F hF s (interior_subset s1)
   exact ⟨t, c2 b i t4, (congrArg F.φ.symm.φ s2).trans t5⟩
+
+end Tests
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
+  {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q]
+  {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X₁ : ChartData δ} {Xb : p.floorPieces → ChartData δ}
+  (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φ₁ : Building.Iso p (X₁.glued X₁.center X₁.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-! ## 2. Fields of discs near `p` -/
 

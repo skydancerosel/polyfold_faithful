@@ -146,7 +146,7 @@ theorem FamChange.exists_pullTest {S : NodedSurface} {K : Type} {A : K → Cente
   exact ⟨i, y₁, h4, h5, Subset.rfl⟩
 
 /-- The relation `famRel` is continuous in the sense of `exists_pullTest`: it is the graph of a continuous map. -/
-theorem isOpen_famRel {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {A : p.floorPieces → CenterFam δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem))
+theorem isOpen_famRel {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {A : p.floorPieces → CenterFam δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem))
     (b : p.floorPieces) (V : Set (NodedSurface.sigma X.Y).S) (hV : IsOpen V) : IsOpen {y | ∀ s, famRel Φ ΦA b y s → s ∈ V} := by
   obtain ⟨Φc, hc⟩ := X.exists_isoCenter
   have h1 : IsOpen (X.pr X.center '' V) := by
@@ -301,7 +301,7 @@ theorem exists_nhds_decomposition [CompactSpace Q] (ρ : EndStraightening H) (X 
 
 /-- **The existence part of `NearDecompositionId`** for the pieces of a building `p`: if for all full charts `X` at `p`, with given isomorphisms `Φ`, there are families `A_b` at the pieces which give the decompositions for discs with free parameters, then the members of `X` near
 the centre have exact decompositions with the discs `d_b`, near the identity. -/
-theorem nearDecompositionId_of_hasPieceMaps [CompactSpace Q] (ρ : EndStraightening H) {p : Building H 3 (δ.δ 0).δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ}
+theorem nearDecompositionId_of_hasPieceMaps [CompactSpace Q] (ρ : EndStraightening H) {p : Building H 3 (δ.δ 0).δ} [p.Partition] {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {d : p.floorPieces → DiscFam δ}
     (hd : ∀ b, IsDiscField (V b) (d b)) (hV : ∀ b, p.piece b ∈ V b)
     (hM : ∀ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull → ∃ (A : p.floorPieces → CenterFam δ) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem)), HasPieceMaps ρ X A (famRel Φ ΦA)) :
     NearDecompositionId ρ p d fun _ => True := by

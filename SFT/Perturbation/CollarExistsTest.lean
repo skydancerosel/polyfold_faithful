@@ -27,7 +27,7 @@ open SFT SmallDiskStructure BuildingDisks NodedSurface BuildingFamily ChartData 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q]
-  {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X' : ChartData δ} {Xb : p.floorPieces → ChartData δ}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X' : ChartData δ} {Xb : p.floorPieces → ChartData δ}
   (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φ' : Building.Iso p (X'.glued X'.center X'.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-! ## 1. Another chart at `p` -/
@@ -117,7 +117,7 @@ def CompareAt (Λb : p.floorPieces → FormSpace δ → ℚ≥0) (σ : ℝ) (U :
 The first decomposition is unique by hypothesis (`UniqueNearId`), and the second one can be refined to one of the first kind (`exists_refined`). -/
 theorem exists_compare_at (hU : UniqueNearId p db) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull) (hS : ∀ b, HasStraightCollar (Xb b) (db b) (Λb b)) :
     ∀ᶠ σ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∃ W ∈ 𝓝 X.center, CompareAt (db := db) Φ Φb Λb σ U 𝒩 L W := by
-  filter_upwards [hU V hd hV X Xb Φ Φb hX hXb, exists_refined Φ Φb hd hV hS] with σ ⟨U, h1, 𝒩, h2⟩ h3
+  filter_upwards [hU V hd hV X Xb Φ Φb hX hXb, exists_refined Φ Φb hXb hd hV hS] with σ ⟨U, h1, 𝒩, h2⟩ h3
   refine ⟨U, h1, 𝒩, ?_⟩
   filter_upwards [h2, h3 U h1 𝒩, eventually_ge_atTop 0] with L h4 h5 hL
   refine ⟨_, h4, fun Xb' Φb' => ?_⟩

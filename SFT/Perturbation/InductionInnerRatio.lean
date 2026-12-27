@@ -33,7 +33,7 @@ open NodedSurface SFT.Perturbation ChartData
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q]
-  {p : Building H 3 (δ.δ 0).δ}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition]
 
 theorem IsLocalHolIso.comp {X Y Z : NodedSurface} {Θ : X.S → Y.S} {Θ' : Y.S → Z.S} {x : X.S} (h' : IsLocalHolIso Y Z Θ' (Θ x)) (h : IsLocalHolIso X Y Θ x) : IsLocalHolIso X Z (fun x => Θ' (Θ x)) x := by
   have hc := h.mdifferentiableAt.continuousAt

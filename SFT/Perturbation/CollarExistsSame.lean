@@ -1,3 +1,4 @@
+import SFT.Perturbation.OneFloorNear
 import SFT.Perturbation.CollarExistsSupport
 import SFT.Perturbation.ProductPositionPiece
 
@@ -81,7 +82,7 @@ theorem exists_moved {X : ChartData δ} (f : X.Aut) (hf : f ≠ Building.Iso.ref
 
 section Place
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)}
 
 /-- **Isomorphisms of the pieces which commute with the decompositions**: if the decompositions of `Ψ(x)`, `Ψ(x')` are near the identity, the isomorphisms are the identities. -/
 theorem exists_idTest [CompactSpace Q] (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)) (hXb : ∀ b, (Xb b).IsFull) :
@@ -217,36 +218,32 @@ theorem exists_same (hX : X.AreaNear) (hXf : X.IsFull) (hXb : ∀ b, (Xb b).IsFu
   classical
   have hV' : ∀ b, (Xb b).glued (Xb b).center (Xb b).center_mem ∈ V b := fun b => (hd b).invariant _ _ ⟨Φb b⟩ (hV b)
   obtain ⟨U₁, 𝒩₁, L₀, u1, W₁, w1, hid⟩ := exists_idTest Φ Φb hXb
-  filter_upwards [hU V hd hV X Xb Φ Φb hXf hXb, exists_visible hX Φ Φb hd hV hS hE, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0] with σ ⟨U₂, u2, 𝒩₂, h2⟩ h3 h4 hσ
-  let U : ∀ b, Set ((Xb b).Sp 0) := fun b => (U₁ b ∩ U₂ b) ∩ {q | ∀ z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), IsRatio (Xb b) (db b) σ hz q}
-  have hUn : ∀ b, U b ∈ 𝓝 (Xb b).center := fun b => inter_mem (inter_mem (u1 b) (u2 b)) (h4 b)
-  obtain ⟨𝒩₃, T, hT, hTV, hsh⟩ := exists_shrink (𝒩₁.union 𝒩₂)
+  filter_upwards [hU V hd hV X Xb Φ Φb hXf hXb, exists_visible hX hXb Φ Φb hd hV hS hE, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0, exists_oneFloorTest isStraightening_stdRho Φ Φb hXb] with σ ⟨U₂, u2, 𝒩₂, h2⟩ h3 h4 hσ ⟨U₄, u4, _, 𝒩₄, h5⟩
+  let U : ∀ b, Set ((Xb b).Sp 0) := fun b => (U₁ b ∩ U₂ b) ∩ ({q | ∀ z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), IsRatio (Xb b) (db b) σ hz q} ∩ U₄ b)
+  have hUn : ∀ b, U b ∈ 𝓝 (Xb b).center := fun b => inter_mem (inter_mem (u1 b) (u2 b)) (inter_mem (h4 b) (u4 b))
+  obtain ⟨𝒩₃, T, hT, hTV, hsh⟩ := exists_shrink ((𝒩₁.union 𝒩₂).union 𝒩₄)
   refine ⟨U, hUn, 𝒩₁.union 𝒩₂, ?_⟩
   filter_upwards [h2, h3 U hUn 𝒩₃, eventually_gt_atTop 0, eventually_ge_atTop L₀] with L h2 ⟨ℓ, h3⟩ hL hL₀
   have hA : ∀ᶠ x : X.Sp 0 in 𝓝 X.center, ∀ hx : x ∈ X.O, SameAreas (X.𝓕.agrees_parO x) H X.B.u (X.glued x hx).data.u := hX
-  refine ⟨ℓ, _, inter_mem w1 (h2.and (h3.and (hA.and (eventually_injOn_pr hT)))), ?_⟩
-  rintro x ⟨g1, g2, g3, g4, g5⟩ x' ⟨g1', g2', g3', g4', g5'⟩ hx hx' ⟨a1, e, a2, a3⟩ β β' D D' q q' hq hq' Ψ Ψ' hqU hqU' hD hD' hN hN' ξ θ θ' hθ hθ'
+  refine ⟨ℓ, _, inter_mem w1 (h2.and (h3.and (hA.and ((eventually_injOn_pr hT).and h5)))), ?_⟩
+  rintro x ⟨g1, g2, g3, g4, g5, g6⟩ x' ⟨g1', g2', g3', g4', g5', -⟩ hx hx' ⟨a1, e, a2, a3⟩ β β' D D' q q' hq hq' Ψ Ψ' hqU hqU' hD hD' hN hN' ξ θ θ' hθ hθ'
   -- the visible decomposition of `Ψ(x)`, and the same one of `Ψ(x')`
   obtain ⟨r, hr, r1, D₀, d1, d2, d3⟩ := g3 hx
   have hcyl := trivial_iff_of_agreesOff hx hx' (g4 hx) (g4' hx') a1 a2
-  have hconn : ∀ b, ((Xb b).glued (r b) (hr b)).cls.IsConn := fun b => by
-    obtain ⟨Φc, -⟩ := (Xb b).exists_isoCenter
-    refine isConn_glued ?_ (hr b)
-    rw [← cls_eq_of_iso Φc, cls_eq_of_iso (Φb b)]
-    exact Building.cls_pieceBuilding_isConn b
-  obtain ⟨D₁, e1, e2, e3⟩ := exists_along d1 hL isStraightening_stdRho (fun b => isPlain_member (Φb b) (hr b)) hconn a3 hcyl (punct_subset_hidden hx ℓ) d3
+  have d1' : D₀.IsExact (fun b => pullDiscs (Building.Iso.refl ((Xb b).glued (r b) (hr b))) (normDiscs (Xb b) (db b) σ (r b) (hr b))) := d1.mono fun b x _ h hh => ⟨h, hh, Eventually.of_forall fun _ => rfl⟩
+  have hfl : D₀.OneFloor := g6 hx L hL _ (Building.Iso.refl _) r hr _ (fun b => Building.Iso.refl _) db D₀ _ (fun b => (r1 b).2.2) (fun e w hw => exists_ratio_end d1' (fun b => (r1 b).2.1) e hw) d1' (hsh D₀ _ _ d2).right
+  obtain ⟨D₁, e1, e2, e3⟩ := exists_along d1 hL isStraightening_stdRho hfl a3 hcyl (punct_subset_hidden hx ℓ) d3
   have n1 : D₁.IsNearId Φ Φb 𝒩₃ (x := x') (hx := hx') (Building.Iso.refl _) fun b => Building.Iso.refl ((Xb b).glued (r b) (hr b)) := fun b i y hy => by
     obtain ⟨s, s1, s2⟩ := d2 b i y hy
     refine ⟨s, s1, ?_⟩
     have s2 : D₀.Θ ⟨b, (Xb b).pr (r b) y⟩ = X.pr x s := s2
     change D₁.Θ ⟨b, (Xb b).pr (r b) y⟩ = X.pr x' s
     rw [e2, s2]; exact a2 s (g5.1 (hTV b i s1))
-  have d1' : D₀.IsExact (fun b => pullDiscs (Building.Iso.refl ((Xb b).glued (r b) (hr b))) (normDiscs (Xb b) (db b) σ (r b) (hr b))) := d1.mono fun b x _ h hh => ⟨h, hh, Eventually.of_forall fun _ => rfl⟩
   have e1' : D₁.IsExact (fun b => pullDiscs (Building.Iso.refl ((Xb b).glued (r b) (hr b))) (normDiscs (Xb b) (db b) σ (r b) (hr b))) := e1.mono fun b x _ h hh => ⟨h, hh, Eventually.of_forall fun _ => rfl⟩
   -- the comparison
-  obtain ⟨T₀⟩ := g2 hx _ (Building.Iso.refl _) q hq β Ψ D _ (Building.Iso.refl _) r hr _ (fun b => Building.Iso.refl _) D₀ (fun b => (hqU b).1.2) (fun b => (r1 b).1.2) hD d1' hN.right (hsh D₀ _ _ d2).right
-  obtain ⟨T₁⟩ := g2' hx' _ (Building.Iso.refl _) r hr _ (fun b => Building.Iso.refl _) D₁ _ (Building.Iso.refl _) q' hq' β' Ψ' D' (fun b => (r1 b).1.2) (fun b => (hqU' b).1.2) e1' hD' (hsh D₁ _ _ n1).right hN'.right
-  have hrat : D.HasRatio Ψ σ := fun e w hw => exists_ratio_end hD (fun b => (hqU b).2) e hw
+  obtain ⟨T₀⟩ := g2 hx _ (Building.Iso.refl _) q hq β Ψ D _ (Building.Iso.refl _) r hr _ (fun b => Building.Iso.refl _) D₀ (fun b => (hqU b).1.2) (fun b => (r1 b).1.2) hD d1' hN.right (hsh D₀ _ _ d2).left.right
+  obtain ⟨T₁⟩ := g2' hx' _ (Building.Iso.refl _) r hr _ (fun b => Building.Iso.refl _) D₁ _ (Building.Iso.refl _) q' hq' β' Ψ' D' (fun b => (r1 b).1.2) (fun b => (hqU' b).1.2) e1' hD' (hsh D₁ _ _ n1).left.right hN'.right
+  have hrat : D.HasRatio Ψ σ := fun e w hw => exists_ratio_end hD (fun b => (hqU b).2.1) e hw
   have hG : ∀ b, ∀ y ∈ D.core b, D'.Θ ⟨b, ((T₀.Φ b).trans (T₁.Φ b)).φ.φ y⟩ = e.φ (D.Θ ⟨b, y⟩) := fun b y hy => by
     have k1 : D₀.Θ ⟨b, (T₀.Φ b).φ.φ y⟩ = D.Θ ⟨b, y⟩ := (T₀.comp b y hy).self_of_nhds
     have k2 : D'.Θ ⟨b, (T₁.Φ b).φ.φ ((T₀.Φ b).φ.φ y)⟩ = D₁.Θ ⟨b, (T₀.Φ b).φ.φ y⟩ := (T₁.comp b _ (by rw [e3]; exact (T₀.core b y).2 hy)).self_of_nhds

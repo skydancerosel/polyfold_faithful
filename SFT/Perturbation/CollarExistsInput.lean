@@ -79,7 +79,7 @@ all tests and all large `L` there are a neighbourhood `N` of the centre of `X` a
 * `A_b(x)` maps the fibre over `κ_{L, b}(x)` to the fibre over `x`, and the form of `A_b(x) ξ` is the form of `ξ`, carried from `β_b` to `Ψ(x)` by the map `Θ` of `D` and cut off in the core beyond the depth `ℓ`.
 
 It is not proved here. Without the last item this is `exists_coherentDecomposition`. -/
-def Perturbation.HasPieceForms (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : Prop :=
+def Perturbation.HasPieceForms (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : Prop :=
   ∀ V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
   ∀ (X : ChartData δ) (DX : X.FormData) (Xb : p.floorPieces → ChartData δ) (DXb : ∀ b, (Xb b).FormData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
     ∀ᶠ σ in atTop, ∃ κ : ℝ → ∀ b, X.Sp 0 → (Xb b).Sp 0, ∀ (ℓ : ℝ) (U : ∀ b, Set ((Xb b).Sp 0)), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop,

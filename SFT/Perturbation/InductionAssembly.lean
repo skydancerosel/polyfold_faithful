@@ -53,9 +53,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-- **The statements of the induction step** hold, for `Q` of dimension `2 n - 1`, `n ≥ 2`. -/
 theorem stepStatements (hn : 2 ≤ n) (R : CRRep δ) : StepStatements R := by
-  have h1 : CollarExists R := collarExists_of R (fun p V db hd hV => (nearDecompositionCont p hd hV).toId) uniqueNearId hasPieceForms hasStraightMembers
+  have h1 : CollarExists R := collarExists_of R (fun p V db hd hV => (nearDecompositionCont p hd hV).toId) (fun p => uniqueNearId p) (fun p => hasPieceForms p) hasStraightMembers
   have h2 : CollarUnique R := collarUnique R
-  have hP : ProductFormulaNear R := productFormulaNear_of uniqueNearId
+  have hP : ProductFormulaNear R := productFormulaNear_of fun p => uniqueNearId p
   exact
     { collar := h1
       unique := h2

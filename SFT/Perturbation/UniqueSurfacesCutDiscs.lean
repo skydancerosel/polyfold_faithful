@@ -32,7 +32,7 @@ open NodedSurface SFT.Perturbation ChartData
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
-  {p : Building H 3 (δ.δ 0).δ} {Xb : p.floorPieces → ChartData δ} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {Xb : p.floorPieces → ChartData δ} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
 
 /-- **A coordinate `f exp G(λ, f)` in the form `ζ exp g`.** -/
 theorem exists_logGerm {W' W Λ₀ : Type} [NormedAddCommGroup W'] [NormedSpace ℝ W'] [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] [NormedAddCommGroup Λ₀] [NormedSpace ℝ Λ₀] {f : W × ℂ → ℂ} {w₀ : W} (h1 : IsHolFam f w₀)

@@ -13,6 +13,7 @@ Source: Eliashberg–Givental–Hofer, *Introduction to symplectic field theory*
 * `PieceModel`: a piece of a floor, on a surface `⨆ Y'`, with neighbourhoods of its punctures and nodal points such that the glued data are buildings, if the discs lie in them.
 * **`exists_pieceInput`**: for charts with natural families and sufficiently small discs the data `PieceInput` exist, for the pieces of the floors which are not trivial cylinders.
 * **`exists_fullChart_pieceInput`**: every building is the centre of a full chart with these data, and the families are those of its pieces (`PieceInput.IsPieces`).
+* `exists_fullChart_parts`: the same for every partition of the floors into parts (`Building.Partition`); the chart does not depend on the partition.
 * **`exists_chart_hasPieceMaps`**: every building is the centre of a chart for which the pieces exist (`HasPieceMaps`).
 * `exists_hasPieceMaps_plane`: the plane in the ellipsoid, with one free puncture.
 -/
@@ -47,8 +48,29 @@ theorem isEmpty_iface_of_top {X : NodedSurface} {C : BuildingData H X} {k : ℕ}
 
 variable {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)}
 
-/-- **A piece on a surface `⨆ Y'`**, embedded in the surface of `B`, with neighbourhoods `V z` such that the glued data are buildings for discs in `V z`. -/
-structure PieceModel (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : (bld hB).floorPieces) : Type 1 where
+/-- The parts of the floors of a building: the unions of components, closed under the nodes, which belong to one floor and contain not only trivial cylinders. -/
+abbrev PartIdx (hB : B.IsBuilding 3 (δ.δ 0).δ) : Type := {t : Set (bld hB).dom.S × ℕ // B.IsPart t.1 t.2 t.2}
+
+/-- There are only finitely many parts. -/
+theorem finite_partIdx (hB : B.IsBuilding 3 (δ.δ 0).δ) : Finite (PartIdx hB) := by
+  let S := (bld hB).dom.S
+  have hloc : LocallyConnectedSpace S := ChartedSpace.locallyConnectedSpace E2 _
+  have hfin : Finite (ConnectedComponents S) := by
+    have : DiscreteTopology (ConnectedComponents S) := inferInstance
+    exact finite_of_compact_of_discrete
+  refine Finite.of_injective (fun t : PartIdx hB => {κ : ConnectedComponents S | ∃ x ∈ t.1.1, (x : ConnectedComponents S) = κ}) fun t t' h => ?_
+  have key : ∀ (t : PartIdx hB) (x : S), (∃ y ∈ t.1.1, (y : ConnectedComponents S) = x) ↔ x ∈ t.1.1 := fun t x =>
+    ⟨fun ⟨y, hy, h⟩ => t.2.clopen.connectedComponent_subset hy (ConnectedComponents.coe_eq_coe.1 h ▸ mem_connectedComponent), fun hx => ⟨x, hx, rfl⟩⟩
+  have h1 : t.1.1 = t'.1.1 := by
+    ext x
+    rw [← key t, ← key t']
+    exact Set.ext_iff.1 h (x : ConnectedComponents S)
+  refine Subtype.ext (Prod.ext h1 ?_)
+  obtain ⟨x, hx, h2, -⟩ := t.2.nontrivial _ le_rfl le_rfl
+  exact h2.symm.trans (le_antisymm (t'.2.floor_le x (h1 ▸ hx)) (t'.2.floor_ge x (h1 ▸ hx)))
+
+/-- **A part of a floor on a surface `⨆ Y'`**, embedded in the surface of `B`, with neighbourhoods `V z` such that the glued data are buildings for discs in `V z`. -/
+structure PieceModel (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : PartIdx hB) : Type 1 where
   I' : Type
   fin : Fintype I'
   Y' : I' → NodalSurface 0
@@ -58,9 +80,9 @@ structure PieceModel (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : (bld hB).floorPiece
   hR : C.IsRestr B e
   top : C.top = 0
   same : ∀ y y', C.IsIface y y' → (e y).1 = (e y').1
-  range_e : range e = pieceSet c
-  /-- the building on `⨆ Y'` is isomorphic to the piece, and `e` is the inclusion of the piece -/
-  iso : ∃ g : Building.Iso ((bld hB).piece c) (bld hC), ∀ y, (bld hB).pieceIncl c (g.φ.symm.φ y) = e y
+  range_e : range e = c.1.1
+  /-- the building on `⨆ Y'` is isomorphic to the part, and `e` is the inclusion of the part -/
+  iso : ∃ g : Building.Iso ((bld hB).restrict le_rfl (δ.δ 0).pos c.2) (bld hC), ∀ y, (bld hB).dom.incl c.2.clopen (g.φ.symm.φ y) = e y
   V : (NodedSurface.sigma Y').S → Set (NodedSurface.sigma Y').S
   hV : ∀ z, V z ∈ 𝓝 z
   good : ∀ {P F : Set (NodedSurface.sigma Y').S} (𝓕 : BuildingFamily C P F) (_ : ∀ z ∈ C.punct ∪ (NodedSurface.sigma Y').nodalPts, (𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ V z)
@@ -68,11 +90,11 @@ structure PieceModel (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : (bld hB).floorPiece
     ∀ᶠ p in 𝓝 (𝓕.pZero N hC v₀), (∀ m, 0 ≤ p.1.1 m) →
       (∀ q ∈ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p.1), q ∉ C.punct → (glueAt β 𝓕.𝔅 L (𝓕.agrees_parO p) p.1 q).2 ∈ range L.emb) → (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p) p.1).IsBuilding 3 (δ.δ 0).δ
 
-theorem nonempty_pieceModel [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : (bld hB).floorPieces) : Nonempty (PieceModel hB c) := by
-  have hp : B.IsPart (pieceSet c) (pieceFloor c) (pieceFloor c) := isPart_pieceSet c
+theorem nonempty_pieceModel [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : PartIdx hB) : Nonempty (PieceModel hB c) := by
+  have hp := c.2
   obtain ⟨I₁, hI, Y₁, φ, h1, h2, h3⟩ := exists_sigma_part hB hp
   obtain ⟨V, hV, hg⟩ := exists_isBuilding_values h1
-  refine ⟨⟨I₁, hI, Y₁, _, h1, _, h2, Nat.sub_self _, h3, ?_, ⟨(Building.Iso.ofRel (α := bld h1) (β := (bld hB).piece c) φ (BuildingData.Rel.refl _)).symm, fun _ => rfl⟩, V, hV, hg⟩⟩
+  refine ⟨⟨I₁, hI, Y₁, _, h1, _, h2, Nat.sub_self _, h3, ?_, ⟨(Building.Iso.ofRel (α := bld h1) (β := (bld hB).restrict le_rfl (δ.δ 0).pos c.2) φ (BuildingData.Rel.refl _)).symm, fun _ => rfl⟩, V, hV, hg⟩⟩
   ext x
   constructor
   · rintro ⟨z, rfl⟩
@@ -82,15 +104,16 @@ theorem nonempty_pieceModel [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) 
     exact ⟨z, congrArg ((NodedSurface.sigma Y).incl hp.clopen) hz⟩
 
 /-- The chosen models. -/
-def pieceModel [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : (bld hB).floorPieces) : PieceModel hB c := (nonempty_pieceModel hB c).some
+def pieceModel [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (c : PartIdx hB) : PieceModel hB c := (nonempty_pieceModel hB c).some
 
 attribute [instance] PieceModel.fin
 
-/-- The neighbourhoods of the points of `B` which belong to the neighbourhoods on the pieces. -/
+/-- The neighbourhoods of the points of `B` which belong to the neighbourhoods on all parts of the floors. -/
 def pieceNhd [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (z : (NodedSurface.sigma Y).S) : Set (NodedSurface.sigma Y).S :=
-  ⋂ c : (bld hB).floorPieces, {x | ∀ y, (pieceModel hB c).e y = z → x ∈ (pieceModel hB c).e '' (pieceModel hB c).V y}
+  ⋂ c : PartIdx hB, {x | ∀ y, (pieceModel hB c).e y = z → x ∈ (pieceModel hB c).e '' (pieceModel hB c).V y}
 
 theorem pieceNhd_mem [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (z : (NodedSurface.sigma Y).S) : pieceNhd hB z ∈ 𝓝 z := by
+  have := finite_partIdx hB
   refine iInter_mem.2 fun c => ?_
   by_cases h : ∃ y, (pieceModel hB c).e y = z
   · obtain ⟨y, rfl⟩ := h
@@ -111,12 +134,14 @@ def targetProj_restr {I' : Type} [Fintype I'] {Y' : I' → NodalSurface 0} {C : 
   apply_emb := h ▸ R.apply_emb
   mem_range := h ▸ R.mem_range
 
-/-- **The data of the pieces exist** for charts with natural families and discs in the neighbourhoods `pieceNhd`, with isomorphisms to the pieces of the building. -/
-theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.𝓕.IsNat ρ) (hdisc : ∀ z ∈ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts, (X.𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ pieceNhd X.hB z)
+/-- **The data of the pieces exist** for charts with natural families and discs in the neighbourhoods `pieceNhd`, with isomorphisms to the pieces of the building. The pieces are the connected pieces, or the parts of another partition of the floors. -/
+theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) [(bld X.hB).Partition] (hX : ∃ ρ, X.𝓕.IsNat ρ) (hdisc : ∀ z ∈ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts, (X.𝓕.𝔅.chart z).symm '' closedBall 0 1 ⊆ pieceNhd X.hB z)
     (hA : X.AreaNear) :
     ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
   obtain ⟨ρ, h𝓕⟩ := hX
-  let M := fun c => pieceModel X.hB c
+  let M := fun c : (bld X.hB).floorPieces => pieceModel X.hB ⟨(pieceSet c, pieceFloor c), isPart_pieceSet c⟩
+  have hre : ∀ c, range (M c).e = pieceSet c := fun c => (M c).range_e
+  have hme : ∀ (c : (bld X.hB).floorPieces) y, (M c).e y ∈ pieceSet c := fun c y => (hre c).subset ⟨y, rfl⟩
   have ex := fun c => X.exists_restriction h𝓕 (M c).hC (M c).hR (M c).same
   choose 𝔭 𝓕' κ lam h1 h2 h3 h4 h5 h6 h7 using ex
   refine ⟨{
@@ -152,16 +177,16 @@ theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.�
     have e2 := Intertwines.comp (χ := fun p => (⟨(𝔭 c).κ c', p⟩ : (NodedSurface.sigma X.Y).S)) (θ := ((𝔭 c).f c').f) (intertwines_sigmaMk (Z := X.Y) (fun c => (X.𝓕.S.G c).𝔡.j (v c)) ((𝔭 c).κ c') _) e1
     refine intertwines_of_piece (Z := (M c).Y') (k' := fun c' => ((𝓕' c).S.G c').𝔡.j (lam c v c')) (f := (M c).e) (e2.congr (Eventually.of_forall fun p => (𝔭 c).spec c' p))
   · obtain ⟨c, hc⟩ := exists_pieceSet (α := bld X.hB) hx
-    exact mem_iUnion.2 ⟨c, (M c).range_e ▸ hc⟩
-  · exact not_isTrivialCyl_of_mem_pieceSet (α := bld X.hB) (c := c) ((M c).range_e ▸ mem_range_self y)
+    exact mem_iUnion.2 ⟨c, (hre c).superset hc⟩
+  · exact not_isTrivialCyl_of_mem_pieceSet (α := bld X.hB) (c := c) (hme c y)
   · rintro ⟨c, y⟩ ⟨c', y'⟩ h
     have h : (M c).e y = (M c').e y' := h
     have h8 : c = c' := by
       by_contra hne
-      exact Set.disjoint_left.1 (pieceSet_disjoint (α := bld X.hB) hne) ((M c).range_e ▸ mem_range_self y) (h ▸ (M c').range_e ▸ mem_range_self y')
+      exact Set.disjoint_left.1 (pieceSet_disjoint (α := bld X.hB) hne) (hme c y) (h ▸ hme c' y')
     subst h8
     exact congrArg (Sigma.mk c) ((M c).hR.emb.injective h)
-  · exact (floor_of_mem_pieceSet (α := bld X.hB) ((M c).range_e ▸ mem_range_self y)).trans (floor_of_mem_pieceSet (α := bld X.hB) ((M c).range_e ▸ mem_range_self y')).symm
+  · exact (floor_of_mem_pieceSet (α := bld X.hB) (hme c y)).trans (floor_of_mem_pieceSet (α := bld X.hB) (hme c y')).symm
   · refine (M c).good (𝓕' c) (fun z hz => ?_) _ (targetProj_restr X.R rfl) X.hβ (h5 c)
     rintro _ ⟨w, hw, rfl⟩
     have hz' : (M c).e z ∈ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts := by
@@ -172,21 +197,27 @@ theorem exists_pieceInput [CompactSpace Q] (X : ChartData δ) (hX : ∃ ρ, X.�
         · exact absurd hz fun hz => Set.disjoint_left.1 (M c).hC.free_nodal (Or.inl (Or.inr (((M c).hR.mark z).1 h))) hz
         · exact Or.inl (mem_punct_of_free (Or.inr h))
         · exact Or.inr h
-    have h8 := mem_iInter.1 (hdisc _ hz' ⟨w, hw, (h2 c z hz w hw).symm⟩) c z rfl
+    have h8 := mem_iInter.1 (hdisc _ hz' ⟨w, hw, (h2 c z hz w hw).symm⟩) ⟨(pieceSet c, pieceFloor c), isPart_pieceSet c⟩ z rfl
     exact ((M c).hR.emb.injective.mem_set_image).1 h8
 
 /-! ## 3. Existence -/
 
-/-- **Every building is the centre of a full chart with the data of the pieces**, with isomorphisms to the pieces of the building. -/
-theorem exists_fullChart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
-    ∃ X : ChartData δ, X.IsFull ∧ Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
+/-- **Every building is the centre of a full chart with the data of the parts**, for every partition of its floors into parts, with isomorphisms to the parts of the building. -/
+theorem exists_fullChart_parts [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
+    ∃ X : ChartData δ, X.IsFull ∧ Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ ∀ [(bld X.hB).Partition], ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
   have area : ∀ {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} (hB : B.IsBuilding 3 (δ.δ 0).δ), _ := fun {I} _ {Y B} hB => exists_integral_model (H := H) (I := I) (Y := Y) (B := B) hB
   obtain ⟨X, -, ⟨f⟩, h2, h3, h4⟩ := Building.exists_nat_chartData_discs δ (fun hB z => pieceNhd hB z ∩ (area hB).choose z) (fun hB z => inter_mem (pieceNhd_mem hB z) ((area hB).choose_spec.1 z)) α isCutoff_stdCutoff
   have hA : X.AreaNear := by
     refine ((area X.hB).choose_spec.2 X.𝓕 (fun z hz => (h4 z hz).trans inter_subset_right) X.L X.R X.hβ X.h₀).mono fun p hp hpO => ?_
     exact hp (ChartData.r_nonneg hpO) (ChartData.mem_O_iff.1 hpO).1.2.2.2.1
   obtain ⟨U, a1, a2, a3, a4, -, -, h5⟩ := X.exists_isFull univ_mem
-  exact ⟨X.withU U a1 a2 a3 a4, h5, ⟨f⟩, h2, exists_pieceInput (X.withU U a1 a2 a3 a4) h3 (fun z hz => (h4 z hz).trans inter_subset_left) (hA.withU a1 a2 a3 a4)⟩
+  exact ⟨X.withU U a1 a2 a3 a4, h5, ⟨f⟩, h2, fun {_} => exists_pieceInput (X.withU U a1 a2 a3 a4) h3 (fun z hz => (h4 z hz).trans inter_subset_left) (hA.withU a1 a2 a3 a4)⟩
+
+/-- **Every building is the centre of a full chart with the data of the pieces**, with isomorphisms to the pieces of the building. -/
+theorem exists_fullChart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :
+    ∃ X : ChartData δ, X.IsFull ∧ Nonempty (Building.Iso (bld X.hB) α) ∧ X.B.top = α.data.top ∧ ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces :=
+  let ⟨X, h1, h2, h3, h4⟩ := exists_fullChart_parts α
+  ⟨X, h1, h2, h3, h4⟩
 
 /-- **Every building is the centre of a chart with the data of the pieces.** -/
 theorem exists_chart_pieceInput [CompactSpace Q] (α : Building H 3 (δ.δ 0).δ) :

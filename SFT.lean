@@ -1306,6 +1306,7 @@ import SFT.Perturbation.DecompositionEquiv
 import SFT.Perturbation.DecompositionExact
 import SFT.Perturbation.DecompositionExists
 import SFT.Perturbation.DecompositionFamily
+import SFT.Perturbation.DecompositionFloor
 import SFT.Perturbation.DecompositionForm
 import SFT.Perturbation.DecompositionForms
 import SFT.Perturbation.DecompositionForward
@@ -1416,7 +1417,9 @@ import SFT.Perturbation.LocalCompactness
 import SFT.Perturbation.MarkedFamily
 import SFT.Perturbation.ModuliCompactOf
 import SFT.Perturbation.ModuliParts
+import SFT.Perturbation.OneFloorNear
 import SFT.Perturbation.ParamOntoDense
+import SFT.Perturbation.PartitionIso
 import SFT.Perturbation.PieceFormsBundleChange
 import SFT.Perturbation.PieceFormsChange
 import SFT.Perturbation.PieceFormsCompose
@@ -1471,6 +1474,7 @@ import SFT.Perturbation.PiecesNearHolomorphic
 import SFT.Perturbation.PiecesNearPart
 import SFT.Perturbation.PiecesNearSolutions
 import SFT.Perturbation.PiecesNumbers
+import SFT.Perturbation.PlainNear
 import SFT.Perturbation.ProductFormulaMain
 import SFT.Perturbation.ProductFormulaPart
 import SFT.Perturbation.ProductFormulaValues

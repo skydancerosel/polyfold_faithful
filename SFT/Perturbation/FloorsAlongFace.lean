@@ -1,4 +1,5 @@
 import SFT.Perturbation.InductionTheorem
+import SFT.Perturbation.PlainNear
 import SFT.Building.FacesComponents
 
 /-!
@@ -29,24 +30,6 @@ open BuildingDisks NodedSurface ChartData Building
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] {δ : WeightSequence J}
-
-/-- The classes of the buildings of a full chart near its centre lie in each open set which contains the class of the centre. -/
-theorem ChartData.IsFull.eventually_class_mem {X : ChartData δ} (hX : X.IsFull) {𝒰 : Set (BldSpace δ)} (h𝒰 : IsOpen 𝒰) (h : buildingClass δ (bld X.hB) ∈ 𝒰) :
-    ∀ᶠ p in 𝓝 X.center, ∀ hp : p ∈ X.O, buildingClass δ (glued p hp) ∈ 𝒰 := by
-  let D := buildingsData δ
-  let _ := orbitTop D.compatible D.cover
-  have ho := isOrbitChart_orbitTop D.compatible D.cover ⟨X.uniformizer hX, _, uniformizer_isAt hX X.centerPt, X, hX, trivial, rfl⟩
-  have hf : Continuous fun x : X.Space => (buildings δ).π (obj x) := ho.continuous
-  obtain ⟨Φ, -⟩ := X.exists_isoCenter
-  have h2 : IsInducing fun x : X.Space => x.down.1 := IsInducing.subtypeVal.comp Homeomorph.ulift.isInducing
-  have h5 : buildingClass δ (bld X.hB) = (buildings δ).π (obj X.centerPt) := (buildingClass_eq_iff _).2 ⟨Φ⟩
-  have h3 : (fun x : X.Space => (buildings δ).π (obj x)) ⁻¹' 𝒰 ∈ 𝓝 X.centerPt := (IsOpen.preimage hf h𝒰).mem_nhds (show (buildings δ).π (obj X.centerPt) ∈ 𝒰 from h5 ▸ h)
-  rw [h2.nhds_eq_comap, mem_comap] at h3
-  obtain ⟨V, hV, h4⟩ := h3
-  filter_upwards [hV] with p hpV hp
-  have h6 : (ULift.up ⟨p, hp⟩ : X.Space) ∈ (fun x : X.Space => (buildings δ).π (obj x)) ⁻¹' 𝒰 := h4 hpV
-  have h7 : buildingClass δ (glued p hp) = (buildings δ).π (obj (ULift.up ⟨p, hp⟩ : X.Space)) := (buildingClass_eq_iff _).2 ⟨Iso.refl _⟩
-  rw [h7]; exact h6
 
 namespace ChartData.HasPartTransition
 

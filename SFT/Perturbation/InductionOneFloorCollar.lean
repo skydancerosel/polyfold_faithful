@@ -36,7 +36,7 @@ theorem Decomposition.reindex_carriesDiscs {K K' : Type} [Finite K] [Finite K'] 
 
 variable [CompactSpace Q]
 
-theorem NearDecompositionId.mono {ρ : EndStraightening H} {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {G G' : ∀ {L : ℝ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}, Decomposition ρ L db β α → Prop}
+theorem NearDecompositionId.mono {ρ : EndStraightening H} {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {G G' : ∀ {L : ℝ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}, Decomposition ρ L db β α → Prop}
     (h : NearDecompositionId ρ p db G) (hG : ∀ {L : ℝ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} (D : Decomposition ρ L db β α), G D → G' D) : NearDecompositionId ρ p db G' := by
   intro X Xb Φ Φb hX hXb
   filter_upwards [h X Xb Φ Φb hX hXb] with σ h1 U hU 𝒩

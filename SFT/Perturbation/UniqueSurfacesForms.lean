@@ -158,7 +158,7 @@ theorem exists_discForm {V : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (
 
 end Chart
 
-variable {p : Building H 3 (δ.δ 0).δ} {Xb : p.floorPieces → ChartData δ} {ρ : EndStraightening H} {L : ℝ} {d : p.floorPieces → DiscFam δ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {Xb : p.floorPieces → ChartData δ} {ρ : EndStraightening H} {L : ℝ} {d : p.floorPieces → DiscFam δ} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ}
   {q : ∀ b, (Xb b).Sp 0} {hq : ∀ b, q b ∈ (Xb b).O} {Λ₀ : Type}
 
 /-- **The germs of the coordinates** of an exact decomposition with the coordinates `υ e^σ ζ exp G_z(l, ζ)`. -/

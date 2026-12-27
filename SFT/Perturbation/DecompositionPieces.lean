@@ -37,7 +37,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
 
 /-- **The place of the piece `b` in `p`**, in the chart `X` at `p` and the family `A_b` at `b`: `[s] = Φ(Φ_b⁻¹([y]))` at the centres. For charts `A_b` this is `pieceRel`. -/
-def famRel {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {A : p.floorPieces → CenterFam δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem))
+def famRel {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {A : p.floorPieces → CenterFam δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem))
     (b : p.floorPieces) (y : (NodedSurface.sigma (A b).Y).S) (s : (NodedSurface.sigma X.Y).S) : Prop :=
   X.pr X.center s = Φ.φ.φ (p.pieceIncl b ((ΦA b).φ.symm.φ ((A b).pr (A b).center y)))
 

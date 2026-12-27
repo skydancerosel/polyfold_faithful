@@ -123,7 +123,7 @@ end ChartTriv
 
 section Value
 
-variable {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Λb : p.floorPieces → FormSpace δ → ℚ≥0} {Λ : FormSpace δ → ℚ≥0}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Λb : p.floorPieces → FormSpace δ → ℚ≥0} {Λ : FormSpace δ → ℚ≥0}
 
 /-- **The value of the formula for all decompositions near the identity.** -/
 theorem isCollarValue_of_isCollarAt (hU : UniqueNearId p db) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) (hΛ : IsCollarAt stdRho p db Λb Λ) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull)

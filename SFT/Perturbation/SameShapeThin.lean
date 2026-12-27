@@ -96,7 +96,7 @@ theorem Perturbation.exists_nearTest {K : Type} {Z : K → NodedSurface} {S : No
 
 section Place
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-- **The inclusion of the surface of `X_b` into the surface of `X`.** -/
 def placeOf (e : Σ b, (NodedSurface.sigma (Xb b).Y).S) : (NodedSurface.sigma X.Y).S := (readIso Φ).φ.symm.φ (ptAt Φb e.1 e.2)

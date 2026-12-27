@@ -32,7 +32,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 def Change.toFamChange {X X' : ChartData δ} {p₀' : X'.Sp 0} {hp' : p₀' ∈ X'.O} {Φ₀ : Building.Iso (X.glued X.center X.center_mem) (X'.glued p₀' hp')} (C : Change X X' hp' Φ₀) : FamChange X.toFam X' hp' Φ₀ :=
   ⟨C.Θ, C.smooth_Θ, C.Θ_emb, C.S, C.D, C.start, C.M, C.T, C.O, C.f, C.tr⟩
 
-variable [CompactSpace Q] [HasProperEmbedding E Q] {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {X₁ : ChartData δ}
+variable [CompactSpace Q] [HasProperEmbedding E Q] {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {X₁ : ChartData δ}
 
 /-- **One chart at `p` is sufficient** for the decompositions near `p` which depend continuously on the point of the chart. -/
 theorem nearDecompositionCont_of_chart {ρ : EndStraightening H} {Φ₁ : Building.Iso p (X₁.glued X₁.center X₁.center_mem)} (h : NearDecompositionContAt ρ Φ₁ db) : NearDecompositionCont ρ p db := by

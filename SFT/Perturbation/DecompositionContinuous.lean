@@ -42,7 +42,7 @@ theorem Perturbation.surfCont_pr (X : ChartData δ) {x₀ : X.Sp 0} {y : (NodedS
 
 section Collar
 
-variable [CompactSpace Q] (ρ : EndStraightening H) (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
+variable [CompactSpace Q] (ρ : EndStraightening H) (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ)
 
 /-- **Decompositions near `p`, near the identity, which depend continuously on the point of the chart**, a statement. The choices are those of `NearDecompositionId`. For given `L` there are a set `𝒜` of free punctures of the pieces and maps `T_x`, such that for `x` near the centre there is a decomposition as in `NearDecompositionId`,
 whose paired punctures are those of `𝒜`, with `Θ = T_x` on the discs `|h_z| < 1` at the other free punctures `z`; and for `x₀` near the centre `T` is continuous at `(x₀, y)`, `y` in such a disc, `y ≠ z`. The neighbourhoods of the centre may depend on `L`. -/

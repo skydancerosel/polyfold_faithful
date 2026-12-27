@@ -1,6 +1,6 @@
 import SFT.Perturbation.DecompositionUnique
 import SFT.Perturbation.DecompositionTransport
-import SFT.Perturbation.DecompositionForms
+import SFT.Perturbation.DecompositionFloor
 import SFT.Perturbation.JoinedBuildings
 import SFT.Perturbation.ProductPositionPiece
 
@@ -13,10 +13,8 @@ Let `D`, `D'` be exact decompositions of `α` and `α'`, `Ξ : α ≅ α'`, and 
 
 * `symm_unit`, `mem_disc_unit`: the coordinates agree up to the factor on the whole discs, by the identity theorem.
 * `polar_unit`: in polar coordinates `Φ` is a rotation.
-* `eq_of_locallyConstant`: a locally constant function which agrees at nodal pairs is constant on a connected building.
 * `ChartData.isPlain_of_iso`: the members of a chart at a connected building with one floor have one floor and no trivial cylinders.
-* `UniqueSurfacesNearId`, **`uniqueNearId_of_surfaces`**: so for `UniqueNearId` only the surfaces have to be compared.
-* **`Decomposition.exists_equiv`**: the `Φ_b` are isomorphisms of buildings, and the decompositions are equivalent. The factors at the two ends of a neck are independent of each other: the map is straightened at each end in the coordinate of this end, and the straightening commutes with rotations and shifts.
+* **`Decomposition.exists_equiv`**: if `Θ` maps every `β_b` into one floor of `α` (`Decomposition.OneFloor`), then the `Φ_b` are isomorphisms of buildings, and the decompositions are equivalent. The factors at the two ends of a neck are independent of each other: the map is straightened at each end in the coordinate of this end, and the straightening commutes with rotations and shifts.
 -/
 
 set_option autoImplicit false
@@ -86,20 +84,6 @@ theorem polar_unit (hφ : X.IsHolChart φ x) (hφ' : Y.IsHolChart φ' (f.φ x)) 
 
 end Unit
 
-/-- **A locally constant function which agrees at nodal pairs is constant**, if all points belong to one piece. -/
-theorem eq_of_locallyConstant {X : NodedSurface} {A : Type} {g : X.S → A} (hg : IsLocallyConstant g) (hn : ∀ x y, s(x, y) ∈ X.nodes → g x = g y) {x y : X.S} (h : X.pieceOf x = X.pieceOf y) : g x = g y := by
-  let _ : TopologicalSpace A := ⊥
-  have : DiscreteTopology A := ⟨rfl⟩
-  let G : X.Quo → A := Quot.lift g hn
-  have hG : Continuous G := continuous_quot_lift hn hg.continuous
-  have h1 : connectedComponent (Quot.mk _ x : X.Quo) = connectedComponent (Quot.mk _ y) := ConnectedComponents.coe_eq_coe.1 h
-  have h2 := hG.image_connectedComponent_eq_singleton (Quot.mk _ x : X.Quo)
-  have h3 : G (Quot.mk _ y) ∈ G '' connectedComponent (Quot.mk _ x : X.Quo) := ⟨_, by rw [h1]; exact mem_connectedComponent, rfl⟩
-  rw [h2] at h3
-  exact (mem_singleton_iff.1 h3).symm
-
-/-! ## 2. The equivalence -/
-
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} {K : Type} [Finite K]
@@ -158,6 +142,16 @@ theorem disc {e : Σ b, (β b).dom.S} (he : e ∈ freeEnds β) (y : (β e.1).dom
   refine ⟨(mem_endDiscs (φ := D'.φ) (e := ⟨e.1, (Φ e.1).φ e.2⟩)).trans (h1.trans mem_endDiscs.symm), fun h => ?_⟩
   obtain ⟨h3, h4⟩ := mem_endDiscs.1 h
   rw [endDiscs_h, endDiscs_h, h2 h3 h4, norm_mul, hu, one_mul]
+
+/-- The points of depth `< M` correspond to each other. -/
+theorem mem_shallow {M : ℝ} {b : K} {y : (β b).dom.S} (h : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow M) : (⟨b, (Φ b).φ y⟩ : Σ b, (β' b).dom.S) ∈ D'.shallow M := by
+  rintro ⟨c, z'⟩ he hy
+  obtain ⟨_, h1, -, -⟩ := exists_of_mem_endDiscs hy
+  obtain rfl : b = c := congrArg Sigma.fst h1
+  obtain ⟨z, rfl⟩ := (Φ b).φ.surjective z'
+  have he' : (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β := T.mem_freeEnds.1 he
+  obtain ⟨h2, h3⟩ := T.disc he' y
+  exact (h _ he' (h2.1 hy)).trans_eq (h3 (h2.1 hy)).symm
 
 theorem mem_core (b : K) (y : (β b).dom.S) : (Φ b).φ y ∈ D'.core b ↔ y ∈ D.core b := by
   constructor
@@ -273,11 +267,11 @@ theorem shift_shallow (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ)
 theorem punct_iff (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (b : K) (z : (β b).dom.S) : (Φ b).φ z ∈ (β' b).data.punct ↔ z ∈ (β b).data.punct := by
   rw [(pl b).punct, (pl' b).punct]; exact T.mem_freeEnds
 
-/-- **The `Φ_b` are isomorphisms of buildings.** -/
-theorem exists_iso (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hr : CommutesRotation ρ) (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (hc : ∀ b, (β b).cls.IsConn) (b : K) :
+/-- **The `Φ_b` are isomorphisms of buildings**, if `Θ` maps every part `β_b` into one floor of `α`. The shift of the first component is then one number for `β_b`: it is `c_i + c'_b - c_b` at the points of small depth, where `c_i` is the shift of `Ξ` on the floor `i` of the part, and it is constant on each disc. -/
+theorem exists_iso (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hr : CommutesRotation ρ) (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (hfl : D.OneFloor) (b : K) :
     ∃ f : Building.Iso (β b) (β' b), f.φ = Φ b := by
-  classical
   obtain ⟨c, hcΞ⟩ := Ξ.comm_a
+  obtain ⟨i, hi⟩ := hfl b
   choose C hC using fun e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β} => T.exists_shift_disc hD hL hρ hr pl e.2
   -- a point is in a disc, or in none
   have hcase : ∀ y, y ∉ (β b).data.punct → (∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩) ∨ ∀ e ∈ freeEnds β, (⟨b, y⟩ : Σ b, (β b).dom.S) ∉ (endDiscs D.φ).D e := fun y _ => by
@@ -288,89 +282,40 @@ theorem exists_iso (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (h
       exact Or.inl ⟨⟨z, he⟩, h1⟩
     · push Not at h; exact Or.inr h
   have hne : ∀ y, y ∉ (β b).data.punct → ∀ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, y ≠ e.1 := fun y hy e h => hy (by rw [(pl b).punct, h]; exact e.2)
-  -- the shift as a function on the surface
-  let g : (β b).dom.S → ℝ := fun y => if h : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ freeEnds β then C ⟨y, h⟩ else (β' b).data.a ((Φ b).φ y) - (β b).data.a y
-  have hg : ∀ y, y ∉ (β b).data.punct → g y = (β' b).data.a ((Φ b).φ y) - (β b).data.a y := fun y hy => dif_neg fun h => hy (by rw [(pl b).punct]; exact h)
-  have hself : ∀ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, e.1⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩ := fun e =>
-    mem_endDiscs.2 ⟨(D.isDisc _ e.2).choose.1, by rw [(D.isDisc _ e.2).choose.2.1, norm_zero]; exact one_pos⟩
-  have hdisc : ∀ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, ∀ y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩ → g y = C e := fun e y hy => by
-    by_cases h : y = e.1
-    · subst h; exact dif_pos e.2
-    · have h1 : y ∉ (β b).data.punct := fun h1 => by
-        rw [(pl b).punct] at h1
-        exact h (eq_of_heq (Sigma.mk.inj (D.discs.disj _ h1 _ e.2 _ (hself ⟨y, h1⟩) hy)).2)
-      rw [hg y h1, (hC e y h hy).2]; ring
-  have hsh : ∀ y, y ∉ (β b).data.punct → (∀ e ∈ freeEnds β, (⟨b, y⟩ : Σ b, (β b).dom.S) ∉ (endDiscs D.φ).D e) → (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) := fun y _ h e he h' => absurd h' (h e he)
-  have hopen : ∀ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, IsOpen {y : (β b).dom.S | (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩} := fun e =>
-    ((isTop_endDiscs D.discs).isOpen _ e.2).preimage continuous_sigmaMk
-  -- near a point which lies in no disc, the shift depends on the floor, also at the points of the discs
-  have hloc : IsLocallyConstant g := by
-    refine (IsLocallyConstant.iff_eventually_eq _).2 fun y => ?_
-    by_cases h : ∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩
-    · obtain ⟨e, he⟩ := h
-      filter_upwards [(hopen e).mem_nhds he] with y' hy'
-      rw [hdisc e y' hy', hdisc e y he]
-    · have hp : y ∉ (β b).data.punct := fun hp => h ⟨⟨y, by rw [(pl b).punct] at hp; exact hp⟩, hself _⟩
-      have h1 := (hcase y hp).resolve_left h
-      -- `a' ∘ Φ - a` is given by the floor on the points of small depth
-      have key : ∀ y', (⟨b, y'⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 1) → y' ∉ (β b).data.punct → (⟨b, (Φ b).φ y'⟩ : Σ b, (β' b).dom.S) ∈ D'.shallow (L + 1) → (Φ b).φ y' ∉ (β' b).data.punct →
-          (β' b).data.a ((Φ b).φ y') - (β b).data.a y' = c (α.data.floor (D.Θ ⟨b, y'⟩)) + D'.c b - D.c b := fun y' k1 k2 k3 k4 => by
-        have k5 := shallow_mono (D := D) (show L + 1 ≤ L + 4 by linarith) k1
-        rw [(D'.map_shallow hL hρ k3 k4).2, (D.map_shallow hL hρ k1 k2).2, T.comp b y' k5, hcΞ _ (T.punct b y' k5 k2)]; ring
-      have h2 : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 1) := fun e he h' => absurd h' (h1 e he)
-      have h3 : (⟨b, (Φ b).φ y⟩ : Σ b, (β' b).dom.S) ∈ D'.shallow (L + 1) := by
-        rintro ⟨a, z'⟩ he h'
-        obtain ⟨_, h3, -, -⟩ := exists_of_mem_endDiscs h'
-        obtain rfl : b = a := congrArg Sigma.fst h3
-        obtain ⟨z, rfl⟩ := (Φ b).φ.surjective z'
-        have he' : (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β := T.mem_freeEnds.1 he
-        exact absurd ((T.disc he' y).1.1 h') (h1 _ he')
-      have h4 : ∀ᶠ y' in 𝓝 y, α.data.floor (D.Θ ⟨b, y'⟩) = α.data.floor (D.Θ ⟨b, y⟩) :=
-        (hD.isLocalHolIso hL (hsh y hp h1)).mdifferentiableAt.continuousAt.eventually ((IsLocallyConstant.iff_eventually_eq _).1 α.isBuilding.floor_const _)
-      have h5 : IsOpen {y' : (β b).dom.S | y' ∉ (β b).data.punct} := (β b).isBuilding.finite_punct.isClosed.isOpen_compl
-      filter_upwards [h4, h5.mem_nhds hp, ((isOpen_shallow (D := D) (M := L + 1) (by linarith)).preimage (continuous_sigmaMk (i := b))).mem_nhds h2,
-        (Φ b).φ.continuous.continuousAt.preimage_mem_nhds (((isOpen_shallow (D := D') (M := L + 1) (by linarith)).preimage (continuous_sigmaMk (i := b))).mem_nhds h3)] with y' k1 k2 k3 k4
-      rw [hg y' k2, hg y hp, key y' k3 k2 k4 fun h => k2 ((T.punct_iff pl pl' b _).1 h), key y h2 hp h3 fun h => hp ((T.punct_iff pl pl' b _).1 h), k1]
-  -- the shift is the same at both points of a nodal pair
-  have hnode : ∀ x y, s(x, y) ∈ (β b).dom.nodes → g x = g y := fun x y hxy => by
-    have k : ∀ z ∈ (β b).dom.nodalPts, z ∉ (β b).data.punct ∧ ∀ e ∈ freeEnds β, (⟨b, z⟩ : Σ b, (β b).dom.S) ∉ (endDiscs D.φ).D e := fun z hz => by
-      have k1 : z ∉ (β b).data.punct := fun h => by
-        rw [(pl b).punct] at h
-        exact disjoint_left.1 (β b).isBuilding.isShape.free_nodal (h.elim (fun h => Or.inl (Or.inl h)) Or.inr) hz
-      refine ⟨k1, fun e he h => ?_⟩
-      obtain ⟨a, w⟩ := e
-      obtain ⟨_, h3, -, -⟩ := exists_of_mem_endDiscs h
-      obtain rfl : b = a := congrArg Sigma.fst h3
-      have := hD.clean ⟨b, w⟩ he z (Or.inr hz) h
-      exact k1 (by rw [(pl b).punct, this]; exact he)
-    have hx : x ∈ (β b).dom.nodalPts := ⟨_, hxy, Sym2.mem_mk_left _ _⟩
-    have hy : y ∈ (β b).dom.nodalPts := ⟨_, hxy, Sym2.mem_mk_right _ _⟩
-    obtain ⟨k1, k2⟩ := k x hx
-    obtain ⟨k3, k4⟩ := k y hy
-    have m1 := T.punct b x (hsh x k1 k2) k1
-    have m2 : α.data.floor (D.Θ ⟨b, x⟩) = α.data.floor (D.Θ ⟨b, y⟩) := by
-      rcases α.isBuilding.floor_node _ _ (hD.node b x y hxy) with h | h | h
-      · exact h
-      · exact absurd (Or.inl (Or.inr ⟨_, h⟩)) m1
-      · exact absurd (Or.inr (Or.inr ⟨_, h⟩)) m1
-    rw [hg x k1, hg y k3, (T.shift_shallow hD hL hρ hcΞ k2 k1 fun h => k1 ((T.punct_iff pl pl' b _).1 h)).2, (T.shift_shallow hD hL hρ hcΞ k4 k3 fun h => k3 ((T.punct_iff pl pl' b _).1 h)).2, m2]; ring
-  have hconst : ∀ x y, g x = g y := fun x y => eq_of_locallyConstant hloc hnode (Building.pieceOf_eq_of_isConn (hc b) x y)
-  refine ⟨{ φ := Φ b, neg := T.neg b, mark := T.mark b, pos := T.pos b, floor := fun x => by rw [(pl b).floor, (pl' b).floor], angle := fun z z' => ?_, comm_u := fun x hx => ?_, comm_a := ?_ }, rfl⟩
+  -- the shift at the points of depth `< L + 1`
+  have key : ∀ y', (⟨b, y'⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 1) → y' ∉ (β b).data.punct → (⟨b, (Φ b).φ y'⟩ : Σ b, (β' b).dom.S) ∈ D'.shallow (L + 1) →
+      (β' b).data.a ((Φ b).φ y') = (β b).data.a y' + (c i + D'.c b - D.c b) := fun y' k1 k2 k3 => by
+    have k4 : (Φ b).φ y' ∉ (β' b).data.punct := fun h => k2 ((T.punct_iff pl pl' b _).1 h)
+    have k5 := shallow_mono (D := D) (show L + 1 ≤ L + 4 by linarith) k1
+    rw [(D'.map_shallow hL hρ k3 k4).2, (D.map_shallow hL hρ k1 k2).2, T.comp b y' k5, hcΞ _ (T.punct b y' k5 k2), hi y' k5]; ring
+  -- the shift on a disc
+  have hdisc : ∀ e, C e = c i + D'.c b - D.c b := fun e => by
+    have h1 : ‖expPolar ((1 : ℝ), (0 : ℝ))‖ < 1 := by rw [GWMemoir.norm_expPolar]; exact Real.exp_lt_one_iff.2 (by nlinarith [Real.pi_pos])
+    obtain ⟨h2, -⟩ := symm_mem_endDiscs D.discs e.2 h1
+    have h3 : (⟨b, (β b).dom.polar (D.φ ⟨b, e.1⟩) (1, 0)⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 1) := polar_shallow (e := ⟨b, e.1⟩) e.2 one_pos (by linarith)
+    set y := (β b).dom.polar (D.φ ⟨b, e.1⟩) (1, 0) with hy
+    have h4 : y ≠ e.1 := fun h => self_notMem_shallow e.2 (L + 1) (h ▸ h3)
+    have h5 : y ∉ (β b).data.punct := fun h => by
+      rw [(pl b).punct] at h
+      exact self_notMem_shallow (e := ⟨b, y⟩) h (L + 1) h3
+    have h6 : (⟨b, (Φ b).φ y⟩ : Σ b, (β' b).dom.S) ∈ D'.shallow (L + 1) := T.mem_shallow h3
+    have h7 := (hC e y h4 h2).2.symm.trans (key y h3 h5 h6)
+    linarith
+  refine ⟨{ φ := Φ b, neg := T.neg b, mark := T.mark b, pos := T.pos b, floor := fun x => by rw [(pl b).floor, (pl' b).floor], angle := fun z z' => ?_, comm_u := fun x hx => ?_, comm_a := ⟨fun _ => c i + D'.c b - D.c b, fun x hx => ?_⟩ }, rfl⟩
   · rw [(β b).isBuilding.angle_empty _ _ ((pl b).not_iface _ _), (β' b).isBuilding.angle_empty _ _ ((pl' b).not_iface _ _)]; exact (image_empty _).symm
   · rcases hcase x hx with ⟨e, he⟩ | h
     · exact (hC e x (hne x hx e) he).1
     · exact (T.shift_shallow hD hL hρ hcΞ h hx fun h => hx ((T.punct_iff pl pl' b _).1 h)).1
-  · by_cases h : Nonempty (β b).dom.S
-    · obtain ⟨x₀⟩ := h
-      exact ⟨fun _ => g x₀, fun x hx => by rw [← hconst x x₀, hg x hx]; ring⟩
-    · exact ⟨fun _ => 0, fun x => (h ⟨x⟩).elim⟩
+  · rcases hcase x hx with ⟨e, he⟩ | h
+    · rw [(hC e x (hne x hx e) he).2, hdisc e]
+    · rw [(T.shift_shallow hD hL hρ hcΞ h hx fun h => hx ((T.punct_iff pl pl' b _).1 h)).2, hi x fun e he h' => absurd h' (h e he)]
 
 end Decomposition.SurfaceIso
 
 /-- **The decompositions are equivalent**, by the isomorphisms `Φ_b`. -/
-theorem Decomposition.exists_equiv {D : Decomposition ρ L d β α} {D' : Decomposition ρ L d β' α'} {Ξ : Building.Iso α α'} {Φ : ∀ b, (β b).dom.Iso (β' b).dom} (T : D.SurfaceIso D' Ξ Φ) {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hr : CommutesRotation ρ) (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (hc : ∀ b, (β b).cls.IsConn) :
+theorem Decomposition.exists_equiv {D : Decomposition ρ L d β α} {D' : Decomposition ρ L d β' α'} {Ξ : Building.Iso α α'} {Φ : ∀ b, (β b).dom.Iso (β' b).dom} (T : D.SurfaceIso D' Ξ Φ) {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hr : CommutesRotation ρ) (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (hfl : D.OneFloor) :
     Nonempty (D.Equiv D' Ξ) := by
-  choose f hf using T.exists_iso hD hL hρ hr pl pl' hc
+  choose f hf using T.exists_iso hD hL hρ hr pl pl' hfl
   refine ⟨⟨f, fun b y => by rw [hf]; exact T.mem_core b y, fun b y hy => ?_⟩⟩
   filter_upwards [((isOpen_shallow (D := D) (M := L + 4) (by linarith)).preimage (continuous_sigmaMk (i := b))).mem_nhds (core_shallow (show L < L + 4 by linarith) hy)] with y' hy'
   rw [hf]; exact T.comp b y' hy'
@@ -397,36 +342,5 @@ theorem ChartData.isPlain_of_iso [CompactSpace Q] [HasProperEmbedding E Q] {X : 
   have h8 : γ.data.top = 0 := Ψ.top.symm.trans h4
   exact ⟨⟨h8, Building.not_isTrivialCyl_of_isConn h7 h8⟩, h7⟩
 
-section Reduction
-
-variable [HasProperEmbedding E Q] [CompactSpace Q] (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ)
-
-/-- **The part of `UniqueNearId` which concerns the surfaces**, a statement: the pieces of the two decompositions have isomorphic surfaces, compatibly with the gluing maps and with the coordinates. It is not proved here. The maps of the pieces do not occur in the conclusion. -/
-def UniqueSurfacesNearId : Prop :=
-  ∀ V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
-  ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → (∀ b, (Xb b).IsFull) →
-    ∀ᶠ σ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
-      ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) (D : Decomposition stdRho L db β α)
-        (α' : Building H 3 (δ.δ 0).δ) (Ψ₀' : Building.Iso α' (X.glued x hx)) (q' : ∀ b, (Xb b).Sp 0) (hq' : ∀ b, q' b ∈ (Xb b).O) (β' : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ' : ∀ b, Building.Iso (β' b) ((Xb b).glued (q' b) (hq' b))) (D' : Decomposition stdRho L db β' α'),
-        (∀ b, q b ∈ U b) → (∀ b, q' b ∈ U b) → D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) → D'.IsExact (fun b => pullDiscs (Ψ' b) (normDiscs (Xb b) (db b) σ (q' b) (hq' b))) →
-        D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → D'.IsNearId Φ Φb 𝒩 Ψ₀' Ψ' → ∃ F : ∀ b, (β b).dom.Iso (β' b).dom, D.SurfaceIso D' (Ψ₀.trans Ψ₀'.symm) F
-
-variable {p db}
-
-/-- **`UniqueNearId` follows from the statement for the surfaces.** -/
-theorem uniqueNearId_of_surfaces (h : UniqueSurfacesNearId p db) : UniqueNearId p db := by
-  intro V hd hV X Xb Φ Φb hX hXb
-  have hc : ∀ b, ((Xb b).glued (Xb b).center (Xb b).center_mem).cls.IsConn := fun b => by
-    rw [cls_eq_of_iso (Φb b)]; exact Building.cls_pieceBuilding_isConn b
-  have ht : ∀ b, ((Xb b).glued (Xb b).center (Xb b).center_mem).data.top = 0 := fun b => (Φb b).top.trans (Building.top_pieceBuilding _ _ b)
-  filter_upwards [h V hd hV X Xb Φ Φb hX hXb] with σ ⟨U, hU, 𝒩, h1⟩
-  refine ⟨U, hU, 𝒩, ?_⟩
-  filter_upwards [h1, eventually_gt_atTop 0] with L h2 hL
-  filter_upwards [h2] with x h3 hx α Ψ₀ q hq β Ψ D α' Ψ₀' q' hq' β' Ψ' D' a1 a2 a3 a4 a5 a6
-  obtain ⟨F, T⟩ := h3 hx α Ψ₀ q hq β Ψ D α' Ψ₀' q' hq' β' Ψ' D' a1 a2 a3 a4 a5 a6
-  exact Decomposition.exists_equiv T a3 hL isStraightening_stdRho commutesRotation_stdRho (fun b => (ChartData.isPlain_of_iso (hc b) (ht b) (hq b) (Ψ b)).1) (fun b => (ChartData.isPlain_of_iso (hc b) (ht b) (hq' b) (Ψ' b)).1)
-    fun b => (ChartData.isPlain_of_iso (hc b) (ht b) (hq b) (Ψ b)).2
-
-end Reduction
 
 end SFT

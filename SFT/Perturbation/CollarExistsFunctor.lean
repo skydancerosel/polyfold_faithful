@@ -1,3 +1,4 @@
+import SFT.Perturbation.PartitionIso
 import SFT.Perturbation.CollarExistsTest
 import SFT.Perturbation.PieceLimitsAssembly
 import SFT.Perturbation.VisibleLimitsFinal
@@ -12,6 +13,8 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `exists_renamed`: an isomorphism of `p` renames the pieces of a decomposition.
 * `exists_compare_aut`: the values at two isomorphic members of the chart agree.
 * **`exists_isCollarAt`**: there is a function `Λ` on the pairs (building, form) with the property `IsCollarAt`.
+
+The floors of `p` may be divided into parts which are not connected; then it is assumed that the automorphisms of `p` carry the parts to parts (`Building.InvariantParts`), which holds for the connected pieces.
 -/
 
 set_option autoImplicit false
@@ -56,7 +59,7 @@ theorem exists_centerAut {X : ChartData δ} (g : X.Aut) :
   change Φc.φ.φ (g.φ.φ (Φc.φ.symm.φ (X.pr X.center y))) = _
   rw [← hc y, Φc.φ.symm_φ_apply, hc]
 
-variable [CompactSpace Q] [HasProperEmbedding E Q] {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X' : ChartData δ} {Xb : p.floorPieces → ChartData δ}
+variable [CompactSpace Q] [HasProperEmbedding E Q] {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {X X' : ChartData δ} {Xb : p.floorPieces → ChartData δ}
   (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 /-- **The test at the other member.** Let `ĝ` be the automorphism of the member at the centre which belongs to `g`. Near the identity at `x`, for `Φ`, implies near the identity at `x₂ = g ∗ x`, for `ĝ ∘ Φ`. -/
@@ -100,14 +103,14 @@ def SameData (db : p.floorPieces → DiscFam δ) (Λb : p.floorPieces → FormSp
 variable {Λb : p.floorPieces → FormSpace δ → ℚ≥0}
 
 /-- **An automorphism `h` of `p` renames the pieces.** There are charts `X'_b` at the pieces, the `X_b` with other names, such that the exact decompositions near the identity for `h ∘ Φ`, `X_b` are, with other names of the pieces, those for `Φ` and `X'_b`, with the same values of the collar formula. -/
-theorem exists_renamed (hs : SameData db Λb) (h : Building.Iso p p) :
+theorem exists_renamed [p.InvariantParts] (hs : SameData db Λb) (h : Building.Iso p p) :
     ∃ (Xb' : p.floorPieces → ChartData δ) (Φb' : ∀ b, Building.Iso (p.piece b) ((Xb' b).glued (Xb' b).center (Xb' b).center_mem)), ∀ (σ : ℝ) (U' : ∀ b, Set ((Xb' b).Sp 0)), (∀ b, U' b ∈ 𝓝 (Xb' b).center) → ∀ 𝒩' : PieceTest Φ Φb',
       ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest (h.trans Φ) Φb, ∀ {L : ℝ} {x : X.Sp 0} {hx : x ∈ X.O} {β : p.floorPieces → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} (D : Decomposition stdRho L db β α) (Ψ₀ : Building.Iso α (X.glued x hx))
         (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))), (∀ b, q b ∈ U b) → D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) → D.IsNearId (h.trans Φ) Φb 𝒩 Ψ₀ Ψ →
           ∃ (q' : ∀ b, (Xb' b).Sp 0) (hq' : ∀ b, q' b ∈ (Xb' b).O) (β' : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ' : ∀ b, Building.Iso (β' b) ((Xb' b).glued (q' b) (hq' b))) (D' : Decomposition stdRho L db β' α), (∀ b, q' b ∈ U' b) ∧
             D'.IsExact (fun b => pullDiscs (Ψ' b) (normDiscs (Xb' b) (db b) σ (q' b) (hq' b))) ∧ D'.IsNearId Φ Φb' 𝒩' Ψ₀ Ψ' ∧ ∀ (e : α.Forms) (v : ℚ≥0), D.IsCollarValue Λb e v → D'.IsCollarValue Λb e v := by
   classical
-  obtain ⟨κ, hκ, hg⟩ := Building.exists_piecesEquiv h
+  obtain ⟨κ, hκ, hg⟩ := Building.exists_partsEquiv h (Building.InvariantParts.carries h)
   choose g hg using hg
   let ε : p.floorPieces ≃ p.floorPieces := (Equiv.ofBijective κ hκ).symm
   have hε : ∀ b, κ (ε b) = b := fun b => (Equiv.ofBijective κ hκ).apply_symm_apply b
@@ -147,7 +150,7 @@ theorem exists_renamed (hs : SameData db Λb) (h : Building.Iso p p) :
 
 variable {Φ Φb} in
 /-- **The values at two isomorphic members.** The first decomposition, of `Ψ(x₂)`, `x₂ ∈ W`, belongs to the first choices; the second one belongs to the same charts, but a large scale and a large depth, and is a decomposition of `Ψ(x)`, where `x₂ = g ∗ x`. The collar formula has the same values. -/
-theorem CompareAt.aut {σ : ℝ} {U : ∀ b, Set ((Xb b).Sp 0)} {𝒩 : PieceTest Φ Φb} {L : ℝ} {W : Set (X.Sp 0)} (hC : CompareAt (db := db) Φ Φb Λb σ U 𝒩 L W) (hs : SameData db Λb) (g : X.Aut) : ∀ᶠ σ' in atTop,
+theorem CompareAt.aut [p.InvariantParts] {σ : ℝ} {U : ∀ b, Set ((Xb b).Sp 0)} {𝒩 : PieceTest Φ Φb} {L : ℝ} {W : Set (X.Sp 0)} (hC : CompareAt (db := db) Φ Φb Λb σ U 𝒩 L W) (hs : SameData db Λb) (g : X.Aut) : ∀ᶠ σ' in atTop,
     ∃ U' : ∀ b, Set ((Xb b).Sp 0), (∀ b, U' b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩' : PieceTest Φ Φb, ∀ᶠ L' in atTop, ∀ᶠ x in 𝓝 X.center, ∀ (hx : x ∈ X.O), ∀ x₂ ∈ W, ∀ (hx₂ : x₂ ∈ X.O) (F : Building.Iso (X.glued x hx) (X.glued x₂ hx₂)), (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), F.φ.φ (X.pr x y) = X.pr x₂ (g.φ.φ y)) →
           ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x₂ hx₂)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) (D : Decomposition stdRho L db β α)
             (α' : Building H 3 (δ.δ 0).δ) (Ψ₀' : Building.Iso α' (X.glued x hx)) (q' : ∀ b, (Xb b).Sp 0) (hq' : ∀ b, q' b ∈ (Xb b).O) (β' : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ' : ∀ b, Building.Iso (β' b) ((Xb b).glued (q' b) (hq' b))) (D' : Decomposition stdRho L' db β' α'),
@@ -173,7 +176,7 @@ def IsValueOn (db : p.floorPieces → DiscFam δ) (Λb : p.floorPieces → FormS
     (∀ b, q b ∈ U b) → D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) → D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → ∀ e : α.Forms, D.IsCollarValue Λb e (Λ (formClass α e))
 
 /-- **The collar formula defines a function on the pairs** (building, form) near `p`. -/
-theorem exists_isValueOn (hN : NearDecompositionId stdRho p db fun _ => True) (hs : SameData db Λb) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull) {σ : ℝ} {U : ∀ b, Set ((Xb b).Sp 0)} {𝒩 : PieceTest Φ Φb} {L : ℝ} {W : Set (X.Sp 0)}
+theorem exists_isValueOn [p.InvariantParts] (hN : NearDecompositionId stdRho p db fun _ => True) (hs : SameData db Λb) (hX : X.IsFull) (hXb : ∀ b, (Xb b).IsFull) {σ : ℝ} {U : ∀ b, Set ((Xb b).Sp 0)} {𝒩 : PieceTest Φ Φb} {L : ℝ} {W : Set (X.Sp 0)}
     (hC : CompareAt (db := db) Φ Φb Λb σ U 𝒩 L W) (hW : W ∈ 𝓝 X.center) : ∃ W' ∈ 𝓝 X.center, W' ⊆ W ∧ ∃ Λ : FormSpace δ → ℚ≥0, IsValueOn Φ Φb db Λb σ U 𝒩 L W' Λ := by
   classical
   have := Fintype.ofFinite X.Aut
@@ -250,7 +253,7 @@ theorem IsValueOn.isCollarAt (hN : NearDecompositionId stdRho p db fun _ => True
   rwa [← h5]
 
 /-- **D1.4 (i), (iii): there is one function `Λ` on the pairs (building, form) which is given near `p` by the collar formula**, for all charts at `p` and at the pieces. The hypotheses: exact decompositions near the identity exist and are unique (`NearDecompositionId`, `UniqueNearId`), the `d_b` are fields of discs, the `Λ_b` satisfy the formula for one piece, and isomorphic pieces have the same data. -/
-theorem exists_isCollarAt (hU : UniqueNearId p db) (hN : NearDecompositionId stdRho p db fun _ => True) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) (hs : SameData db Λb)
+theorem exists_isCollarAt [p.InvariantParts] (hU : UniqueNearId p db) (hN : NearDecompositionId stdRho p db fun _ => True) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) (hs : SameData db Λb)
     (hS : ∀ b (Y : ChartData δ), Y.IsFull → Nonempty (Building.Iso (p.piece b) (Y.glued Y.center Y.center_mem)) → HasStraightCollar Y (db b) (Λb b)) : ∃ Λ : FormSpace δ → ℚ≥0, IsCollarAt stdRho p db Λb Λ := by
   obtain ⟨X, hX, ⟨Φ⟩⟩ := SFT.Perturbation.exists_center p
   choose Xb hf hi using fun b => SFT.Perturbation.exists_center (p.piece b)

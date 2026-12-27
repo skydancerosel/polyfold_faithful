@@ -30,7 +30,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [HasProperEmbedding E Q] [CompactSpace Q]
 
 /-- **Uniqueness of the surfaces of the pieces, with the names of the ends**, for one scale `σ` and given charts: the part of `UniqueEndsNearId` after the choice of `σ`. A statement. -/
-def UniqueEndsAt (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (σ : ℝ) (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem))
+def UniqueEndsAt (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (σ : ℝ) (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem))
     (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)) : Prop :=
   ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
     ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b))) (D : Decomposition stdRho L db β α)
@@ -38,7 +38,7 @@ def UniqueEndsAt (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam
       (∀ b, q b ∈ U b) → (∀ b, q' b ∈ U b) → D.IsExact (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (q b) (hq b))) → D'.IsExact (fun b => pullDiscs (Ψ' b) (normDiscs (Xb b) (db b) σ (q' b) (hq' b))) →
       D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → D'.IsNearId Φ Φb 𝒩 Ψ₀' Ψ' → ∃ F : ∀ b, (β b).dom.Iso (β' b).dom, D.SurfaceIso D' (Ψ₀.trans Ψ₀'.symm) F ∧ (∀ e ∈ chartEnds Xb, (F e.1).φ (pieceAt Ψ e.1 e.2).2 = (pieceAt Ψ' e.1 e.2).2) ∧ D.IsAdapted Φb Ψ ∧ D'.IsAdapted Φb Ψ'
 
-variable {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ}
 
 /-- `UniqueEndsNearId` in terms of `UniqueEndsAt`. -/
 theorem uniqueEndsNearId_iff : UniqueEndsNearId p db ↔ ∀ V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →

@@ -30,7 +30,7 @@ open NodedSurface SFT.Perturbation ChartData BuildingData
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
-  {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
+  {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
 
 section
 
@@ -91,7 +91,7 @@ end
 variable [HasProperEmbedding E Q] [CompactSpace Q]
 
 /-- **Two exact decompositions near the centre and near the identity have the same shape**, a statement: `ShapeOfRatio`, with the additional hypothesis that the parts of the buildings near the centre of `X` have the areas of the parts of the centre. -/
-def ShapeOfRatioArea (p : Building H 3 (δ.δ 0).δ) : Prop :=
+def ShapeOfRatioArea (p : Building H 3 (δ.δ 0).δ) [p.Partition] : Prop :=
   ∀ (X : ChartData δ) (Xb : p.floorPieces → ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), X.IsFull → X.AreaNear → (∀ b, (Xb b).IsFull) →
     ∀ᶠ σ : ℝ in atTop, ∃ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) ∧ ∃ 𝒩 : PieceTest Φ Φb, ∃ L₀ : ℝ, ∀ L ≥ L₀, ∀ L' ≥ L₀, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
       ∀ (α : Building H 3 (δ.δ 0).δ) (Ψ₀ : Building.Iso α (X.glued x hx)) (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O) (β : p.floorPieces → Building H 3 (δ.δ 0).δ) (Ψ : ∀ b, Building.Iso (β b) ((Xb b).glued (q b) (hq b)))
@@ -103,7 +103,7 @@ def ShapeOfRatioArea (p : Building H 3 (δ.δ 0).δ) : Prop :=
         D.IsNearId Φ Φb 𝒩 Ψ₀ Ψ → D'.IsNearId Φ Φb 𝒩 Ψ₀' Ψ' → D.IsAdapted Φb Ψ ∧ D'.IsAdapted Φb Ψ' ∧ D.SameShape D' (Ψ₀.trans Ψ₀'.symm) Ψ Ψ'
 
 /-- **The shape of two decompositions**: near the centre and near the identity two exact decompositions with coordinates of bounded ratio have the same shape. -/
-theorem shapeOfRatioArea (p : Building H 3 (δ.δ 0).δ) : ShapeOfRatioArea p := by
+theorem shapeOfRatioArea (p : Building H 3 (δ.δ 0).δ) [p.Partition] : ShapeOfRatioArea p := by
   intro X Xb Φ Φb _ hA _
   filter_upwards [exists_nearCentre hA Φ Φb, eventually_ge_atTop 0] with σ ⟨ε₀, h1⟩ hσ
   obtain ⟨𝒩₁, h2⟩ := exists_thin (Φ := Φ) (Φb := Φb) (ρ := stdRho) hσ

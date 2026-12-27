@@ -296,8 +296,8 @@ end PieceInput
 /-! ## 4. The transport of forms from the pieces -/
 
 /-- **The transport of forms from the pieces to the buildings near `p`** (κ4): `HasPieceForms` holds for all buildings `p` and all fields of discs `d_b` near the pieces of `p`. -/
-theorem hasPieceForms (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : HasPieceForms p db :=
-  hasPieceForms_of_pushMaps' (fun p _ DX _ 𝔛 _ _ h => by
+theorem hasPieceForms (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : HasPieceForms p db :=
+  hasPieceForms_of_pushMaps' (fun p _ _ DX _ 𝔛 _ _ h => by
     have := nonempty_of_building p
     exact 𝔛.hasPushMaps DX.toFormData fun b y _ => (h b y _).2 rfl) p db
 

@@ -1,4 +1,5 @@
 import SFT.Perturbation.CollarExistsVisible
+import SFT.Perturbation.DecompositionFloor
 
 /-!
 # Decompositions along isomorphisms of the surfaces
@@ -8,8 +9,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 `e` is an isomorphism of the surfaces of `α` and `α'` along which the maps agree off a set `S ⊆ α` (`BuildingData.AgreesAlong`).
 
 * `CylJoined.along`: the chains of interfaces and trivial cylinders correspond to each other, if the trivial cylinders do. For two members of a chart near the centre, with the same domain, this is so (`trivial_iff_of_agreesOff`), since the parts of the buildings have the same areas.
-* `exists_floor`: the image of a connected piece of small depth lies in one floor.
-* **`Decomposition.exists_along`**: if no point of a piece of depth `< L + 4` goes to `S`, then `e ∘ Θ` is an exact decomposition of `α'` into the same buildings. The straightening does not read the map of `α` at larger depths.
+* **`Decomposition.exists_along`**: if no point of a piece of depth `< L + 4` goes to `S`, then `e ∘ Θ` is an exact decomposition of `α'` into the same buildings. It is assumed that `Θ` maps every part into one floor of `α` (`Decomposition.OneFloor`). The straightening does not read the map of `α` at larger depths.
 -/
 
 set_option autoImplicit false
@@ -78,105 +78,11 @@ theorem trivial_iff_of_agreesOff [CompactSpace Q] {X : ChartData δ} {x x' : X.S
   have k2 : (∀ ζ ∈ connectedComponent (e.φ t), (X.glued x' hx').data.IsTrivialCyl ζ) ↔ (X.glued x' hx').data.IsTrivialCyl (e.φ t) := ⟨fun h => h _ mem_connectedComponent, fun h ζ hζ => h.of_mem hζ⟩
   rw [← k1, ← k2, h4, h5]
 
-/-! ## 2. Floors -/
-
 section Move
 
 variable {K : Type} [Finite K] {ρ : EndStraightening H} {L : ℝ} {d : K → DiscFam δ} {β : K → Building H 3 (δ.δ 0).δ} {α α' : Building H 3 (δ.δ 0).δ} {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)}
 
-/-- The point `(s, t)`, `0 < s < M`, of a disc has depth `< M`. -/
-theorem polar_shallow {D : Decomposition ρ L d β α} {e : Σ b, (β b).dom.S} (he : e ∈ freeEnds β) {z : ℝ × ℝ} (h0 : 0 < z.1) {M : ℝ} (hz : z.1 < M) : (⟨e.1, (β e.1).dom.polar (D.φ e) z⟩ : Σ b, (β b).dom.S) ∈ D.shallow M := by
-  have h1 : ‖expPolar z‖ < 1 := by rw [GWMemoir.norm_expPolar]; exact Real.exp_lt_one_iff.2 (by nlinarith [Real.pi_pos])
-  obtain ⟨h2, h3⟩ := symm_mem_endDiscs D.discs he h1
-  intro e' he'' hp
-  obtain rfl := D.discs.disj e he e' he'' _ h2 hp
-  refine lt_of_lt_of_eq ?_ (congrArg norm h3).symm
-  rw [GWMemoir.norm_expPolar]; exact Real.exp_lt_exp.2 (by nlinarith [Real.pi_pos])
-
-theorem self_notMem_shallow {D : Decomposition ρ L d β α} {e : Σ b, (β b).dom.S} (he : e ∈ freeEnds β) (M : ℝ) : e ∉ D.shallow M := fun h => by
-  have h1 := (D.isDisc _ he).choose
-  have h2 : e ∈ (endDiscs D.φ).D e := mem_endDiscs.2 ⟨h1.1, by rw [h1.2.1, norm_zero]; exact one_pos⟩
-  have h3 := h e he h2
-  rw [show (endDiscs D.φ).h e e = 0 from (endDiscs_h D.φ e e.2).trans h1.2.1, norm_zero] at h3
-  exact absurd h3 (Real.exp_pos _).not_gt
-
-/-- **The image of a connected piece of small depth lies in one floor of `α`**, if it contains no punctures. -/
-theorem exists_floor {D : Decomposition ρ L d β α} (hD : D.IsExact N) (hL : 0 < L) (pl : ∀ b, (β b).IsPlain) (hc : ∀ b, (β b).cls.IsConn) (hS : ∀ y ∈ D.shallow (L + 4), D.Θ y ∉ α.data.punct) (b : K) :
-    ∃ m : ℕ, ∀ y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) → α.data.floor (D.Θ ⟨b, y⟩) = m := by
-  classical
-  let f : (β b).dom.S → ℕ := fun y => α.data.floor (D.Θ ⟨b, y⟩)
-  have hf : ∀ y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) → ∀ᶠ y' in 𝓝 y, f y' = f y := fun y hy =>
-    (hD.isLocalHolIso hL hy).mdifferentiableAt.continuousAt.eventually ((IsLocallyConstant.iff_eventually_eq _).1 α.isBuilding.floor_const _)
-  -- the floor on the discs
-  have hdisc : ∀ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, ∃ m, ∀ y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) → (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩ → f y = m := fun ⟨z, he⟩ => by
-    have hS : IsPreconnected (Ioo 0 (L + 4) ×ˢ (univ : Set ℝ)) := isPreconnected_Ioo.prod isPreconnected_univ
-    refine ⟨f ((β b).dom.polar (D.φ ⟨b, z⟩) (1, 0)), fun y hy hyD => ?_⟩
-    obtain ⟨h1, h2⟩ := mem_endDiscs.1 hyD
-    have h3 : D.φ ⟨b, z⟩ y ≠ 0 := fun h0 => by
-      have h4 := hy _ he hyD
-      rw [endDiscs_h, h0, norm_zero] at h4
-      exact absurd h4 (Real.exp_pos _).not_gt
-    obtain ⟨⟨s, t⟩, hz, -⟩ := exists_expPolar_eq h3
-    have h4 : (β b).dom.polar (D.φ ⟨b, z⟩) (s, t) = y := by rw [NodedSurface.polar, hz, (D.φ ⟨b, z⟩).left_inv h1]
-    have hs : 0 < s := by
-      rw [← hz, GWMemoir.norm_expPolar] at h2
-      have := Real.exp_lt_one_iff.1 h2; nlinarith [Real.pi_pos]
-    have hs' : s < L + 4 := by
-      have h5 := hy _ he hyD
-      rw [endDiscs_h, ← hz, GWMemoir.norm_expPolar] at h5
-      have := Real.exp_lt_exp.1 h5; nlinarith [Real.pi_pos]
-    rw [← h4]
-    refine hS.constant (f := fun z' => f ((β b).dom.polar (D.φ ⟨b, z⟩) z')) (fun w hw => ContinuousAt.continuousWithinAt ?_) (x := (s, t)) (y := (1, 0)) ⟨⟨hs, hs'⟩, trivial⟩ ⟨⟨one_pos, by linarith⟩, trivial⟩
-    have h1 : ‖expPolar w‖ < 1 := by rw [GWMemoir.norm_expPolar]; exact Real.exp_lt_one_iff.2 (by nlinarith [Real.pi_pos, hw.1.1])
-    have h2 : ContinuousAt (fun z' => (β b).dom.polar (D.φ ⟨b, z⟩) z') w := ContinuousAt.comp (g := (D.φ ⟨b, z⟩).symm) ((D.φ ⟨b, z⟩).continuousAt_symm (mem_target_of_isDiscs D.discs he h1)) continuous_expPolar.continuousAt
-    have h3 : ContinuousAt f ((β b).dom.polar (D.φ ⟨b, z⟩) w) := continuousAt_const.congr ((hf _ (polar_shallow (e := ⟨b, z⟩) he hw.1.1 hw.1.2)).mono fun _ h => h.symm)
-    exact ContinuousAt.comp (g := f) h3 h2
-  choose m hm using hdisc
-  let g : (β b).dom.S → ℕ := fun y => if h : ∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩ then m h.choose else f y
-  have hg1 : ∀ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, ∀ y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩ → g y = m e := fun e y hy => by
-    have h : ∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩ := ⟨e, hy⟩
-    have h1 := h.choose_spec
-    have h2 := D.discs.disj _ h.choose.2 _ e.2 _ h1 hy
-    exact (dif_pos h).trans (congrArg m (Subtype.ext (eq_of_heq (Sigma.mk.inj h2).2)))
-  have hg2 : ∀ y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) → g y = f y := fun y hy => by
-    by_cases h : ∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩
-    · obtain ⟨e, he⟩ := h
-      rw [hg1 e y he, hm e y hy he]
-    · exact dif_neg h
-  have hout : ∀ y, (¬ ∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩) → (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) := fun y h => by
-    rintro ⟨a, z⟩ he h'
-    obtain ⟨_, h3, -, -⟩ := exists_of_mem_endDiscs h'
-    obtain rfl : b = a := congrArg Sigma.fst h3
-    exact absurd ⟨⟨z, he⟩, h'⟩ h
-  have hloc : IsLocallyConstant g := by
-    refine (IsLocallyConstant.iff_eventually_eq _).2 fun y => ?_
-    by_cases h : ∃ e : {z : (β b).dom.S // (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ freeEnds β}, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ (endDiscs D.φ).D ⟨b, e.1⟩
-    · obtain ⟨e, he⟩ := h
-      filter_upwards [(((isTop_endDiscs D.discs).isOpen _ e.2).preimage continuous_sigmaMk).mem_nhds he] with y' hy'
-      rw [hg1 e y' hy', hg1 e y he]
-    · have h1 := hout y h
-      filter_upwards [hf y h1, ((isOpen_shallow (D := D) (M := L + 4) (by linarith)).preimage (continuous_sigmaMk (i := b))).mem_nhds h1] with y' k1 k2
-      rw [hg2 y' k2, hg2 y h1, k1]
-  have hnode : ∀ x y, s(x, y) ∈ (β b).dom.nodes → g x = g y := fun x y hxy => by
-    have k : ∀ z ∈ (β b).dom.nodalPts, (⟨b, z⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) := fun z hz => by
-      refine hout z ?_
-      rintro ⟨⟨w, he⟩, h⟩
-      have h1 := hD.clean ⟨b, w⟩ he z (Or.inr hz) h
-      have h2 : z ∈ (β b).data.neg ∪ (β b).data.pos := by rw [h1]; exact he
-      exact disjoint_left.1 (β b).isBuilding.isShape.free_nodal (h2.elim (fun h => Or.inl (Or.inl h)) Or.inr) hz
-    have hx := k x ⟨_, hxy, Sym2.mem_mk_left _ _⟩
-    have hy := k y ⟨_, hxy, Sym2.mem_mk_right _ _⟩
-    rw [hg2 x hx, hg2 y hy]
-    rcases α.isBuilding.floor_node _ _ (hD.node b x y hxy) with h | h | h
-    · exact h
-    · exact absurd (Or.inl (Or.inr ⟨_, h⟩)) (hS _ hx)
-    · exact absurd (Or.inr (Or.inr ⟨_, h⟩)) (hS _ hx)
-  by_cases h : Nonempty (β b).dom.S
-  · obtain ⟨x₀⟩ := h
-    exact ⟨g x₀, fun y hy => (hg2 y hy).symm.trans (eq_of_locallyConstant hloc hnode (Building.pieceOf_eq_of_isConn (hc b) y x₀))⟩
-  · exact ⟨0, fun x => (h ⟨x⟩).elim⟩
-
-/-! ## 3. The decomposition of `α'` -/
+/-! ## 2. The decomposition of `α'` -/
 
 variable {e : α.dom.Iso α'.dom} {S : Set α.dom.S}
 
@@ -255,10 +161,10 @@ theorem along_isExact {D : Decomposition ρ L d β α} (hD : D.IsExact N) (hL : 
     exact ⟨b, y, y', h2, congrArg e.φ h3, congrArg e.φ h4⟩
 
 /-- **A decomposition of `α` gives one of `α'`**, if the maps agree at the points `Θ(y)`, `y` of depth `< L + 4`. -/
-theorem _root_.SFT.Decomposition.exists_along {D : Decomposition ρ L d β α} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (pl : ∀ b, (β b).IsPlain) (hc : ∀ b, (β b).cls.IsConn) (h : BuildingData.AgreesAlong e α.data α'.data S)
+theorem _root_.SFT.Decomposition.exists_along {D : Decomposition ρ L d β α} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hfl : D.OneFloor) (h : BuildingData.AgreesAlong e α.data α'.data S)
     (hT : ∀ t, α'.data.IsTrivialCyl (e.φ t) ↔ α.data.IsTrivialCyl t) (hp : α.data.punct ⊆ S) (hS : ∀ y ∈ D.shallow (L + 4), D.Θ y ∉ S) :
     ∃ D' : Decomposition ρ L d β α', D'.IsExact N ∧ (∀ y, D'.Θ y = e.φ (D.Θ y)) ∧ ∀ b, D'.core b = D.core b := by
-  choose m hm using exists_floor hD hL pl hc fun y hy h1 => hS y hy (hp h1)
+  choose m hm using hfl
   obtain ⟨c, hc'⟩ := h.comm_a
   have hs : ∀ b y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) → α'.data.a (e.φ (D.Θ ⟨b, y⟩)) = α.data.a (D.Θ ⟨b, y⟩) + c (m b) := fun b y hy => by
     rw [hc' _ (fun h1 => hS _ hy (hp h1)) (hS _ hy), hm b y hy]
@@ -266,11 +172,11 @@ theorem _root_.SFT.Decomposition.exists_along {D : Decomposition ρ L d β α} (
 
 end Move
 
-/-! ## 4. Tests whose open sets avoid the ends -/
+/-! ## 3. Tests whose open sets avoid the ends -/
 
 section Shrink
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
 
 /-- **A finer test**, whose open sets lie in one compact part of the core. -/
 theorem exists_shrink (𝒩 : PieceTest Φ Φb) : ∃ (𝒩' : PieceTest Φ Φb) (T : Set (NodedSurface.sigma X.Y).S), Core X T ∧ (∀ b i, 𝒩'.V b i ⊆ T) ∧

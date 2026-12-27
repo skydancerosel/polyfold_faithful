@@ -65,7 +65,7 @@ theorem hidden_anti {X : ChartData δ} (x : X.Sp 0) {ℓ ℓ' : ℝ} (h : ℓ �
 
 section Place
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
 
 /-- The points of large depth lie in the trivial cylinders and in the discs around the ends of the pieces. -/
 theorem mem_punctSet_of_discPart {t ε₀ ℓ : ℝ} (hs : IsSeparated Φ Φb t ε₀) (h : Real.exp (-2 * Real.pi * ℓ) < ε₀) {s : (NodedSurface.sigma X.Y).S} (hS : s ∈ discPart (X := X.Srf) X.𝓕.𝔅.chart X.B.punct ℓ) : s ∈ punctSet Φ Φb t fun _ => True := by
@@ -238,13 +238,13 @@ variable {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} {Λb : p.floorP
 
 /-- **Decompositions near the identity whose points of depth `< L + 4` are not hidden.** For large `σ`, all neighbourhoods `U_b`, all tests `𝒩` and all large `L` there is a depth `ℓ` such that every `Ψ(x)`, `x` near the centre, has an exact decomposition near the identity for which `Θ` maps no point of depth `< L + 4` to a point all representatives of which have depth `> ℓ` at a puncture of the centre.
 At the nodes this is `notMem_deep_nodal`; at the other points the decomposition is refined from one with a larger depth, which is near the identity for a test chosen after `L` (`exists_refined_late`). -/
-theorem exists_visible (hX : X.AreaNear) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) (hS : ∀ b, HasStraightCollar (Xb b) (db b) (Λb b))
+theorem exists_visible (hX : X.AreaNear) (hXb : ∀ b, (Xb b).IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)) (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b) (hS : ∀ b, HasStraightCollar (Xb b) (db b) (Λb b))
     (hE : NearExact Φ Φb db) : ∀ᶠ σ in atTop, ∀ U : ∀ b, Set ((Xb b).Sp 0), (∀ b, U b ∈ 𝓝 (Xb b).center) → ∀ 𝒩 : PieceTest Φ Φb, ∀ᶠ L in atTop, ∃ ℓ : ℝ, ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O,
       ∃ (q : ∀ b, (Xb b).Sp 0) (hq : ∀ b, q b ∈ (Xb b).O), (∀ b, q b ∈ U b) ∧ ∃ D : Decomposition stdRho L db (fun b => (Xb b).glued (q b) (hq b)) (X.glued x hx), D.IsExact (fun b => normDiscs (Xb b) (db b) σ (q b) (hq b)) ∧
         D.IsNearId Φ Φb 𝒩 (Building.Iso.refl _) (fun _ => Building.Iso.refl _) ∧ ∀ y ∈ D.shallow (L + 4), D.Θ y ∉ hidden x ℓ := by
   classical
   have hV' : ∀ b, (Xb b).glued (Xb b).center (Xb b).center_mem ∈ V b := fun b => (hd b).invariant _ _ ⟨Φb b⟩ (hV b)
-  filter_upwards [exists_refined_late Φ Φb hd hV hS, exists_nearCentre hX Φ Φb, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0] with σ h1 ⟨ε₀, h2⟩ h3 hσ U hU 𝒩
+  filter_upwards [exists_refined_late Φ Φb hXb hd hV hS, exists_nearCentre hX Φ Φb, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0] with σ h1 ⟨ε₀, h2⟩ h3 hσ U hU 𝒩
   have hsep := (h2.self_of_nhds X.center_mem).sep
   obtain ⟨𝒩₁, hthin⟩ := exists_thin (ρ := stdRho) (Φ := Φ) (Φb := Φb) hσ
   -- the points `y_i` at the nodes, with the coordinate `½`

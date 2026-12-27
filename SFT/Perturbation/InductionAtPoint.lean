@@ -28,7 +28,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} [HasProperEmbedding E Q] [CompactSpace Q]
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} {Φ : Building.Iso p (X.glued X.center X.center_mem)} {Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)}
   {db : p.floorPieces → DiscFam δ} {Λb : p.floorPieces → FormSpace δ → ℚ≥0}
   {C : Type} [Fintype C] {y₀ : C → Building H 3 (δ.δ 0).δ} (κ : (Σ c, (y₀ c).floorPieces) ≃ p.floorPieces) {A : C → ChartData δ} {Φc : ∀ c, Building.Iso (y₀ c) ((A c).glued (A c).center (A c).center_mem)}
   {Ψp : ∀ c b', Building.Iso ((y₀ c).piece b') ((Xb (κ ⟨c, b'⟩)).glued (Xb (κ ⟨c, b'⟩)).center (Xb (κ ⟨c, b'⟩)).center_mem)}

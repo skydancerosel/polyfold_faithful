@@ -74,7 +74,7 @@ end IsoLemmas
 
 section Class
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 theorem placeOf_not_trivial (e : Σ b, (NodedSurface.sigma (Xb b).Y).S) : ¬ X.B.IsTrivialCyl (placeOf Φ Φb e) := fun h => by
   have h1 := (Building.isTrivialCyl_iso (readIso Φ) (placeOf Φ Φb e)).2 h

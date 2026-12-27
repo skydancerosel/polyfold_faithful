@@ -94,7 +94,7 @@ theorem constraint_eq_zero (X : ChartData δ) {z : (NodedSurface.sigma X.Y).S} (
 
 section Place
 
-variable {p : Building H 3 (δ.δ 0).δ} {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {X : ChartData δ} {Xb : p.floorPieces → ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem))
 
 theorem contMDiff_placeOf (b : p.floorPieces) : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun y => placeOf Φ Φb ⟨b, y⟩) := by
   obtain ⟨Ξ, h⟩ := exists_centreIso Φb b

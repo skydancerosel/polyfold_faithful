@@ -79,7 +79,7 @@ open Decomposition
 
 /-! ## 2. The statement for one chart -/
 
-variable {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ}
+variable {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ}
 
 /-- **The statement `HasPieceForms` for one chart `X` at `p`**, one isomorphism `Φ` of `p` with the centre and one choice of the data for the bundle of forms; the charts `X_b` at the pieces are arbitrary. -/
 def HasPieceFormsAt {X : ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (DX : X.FormData) (db : p.floorPieces → DiscFam δ) : Prop :=
@@ -110,12 +110,12 @@ theorem hasPieceForms_of_chart (hX₁ : X₁.IsFull) (hA : X₁.AreaNear) (h : �
   have hquad : ∀ x ∈ C.O ∩ {x : X.Sp 0 | ∀ m, 0 ≤ x.1.1 m}, C.f x ∈ {y : X₁.Sp 0 | ∀ m, 0 ≤ y.1.1 m} := fun x hx m => by
     rw [C.tr.r_eq x hx.1 hx.2]; exact C.T.newR_nonneg (C.tr.sub hx.1) hx.2 m
   have hrel : ∀ {Y : ChartData δ} {O : Set (Y.Sp 0)}, IsOpen O → IsRelOpenInQuadrant Y.Sp {x | ∀ m, 0 ≤ x.1.1 m} (O ∩ {x | ∀ m, 0 ≤ x.1.1 m}) := fun {Y O} hO => ⟨Y.retr.relOpen.isPartialQuadrant, O, hO, rfl⟩
-  filter_upwards [h V hd hV Xb DXb Φb hXb, exists_nearCentre hA Φ₁ Φb, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0] with σ ⟨κ, h1⟩ ⟨ε₀, h2⟩ h3 hσ
+  filter_upwards [h V hd hV Xb DXb Φb hXb, exists_oneFloorTest isStraightening_stdRho Φ₁ Φb hXb, exists_nearCentre hA Φ₁ Φb, eventually_all.2 fun b => eventually_isRatio (Xb b) (hd b) (hV' b), eventually_ge_atTop 0] with σ ⟨κ, h1⟩ ⟨U₃, u3, u4, 𝒩₃, hfl⟩ ⟨ε₀, h2⟩ h3 hσ
   refine ⟨fun L b x => κ L b (C.f x), fun ℓ U hU 𝒩 => ?_⟩
   obtain ⟨𝒩₁, hmove⟩ := exists_movedTest_symm (db := db) Φ Φ₁ Φb C 𝒩
   obtain ⟨𝒩₂, hthin⟩ := exists_thin (ρ := stdRho) (Φ := Φ₁) (Φb := Φb) hσ
   have hexp : Tendsto (fun L : ℝ => Real.exp (-2 * Real.pi * L)) atTop (𝓝 0) := Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by nlinarith [Real.pi_pos]))
-  filter_upwards [h1 ℓ (fun b => U b ∩ {q | ∀ z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), IsRatio (Xb b) (db b) σ hz q}) (fun b => inter_mem (hU b) (h3 b)) (𝒩₁.union 𝒩₂), eventually_gt_atTop 0, eventually_ge_atTop ℓ,
+  filter_upwards [h1 ℓ (fun b => U b ∩ ({q | ∀ z (hz : z ∈ (Xb b).B.neg ∪ (Xb b).B.pos), IsRatio (Xb b) (db b) σ hz q} ∩ U₃ b)) (fun b => inter_mem (hU b) (inter_mem (h3 b) (u3 b))) (𝒩₁.union (𝒩₂.union 𝒩₃)), eventually_gt_atTop 0, eventually_ge_atTop ℓ,
     (hexp.comp (tendsto_atTop_add_const_right _ 4 tendsto_id)).eventually_lt_const (show (0 : ℝ) < 1 / 25000 by norm_num), (hexp.comp (tendsto_atTop_add_const_right _ 1 tendsto_id)).eventually_lt_const (show (0 : ℝ) < 1 / 2000 by norm_num)] with L ⟨N, A, n1, n2, n3, n4⟩ hL hℓ l2 l3
   -- the neighbourhood of the centre of `X`
   obtain ⟨-, O, o1, o2⟩ := (hrel (Y := X) C.tr.isOpen).inter_preimage (continuousOn_of_isScSmooth hf) (n1.inter m1)
@@ -127,7 +127,7 @@ theorem hasPieceForms_of_chart (hX₁ : X₁.IsFull) (hA : X₁.AreaNear) (h : �
       have h5 : C.f X.center = X₁.center := C.f_center
       rw [h5]; exact ⟨n2, m2⟩
     exact h4.1
-  obtain ⟨W, w1, w2, w3⟩ := _root_.mem_nhds_iff.1 ((m4.and hmove).and (eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually (h2.and hthin))))
+  obtain ⟨W, w1, w2, w3⟩ := _root_.mem_nhds_iff.1 ((m4.and hmove).and (eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually (h2.and (hthin.and hfl)))))
   have hsub : ∀ x ∈ O ∩ W ∩ {x : X.Sp 0 | ∀ m, 0 ≤ x.1.1 m}, x ∈ C.O ∩ {x : X.Sp 0 | ∀ m, 0 ≤ x.1.1 m} ∧ C.f x ∈ N ∩ M := fun x hx => by
     have h4 : x ∈ O ∩ {x : X.Sp 0 | ∀ m, 0 ≤ x.1.1 m} := ⟨hx.1.1, hx.2⟩
     rw [← o2] at h4; exact h4
@@ -142,19 +142,18 @@ theorem hasPieceForms_of_chart (hX₁ : X₁.IsFull) (hA : X₁.AreaNear) (h : �
   -- the decomposition over a point of the neighbourhood
   obtain ⟨⟨k1, k2⟩, k3⟩ := w1 hx.2
   obtain ⟨hx', hy, F, hF, hR⟩ := k1 hxO
-  obtain ⟨k4, k5⟩ := k3 hx'
+  obtain ⟨k4, k5, k6⟩ := k3 hx'
   obtain ⟨hq, β, Ψ, a1, D, a2, a3, a4⟩ := n4 (C.f x) (hsub x ⟨hx, r_nonneg hxO⟩).2.1 hy
-  have hr : D.HasRatio Ψ σ := fun e _ hw => Decomposition.exists_ratio_end a2 (fun b => (a1 b).2) e hw
-  have nd : IsNearDec Φ₁ Φb σ ε₀ D (Building.Iso.refl _) Ψ (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (κ L b (C.f x)) (hq b))) := ⟨k4 hy, hσ, hL, l2, l3, hr, a2, k5 hy L _ _ _ hq β Ψ db D a3.right⟩
-  have hpl : ∀ b, (β b).IsPlain ∧ (β b).cls.IsConn := fun b =>
-    ChartData.isPlain_of_iso (X := Xb b) (by rw [cls_eq_of_iso (Φb b)]; exact Building.cls_pieceBuilding_isConn b) ((Φb b).top.trans (Building.top_pieceBuilding _ _ b)) (hq b) (Ψ b)
+  have hr : D.HasRatio Ψ σ := fun e _ hw => Decomposition.exists_ratio_end a2 (fun b => (a1 b).2.1) e hw
+  have nd : IsNearDec Φ₁ Φb σ ε₀ D (Building.Iso.refl _) Ψ (fun b => pullDiscs (Ψ b) (normDiscs (Xb b) (db b) σ (κ L b (C.f x)) (hq b))) := ⟨k4 hy, hσ, hL, l2, l3, hr, a2, k5 hy L _ _ _ hq β Ψ db D a3.right.left⟩
+  have hpl : ∀ b, (β b).IsPlain := fun b => u4 b _ (a1 b).2.2 (hq b) (Ψ b)
   have hS : ∀ z ∈ D.shallow (L + 4), D.Θ z ∉ (X₁.glued (C.f x) hy).data.punct := by
     rintro ⟨b, z⟩ hz
-    exact nd.punct isStraightening_stdRho hz fun hp => self_notMem_shallow (D := D) (e := ⟨b, z⟩) (BuildingData.mem_free_of hp fun z' h => h.elim ((hpl b).1.not_iface _ _) ((hpl b).1.not_iface _ _)) _ hz
+    exact nd.punct isStraightening_stdRho hz fun hp => self_notMem_shallow (D := D) (e := ⟨b, z⟩) (BuildingData.mem_free_of hp fun z' h => h.elim ((hpl b).not_iface _ _) ((hpl b).not_iface _ _)) _ hz
   -- the isomorphism may shift the floors separately
   let F' : Building.Iso (X₁.glued (C.f x) hy) (X.glued x hxO) := F.symm
   have hag := F'.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt (X₁.glued (C.f x) hy).data.punct
-  choose m hm using exists_floor a2 hL (fun b => (hpl b).1) (fun b => (hpl b).2) hS
+  choose m hm using k6 hy L hL _ _ _ hq β Ψ db D _ (fun b => (a1 b).2.2) hr a2 a3.right.right
   obtain ⟨c, hc'⟩ := hag.comm_a
   have hs : ∀ b y, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) → (X.glued x hxO).data.a (F'.φ.φ (D.Θ ⟨b, y⟩)) = (X₁.glued (C.f x) hy).data.a (D.Θ ⟨b, y⟩) + c (m b) := fun b y hy => by
     rw [hc' _ (hS _ hy) (hS _ hy), hm b y hy]
@@ -172,7 +171,7 @@ theorem hasPieceForms_of_chart (hX₁ : X₁.IsFull) (hA : X₁.AreaNear) (h : �
 
 /-- **Every building is the centre of a full chart with the data of the pieces and the data of the bundle of forms.** -/
 theorem exists_fullChart_pieceInput_crData (α : Building H 3 (δ.δ 0).δ) :
-    ∃ X : ChartData δ, X.IsFull ∧ Nonempty X.CRData ∧ Nonempty (Building.Iso (bld X.hB) α) ∧ ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
+    ∃ X : ChartData δ, X.IsFull ∧ Nonempty X.CRData ∧ Nonempty (Building.Iso (bld X.hB) α) ∧ ∀ [(bld X.hB).Partition], ∃ 𝔛 : PieceInput X (bld X.hB).floorPieces, 𝔛.IsPieces := by
   have area : ∀ {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} (hB : B.IsBuilding 3 (δ.δ 0).δ), _ := fun {I} _ {Y B} hB => exists_integral_model (H := H) (I := I) (Y := Y) (B := B) hB
   obtain ⟨X, -, ⟨f⟩, -, h3, h4⟩ := Building.exists_nat_chartData_discs δ (fun hB z => pieceNhd hB z ∩ (area hB).choose z) (fun hB z => inter_mem (pieceNhd_mem hB z) ((area hB).choose_spec.1 z)) α Neck.isCutoff_stdCutoff
   have hA : X.AreaNear := by
@@ -180,28 +179,28 @@ theorem exists_fullChart_pieceInput_crData (α : Building H 3 (δ.δ 0).δ) :
     exact hp (ChartData.r_nonneg hpO) (ChartData.mem_O_iff.1 hpO).1.2.2.2.1
   obtain ⟨W, hW, h1⟩ := (holdsForSmall_crData (δ := δ)) X
   obtain ⟨U, a1, a2, a3, a4, h2, -, h5⟩ := X.exists_isFull hW
-  exact ⟨X.withU U a1 a2 a3 a4, h5, h1 U a1 a2 a3 a4 h2, ⟨f⟩, exists_pieceInput (X.withU U a1 a2 a3 a4) h3 (fun z hz => (h4 z hz).trans inter_subset_left) (hA.withU a1 a2 a3 a4)⟩
+  exact ⟨X.withU U a1 a2 a3 a4, h5, h1 U a1 a2 a3 a4 h2, ⟨f⟩, fun {_} => exists_pieceInput (X.withU U a1 a2 a3 a4) h3 (fun z hz => (h4 z hz).trans inter_subset_left) (hA.withU a1 a2 a3 a4)⟩
 
 /-- **A full chart at `p` with families at the pieces of `p` and with the data of the bundle of forms**; the relation `famRel` is the inclusion of the pieces. -/
-theorem exists_onePieceFormInput (p : Building H 3 (δ.δ 0).δ) :
+theorem exists_onePieceFormInput (p : Building H 3 (δ.δ 0).δ) [p.Partition] :
     ∃ (X : ChartData δ) (_ : X.CRData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)),
       X.IsFull ∧ ∀ b y s, famRel (A := 𝔛.fam) Φ ΦA b y s ↔ s = 𝔛.e b y := by
-  obtain ⟨X, hX, ⟨DX⟩, ⟨f⟩, 𝔛, h𝔛⟩ := exists_fullChart_pieceInput_crData p
-  obtain ⟨Φ, ε, ΦA, h⟩ := h𝔛.exists_rel f.symm
-  exact ⟨X, DX, Φ, 𝔛.reindex ε, ΦA, hX, h⟩
+  obtain ⟨X, hX, ⟨DX⟩, ⟨f⟩, h⟩ := exists_fullChart_pieceInput_crData p
+  obtain ⟨Φ, 𝔛, ΦA, h1⟩ := exists_rel_of_parts f h
+  exact ⟨X, DX, Φ, 𝔛, ΦA, hX, h1⟩
 
 /-- **`HasPieceForms` for all buildings**, from `HasPieceFormsAt` for the charts with families at the pieces. -/
-theorem hasPieceForms_of_pieceInput (h : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
+theorem hasPieceForms_of_pieceInput (h : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
       ∀ (X : ChartData δ) (DX : X.CRData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)), X.IsFull →
         (∀ b y s, famRel (A := 𝔛.fam) Φ ΦA b y s ↔ s = 𝔛.e b y) → HasPieceFormsAt Φ DX.toFormData db)
-    (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : HasPieceForms p db := by
+    (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : HasPieceForms p db := by
   obtain ⟨X, DX, Φ, 𝔛, ΦA, hX, h1⟩ := exists_onePieceFormInput p
   exact hasPieceForms_of_chart hX 𝔛.area fun V hd hV => h p db V hd hV X DX Φ 𝔛 ΦA hX h1
 
 /-- **`HasPieceForms` for all buildings** from the statement for one full chart at each building. -/
-theorem hasPieceForms_of_oneChart (h : ∀ (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
+theorem hasPieceForms_of_oneChart (h : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) (V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)), (∀ b, IsDiscField (V b) (db b)) → (∀ b, p.piece b ∈ V b) →
       ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (DX : X.FormData), X.IsFull ∧ X.AreaNear ∧ HasPieceFormsAt Φ DX db)
-    (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : HasPieceForms p db := fun V hd hV => by
+    (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : HasPieceForms p db := fun V hd hV => by
   obtain ⟨X, Φ, DX, hX, hA, h1⟩ := h p db V hd hV
   exact hasPieceForms_of_chart hX hA (fun _ _ _ => h1) V hd hV
 

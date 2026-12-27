@@ -53,7 +53,7 @@ def HasFormMaps (ρ : EndStraightening H) (X : ChartData δ) (DX : X.FormData) {
 
 set_option maxHeartbeats 1600000 in
 /-- **The transport of forms for the discs `d_b`, for one chart `X` at `p`**, from the operators for free parameters of the discs. -/
-theorem hasPieceFormsAt_of_formMaps {p : Building H 3 (δ.δ 0).δ} {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b)
+theorem hasPieceFormsAt_of_formMaps {p : Building H 3 (δ.δ 0).δ} [p.Partition] {db : p.floorPieces → DiscFam δ} {V : p.floorPieces → Set (Building H 3 (δ.δ 0).δ)} (hd : ∀ b, IsDiscField (V b) (db b)) (hV : ∀ b, p.piece b ∈ V b)
     {X : ChartData δ} (Φ : Building.Iso p (X.glued X.center X.center_mem)) (DX : X.FormData) {A : p.floorPieces → CenterFam δ} (ΦA : ∀ b, Building.Iso (p.piece b) ((A b).glued (A b).center (A b).center_mem))
     (h : ∀ (Xb : p.floorPieces → ChartData δ) (DXb : ∀ b, (Xb b).FormData) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), (∀ b, (Xb b).IsFull) →
       ∃ C : ∀ b, FamChange (A b) (Xb b) (Xb b).center_mem ((ΦA b).symm.trans (Φb b)), HasFormMaps stdRho X DX A (famRel Φ ΦA) Xb DXb C) : HasPieceFormsAt Φ DX db := by
@@ -125,11 +125,11 @@ theorem hasPieceFormsAt_of_formMaps {p : Building H 3 (δ.δ 0).δ} {db : p.floo
 
 /-- **`HasPieceForms` for all buildings**, from the operators for free parameters in the charts with families at the pieces. -/
 theorem hasPieceForms_of_formMaps
-    (h : ∀ (p : Building H 3 (δ.δ 0).δ) (X : ChartData δ) (DX : X.CRData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)), X.IsFull →
+    (h : ∀ (p : Building H 3 (δ.δ 0).δ) [p.Partition] (X : ChartData δ) (DX : X.CRData) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝔛 : PieceInput X p.floorPieces) (ΦA : ∀ b, Building.Iso (p.piece b) ((𝔛.fam b).glued (𝔛.fam b).center (𝔛.fam b).center_mem)), X.IsFull →
       (∀ b y s, famRel (A := 𝔛.fam) Φ ΦA b y s ↔ s = 𝔛.e b y) →
         ∀ (Xb : p.floorPieces → ChartData δ) (DXb : ∀ b, (Xb b).FormData) (Φb : ∀ b, Building.Iso (p.piece b) ((Xb b).glued (Xb b).center (Xb b).center_mem)), (∀ b, (Xb b).IsFull) →
           ∃ C : ∀ b, FamChange (𝔛.fam b) (Xb b) (Xb b).center_mem ((ΦA b).symm.trans (Φb b)), HasFormMaps stdRho X DX.toFormData 𝔛.fam (famRel Φ ΦA) Xb DXb C)
-    (p : Building H 3 (δ.δ 0).δ) (db : p.floorPieces → DiscFam δ) : HasPieceForms p db :=
-  hasPieceForms_of_pieceInput (fun p _ _ hd hV X DX Φ 𝔛 ΦA hX h1 => hasPieceFormsAt_of_formMaps hd hV Φ DX.toFormData ΦA (h p X DX Φ 𝔛 ΦA hX h1)) p db
+    (p : Building H 3 (δ.δ 0).δ) [p.Partition] (db : p.floorPieces → DiscFam δ) : HasPieceForms p db :=
+  hasPieceForms_of_pieceInput (fun p _ _ _ hd hV X DX Φ 𝔛 ΦA hX h1 => hasPieceFormsAt_of_formMaps hd hV Φ DX.toFormData ΦA (h p X DX Φ 𝔛 ΦA hX h1)) p db
 
 end SFT.Perturbation
