@@ -683,6 +683,14 @@ import SFT.Orbit.StraightenVaryClose
 import SFT.Orbit.StraightenVaryFamily
 import SFT.Orbit.StraightenVaryMap
 import SFT.Orbit.StrongImprintingPullback
+import SFT.Orientation.DetSum
+import SFT.Orientation.Family
+import SFT.Orientation.Glue
+import SFT.Orientation.GlueExample
+import SFT.Orientation.GlueLaws
+import SFT.Orientation.SumFamily
+import SFT.Orientation.SumLaws
+import SFT.Orientation.Transport
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
