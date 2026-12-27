@@ -1303,7 +1303,9 @@ import SFT.Perturbation.ModuliParts
 import SFT.Perturbation.ParamOntoDense
 import SFT.Perturbation.PieceFormsBundleChange
 import SFT.Perturbation.PieceFormsChange
+import SFT.Perturbation.PieceFormsCompose
 import SFT.Perturbation.PieceFormsCut
+import SFT.Perturbation.PieceFormsFibre
 import SFT.Perturbation.PieceFormsInverse
 import SFT.Perturbation.PieceFormsJoin
 import SFT.Perturbation.PieceFormsOneChart
@@ -1311,6 +1313,8 @@ import SFT.Perturbation.PieceFormsOp
 import SFT.Perturbation.PieceFormsPoint
 import SFT.Perturbation.PieceFormsPush
 import SFT.Perturbation.PieceFormsRaw
+import SFT.Perturbation.PieceFormsRead
+import SFT.Perturbation.PieceFormsReadChange
 import SFT.Perturbation.PieceFormsSide
 import SFT.Perturbation.PieceLimitsAgree
 import SFT.Perturbation.PieceLimitsAssembly
