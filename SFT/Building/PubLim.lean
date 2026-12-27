@@ -17,7 +17,9 @@ The domains are compared by maps `φ_n` from the domain `X` of the limit, cut at
 * The extra marked points which make the domains stable, the geodesic property of the special curves, the smoothness of `φ_n` across the special circles, and CRS3 are not asked for.  So P1–P4 follow from the conditions in the text.
 * The extra marked points appear only through the finite set `E`: near the points of `E` no convergence of the complex structures is asked for, because CRS2 is a statement off the marked points.
 * P5: the shifts respect the levels of `B_n`: there is a monotone map `g` from the floors of `B` onto those of `B_n`, and the floor `j` lies in the floor `g j`.  This is the way in which the limit is constructed in 10.2, where the levels are
-  treated separately, and we read 7.3 in this sense.
+  treated separately, and we read 7.3 in this sense.  One `g` for all `n` is obtained after passing to a subsequence.  The map `g` is not in the text of 7.3.
+* The definition is meant for a connected limit `B`, together with `IsPubBuilding B`.  If `g (j + 1) = g j`, then `s (j + 1) n - s j n → ∞` for connected `B`; this is not a clause.  For a disconnected `B` it does not follow: let `B_n` consist of
+  two constant spheres on one floor, with constant shifts, and let `B` have the same spheres on two floors; then all clauses hold with `φ_n = id`.
 * The angle at a node inside a floor is a part of the data `r`; the buildings carry angles only at the interfaces.
 -/
 
@@ -115,7 +117,7 @@ def StrConvAt {X : NodedSurface} {Zn : ℕ → NodedSurface} (φ : ∀ n, X.S �
       (Zn p.1).j.J (φ p.1 (ψ.symm p.2)) ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E2) (fun z => φ p.1 (ψ.symm z)) p.2 : ℂ →L[ℝ] E2) w)) ∧
     PointJetConv ⊤ atTop A (fun _ => mulIC) 0
 
-/-- **Convergence `B_n → B` of buildings**, [BEHWZ], 4.5 and 7.3; see the beginning of the file for the differences to the text. -/
+/-- **Convergence `B_n → B` of buildings**, [BEHWZ], 4.5 and 7.3; see the beginning of the file for the differences to the text.  It is meant for a connected `B`, together with `IsPubBuilding B`. -/
 structure PubLim {X : NodedSurface} {Zn : ℕ → NodedSurface} (B : BuildingData H X) (Bn : ∀ n, BuildingData H (Zn n)) where
   /-- the coordinates at the nodal points of `X` -/
   χ : X.S → OpenPartialHomeomorph X.S ℂ
@@ -138,7 +140,8 @@ structure PubLim {X : NodedSurface} {Zn : ℕ → NodedSurface} (B : BuildingDat
   str : ∀ q ∉ X.nodalPts, q ∉ E → StrConvAt φ q
   /-- P4 -/
   u_lim : ∀ f : Q → ℝ, Continuous f → ∀ ε, 0 < ε → ∀ᶠ n in atTop, ∀ q ∉ X.nodalPts, q ∉ B.punct → |f ((Bn n).u (φ n q)) - f (B.u q)| ≤ ε
-  /-- P5: the floor `j` of `B` lies in the floor `g j` of `B_n`; `s j n` is the shift of the floor `j` -/
+  /-- P5: the floor `j` of `B` lies in the floor `g j` of `B_n`; `s j n` is the shift of the floor `j`.  The map `g` comes from the construction in 10.2, where each level is treated separately; one `g` for all `n` is obtained after passing to a
+  subsequence.  It is not in the text of 7.3. -/
   g : ℕ → ℕ
   g_zero : g 0 = 0
   g_succ : ∀ j < B.top, g (j + 1) = g j ∨ g (j + 1) = g j + 1

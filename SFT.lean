@@ -146,6 +146,7 @@ import SFT.Building.DecoratedNodes
 import SFT.Building.Decoration
 import SFT.Building.DegenerationChange
 import SFT.Building.DegenerationNecks
+import SFT.Building.DegenerationOfMaps
 import SFT.Building.DegenerationParams
 import SFT.Building.DropConnected
 import SFT.Building.DropCylinder
@@ -543,6 +544,7 @@ import SFT.Building.PreUniformizer
 import SFT.Building.PubBuilding
 import SFT.Building.PubBuildingIff
 import SFT.Building.PubLim
+import SFT.Building.PubLimSides
 import SFT.Building.PunctureTransition
 import SFT.Building.RegularizingCharts
 import SFT.Building.RelativePrimitive
