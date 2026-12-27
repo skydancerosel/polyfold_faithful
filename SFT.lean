@@ -1275,10 +1275,12 @@ import SFT.Orientation.GlueFamily
 import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.GlueLevels
+import SFT.Orientation.GlueLevelsAnchor
 import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
 import SFT.Orientation.JoinCylinders
 import SFT.Orientation.JoinedFloors
+import SFT.Orientation.KeptPoints
 import SFT.Orientation.LimitDeco
 import SFT.Orientation.LimitOrientation
 import SFT.Orientation.LineCylinder
@@ -1298,6 +1300,7 @@ import SFT.Orientation.MatchGluing
 import SFT.Orientation.MatchNeck
 import SFT.Orientation.ModelBounds
 import SFT.Orientation.MovingGluing
+import SFT.Orientation.NaturalChart
 import SFT.Orientation.NearbyMap
 import SFT.Orientation.NeckAlgebra
 import SFT.Orientation.NeckAvgCplx
