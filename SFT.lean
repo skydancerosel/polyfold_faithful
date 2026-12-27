@@ -126,6 +126,8 @@ import SFT.Building.CoreSmoothUnique
 import SFT.Building.CoreTransport
 import SFT.Building.CurveLimit
 import SFT.Building.CutDeformation
+import SFT.Building.CylPlus
+import SFT.Building.CylPlusIso
 import SFT.Building.CylRegular
 import SFT.Building.CylRegularConst
 import SFT.Building.CylRegularKernel
@@ -134,6 +136,7 @@ import SFT.Building.CylRegularRepBuilding
 import SFT.Building.CylRegularRepFlat
 import SFT.Building.CylRegularRepIso
 import SFT.Building.CylRegularTransfer
+import SFT.Building.CylRotation
 import SFT.Building.CylinderCriterion
 import SFT.Building.CylinderDegree
 import SFT.Building.CylinderMaps
@@ -354,6 +357,8 @@ import SFT.Building.InterfaceTransitionCylinder
 import SFT.Building.InterfaceTransitionLift
 import SFT.Building.InterfaceTransitionPair
 import SFT.Building.InteriorRegularity
+import SFT.Building.JoinClasses
+import SFT.Building.JoinCount
 import SFT.Building.LevelFunctions
 import SFT.Building.LimitAngles
 import SFT.Building.LimitAnglesGlue
@@ -439,6 +444,8 @@ import SFT.Building.PartGlueMap
 import SFT.Building.PartGlueSurface
 import SFT.Building.PartTransition
 import SFT.Building.PartTransitionNat
+import SFT.Building.PartialMatching
+import SFT.Building.PartialMatchingIso
 import SFT.Building.PeriodBound
 import SFT.Building.Pieces
 import SFT.Building.PiecesAgree
@@ -493,6 +500,7 @@ import SFT.Building.Stack
 import SFT.Building.StackCount
 import SFT.Building.StackCut
 import SFT.Building.StackIso
+import SFT.Building.StandardCylinders
 import SFT.Building.StraightenDomain
 import SFT.Building.StraightenDomainCore
 import SFT.Building.StraightenDomainDiscs
@@ -891,6 +899,7 @@ import SFT.Perturbation.EndBlindTransition
 import SFT.Perturbation.EndDepth
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
+import SFT.Perturbation.FloorsAlongFace
 import SFT.Perturbation.GermGluing
 import SFT.Perturbation.InductionClasses
 import SFT.Perturbation.InductionCollar
@@ -902,6 +911,8 @@ import SFT.Perturbation.InductionStepBasics
 import SFT.Perturbation.InductionStepProof
 import SFT.Perturbation.InductionTheorem
 import SFT.Perturbation.InductionZero
+import SFT.Perturbation.JoinedBuildings
+import SFT.Perturbation.JoinedCylinders
 import SFT.Perturbation.LevelSmooth
 import SFT.Perturbation.LevelSmoothExample
 import SFT.Perturbation.LevelSmoothIntegral
