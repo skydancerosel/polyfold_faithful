@@ -11,6 +11,9 @@ import SFT.Building.BuildingClosure
 import SFT.Building.BuildingConstants
 import SFT.Building.BuildingContraction
 import SFT.Building.BuildingContractionOver
+import SFT.Building.BuildingConverge
+import SFT.Building.BuildingConvergeFamily
+import SFT.Building.BuildingConvergeParams
 import SFT.Building.BuildingCountable
 import SFT.Building.BuildingFamily
 import SFT.Building.BuildingFamilyExample
