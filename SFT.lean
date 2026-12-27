@@ -655,10 +655,13 @@ import SFT.Orbit.StrongImprintingPullback
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
+import SFT.Perturbation.DiscCombination
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
+import SFT.Perturbation.GermGluing
 import SFT.Perturbation.LocalCompactness
 import SFT.Perturbation.QuadDominated
+import SFT.Perturbation.ScaledPairs
 import SFT.Perturbation.TameFredholm
 import SFT.ReebFlow
 import SFT.ReebTube
