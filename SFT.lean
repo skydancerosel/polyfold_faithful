@@ -1404,6 +1404,7 @@ import SFT.Orientation.VariationsFam
 import SFT.Orientation.VariationsFill
 import SFT.Orientation.VariationsGerm
 import SFT.Orientation.VariationsGlue
+import SFT.Orientation.VariationsLevel
 import SFT.Orientation.VariationsNeck
 import SFT.Orientation.VariationsNeckFamily
 import SFT.Orientation.VariationsOnto
@@ -1415,6 +1416,7 @@ import SFT.Orientation.VariationsRing
 import SFT.Orientation.VariationsShort
 import SFT.Orientation.VariationsSmall
 import SFT.Orientation.VariationsSum
+import SFT.Orientation.VariationsTranslate
 import SFT.Orientation.VariationsTwist
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
