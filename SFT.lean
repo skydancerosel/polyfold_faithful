@@ -785,6 +785,12 @@ import SFT.Orbit.StraightenVaryFamily
 import SFT.Orbit.StraightenVaryMap
 import SFT.Orbit.StrongImprintingPullback
 import SFT.Orientation.ComplexSign
+import SFT.Orientation.ConstAverage
+import SFT.Orientation.ConstExample
+import SFT.Orientation.ConstGlue
+import SFT.Orientation.ConstLoops
+import SFT.Orientation.ConstModel
+import SFT.Orientation.ConstNeck
 import SFT.Orientation.CylinderRotation
 import SFT.Orientation.CylinderShift
 import SFT.Orientation.DetSum
