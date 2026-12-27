@@ -1227,6 +1227,7 @@ import SFT.Orientation.FloorIndep
 import SFT.Orientation.FloorIso
 import SFT.Orientation.FloorKodaira
 import SFT.Orientation.FloorMove
+import SFT.Orientation.FloorPath
 import SFT.Orientation.FloorPoints
 import SFT.Orientation.FloorPull
 import SFT.Orientation.FloorSections
@@ -1255,6 +1256,8 @@ import SFT.Orientation.GlueLevels
 import SFT.Orientation.GluingData
 import SFT.Orientation.Homotopy
 import SFT.Orientation.JoinedFloors
+import SFT.Orientation.LimitDeco
+import SFT.Orientation.LimitOrientation
 import SFT.Orientation.LineCylinder
 import SFT.Orientation.LineExchange
 import SFT.Orientation.LineRotation
@@ -1337,6 +1340,7 @@ import SFT.Orientation.RemovePoints
 import SFT.Orientation.RetractRead
 import SFT.Orientation.SectionLimit
 import SFT.Orientation.SignExamples
+import SFT.Orientation.SmoothFloorSet
 import SFT.Orientation.SpliceLaws
 import SFT.Orientation.SplicingCompare
 import SFT.Orientation.Stab
