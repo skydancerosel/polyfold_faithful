@@ -802,6 +802,7 @@ import SFT.Hamiltonian.BoundaryAt
 import SFT.Hamiltonian.BoundarySigns
 import SFT.Hamiltonian.BranchProduct
 import SFT.Hamiltonian.BranchSolutions
+import SFT.Hamiltonian.CylinderWords
 import SFT.Hamiltonian.DecoOrder
 import SFT.Hamiltonian.Hamiltonian
 import SFT.Hamiltonian.HamiltonianExample
@@ -815,6 +816,7 @@ import SFT.Hamiltonian.OrientationSigns
 import SFT.Hamiltonian.PieceShift
 import SFT.Hamiltonian.Positions
 import SFT.Hamiltonian.RigidCount
+import SFT.Hamiltonian.SignsOfOrientations
 import SFT.Hamiltonian.SquareZero
 import SFT.Index.CirclePaths
 import SFT.Index.ComplexDet
@@ -851,6 +853,7 @@ import SFT.Lift.CanonicalPartExample
 import SFT.Lift.CentredCovering
 import SFT.Lift.ChartMarkers
 import SFT.Lift.ChartMarkersExample
+import SFT.Lift.ChartSigns
 import SFT.Lift.ChoiceClass
 import SFT.Lift.CoveringExamples
 import SFT.Lift.CoveringPolyfold
@@ -1053,6 +1056,7 @@ import SFT.Orientation.NeckPath
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.OrbitFrames
 import SFT.Orientation.PairEnds
+import SFT.Orientation.ProductKernel
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
 import SFT.Orientation.SplicingCompare
