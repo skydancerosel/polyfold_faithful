@@ -14,7 +14,7 @@ Let `S` be a sphere, `a ≠ b` in `S`, and `j(t)` a family of complex structures
 * `smoothFamilyAt_opens`: restriction of a smooth family of fields to an open set.
 * **`exists_sphereIsoFam`**: these maps for a component of a surface, smooth in `(t, x)`, the identity on the other components. So `w ∘ F_t` is a coordinate for `j(t)`, if `w` is one for `j`.
 * **`exists_sphereGerm`**: if `h` is a coordinate at `a` which is holomorphic for all `j(t)`, then `w ∘ F_t = h exp V(t, h)` near `a`, with `V` smooth in both variables and holomorphic in `h`; this includes the value at `a`.
-* **`exists_family_cylCoord`**: the coordinates `φ_t`, `1/φ_t` of `(C, j(t))` with the two germs.
+* **`exists_family_cylCoord_cont`**, **`exists_family_cylCoord`**: the coordinates `φ_t`, `1/φ_t` of `(C, j(t))` with the two germs; the inverses are continuous in `(t, w)`.
 -/
 
 set_option autoImplicit false
@@ -211,13 +211,30 @@ theorem exists_sphereGerm {F : T → X.S → X.S} {a : X.S} (hF₀ : ∀ x, F t�
 
 /-! ## 4. The coordinates -/
 
+/-- The inverses of a family of homeomorphisms of a compact Hausdorff space are continuous in the parameter and the point together. -/
+theorem continuousAt_symm_family {T S : Type*} [TopologicalSpace T] [TopologicalSpace S] [CompactSpace S] [T2Space S] {H : T → S ≃ₜ S} {t : T} (h : ∀ x, ContinuousAt (fun p : T × S => H p.1 p.2) (t, x)) (y : S) :
+    ContinuousAt (fun q : T × S => (H q.1).symm q.2) (t, y) := by
+  intro U hU
+  obtain ⟨U', u1, u2, u3⟩ := _root_.mem_nhds_iff.1 hU
+  have h1 : ∀ᶠ q : T × S in 𝓝 (t, y), ∀ z ∈ U'ᶜ, H q.1 z ≠ q.2 := by
+    refine u2.isClosed_compl.isCompact.eventually_forall_of_forall_eventually fun z hz => ?_
+    have h2 : H t z ≠ y := fun e => hz (by rw [← e] at u3; simpa using u3)
+    have c1 : ContinuousAt (fun p : (T × S) × S => H p.1.1 p.2) ((t, y), z) := ContinuousAt.comp (g := fun p : T × S => H p.1 p.2) (f := fun p : (T × S) × S => (p.1.1, p.2)) (x := ((t, y), z)) (h z) (by fun_prop)
+    have c2 : ContinuousAt (fun p : (T × S) × S => p.1.2) ((t, y), z) := by fun_prop
+    exact (c1.prodMk c2).eventually ((isClosed_diagonal (X := S)).isOpen_compl.mem_nhds h2)
+  refine mem_map.2 ?_
+  filter_upwards [h1] with q hq
+  exact u1 (by_contra fun hn => hq _ hn ((H q.1).apply_symm_apply q.2))
+
 /-- **The coordinate of a sphere with two punctures depends smoothly on the complex structure.**  Let `C` be a component which is a sphere, `a ≠ b` in `C`, `j(t)` a smooth family of complex structures with `j(t₀) = j` which is constant near `a` and `b`, and
 `φ`, `φ' = 1/φ` coordinates of `(C, j)` with `φ(a) = 0`, `φ'(b) = 0`.  There are coordinates `φ_t`, `φ'_t = 1/φ_t` of `(C, j(t))` with `φ_t(a) = 0`, `φ'_t(b) = 0`, which for given holomorphic coordinates `h` at `a`, `h'` at `b` are `ζ exp V(t, ζ)` and
-`ζ exp V'(t, ζ)`; the functions `V`, `V'` are smooth in `(t, ζ)` and holomorphic in `ζ`, also at `ζ = 0`. -/
-theorem exists_family_cylCoord {a b : X.S} (hs : SimplyConnectedSpace (connectedComponent a)) (hb : b ∈ connectedComponent a) (hab : a ≠ b) (h0 : j t₀ = X.j) (hJ : ∀ᶠ t in 𝓝 t₀, SmoothJ j t) {N : Set X.S} (ha : N ∈ 𝓝 a) (hb' : N ∈ 𝓝 b)
+`ζ exp V'(t, ζ)`; the functions `V`, `V'` are smooth in `(t, ζ)` and holomorphic in `ζ`, also at `ζ = 0`.
+The inverses of `φ_t`, `φ'_t` are continuous in `(t, w)`. -/
+theorem exists_family_cylCoord_cont {a b : X.S} (hs : SimplyConnectedSpace (connectedComponent a)) (hb : b ∈ connectedComponent a) (hab : a ≠ b) (h0 : j t₀ = X.j) (hJ : ∀ᶠ t in 𝓝 t₀, SmoothJ j t) {N : Set X.S} (ha : N ∈ 𝓝 a) (hb' : N ∈ 𝓝 b)
     (hj : ∀ᶠ t in 𝓝 t₀, ∀ x ∈ N, (j t).J x = X.j.J x) {φ φ' h h' : OpenPartialHomeomorph X.S ℂ} (hφ : X.IsCylCoord a b φ φ') (hh : X.IsHolChart h a) (hh' : X.IsHolChart h' b) :
     ∃ (Φ Φ' : T → OpenPartialHomeomorph X.S ℂ) (V V' : T × ℂ → ℂ), (∀ᶠ t in 𝓝 t₀, (X.withJ (j t)).IsCylCoord a b (Φ t) (Φ' t)) ∧ (∀ x, Φ t₀ x = φ x) ∧ (∀ x, Φ' t₀ x = φ' x) ∧ IsHolFam V t₀ ∧ IsHolFam V' t₀ ∧
-      (∀ᶠ q : T × ℂ in 𝓝 (t₀, (0 : ℂ)), Φ q.1 (h.symm q.2) = q.2 * Complex.exp (V q)) ∧ ∀ᶠ q : T × ℂ in 𝓝 (t₀, (0 : ℂ)), Φ' q.1 (h'.symm q.2) = q.2 * Complex.exp (V' q) := by
+      (∀ᶠ q : T × ℂ in 𝓝 (t₀, (0 : ℂ)), Φ q.1 (h.symm q.2) = q.2 * Complex.exp (V q)) ∧ (∀ᶠ q : T × ℂ in 𝓝 (t₀, (0 : ℂ)), Φ' q.1 (h'.symm q.2) = q.2 * Complex.exp (V' q)) ∧
+      ∀ᶠ t in 𝓝 t₀, ∀ w : ℂ, ContinuousAt (fun q : T × ℂ => (Φ q.1).symm q.2) (t, w) ∧ ContinuousAt (fun q : T × ℂ => (Φ' q.1).symm q.2) (t, w) := by
   classical
   have : Nonempty X.S := ⟨a⟩
   have : LocallyConnectedSpace X.S := ChartedSpace.locallyConnectedSpace E2 _
@@ -232,7 +249,7 @@ theorem exists_family_cylCoord {a b : X.S} (hs : SimplyConnectedSpace (connected
     have hc : Continuous (F t) := continuous_iff_continuousAt.2 fun x => ContinuousAt.comp (f := fun x : X.S => (t, x)) (h1.2.2.2.2.2 x).continuousAt (by fun_prop)
     simp only [H, dif_pos (show Bijective (F t) ∧ Continuous (F t) from ⟨h1.1, hc⟩)]
     rfl
-  refine ⟨fun t => (H t).transOpenPartialHomeomorph φ, fun t => (H t).transOpenPartialHomeomorph φ', V, V', ?_, fun x => ?_, fun x => ?_, v1, v1', ?_, ?_⟩
+  refine ⟨fun t => (H t).transOpenPartialHomeomorph φ, fun t => (H t).transOpenPartialHomeomorph φ', V, V', ?_, fun x => ?_, fun x => ?_, v1, v1', ?_, ?_, ?_⟩
   · filter_upwards [f2, H1] with t ht hH
     obtain ⟨m1, m2, m3, m4, m5, -⟩ := ht
     have hHF : (H t : X.S → X.S) = F t := funext hH
@@ -277,5 +294,23 @@ theorem exists_family_cylCoord {a b : X.S} (hs : SimplyConnectedSpace (connected
     exact (congrArg φ (h2 _)).trans h1
   · filter_upwards [v2', eventually_fst H1] with q h1 h2
     exact (congrArg φ' (h2 _)).trans h1
+  · filter_upwards [f2, eventually_eventually_nhds.2 H1] with t ht hH w
+    have hc : ∀ x, ContinuousAt (fun p : T × X.S => H p.1 p.2) (t, x) := fun x =>
+      (ht.2.2.2.2.2 x).continuousAt.congr_of_eventuallyEq ((continuousAt_fst (p := (t, x))).eventually hH |>.mono fun p hp => hp p.2)
+    have key : ∀ {ψ : OpenPartialHomeomorph X.S ℂ}, ψ.target = univ → ContinuousAt (fun q : T × ℂ => ((H q.1).transOpenPartialHomeomorph ψ).symm q.2) (t, w) := fun {ψ} hψ =>
+      ContinuousAt.comp (g := fun q : T × X.S => (H q.1).symm q.2) (f := fun q : T × ℂ => (q.1, ψ.symm q.2)) (x := (t, w)) (continuousAt_symm_family hc _)
+        (continuousAt_fst.prodMk (ContinuousAt.comp (g := ψ.symm) (f := fun q : T × ℂ => q.2) (x := (t, w)) (ψ.continuousAt_symm (by rw [hψ]; trivial)) continuousAt_snd))
+    exact ⟨key hφ.target, key hφ.target'⟩
+
+
+/-- **The coordinate of a sphere with two punctures depends smoothly on the complex structure.**  Let `C` be a component which is a sphere, `a ≠ b` in `C`, `j(t)` a smooth family of complex structures with `j(t₀) = j` which is constant near `a` and `b`, and
+`φ`, `φ' = 1/φ` coordinates of `(C, j)` with `φ(a) = 0`, `φ'(b) = 0`.  There are coordinates `φ_t`, `φ'_t = 1/φ_t` of `(C, j(t))` with `φ_t(a) = 0`, `φ'_t(b) = 0`, which for given holomorphic coordinates `h` at `a`, `h'` at `b` are `ζ exp V(t, ζ)` and
+`ζ exp V'(t, ζ)`; the functions `V`, `V'` are smooth in `(t, ζ)` and holomorphic in `ζ`, also at `ζ = 0`. -/
+theorem exists_family_cylCoord {a b : X.S} (hs : SimplyConnectedSpace (connectedComponent a)) (hb : b ∈ connectedComponent a) (hab : a ≠ b) (h0 : j t₀ = X.j) (hJ : ∀ᶠ t in 𝓝 t₀, SmoothJ j t) {N : Set X.S} (ha : N ∈ 𝓝 a) (hb' : N ∈ 𝓝 b)
+    (hj : ∀ᶠ t in 𝓝 t₀, ∀ x ∈ N, (j t).J x = X.j.J x) {φ φ' h h' : OpenPartialHomeomorph X.S ℂ} (hφ : X.IsCylCoord a b φ φ') (hh : X.IsHolChart h a) (hh' : X.IsHolChart h' b) :
+    ∃ (Φ Φ' : T → OpenPartialHomeomorph X.S ℂ) (V V' : T × ℂ → ℂ), (∀ᶠ t in 𝓝 t₀, (X.withJ (j t)).IsCylCoord a b (Φ t) (Φ' t)) ∧ (∀ x, Φ t₀ x = φ x) ∧ (∀ x, Φ' t₀ x = φ' x) ∧ IsHolFam V t₀ ∧ IsHolFam V' t₀ ∧
+      (∀ᶠ q : T × ℂ in 𝓝 (t₀, (0 : ℂ)), Φ q.1 (h.symm q.2) = q.2 * Complex.exp (V q)) ∧ ∀ᶠ q : T × ℂ in 𝓝 (t₀, (0 : ℂ)), Φ' q.1 (h'.symm q.2) = q.2 * Complex.exp (V' q) := by
+  obtain ⟨Φ, Φ', V, V', k1, k2, k3, k4, k5, k6, k7, -⟩ := exists_family_cylCoord_cont hs hb hab h0 hJ ha hb' hj hφ hh hh'
+  exact ⟨Φ, Φ', V, V', k1, k2, k3, k4, k5, k6, k7⟩
 
 end SFT

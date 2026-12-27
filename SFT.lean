@@ -990,13 +990,17 @@ import SFT.Orientation.FillPoints
 import SFT.Orientation.FillShift
 import SFT.Orientation.FiniteOrder
 import SFT.Orientation.FlatMap
+import SFT.Orientation.FloorCompare
 import SFT.Orientation.FloorConst
 import SFT.Orientation.FloorConstraints
+import SFT.Orientation.FloorCoord
 import SFT.Orientation.FloorEnds
 import SFT.Orientation.FloorFlow
 import SFT.Orientation.FloorKodaira
+import SFT.Orientation.FloorMove
 import SFT.Orientation.FloorPoints
 import SFT.Orientation.FloorSections
+import SFT.Orientation.FloorSurfOr
 import SFT.Orientation.FloorTypes
 import SFT.Orientation.FrameAsy
 import SFT.Orientation.FrameChart
