@@ -297,14 +297,14 @@ theorem isEndGluing : IsEndGluing r (U \ C) 𝔇 (𝔓.dropFree e₁) (fun p => 
 
 /-- **A local property of `Θ` holds for the new map**, if it is preserved by the coordinate changes `p ↦ g₂(λ h_e(p))`. -/
 theorem «local» [TopologicalSpace S] (hU : IsOpen U) (ht : 𝔇.IsTop 𝔓.A) (P : (S → T) → S → Prop) (hcongr : ∀ Θ Θ' : S → T, ∀ p, Θ' =ᶠ[𝓝 p] Θ → P Θ p → P Θ' p)
-    (h₂ : ∀ Θ : S → T, ∀ e ∈ 𝔓.A, ∀ a : ℂ, ∀ p ∈ 𝔇.D e, ‖𝔇.h e p‖ < r → P Θ (g₂ (a * 𝔇.h e p)) → P (fun q => Θ (g₂ (a * 𝔇.h e q))) p)
+    (h₂ : ∀ Θ : S → T, ∀ e ∈ 𝔓.A, e = 𝔓.σ e₁ → ∀ a : ℂ, ∀ p ∈ 𝔇.D e, ‖𝔇.h e p‖ < r → P Θ (g₂ (a * 𝔇.h e p)) → P (fun q => Θ (g₂ (a * 𝔇.h e q))) p)
     (hP : ∀ p ∈ 𝔓.dom 𝔇 r U, P Θ p) : ∀ p ∈ (𝔓.dropFree e₁).dom 𝔇 r (U \ C), P (fun p => Θ (freeRep 𝔓 𝔇 r e₁ g₂ s p)) p := by
   intro p hp
   have hc := H.c_ne
   by_cases hd : 𝔓.IsDeep 𝔇 r e₁ p
   · have h1 := H.deep_lt hd
     have e : ∀ q, s * 𝔇.h (𝔓.σ e₁) q / 𝔓.c e₁ = s / 𝔓.c e₁ * 𝔇.h (𝔓.σ e₁) q := fun q => by ring
-    have h3 := h₂ Θ _ H.σ_mem (s / 𝔓.c e₁) p hd.1 h1 (by rw [← e]; exact hP _ (H.thr_mem hd.1 h1))
+    have h3 := h₂ Θ _ H.σ_mem rfl (s / 𝔓.c e₁) p hd.1 h1 (by rw [← e]; exact hP _ (H.thr_mem hd.1 h1))
     refine hcongr _ _ p ?_ h3
     have h4 : ∀ᶠ q in 𝓝 p, ‖𝔇.h (𝔓.σ e₁) q‖ < r := ((ht.cont _ H.σ_mem).continuousAt ((ht.isOpen _ H.σ_mem).mem_nhds hd.1)).norm.eventually (gt_mem_nhds h1)
     filter_upwards [h4, (ht.isOpen _ H.σ_mem).mem_nhds hd.1, hU.mem_nhds hp.1.1] with q h5 h6 h7
@@ -398,7 +398,7 @@ theorem tail (H : FreeCylHyp U 𝔇 𝔓 𝒵 (i :: K)) (h : IsEndGluing r U �
 /-- **All cylinders of the list are removed.** The result does not change. -/
 theorem exists_dropFreeAll [TopologicalSpace S] (hr : 0 < r) (hr1 : r ≤ 1) (P : (S → T) → S → Prop) (hcongr : ∀ Θ Θ' : S → T, ∀ p, Θ' =ᶠ[𝓝 p] Θ → P Θ p → P Θ' p) (K : List ι) :
     ∀ {U : Set S} {𝔓 : EndPairs E} {Θ : S → T}, IsEndGluing r U 𝔇 𝔓 Θ R → FreeCylHyp U 𝔇 𝔓 𝒵 K → IsOpen U → (∀ i ∈ K, IsClosed (𝒵.C i)) → 𝔇.IsTop 𝔓.A →
-    (∀ i ∈ K, ∀ Θ : S → T, ∀ e ∈ 𝔓.A, ∀ a : ℂ, ∀ p ∈ 𝔇.D e, ‖𝔇.h e p‖ < r → P Θ (𝒵.g₂ i (a * 𝔇.h e p)) → P (fun q => Θ (𝒵.g₂ i (a * 𝔇.h e q))) p) →
+    (∀ i ∈ K, ∀ Θ : S → T, ∀ e ∈ 𝔓.A, e = 𝔓.σ (𝒵.e₁ i) → ∀ a : ℂ, ∀ p ∈ 𝔇.D e, ‖𝔇.h e p‖ < r → P Θ (𝒵.g₂ i (a * 𝔇.h e p)) → P (fun q => Θ (𝒵.g₂ i (a * 𝔇.h e q))) p) →
     (∀ p ∈ 𝔓.dom 𝔇 r U, P Θ p) →
     ∃ Θ' : S → T, IsEndGluing r (U \ ⋃ i ∈ K, 𝒵.C i) 𝔇 (𝔓.dropFreeAll 𝒵 K) Θ' R ∧
       (∀ p ∈ 𝔓.dom 𝔇 r U, p ∉ ⋃ i ∈ K, 𝒵.C i → p ∈ (𝔓.dropFreeAll 𝒵 K).dom 𝔇 r (U \ ⋃ i ∈ K, 𝒵.C i) ∧ Θ' p = Θ p) ∧

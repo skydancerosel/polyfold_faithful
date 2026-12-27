@@ -653,11 +653,12 @@ theorem isRemoval : CylCoords.IsRemoval 𝒞 𝔅 a k W 𝔅' a' k' K₁ K₂ ε
 
 omit L hc in
 /-- **The trivial floors may be removed before or after the gluing.** Let `W` be a range of floors of `B` such that no glued pair has only one point in `W` and the pairs inside `W` next to the removed floors are glued. The surface glued from the domain of `C`, that is, from `W` without the trivial floors, is the part
-over `W` of the surface glued from the domain of `B`; the nodal pairs inside this part correspond. Off the necks the embedding is the inclusion. -/
+over `W` of the surface glued from the domain of `B`; the nodal pairs inside this part correspond. Off the necks the embedding is the inclusion, and a puncture at which nothing is glued in `C` goes to the far end of the row of removed cylinders. -/
 theorem exists_emb (hk : ∀ c, (𝔅.𝒟 c).AgreesOn (k c)) (hk' : ∀ c, (𝔅'.𝒟 c).AgreesOn (k' c)) :
     ∃ Φ : (MultiDisks.glued 𝔅'.𝒟 a' hk').S → (MultiDisks.glued 𝔅.𝒟 a hk).S, NodedSurface.IsEmb (X := MultiDisks.glued 𝔅.𝒟 a hk) (Y := MultiDisks.glued 𝔅'.𝒟 a' hk') Φ ∧
       range Φ = MultiDisks.proj 𝔅.𝒟 a hk '' (W ∩ MultiDisks.dom 𝔅.𝒟 a) ∧ (∀ ζ ζ', s(Φ ζ, Φ ζ') ∈ (MultiDisks.glued 𝔅.𝒟 a hk).nodes ↔ s(ζ, ζ') ∈ (MultiDisks.glued 𝔅'.𝒟 a' hk').nodes) ∧
-      ∀ p ∈ MultiDisks.dom 𝔅'.𝒟 a', ε p ∈ MultiDisks.dom 𝔅.𝒟 a → Φ (MultiDisks.proj 𝔅'.𝒟 a' hk' p) = MultiDisks.proj 𝔅.𝒟 a hk (ε p) := by
+      (∀ p ∈ MultiDisks.dom 𝔅'.𝒟 a', ε p ∈ MultiDisks.dom 𝔅.𝒟 a → Φ (MultiDisks.proj 𝔅'.𝒟 a' hk' p) = MultiDisks.proj 𝔅.𝒟 a hk (ε p)) ∧
+      ∀ x ∈ MultiDisks.dom 𝔅'.𝒟 a', x ∈ C.punct ∪ (NodedSurface.sigma Y').nodalPts → ∃ p ∈ MultiDisks.dom 𝔅.𝒟 a, FarEnd B W (ε x) p ∧ Φ (MultiDisks.proj 𝔅'.𝒟 a' hk' x) = MultiDisks.proj 𝔅.𝒟 a hk p := by
   classical
   obtain ⟨lo, hi, h1, h2, h3⟩ := exists_lo_hi D.isRange D.drop
   obtain ⟨𝒞, hc, c1, c2, hs⟩ := D.exists_coords lo
@@ -665,7 +666,12 @@ theorem exists_emb (hk : ∀ c, (𝔅.𝒟 c).AgreesOn (k c)) (hk' : ∀ c, (�
   obtain ⟨K₂, n1, n2, -⟩ := exists_list (W := W) hB (fun f => lo ≤ f ∧ f ≤ hi) fun f => f
   have L : Lists B W l₀ h₀ lo hi 𝒞 K₁ K₂ := ⟨D.isRange, h1, h2, h3, c1, c2, m1, n1, m2, n2, m3⟩
   obtain ⟨up, ℓ, h4⟩ := L.exists_cylHyp hB D.gluePart D.glued 𝔅 hc
-  exact CylCoords.exists_emb hB hk D.gluePart hC hk' (D.isRemoval hB hC L hc hs) (fun i _ => hc i) (fun i _ => hc i) (L.freeCylHyp hB D.gluePart D.glued 𝔅 hc) h4
+  exact CylCoords.exists_emb hB hk D.gluePart hC hk' (D.isRemoval hB hC L hc hs) (fun i _ => hc i) (fun i _ => hc i) (L.freeCylHyp hB D.gluePart D.glued 𝔅 hc) h4 .refl fun i _ p hp => by
+    rcases L.partner₁ hB i with ⟨-, a1, a2, y, ⟨hy, -⟩, -⟩ | ⟨-, a1, a2, y, ⟨hy, -⟩, -⟩ <;> rw [a2] at hp <;> rw [a1]
+    · have h5 : (endPairs B a W).σ (pos i) = ⟨y, Or.inr hy.mem_nodalPts.2⟩ := endPairs_σ_eq hy.1
+      rw [h5]; exact .down hy i.2.1 i.2.2.1 i.2.2.2 hp
+    · have h5 : (endPairs B a W).σ (neg i) = ⟨y, Or.inr hy.mem_nodalPts.1⟩ := endPairs_σ_eq (by rw [Sym2.eq_swap]; exact hy.1)
+      rw [h5]; exact .up hy i.2.1 i.2.2.1 i.2.2.2 hp
 
 end Main
 

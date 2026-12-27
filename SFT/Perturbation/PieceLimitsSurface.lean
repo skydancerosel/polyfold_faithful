@@ -11,6 +11,7 @@ The cylinders may have both ends at glued pairs, or one end at a free puncture.
 * `CylCoords`, `CylCoords.IsCyl`: the cylinders with their coordinates.
 * **`CylCoords.exists_removed`**: the gluing map of the other components; it is holomorphic, and equal to the projection at the points of its domain which do not lie on the cylinders; the constants are the products along the chains.
 * **`CylCoords.exists_emb`**: if another surface `S'` is mapped onto the other components of an open and closed part `W`, with the same discs and with these constants, then the surface glued from `S'` is the part `[W]` of the surface glued from `S`.
+  The centre of a disc of `S'` at which nothing is glued goes to the other end of the row of removed cylinders which is glued there in `S`.
 -/
 
 set_option autoImplicit false
@@ -96,6 +97,11 @@ end Coord
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {I : Type} [Finite I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {ι : Type}
+
+/-- The centre of a disc. -/
+theorem chart_symm_zero_of {𝔅 : BuildingDisks B} {z : (NodedSurface.sigma Y).S} (hz : z ∈ B.punct ∪ (NodedSurface.sigma Y).nodalPts) : (𝔅.chart z).symm 0 = z := by
+  have h := (𝔅.isHolChart hz).1
+  rw [← h.2.1, (𝔅.chart z).left_inv h.1]
 
 /-- **Data for cylinders in the domain of a building**: the two ends, the coordinates `φ`, `φ'`, the factors `d₁`, `d₂` of the discs, and `s` with `s² = d₁ d₂`. -/
 structure CylCoords (B : BuildingData H (NodedSurface.sigma Y)) (ι : Type) where
@@ -237,11 +243,13 @@ include hB
 
 /-- **The glued surface without the cylinders.** -/
 theorem exists_removed (hW : GluePart a W) (hc₁ : ∀ i ∈ K₁, 𝒞.IsCyl 𝔅 k i) (hc₂ : ∀ i ∈ K₂, 𝒞.IsCyl 𝔅 k i) (h₁ : FreeCylHyp W 𝔅.ends (endPairs B a W) 𝒞.fam K₁)
-    (h₂ : CylHyp (W \ ⋃ i ∈ K₁, 𝒞.fam.C i) 𝔅.ends ((endPairs B a W).dropFreeAll 𝒞.fam K₁) 𝒞.fam up ℓ K₂) :
+    (h₂ : CylHyp (W \ ⋃ i ∈ K₁, 𝒞.fam.C i) 𝔅.ends ((endPairs B a W).dropFreeAll 𝒞.fam K₁) 𝒞.fam up ℓ K₂)
+    {F : (NodedSurface.sigma Y).S → (NodedSurface.sigma Y).S → Prop} (hF0 : ∀ z, F z z) (hF : ∀ i ∈ K₁, ∀ p, F (𝒞.z₂ i).1 p → F ((endPairs B a W).σ (𝒞.z₁ i)).1 p) :
     ∃ Θ : (NodedSurface.sigma Y).S → (MultiDisks.glued 𝔅.𝒟 a hk).S, IsEndGluing 1 (𝒞.part W K₁ K₂) 𝔅.ends (𝒞.rest a W K₁ K₂) Θ (MultiDisks.proj 𝔅.𝒟 a hk '' (W ∩ MultiDisks.dom 𝔅.𝒟 a)) ∧
       (∀ e ∈ (𝒞.rest a W K₁ K₂).A, (𝒞.rest a W K₁ K₂).c e ≠ 0 ∧ ∃ l, EndChain (endPairs B a W) 𝒞.fam e ((𝒞.rest a W K₁ K₂).σ e) ((𝒞.rest a W K₁ K₂).c e) l) ∧
       (∀ p ∈ MultiDisks.dom 𝔅.𝒟 a, p ∈ 𝒞.part W K₁ K₂ → p ∈ (𝒞.rest a W K₁ K₂).dom 𝔅.ends 1 (𝒞.part W K₁ K₂) ∧ Θ p = MultiDisks.proj 𝔅.𝒟 a hk p) ∧
-      ∀ p ∈ (𝒞.rest a W K₁ K₂).dom 𝔅.ends 1 (𝒞.part W K₁ K₂), IsGoodMap (MultiDisks.withK k).j (MultiDisks.glued 𝔅.𝒟 a hk).j Θ p := by
+      (∀ p ∈ (𝒞.rest a W K₁ K₂).dom 𝔅.ends 1 (𝒞.part W K₁ K₂), IsGoodMap (MultiDisks.withK k).j (MultiDisks.glued 𝔅.𝒟 a hk).j Θ p) ∧
+      ∀ e : Ends B, e.1 ∈ (𝒞.rest a W K₁ K₂).dom 𝔅.ends 1 (𝒞.part W K₁ K₂) → ∃ p ∈ MultiDisks.dom 𝔅.𝒟 a, F e.1 p ∧ Θ e.1 = MultiDisks.proj 𝔅.𝒟 a hk p := by
   have hfin : Finite (Ends B) := (hB.finite_punct.union (NodedSurface.sigma Y).finite_nodalPts).to_subtype
   let P : ((NodedSurface.sigma Y).S → (MultiDisks.glued 𝔅.𝒟 a hk).S) → (NodedSurface.sigma Y).S → Prop := fun Θ p => IsGoodMap (MultiDisks.withK k).j (MultiDisks.glued 𝔅.𝒟 a hk).j Θ p
   have hcongr : ∀ Θ Θ', ∀ p, Θ' =ᶠ[𝓝 p] Θ → P Θ p → P Θ' p := fun Θ Θ' p e h => h.congr e
@@ -252,8 +260,28 @@ theorem exists_removed (hW : GluePart a W) (hc₁ : ∀ i ∈ K₁, 𝒞.IsCyl �
     simp only [← mul_assoc, ← f2] at h ⊢
     exact IsGoodMap.comp_chart (X := MultiDisks.withK k) f3 hψ (by rw [f1]; exact hp) ht (m * b) h
   have hA : ∀ e ∈ ((endPairs B a W).dropFreeAll 𝒞.fam K₁).A, e ∈ (endPairs B a W).A := fun e he => ((EndPairs.mem_dropFreeAll _ _).1 he).1
-  obtain ⟨Θ₁, a1, a2, a3⟩ := FreeCylHyp.exists_dropFreeAll one_pos le_rfl P hcongr K₁ (isEndGluing_proj hB hk hW) h₁ hW.clopen.isOpen (fun i _ => hcl i) (isTop_ends _)
-    (fun i hi => hchart _ _ (hc₁ i hi).coord.neg (hc₁ i hi).coord.target' _) fun p hp => isGoodMap_proj hk (dom_ends hB hW ▸ hp).2
+  -- the centres of the discs
+  have hcen : ∀ (e e' : Ends B), e.1 ∈ 𝔅.ends.D e' → e = e' := fun e e' h => by
+    refine (isDiscs_ends (𝔅 := 𝔅) isClopen_univ univ fun _ _ => mem_univ _).disj e trivial e' trivial e.1 ?_ h
+    exact mem_ends_symm.2 ⟨0, by rw [norm_zero]; exact one_pos, chart_symm_zero_of (𝔅 := 𝔅) e.2⟩
+  let P₂ : ((NodedSurface.sigma Y).S → (MultiDisks.glued 𝔅.𝒟 a hk).S) → (NodedSurface.sigma Y).S → Prop := fun Θ p => p ∈ B.punct ∪ (NodedSurface.sigma Y).nodalPts → ∃ p₁ ∈ MultiDisks.dom 𝔅.𝒟 a, F p p₁ ∧ Θ p = MultiDisks.proj 𝔅.𝒟 a hk p₁
+  have hP₂ : ∀ i ∈ K₁, ∀ Θ, ∀ e ∈ (endPairs B a W).A, e = (endPairs B a W).σ (𝒞.z₁ i) → ∀ b : ℂ, ∀ p ∈ 𝔅.ends.D e, P₂ Θ (𝒞.fam.g₂ i (b * 𝔅.ends.h e p)) → P₂ (fun q => Θ (𝒞.fam.g₂ i (b * 𝔅.ends.h e q))) p := fun i hi Θ e _ h1 b p hp h hp' => by
+    obtain rfl : (⟨p, hp'⟩ : Ends B) = e := hcen ⟨p, hp'⟩ e hp
+    have h0 : 𝔅.ends.h ⟨p, hp'⟩ p = 0 := by
+      have h3 := ends_h_symm (𝔅 := 𝔅) ⟨p, hp'⟩ (w := 0) (by rw [norm_zero]; exact zero_le_one)
+      rwa [chart_symm_zero_of (𝔅 := 𝔅) hp'] at h3
+    have h2 : 𝒞.fam.g₂ i (b * 𝔅.ends.h ⟨p, hp'⟩ p) = (𝒞.z₂ i).1 := by
+      change (𝒞.φ' i).symm (𝒞.s i / 𝒞.d₂ i * _) = _
+      rw [h0, mul_zero, mul_zero]; exact (hc₁ i hi).coord.symm_zero'
+    rw [h2] at h
+    obtain ⟨p₁, h3, h4, h5⟩ := h (𝒞.z₂ i).2
+    refine ⟨p₁, h3, ?_, (congrArg Θ h2).trans h5⟩
+    have h6 := hF i hi p₁ h4
+    rwa [← h1] at h6
+  obtain ⟨Θ₁, a1, a2, a3'⟩ := FreeCylHyp.exists_dropFreeAll one_pos le_rfl (fun Θ p => P Θ p ∧ P₂ Θ p) (fun Θ Θ' p e h => ⟨hcongr Θ Θ' p e h.1, fun hp => by rw [e.eq_of_nhds]; exact h.2 hp⟩) K₁ (isEndGluing_proj hB hk hW) h₁ hW.clopen.isOpen (fun i _ => hcl i) (isTop_ends _)
+    (fun i hi Θ e he h1 b p hp hn h => ⟨hchart _ _ (hc₁ i hi).coord.neg (hc₁ i hi).coord.target' _ Θ e he b p hp hn h.1, hP₂ i hi Θ e he h1 b p hp h.2⟩)
+    fun p hp => ⟨isGoodMap_proj hk (dom_ends hB hW ▸ hp).2, fun _ => ⟨p, (dom_ends hB hW ▸ hp).2, hF0 p, rfl⟩⟩
+  have a3 := fun p hp => (a3' p hp).1
   have ho : IsOpen (W \ ⋃ i ∈ K₁, 𝒞.fam.C i) := hW.clopen.isOpen.sdiff ((K₁.finite_toSet).isClosed_biUnion fun i _ => hcl i)
   obtain ⟨Θ, R, b1, b2, b3, b4, b5, b6⟩ := CylHyp.exists_dropAll one_pos le_rfl P hcongr K₂ a1 h₂ ho (fun i _ => hcl i) (isTop_ends _)
     (fun i hi Θ e he => hchart _ _ (hc₂ i hi).coord.pos (hc₂ i hi).coord.target _ Θ e (hA e he)) (fun i hi Θ e he => hchart _ _ (hc₂ i hi).coord.neg (hc₂ i hi).coord.target' _ Θ e (hA e he)) a3
@@ -261,12 +289,24 @@ theorem exists_removed (hW : GluePart a W) (hc₁ : ∀ i ∈ K₁, 𝒞.IsCyl �
     rw [(EndPairs.dropFreeAll_eq _ _ _).2]; exact (hA e he).2.1
   have hR : R = _ := b4 hne
   rw [hR] at b1
-  refine ⟨Θ, b1, fun e he => ?_, fun p hp hp' => ?_, b6⟩
+  refine ⟨Θ, b1, fun e he => ?_, fun p hp hp' => ?_, b6, fun e he => ?_⟩
   · obtain ⟨l, h⟩ := b2 e he
     exact ⟨h₂.dropAll_c_ne one_pos le_rfl K₂ a1 hne e he, l, h.of_dropFreeAll⟩
   · obtain ⟨c1, c2⟩ := a2 p (by rw [dom_ends hB hW]; exact ⟨hp'.1.1, hp⟩) hp'.1.2
     obtain ⟨c3, c4⟩ := b5 p c1 hp'.2
     exact ⟨c3, c4.trans c2⟩
+  · have h3 : e.1 ∈ ((endPairs B a W).dropFreeAll 𝒞.fam K₁).dom 𝔅.ends 1 (W \ ⋃ i ∈ K₁, 𝒞.fam.C i) := by
+      refine ⟨he.1.1, fun e' he' hc hpe => ?_⟩
+      obtain rfl := hcen e e' hpe
+      have h4 : e ∈ (𝒞.rest a W K₁ K₂).A := (EndPairs.mem_dropAll K₂).2 ⟨he', fun i hi => ⟨fun h => he.1.2 (mem_biUnion (s := {i | i ∈ K₂}) hi (h ▸ (hc₂ i hi).isCyl.sub₁ (h ▸ hpe))), fun h => he.1.2 (mem_biUnion (s := {i | i ∈ K₂}) hi (h ▸ (hc₂ i hi).isCyl.sub₂ (h ▸ hpe)))⟩⟩
+      have h5 := he.2 e h4 (h₂.dropAll_c_ne one_pos le_rfl K₂ a1 hne e h4) hpe
+      have h0 : 𝔅.ends.h e e.1 = 0 := by
+        have h3 := ends_h_symm (𝔅 := 𝔅) e (w := 0) (by rw [norm_zero]; exact zero_le_one)
+        rwa [chart_symm_zero_of (𝔅 := 𝔅) e.2] at h3
+      rw [h0, norm_zero, mul_zero] at h5
+      exact absurd h5 (not_lt.2 (norm_nonneg _))
+    obtain ⟨p₁, h6, h7, h8⟩ := (a3' _ h3).2 e.2
+    exact ⟨p₁, h6, h7, (b5 _ h3 he.1.2).2.trans h8⟩
 
 omit hB
 
@@ -292,11 +332,13 @@ include hB in
 /-- **The surface glued from `S'` is the part `[W]` of the surface glued from `S`.** -/
 theorem exists_emb (hW : GluePart a W) {κ' : ℕ} {δ' : OrbitsStar H → ℝ} (hC : C.IsBuilding κ' δ') (hk' : ∀ c, (𝔅'.𝒟 c).AgreesOn (k' c)) {ε : (NodedSurface.sigma Y').S → (NodedSurface.sigma Y).S} (hε : IsRemoval 𝒞 𝔅 a k W 𝔅' a' k' K₁ K₂ ε)
     (hc₁ : ∀ i ∈ K₁, 𝒞.IsCyl 𝔅 k i) (hc₂ : ∀ i ∈ K₂, 𝒞.IsCyl 𝔅 k i) (h₁ : FreeCylHyp W 𝔅.ends (endPairs B a W) 𝒞.fam K₁)
-    (h₂ : CylHyp (W \ ⋃ i ∈ K₁, 𝒞.fam.C i) 𝔅.ends ((endPairs B a W).dropFreeAll 𝒞.fam K₁) 𝒞.fam up ℓ K₂) :
+    (h₂ : CylHyp (W \ ⋃ i ∈ K₁, 𝒞.fam.C i) 𝔅.ends ((endPairs B a W).dropFreeAll 𝒞.fam K₁) 𝒞.fam up ℓ K₂)
+    {F : (NodedSurface.sigma Y).S → (NodedSurface.sigma Y).S → Prop} (hF0 : ∀ z, F z z) (hF : ∀ i ∈ K₁, ∀ p, F (𝒞.z₂ i).1 p → F ((endPairs B a W).σ (𝒞.z₁ i)).1 p) :
     ∃ Φ : (MultiDisks.glued 𝔅'.𝒟 a' hk').S → (MultiDisks.glued 𝔅.𝒟 a hk).S, NodedSurface.IsEmb (X := MultiDisks.glued 𝔅.𝒟 a hk) (Y := MultiDisks.glued 𝔅'.𝒟 a' hk') Φ ∧
       range Φ = MultiDisks.proj 𝔅.𝒟 a hk '' (W ∩ MultiDisks.dom 𝔅.𝒟 a) ∧ (∀ ζ ζ', s(Φ ζ, Φ ζ') ∈ (MultiDisks.glued 𝔅.𝒟 a hk).nodes ↔ s(ζ, ζ') ∈ (MultiDisks.glued 𝔅'.𝒟 a' hk').nodes) ∧
-      ∀ p ∈ MultiDisks.dom 𝔅'.𝒟 a', ε p ∈ MultiDisks.dom 𝔅.𝒟 a → Φ (MultiDisks.proj 𝔅'.𝒟 a' hk' p) = MultiDisks.proj 𝔅.𝒟 a hk (ε p) := by
-  obtain ⟨Θ, b1, b2, b3, b4⟩ := exists_removed (a := a) hB hk hW hc₁ hc₂ h₁ h₂
+      (∀ p ∈ MultiDisks.dom 𝔅'.𝒟 a', ε p ∈ MultiDisks.dom 𝔅.𝒟 a → Φ (MultiDisks.proj 𝔅'.𝒟 a' hk' p) = MultiDisks.proj 𝔅.𝒟 a hk (ε p)) ∧
+      ∀ x ∈ MultiDisks.dom 𝔅'.𝒟 a', x ∈ C.punct ∪ (NodedSurface.sigma Y').nodalPts → ∃ p ∈ MultiDisks.dom 𝔅.𝒟 a, F (ε x) p ∧ Φ (MultiDisks.proj 𝔅'.𝒟 a' hk' x) = MultiDisks.proj 𝔅.𝒟 a hk p := by
+  obtain ⟨Θ, b1, b2, b3, b4, b5⟩ := exists_removed (a := a) hB hk hW hc₁ hc₂ h₁ h₂ hF0 hF
   let ε' : Ends C → Ends B := fun z => ⟨ε z.1, hε.mem z.1 z.2⟩
   have hU := gluePart_univ a'
   have hdU : (endPairs C a' univ).dom 𝔅'.ends 1 univ = MultiDisks.dom 𝔅'.𝒟 a' := by rw [dom_ends hC hU, univ_inter]
@@ -378,7 +420,7 @@ theorem exists_emb (hW : GluePart a W) {κ' : ℕ} {δ' : OrbitsStar H → ℝ} 
       obtain ⟨e0, h3, h4⟩ := hz
       obtain ⟨y, rfl⟩ := Sym2.mem_iff_exists.1 h4
       exact ⟨_, ((hε.zero z y).1 ⟨h3, h1⟩).1, Sym2.mem_mk_left _ _⟩) id) h2))
-  refine ⟨e, NodedSurface.isEmb_of_good hei good, her, fun ζ ζ' => ⟨fun ht => ?_, fun ht => ?_⟩, hval⟩
+  refine ⟨e, NodedSurface.isEmb_of_good hei good, her, fun ζ ζ' => ⟨fun ht => ?_, fun ht => ?_⟩, hval, fun x hx hx' => ?_⟩
   · obtain ⟨z, z', h1, h2, h5, h6⟩ := (MultiDisks.mem_nodes_glued hk).1 ht
     have hn : ∀ x, x ∈ (NodedSurface.sigma Y).nodalPts → a.at' x = 0 → x ∈ MultiDisks.dom 𝔅.𝒟 a := fun x hx h => (MultiDisks.nodal_mem_dom_iff hx).2 h
     have hin : ∀ ζ z, z ∈ (NodedSurface.sigma Y).nodalPts → a.at' z = 0 → MultiDisks.proj 𝔅.𝒟 a hk z = e ζ → z ∈ W := fun ζ z h3 h4 h5 => by
@@ -397,6 +439,8 @@ theorem exists_emb (hW : GluePart a W) {κ' : ℕ} {δ' : OrbitsStar H → ℝ} 
     obtain ⟨h3, h4⟩ := (hε.zero z z').1 ⟨h1, h2⟩
     rw [hz' z ⟨_, h1, Sym2.mem_mk_left _ _⟩ h2 h4, hz' z' ⟨_, h1, Sym2.mem_mk_right _ _⟩ (by rw [← a'.at_eq_of_mem_nodes h1]; exact h2) (by rw [← a.at_eq_of_mem_nodes h3]; exact h4)]
     exact (MultiDisks.mem_nodes_glued hk).2 ⟨_, _, h3, h4, rfl, rfl⟩
+  · obtain ⟨p, h1, h2, h3⟩ := b5 ⟨ε x, hε.mem x hx'⟩ (hdom x hx)
+    exact ⟨p, h1, h2, (he x hx).trans h3⟩
 
 end CylCoords
 

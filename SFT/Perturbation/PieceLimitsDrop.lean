@@ -175,6 +175,17 @@ theorem iface_of_node' {x y : (NodedSurface.sigma Y).S} (h : s(x, y) ∈ (NodedS
 
 end Pairs
 
+section Far
+
+variable (B W) in
+/-- **The far end of a row of removed cylinders**: `z ↦ p` if `p = z`, or if `z` belongs to an interface pair with an end of a removed cylinder, and `p` is the far end for the other end of this cylinder. -/
+inductive FarEnd : (NodedSurface.sigma Y).S → (NodedSurface.sigma Y).S → Prop
+  | refl (z : (NodedSurface.sigma Y).S) : FarEnd z z
+  | up {z q p p₁ : (NodedSurface.sigma Y).S} (h : B.IsIface z q) (hc : B.IsCylPair q p) (hq : q ∈ W) (hd : B.IsDropped W (B.floor q)) (hp : FarEnd p p₁) : FarEnd z p₁
+  | down {z q p p₁ : (NodedSurface.sigma Y).S} (h : B.IsIface p z) (hc : B.IsCylPair q p) (hq : q ∈ W) (hd : B.IsDropped W (B.floor q)) (hp : FarEnd q p₁) : FarEnd z p₁
+
+end Far
+
 section Lists
 
 variable {𝔅 : BuildingDisks B} {a : MultiPar Y} {k : ∀ c, AlmostComplexStructure E2 (Y c).S} {𝔅' : BuildingDisks C} {a' : MultiPar Y'}
