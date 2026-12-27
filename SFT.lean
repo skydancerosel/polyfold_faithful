@@ -699,6 +699,11 @@ import SFT.Perturbation.EndDepth
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
 import SFT.Perturbation.GermGluing
+import SFT.Perturbation.LevelSmooth
+import SFT.Perturbation.LevelSmoothExample
+import SFT.Perturbation.LevelSmoothIntegral
+import SFT.Perturbation.LevelSmoothMaps
+import SFT.Perturbation.LevelSmoothPoints
 import SFT.Perturbation.LocalCompactness
 import SFT.Perturbation.QuadDominated
 import SFT.Perturbation.ScaledPairs
