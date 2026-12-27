@@ -820,6 +820,9 @@ import SFT.Hamiltonian.BoundaryAt
 import SFT.Hamiltonian.BoundarySigns
 import SFT.Hamiltonian.BranchProduct
 import SFT.Hamiltonian.BranchSolutions
+import SFT.Hamiltonian.ConstVarTangent
+import SFT.Hamiltonian.ConstVarTools
+import SFT.Hamiltonian.ConstVarValue
 import SFT.Hamiltonian.CylinderWords
 import SFT.Hamiltonian.DecoOrder
 import SFT.Hamiltonian.Hamiltonian
@@ -856,11 +859,24 @@ import SFT.Invariance.BlockAlgebra
 import SFT.Invariance.BlockCount
 import SFT.Invariance.CompletedHat
 import SFT.Invariance.Conjugation
+import SFT.Invariance.ConstSphereArea
+import SFT.Invariance.ConstSphereClass
+import SFT.Invariance.ConstSphereDeriv
+import SFT.Invariance.ConstSphereFamily
+import SFT.Invariance.ConstSphereGeneral
+import SFT.Invariance.ConstSphereIndex
+import SFT.Invariance.ConstSphereKernel
+import SFT.Invariance.ConstSphereOnto
 import SFT.Invariance.DecoWeights
 import SFT.Invariance.GeometricExample
 import SFT.Invariance.GeometricInverse
 import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HolomorphicMonomials
+import SFT.Invariance.MarkedBlock
+import SFT.Invariance.MarkedPart
+import SFT.Invariance.MarkedPerturbation
+import SFT.Invariance.MarkedSphere
+import SFT.Invariance.MarkedValue
 import SFT.Invariance.ProductCount
 import SFT.Lift.AdmissibleExample
 import SFT.Lift.AdmissiblePart
@@ -1063,6 +1079,7 @@ import SFT.Orientation.FillShift
 import SFT.Orientation.FiniteOrder
 import SFT.Orientation.FlatMap
 import SFT.Orientation.FloorAnchor
+import SFT.Orientation.FloorCarry
 import SFT.Orientation.FloorCompare
 import SFT.Orientation.FloorConst
 import SFT.Orientation.FloorConstraints
@@ -1080,6 +1097,7 @@ import SFT.Orientation.FloorTypes
 import SFT.Orientation.FrameAsy
 import SFT.Orientation.FrameChart
 import SFT.Orientation.FrameEnds
+import SFT.Orientation.FreeEnds
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueExample
 import SFT.Orientation.GlueFamily
@@ -1087,6 +1105,8 @@ import SFT.Orientation.GlueHat
 import SFT.Orientation.GlueLaws
 import SFT.Orientation.Homotopy
 import SFT.Orientation.Linearize
+import SFT.Orientation.LocalFrames
+import SFT.Orientation.LocalGlue
 import SFT.Orientation.MapIso
 import SFT.Orientation.MapOr
 import SFT.Orientation.MarkerSign
@@ -1107,6 +1127,7 @@ import SFT.Orientation.NeckPairValues
 import SFT.Orientation.NeckPath
 import SFT.Orientation.NeckTransport
 import SFT.Orientation.OrbitFrames
+import SFT.Orientation.OrbitUnique
 import SFT.Orientation.PairEnds
 import SFT.Orientation.ProductKernel
 import SFT.Orientation.SignExamples
@@ -1304,7 +1325,9 @@ import SFT.Perturbation.ParamOntoDense
 import SFT.Perturbation.PieceFormsBundleChange
 import SFT.Perturbation.PieceFormsChange
 import SFT.Perturbation.PieceFormsCompose
+import SFT.Perturbation.PieceFormsCore
 import SFT.Perturbation.PieceFormsCut
+import SFT.Perturbation.PieceFormsDepth
 import SFT.Perturbation.PieceFormsFibre
 import SFT.Perturbation.PieceFormsInverse
 import SFT.Perturbation.PieceFormsJoin
@@ -1312,6 +1335,7 @@ import SFT.Perturbation.PieceFormsOneChart
 import SFT.Perturbation.PieceFormsOp
 import SFT.Perturbation.PieceFormsPoint
 import SFT.Perturbation.PieceFormsPush
+import SFT.Perturbation.PieceFormsPushMaps
 import SFT.Perturbation.PieceFormsRaw
 import SFT.Perturbation.PieceFormsRead
 import SFT.Perturbation.PieceFormsReadChange
