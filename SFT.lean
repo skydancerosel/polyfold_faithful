@@ -252,6 +252,7 @@ import SFT.Building.FiltrationPieces
 import SFT.Building.FiltrationSlab
 import SFT.Building.FiltrationStokes
 import SFT.Building.FiltrationUnion
+import SFT.Building.FiniteClasses
 import SFT.Building.FloorSlice
 import SFT.Building.FormAction
 import SFT.Building.FormEndOps
@@ -437,6 +438,7 @@ import SFT.Building.PartGlueMap
 import SFT.Building.PartGlueSurface
 import SFT.Building.PartTransition
 import SFT.Building.PartTransitionNat
+import SFT.Building.PeriodBound
 import SFT.Building.Pieces
 import SFT.Building.PiecesAgree
 import SFT.Building.PiecesEmbedding
