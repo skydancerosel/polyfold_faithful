@@ -447,6 +447,9 @@ import SFT.Building.StraightenDomainGerm
 import SFT.Building.StraightenDomainInverse
 import SFT.Building.StraightenDomainNeck
 import SFT.Building.StraightenDomainPre
+import SFT.Building.StraightenPieceCore
+import SFT.Building.StraightenPieceGerm
+import SFT.Building.StraightenPieceLift
 import SFT.Building.StraightenSplit
 import SFT.Building.StraightenSplitChain
 import SFT.Building.StraightenSplitCyl
