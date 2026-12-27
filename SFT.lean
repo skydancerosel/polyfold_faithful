@@ -608,6 +608,7 @@ import SFT.Building.TransitionStart
 import SFT.Building.TransitionSurfaceIso
 import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
+import SFT.Building.VaryGluingLifts
 import SFT.Building.VisiblePoints
 import SFT.CoordinateChange
 import SFT.Ellipsoid
@@ -1083,6 +1084,7 @@ import SFT.Perturbation.DecompositionCoherent
 import SFT.Perturbation.DecompositionCompose
 import SFT.Perturbation.DecompositionContinuous
 import SFT.Perturbation.DecompositionContinuousMaps
+import SFT.Perturbation.DecompositionContinuousRaw
 import SFT.Perturbation.DecompositionCoord
 import SFT.Perturbation.DecompositionDepth
 import SFT.Perturbation.DecompositionDiscs
