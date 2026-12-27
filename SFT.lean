@@ -481,6 +481,8 @@ import SFT.Building.NeckPatchingAt
 import SFT.Building.NeckRatio
 import SFT.Building.NeckRead
 import SFT.Building.NeckSections
+import SFT.Building.NeckSets
+import SFT.Building.NeckSides
 import SFT.Building.NeckSphere
 import SFT.Building.NeckTrivialization
 import SFT.Building.NeckTube
@@ -543,11 +545,16 @@ import SFT.Building.PiecesNearWitness
 import SFT.Building.PiecesReplace
 import SFT.Building.PiecesTransfer
 import SFT.Building.PlaneExample
+import SFT.Building.PolarSets
 import SFT.Building.PreUniformizer
 import SFT.Building.PubBuilding
 import SFT.Building.PubBuildingIff
+import SFT.Building.PubDegInput
+import SFT.Building.PubDegeneration
 import SFT.Building.PubLim
+import SFT.Building.PubLimFloor
 import SFT.Building.PubLimSides
+import SFT.Building.PubMapSets
 import SFT.Building.PunctureTransition
 import SFT.Building.RadialCompression
 import SFT.Building.RegularizingCharts
