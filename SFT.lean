@@ -1197,6 +1197,7 @@ import SFT.Orientation.EmbeddingChange
 import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
 import SFT.Orientation.EndExchangeMap
+import SFT.Orientation.EndRates
 import SFT.Orientation.EndUnion
 import SFT.Orientation.ExchangePath
 import SFT.Orientation.FaceExample
@@ -1290,6 +1291,7 @@ import SFT.Orientation.NeckCapV
 import SFT.Orientation.NeckCaps
 import SFT.Orientation.NeckChoice
 import SFT.Orientation.NeckCoef
+import SFT.Orientation.NeckCoefRate
 import SFT.Orientation.NeckConstGlue
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCstFields
