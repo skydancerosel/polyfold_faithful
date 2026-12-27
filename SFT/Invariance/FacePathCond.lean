@@ -8,7 +8,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 In a system of compatible charts the part `b` of a point `w` of the chart is `ψ_b(w)`, the restriction to the part, retracted into its chart (`FaceSetup.psi`). So the derivative of the variations of the part at a point `γ(q)` of the path is `Dψ_b(γ(q)) ∘ Dg`, and `Dψ_b(γ(q)) v` depends continuously on `q` for each vector `v`.
 
-* **`FaceSetup.coe_dgb`**: `Dg_b w = Dψ_b(γ(q)) (Dg w)`, for the germ at `γ(q)`.
+* **`FaceSetup.deriv_gb_eq`**: `Dg_b w = Dψ_b(γ(q)) (Dg w)`, for the variations at `γ(q)`.
 * **`FaceSetup.continuous_dpsi`**: the strong continuity.
 * `FaceSetup.condAt`: the conditions `(π_u ∘ Dψ_u, π_v ∘ Dψ_v, -r)` at `γ(q)`; `continuous_condAt`.
 -/
@@ -78,19 +78,16 @@ theorem liftPath_mem (b : 𝒥) (q : Fin 1 → ℝ) : liftPath G γ q ∈ F.X.Sp
 theorem continuous_dpsi (b : 𝒥) (v : F.X.Sp 0) : Continuous fun q => dpsi G γ b q v :=
   continuousOn_univ.1 ((continuousOn_scDeriv_apply (F.isScSmooth_psi b).isSc1 v).comp (continuous_liftPath G γ).continuousOn fun q _ => liftPath_mem G γ b q)
 
-variable (Λ : CylPt (F.T.bld (a.S.A.X.PObj.levelVal 1 x)) → F.X.Fm 0 →L[ℝ] E2 →L[ℝ] ℝ × (ι → ℝ)) (q : Fin 1 → ℝ)
-  {x' : a.S.A.X.PObj.Level 1} {xb' : 𝒥 → a.S.A.X.PObj.Level 1} (hx : a.S.A.X.PObj.levelVal 1 x' = pathPt G γ Λ q) (hxb : ∀ b, a.S.A.X.PObj.levelVal 1 (xb' b) = pathPtb G γ Λ b q)
-  (hys : a.S.A.X.PObj.levelVal 1 x' ∈ a.S.A.X.PObj.smoothSet) (hyb : ∀ b, a.S.A.X.PObj.levelVal 1 (xb' b) ∈ a.S.A.X.PObj.smoothSet)
-
-/-- **The variations of the parts at the point `γ(q)`** are the parts of the variations. -/
-theorem coe_dgb (b : 𝒥) (w : F.X.Var 0) :
-    (((F.germShift G Λ (γ.u_mem (q 0)) (γ.u_smooth F.smooth_v₀ _) hx hxb).dgb hyb b w).1 : (F.Xb b).Sp 0) = dpsi G γ b q ((F.germShift G Λ (γ.u_mem (q 0)) (γ.u_smooth F.smooth_v₀ _) hx hxb).dg hys w).1 := by
-  let 𝔥 := F.germShift G Λ (γ.u_mem (q 0)) (γ.u_smooth F.smooth_v₀ _) hx hxb
+/-- **The derivative of the variations of the part `b` at `γ(q)`** is `Dψ_b(γ(q)) ∘ Dg`. -/
+theorem deriv_gb_eq (b : 𝒥) (q : Fin 1 → ℝ) (w : F.X.Var 0) : scDeriv (E := F.X.Var) (F := (F.Xb b).Sp) {u | γ.u (q 0) + u ∈ U} (fun u => F.gb b (γ.u (q 0) + u)) 0 w = dpsi G γ b q (scDeriv (E := F.X.Var) (F := F.X.Sp) {u | γ.u (q 0) + u ∈ U} (fun u => F.X.var (γ.u (q 0) + u)) 0 w) := by
   let U' : Set (F.X.Var 0) := {u | γ.u (q 0) + u ∈ U}
+  have hU' : IsOpen U' := G.isOpen.preimage (continuous_const.add continuous_id)
+  have hg : IsScSmooth (E := F.X.Var) (F := F.X.Sp) U' (fun u => F.X.var (γ.u (q 0) + u)) := IsScSmooth.comp (E := F.X.Var) (F := F.X.Var) (G := F.X.Sp) (V := U) (g := F.X.var) (f := fun u => γ.u (q 0) + u) (relOpen_univ' hU').isScDomain (relOpen_univ' G.isOpen).isScDomain G.smooth_g (isScSmooth_const_add hU' (γ.u_smooth F.smooth_v₀ _)) fun _ h => h
   have e0 : F.X.Var.toBase 1 0 = 0 := map_zero _
-  have h0 : (0 : F.X.Var 1) ∈ F.X.Var.lvlSet U' 1 := by rw [ScBanach.mem_lvlSet, e0]; exact 𝔥.zero_mem
-  have h1 := scDeriv_comp_apply' (F := F.X.Var) (V := F.X.Sp) (G := (F.Xb b).Sp) (relOpen_univ' 𝔥.isOpen) (relOpen_univ' (F.isOpen_psiDom b)) 𝔥.smooth_g.isSc1 (F.isScSmooth_psi b).isSc1 (fun u hu => var_mem_psiDom G b hu) h0 w
-  have h2 : levelMap (E := F.X.Var) (F := F.X.Sp) 𝔥.g 1 (0 : F.X.Var 1) = liftPath G γ q :=
+  have hz : (0 : F.X.Var 0) ∈ U' := (congrArg (· ∈ U) (add_zero (γ.u (q 0)))).mpr (γ.u_mem _)
+  have h0 : (0 : F.X.Var 1) ∈ F.X.Var.lvlSet U' 1 := by rw [ScBanach.mem_lvlSet, e0]; exact hz
+  have h1 := scDeriv_comp_apply' (F := F.X.Var) (V := F.X.Sp) (G := (F.Xb b).Sp) (relOpen_univ' hU') (relOpen_univ' (F.isOpen_psiDom b)) hg.isSc1 (F.isScSmooth_psi b).isSc1 (fun u hu => var_mem_psiDom G b hu) h0 w
+  have h2 : levelMap (E := F.X.Var) (F := F.X.Sp) (fun u => F.X.var (γ.u (q 0) + u)) 1 (0 : F.X.Var 1) = liftPath G γ q :=
     levelMap_eq_of_toBase_eq ((toBase_liftPath G γ q).trans ((congrArg F.X.var (add_zero (γ.u (q 0)))).symm.trans (congrArg (fun u => F.X.var (γ.u (q 0) + u)) e0.symm)))
   rw [h2] at h1
   exact h1.symm

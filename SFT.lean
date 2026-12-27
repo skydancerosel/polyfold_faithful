@@ -950,6 +950,7 @@ import SFT.Invariance.FaceEquation
 import SFT.Invariance.FaceEquationRead
 import SFT.Invariance.FaceForm
 import SFT.Invariance.FaceGood
+import SFT.Invariance.FaceInward
 import SFT.Invariance.FaceMatching
 import SFT.Invariance.FacePath
 import SFT.Invariance.FacePathCond
@@ -958,6 +959,7 @@ import SFT.Invariance.FacePathGerm
 import SFT.Invariance.FacePathSection
 import SFT.Invariance.FacePathTangent
 import SFT.Invariance.FacePathValues
+import SFT.Invariance.FacePathVanish
 import SFT.Invariance.FibreColumns
 import SFT.Invariance.FibreSection
 import SFT.Invariance.FloorBranches
@@ -989,6 +991,7 @@ import SFT.Invariance.HolomorphicMonomials
 import SFT.Invariance.HomologyInvariance
 import SFT.Invariance.IfaceAngle
 import SFT.Invariance.IndexForms
+import SFT.Invariance.JoinCylHol
 import SFT.Invariance.JoinFloors
 import SFT.Invariance.JoinGerm
 import SFT.Invariance.JoinSplitting
@@ -1449,6 +1452,8 @@ import SFT.Orientation.NeckCapV
 import SFT.Orientation.NeckCaps
 import SFT.Orientation.NeckCentreValue
 import SFT.Orientation.NeckChartStab
+import SFT.Orientation.NeckChartStack
+import SFT.Orientation.NeckChartStackExample
 import SFT.Orientation.NeckChoice
 import SFT.Orientation.NeckCoef
 import SFT.Orientation.NeckCoefRate
@@ -1605,6 +1610,7 @@ import SFT.Orientation.ThreeLoops
 import SFT.Orientation.TotGlueComm
 import SFT.Orientation.TotPath
 import SFT.Orientation.Transport
+import SFT.Orientation.TransportExists
 import SFT.Orientation.TransportRead
 import SFT.Orientation.TwistStructure
 import SFT.Orientation.TwoFloors
