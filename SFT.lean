@@ -1,3 +1,8 @@
+import SFT.Algebra.CompletedAlgebra
+import SFT.Algebra.WeylAlgebra
+import SFT.Algebra.WeylExamples
+import SFT.Algebra.WeylLetter
+import SFT.Algebra.WeylRelations
 import SFT.AsymptoticOperator
 import SFT.Building.Area
 import SFT.Building.AreaGlue
