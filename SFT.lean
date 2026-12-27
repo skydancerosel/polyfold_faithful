@@ -574,6 +574,7 @@ import SFT.Building.StraightenPieceOps
 import SFT.Building.StraightenPieceVal
 import SFT.Building.StraightenSplit
 import SFT.Building.StraightenSplitChain
+import SFT.Building.StraightenSplitCont
 import SFT.Building.StraightenSplitCyl
 import SFT.Building.StraightenSplitCylData
 import SFT.Building.StraightenSplitDrop
@@ -844,6 +845,7 @@ import SFT.Invariance.ProductCount
 import SFT.Lift.AdmissibleExample
 import SFT.Lift.AdmissiblePart
 import SFT.Lift.BasePoints
+import SFT.Lift.BoundarySum
 import SFT.Lift.CanonicalPart
 import SFT.Lift.CanonicalPartExample
 import SFT.Lift.CentredCovering
@@ -860,19 +862,25 @@ import SFT.Lift.DecoratedOrientation
 import SFT.Lift.FiberFunctor
 import SFT.Lift.IndexPart
 import SFT.Lift.IsoForms
+import SFT.Lift.IsotropyCount
 import SFT.Lift.LocalSystem
 import SFT.Lift.LocallyConstant
 import SFT.Lift.ModelDeco
 import SFT.Lift.OpenSupport
+import SFT.Lift.OperatorSign
 import SFT.Lift.OrderedDeco
 import SFT.Lift.PerturbationOriented
 import SFT.Lift.PerturbationPart
 import SFT.Lift.PullbackBundle
 import SFT.Lift.PullbackExample
 import SFT.Lift.PullbackFredholm
+import SFT.Lift.ReducedKernel
+import SFT.Lift.SignCount
+import SFT.Lift.SignedBoundary
 import SFT.Lift.SystemIso
 import SFT.Lift.TotalPolyfold
 import SFT.Lift.TotalProperties
+import SFT.Lift.UnitSigns
 import SFT.LoopConjugation
 import SFT.LoopDerivative
 import SFT.LoopOperator
@@ -969,6 +977,7 @@ import SFT.Orientation.CapPaths
 import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
+import SFT.Orientation.ColumnChange
 import SFT.Orientation.ColumnOr
 import SFT.Orientation.ComplexPart
 import SFT.Orientation.ComplexSign
@@ -1062,6 +1071,7 @@ import SFT.Orientation.Transport
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
+import SFT.Perturbation.ChangeContinuous
 import SFT.Perturbation.CoherentDiscsCompose
 import SFT.Perturbation.CoherentDiscsEnds
 import SFT.Perturbation.CoherentDiscsGlue
@@ -1099,6 +1109,8 @@ import SFT.Perturbation.DecompositionChart
 import SFT.Perturbation.DecompositionCoherent
 import SFT.Perturbation.DecompositionCompose
 import SFT.Perturbation.DecompositionContinuous
+import SFT.Perturbation.DecompositionContinuousEnds
+import SFT.Perturbation.DecompositionContinuousExists
 import SFT.Perturbation.DecompositionContinuousMaps
 import SFT.Perturbation.DecompositionContinuousRaw
 import SFT.Perturbation.DecompositionCoord
@@ -1120,6 +1132,7 @@ import SFT.Perturbation.DecompositionMember
 import SFT.Perturbation.DecompositionNear
 import SFT.Perturbation.DecompositionNearId
 import SFT.Perturbation.DecompositionNested
+import SFT.Perturbation.DecompositionOneChart
 import SFT.Perturbation.DecompositionPieces
 import SFT.Perturbation.DecompositionRadii
 import SFT.Perturbation.DecompositionRatio
@@ -1327,6 +1340,7 @@ import SFT.Perturbation.StraightMembersId
 import SFT.Perturbation.StraightMembersPoint
 import SFT.Perturbation.StraightMembersValue
 import SFT.Perturbation.TameFredholm
+import SFT.Perturbation.TwoFloors
 import SFT.Perturbation.UniqueSurfaces
 import SFT.Perturbation.UniqueSurfacesCentre
 import SFT.Perturbation.UniqueSurfacesCutDiscs
