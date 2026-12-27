@@ -533,6 +533,8 @@ import SFT.Building.RestrictPieces
 import SFT.Building.RestrictTransition
 import SFT.Building.RetractBundle
 import SFT.Building.RetractionEquivariance
+import SFT.Building.SideRules
+import SFT.Building.SideTransport
 import SFT.Building.SliceChart
 import SFT.Building.SmoothFamilyTransition
 import SFT.Building.SmoothLevels
@@ -1289,7 +1291,15 @@ import SFT.Perturbation.ModuliCompactOf
 import SFT.Perturbation.ModuliParts
 import SFT.Perturbation.ParamOntoDense
 import SFT.Perturbation.PieceFormsBundleChange
+import SFT.Perturbation.PieceFormsChange
+import SFT.Perturbation.PieceFormsCut
+import SFT.Perturbation.PieceFormsInverse
 import SFT.Perturbation.PieceFormsOneChart
+import SFT.Perturbation.PieceFormsOp
+import SFT.Perturbation.PieceFormsPoint
+import SFT.Perturbation.PieceFormsPush
+import SFT.Perturbation.PieceFormsRaw
+import SFT.Perturbation.PieceFormsSide
 import SFT.Perturbation.PieceLimitsAgree
 import SFT.Perturbation.PieceLimitsAssembly
 import SFT.Perturbation.PieceLimitsChain
