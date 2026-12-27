@@ -479,6 +479,7 @@ import SFT.Fredholm.OrbitModel
 import SFT.Fredholm.OrbitTube
 import SFT.Fredholm.PatchedOperators
 import SFT.Fredholm.PiecePatching
+import SFT.Fredholm.PuncturedIndexExcision
 import SFT.Fredholm.SmallGrowth
 import SFT.Fredholm.SmoothInverses
 import SFT.Fredholm.TangentOperator
