@@ -219,8 +219,8 @@ def Shift.next (σ : Shift Φ Φ') (hs : σ.τ.target ⊆ Φ'.U) (hs' : σ.τ.so
 
 variable {P : Type*} [AddCommGroup P] [Module ℝ P] {σ : Shift Φ Φ'} (hs : σ.τ.target ⊆ Φ'.U) (hs' : σ.τ.source ⊆ Φ''.U) (hφ : ∀ y ∈ σ.τ.source, Φ''.φ y = Φ'.φ (σ.τ y))
 
-theorem IsPull.next_secs {w : (((sec hB (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ))) m) × P) →ₗ[ℝ] (((sec hB (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ))) m) × P)} (hw : IsPull σ (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w) (h1 : Φ''.Λ' = Φ'.Λ') (h2 : Φ'.Λ' = Φ.Λ') :
-    IsPull (σ.next hs hs' hφ) (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w := ⟨fun y hy hW v => by rw [h1]; exact (hw.near y hy hW v).trans (by rw [h2]; rfl), hw.snd, hw.off⟩
+theorem IsPull.next_secs {w : (((sec hB (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ))) m) × P) →ₗ[ℝ] (((sec hB (ℓ + 1) (hℓ.trans (Nat.le_succ ℓ))) m) × P)} (hw : IsPull σ (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w) (h1 : Φ''.Λ' = Φ'.Λ') (h2 : Φ'.Λ' = Φ.Λ') :
+    IsPull (σ.next hs hs' hφ) (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w := ⟨fun y hy hW v => by rw [h1]; exact (hw.near y hy hW v).trans (by rw [h2]; rfl), hw.snd, hw.off⟩
 
 /-- The vector fields `∂_s` for `ψ` at `y` and `φ` at `τ(y)`, multiplied by the same complex number, are those for `φ'` and `ψ`. -/
 theorem exists_ds_mul (σ : Shift Φ Φ') (hs : σ.τ.target ⊆ Φ'.U) (hs' : σ.τ.source ⊆ Φ''.U) (hφ : ∀ y ∈ σ.τ.source, Φ''.φ y = Φ'.φ (σ.τ y)) {y : X.S} (hy : y ∈ σ.τ.source) (hW : y ∉ W.pts) : ∃ q c : ℂ,
@@ -262,8 +262,8 @@ lemma frame_mul (Φ : B.Frame V A) {y : X.S} (hU : y ∈ Φ.U) (hW : y ∉ W.pts
   simp only [_root_.sub_apply, _root_.smul_apply, ContinuousLinearMap.id_apply, map_sub, map_smul]
   rw [h4 _ (f0.proj hW _)]
 
-theorem IsPull.next_forms {w : (((B.sp ℓ hℓ) m) × P) →ₗ[ℝ] (((B.sp ℓ hℓ) m) × P)} (hw : IsPull σ (valF B m hℓ) (dsF m hℓ Φ) (dsF m hℓ Φ') w) (h1 : Φ''.Λ' = Φ'.Λ') (h2 : Φ'.Λ' = Φ.Λ') (hJ : Φ'.J₀ = Φ.J₀) :
-    IsPull (σ.next hs hs' hφ) (valF B m hℓ) (dsF m hℓ Φ') (dsF m hℓ Φ'') w where
+theorem IsPull.next_forms {w : (((B.sp ℓ hℓ) m) × P) →ₗ[ℝ] (((B.sp ℓ hℓ) m) × P)} (hw : IsPull σ (valF B m hℓ) (dsF m hℓ Φ) (valF B m hℓ) (dsF m hℓ Φ') w) (h1 : Φ''.Λ' = Φ'.Λ') (h2 : Φ'.Λ' = Φ.Λ') (hJ : Φ'.J₀ = Φ.J₀) :
+    IsPull (σ.next hs hs' hφ) (valF B m hℓ) (dsF m hℓ Φ') (valF B m hℓ) (dsF m hℓ Φ'') w where
   near y hy hW v := by
     obtain ⟨q, c, a1, a2, a3, a4⟩ := exists_ds_mul σ hs hs' hφ hy hW
     have hz := σ.τ.map_source hy

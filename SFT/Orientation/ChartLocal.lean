@@ -103,10 +103,10 @@ theorem glue_eq_of_chart {φ' : OpenPartialHomeomorph X.S ℂ} (hφ' : X.IsHolCh
   -- the map `W`
   let w := N.spliceS.equiv.trans N'.spliceS.equiv.symm
   let ω' := N.spliceF.equiv.trans N'.spliceF.equiv.symm
-  have p1 : IsPull σ (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w.toLinearEquiv.toLinearMap := σ.isPull (reading_secs Φ) (reading_secs Ψ) ext_secs (fun y hy => (t4 hy).1.1) (fun y hy => (t3 hy).1.2) (isExch_secs N) (isExch_secs_symm N') fun _ => rfl
-  have p2 : IsPull σ (valF B m hℓ) (dsF m hℓ Φ) (dsF m hℓ Ψ) ω'.toLinearEquiv.toLinearMap := σ.isPull (reading_forms Φ) (reading_forms Ψ) ext_forms (fun y hy => (t4 hy).1.1) (fun y hy => (t3 hy).1.2) (isExch_forms N) (isExch_forms_symm N') fun _ => rfl
-  have p1' : IsPull σ' (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w.toLinearEquiv.toLinearMap := p1.next_secs _ _ _ rfl rfl
-  have p2' : IsPull σ' (valF B m hℓ) (dsF m hℓ Ψ) (dsF m hℓ Φ') ω'.toLinearEquiv.toLinearMap := p2.next_forms _ _ _ rfl rfl rfl
+  have p1 : IsPull σ (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w.toLinearEquiv.toLinearMap := σ.isPull (reading_secs Φ) (reading_secs Ψ) ext_secs (fun y hy => (t4 hy).1.1) (fun y hy => (t3 hy).1.2) (isExch_secs N) (isExch_secs_symm N') fun _ => rfl
+  have p2 : IsPull σ (valF B m hℓ) (dsF m hℓ Φ) (valF B m hℓ) (dsF m hℓ Ψ) ω'.toLinearEquiv.toLinearMap := σ.isPull (reading_forms Φ) (reading_forms Ψ) ext_forms (fun y hy => (t4 hy).1.1) (fun y hy => (t3 hy).1.2) (isExch_forms N) (isExch_forms_symm N') fun _ => rfl
+  have p1' : IsPull σ' (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) (valS m hB hℓ) w.toLinearEquiv.toLinearMap := p1.next_secs _ _ _ rfl rfl
+  have p2' : IsPull σ' (valF B m hℓ) (dsF m hℓ Ψ) (valF B m hℓ) (dsF m hℓ Φ') ω'.toLinearEquiv.toLinearMap := p2.next_forms _ _ _ rfl rfl rfl
   -- the cut-off functions of the exchanges
   obtain ⟨C₀, c1, c2⟩ := exists_endCut_sub Φ hU hx τ.open_target (by rw [← t2]; exact τ.map_source t1)
   obtain ⟨D₀, d1, d2⟩ := exists_endCut_sub Ψ hU₁ hx τ.open_target (by change Φ.x ∈ _; rw [← t2]; exact τ.map_source t1)
@@ -116,10 +116,10 @@ theorem glue_eq_of_chart {φ' : OpenPartialHomeomorph X.S ℂ} (hφ' : X.IsHolCh
   obtain ⟨M₁⟩ := Ψ.nonempty_endMaps C₁ hB hℓ m hΓ hU₁
   obtain ⟨L₀⟩ := Ψ.nonempty_endMaps D₀ hB hℓ m hΓ hU₁
   obtain ⟨L₁⟩ := Φ'.nonempty_endMaps D₁ hB hℓ m hΓ hU₂
-  have s1 : Carries w M₀.spliceS.equiv M₁.spliceS.equiv := fun h v u => p1.square (reading_secs Ψ) ext_secs c2 (σ.cut_supp t1 t2 C₀ c2) (σ.cut_eq t1 t2 C₀ c2) (isExch_secs M₀) (isExch_secs M₁) h v u
-  have s2 : Carries ω' M₀.spliceF.equiv M₁.spliceF.equiv := fun h v u => p2.square (reading_forms Ψ) ext_forms c2 (σ.cut_supp t1 t2 C₀ c2) (σ.cut_eq t1 t2 C₀ c2) (isExch_forms M₀) (isExch_forms M₁) h v u
-  have s1' : Carries w L₀.spliceS.equiv L₁.spliceS.equiv := fun h v u => p1'.square (reading_secs Φ') ext_secs d2 (σ'.cut_supp t1 t2 D₀ d2) (σ'.cut_eq t1 t2 D₀ d2) (isExch_secs L₀) (isExch_secs L₁) h v u
-  have s2' : Carries ω' L₀.spliceF.equiv L₁.spliceF.equiv := fun h v u => p2'.square (reading_forms Φ') ext_forms d2 (σ'.cut_supp t1 t2 D₀ d2) (σ'.cut_eq t1 t2 D₀ d2) (isExch_forms L₀) (isExch_forms L₁) h v u
+  have s1 : Carries w M₀.spliceS.equiv M₁.spliceS.equiv := fun h v u => p1.square (reading_secs Ψ) ext_secs c2 (σ.cut_supp t1 t2 C₀ c2) (σ.cut_eq t1 t2 C₀ c2) (isExch_secs M₀) (isExch_secs M₁) (b := id) (fun _ _ => rfl) h v u
+  have s2 : Carries ω' M₀.spliceF.equiv M₁.spliceF.equiv := fun h v u => p2.square (reading_forms Ψ) ext_forms c2 (σ.cut_supp t1 t2 C₀ c2) (σ.cut_eq t1 t2 C₀ c2) (isExch_forms M₀) (isExch_forms M₁) (b := id) (fun _ _ => rfl) h v u
+  have s1' : Carries w L₀.spliceS.equiv L₁.spliceS.equiv := fun h v u => p1'.square (reading_secs Φ') ext_secs d2 (σ'.cut_supp t1 t2 D₀ d2) (σ'.cut_eq t1 t2 D₀ d2) (isExch_secs L₀) (isExch_secs L₁) (b := id) (fun _ _ => rfl) h v u
+  have s2' : Carries ω' L₀.spliceF.equiv L₁.spliceF.equiv := fun h v u => p2'.square (reading_forms Φ') ext_forms d2 (σ'.cut_supp t1 t2 D₀ d2) (σ'.cut_eq t1 t2 D₀ d2) (isExch_forms L₀) (isExch_forms L₁) (b := id) (fun _ _ => rfl) h v u
   -- the exchanges are gluing maps
   have g₀ : ∀ (C : Φ.EndCut) (M : Φ.EndMaps C hB hℓ m), Near M.spliceS.equiv M.spliceF.equiv (prodOp ⟨D m, F₁⟩ (capF (capGap_frame m gap) (ℓ + m))) (prodOp ⟨D' m, F₃⟩ (capF (capGap_frame (S := Φ.loop) m Φ.gap) (ℓ + m))) :=
     fun C M => (spliceCpt_frame Φ hA hA' hΓ hU S' gap rest hAA hD hD' F₁ F₃ M).near

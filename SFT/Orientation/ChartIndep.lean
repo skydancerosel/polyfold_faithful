@@ -1,5 +1,6 @@
 import SFT.Orientation.ChartLocal
 import SFT.Orientation.MapOr
+import SFT.Orientation.OrbitUnique
 
 /-!
 # The orientations do not depend on the coordinates at the punctures
@@ -8,7 +9,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory*, §1.8 
 
 * `IsSurfOr.chart_small`: other coordinates `φ'_x = h_x ∘ φ_x` with `0 < h_x'(0) < 1`.
 * **`mapOr_chart`**: two systems of holomorphic coordinates at the punctures, of angle `j_x / κ_x` to each other, give orientations which differ by `(-1)^{Σ j_x}`, the sum over the punctures with bad orbits.
-* **`mapOr_marker`**: with the same asymptotic markers the orientations agree.
+* **`mapOr_marker`**: with the same asymptotic markers the orientations agree; `exists_mapOr_eq`: any two systems of coordinates.
 -/
 
 set_option autoImplicit false
@@ -175,9 +176,11 @@ theorem mapOr_small (hU : 𝒪.Uses 𝔉 m) (hU' : (reChart 𝒪 φ' c' γ' e' h
     (funext fun x => L.rotEnds_reChart h0' hU hU' (hℓ.trans (Nat.le_add_right ℓ m)) x)) h1)).symm
 
 open Classical in
-/-- **The dependence on the coordinates at the punctures.** For two systems of holomorphic coordinates at the punctures, for the same periodic orbits, where the asymptotic markers differ by the angles `j_x / κ_x`, `κ_x` the multiplicity of the orbit at `x`, the orientations differ by `(-1)^{Σ j_x}`, the sum over the punctures `x` with bad orbits. -/
-theorem mapOr_chart {𝒪 𝒪' : OrbitData W J a u} (hP : 𝒪'.P = 𝒪.P) (hε : 𝒪'.ε = 𝒪.ε) (hU : 𝒪.Uses 𝔉 m) (hU' : 𝒪'.Uses 𝔉 m) (j : W.Γ → ℕ) (hϑ : ∀ x, Angle (𝒪.φ x) (𝒪'.φ x) (j x * ((𝒪.P x).k : ℝ)⁻¹)) :
+/-- **The dependence on the coordinates at the punctures.** For two systems of holomorphic coordinates at the punctures where the asymptotic markers differ by the angles `j_x / κ_x`, `κ_x` the multiplicity of the orbit at `x`, the orientations differ by `(-1)^{Σ j_x}`, the sum over the punctures `x` with bad orbits. -/
+theorem mapOr_chart {𝒪 𝒪' : OrbitData W J a u} (hU : 𝒪.Uses 𝔉 m) (hU' : 𝒪'.Uses 𝔉 m) (j : W.Γ → ℕ) (hϑ : ∀ x, Angle (𝒪.φ x) (𝒪'.φ x) (j x * ((𝒪.P x).k : ℝ)⁻¹)) :
     mapOr 𝒜 h hℓ hU' hl hl' = sgZ (∑ x, (j x : ZMod 2) * if IsBad H (𝒪.P x) then 1 else 0) (mapOr 𝒜 h hℓ hU hl hl') := by
+  have hP := OrbitData.P_eq 𝒪 𝒪'
+  have hε := OrbitData.ε_eq 𝒪 𝒪'
   have hψ : 𝒪'.ψ = 𝒪.ψ := funext fun x => by
     rw [hU'.ψ_eq, hU.ψ_eq]
     exact congrArg 𝔉.ψ (Subtype.ext (congrFun hP x))
@@ -189,12 +192,19 @@ theorem mapOr_chart {𝒪 𝒪' : OrbitData W J a u} (hP : 𝒪'.P = 𝒪.P) (h�
   exact mapOr_small (𝒪 := 𝒪.turn c j) (e' := e') (hψ' := hψ') hl hl' (hU.turn c j) hU' (fun x => Angle.of_deriv (isHolChart_expChart (𝒪.end_ x).end_.hol _ _) (e' x).end_.hol (by norm_num) (hc x)) (c := fun _ => 1 / 2) (fun _ => by norm_num) (fun _ => by norm_num) hc
 
 /-- **The orientation depends only on the asymptotic markers**: it is the same for two systems of holomorphic coordinates at the punctures with the same markers. -/
-theorem mapOr_marker {𝒪 𝒪' : OrbitData W J a u} (hP : 𝒪'.P = 𝒪.P) (hε : 𝒪'.ε = 𝒪.ε) (hU : 𝒪.Uses 𝔉 m) (hU' : 𝒪'.Uses 𝔉 m) (hϑ : ∀ x, Angle (𝒪.φ x) (𝒪'.φ x) 0) : mapOr 𝒜 h hℓ hU' hl hl' = mapOr 𝒜 h hℓ hU hl hl' := by
+theorem mapOr_marker {𝒪 𝒪' : OrbitData W J a u} (hU : 𝒪.Uses 𝔉 m) (hU' : 𝒪'.Uses 𝔉 m) (hϑ : ∀ x, Angle (𝒪.φ x) (𝒪'.φ x) 0) : mapOr 𝒜 h hℓ hU' hl hl' = mapOr 𝒜 h hℓ hU hl hl' := by
   classical
-  refine (mapOr_chart hl hl' hP hε hU hU' (fun _ => 0) fun x => by rw [Nat.cast_zero, zero_mul]; exact hϑ x).trans ?_
+  refine (mapOr_chart hl hl' hU hU' (fun _ => 0) fun x => by rw [Nat.cast_zero, zero_mul]; exact hϑ x).trans ?_
   have e : (∑ x, (((fun _ => 0 : W.Γ → ℕ) x : ℕ) : ZMod 2) * if IsBad H (𝒪.P x) then 1 else 0) = 0 := Finset.sum_eq_zero fun x _ => by rw [Nat.cast_zero, zero_mul]
   rw [e]
   exact (sgZ_cast 0 _).trans (sgn_of_even (by simp) _)
+
+open Classical in
+/-- **Any two systems of coordinates**, with the chosen parametrizations of the orbits, differ by angles `j_x / κ_x`, and the orientations by `(-1)^{Σ j_x}`, the sum over the punctures `x` with bad orbits. -/
+theorem exists_mapOr_eq {𝒪 𝒪' : OrbitData W J a u} (hU : 𝒪.Uses 𝔉 m) (hU' : 𝒪'.Uses 𝔉 m) : ∃ j : W.Γ → ℕ, (∀ x, Angle (𝒪.φ x) (𝒪'.φ x) (j x * ((𝒪.P x).k : ℝ)⁻¹)) ∧
+    mapOr 𝒜 h hℓ hU' hl hl' = sgZ (∑ x, (j x : ZMod 2) * if IsBad H (𝒪.P x) then 1 else 0) (mapOr 𝒜 h hℓ hU hl hl') := by
+  obtain ⟨j, hj⟩ := hU.exists_angle hU'
+  exact ⟨j, hj, mapOr_chart hl hl' hU hU' j hj⟩
 
 end Map
 
