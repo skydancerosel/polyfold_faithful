@@ -72,6 +72,8 @@ structure PieceSystem [T2Space Q] {δ : WeightSequence J} {I : Type} [Fintype I]
   e : ∀ b, (NodedSurface.sigma (Y' b)).S → (NodedSurface.sigma Y).S
   hR : ∀ b, (C b).IsRestr B (e b)
   i : 𝒥 → Fin (B.top + 1)
+  agree : ∀ b, BuildingData.Agree (e b) (C b) B (i b)
+  part : ∀ b, B.IsPart (range (e b)) (i b) (i b)
   top : ∀ b, (C b).top = 0
   floor : ∀ b y, B.floor (e b y) = i b
   not_cyl : ∀ b y, ¬ (C b).IsTrivialCyl y ∧ ¬ B.IsTrivialCyl (e b y)

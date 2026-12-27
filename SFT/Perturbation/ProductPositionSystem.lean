@@ -1,5 +1,6 @@
 import SFT.Perturbation.ProductPositionAdapted
 import SFT.Perturbation.InductionForms
+import SFT.Building.PartTransitionNat
 
 /-!
 # The pieces of a building as a system
@@ -81,6 +82,7 @@ theorem exists_pieceSystem {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B 
   let e : ∀ c, (NodedSurface.sigma (Y₁ c)).S → (NodedSurface.sigma Y).S := fun c z => (NodedSurface.sigma Y).incl (isPart_pieceSet c).clopen ((φ c).φ z)
   have hr : ∀ c, range ((bld hB).pieceIncl c) = pieceSet c := fun c => (bld hB).dom.range_incl _
   have hm : ∀ c y, e c y ∈ pieceSet c := fun c y => (hr c).subset ⟨(φ c).φ y, rfl⟩
+  have he : ∀ c, range (e c) = pieceSet c := fun c => ((φ c).φ.surjective.range_comp _).trans (hr c)
   exact ⟨{
     I' := I₁
     fin := hI₁
@@ -90,6 +92,8 @@ theorem exists_pieceSystem {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B 
     e := e
     hR := hR
     i := fun c => ⟨pieceFloor c, Nat.lt_succ_of_le (hB.floor_le _)⟩
+    agree := fun c => (isPart_pieceSet c).agree.pullIso (φ c)
+    part := fun c => by rw [he c]; exact isPart_pieceSet c
     top := fun c => top_pieceBuilding le_rfl (δ.δ 0).pos c
     floor := fun c y => floor_of_mem_pieceSet (hm c y)
     not_cyl := fun c y => ⟨fun h => not_cyl_piece c ((g c).φ.φ y) ((isTrivialCyl_iso (g c) y).2 h), not_isTrivialCyl_of_mem_pieceSet (hm c y)⟩
@@ -126,7 +130,7 @@ theorem PieceSystem.exists_charts [T2Space Q] [CompactSpace Q] {δ : WeightSeque
       exact hx
     · exact Eventually.of_forall fun x y hy => absurd ⟨y, hy⟩ h
   obtain ⟨N, L, R, D, ρ, h2, h3, h4⟩ := 𝔓.exists_adapted hU
-  choose D' hD' using fun b => D.exists_restr h2 (𝔓.hR b) (h4 b) D.hL
+  choose D' hD' using fun b => D.exists_restr h2 (𝔓.hR b) (𝔓.agree b) (h4 b) D.hL
   refine ⟨N, L, R, D, ρ, D', h2, h4, h1 D (fun z hz => (h3 z hz).trans inter_subset_left) hβ, fun b => ⟨hD' b, h1' b (D' b) (fun y hy => ?_) hβ⟩⟩
   rintro _ ⟨w, hw, rfl⟩
   have h5 := (hD' b).disc y hy w hw

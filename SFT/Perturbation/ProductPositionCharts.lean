@@ -158,6 +158,29 @@ structure PreChart.IsAdapted (D : PreChart δ B hB L R) (hC : C.IsBuilding 3 (δ
   inv_pts : ∀ f : Building.Iso (bld hC) (bld hC), ∀ y, e y ∈ D.P → e (f.φ.φ y) ∈ D.P
   inv_type : ∀ f : Building.Iso (bld hC) (bld hC), ∀ y, e y ∈ D.P → D.K.type (e (f.φ.φ y)) = D.K.type (e y)
 
+/-- **The restriction `λ` of the deformation parameters** along the embeddings `𝔭`: in the coordinates `q` of `H¹` of the pieces of `B` it is the restriction in `H¹`; for small `v` the embeddings are holomorphic from `j'(λ v)` to `j(v)`. -/
+structure DefRestr {P F : Set (NodedSurface.sigma Y).S} {P' F' : Set (NodedSurface.sigma Y').S} {𝓕 : BuildingFamily B P F} {𝓕' : BuildingFamily C P' F'} (q : ∀ c, (𝓕.S.G c).𝔡.E ≃ₗ[ℂ] (markedPieces B P c).H1) (𝔭 : PieceEmbs e) (lam : 𝓕.DefPar →L[ℂ] 𝓕'.DefPar) : Prop where
+  coh : ∀ c', ∃ (hZ : MapsTo (𝔭.f c').f (markedPieces C P' c').Z (markedPieces B P (𝔭.κ c')).Z) (q' : (𝓕'.S.G c').𝔡.E ≃ₗ[ℂ] (markedPieces C P' c').H1), ∀ v, q' (lam v c') = (𝔭.f c').pullH hZ (q _ (v (𝔭.κ c')))
+  dom : ∀ᶠ v in 𝓝 (0 : 𝓕.DefPar), (∀ c, v c ∈ (𝓕.S.G c).𝔡.V) ∧ ∀ c', lam v c' ∈ (𝓕'.S.G c').𝔡.V
+  hol : ∀ v : 𝓕.DefPar, (∀ c, v c ∈ (𝓕.S.G c).𝔡.V) → (∀ c', lam v c' ∈ (𝓕'.S.G c').𝔡.V) → ∀ c' y w,
+    tf (𝔭.f c').f y (((𝓕'.S.G c').𝔡.j (lam v c')).J y w) = ((𝓕.S.G (𝔭.κ c')).𝔡.j (v (𝔭.κ c'))).J ((𝔭.f c').f y) (tf (𝔭.f c').f y w)
+
+/-- It exists, for natural families; `q` are the coordinates of `H¹` of the family of `B`. -/
+theorem exists_defRestr {P F : Set (NodedSurface.sigma Y).S} {F' : Set (NodedSurface.sigma Y').S} {𝓕 : BuildingFamily B P F} {𝓕' : BuildingFamily C (e ⁻¹' P) F'} (h : ∀ c, IsNatural (𝓕.S.G c).𝔡) (h' : ∀ c', IsNatural (𝓕'.S.G c').𝔡) (hR : C.IsRestr B e) (𝔭 : PieceEmbs e) :
+    ∃ lam : 𝓕.DefPar →L[ℂ] 𝓕'.DefPar, DefRestr (fun c => (h c).choose) 𝔭 lam := by
+  let q := fun c => (h c).choose
+  let q' := fun c' => (h' c').choose
+  have hZ : ∀ c', MapsTo (𝔭.f c').f (markedPieces C (e ⁻¹' P) c').Z (markedPieces B P (𝔭.κ c')).Z := fun c' _ hx => (𝔭.preimage_Z hR c').superset hx
+  let lam : 𝓕.DefPar →L[ℂ] 𝓕'.DefPar := ContinuousLinearMap.pi fun c' => (resE (q _) (q' c') (𝔭.f c') (hZ c')).comp (ContinuousLinearMap.proj (𝔭.κ c'))
+  have hl0 : ∀ c', (⇑lam) 0 c' = 0 := fun c' => congrFun (map_zero lam) c'
+  refine ⟨lam, fun c' => ⟨hZ c', q' c', fun v => resE_spec _ _ _ _ _⟩, ?_, fun v hv hv' c' y w => ?_⟩
+  · refine (eventually_all.2 fun c => (continuous_apply c).continuousAt.eventually ((𝓕.S.G c).𝔡.isOpen_V.mem_nhds (𝓕.S.G c).𝔡.zero_mem)).and (eventually_all.2 fun c' => ?_)
+    exact ((continuous_apply c').comp lam.continuous).continuousAt.eventually ((𝓕'.S.G c').𝔡.isOpen_V.mem_nhds ((congrArg (· ∈ (𝓕'.S.G c').𝔡.V) (hl0 c')).mpr (𝓕'.S.G c').𝔡.zero_mem))
+  · obtain ⟨g1, e1⟩ := (h (𝔭.κ c')).choose_spec _ (hv (𝔭.κ c'))
+    obtain ⟨g2, e2⟩ := (h' c').choose_spec _ (hv' c')
+    rw [e1, e2]
+    exact famJ_pull (𝔭.f c') (natT_pull (𝔭.preimage_Z hR c') (hZ c') _) g1 y w
+
 /-- **The data `D'` of the part are the restriction of `D`.** -/
 structure PreChart.IsRestr (D : PreChart δ B hB L R) (hR : C.IsRestr B e) (hL : ∀ z z', B.orbit z = B.orbit z' → (B.orbit z).isSome → L.γ z = L.γ z') (D' : PreChart δ C hC (L.restr hL hR hC) (R.restr hL hR hC)) (i : Fin (B.top + 1)) : Prop where
   disc : DiscRestr D'.𝓕.𝔅 D.𝓕.𝔅 e
@@ -165,6 +188,8 @@ structure PreChart.IsRestr (D : PreChart δ B hB L R) (hR : C.IsRestr B e) (hL :
   pts : D'.P = e ⁻¹' D.P
   anchor : ∀ j y, y ∈ D'.A.Υ j ↔ e y ∈ D.A.Υ i
   type : ∀ y, D'.K.type y = D.K.type (e y)
+  center : D'.v₀ = hR.resZ hC hB 0 D.v₀
+  par : ∃ (h : ∀ c, IsNatural (D.𝓕.S.G c).𝔡) (𝔭 : PieceEmbs e) (lam : D.𝓕.DefPar →L[ℂ] D'.𝓕.DefPar), DefRestr (fun c => (h c).choose) 𝔭 lam
 
 /-- An endomorphism of the plane with a left inverse is bijective. -/
 theorem bijective_of_comp_eq_id {A G : E2 →L[ℝ] E2} (h : G.comp A = ContinuousLinearMap.id ℝ E2) : Bijective A := by
@@ -194,12 +219,15 @@ theorem ConstraintAt.restr {A : Anchors B} {A' : Anchors C} (hR : C.IsRestr B e)
   second r hr := absurd (h.second r hr).1 h2
 
 /-- **The restriction exists.** -/
-theorem PreChart.exists_restr (D : PreChart δ B hB L R) {ρ : ℝ} (hρ : D.𝓕.IsNat ρ) (hR : C.IsRestr B e) {i : Fin (B.top + 1)} (hD : D.IsAdapted hC e i) (hL : ∀ z z', B.orbit z = B.orbit z' → (B.orbit z).isSome → L.γ z = L.γ z') :
+theorem PreChart.exists_restr (D : PreChart δ B hB L R) {ρ : ℝ} (hρ : D.𝓕.IsNat ρ) (hR : C.IsRestr B e) {i : Fin (B.top + 1)} {l : ℕ} (hA : BuildingData.Agree e C B l) (hD : D.IsAdapted hC e i) (hL : ∀ z z', B.orbit z = B.orbit z' → (B.orbit z).isSome → L.γ z = L.γ z') :
     ∃ D' : PreChart δ C hC (L.restr hL hR hC) (R.restr hL hR hC), D.IsRestr hR hL D' i := by
   classical
   have hPf : D.P.Finite := D.pts_eq ▸ D.K.pts.finite_toSet
   have hPc : ∀ z ∈ D.P, z ∈ D.K.pts := fun z hz => Finset.mem_coe.1 (D.pts_eq.symm.subset hz)
-  obtain ⟨𝔭, 𝓕₁, κ, lam, h1, h2, h3, h4, h5, h6, h7⟩ := hρ.exists_restriction hB hC hPf (disjoint_left.2 fun z hz => (D.con z (hPc z hz)).1) D.stable hR hD.pair L hL D.h₀
+  obtain ⟨𝔭⟩ := exists_pieceEmbs hR hC hD.pair
+  obtain ⟨𝓕₁, h1, h2⟩ := hρ.exists_restrict hC hPf (disjoint_left.2 fun z hz => (D.con z (hPc z hz)).1) D.stable hR 𝔭
+  obtain ⟨κ, h4, h5⟩ := hR.exists_isCenter_resZ hC hB h2 (L.loopRestr hL hR hC) D.h₀
+  obtain rfl : κ = 0 := funext fun z => h4 z ((hA.isIface_iff _ _).2 z.2)
   let A' : Anchors C :=
     { Υ := fun _ => (D.A.Υ i).preimage e hR.emb.injective.injOn
       nonempty := fun _ => hD.anchor.imp fun y hy => Finset.mem_preimage.2 hy
@@ -217,6 +245,7 @@ theorem PreChart.exists_restr (D : PreChart δ B hB L R) {ρ : ℝ} (hρ : D.�
       discs := 𝓕₁.discs
       free_agrees := 𝓕₁.free_agrees
       off := fun x hx y hy => 𝓕₁.off x hx y (hy.imp (fun h => hΥ h) _root_.id) }
+  obtain ⟨lam, hlam⟩ := exists_defRestr (𝓕' := 𝓕') (fun c => hρ.natural c) (fun c => (h1 c).1) hR 𝔭
   let pts : Finset (NodedSurface.sigma Y').S := D.K.pts.preimage e hR.emb.injective.injOn
   have hpts : (pts : Set (NodedSurface.sigma Y').S) = e ⁻¹' D.P := by rw [Finset.coe_preimage, D.pts_eq]
   have hmem : ∀ y, y ∈ pts ↔ e y ∈ D.P := fun y => Set.ext_iff.1 hpts y
@@ -231,7 +260,7 @@ theorem PreChart.exists_restr (D : PreChart δ B hB L R) {ρ : ℝ} (hρ : D.�
     (fun f z hz => hD.inv_type f z ((hmem z).1 hz)) (fun z hz => (D.con _ (hPc _ ((hmem z).1 hz))).2.2.1.restr hR (hD.not_cyl z).1 (hD.not_cyl z).2) (U := fun _ => univ) (fun _ _ => univ_mem) h5
   · refine ⟨{
       A := A', P := e ⁻¹' D.P, 𝓕 := 𝓕', K := K, v₀ := _, h₀ := h5, split := fun c => (h1 c).2, pts_eq := by rw [k1, hpts], hP := fun f => ?_, hL := fun z z' h h' => ?_, anchor_spec := fun j x hx => ⟨(hD.not_cyl x).1, fun h => ?_⟩,
-      stable := 𝔭.hasStable hR D.stable, con := fun z hz => ?_, hK := k4, center_dom := k5, center_kap := k6 }, h2, fun c => (h1 c).1, rfl, fun j y => Finset.mem_preimage (hf := hR.emb.injective.injOn), fun y => congrFun k2 y⟩
+      stable := 𝔭.hasStable hR D.stable, con := fun z hz => ?_, hK := k4, center_dom := k5, center_kap := k6 }, h2, fun c => (h1 c).1, rfl, fun j y => Finset.mem_preimage (hf := hR.emb.injective.injOn), fun y => congrFun k2 y, rfl, _, 𝔭, lam, hlam⟩
     · exact hinv f _ (hPf.preimage hR.emb.injective.injOn) (fun y hy => hD.inv_pts f y hy) _ rfl
     · exact hL _ _ ((hR.orbit z).symm.trans (h.trans (hR.orbit z'))) (by rw [← hR.orbit]; exact h')
     · exact (D.anchor_spec i _ ((Finset.mem_preimage (hf := hR.emb.injective.injOn)).1 hx)).2 ((hR.special x).2 h)

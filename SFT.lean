@@ -893,8 +893,14 @@ import SFT.Perturbation.ProductPositionAdapted
 import SFT.Perturbation.ProductPositionBuildings
 import SFT.Perturbation.ProductPositionCharts
 import SFT.Perturbation.ProductPositionCyl
+import SFT.Perturbation.ProductPositionExt
 import SFT.Perturbation.ProductPositionForms
+import SFT.Perturbation.ProductPositionGerm
+import SFT.Perturbation.ProductPositionInsert
 import SFT.Perturbation.ProductPositionPairs
+import SFT.Perturbation.ProductPositionPart
+import SFT.Perturbation.ProductPositionPiece
+import SFT.Perturbation.ProductPositionRetr
 import SFT.Perturbation.ProductPositionSelf
 import SFT.Perturbation.ProductPositionSolutions
 import SFT.Perturbation.ProductPositionSystem
