@@ -916,6 +916,7 @@ import SFT.Invariance.GeometricInverse
 import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HolomorphicMonomials
 import SFT.Invariance.MarkedBlock
+import SFT.Invariance.MarkedConstant
 import SFT.Invariance.MarkedMean
 import SFT.Invariance.MarkedOpen
 import SFT.Invariance.MarkedPart
@@ -926,7 +927,12 @@ import SFT.Invariance.MarkedSphere
 import SFT.Invariance.MarkedValue
 import SFT.Invariance.PerturbationInvariance
 import SFT.Invariance.ProductCount
+import SFT.Invariance.RegularValue
+import SFT.Invariance.Scalars
+import SFT.Invariance.SheetOperator
+import SFT.Invariance.SheetRegular
 import SFT.Invariance.SheetSard
+import SFT.Invariance.SphereSign
 import SFT.Lift.AdmissibleExample
 import SFT.Lift.AdmissiblePart
 import SFT.Lift.BasePoints

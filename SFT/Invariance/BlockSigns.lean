@@ -14,7 +14,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 * **`BlockSigns.blockBoundaryIdentity`**: the boundary identity with one block;
 * `BlockSigns.ofNoRigid`: the conditions can be satisfied.
 
-*Hypotheses.* `MarkedPerturbation`; `ConsistentPerturbation` for `Λ₀` and `Λ₁`; `NoLowIndex` and `IsGenericValue` for `q₀`; compactness; the signs. No interior regularity of the solutions with `ind D = 2 n + 1` is used outside of the condition `stokes`.
+*Hypotheses.* `MarkedPerturbation`; `ConsistentPerturbation` for `Λ₀` and `Λ₁`; `NoLowIndex` and `IsGenericValue` for `q₀`; compactness; the signs. For the finite counts it is sufficient that `q₀` is generic, that is, the rigid blocks and the boundary points over `q₀` are isolated. Signs with the condition `stokes` are to be expected only for a regular value `q₀` (`IsRegularValue`, `SFT/Invariance/RegularValue.lean`): for the map `x ↦ x²` the value `0` is isolated, but a count of its preimages is not a degree. No interior regularity of the solutions with `ind D = 2 n + 1` is used outside of the condition `stokes`.
 -/
 
 set_option autoImplicit false
@@ -174,7 +174,9 @@ def IsBlockSumZero (s : SignFn R bp) : Prop :=
 At a rigid block over `q₀` the kernel of `L` has the dimension `2 n - 1` and is mapped isomorphically to `T_{q₀} Q` by the derivative of the value of the marked sphere; the sign compares the orientation of `det L` with the one of `T_{q₀} Q`. At a boundary point the kernel has one dimension more, and the sign compares the orientation with the outward vector followed by `T_{q₀} Q`.
 
 * `above`, `below`: the product rules, for all partial matchings, also for `M = ∅`. They are stated for the signed counts of the branches, not for the single operators; their derivation from the gluing of the operators is not part of this file;
-* `stokes`: the signed number of the boundary points with a given invariant is zero. -/
+* `stokes`: the signed number of the boundary points with a given invariant is zero.
+
+*The signs `S₀` and `S₁` have to come from the same orientations at the orbits.* The structures `OrientationSigns` for `Λ₀` and for `Λ₁` do not contain a relation between `S₀` and `S₁`, so a `BlockSigns S₀ S₁` need not exist. Example: let `Λ₁ = Λ₀`, and let `S₁` be `S₀` with the opposite signs at the rigid curves and the same signs at the boundary points. Then `S₁` also satisfies `OrientationSigns`, and `H₁ = -H₀`. The identity `H₀ U = U H₁` with `U = 1 + N` would give `2 H₀ = -(H₀ N + N H₀)`, which is not possible if `H₀` is one monomial different from zero. In the same way the orientation at one orbit can be changed for `S₁` only. -/
 structure BlockSigns (S₀ : OrientationSigns R 𝒰₀ Λ₀ par bp) (S₁ : OrientationSigns R 𝒰₁ Λ₁ par bp) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (q₀ : Q) extends BranchSigns R Λ par bp (IsBlockPoint R 𝒰 Λ q₀) where
   above : IsAboveProduct 𝒰₀ 𝒰 Λ₀ Λ par q₀ S₀.sgn sgn
   below : IsBelowProduct 𝒰₁ 𝒰 Λ₁ Λ par q₀ S₁.sgn sgn

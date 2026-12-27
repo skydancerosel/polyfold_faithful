@@ -13,6 +13,8 @@ Let `Λ` be a perturbation for the buildings with a marked sphere (`MarkedPertur
 * `isLindelof_solutions`: the solutions lie in countably many compact sets;
 * **`exists_null_of_generic`**: one null set for all solutions;
 * **`null_not_generic`**: near every point of `Q`, read in the chart, the values `q₀` which are not generic (`IsGenericValue`, `NoLowIndex`) form a null set; **`dense_generic`**: the generic values are dense. In particular they exist.
+
+Over a generic value the rigid blocks are isolated. The condition of the theorem on the invariance is the stronger `IsRegularValue` of `SFT/Invariance/RegularValue.lean`.
 -/
 
 set_option autoImplicit false
