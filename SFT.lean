@@ -330,6 +330,12 @@ import SFT.Building.ParamAction
 import SFT.Building.Pieces
 import SFT.Building.PiecesAgree
 import SFT.Building.PiecesEmbedding
+import SFT.Building.PiecesNearCyl
+import SFT.Building.PiecesNearElement
+import SFT.Building.PiecesNearHol
+import SFT.Building.PiecesNearLoops
+import SFT.Building.PiecesNearNeck
+import SFT.Building.PiecesNearRead
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
