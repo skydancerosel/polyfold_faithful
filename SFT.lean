@@ -183,6 +183,7 @@ import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
 import SFT.Building.InterfaceTransitionLift
 import SFT.Building.InterfaceTransitionPair
+import SFT.Building.InteriorRegularity
 import SFT.Building.LevelFunctions
 import SFT.Building.LimitAngles
 import SFT.Building.LimitAnglesGlue
@@ -250,12 +251,14 @@ import SFT.Building.ParamAction
 import SFT.Building.PlaneExample
 import SFT.Building.PreUniformizer
 import SFT.Building.PunctureTransition
+import SFT.Building.RegularizingCharts
 import SFT.Building.RelativePrimitive
 import SFT.Building.RetractBundle
 import SFT.Building.RetractionEquivariance
 import SFT.Building.SliceChart
 import SFT.Building.SmoothLevels
 import SFT.Building.SmoothPatching
+import SFT.Building.SmoothPointLevels
 import SFT.Building.SphereSurface
 import SFT.Building.SplitDeformation
 import SFT.Building.SplitFamily
@@ -356,6 +359,7 @@ import SFT.Filler.SectionFilled
 import SFT.Filler.SectionFixed
 import SFT.Filler.SectionFredholm
 import SFT.Filler.SectionFredholmCR
+import SFT.Filler.SectionFredholmEnds
 import SFT.Filler.SectionFredholmFibre
 import SFT.Filler.SectionFredholmGerm
 import SFT.Filler.SectionFredholmGlobal
