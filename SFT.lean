@@ -975,8 +975,10 @@ import SFT.Perturbation.DecompositionTransport
 import SFT.Perturbation.DecompositionUnique
 import SFT.Perturbation.DecompositionValue
 import SFT.Perturbation.DiscCombination
+import SFT.Perturbation.DiscFamilyScale
 import SFT.Perturbation.DiscField
 import SFT.Perturbation.DiscFieldChart
+import SFT.Perturbation.DiscFieldFactor
 import SFT.Perturbation.DiscFieldForm
 import SFT.Perturbation.DiscFieldGerm
 import SFT.Perturbation.DiscFieldLift
