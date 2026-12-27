@@ -712,6 +712,12 @@ import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
 import SFT.Perturbation.DiscCombination
+import SFT.Perturbation.EndBlindChart
+import SFT.Perturbation.EndBlindClass
+import SFT.Perturbation.EndBlindDeep
+import SFT.Perturbation.EndBlindIndependent
+import SFT.Perturbation.EndBlindSame
+import SFT.Perturbation.EndBlindTransition
 import SFT.Perturbation.EndDepth
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
