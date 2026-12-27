@@ -95,6 +95,7 @@ import SFT.Building.EndCoefficients
 import SFT.Building.EndConstants
 import SFT.Building.EndCylinder
 import SFT.Building.EndCylinderIndex
+import SFT.Building.EndFirstOrder
 import SFT.Building.EndForms
 import SFT.Building.EndFredholm
 import SFT.Building.EndFredholmExamples
@@ -115,8 +116,14 @@ import SFT.Building.FamilyPull
 import SFT.Building.FilledCoreAverage
 import SFT.Building.FilledCoreChart
 import SFT.Building.FilledCoreCoef
+import SFT.Building.FilledCoreDisc
+import SFT.Building.FilledCoreDiscField
+import SFT.Building.FilledCoreEnd
 import SFT.Building.FilledCoreLevel
 import SFT.Building.FilledCoreLocal
+import SFT.Building.FilledCoreMean
+import SFT.Building.FilledCoreMeanRep
+import SFT.Building.FilledCoreMeanSec
 import SFT.Building.FilledCoreSolve
 import SFT.Building.FilledCoreSubst
 import SFT.Building.FilledCoreValue
