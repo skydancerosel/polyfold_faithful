@@ -240,6 +240,7 @@ import SFT.Building.NoEscape
 import SFT.Building.NodalSplit
 import SFT.Building.NodeCoretraction
 import SFT.Building.NodeEstimate
+import SFT.Building.NodeRegularity
 import SFT.Building.NodeTransition
 import SFT.Building.OpenHomotopy
 import SFT.Building.OrbitDeformation
