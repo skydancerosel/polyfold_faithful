@@ -198,6 +198,10 @@ import SFT.Building.HatProjection
 import SFT.Building.HatRetraction
 import SFT.Building.HeightChange
 import SFT.Building.HeightNecks
+import SFT.Building.IndexSplice
+import SFT.Building.IndexSpliceCompact
+import SFT.Building.IndexSpliceCylinder
+import SFT.Building.IndexSpliceSurface
 import SFT.Building.InterfaceEstimate
 import SFT.Building.InterfaceTransition
 import SFT.Building.InterfaceTransitionCylinder
