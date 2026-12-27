@@ -1165,6 +1165,7 @@ import SFT.Orientation.CentreRelated
 import SFT.Orientation.CentreSplit
 import SFT.Orientation.CentreTrue
 import SFT.Orientation.CentreTwist
+import SFT.Orientation.CentreZ
 import SFT.Orientation.ChainExample
 import SFT.Orientation.ChangeDeriv
 import SFT.Orientation.ChangeLift
