@@ -583,6 +583,14 @@ import SFT.Orbit.CoretractionFormula
 import SFT.Orbit.CoretractionInterior
 import SFT.Orbit.CoretractionTerms
 import SFT.Orbit.CutoffGlue
+import SFT.Orbit.CylinderDecay
+import SFT.Orbit.CylinderDecayCompare
+import SFT.Orbit.CylinderDecayCore
+import SFT.Orbit.CylinderDecayLinear
+import SFT.Orbit.CylinderDecayOrbit
+import SFT.Orbit.CylinderDecayStep
+import SFT.Orbit.CylinderDecayTarget
+import SFT.Orbit.CylinderDecayWindow
 import SFT.Orbit.CylinderDerivative
 import SFT.Orbit.DiskPairs
 import SFT.Orbit.DiskSurface
