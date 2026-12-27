@@ -370,8 +370,11 @@ import SFT.Building.InteriorRegularity
 import SFT.Building.InterleaveAngles
 import SFT.Building.InterleaveChain
 import SFT.Building.InterleaveColumns
+import SFT.Building.InterleaveConv
 import SFT.Building.InterleaveCore
+import SFT.Building.InterleaveCores
 import SFT.Building.InterleaveCylCore
+import SFT.Building.InterleaveCylStrand
 import SFT.Building.InterleaveDomain
 import SFT.Building.InterleaveEnds
 import SFT.Building.InterleaveInsert
