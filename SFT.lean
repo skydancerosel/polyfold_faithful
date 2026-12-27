@@ -944,6 +944,7 @@ import SFT.Invariance.GeometricExample
 import SFT.Invariance.GeometricInverse
 import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HolomorphicMonomials
+import SFT.Invariance.KernelSplitting
 import SFT.Invariance.MarkedBlock
 import SFT.Invariance.MarkedConstant
 import SFT.Invariance.MarkedGermValue
