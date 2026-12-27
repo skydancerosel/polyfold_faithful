@@ -1075,6 +1075,7 @@ import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
 import SFT.Orientation.CentreDeco
+import SFT.Orientation.CentreDeriv
 import SFT.Orientation.CentreFamily
 import SFT.Orientation.CentreFloor
 import SFT.Orientation.CentreLaws
@@ -1085,6 +1086,9 @@ import SFT.Orientation.CentreOr
 import SFT.Orientation.CentreParam
 import SFT.Orientation.CentreRead
 import SFT.Orientation.CentreSplit
+import SFT.Orientation.CentreTrue
+import SFT.Orientation.ChangeDeriv
+import SFT.Orientation.ChangeLift
 import SFT.Orientation.ChartIndep
 import SFT.Orientation.ChartLocal
 import SFT.Orientation.ChartRoot
