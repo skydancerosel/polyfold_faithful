@@ -146,6 +146,7 @@ import SFT.Building.Decoration
 import SFT.Building.DegenerationChange
 import SFT.Building.DegenerationNecks
 import SFT.Building.DegenerationParams
+import SFT.Building.DropConnected
 import SFT.Building.DropCylinder
 import SFT.Building.DropCylinderAngle
 import SFT.Building.DropCylinderBuilding
@@ -966,6 +967,7 @@ import SFT.Perturbation.InductionStepBasics
 import SFT.Perturbation.InductionStepProof
 import SFT.Perturbation.InductionTheorem
 import SFT.Perturbation.InductionZero
+import SFT.Perturbation.InterleaveOne
 import SFT.Perturbation.JoinedBuildings
 import SFT.Perturbation.JoinedCylinders
 import SFT.Perturbation.LevelSmooth
@@ -974,6 +976,8 @@ import SFT.Perturbation.LevelSmoothIntegral
 import SFT.Perturbation.LevelSmoothMaps
 import SFT.Perturbation.LevelSmoothPoints
 import SFT.Perturbation.LocalCompactness
+import SFT.Perturbation.ModuliCompactOf
+import SFT.Perturbation.ModuliParts
 import SFT.Perturbation.ParamOntoDense
 import SFT.Perturbation.PieceLimitsAgree
 import SFT.Perturbation.PieceLimitsAssembly
