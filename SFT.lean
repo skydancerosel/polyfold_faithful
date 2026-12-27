@@ -1089,6 +1089,10 @@ import SFT.Orbit.Submersion
 import SFT.Orbit.TraceTerms
 import SFT.Orientation.BlockAtFace
 import SFT.Orientation.BlockKernel
+import SFT.Orientation.BreakFace
+import SFT.Orientation.BreakLevels
+import SFT.Orientation.BreakPoints
+import SFT.Orientation.BreakRead
 import SFT.Orientation.BuildingEnds
 import SFT.Orientation.BuildingFrames
 import SFT.Orientation.BuildingIface
@@ -1152,6 +1156,7 @@ import SFT.Orientation.EndCoord
 import SFT.Orientation.EndExchange
 import SFT.Orientation.EndUnion
 import SFT.Orientation.FaceExample
+import SFT.Orientation.FacePoint
 import SFT.Orientation.FaceProduct
 import SFT.Orientation.FaceReference
 import SFT.Orientation.Family
@@ -1193,6 +1198,7 @@ import SFT.Orientation.FrameComplex
 import SFT.Orientation.FrameEnds
 import SFT.Orientation.FreeBase
 import SFT.Orientation.FreeEnds
+import SFT.Orientation.FreePoints
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueExample
 import SFT.Orientation.GlueFamily
@@ -1247,6 +1253,8 @@ import SFT.Orientation.PairEnds
 import SFT.Orientation.PathConstraints
 import SFT.Orientation.PathGlue
 import SFT.Orientation.ProductKernel
+import SFT.Orientation.RemovePoints
+import SFT.Orientation.RetractRead
 import SFT.Orientation.SignExamples
 import SFT.Orientation.SpliceLaws
 import SFT.Orientation.SplicingCompare
