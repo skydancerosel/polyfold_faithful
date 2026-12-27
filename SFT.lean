@@ -881,6 +881,7 @@ import SFT.Hamiltonian.FaceBlockBuildings
 import SFT.Hamiltonian.FaceBlockChart
 import SFT.Hamiltonian.FaceBlockOrientation
 import SFT.Hamiltonian.FaceCoordinates
+import SFT.Hamiltonian.FaceGluing
 import SFT.Hamiltonian.Hamiltonian
 import SFT.Hamiltonian.HamiltonianExample
 import SFT.Hamiltonian.IndexFace
@@ -915,6 +916,7 @@ import SFT.Invariance.BlockAlgebra
 import SFT.Invariance.BlockBoundary
 import SFT.Invariance.BlockCount
 import SFT.Invariance.BlockFaces
+import SFT.Invariance.BlockGluing
 import SFT.Invariance.BlockIndex
 import SFT.Invariance.BlockJoin
 import SFT.Invariance.BlockLimit
@@ -937,6 +939,7 @@ import SFT.Invariance.DecoWeights
 import SFT.Invariance.DegreeSign
 import SFT.Invariance.FaceCoordinates
 import SFT.Invariance.FloorLimit
+import SFT.Invariance.FrameSign
 import SFT.Invariance.GeometricExample
 import SFT.Invariance.GeometricInverse
 import SFT.Invariance.HamiltonianHat
