@@ -1041,6 +1041,13 @@ import SFT.Orientation.CapPaths
 import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
+import SFT.Orientation.CentreFamily
+import SFT.Orientation.CentreFloor
+import SFT.Orientation.CentreMarker
+import SFT.Orientation.CentreOp
+import SFT.Orientation.CentreOr
+import SFT.Orientation.CentreParam
+import SFT.Orientation.CentreRead
 import SFT.Orientation.ChartIndep
 import SFT.Orientation.ChartLocal
 import SFT.Orientation.ChartRoot
