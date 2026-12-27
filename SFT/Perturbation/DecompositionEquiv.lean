@@ -103,15 +103,15 @@ theorem eq_of_locallyConstant {X : NodedSurface} {A : Type} {g : X.S → A} (hg 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} {K : Type} [Finite K]
-  {ρ : EndStraightening H} {L : ℝ} {d : K → DiscFam δ} {β β' : K → Building H 3 (δ.δ 0).δ} {α α' : Building H 3 (δ.δ 0).δ}
+  {ρ : EndStraightening H} {L : ℝ} {d d' : K → DiscFam δ} {β β' : K → Building H 3 (δ.δ 0).δ} {α α' : Building H 3 (δ.δ 0).δ}
 
 /-- The straightening commutes with rotations. -/
 def CommutesRotation (ρ : EndStraightening H) : Prop := ∀ o ε L w (τ : ℝ) (p : ℝ × ℝ), ρ o ε L (fun p => w (p.1, p.2 - τ)) p = ρ o ε L w (p.1, p.2 - τ)
 
 theorem commutesRotation_stdRho [CompactSpace Q] [HasProperEmbedding E Q] : CommutesRotation (stdRho : EndStraightening H) := fun o ε L w τ p => stdRho_rotate o ε L w τ p
 
-/-- **Isomorphisms of the surfaces of the pieces which are compatible with the gluing maps and the coordinates.** -/
-structure Decomposition.SurfaceIso (D : Decomposition ρ L d β α) (D' : Decomposition ρ L d β' α') (Ξ : Building.Iso α α') (Φ : ∀ b, (β b).dom.Iso (β' b).dom) : Prop where
+/-- **Isomorphisms of the surfaces of the pieces which are compatible with the gluing maps and the coordinates.** The two decompositions may belong to different fields of discs. -/
+structure Decomposition.SurfaceIso (D : Decomposition ρ L d β α) (D' : Decomposition ρ L d' β' α') (Ξ : Building.Iso α α') (Φ : ∀ b, (β b).dom.Iso (β' b).dom) : Prop where
   neg : ∀ b, (Φ b).φ '' (β b).data.neg = (β' b).data.neg
   mark : ∀ b, (Φ b).φ '' (β b).data.mark = (β' b).data.mark
   pos : ∀ b, (Φ b).φ '' (β b).data.pos = (β' b).data.pos
@@ -136,7 +136,7 @@ theorem Decomposition.SurfaceIso.refl {D : Decomposition ρ L d β α} {N : ∀ 
 
 namespace Decomposition.SurfaceIso
 
-variable {D : Decomposition ρ L d β α} {D' : Decomposition ρ L d β' α'} {Ξ : Building.Iso α α'} {Φ : ∀ b, (β b).dom.Iso (β' b).dom} (T : D.SurfaceIso D' Ξ Φ) {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)}
+variable {D : Decomposition ρ L d β α} {D' : Decomposition ρ L d' β' α'} {Ξ : Building.Iso α α'} {Φ : ∀ b, (β b).dom.Iso (β' b).dom} (T : D.SurfaceIso D' Ξ Φ) {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)}
 include T
 
 theorem mem_neg (b : K) (z : (β b).dom.S) : (Φ b).φ z ∈ (β' b).data.neg ↔ z ∈ (β b).data.neg := by rw [← T.neg b]; exact (Φ b).φ.injective.mem_set_image
@@ -365,15 +365,15 @@ theorem exists_iso (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (h
       exact ⟨fun _ => g x₀, fun x hx => by rw [← hconst x x₀, hg x hx]; ring⟩
     · exact ⟨fun _ => 0, fun x => (h ⟨x⟩).elim⟩
 
+end Decomposition.SurfaceIso
+
 /-- **The decompositions are equivalent**, by the isomorphisms `Φ_b`. -/
-theorem _root_.SFT.Decomposition.exists_equiv (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hr : CommutesRotation ρ) (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (hc : ∀ b, (β b).cls.IsConn) :
+theorem Decomposition.exists_equiv {D : Decomposition ρ L d β α} {D' : Decomposition ρ L d β' α'} {Ξ : Building.Iso α α'} {Φ : ∀ b, (β b).dom.Iso (β' b).dom} (T : D.SurfaceIso D' Ξ Φ) {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hr : CommutesRotation ρ) (pl : ∀ b, (β b).IsPlain) (pl' : ∀ b, (β' b).IsPlain) (hc : ∀ b, (β b).cls.IsConn) :
     Nonempty (D.Equiv D' Ξ) := by
   choose f hf using T.exists_iso hD hL hρ hr pl pl' hc
   refine ⟨⟨f, fun b y => by rw [hf]; exact T.mem_core b y, fun b y hy => ?_⟩⟩
   filter_upwards [((isOpen_shallow (D := D) (M := L + 4) (by linarith)).preimage (continuous_sigmaMk (i := b))).mem_nhds (core_shallow (show L < L + 4 by linarith) hy)] with y' hy'
   rw [hf]; exact T.comp b y' hy'
-
-end Decomposition.SurfaceIso
 
 /-! ## 3. Buildings near a connected building with one floor -/
 
