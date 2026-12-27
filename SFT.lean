@@ -762,9 +762,14 @@ import SFT.Fredholm.TwoWeights
 import SFT.Fredholm.UniformDerivative
 import SFT.Fredholm.WeakUniqueness
 import SFT.Hamiltonian.Angles
+import SFT.Hamiltonian.BoundaryAt
 import SFT.Hamiltonian.Hamiltonian
 import SFT.Hamiltonian.HamiltonianExample
+import SFT.Hamiltonian.IndexFace
+import SFT.Hamiltonian.IndexParts
+import SFT.Hamiltonian.IndexSolutions
 import SFT.Hamiltonian.Markers
+import SFT.Hamiltonian.PieceShift
 import SFT.Hamiltonian.Positions
 import SFT.Hamiltonian.RigidCount
 import SFT.Index.CirclePaths
