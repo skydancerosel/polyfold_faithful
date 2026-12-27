@@ -948,12 +948,14 @@ import SFT.Invariance.DegreeSign
 import SFT.Invariance.FaceCoordinates
 import SFT.Invariance.FaceEquation
 import SFT.Invariance.FaceEquationRead
+import SFT.Invariance.FaceForm
 import SFT.Invariance.FaceGood
 import SFT.Invariance.FaceMatching
 import SFT.Invariance.FacePath
 import SFT.Invariance.FacePathCond
 import SFT.Invariance.FacePathDeco
 import SFT.Invariance.FacePathGerm
+import SFT.Invariance.FacePathSection
 import SFT.Invariance.FacePathTangent
 import SFT.Invariance.FacePathValues
 import SFT.Invariance.FibreColumns
@@ -962,6 +964,7 @@ import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
 import SFT.Invariance.FloorGermCompare
+import SFT.Invariance.FloorGermCyl
 import SFT.Invariance.FloorGermShift
 import SFT.Invariance.FloorGermTransfer
 import SFT.Invariance.FloorGluing
@@ -970,6 +973,7 @@ import SFT.Invariance.FloorLimit
 import SFT.Invariance.FloorPartition
 import SFT.Invariance.FloorSigns
 import SFT.Invariance.FloorValues
+import SFT.Invariance.FormsExtend
 import SFT.Invariance.FormsRestrGam
 import SFT.Invariance.FrameBasePoints
 import SFT.Invariance.FrameSign
@@ -977,6 +981,7 @@ import SFT.Invariance.GeometricExample
 import SFT.Invariance.GeometricInverse
 import SFT.Invariance.GermCross
 import SFT.Invariance.GermShift
+import SFT.Invariance.GermStab
 import SFT.Invariance.GivenData
 import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HasFloorsShift
@@ -1308,6 +1313,7 @@ import SFT.Orientation.ExchangePath
 import SFT.Orientation.FaceCentre
 import SFT.Orientation.FaceCentreRead
 import SFT.Orientation.FaceChartPar
+import SFT.Orientation.FaceCommonTransport
 import SFT.Orientation.FaceExample
 import SFT.Orientation.FacePoint
 import SFT.Orientation.FaceProduct
@@ -1453,6 +1459,7 @@ import SFT.Orientation.NeckCstFields
 import SFT.Orientation.NeckCstValues
 import SFT.Orientation.NeckCutEnds
 import SFT.Orientation.NeckDecay
+import SFT.Orientation.NeckFaceInput
 import SFT.Orientation.NeckFill
 import SFT.Orientation.NeckFit
 import SFT.Orientation.NeckFitDeck
@@ -1475,6 +1482,7 @@ import SFT.Orientation.NeckLawForm
 import SFT.Orientation.NeckLawSec
 import SFT.Orientation.NeckLawStack
 import SFT.Orientation.NeckLawSurf
+import SFT.Orientation.NeckLetters
 import SFT.Orientation.NeckLocal
 import SFT.Orientation.NeckLoopEq
 import SFT.Orientation.NeckMapBundle
