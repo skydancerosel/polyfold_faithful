@@ -772,6 +772,7 @@ import SFT.Examples.HamiltonianNonzero
 import SFT.Examples.LiftPrimitive
 import SFT.Examples.MappingTorus
 import SFT.Examples.MappingTorusCoefficient
+import SFT.Examples.MappingTorusDifferential
 import SFT.Examples.MappingTorusFlow
 import SFT.Examples.MappingTorusFrame
 import SFT.Examples.MappingTorusHomology
