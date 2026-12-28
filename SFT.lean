@@ -1028,6 +1028,7 @@ import SFT.Invariance.CurveSignLaws
 import SFT.Invariance.DecoOrientationLaws
 import SFT.Invariance.DecoWeights
 import SFT.Invariance.DegreeSign
+import SFT.Invariance.FaceAllFloors
 import SFT.Invariance.FaceBlockExt
 import SFT.Invariance.FaceCoordinates
 import SFT.Invariance.FaceEquation
@@ -1049,6 +1050,7 @@ import SFT.Invariance.FacePathSplit
 import SFT.Invariance.FacePathStab
 import SFT.Invariance.FacePathStart
 import SFT.Invariance.FacePathTangent
+import SFT.Invariance.FacePathTransport
 import SFT.Invariance.FacePathValues
 import SFT.Invariance.FacePathVanish
 import SFT.Invariance.FaceSetupExists
@@ -1085,6 +1087,7 @@ import SFT.Invariance.GermCross
 import SFT.Invariance.GermShift
 import SFT.Invariance.GermStab
 import SFT.Invariance.GivenData
+import SFT.Invariance.GluedFloorsAll
 import SFT.Invariance.HamiltonianHat
 import SFT.Invariance.HasFloorsShift
 import SFT.Invariance.HolomorphicMonomials
@@ -1303,6 +1306,7 @@ import SFT.Orientation.BreakCorr
 import SFT.Orientation.BreakCorrect
 import SFT.Orientation.BreakCuts
 import SFT.Orientation.BreakCylinder
+import SFT.Orientation.BreakDeco
 import SFT.Orientation.BreakFace
 import SFT.Orientation.BreakField
 import SFT.Orientation.BreakFormValues
@@ -1479,6 +1483,7 @@ import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorCoord
 import SFT.Orientation.FloorCoordGerm
 import SFT.Orientation.FloorCoordUnique
+import SFT.Orientation.FloorCoordVar
 import SFT.Orientation.FloorCurveOf
 import SFT.Orientation.FloorCurveOr
 import SFT.Orientation.FloorCurveRel
@@ -1494,6 +1499,8 @@ import SFT.Orientation.FloorIndep
 import SFT.Orientation.FloorInputs
 import SFT.Orientation.FloorInputsAt
 import SFT.Orientation.FloorIso
+import SFT.Orientation.FloorIsoGerm
+import SFT.Orientation.FloorIsoOwn
 import SFT.Orientation.FloorKodaira
 import SFT.Orientation.FloorMove
 import SFT.Orientation.FloorPath
@@ -1529,10 +1536,18 @@ import SFT.Orientation.GermConstsExists
 import SFT.Orientation.GermConstsInputs
 import SFT.Orientation.GermCoord
 import SFT.Orientation.GermCurveFactor
+import SFT.Orientation.GermData
+import SFT.Orientation.GermDataFamily
+import SFT.Orientation.GermFamily
 import SFT.Orientation.GermFloors
+import SFT.Orientation.GermGeometry
 import SFT.Orientation.GermInput
+import SFT.Orientation.GermInputs
 import SFT.Orientation.GermNeck
+import SFT.Orientation.GermPath
 import SFT.Orientation.GermPoint
+import SFT.Orientation.GermRelated
+import SFT.Orientation.GermRelatedAt
 import SFT.Orientation.GermStab
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
@@ -1555,6 +1570,7 @@ import SFT.Orientation.GluedMatch
 import SFT.Orientation.GluedSectionDeriv
 import SFT.Orientation.GluingBefore
 import SFT.Orientation.GluingData
+import SFT.Orientation.HolCylinders
 import SFT.Orientation.Homotopy
 import SFT.Orientation.InterfaceConstants
 import SFT.Orientation.JoinCylinders
@@ -1675,6 +1691,7 @@ import SFT.Orientation.NeckPairChange
 import SFT.Orientation.NeckPairOps
 import SFT.Orientation.NeckPairValues
 import SFT.Orientation.NeckPath
+import SFT.Orientation.NeckPoints
 import SFT.Orientation.NeckRate
 import SFT.Orientation.NeckRead
 import SFT.Orientation.NeckReadLetters
