@@ -682,7 +682,9 @@ import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
 import SFT.Building.VaryGluingLifts
 import SFT.Building.VisiblePoints
+import SFT.Compactness.AreaMeasure
 import SFT.Compactness.AvoidingDiscs
+import SFT.Compactness.CylinderPoints
 import SFT.Compactness.LargeDiscs
 import SFT.Compactness.SurfaceDiscs
 import SFT.CoordinateChange
@@ -1214,6 +1216,8 @@ import SFT.Orientation.BreakPoints
 import SFT.Orientation.BreakRead
 import SFT.Orientation.BreakReal
 import SFT.Orientation.BreakRelated
+import SFT.Orientation.BreakSliceExample
+import SFT.Orientation.BreakSliceOperator
 import SFT.Orientation.BreakSliceValues
 import SFT.Orientation.BreakValues
 import SFT.Orientation.BreakVelocity
@@ -1467,12 +1471,15 @@ import SFT.Orientation.NeckConstGlue
 import SFT.Orientation.NeckConstants
 import SFT.Orientation.NeckCstFields
 import SFT.Orientation.NeckCstValues
+import SFT.Orientation.NeckCstsFloors
 import SFT.Orientation.NeckCutEnds
 import SFT.Orientation.NeckDecay
 import SFT.Orientation.NeckFaceInput
 import SFT.Orientation.NeckFill
 import SFT.Orientation.NeckFit
 import SFT.Orientation.NeckFitDeck
+import SFT.Orientation.NeckFloorExact
+import SFT.Orientation.NeckFloorsNear
 import SFT.Orientation.NeckForms
 import SFT.Orientation.NeckFrameModel
 import SFT.Orientation.NeckFredholm
@@ -1489,6 +1496,7 @@ import SFT.Orientation.NeckGluedChart
 import SFT.Orientation.NeckGluedHyp
 import SFT.Orientation.NeckGluedNear
 import SFT.Orientation.NeckGluedOp
+import SFT.Orientation.NeckJoinMarkers
 import SFT.Orientation.NeckLaw
 import SFT.Orientation.NeckLawForm
 import SFT.Orientation.NeckLawSec
@@ -1515,6 +1523,7 @@ import SFT.Orientation.NeckRead
 import SFT.Orientation.NeckRetrPath
 import SFT.Orientation.NeckRingMap
 import SFT.Orientation.NeckSections
+import SFT.Orientation.NeckSlices
 import SFT.Orientation.NeckSolve
 import SFT.Orientation.NeckStabJoin
 import SFT.Orientation.NeckStabRead
