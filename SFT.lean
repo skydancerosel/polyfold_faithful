@@ -1432,6 +1432,7 @@ import SFT.Marked.DegreeZeroFaces
 import SFT.Marked.DegreeZeroForms
 import SFT.Marked.EvaluationForms
 import SFT.Marked.FaceCount
+import SFT.Marked.FaceForms
 import SFT.Marked.FaceIdentity
 import SFT.Marked.FaceNull
 import SFT.Marked.FaceProduct
@@ -1442,6 +1443,7 @@ import SFT.Marked.FloorTangent
 import SFT.Marked.FormSplit
 import SFT.Marked.InteriorFull
 import SFT.Marked.InteriorMeasure
+import SFT.Marked.JoinLimit
 import SFT.Marked.LocalProduct
 import SFT.Marked.LocalSheetProduct
 import SFT.Marked.MarkedFamilies
@@ -1468,6 +1470,7 @@ import SFT.Marked.StokesPoints
 import SFT.Marked.TangentNumbering
 import SFT.Marked.WordForms
 import SFT.MarkedInvariance.FormBlocks
+import SFT.MarkedInvariance.FormCuts
 import SFT.MarkedInvariance.FormFloors
 import SFT.MarkedInvariance.FormHeights
 import SFT.MarkedInvariance.HasSphere
