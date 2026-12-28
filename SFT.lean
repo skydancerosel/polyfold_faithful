@@ -717,6 +717,7 @@ import SFT.Compactness.GluedPubForms
 import SFT.Compactness.GluedPubLim
 import SFT.Compactness.GluedPubMap
 import SFT.Compactness.HeightBound
+import SFT.Compactness.InsertExists
 import SFT.Compactness.InsertForms
 import SFT.Compactness.InsertMarked
 import SFT.Compactness.InsertNeck
@@ -1032,14 +1033,19 @@ import SFT.Invariance.FaceGood
 import SFT.Invariance.FaceInward
 import SFT.Invariance.FaceMatching
 import SFT.Invariance.FacePath
+import SFT.Invariance.FacePathColumns
 import SFT.Invariance.FacePathCond
 import SFT.Invariance.FacePathDeco
 import SFT.Invariance.FacePathGerm
+import SFT.Invariance.FacePathRead
 import SFT.Invariance.FacePathSection
+import SFT.Invariance.FacePathSplit
+import SFT.Invariance.FacePathStab
 import SFT.Invariance.FacePathTangent
 import SFT.Invariance.FacePathValues
 import SFT.Invariance.FacePathVanish
 import SFT.Invariance.FibreColumns
+import SFT.Invariance.FibreColumnsAppend
 import SFT.Invariance.FibreSection
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
@@ -1108,6 +1114,7 @@ import SFT.Invariance.OrderedCompactnessCorollaries
 import SFT.Invariance.PathReadStrong
 import SFT.Invariance.PathReadSub
 import SFT.Invariance.PathReadVar
+import SFT.Invariance.PathSameRead
 import SFT.Invariance.PerturbationInvariance
 import SFT.Invariance.ProductCount
 import SFT.Invariance.PulledForm
