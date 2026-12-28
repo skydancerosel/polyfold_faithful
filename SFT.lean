@@ -686,6 +686,7 @@ import SFT.Compactness.AddedPoints
 import SFT.Compactness.AreaCylinder
 import SFT.Compactness.AreaGap
 import SFT.Compactness.AreaMeasure
+import SFT.Compactness.Assembly
 import SFT.Compactness.AvoidingDiscs
 import SFT.Compactness.BuildingCylinders
 import SFT.Compactness.BuildingGradient
@@ -716,7 +717,10 @@ import SFT.Compactness.GluedPubForms
 import SFT.Compactness.GluedPubLim
 import SFT.Compactness.GluedPubMap
 import SFT.Compactness.HeightBound
+import SFT.Compactness.InsertForms
+import SFT.Compactness.InsertMarked
 import SFT.Compactness.InsertNeck
+import SFT.Compactness.InsertNodes
 import SFT.Compactness.InsertSphere
 import SFT.Compactness.LamEnergy
 import SFT.Compactness.LargeDiscs
@@ -1053,6 +1057,7 @@ import SFT.Invariance.FloorLimit
 import SFT.Invariance.FloorPartition
 import SFT.Invariance.FloorSigns
 import SFT.Invariance.FloorValues
+import SFT.Invariance.FloorsExistCorollaries
 import SFT.Invariance.FormsExtend
 import SFT.Invariance.FormsRestrGam
 import SFT.Invariance.FrameBasePoints
