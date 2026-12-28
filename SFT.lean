@@ -1423,6 +1423,8 @@ import SFT.Marked.EvaluationForms
 import SFT.Marked.FaceTangent
 import SFT.Marked.FloorTangent
 import SFT.Marked.NullVectors
+import SFT.Marked.ProductSheet
+import SFT.Marked.SheetCompare
 import SFT.Marked.StokesFaces
 import SFT.Marked.StokesOver
 import SFT.Marked.StokesOverExample
