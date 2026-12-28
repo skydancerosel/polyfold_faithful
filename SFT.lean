@@ -1022,6 +1022,7 @@ import SFT.Invariance.BlockNear
 import SFT.Invariance.BlockOrientations
 import SFT.Invariance.BlockPartition
 import SFT.Invariance.BlockPosition
+import SFT.Invariance.BlockPositionAll
 import SFT.Invariance.BlockPositionGerm
 import SFT.Invariance.BlockPositionSupports
 import SFT.Invariance.BlockProduct
@@ -1219,6 +1220,7 @@ import SFT.Invariance.SphereCentres
 import SFT.Invariance.SphereChart
 import SFT.Invariance.SphereChartMap
 import SFT.Invariance.SphereChartPair
+import SFT.Invariance.SphereChartU
 import SFT.Invariance.SphereClass
 import SFT.Invariance.SphereCollar
 import SFT.Invariance.SphereComp
@@ -1244,8 +1246,10 @@ import SFT.Invariance.SphereOverMap
 import SFT.Invariance.SpherePair
 import SFT.Invariance.SpherePairAt
 import SFT.Invariance.SpherePairForm
+import SFT.Invariance.SpherePairMain
 import SFT.Invariance.SpherePairMap
 import SFT.Invariance.SpherePairNear
+import SFT.Invariance.SpherePairs
 import SFT.Invariance.SpherePartition
 import SFT.Invariance.SphereParts
 import SFT.Invariance.SpherePatch
@@ -1434,6 +1438,7 @@ import SFT.Orientation.AlongPath
 import SFT.Orientation.BasedFrames
 import SFT.Orientation.BlockAtFace
 import SFT.Orientation.BlockKernel
+import SFT.Orientation.BlockTriangular
 import SFT.Orientation.BreakChange
 import SFT.Orientation.BreakConstraints
 import SFT.Orientation.BreakCorr
@@ -1665,6 +1670,7 @@ import SFT.Orientation.FloorsNearFace
 import SFT.Orientation.FloorsNearGerm
 import SFT.Orientation.FloorsSplit
 import SFT.Orientation.FormFamily
+import SFT.Orientation.FourOperators
 import SFT.Orientation.FrameAsy
 import SFT.Orientation.FrameChart
 import SFT.Orientation.FrameComplex
@@ -1995,6 +2001,9 @@ import SFT.Orientation.UnionCoordGerm
 import SFT.Orientation.UnionDomain
 import SFT.Orientation.UnionFloorOr
 import SFT.Orientation.UnionMap
+import SFT.Orientation.UnionRead
+import SFT.Orientation.UnionSplit
+import SFT.Orientation.UnionSplitPart
 import SFT.Orientation.UnionSurf
 import SFT.Orientation.UnitSum
 import SFT.Orientation.ValueChange
