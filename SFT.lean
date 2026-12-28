@@ -1234,6 +1234,7 @@ import SFT.Invariance.SphereFibres
 import SFT.Invariance.SphereFloorStratum
 import SFT.Invariance.SphereFormCut
 import SFT.Invariance.SphereFormPair
+import SFT.Invariance.SphereGeneralPos
 import SFT.Invariance.SphereGermOperators
 import SFT.Invariance.SphereGlued
 import SFT.Invariance.SphereKernel
@@ -1272,6 +1273,7 @@ import SFT.Invariance.SplitProduct
 import SFT.Invariance.SplitSolutions
 import SFT.Invariance.StabColumns
 import SFT.Invariance.StepDataSols
+import SFT.Invariance.UnionAt
 import SFT.Invariance.UnionCharts
 import SFT.Invariance.UnionCut
 import SFT.Invariance.UnionForms
@@ -1994,6 +1996,7 @@ import SFT.Orientation.TransportRead
 import SFT.Orientation.TwistStructure
 import SFT.Orientation.TwoFloors
 import SFT.Orientation.TwoFloorsExample
+import SFT.Orientation.UnionBlockSigns
 import SFT.Orientation.UnionCentres
 import SFT.Orientation.UnionConst
 import SFT.Orientation.UnionCoord
@@ -2005,6 +2008,7 @@ import SFT.Orientation.UnionRead
 import SFT.Orientation.UnionSplit
 import SFT.Orientation.UnionSplitPart
 import SFT.Orientation.UnionSurf
+import SFT.Orientation.UnionVarInjective
 import SFT.Orientation.UnitSum
 import SFT.Orientation.ValueChange
 import SFT.Orientation.ValueTransport

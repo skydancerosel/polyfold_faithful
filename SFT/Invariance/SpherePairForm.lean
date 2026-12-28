@@ -8,9 +8,11 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 Let `X` be a chart which is adapted to the marked sphere `C`, `X_q` the chart with the value `q` on `C`, `ρ_q` the map of the parameters and `T` the operator which sets the forms to `0` on `C` (`SpherePair`).
 
-* **`exists_iso_form`**: there is an isomorphism from the building of `X` at `p` with the constant map `q` on the marked sphere to the building of `X_q` at `ρ_q(p)`, the identity on the points, which carries the form of `ξ`, set to `0` on the marked sphere, to the form of `T ξ`.
-* `cutOp_sec`: `T` maps the Cauchy–Riemann form over `p` to the Cauchy–Riemann form over `ρ_q(p)`.
-* **`spherePair`**: the map from the chart `X` to the chart `X_q`; `carries_spherePair`: it carries the function `Λ ∘ r_q` to `Λ`.
+* `formOf_apply`: the values of the form which belongs to an element of the fibre.
+* `formB_pt`: the form of `T ξ` is `0` on the marked sphere and the form of `ξ` off it.
+* **`exists_iso_formU`**: there is an isomorphism from the building of `X` at `p` with the constant map `q` on the marked sphere to the building of `X_q` at `ρ_q(p)`, the identity on the points, which carries the form of `ξ`, set to `0` on the marked sphere, to the form of `T ξ`, for all `ξ`.
+
+The section and the pair of charts are in `SpherePairMain`.
 -/
 
 set_option autoImplicit false
