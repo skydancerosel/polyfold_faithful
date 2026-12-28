@@ -1181,6 +1181,11 @@ import SFT.Invariance.NormalProduct
 import SFT.Invariance.NormalWords
 import SFT.Invariance.OrderedCompactnessCorollaries
 import SFT.Invariance.OverTest
+import SFT.Invariance.PaperAlgebra
+import SFT.Invariance.PaperConjugation
+import SFT.Invariance.PaperExample
+import SFT.Invariance.PaperInvarianceTheorem
+import SFT.Invariance.PaperPeriods
 import SFT.Invariance.PartDiscForm
 import SFT.Invariance.PartDiscStep
 import SFT.Invariance.PartDiscs

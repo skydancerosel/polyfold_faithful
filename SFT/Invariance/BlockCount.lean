@@ -458,9 +458,9 @@ theorem _root_.SFT.Weyl.Elementary.mono {O : Type*} {V : Weyl.Vars O} {K K' : �
   nu_pos := h.nu_pos
   finite := h.finite
 
-/-- **Invariance of the homology from one count.** There is a constant `K` which depends only on `Q`, `λ`, `ω`, `J`, with the following property. Let `C₀`, `C₁` be two counts of rigid curves with `H₀ H₀ = 0`, `H₁ H₁ = 0`, in classes with holomorphic buildings, and `B` a count of blocks which satisfies the boundary identity between them, is normalized and has its solutions only near holomorphic buildings. Then there is an even `N` in the second completion with monomials in `holMons` such that `1 + N` is invertible and `H₀ (1 + N) = (1 + N) H₁`. So conjugation with `1 + N` is an isomorphism of the homology rings. -/
+/-- **Invariance of the homology from one count.** There is a constant `K₀` which depends only on `Q`, `λ`, `ω`, `J`, with the following property for all `K ≥ K₀`. Let `C₀`, `C₁` be two counts of rigid curves with `H₀ H₀ = 0`, `H₁ H₁ = 0`, in classes with holomorphic buildings, and `B` a count of blocks which satisfies the boundary identity between them, is normalized and has its solutions only near holomorphic buildings. Then there is an even `N` in the second completion with monomials in `holMons` such that `1 + N` is invertible and `H₀ (1 + N) = (1 + N) H₁`. So conjugation with `1 + N` is an isomorphism of the homology rings. -/
 theorem exists_intertwines (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : orbits H → ZMod 2) :
-    ∃ K : ℝ≥0, ∀ (bp : orbits H → Q) (δ : WeightSequence J), ModuliCompact δ → ∀ (C₀ C₁ : RigidCount δ par bp) (B : BlockCount δ par bp) (c₀ : Building H 3 (δ.δ 0).δ) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
+    ∃ K₀ : ℝ≥0, ∀ K ≥ K₀, ∀ (bp : orbits H → Q) (δ : WeightSequence J), ModuliCompact δ → ∀ (C₀ C₁ : RigidCount δ par bp) (B : BlockCount δ par bp) (c₀ : Building H 3 (δ.δ 0).δ) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco bp α),
       (∀ α d, C₀.σ α d ≠ 0 → maxHeight δ α.inv ≠ 0) → (∀ α d, C₁.σ α d ≠ 0 → maxHeight δ α.inv ≠ 0) → B.IsHol → B.IsNormalized c₀ →
       ∀ (b₀ : BoundaryIdentity hN C₀) (b₁ : BoundaryIdentity hN C₁), BlockBoundaryIdentity hN C₀ B C₁ →
       ∃ (h₀ : C₀.hamiltonian hN dec ∈ Weyl.hatSub (vars hN par) K) (h₁ : C₁.hamiltonian hN dec ∈ Weyl.hatSub (vars hN par) K) (hM : Weyl.Elementary (vars hN par) K (holMons δ)) (hK : B.toDecoWeight.PeriodBound K)
@@ -468,21 +468,21 @@ theorem exists_intertwines (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par : o
         Weyl.Intertwines (C₀.hamiltonianHat hN dec h₀ b₀) (C₁.hamiltonianHat hN dec h₁ b₁) (Weyl.geomUnit hM hf) := by
   obtain ⟨K₁, hK₁, hp⟩ := exists_period_bound J
   obtain ⟨K₂, he⟩ := exists_elementary_holMons J hN par
-  refine ⟨max ⟨K₁, hK₁⟩ K₂, fun bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
-  have hbd : ∀ t : Invariants H, maxHeight δ t ≠ 0 → totalPeriod t.2.1 ≤ totalPeriod t.2.2 + (max ⟨K₁, hK₁⟩ K₂ : ℝ≥0) * t.1.1 := fun t ht => by
+  refine ⟨max ⟨K₁, hK₁⟩ K₂, fun K hK bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
+  have hbd : ∀ t : Invariants H, maxHeight δ t ≠ 0 → totalPeriod t.2.1 ≤ totalPeriod t.2.2 + K * t.1.1 := fun t ht => by
     obtain ⟨γ, h1, rfl⟩ := maxHeight_ne_zero_iff.1 ht
     have h2 := (abs_le.1 (hp δ γ h1)).1
-    have h3 : K₁ * γ.inv.1.1 ≤ (max ⟨K₁, hK₁⟩ K₂ : ℝ≥0) * γ.inv.1.1 := mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.2 (le_max_left (⟨K₁, hK₁⟩ : ℝ≥0) K₂)) γ.area_nonneg
+    have h3 : K₁ * γ.inv.1.1 ≤ K * γ.inv.1.1 := mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.2 ((le_max_left (⟨K₁, hK₁⟩ : ℝ≥0) K₂).trans hK)) γ.area_nonneg
     linarith
-  have p₀ : C₀.deco.PeriodBound (max ⟨K₁, hK₁⟩ K₂) := fun α d h => hbd _ (a₀ α d h)
-  have p₁ : C₁.deco.PeriodBound (max ⟨K₁, hK₁⟩ K₂) := fun α d h => hbd _ (a₁ α d h)
-  have pB : B.toDecoWeight.PeriodBound (max ⟨K₁, hK₁⟩ K₂) := fun β d h => by
+  have p₀ : C₀.deco.PeriodBound K := fun α d h => hbd _ (a₀ α d h)
+  have p₁ : C₁.deco.PeriodBound K := fun α d h => hbd _ (a₁ α d h)
+  have pB : B.toDecoWeight.PeriodBound K := fun β d h => by
     rcases hh β d h with h1 | ⟨t, h1, h2⟩
     · rw [h1]; change totalPeriod (0 : Multiset (OrbitsStar H)) ≤ totalPeriod (0 : Multiset (OrbitsStar H)) + _ * (0 : ℝ); rw [mul_zero, add_zero]
     · rw [h2]
       change totalPeriod (t.2.1 + 0) ≤ totalPeriod (t.2.2 + 0) + _ * (t.1.1 + 0)
       rw [add_zero, add_zero, add_zero]; exact hbd t h1
-  have hM := (he δ hc).mono (le_max_right (⟨K₁, hK₁⟩ : ℝ≥0) K₂)
+  have hM := (he δ hc).mono ((le_max_right (⟨K₁, hK₁⟩ : ℝ≥0) K₂).trans hK)
   obtain ⟨N, h1, h2, h3⟩ := BlockCount.exists_series_eq hN hc₀ hh dec pB hM
   refine ⟨(C₀.pieces hN dec).H_mem_hatSub 0 (C₀.period_pieces hN dec p₀), (C₁.pieces hN dec).H_mem_hatSub 0 (C₁.period_pieces hN dec p₁), hM, pB, N, h2, h1, Weyl.intertwines_geomUnit hM h2 h3 ?_⟩
   have h4 := hB.intertwines hN (wt c₀)⁻¹ dec pB p₀ p₁
@@ -498,7 +498,7 @@ theorem exists_homologyEquiv (J : H.CompatibleJ) (hN : H.IsNondegenerate) (par :
         Nonempty ((C₀.hamiltonianHat hN dec h₀ b₀).homology ≃+* (C₁.hamiltonianHat hN dec h₁ b₁).homology) := by
   obtain ⟨K, hK⟩ := exists_intertwines J hN par
   refine ⟨K, fun bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB => ?_⟩
-  obtain ⟨h₀, h₁, _, _, _, _, _, h⟩ := hK bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB
+  obtain ⟨h₀, h₁, _, _, _, _, _, h⟩ := hK K le_rfl bp δ hc C₀ C₁ B c₀ dec a₀ a₁ hh hc₀ b₀ b₁ hB
   exact ⟨h₀, h₁, ⟨h.homologyEquiv⟩⟩
 
 end Building

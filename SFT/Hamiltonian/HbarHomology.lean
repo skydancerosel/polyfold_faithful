@@ -14,7 +14,9 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 * `HbarHam.toInverted`: the homomorphism to the homology with `ħ` inverted (`Ham.homology`). `HbarHam.toInverted_eq_zero`: it is `0` on the elements which a power of `ħ` annihilates.
 * `HbarHam.zero`: for `H = 0` the homology is `W₊`. **`HbarHam.plane`**: for `H = p_γ`, one plane of genus one over an odd orbit, the class of `1` is not `0` and `ħ` annihilates it (`plane_one_ne_zero`, `plane_hbar_eq_zero`), so the homology with `ħ` inverted is `0`. `HbarHam.square`: the square of four cylinders, where `H H = 0` comes from a cancellation.
 
-**What is not proved.** Nothing is said here on the invariance of `HbarHam.hbarHomology` under a change of `H`. The isomorphisms of `SFT/Invariance/Conjugation.lean` are conjugations by elements of the algebra with `ħ⁻¹`, and it is not shown that these preserve `W₊`.
+* `HbarHam.IsoOverHbar`: there is an isomorphism of two such homology rings which is linear over `HbarT` and preserves the parity.
+
+**What is not in this file.** The invariance of `HbarHam.hbarHomology` under a change of `H` is not treated here. For `H₀ U = U H₁` with `U = :e^F:` it is proved in `SFT/Invariance/HbarInvariance.lean`, and for the Hamiltonians of two perturbations in `SFT/Invariance/HbarInvarianceTheorem.lean`.
 -/
 
 set_option autoImplicit false
@@ -244,7 +246,7 @@ theorem D_scalar (r : HbarT) : h.D (𝔓.scalar r) = 0 := Subtype.ext <| by
 theorem D_scalar_mul (r : HbarT) (f : 𝔓.pos) : h.D (𝔓.scalar r * f) = 𝔓.scalar r * h.D f := by
   rw [D_mul, D_scalar, zero_mul, zero_add, 𝔓.scalar_even]
 
-/-- **The homology of `(W₊, [H, ·])`**, where `W₊` contains only the powers `ħ^g`, `g ≥ 0`. It is not the homology `Ham.homology` of `H` in the larger algebra, where `ħ` is invertible. Its invariance under a change of `H` is not proved. -/
+/-- **The homology of `(W₊, [H, ·])`**, where `W₊` contains only the powers `ħ^g`, `g ≥ 0`. It is not the homology `Ham.homology` of `H` in the larger algebra, where `ħ` is invertible. For its invariance under a change of `H` see `WHat.hbarHomologyEquiv` in `SFT/Invariance/HbarInvariance.lean`. -/
 def hbarHomology : Type _ := h.oddDer.homology
 
 instance : Ring h.hbarHomology := inferInstanceAs (Ring h.oddDer.homology)
@@ -262,6 +264,10 @@ def hbarHomologyParity : Parity h.hbarHomology := h.oddDer.homologyParity
 
 /-- **The homology is an algebra over the polynomials in `ħ` with real powers of `T`.** -/
 instance : Algebra HbarT h.hbarHomology := (h.oddDer.scalar (𝔓.scalar : HbarT →+* 𝔓.pos) h.D_scalar).toAlgebra' (h.oddDer.scalar_comm _ h.D_scalar 𝔓.scalar_comm)
+
+/-- **The homology rings of two Hamiltonians are isomorphic** by an isomorphism which is linear over `HbarT`, the polynomials in `ħ` with real powers of `T`, and preserves the parity. The algebras in which the two Hamiltonians lie may be different. -/
+def IsoOverHbar {A' : Type*} [Ring A'] [Algebra ℚ A'] {π' : Parity A'} {𝔓' : HbarPart π'} (h' : HbarHam 𝔓') : Prop :=
+  ∃ φ : h.hbarHomology ≃ₐ[HbarT] h'.hbarHomology, ∀ x, φ (h.hbarHomologyParity.σ x) = h'.hbarHomologyParity.σ (φ x)
 
 /-- The scalars act by the multiplication in `W₊`. -/
 theorem smul_cls (r : HbarT) (z : h.oddDer.cocycles) : r • h.cls z = h.cls (⟨𝔓.scalar r, h.D_scalar r⟩ * z) := rfl

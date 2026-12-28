@@ -90,7 +90,7 @@ theorem exists_intertwines_of_marked (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.
   have a : ∀ {𝒰' : Set (BldSpace δ)} {Λ' : FormSpace δ → ℚ≥0} (h' : ConsistentPerturbation R 𝒰' Λ') {α : Building H 3 (δ.δ 0).δ}, IsRigid R 𝒰' Λ' α → maxHeight δ α.inv ≠ 0 := fun h' α hα => h'.maxHeight_ne_zero _ hα.1.1.1 hα.1.1.2
   have hg' := hg.isGenericValue h hn hR
   obtain ⟨S', hS', hpos⟩ := S.exists_positive h hn hR hP
-  have key := hK bp δ hc _ _ (S'.blockCount h hn hR hc hN hg') (constSphere q₀ hP (δ.δ 0).δ) dec (fun α d hd => a h₀ (by_contra fun h1 => hd (if_neg h1))) (fun α d hd => a h₁ (by_contra fun h1 => hd (if_neg h1)))
+  have key := hK K le_rfl bp δ hc _ _ (S'.blockCount h hn hR hc hN hg') (constSphere q₀ hP (δ.δ 0).δ) dec (fun α d hd => a h₀ (by_contra fun h1 => hd (if_neg h1))) (fun α d hd => a h₁ (by_contra fun h1 => hd (if_neg h1)))
     (h.isHol_blockCount hc hN hn hR hg' _) (S'.isNormalized h hn hR hc hN hg' hP hpos) b₀ b₁ (S'.blockBoundaryIdentity h h₀ h₁ hn hR hc hN hq hg' dec)
   obtain ⟨k₀, k₁, hM, hB, N, hf, e, i⟩ := key
   refine ⟨b₀, b₁, k₀, k₁, hM, N, hf, i, S', hS', hB, ?_⟩

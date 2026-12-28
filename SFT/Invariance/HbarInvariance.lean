@@ -8,8 +8,10 @@ import SFT.Invariance.NormalConjugation
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.2–2.6. The homology of `[H, ·]` is taken on the algebra `W₊` with the powers `ħ^g`, `g ≥ 0`, only. This file has the algebraic part of its invariance: for `U = :e^F:` with `H₀ U = U H₁` the conjugation by `U` gives an isomorphism of these homology rings.
 
 * `OddDer.homologyEquiv`: an isomorphism of rings which commutes with the differentials gives an isomorphism of the homology rings.
+* `OddDer.homologyEquiv_parity`: it preserves the parity, if the isomorphism of the rings does.
 * `WHat.posConj`: the automorphism `f ↦ U⁻¹ f U` of `W₊`; `WHat.posConj_D`: it carries `[H₀, ·]` to `[H₁, ·]`.
-* **`WHat.hbarHomologyEquiv`**: the isomorphism, linear over the polynomials in `ħ` with real powers of `T`; `WHat.hbarHomologyEquiv_cls`: its values on the classes of cocycles.
+* **`WHat.hbarHomologyEquiv`**: the isomorphism, linear over the polynomials in `ħ` with real powers of `T`; `WHat.hbarHomologyEquiv_cls`: its values on the classes of cocycles; `WHat.hbarHomologyEquiv_parity`: it preserves the parity.
+* **`WHat.ExpRel M₀ h₀ h₁`**: there is a series `F` with monomials in `M₀` such that `H₀ U = U H₁` for `U = :e^F:`, and the monomials of `H₀`, `H₁` lie in `M₀`; `WHat.ExpRel.isoOverHbar`: then the homology rings are isomorphic.
 * `WHat.expData_plane`, `WHat.expData_mo`, `WHat.expData_odd`: series `F` with the conditions `ExpData`, one of them in odd letters. **`WHat.exampleHbarIso`**: all hypotheses hold with `F ≠ 0` and `H₁ ≠ H₀` (`WHat.planeN_ne_zero`, `WHat.exampleHbar_ne`).
 
 **What is not proved.** The isomorphism depends on `F`, and nothing is said on its uniqueness. That the count of the curves in a cobordism has the form `:e^F:` is a statement on the choice of the perturbation and is not treated here.
@@ -41,6 +43,12 @@ def OddDer.homologyEquiv {A B : Type*} [Ring A] [Ring B] {π : Parity A} {π' : 
 
 theorem OddDer.homologyEquiv_cls {A B : Type*} [Ring A] [Ring B] {π : Parity A} {π' : Parity B} (d : OddDer π) (d' : OddDer π') (φ : A ≃+* B) (hφ : ∀ f, φ (d.D f) = d'.D (φ f)) (z : d.cocycles) (z' : d'.cocycles) (h : φ z = z') :
     d.homologyEquiv d' φ hφ (d.cls z) = d'.cls z' := congrArg d'.cls (Subtype.ext h)
+
+/-- The isomorphism of the homology rings preserves the parity, if the isomorphism of the rings does. -/
+theorem OddDer.homologyEquiv_parity {A B : Type*} [Ring A] [Ring B] {π : Parity A} {π' : Parity B} (d : OddDer π) (d' : OddDer π') (φ : A ≃+* B) (hφ : ∀ f, φ (d.D f) = d'.D (φ f)) (hσ : ∀ f, φ (π.σ f) = π'.σ (φ f)) (x : d.homology) :
+    d.homologyEquiv d' φ hφ (d.homologyParity.σ x) = d'.homologyParity.σ (d.homologyEquiv d' φ hφ x) := by
+  obtain ⟨z, rfl⟩ := d.cls_surjective x
+  exact congrArg d'.cls (Subtype.ext (hσ z.1))
 
 namespace WHat
 
@@ -95,6 +103,21 @@ def hbarHomologyEquiv (h : ExpData M₀ F) (h₀ h₁ : HbarHam (hbarPartWHat V 
 theorem hbarHomologyEquiv_cls (h : ExpData M₀ F) (e : h₀.H * nexp h = nexp h * h₁.H) (z : h₀.oddDer.cocycles) (z' : h₁.oddDer.cocycles) (hz : (z'.1 : WHat V K) = ↑(nexpUnit h)⁻¹ * (z.1 : WHat V K) * nexp h) :
     hbarHomologyEquiv h h₀ h₁ e (h₀.cls z) = h₁.cls z' :=
   OddDer.homologyEquiv_cls _ _ (posConj h) (posConj_D h e) z z' (Subtype.ext ((posConj_val h z.1).trans hz.symm))
+
+/-- **The isomorphism preserves the parity.** -/
+theorem hbarHomologyEquiv_parity (h : ExpData M₀ F) (e : h₀.H * nexp h = nexp h * h₁.H) (x : h₀.hbarHomology) :
+    hbarHomologyEquiv h h₀ h₁ e (h₀.hbarHomologyParity.σ x) = h₁.hbarHomologyParity.σ (hbarHomologyEquiv h h₀ h₁ e x) :=
+  OddDer.homologyEquiv_parity h₀.oddDer h₁.oddDer (posConj h) (posConj_D h e) (fun f => Subtype.ext ((intertwines_nexp h e).conj_σ f.1).symm) x
+
+/-- **Two Hamiltonians which are related by one exponential**: the monomials of `H₀` and `H₁` lie in `M₀`, and there is a series `F` with the conditions `ExpData M₀ F` such that `H₀ U = U H₁` for `U = :e^F:`. The relation says more than that the homology rings are isomorphic (`ExpRel.isoOverHbar`): it can be read in other completions of the Weyl algebra. -/
+structure ExpRel (M₀ : Set (Mon O)) (h₀ h₁ : HbarHam (hbarPartWHat V K)) : Prop where
+  supp₀ : ∀ m, h₀.H.1 m ≠ 0 → m ∈ M₀
+  supp₁ : ∀ m, h₁.H.1 m ≠ 0 → m ∈ M₀
+  exists_exp : ∃ (F : WHat V K) (h : ExpData M₀ F), h₀.H * nexp h = nexp h * h₁.H
+
+theorem ExpRel.isoOverHbar (r : ExpRel M₀ h₀ h₁) : h₀.IsoOverHbar h₁ :=
+  let ⟨_, h, e⟩ := r.exists_exp
+  ⟨hbarHomologyEquiv h h₀ h₁ e, hbarHomologyEquiv_parity h e⟩
 
 /-- The isomorphism is linear over `ħ`. -/
 theorem hbarHomologyEquiv_ħ_smul (h : ExpData M₀ F) (e : h₀.H * nexp h = nexp h * h₁.H) (x : h₀.hbarHomology) : hbarHomologyEquiv h h₀ h₁ e (HbarT.ħ • x) = HbarT.ħ • hbarHomologyEquiv h h₀ h₁ e x := map_smul _ _ _
