@@ -768,6 +768,7 @@ import SFT.Compactness.ZeroArea
 import SFT.CoordinateChange
 import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
+import SFT.Examples.HamiltonianNonzero
 import SFT.Examples.LiftPrimitive
 import SFT.Examples.MappingTorus
 import SFT.Examples.MappingTorusCoefficient
@@ -793,6 +794,12 @@ import SFT.Examples.PantsMatrix
 import SFT.Examples.PantsOperator
 import SFT.Examples.PantsPlane
 import SFT.Examples.PantsSolution
+import SFT.Examples.PantsUnique
+import SFT.Examples.PantsUniqueDescent
+import SFT.Examples.PantsUniqueForm
+import SFT.Examples.PantsUniqueHol
+import SFT.Examples.PantsUniqueSection
+import SFT.Examples.PantsUniqueTube
 import SFT.Examples.PolarDerivatives
 import SFT.Examples.QuotientManifold
 import SFT.Examples.StripMax
