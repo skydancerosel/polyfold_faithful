@@ -1482,6 +1482,7 @@ import SFT.Orientation.FloorConstants
 import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorCoord
 import SFT.Orientation.FloorCoordGerm
+import SFT.Orientation.FloorCoordSign
 import SFT.Orientation.FloorCoordUnique
 import SFT.Orientation.FloorCoordVar
 import SFT.Orientation.FloorCurveOf
@@ -1543,11 +1544,14 @@ import SFT.Orientation.GermFloors
 import SFT.Orientation.GermGeometry
 import SFT.Orientation.GermInput
 import SFT.Orientation.GermInputs
+import SFT.Orientation.GermInputsTransfer
 import SFT.Orientation.GermNeck
 import SFT.Orientation.GermPath
+import SFT.Orientation.GermPieces
 import SFT.Orientation.GermPoint
 import SFT.Orientation.GermRelated
 import SFT.Orientation.GermRelatedAt
+import SFT.Orientation.GermSetup
 import SFT.Orientation.GermStab
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
