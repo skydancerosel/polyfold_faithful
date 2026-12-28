@@ -10,8 +10,10 @@ Let `y` be a building with one floor near a building with two floors, and let `�
 
 * `CentreSetup.HasLevelDiff S x t`: the element `x` of the chart centred at `y` is related to a glued element with `λ = t`, which satisfies the constraints.
 * **`CentreSetup.HasLevelDiff.eq`**: then `λ = t` also after the passage to the restricted glued family (`DomainVar.exists_restrict`).
-* `CentreSetup.levDiff_shift`: `λ = 0` for the common shift.
-* **`CentreSetup.isFloorGluing`**: so the relations for the levels in `IsFloorGluing` follow, if the glued elements have `λ = κ r'` for the derivative `r'` of the gluing parameter, `κ > 0`.
+* `levDiff_shift`: `λ = 0` for the common shift.
+* `CentreSetup.levD`, `CentreSetup.levD_shift`: `λ` as a linear map on the variables at `y`; `λ = 0` for the common shift.
+
+For one interface `λ = φ'(r) ṙ`, where `φ(r) = e^{1/r} - e` is the gluing profile and `φ' < 0` (`hasLevelDiffFree_iface` in `BreakConstraints`). So `λ` is positive in the direction in which `r` decreases, which is the outward direction at the boundary `r = 0`; this is the condition `lev_param` of `IsFloorGluing`.
 -/
 
 set_option autoImplicit false

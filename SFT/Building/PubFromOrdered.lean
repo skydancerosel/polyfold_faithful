@@ -19,7 +19,7 @@ without orders and without a condition for the height. The step from the first t
   bounded area, have a positive lower bound (`OrderedCompactness.exists_least_area`): the statement for height one gives a limit of a sequence of such pieces, and almost all areas of the sequence are equal to the area of the limit. As `v(c) ≥ -2` for all `c` and `∑ v(c) = 2g - 2 + #N + #P + μ`,
   the number of the pieces is bounded, and each floor has a piece (`OrderedCompactness.exists_height_bound`).
 
-Results: **`pubCompactness_of_ordered`** and **`sftCompactness_of_ordered`**.
+Results: **`pubCompactness_of_ordered`** and **`sftCompactness_of_ordered`**. Their hypothesis `OrderedCompactness J` is proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean` (`orderedCompactness`).
 -/
 
 set_option autoImplicit false

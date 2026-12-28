@@ -9,7 +9,7 @@ Blueprint for the consistent perturbations, 1.1, 1.2. `zeroForms δ` is the mult
 
 The condition on the right is strong: it asks for regularity also at constant maps from surfaces of positive genus. For this reason the statement is no example of a consistent perturbation; it is a check of the conditions (P1)–(P4) and (P6).
 
-* `ConsistentPerturbationIndep δ` (a statement, not proved here): the notion does not depend on the representative of `∂̄_J̃`. Only (P1) and (P5) refer to the representative.
+* `ConsistentPerturbationIndep δ` (the statement): the notion does not depend on the representative of `∂̄_J̃`. Only (P1) and (P5) refer to the representative. It is proved for `n ≥ 2` in `RepresentativeChange.lean` (`consistentPerturbationIndep`).
 -/
 
 set_option autoImplicit false
@@ -138,7 +138,7 @@ theorem consistentPerturbation_zero_iff (hc : ModuliCompact δ) (R : CRRep δ) :
   case maxHeight_ne_zero => exact fun α _ h1 => maxHeight_ne_zero_iff.2 ⟨α, cr_eq_zero_iff.1 (zeroForms_pos.1 h1), rfl⟩
 
 variable (δ) in
-/-- **The notion does not depend on the representative of `∂̄_J̃`** (statement only). (P2)–(P4) and (P6) do not refer to `R`; for (P1) and (P5) the equivalence of two representatives of one section carries sc⁺-multisections and general position from one model to the other. -/
+/-- **The notion does not depend on the representative of `∂̄_J̃`** (the statement; the proof for `n ≥ 2` is `consistentPerturbationIndep` in `RepresentativeChange.lean`). (P2)–(P4) and (P6) do not refer to `R`; for (P1) and (P5) the equivalence of two representatives of one section carries sc⁺-multisections and general position from one model to the other. -/
 def ConsistentPerturbationIndep : Prop :=
   ∀ R R' : CRRep δ, ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions → ⟦R'⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions →
     ∀ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), ConsistentPerturbation R 𝒰 Λ → ConsistentPerturbation R' 𝒰 Λ

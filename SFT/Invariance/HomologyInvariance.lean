@@ -20,9 +20,9 @@ Let `𝒟₀`, `𝒟₁` be two results of the induction over the classes (`Pert
 
 *The base points* of the orbits are those at which the trivializations of the frames `𝔉` start, `𝔉.basePoint`. Each choice of points on the orbits which is the same for all covers of a simple orbit occurs (`exists_orbitFrames_basePoint_eq`).
 
-*What is assumed, and not proved here.*
-* compactness: `SFTCompactness δ`, or `OrderedCompactness J`;
-* orientations: `IsGluedFloors`, the relation of the orientations at two buildings with one floor and at the joined building. It is used at two rigid curves and at a rigid curve and a rigid block.
+*What is assumed.*
+* compactness: `SFTCompactness δ`, or `OrderedCompactness J`. Both are proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean`, and the theorems without this hypothesis are in `SFT/Invariance/CompactnessTheoremCorollaries.lean`;
+* orientations: `IsGluedFloors`, the relation of the orientations at two buildings with one floor and at the joined building. It is used at two rigid curves and at a rigid curve and a rigid block. It is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`.
 
 The continuity `CentreContinuous` of the orientations at the buildings with one floor and no nodes is not assumed: it holds by `centreContinuous_all`.
 
@@ -90,7 +90,7 @@ theorem exists_signs_of_floors (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsDa
 
 /-- **The homology does not depend on the perturbation.** There is a constant `K` which depends only on `Q`, `λ`, `ω`, `J`, with the following property. Let `𝒟₀`, `𝒟₁` be two results of the induction over the classes for the same representative `R` of `∂̄_J̃`, and let `𝔉` be a choice of trivializations and orientations at the periodic orbits. Then, for the signs of the orientations `limDeco`, the homology rings of the two Hamiltonians in the second completion are isomorphic, by an isomorphism which is linear over the powers of `ħ` and of `T`. Only the existence of an isomorphism is stated, no uniqueness and no compatibility with a third perturbation.
 
-Assumed, and not proved here: `SFTCompactness δ`; for the orientations `limDeco` the relation `IsGluedFloors` at a joined building. The data `R`, `𝒟₀`, `𝒟₁`, `𝔉`, `dec` exist by `exists_homologyData_of_ordered`, which assumes `OrderedCompactness J` and says nothing about `IsGluedFloors`. -/
+Assumed: for the orientations `limDeco` the relation `IsGluedFloors` at a joined building, which is proved, `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The hypothesis `SFTCompactness δ` holds by `sftCompactness` in `SFT/Compactness/CompactnessTheorem.lean`. The data `R`, `𝒟₀`, `𝒟₁`, `𝔉`, `dec` exist by `exists_homologyData_of_ordered`, which says nothing about `IsGluedFloors`. -/
 theorem exists_homologyEquiv_of_perturbationData [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (δ : WeightSequence J) (hS : SFTCompactness δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
@@ -111,7 +111,7 @@ theorem exists_homologyEquiv_of_perturbationData [Nonempty Q] (J : H.CompatibleJ
 
 /-- **The homology does not depend on the perturbation**, by the compactness theorem for ordered buildings: `exists_homologyEquiv_of_perturbationData` with `OrderedCompactness J` in place of `SFTCompactness δ`.
 
-Assumed, and not proved here: `OrderedCompactness J`; for the orientations `limDeco` the relation `IsGluedFloors`. The data exist by `exists_homologyData_of_ordered`, which also assumes `OrderedCompactness J` and says nothing about `IsGluedFloors`. -/
+Assumed: for the orientations `limDeco` the relation `IsGluedFloors`, which is proved, `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The hypothesis `OrderedCompactness J` holds by `orderedCompactness` in `SFT/Compactness/CompactnessTheorem.lean`; the statement without it is `exists_homologyEquiv_of_gluedFloors` in `SFT/Invariance/CompactnessTheoremCorollaries.lean`. The data exist by `exists_homologyData_of_ordered`, which says nothing about `IsGluedFloors`. -/
 theorem exists_homologyEquiv_of_perturbationData_of_ordered [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
@@ -125,7 +125,7 @@ theorem exists_homologyEquiv_of_perturbationData_of_ordered [Nonempty Q] (J : H.
   obtain ⟨K, hK⟩ := exists_homologyEquiv_of_perturbationData J hn hN
   exact ⟨K, fun hO δ => hK δ (sftCompactness_of_ordered hn hO δ)⟩
 
-/-- **The data in `exists_homologyEquiv_of_perturbationData` exist**, if `OrderedCompactness J` holds: for each weight sequence `δ` there are a representative `R` of `∂̄_J̃`, a result `𝒟` of the induction over the classes for `R`, frames `𝔉` for the periodic orbits, and decorations of all buildings for the base points of `𝔉`. The statement assumes compactness and says nothing about `IsGluedFloors`: that it holds for some `𝔉` is not proved here. -/
+/-- **The data in `exists_homologyEquiv_of_perturbationData` exist**, if `OrderedCompactness J` holds: for each weight sequence `δ` there are a representative `R` of `∂̄_J̃`, a result `𝒟` of the induction over the classes for `R`, frames `𝔉` for the periodic orbits, and decorations of all buildings for the base points of `𝔉`. The statement says nothing about `IsGluedFloors`; it holds for every `𝔉`, `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The hypothesis on compactness holds by `orderedCompactness` in `SFT/Compactness/CompactnessTheorem.lean`; the statement without it is `exists_homologyData` in `SFT/Invariance/CompactnessTheoremCorollaries.lean`. -/
 theorem exists_homologyData_of_ordered (hn : 2 ≤ n) (hO : OrderedCompactness J) (δ : WeightSequence J) :
     ∃ (R : CRRep δ) (_ : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (𝒟 : BClass H → ClassData δ) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)), PerturbationData R 𝒟 ∧ Nonempty (∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α) := by
   obtain ⟨R, hR⟩ := Quotient.exists_rep (dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)

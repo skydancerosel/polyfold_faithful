@@ -12,7 +12,7 @@ marked points of the presentation at which the curves are smooth.  The statement
 * `LimitData.exists_depth`: for each `ε` there are a depth `d` and `n₀` such that for `n ≥ n₀` the area of each neck beyond the depth `d`, and of the punctured disc of radius `e^{-2πd}` at each marked point, is less than `ε`.
 * `GluedSeq.forget`, `NoNeckLoss.forget`, `LimitData.forget`: the presentation with the marked points `i ∈ ι` only.
 * `HolSeqOn`: the maps are holomorphic near a point, `ν_n` is their `ω`-area there, and their energy is bounded.
-* **`PointLimit J`**: the statement that the maps converge at a point if they converge near it and no area is lost there.  It is a definition; it is not proved here.
+* **`PointLimit J`**: the statement that the maps converge at a point if they converge near it and no area is lost there.  It is a definition; it is proved in `SFT/Compactness/PointLimit.lean` (`pointLimit`).
 * **`LimitData.exists_forget`**: if `PointLimit J` holds, then the added points can be forgotten in the limit data.
 * `LimitData.of_building`: a holomorphic building, as a constant sequence, has limit data.
 -/
@@ -124,7 +124,7 @@ theorem HolSeqOn.mono {J : H.CompatibleJ} {Λ : ℝ} {W W' : Set D.X.S} (h : Hol
   energy := h.energy.mono fun _ h φ hφ A h1 h2 h3 => h φ hφ A h1 h2 (h3.trans (image_mono hW))
 
 /-- **Convergence at a point**, a statement about `J`.  Let `p` be a point which is not nodal, let the maps be holomorphic near `p` with bounded energy, let them converge at the points near `p` other than `p`, and let no area be lost in the punctured disc at `p`.
-Then the limits have values at `p` for which `a_n - σ_n` and `u_n` converge at `p` with all derivatives.  No assumption is made on the limits at `p`.  The statement is not proved here.  It is used for the added points, and it applies to a point at which a sphere was removed. -/
+Then the limits have values at `p` for which `a_n - σ_n` and `u_n` converge at `p` with all derivatives.  No assumption is made on the limits at `p`.  The statement is proved in `SFT/Compactness/PointLimit.lean` (`pointLimit`).  It is used for the added points, and it applies to a point at which a sphere was removed. -/
 def PointLimit (J : H.CompatibleJ) : Prop :=
   ∀ {M : ℕ} {Y : ℕ → NodalSurface M} [∀ n, MeasurableSpace (Y n).S] [∀ n, BorelSpace (Y n).S] (D : GluedSeq Y) (a : ∀ n, (Y n).S → ℝ) (u : ∀ n, (Y n).S → Q) (ν : ∀ n, Measure (Y n).S)
     (σ : ℕ → D.X.S → ℝ) (a₀ : D.X.S → ℝ) (u₀ : D.X.S → Q) (p : D.X.S) (χ : OpenPartialHomeomorph D.X.S ℂ) (Λ : ℝ) (W : Set D.X.S), (∀ n, IsLocallyConstant (σ n)) → p ∉ nodalPts D.X → AttachDisk D.𝒟 p χ → NoLossAt D ν p χ →

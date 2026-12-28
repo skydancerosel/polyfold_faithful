@@ -13,7 +13,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * **`piecesInterleaveOne`**: let `α_i` be buildings of one class with one floor whose trivial cylinders are holomorphic, and let their pieces converge in the space of buildings to buildings `y_c` with holomorphic trivial cylinders. Then the `α_i` converge to a building whose pieces are pieces of the `y_c`.
   The pieces need not be holomorphic.
 * **`piecesInterleave`**: the same for buildings with any number of floors.
-* **`moduliCompact_of_sftCompactness`**: compactness for connected holomorphic buildings gives the compactness of the spaces of holomorphic buildings of all types.
+* **`moduliCompact_of_sftCompactness`**: compactness for connected holomorphic buildings gives the compactness of the spaces of holomorphic buildings of all types. The hypothesis is proved for `2 ≤ n`, `sftCompactness` in `SFT/Compactness/CompactnessTheorem.lean`.
 * **`productsCompact`**: the statement `ProductsCompact R` on the sets of the products of solutions.
 -/
 

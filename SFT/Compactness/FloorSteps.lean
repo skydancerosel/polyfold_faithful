@@ -3,7 +3,7 @@ import SFT.Compactness.FloorForms
 /-!
 # The floors of a limit: the steps of the proof
 
-Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), 10.2.4.  Three statements from which `FloorsExist` follows.  They are definitions.
+Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), 10.2.4.  Three statements from which `FloorsExist` follows.  They are definitions; the proofs are `levelsExist` (`LevelsProof.lean`), `translatesExist` (`CylinderTranslate.lean`) and `insertsExist` (`InsertExists.lean`).
 
 * `IsPreFloored`: the properties of the floors before the insertion of trivial cylinders: at a node over an orbit the other side is on a higher floor, not always on the next one, and the free punctures may be on any floor.
 * **`LevelsExist`**: the floors come from the shifts of the components which are not trivial cylinders, and the trivial cylinders are moved to them.

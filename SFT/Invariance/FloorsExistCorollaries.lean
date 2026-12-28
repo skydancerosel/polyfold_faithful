@@ -13,7 +13,7 @@ The theorems on the Hamiltonian and on the homology assume a compactness theorem
 * **`exists_homologyEquiv_of_perturbationData_of_floorsExist`**: the homology does not depend on the perturbation;
 * `exists_homologyData_of_floorsExist`: the data in these theorems exist.
 
-**The hypotheses.** `LimitHasFloors J` is proved in `limitHasFloors` (`SFT.Compactness.CompactnessTheorem`); the theorems without it are in `SFT.Invariance.CompactnessTheoremCorollaries`. Assumed, and not proved here, is for the theorems on `H H = 0` and on the homology the relation `IsGluedFloors` for the orientations at a joined building. `2 ≤ n` is assumed, where the manifold has dimension `2n - 1`.
+**The hypotheses.** `LimitHasFloors J` is proved in `limitHasFloors` (`SFT.Compactness.CompactnessTheorem`); the theorems without it are in `SFT.Invariance.CompactnessTheoremCorollaries`. The theorems on `H H = 0` and on the homology assume the relation `IsGluedFloors` for the orientations at a joined building; it is proved, `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. `2 ≤ n` is assumed, where the manifold has dimension `2n - 1`.
 -/
 
 set_option autoImplicit false
@@ -47,7 +47,7 @@ variable [CompactSpace Q] {δ : WeightSequence J} {R : CRRep δ} {𝒰 : Set (Bl
 
 /-- **`H H = 0` for the signs of the orientations `limDeco`**, for every consistent perturbation of `∂̄_J̃`.
 
-Assumed, and not proved here: `IsGluedFloors` for the orientations. The hypothesis `LimitHasFloors J` is proved in `limitHasFloors`. -/
+The hypothesis `IsGluedFloors` for the orientations is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The hypothesis `LimitHasFloors J` is proved in `limitHasFloors`. -/
 theorem ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_of_floorsExist (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hfl : LimitHasFloors J) (hN : H.IsNondegenerate) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0))
     (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α) (hg : IsGluedFloors 𝔉.orbPar (fun _ => True) (repOr hn hR 𝔉)) :
     ∃ S : CountSigns R 𝒰 Λ (czParity J) 𝔉.basePoint, S.sgn = signOf (repOr hn hR 𝔉) ∧ S.hamiltonian h hn hR (moduliCompact_of_floorsExist hn hfl δ) hN dec * S.hamiltonian h hn hR (moduliCompact_of_floorsExist hn hfl δ) hN dec = 0 :=
@@ -55,7 +55,7 @@ theorem ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_of_floorsE
 
 /-- **The homology does not depend on the perturbation**: `exists_homologyEquiv_of_perturbationData` with `LimitHasFloors J` in place of `SFTCompactness δ`. The data exist by `exists_homologyData_of_floorsExist`, which says nothing about `IsGluedFloors`.
 
-Assumed, and not proved here: `IsGluedFloors` for the orientations. The hypothesis `LimitHasFloors J` is proved in `limitHasFloors`. -/
+The hypothesis `IsGluedFloors` for the orientations is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The hypothesis `LimitHasFloors J` is proved in `limitHasFloors`. -/
 theorem exists_homologyEquiv_of_perturbationData_of_floorsExist [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (hfl : LimitHasFloors J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)

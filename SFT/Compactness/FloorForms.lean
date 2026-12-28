@@ -12,8 +12,8 @@ Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symp
 * `IsLimitCyl`: a component of the limit which is a trivial cylinder.
 * `UnstableHasEnd`: every unstable component on which `u₀` is constant has an end over an orbit.
 * **`IsFloored`**: the properties of the floors after the insertion.
-* **`FloorsExist`**: the statement that floors exist after passing to a subsequence and to another presentation of the same surfaces. It is a definition.
-* `TranslatesExist`: a statement which is used for it: the shifts of the trivial cylinders can be changed.
+* **`FloorsExist`**: the statement that floors exist after passing to a subsequence and to another presentation of the same surfaces. It is a definition; it follows from `floorsExist_of` (`FloorInduction.lean`) with `levelsExist`, `translatesExist` and `insertsExist`, for closed `Q`, a proper embedding `Φ`, and positive rates which are the same at the two sides of an orbit.
+* `TranslatesExist`: a statement which is used for it: the shifts of the trivial cylinders can be changed. It is proved in `CylinderTranslate.lean` (`translatesExist`).
 -/
 
 set_option autoImplicit false

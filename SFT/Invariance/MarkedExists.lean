@@ -8,7 +8,7 @@ import SFT.Invariance.OrderedCompactnessCorollaries
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.3 and 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 13, 14 and 18.
 
 * **`exists_markedPerturbation`**: between two perturbations which come from the induction over the classes (`PerturbationData`) there is a perturbation for the buildings with a marked sphere, `MarkedPerturbation`;
-* `exists_markedPerturbation_of_ordered`: the same from the compactness theorem for ordered buildings.
+* `exists_markedPerturbation_of_ordered`: the same from the compactness theorem for ordered buildings, `orderedCompactness` in `SFT/Compactness/CompactnessTheorem.lean`.
 
 Orientations are not part of these statements.
 -/
@@ -39,7 +39,7 @@ theorem exists_markedPerturbation (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CR
   let ⟨_, h⟩ := exists_markedData hn hc R hR h₀ h₁
   h.exists_markedPerturbation h₀ h₁ hn hc hR
 
-/-- **The same from the compactness theorem for ordered buildings**, which is assumed (`OrderedCompactness J`) and not proved here. -/
+/-- **The same from the compactness theorem for ordered buildings**, `OrderedCompactness J`. This hypothesis is proved for `2 ≤ n`, `orderedCompactness` in `SFT/Compactness/CompactnessTheorem.lean`. -/
 theorem exists_markedPerturbation_of_ordered (hn : 2 ≤ n) (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
     {𝒟₀ 𝒟₁ : BClass H → ClassData δ} (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) :
     ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), MarkedPerturbation R (unionU 𝒟₀) (unionΛ 𝒟₀) (unionU 𝒟₁) (unionΛ 𝒟₁) 𝒰 Λ :=

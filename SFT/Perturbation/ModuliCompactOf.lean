@@ -11,7 +11,7 @@ import SFT.Building.CompactModuli
 
 Source: Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 12.3 and 18.1; Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory* (arXiv math/0308183), Theorem 10.1 and Chapters 8 and 9.
 
-The compactness theorem for connected buildings and the interleaving of limits give compactness for all types.
+The compactness theorem for connected buildings and the interleaving of limits give compactness for all types. Both hypotheses are proved for `2 ≤ n`: `sftCompactness` in `SFT/Compactness/CompactnessTheorem.lean` and `piecesInterleave` in `SFT/Building/InterleaveAssembly.lean`.
 
 * `exists_piece_bounds`: near a building the number of the pieces on the floors is bounded, and only finitely many invariants occur for them;
 * **`moduliCompact_of_connected`**: `ModuliCompactConnected δ → PiecesInterleave δ → ModuliCompact δ`;

@@ -7,7 +7,7 @@ import SFT.Perturbation.InductionClasses
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 3.4 and 3.5; Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), Section 2.2: the
 Hamiltonian `H` is a formal sum over the classes of curves; here it is shown that below a given bound only finitely many classes occur.
 
-Let `Q` be closed, all periodic orbits non-degenerate, and let the spaces of holomorphic buildings be compact (`ModuliCompact`).
+Let `Q` be closed, all periodic orbits non-degenerate, and let the spaces of holomorphic buildings be compact (`ModuliCompact`). The last condition holds for `2 ≤ n` by `moduliCompact` in `SFT/Compactness/CompactnessTheorem.lean`.
 
 * `Building.card_small_genera_le`: the number of the connected pieces of genus `≤ 1` of a holomorphic building of area `≤ A` is at most `m + #N + #P + A/ħ`.
 * **`ModuliCompact.finite_types_le`**: for given `χ`, `m`, `N`, `P` and `A` only finitely many types of holomorphic buildings with area `≤ A` occur. (`ModuliCompact.finite_types` is for one area.)

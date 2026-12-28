@@ -13,6 +13,8 @@ smooth convergence of the complex structures away from finitely many points, uni
 * **`PubLim.convergesTo`**: a sequence with `PubLim` and bounded area converges in the sense of `Building.ConvergesTo`.
 * **`PubCompactness`**: compactness with the published convergence, for connected buildings of a fixed type with bounded area.
 * **`sftCompactness_of`**: `PubCompactness` implies `SFTCompactness`, for every weight sequence.
+
+`PubCompactness J` is a definition. For `2 ≤ n` and non-degenerate periodic orbits it holds by `orderedCompactness` (`SFT/Compactness/CompactnessTheorem.lean`) and `pubCompactness_of_ordered` (`SFT/Building/PubFromOrdered.lean`).
 -/
 
 set_option autoImplicit false
@@ -94,7 +96,7 @@ theorem PubLim.convergesTo (hm : 2 ≤ m) (δ : WeightSequence J) {X : NodalSurf
 omit [T2Space Q] [CompactSpace Q] in
 /-- **Compactness with the published convergence**, [BEHWZ], Theorem 10.1: a sequence of connected `J̃`-holomorphic stable buildings with the same arithmetic genus `g`, the same number `μ` of marked points, the same periodic orbits `G⁻`, `G⁺` at the free
 punctures, and `∫ u*ω ≤ A`, has a subsequence which converges in the sense of `PubLim` to a connected `J̃`-holomorphic stable building.  The bound of the energy in the text is replaced here by the bound of the area and by fixed periodic orbits, see 5.13 there; the
-marked points and the punctures have no order. -/
+marked points and the punctures have no order.  This is the statement; for the proof see the beginning of the file. -/
 def PubCompactness (J : H.CompatibleJ) : Prop :=
   ∀ (g : ℤ) (μ : ℕ) (Gm Gp : Multiset (OrbitsStar H)) (A : ℝ) (Z : ℕ → NodalSurface 0) (Bn : ∀ n, BuildingData H (NodedSurface.ofNodal (Z n))),
     (∀ n, (Bn n).IsPubBuilding J ∧ (Z n).arithGenus = g ∧ (Bn n).mark.ncard = μ ∧ labels (Bn n).neg (Bn n).orbit = Gm ∧ labels (Bn n).pos (Bn n).orbit = Gp ∧ (NodedSurface.ofNodal (Z n)).surfaceIntegral (pullOm H.om (Bn n).u) ≤ A) →

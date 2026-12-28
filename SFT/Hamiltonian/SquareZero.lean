@@ -9,7 +9,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 * `indOdd_czParity`: the parity condition for `CZ(γ) + n - 3`, from the index formula;
 * **`ConsistentPerturbation.hamiltonian_mul_self`**: let `Λ` be a consistent perturbation of `∂̄_J̃`, and `S` a system of signs of its linearized branches (`OrientationSigns`). Then the Hamiltonian of the signed counts of the rigid curves satisfies `H H = 0`. The additivity of the index and its parity are theorems, so the hypotheses are
-  `2 ≤ n` for `dim Q = 2 n - 1`, the nondegeneracy, the compactness of the spaces of stable holomorphic buildings, `ConsistentPerturbation` and `OrientationSigns`.
+  `2 ≤ n` for `dim Q = 2 n - 1`, the nondegeneracy, the compactness of the spaces of stable holomorphic buildings (proved: `moduliCompact` in `SFT/Compactness/CompactnessTheorem.lean`), `ConsistentPerturbation` and `OrientationSigns`.
 * `PerturbationData.hamiltonian_mul_self`: the same for the perturbation of the induction over the classes.
 
 *The conditions on the signs can be satisfied.*

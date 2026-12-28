@@ -21,7 +21,7 @@ Let `Λ₀` and `Λ₁` be two consistent perturbations of `∂̄_J̃`. They are
 * `IsGenericValue R 𝒰 Λ q₀`: every rigid block over `q₀` is isolated among the rigid blocks over `q₀`. **`MarkedPerturbation.finite_rigidBlocks`**: then every class contains finitely many of them.
 * **`MarkedPerturbation.blockCount`**: signed weights of the rigid blocks over a generic value `q₀` form a `BlockCount` for the parity of the Conley–Zehnder index; **`MarkedPerturbation.isHol_blockCount`**, **`MarkedPerturbation.isNormalized_blockCount`**: the conditions of the invariance theorem on the blocks.
 
-*What is assumed*: the perturbation itself (its existence is not proved here), the generic value `q₀`, and the signed weights with their behaviour under isomorphisms and changes of the decorations (`DecoWeight`), which comes from the orientations; for the normalization the weight `1` of the constant sphere. The boundary identity with one block is not treated here.
+*What is assumed*: the perturbation itself (it exists for data from the induction, `exists_markedPerturbation` in `SFT/Invariance/MarkedExists.lean`), the generic value `q₀`, and the signed weights with their behaviour under isomorphisms and changes of the decorations (`DecoWeight`), which comes from the orientations; for the normalization the weight `1` of the constant sphere. The boundary identity with one block is not treated here.
 -/
 
 set_option autoImplicit false
@@ -77,7 +77,7 @@ structure MarkedPerturbation (R : CRRep δ) (𝒰₀ : Set (BldSpace δ)) (Λ₀
 /-- **A rigid block over `q₀`**: a solution `b ⊔ c` with `ind D = 2 n`, that is `ind b = 0`, where the marked sphere `c` has the value `q₀`. -/
 def IsRigidBlock (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (q₀ : Q) (β : Building H 3 (δ.δ 0).δ) : Prop := IsSolutionFor 𝒰 Λ β ∧ HasInd R β (2 * n) ∧ β.HasMarkValue q₀
 
-/-- **A generic value `q₀`**: the rigid blocks over `q₀` are isolated. The solutions with `ind D = 2 n` form a weighted branched space of dimension `2 n - 1 = dim Q`, so this is expected for almost all `q₀`, by Sard's theorem for the value of the marked sphere; the existence of a generic value is not proved here. -/
+/-- **A generic value `q₀`**: the rigid blocks over `q₀` are isolated. The solutions with `ind D = 2 n` form a weighted branched space of dimension `2 n - 1 = dim Q`, so this is expected for almost all `q₀`, by Sard's theorem for the value of the marked sphere; generic values are dense by `MarkedPerturbation.dense_regular`. -/
 def IsGenericValue (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (q₀ : Q) : Prop :=
   ∀ β : Building H 3 (δ.δ 0).δ, IsRigidBlock R 𝒰 Λ q₀ β → ∀ᶠ z in @nhds (BldSpace δ) _ (buildingClass δ β), ∀ γ : Building H 3 (δ.δ 0).δ, buildingClass δ γ = z → IsRigidBlock R 𝒰 Λ q₀ γ → buildingClass δ γ = buildingClass δ β
 

@@ -16,8 +16,8 @@ import SFT.Perturbation.ModuliCompactOf
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 12.3, 13 and 18; blueprint for the consistent perturbations, 5.4, 5.5.
 
-`Q` is closed, of dimension `2 n - 1` with `n ≥ 2`. The eight statements `StepStatements R` of the induction step hold for every representative `R` of `∂̄_J̃`. So the compactness theorem for connected holomorphic buildings, `SFTCompactness δ`, is the only hypothesis.
-It follows from `PubCompactness J`, the theorem of Bourgeois, Eliashberg, Hofer, Wysocki and Zehnder with the convergence as defined there (`sftCompactness_of`); the statements of this file with that hypothesis are in `PubCompactnessPerturbation.lean`.
+`Q` is closed, of dimension `2 n - 1` with `n ≥ 2`. The eight statements `StepStatements R` of the induction step hold for every representative `R` of `∂̄_J̃`. So the compactness theorem for connected holomorphic buildings, `SFTCompactness δ`, is the only hypothesis. It is proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean` (`sftCompactness`); the statement without it is `exists_consistentPerturbation_of_closed` in `SFT/Invariance/CompactnessTheoremCorollaries.lean`.
+Here it is kept as a hypothesis. It follows from `PubCompactness J`, the theorem of Bourgeois, Eliashberg, Hofer, Wysocki and Zehnder with the convergence as defined there (`sftCompactness_of`); the statements of this file with that hypothesis are in `PubCompactnessPerturbation.lean`.
 The relation to the text is explained in `SFT/Building/CompactnessHypothesis.lean`, c1 to c7. A weight sequence `δ` exists if and only if all periodic orbits are non-degenerate, so this is assumed as well.
 
 * **`stepStatements`**: the statements of the induction step.

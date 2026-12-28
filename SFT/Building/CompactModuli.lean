@@ -11,6 +11,8 @@ The space of stable buildings is metrizable (`PolyfoldData.metrizable`), so comp
 * **`CompactForType.isCompact`**: compactness for the type `τ` and the area `A` gives that the classes of the `J̃`-holomorphic buildings of type `τ` with area at most `A` are a compact set.
 * **`SFTCompactnessAll.moduliCompact`**: `SFTCompactnessAll δ → ModuliCompact δ`.
 * `ModuliCompactConnected δ`: the statement `ModuliCompact δ` for the types of connected buildings. **`SFTCompactness.moduliCompactConnected`**: it follows from `SFTCompactness δ`.
+
+`SFTCompactness δ` and `ModuliCompact δ` are proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean` (`sftCompactness`, `moduliCompact`).
 -/
 
 set_option autoImplicit false

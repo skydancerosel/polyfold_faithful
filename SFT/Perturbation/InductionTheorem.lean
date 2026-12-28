@@ -12,7 +12,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * **`exists_isGood`**: from the step for all classes with holomorphic buildings before or in them, there are data for all classes at once. The data are constructed by well-founded recursion with choices; the data of a class are not changed at the later steps.
 * **`exists_consistentPerturbation`**: the step for these classes gives a consistent perturbation.
 
-The step itself is not proved here.
+The step itself is not proved in this file; it is `inductionStep` in `InductionStepProof.lean`, with `stepStatements` in `InductionAssembly.lean`.
 -/
 
 set_option autoImplicit false
@@ -234,7 +234,7 @@ theorem consistentPerturbation_union (hR : R.S.A.E.IsScFredholmSectionFunctor R.
 
 end Union
 
-/-- **Consistent perturbations from the induction step.** Let `Q` be a closed manifold of dimension `2 n - 1`, `n ≥ 2`, with a stable Hamiltonian structure, and assume the compactness of the spaces of holomorphic buildings of bounded type and area. If the induction step, with the straightening `stdRho`, holds for every class `a` for which there is a holomorphic building with the invariants of `a`, then every representative of `∂̄_J̃` has a consistent perturbation over an open neighbourhood of the holomorphic buildings. -/
+/-- **Consistent perturbations from the induction step.** Let `Q` be a closed manifold of dimension `2 n - 1`, `n ≥ 2`, with a stable Hamiltonian structure, and assume the compactness of the spaces of holomorphic buildings of bounded type and area (`ModuliCompact δ`, proved for `n ≥ 2` in `SFT/Compactness/CompactnessTheorem.lean`). If the induction step, with the straightening `stdRho`, holds for every class `a` for which there is a holomorphic building with the invariants of `a`, then every representative of `∂̄_J̃` has a consistent perturbation over an open neighbourhood of the holomorphic buildings. -/
 theorem exists_consistentPerturbation (hn : 2 ≤ n) (hc : ModuliCompact δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
     (hstep : ∀ a ∉ emptyClasses δ, InductionStep R stdRho a) : ∃ (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0), ConsistentPerturbation R 𝒰 Λ := by
   obtain ⟨𝒟, h0, hg⟩ := exists_isGood hc hstep

@@ -16,7 +16,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 * **`BlockSigns.blockBoundaryIdentity`**: the boundary identity with one block;
 * `BlockSigns.ofNoRigid`: the conditions can be satisfied.
 
-*Hypotheses.* `MarkedPerturbation`; `ConsistentPerturbation` for `Λ₀` and `Λ₁`; `NoLowIndex` and `IsGenericValue` for `q₀`; compactness; the signs. For the finite counts it is sufficient that `q₀` is generic, that is, the rigid blocks and the boundary points over `q₀` are isolated. Signs with the condition `stokes` are to be expected only for a regular value `q₀` (`IsRegularValue`, `SFT/Invariance/RegularValue.lean`): for the map `x ↦ x²` the value `0` is isolated, but a count of its preimages is not a degree. No interior regularity of the solutions with `ind D = 2 n + 1` is used outside of the condition `stokes`.
+*Hypotheses.* `MarkedPerturbation`; `ConsistentPerturbation` for `Λ₀` and `Λ₁`; `NoLowIndex` and `IsGenericValue` for `q₀`; compactness (`ModuliCompact`, proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean`); the signs. For the finite counts it is sufficient that `q₀` is generic, that is, the rigid blocks and the boundary points over `q₀` are isolated. Signs with the condition `stokes` are to be expected only for a regular value `q₀` (`IsRegularValue`, `SFT/Invariance/RegularValue.lean`): for the map `x ↦ x²` the value `0` is isolated, but a count of its preimages is not a degree. No interior regularity of the solutions with `ind D = 2 n + 1` is used outside of the condition `stokes`.
 -/
 
 set_option autoImplicit false

@@ -9,7 +9,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 `centreOrx` is the orientation at a smooth object whose building has one floor and no nodes, for a decoration of the building. Here it is extended to all smooth objects by the limit `limOrx`.
 
-* The morphisms carry `centreOrx` to `centreOrx` (`centreNatural`). **`CentreContinuous`**: `z ↦ centreOrx(z, T_z d)` is continuous near each point. It is a hypothesis here.
+* The morphisms carry `centreOrx` to `centreOrx` (`centreNatural`). **`CentreContinuous`**: `z ↦ centreOrx(z, T_z d)` is continuous near each point. It is a hypothesis here; it holds by `centreContinuous_all`.
 * `floorOrx`: `centreOrx` as a function on all smooth objects. `isFloorOrientation_floorOrx`: with this hypothesis it satisfies `IsFloorOrientation`.
 * **`decoOrx`**: the orientation at every smooth object `x`, for a decoration of the building over `x` in a trivialization `T`.
   * `decoOrx_eq_centreOrx`: at a building with one floor and no nodes it is `centreOrx`.

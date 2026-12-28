@@ -11,7 +11,7 @@ Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in symp
   space of stable buildings, with the topology of the polyfold structure.
 * **`CompactForType.exists_tendsto`**: every sequence of `J̃`-holomorphic buildings of type `τ` with area at most `A` has a subsequence whose classes converge to the class of a `J̃`-holomorphic building of type
   `τ` with area at most `A`, if compactness holds for `τ` and `A`.
-* **`SFTCompactness.exists_tendsto`**: this for all types of connected buildings.
+* **`SFTCompactness.exists_tendsto`**: this for all types of connected buildings. Its hypothesis is proved for `2 ≤ n`, `sftCompactness` in `SFT/Compactness/CompactnessTheorem.lean`.
 -/
 
 set_option autoImplicit false

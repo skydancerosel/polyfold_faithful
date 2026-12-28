@@ -14,7 +14,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 * **`ConsistentPerturbation.exists_countSigns`**: the signs of the orientations `limDeco` are `CountSigns`;
 * **`ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self`**: `H H = 0` for these signs.
 
-*Hypothesis on the orientations, not proved here*: `IsGluedFloors` for all buildings with one floor. The continuity `CentreContinuous` at the buildings with one floor and no nodes holds by `centreContinuous_all`.
+*Hypothesis on the orientations*: `IsGluedFloors` for all buildings with one floor. It is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The other hypothesis `ModuliCompact δ` is proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean` (`moduliCompact`). The continuity `CentreContinuous` at the buildings with one floor and no nodes holds by `centreContinuous_all`.
 -/
 
 set_option autoImplicit false
@@ -74,7 +74,7 @@ end ConsistentPerturbation
 
 The base points are those of the frames `𝔉`. For each `δ` there are frames `𝔉` and decorations `dec` (`exists_orbitFrames_deco`), and each choice of points on the orbits which is the same for all covers of a simple orbit is `𝔉.basePoint` for some `𝔉` (`exists_orbitFrames_basePoint_eq`).
 
-Assumed, and not proved here: the compactness of the spaces of holomorphic buildings `ModuliCompact δ`, and `IsGluedFloors` for the orientations. The two existence statements do not contain these two hypotheses, and nothing is said about whether these hold. -/
+The hypothesis `IsGluedFloors` for the orientations is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. The two existence statements do not contain it. The compactness of the spaces of holomorphic buildings, `ModuliCompact δ`, is a hypothesis here and holds by `moduliCompact` in `SFT/Compactness/CompactnessTheorem.lean`; the statement without it is `ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_of_gluedFloors` in `SFT/Invariance/CompactnessTheoremCorollaries.lean`. -/
 theorem ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
     (hg : IsGluedFloors 𝔉.orbPar (fun _ => True) (limDeco hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint)) :
     ∃ S : CountSigns R 𝒰 Λ (czParity J) 𝔉.basePoint, S.sgn = signOf (limDeco hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint) ∧

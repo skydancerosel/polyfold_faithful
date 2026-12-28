@@ -7,7 +7,7 @@ import SFT.Orientation.GermNeckSignNear
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), §18.3–18.4; Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), §1.8.
 
 * **`hasNecks`**: the statement `HasNecks` holds.
-* **`HasOwnInputs.of_coords`**: so `HasOwnInputs` follows from `HasOwnCoords`, the statement on the coordinates of the two floors, which is a hypothesis here.
+* **`HasOwnInputs.of_coords`**: so `HasOwnInputs` follows from `HasOwnCoords`, the statement on the coordinates of the two floors, which is a hypothesis here and is proved in `SFT/Orientation/OwnParts.lean` (`hasOwnCoords`).
 -/
 
 set_option autoImplicit false

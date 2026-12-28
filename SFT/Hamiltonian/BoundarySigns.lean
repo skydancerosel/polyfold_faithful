@@ -15,7 +15,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 * **`OrientationSigns.boundaryIdentityAt`**: the boundary identity;
 * **`OrientationSigns.hamiltonian_mul_self`**: `H H = 0` for the Hamiltonian of the signed counts.
 
-*Hypotheses.* The structure is nondegenerate; the spaces of stable holomorphic buildings are compact (`ModuliCompact`); `ConsistentPerturbation`; the index is additive (`IndexAdditive`) and has the parity given by the ends (`IndOdd`); the signs satisfy `OrientationSigns`.
+*Hypotheses.* The structure is nondegenerate; the spaces of stable holomorphic buildings are compact (`ModuliCompact`, proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean`); `ConsistentPerturbation`; the index is additive (`IndexAdditive`) and has the parity given by the ends (`IndOdd`); the signs satisfy `OrientationSigns`.
 -/
 
 set_option autoImplicit false

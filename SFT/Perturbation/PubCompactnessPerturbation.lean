@@ -7,7 +7,8 @@ import SFT.Building.PubCompactness
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 12.3, 13 and 18.  Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), Theorem 10.1.
 
 `Q` is closed, of dimension `2 n - 1` with `n ≥ 2`.  In `InductionAssembly.lean` the hypothesis is `SFTCompactness δ`, with convergence in coordinates on the necks and exponential rates `δ₀` at the punctures.  By `sftCompactness_of` it follows from
-`PubCompactness J`, with the convergence of [BEHWZ], 4.5 and 7.3.  This hypothesis does not depend on `δ` and contains no rates.
+`PubCompactness J`, with the convergence of [BEHWZ], 4.5 and 7.3.  This hypothesis does not depend on `δ` and contains no rates.  It holds by `orderedCompactness` (`SFT/Compactness/CompactnessTheorem.lean`) and `pubCompactness_of_ordered`;
+the statement without a hypothesis on compactness is `exists_consistentPerturbation_of_closed` in `SFT/Invariance/CompactnessTheoremCorollaries.lean`.
 
 * **`exists_perturbationData_of_pubCompactness`**, **`exists_consistentPerturbation_of_pubCompactness`**.
 -/

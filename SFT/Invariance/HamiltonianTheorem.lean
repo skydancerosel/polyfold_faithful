@@ -12,10 +12,10 @@ Let `Q` be a closed manifold of dimension `2n - 1`, `2 ≤ n`, with a stable Ham
 * **`isGluedFloors_limDeco`**: the orientations of `∂̄_J̃` at two buildings with one floor and at the building which is joined from them satisfy the gluing relation, also for floors with nodes.
 * **`ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_eq_zero`**: `H H = 0` for every consistent perturbation.
 * **`exists_hamiltonian_mul_self_eq_zero`**: for each weight sequence the data exist, and so there is a Hamiltonian with `H H = 0`.
-* **`exists_homologyEquiv_perturbation`**: the homology rings of two perturbations are isomorphic.
+* **`exists_homologyEquiv_perturbation`**: the homology rings of two perturbations which come from the induction (`PerturbationData`) are isomorphic. The powers of `ħ` are inverted in these rings; see below.
 
 **The meaning of the signs.** `H` is the sum over the classes of the rigid curves `α`, that is of the connected solutions without marked points with `ind D = 1` (the translations are not divided out), of
-`(1/#Aut α) σ(α) (-1)^{b(N)} q^N p^P ħ^{g-1} T^A`; curves with an end at a bad orbit are left out. The number `σ(α)` is the sum of `w s(L)` over the branches of the perturbation through `α`, where `w` is the weight of the branch and `L` its linearization, an isomorphism. The sign `s(L)` is `1` if the orientation
+`(1/#Aut α) σ(α) (-1)^{b(N)} q^N p^P ħ^{g-1} T^A`; curves with an end at a bad orbit are left out. Here `A` is the real number `∫ u*ω` of the curve, `g` is the arithmetic genus, and the curves may have nodes. The number `σ(α)` is the sum of `w s(L)` over the branches of the perturbation through `α`, where `w` is the weight of the branch and `L` its linearization, an isomorphism. The sign `s(L)` is `1` if the orientation
 `o(x, d)` of `∂̄_J̃` at `x` is the canonical one of the isomorphism `L`, and `-1` if it is the opposite one (`isoSign`). The orientations `o(x, d)` are chosen before the perturbation, at all smooth objects `x` and for all decorations `d` of the building over `x`: at a curve without nodes `o(x, d)` comes from the orientations at its ends which are part of the frames `𝔉`, in the order of `d`, and it is continued along
 paths to the other objects (`limDeco`; `repOr hn hR 𝔉` is this choice for `R`). The equation `S.sgn = signOf (repOr hn hR 𝔉)` says that the signs in `H` are these. So `H` is not a count with arbitrary signs for which `H H = 0` holds: `CountSigns.eq_of_sgn_eq` shows that `S`, and so `H`, is determined by this equation, and
 `CountSigns.rigidCount_eq_branchSum` is the formula for `σ(α)`.
@@ -25,6 +25,13 @@ paths to the other objects (`limDeco`; `repOr hn hR 𝔉` is this choice for `R`
 * `J`, the weight sequence `δ`, the representative `R` of `∂̄_J̃` and the frames `𝔉` are the same for the two perturbations in `exists_homologyEquiv_perturbation`. Their change is not treated.
 * `exists_homologyEquiv_perturbation` asserts that an isomorphism exists, linear over the powers of `ħ` and of `T`. It does not name one, and says nothing on uniqueness, on compositions, or on gradings.
 * There are no statements on symplectic cobordisms and the maps which they induce.
+
+**Differences from Eliashberg–Givental–Hofer.**
+* They take the homology of `[H, ·]` on an algebra with the powers `ħ^g`, `g ≥ 0`. Here `ħ` is invertible, in the algebra of `H` and in the completion in which the homology is taken. So `exists_homologyEquiv_perturbation` says nothing on elements which a power of `ħ` annihilates in their homology.
+* Their coefficients contain the group algebra of `H₂(Q)`, and a curve is recorded by its class. Here the variable `T` records only the number `A = ∫ u*ω`.
+* The coefficients are rational.
+* The factor `(-1)^{b(N)}` does not occur in their formula. It belongs to our choice of the order of the ends: with this choice of orientations it is the factor for which the gluing relation gives `H H = 0`. The substitution `q_γ ↦ (-1)^{|γ|} q_γ` removes it.
+* `exists_homologyEquiv_perturbation` is stated for the perturbations of `PerturbationData`, and `H H = 0` for every `ConsistentPerturbation`.
 -/
 
 set_option autoImplicit false

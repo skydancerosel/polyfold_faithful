@@ -10,7 +10,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `val_dOp_local`, `val_modL_local`: the operator `∂_s + J ∂_t + S` is local, and the columns of the model are zero for `|s| ≥ 1`.
 * `val_cutE`: the values of the cut-off operators.
 * `EndTriple.sev_e_r`, `EndRes.ev_f_q`: `e r h = χ² h` and `e' r' ξ = χ² ξ`.
-* `ev_pairF`, `sev_pairE_pairR`, `ev_pairF_pairQ`, `pairF_pairQ`, `cutE_pairQ`: the restrictions and the extensions of a pair are inverse to each other in the neck.
+* `ev_pairF`, `sev_pairE_pairR`, `ev_pairF_pairQ`: the restrictions and the extensions of a pair are inverse to each other in the neck.
 -/
 
 set_option autoImplicit false

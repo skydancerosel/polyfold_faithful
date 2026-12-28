@@ -10,7 +10,7 @@ Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symp
 * `IsPreFloored.exists_gap`: if a cylinder is missing, there is a place for one, on a floor over the same floor of `B_n`.
 * `IsPreFloored.insert`: the conditions after the insertion.  No floor is added, so each floor keeps a component which is not a trivial cylinder.
 * **`exists_floored`**: after `jumps` insertions, a number which does not depend on `n`, there are floors.
-* **`floorsExist_of`**: `LevelsExist`, `TranslatesExist` and `InsertsExist` give `FloorsExist`.
+* **`floorsExist_of`**: `LevelsExist`, `TranslatesExist` and `InsertsExist` give `FloorsExist`. The three hypotheses are proved in `LevelsProof.lean`, `CylinderTranslate.lean` and `InsertExists.lean`.
 -/
 
 set_option autoImplicit false

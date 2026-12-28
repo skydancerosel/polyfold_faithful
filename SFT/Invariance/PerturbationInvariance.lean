@@ -17,9 +17,9 @@ Let `Λ₀`, `Λ₁` be two consistent perturbations of `∂̄_J̃` with signs `
 
 *What is fixed*: `(λ, ω)`, `J`, the weights `δ`, the representative `R` of the bundle, the base points on the orbits and the orientations at the orbits.
 
-*What is assumed*: compactness for connected buildings (`SFTCompactness`); the perturbation `Λ`; the signs with their properties (`CountSigns`, `BlockSigns`). Regular values exist (`MarkedPerturbation.dense_regular`), but the signs are given for the chosen value. The signs `S₀` and `S₁` have to come from the same orientations at the orbits: see `BlockSigns` for an example where there is no `S`.
+*What is assumed*: compactness for connected buildings (`SFTCompactness`), which is proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean`; the perturbation `Λ`; the signs with their properties (`CountSigns`, `BlockSigns`). Regular values exist (`MarkedPerturbation.dense_regular`), but the signs are given for the chosen value. The signs `S₀` and `S₁` have to come from the same orientations at the orbits: see `BlockSigns` for an example where there is no `S`.
 
-*What is not proved*: that such `Λ` and `S` exist. For arbitrary consistent perturbations `Λ₀`, `Λ₁` this is not to be expected; it is to be expected for perturbations with the data of the induction (`PerturbationData`), which are extended from class to class. The element `U` depends on `Λ`, `q₀` and `S`, and it is not shown that the isomorphism of the homology is independent of them. Changes of `δ`, of `J` and of `(λ, ω)` are not treated here.
+*What is not proved here*: that such `Λ` and `S` exist. For arbitrary consistent perturbations `Λ₀`, `Λ₁` this is not to be expected. For perturbations with the data of the induction (`PerturbationData`), which are extended from class to class, `Λ` exists by `exists_markedPerturbation` in `SFT/Invariance/MarkedExists.lean`, and the comparison without further hypotheses is `exists_homologyEquiv_perturbation` in `SFT/Invariance/HamiltonianTheorem.lean`. The element `U` depends on `Λ`, `q₀` and `S`, and it is not shown that the isomorphism of the homology is independent of them. Changes of `δ`, of `J` and of `(λ, ω)` are not treated here.
 -/
 
 set_option autoImplicit false

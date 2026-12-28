@@ -5,7 +5,7 @@ import SFT.Building.PubLim
 /-!
 # The compactness theorem for buildings with ordered points and bounded energy: the statement
 
-Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), Theorem 10.1, with the definitions of 5.3, 7.1, 7.2 and 7.3.  This file contains definitions only.
+Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), Theorem 10.1, with the definitions of 5.3, 7.1, 7.2 and 7.3.  This file contains definitions only; the theorem is `orderedCompactness` in `SFT/Compactness/CompactnessTheorem.lean`, for `2 ≤ n`.
 
 Theorem 10.1, in our words: for a symmetric cylindrical `J` on `ℝ × V`, adjusted to `ω`, and for `g`, `μ` and `E`, the space of the stable holomorphic buildings of genus `g` with `μ` marked points, of any height and with any numbers of positive and
 negative punctures, and of energy at most `E`, is compact.  The space is metrizable, so this is a statement on sequences, as at the beginning of the proof in 10.1.
@@ -15,7 +15,7 @@ negative punctures, and of energy at most `E`, is compact.  The space is metriza
 * `OrderedBuilding.IsStable`: Stab 1 on each level, and Stab 2.
 * `OrderedBuilding.HasSignature g μ`: the stable connected buildings of genus `g` with `μ` marked points.
 * `OrderedBuilding.LimitOf`: the convergence of 7.3 for ordered buildings.
-* **`OrderedCompactness J`**: Theorem 10.1 for non-degenerate periodic orbits.
+* **`OrderedCompactness J`**: the statement of Theorem 10.1 for non-degenerate periodic orbits.
 
 **How the definitions are related to the text.**
 
@@ -127,7 +127,8 @@ end OrderedBuilding
 /-! ## 3. The statement -/
 
 /-- **The compactness theorem**, [BEHWZ], Theorem 10.1, for non-degenerate periodic orbits, as a statement: each sequence of stable connected holomorphic buildings of genus `g` with `μ` ordered marked points, ordered free punctures, energy at
-most `Λ` and bounded height has a subsequence which converges to a stable connected holomorphic building of genus `g` with `μ` marked points.  The relation to the text is explained at the beginning of the file. -/
+most `Λ` and bounded height has a subsequence which converges to a stable connected holomorphic building of genus `g` with `μ` marked points.  The relation to the text is explained at the beginning of the file.
+The statement is proved for `2 ≤ n`, `orderedCompactness` in `SFT/Compactness/CompactnessTheorem.lean`. -/
 def OrderedCompactness [T2Space Q] [CompactSpace Q] (J : H.CompatibleJ) : Prop :=
   H.IsNondegenerate → ∀ (g : ℤ) (μ : ℕ) (Λ : ℝ) (F : ℕ → OrderedBuilding H J), (∀ n, (F n).HasSignature g μ ∧ (F n).B.EnergyLE Λ) → (∃ N : ℕ, ∀ n, (F n).B.top ≤ N) →
     ∃ κ : ℕ → ℕ, StrictMono κ ∧ ∃ F₀ : OrderedBuilding H J, F₀.HasSignature g μ ∧ F₀.LimitOf fun n => F (κ n)

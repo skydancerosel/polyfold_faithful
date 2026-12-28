@@ -8,7 +8,7 @@ import SFT.Building.LimitFamily
 F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, E. Zehnder, *Compactness results in Symplectic Field Theory*, Geometry & Topology 7 (2003), 799–888, cited as [BEHWZ]: Theorem 10.1,
 with the definitions of Sections 2, 4.4, 4.5, 5.3, 7.1 to 7.3. Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Theorem 3.4, last sentence.
 
-This file contains definitions and remarks; compactness itself is a hypothesis.
+This file contains definitions and remarks. The statement `SFTCompactness δ` is proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean` (`sftCompactness`).
 
 * **`GeometricLim`**, **`Building.ConvergesTo`**: convergence of buildings as in [BEHWZ], 7.3, along an ultrafilter.
 * **`CompactForType δ τ A`**: every sequence of `J̃`-holomorphic buildings of type `τ` and area at most `A` has a subsequence which converges to a `J̃`-holomorphic building of type `τ`.
@@ -17,9 +17,10 @@ This file contains definitions and remarks; compactness itself is a hypothesis.
 Remarks: `BuildingLim.toGeometricLim`, `GlueSeq.convergesTo`: the convergence of glued buildings is stronger; `exists_convergesTo_ellipsoid`: an example in which a floor breaks;
 `WeightSequence.isNondegenerate`; `SFTCompactnessAll.connected`; `CompactForType.exists_ultrafilter`.
 
-**How the hypothesis is related to [BEHWZ], Theorem 10.1.** `SFTCompactness δ` follows from compactness with the convergence of [BEHWZ], 4.5 and 7.3, `PubCompactness J`; this is `sftCompactness_of` in
+**How the statement is related to [BEHWZ], Theorem 10.1.** `SFTCompactness δ` follows from compactness with the convergence of [BEHWZ], 4.5 and 7.3, `PubCompactness J`; this is `sftCompactness_of` in
 `SFT/Building/PubCompactness.lean`. `PubCompactness J` follows from the statement `OrderedCompactness J`, Theorem 10.1 with ordered marked points and punctures, bounded energy and bounded height
-(`SFT/Building/OrderedCompactness.lean`); this is `pubCompactness_of_ordered` in `SFT/Building/PubFromOrdered.lean`, and `sftCompactness_of_ordered` is the composition, for `2 ≤ n`. The points in detail:
+(`SFT/Building/OrderedCompactness.lean`); this is `pubCompactness_of_ordered` in `SFT/Building/PubFromOrdered.lean`, and `sftCompactness_of_ordered` is the composition, for `2 ≤ n`.
+`OrderedCompactness J` is proved for `2 ≤ n` in `SFT/Compactness/CompactnessTheorem.lean` (`orderedCompactness`). The points in detail:
 
 * c1. `(Q, λ, ω)` is a closed manifold with a stable Hamiltonian structure and `J` is compatible with `ω` on `ker λ`. This is a symmetric cylindrical `J̃` adjusted to `ω` (2.1, 2.2). All periodic orbits
   are non-degenerate, since there is a weight sequence (`WeightSequence.isNondegenerate`): the Morse case of 2.3.
@@ -31,7 +32,7 @@ Remarks: `BuildingLim.toGeometricLim`, `GlueSeq.convergesTo`: the convergence of
   10.2; this is `SFTCompactnessAll`.
 * c5. For holomorphic maps the stability conditions agree: `BuildingData.isPubBuilding_iff_stab`. An unstable component with `∫ u*ω = 0` is constant or a trivial cylinder.
 * c6. The limit is a building of class `(3, δ₀)`, so the ends converge exponentially with the rates `δ₀`, which are below the spectral gap. [BEHWZ], Proposition 5.6, states the convergence in `C^∞(S¹)` without a rate.
-  The rate is proved, `BuildingData.isPubBuilding_iff`; it is not part of the hypothesis.
+  The rate is proved, `BuildingData.isPubBuilding_iff`; it is not part of `OrderedCompactness J`.
 * c7. Nodes inside a floor carry no decoration, here and in [BEHWZ]. The decorations used there for the convergence of the domains are forgotten.
 -/
 
@@ -149,7 +150,7 @@ def totalArea (α : Building H k δ) : ℝ := α.dom.surfaceIntegral (pullOm H.o
 
 end Building
 
-/-! ## 2. The hypothesis -/
+/-! ## 2. The statement -/
 
 section Hypothesis
 
@@ -162,13 +163,15 @@ def CompactForType (δ : WeightSequence J) (τ : Multiset ℤ × ℕ × Multiset
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ α₀ : Building H 3 (δ.δ 0).δ, (α₀.IsHolomorphic ∧ α₀.type = τ ∧ α₀.totalArea ≤ A) ∧
       ∀ 𝒰 : Ultrafilter ℕ, ↑𝒰 ≤ (atTop : Filter ℕ) → Building.ConvergesTo 𝒰 (fun n => α (φ n)) α₀
 
-/-- **Compactness in symplectic field theory**, as a hypothesis: for a closed manifold `Q` and non-degenerate periodic orbits, for connected buildings with fixed periodic orbits at the free punctures and
+/-- **Compactness in symplectic field theory**, as a statement: for a closed manifold `Q` and non-degenerate periodic orbits, for connected buildings with fixed periodic orbits at the free punctures and
 bounded area. It is a consequence of [BEHWZ], Theorem 10.1, in the form `PubCompactness J`, by `sftCompactness_of`: in [BEHWZ], 4.5 and 7.3, the domains are compared by diffeomorphisms, and here by
-coordinates in which the necks are `z w = c_n` (`Degeneration`). The other differences are c1 to c7 at the beginning of this file. -/
+coordinates in which the necks are `z w = c_n` (`Degeneration`). The other differences are c1 to c7 at the beginning of this file.
+The statement is proved for `2 ≤ n`, `sftCompactness` in `SFT/Compactness/CompactnessTheorem.lean`. -/
 def SFTCompactness [CompactSpace Q] (δ : WeightSequence J) : Prop :=
   ∀ (τ : Multiset ℤ × ℕ × Multiset (OrbitsStar H) × Multiset (OrbitsStar H)) (A : ℝ), τ.1.card = 1 → CompactForType δ τ A
 
-/-- **Compactness for all buildings**, connected or not. The proof of [BEHWZ], 10.2, treats disconnected surfaces in Step 4; the text of Theorem 10.1 refers to the moduli spaces `M_{g,μ}`, see c4. -/
+/-- **Compactness for all buildings**, connected or not. The proof of [BEHWZ], 10.2, treats disconnected surfaces in Step 4; the text of Theorem 10.1 refers to the moduli spaces `M_{g,μ}`, see c4.
+The spaces of the holomorphic buildings of all types are compact by `moduliCompact` in `SFT/Compactness/CompactnessTheorem.lean`, for `2 ≤ n`. -/
 def SFTCompactnessAll [CompactSpace Q] (δ : WeightSequence J) : Prop :=
   ∀ (τ : Multiset ℤ × ℕ × Multiset (OrbitsStar H) × Multiset (OrbitsStar H)) (A : ℝ), CompactForType δ τ A
 

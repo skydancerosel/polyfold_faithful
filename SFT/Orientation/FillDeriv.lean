@@ -8,7 +8,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 The filled section `f` has its values in the fibres of the glued bundle; `g = Θ'f` is the section after the change of the target, for which the estimates near a building are proved. In the direction of a section the gluing parameters do not change, so `Df(p) = Θ(p) Dg(p)` there.
 
 * `aK_add_secJ`, `scDeriv_tgt`: these two facts.
-* **`tendsto_deriv_fillLim`**: for points `p_i → α` with positive gluing parameters `Df(p_i)`, on the sections, is near `(1 + ∑_n Q_n)(D₀ + Z₀ + ∑_n A_n)`.
+* **`tendsto_dF_fillLim`**: for points `p_i → α` with positive gluing parameters `Df(p_i)`, on the sections, is near `(1 + ∑_n Q_n)(D₀ + Z₀ + ∑_n A_n)`.
 -/
 
 set_option autoImplicit false

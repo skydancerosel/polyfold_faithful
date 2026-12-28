@@ -13,7 +13,7 @@ Let `Q` be closed of dimension `2n - 1`, `2 ≤ n`, with a stable Hamiltonian st
 * **`ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_of_gluedFloors`**: `H H = 0`;
 * **`exists_homologyEquiv_of_gluedFloors`**: the homology does not depend on the perturbation.
 
-**What is assumed**, and not proved here: for the last two theorems the relation `IsGluedFloors` for the orientations at a building which is joined from two floors. It is the only such hypothesis. `J` and the weight sequence `δ` are fixed; the comparison of two structures `J` is not treated here.
+**What is assumed** in the last two theorems is the relation `IsGluedFloors` for the orientations at a building which is joined from two floors. It is the only such hypothesis, and it is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`, where the theorems without it are. `J` and the weight sequence `δ` are fixed; the comparison of two structures `J` is not treated here.
 -/
 
 set_option autoImplicit false
@@ -50,7 +50,7 @@ variable {δ : WeightSequence J} {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ :
 
 /-- **`H H = 0` for the signs of the orientations `limDeco`**, for every consistent perturbation of `∂̄_J̃`.
 
-Assumed, and not proved here: `IsGluedFloors` for the orientations. -/
+The hypothesis `IsGluedFloors` for the orientations is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. -/
 theorem ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_of_gluedFloors (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hN : H.IsNondegenerate) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0))
     (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α) (hg : IsGluedFloors 𝔉.orbPar (fun _ => True) (repOr hn hR 𝔉)) :
     ∃ S : CountSigns R 𝒰 Λ (czParity J) 𝔉.basePoint, S.sgn = signOf (repOr hn hR 𝔉) ∧ S.hamiltonian h hn hR (moduliCompact hn δ) hN dec * S.hamiltonian h hn hR (moduliCompact hn δ) hN dec = 0 :=
@@ -58,7 +58,7 @@ theorem ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self_of_gluedFl
 
 /-- **The homology does not depend on the perturbation**, for the same `J`, weight sequence `δ`, representative `R` and frames `𝔉`. The data exist by `exists_homologyData`, which says nothing about `IsGluedFloors`.
 
-Assumed, and not proved here: `IsGluedFloors` for the orientations. -/
+The hypothesis `IsGluedFloors` for the orientations is proved: `isGluedFloors_limDeco` in `SFT/Invariance/HamiltonianTheorem.lean`. -/
 theorem exists_homologyEquiv_of_gluedFloors [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)

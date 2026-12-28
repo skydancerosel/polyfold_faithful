@@ -14,7 +14,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `HasOwnParts`: the part of a variation over a floor is related to the coordinate of the variation on this floor.
 * **`HasOwnCoords.of_parts`**: `HasOwnParts` gives `HasOwnCoords`. The forms on the floors, the operators of the floors and the parameter of the gluing are treated here without a further hypothesis.
 
-`HasOwnParts` is a hypothesis here. No condition on solutions occurs in it.
+`HasOwnParts` is a hypothesis here; it is proved in `SFT/Orientation/OwnParts.lean` (`hasOwnParts`). No condition on solutions occurs in it.
 -/
 
 set_option autoImplicit false

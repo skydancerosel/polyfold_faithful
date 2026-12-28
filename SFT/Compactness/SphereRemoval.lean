@@ -11,7 +11,7 @@ restriction.  The statements and the proofs are ours.
 * `NullAt D ν p`: the point `p` has a neighbourhood whose image in `Y_n` has areas which tend to `0`.
 * `HolSeq J Y a u ν Λ`: the maps are holomorphic off the special points of `Y_n`, `ν_n` is their `ω`-area, and their energy is bounded; `HolSeq.exists_on`: then they are holomorphic over the points of `X`, for each presentation.
 * `LimitData.exists_transport`: limit data are transported along isomorphisms of noded surfaces.
-* `LimitData.exists_removal`: the removal of a sphere at any point; at a point which is not special the statement `PointLimit J` is used.
+* `LimitData.exists_removal`: the removal of a sphere at any point; at a point which is not special the statement `PointLimit J` is used, which is proved in `SFT/Compactness/PointLimit.lean`.
 * **`LimitData.exists_fewer_components`**: the removal of the component `Z`.
 -/
 

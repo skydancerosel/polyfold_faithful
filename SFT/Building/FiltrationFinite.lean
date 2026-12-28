@@ -5,7 +5,7 @@ import SFT.Building.FiltrationClosed
 # Finiteness of the invariants, given compactness
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 3.4 and 13; Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in symplectic field theory* (arXiv math/0308183), Theorem 10.1.
-`Q` is a closed manifold with a stable Hamiltonian structure and with weights `δ`. The hypothesis is
+`Q` is a closed manifold with a stable Hamiltonian structure and with weights `δ`. The hypothesis, which holds for `2 ≤ n` by `moduliCompact` in `SFT/Compactness/CompactnessTheorem.lean`, is
 
 * **`ModuliCompact δ`**: for every type `τ` and every real number `A` the holomorphic stable buildings of type `τ` and area at most `A` are a compact subset of the space of stable buildings.
 

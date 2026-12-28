@@ -13,7 +13,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 * `HasGermInputs`: `GermInputsAt` for all germs, all face setups with the choices `GermChart` in their chart, and the isomorphisms which belong to the germ.
 * **`HasGermInputs.hasFloorInputs`**: `HasGermInputs` implies `HasFloorInputs` for `limDeco`, for floors without nodes.
 
-`HasGermInputs` is a hypothesis here.
+`HasGermInputs` is a hypothesis here. For the germs of the sign rule the inputs are proved in `SFT/Orientation/OwnInputs.lean` (`hasOwnInputs`).
 -/
 
 set_option autoImplicit false
