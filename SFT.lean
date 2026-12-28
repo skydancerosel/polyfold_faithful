@@ -1421,6 +1421,7 @@ import SFT.Marked.BranchCentre
 import SFT.Marked.BranchNearby
 import SFT.Marked.BranchProduct
 import SFT.Marked.BranchTransport
+import SFT.Marked.CentreSigns
 import SFT.Marked.ClassPieces
 import SFT.Marked.Coefficients
 import SFT.Marked.CutCompare
@@ -1438,9 +1439,11 @@ import SFT.Marked.FaceTangent
 import SFT.Marked.FloorInjective
 import SFT.Marked.FloorOrientation
 import SFT.Marked.FloorTangent
+import SFT.Marked.FormSplit
 import SFT.Marked.InteriorFull
 import SFT.Marked.InteriorMeasure
 import SFT.Marked.LocalProduct
+import SFT.Marked.LocalSheetProduct
 import SFT.Marked.MarkedFamilies
 import SFT.Marked.MarkedSigns
 import SFT.Marked.NearbyJoin
@@ -1455,6 +1458,7 @@ import SFT.Marked.SecondCompletion
 import SFT.Marked.SheetBranches
 import SFT.Marked.SheetCompare
 import SFT.Marked.SheetFamilyImage
+import SFT.Marked.SheetGerm
 import SFT.Marked.SheetImage
 import SFT.Marked.SplitWords
 import SFT.Marked.StokesFaces
@@ -1463,6 +1467,10 @@ import SFT.Marked.StokesOverExample
 import SFT.Marked.StokesPoints
 import SFT.Marked.TangentNumbering
 import SFT.Marked.WordForms
+import SFT.MarkedInvariance.FormBlocks
+import SFT.MarkedInvariance.FormFloors
+import SFT.MarkedInvariance.FormHeights
+import SFT.MarkedInvariance.HasSphere
 import SFT.Orbit.AverageDifference
 import SFT.Orbit.AverageEstimate
 import SFT.Orbit.AverageProducts
