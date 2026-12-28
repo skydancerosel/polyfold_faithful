@@ -1021,6 +1021,9 @@ import SFT.Invariance.BlockLimitExample
 import SFT.Invariance.BlockNear
 import SFT.Invariance.BlockOrientations
 import SFT.Invariance.BlockPartition
+import SFT.Invariance.BlockPosition
+import SFT.Invariance.BlockPositionGerm
+import SFT.Invariance.BlockPositionSupports
 import SFT.Invariance.BlockProduct
 import SFT.Invariance.BlockProductNear
 import SFT.Invariance.BlockRecursion
@@ -1128,6 +1131,7 @@ import SFT.Invariance.HasFloorsShift
 import SFT.Invariance.HbarBlockInvariance
 import SFT.Invariance.HbarHamiltonianTheorem
 import SFT.Invariance.HbarInvariance
+import SFT.Invariance.HbarInvarianceFromParts
 import SFT.Invariance.HbarPerturbationInvariance
 import SFT.Invariance.HiddenAlong
 import SFT.Invariance.HolomorphicMonomials
@@ -1226,12 +1230,15 @@ import SFT.Invariance.SphereDiscs
 import SFT.Invariance.SphereFamilies
 import SFT.Invariance.SphereFloorStratum
 import SFT.Invariance.SphereFormCut
+import SFT.Invariance.SphereFormPair
 import SFT.Invariance.SphereGermOperators
 import SFT.Invariance.SphereGlued
 import SFT.Invariance.SphereKernel
 import SFT.Invariance.SphereLevel
+import SFT.Invariance.SphereMarkDerivative
 import SFT.Invariance.SphereNear
 import SFT.Invariance.SphereOnto
+import SFT.Invariance.SpherePair
 import SFT.Invariance.SpherePairAt
 import SFT.Invariance.SpherePairMap
 import SFT.Invariance.SpherePairNear
@@ -1249,6 +1256,7 @@ import SFT.Invariance.SphereStepCollar
 import SFT.Invariance.SphereStepStatement
 import SFT.Invariance.SphereUnionCharts
 import SFT.Invariance.SphereUnionSetup
+import SFT.Invariance.SphereVarLift
 import SFT.Invariance.SplitCount
 import SFT.Invariance.SplitGerm
 import SFT.Invariance.SplitProduct
