@@ -279,7 +279,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 /-- **The product rule for the signs at the blocks `b₁ ⊔ c ⊔ b₂`, `b₁ ⊔ c`, `b₂ ⊔ c`, `c`**: `ε(x) = (-1)^{s + s'} ε(x₀) ε(x₁) ε(x₂)`, if the orientations have the block forms `h`, `h'` with the signs `(-1)^s`, `(-1)^{s'}`, the second parts agree, the operators at the parts are onto and the values of the marked sphere
 map their kernels isomorphically, and a variation which is `0` on both parts `b₁ ⊔ c`, `b₂ ⊔ c` is `0`. That the operator at `x` is onto, with a kernel of the dimension `m`, is a consequence. -/
 theorem blockSignOf_four {Φ : Q → EuclideanSpace ℝ (Fin m)} (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ Φ) (_ : 0 < m) (hsec : R.S.A.B.HasScPlusSectionsThrough) (o : DecoOrientation hF bp)
-    {α : Building H 3 (δ.δ 0).δ} {W₁ W₂ : Set α.dom.S} {h₁ : α.data.IsPart W₁ 0 0} {h₂ : α.data.IsPart W₂ 0 0} {hc : α.data.IsPart (W₁ ∩ W₂) 0 0} (hmark : α.data.mark ⊆ W₁ ∩ W₂)
+    {α : Building H 3 (δ.δ 0).δ} {W₁ W₂ : Set α.dom.S} {h₁ : α.data.IsPart W₁ 0 0} {h₂ : α.data.IsPart W₂ 0 0} {hc : α.data.IsPart (W₁ ∩ W₂) 0 0} (hmark : α.data.sphereMark ⊆ W₁ ∩ W₂)
     {x : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)} {xb : Fin 3 → R.S.A.X.PObj.Level 1} {Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))} {Y : Type} {G : Y → ScBanach} {𝔤 : PartGerm R.S.A R.F x xb G} (hg : IsCommonGerm h₁ h₂ hc T Tb 𝔤.toVarGerm)
     (hys : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) (hyb : ∀ b, R.S.A.X.PObj.levelVal 1 (xb b) ∈ R.S.A.X.PObj.smoothSet) (hdg : Surjective (𝔤.dg hys))
     (e : Deco bp (T.bld (R.S.A.X.PObj.levelVal 1 x))) (eb : ∀ b, Deco bp ((Tb b).bld (R.S.A.X.PObj.levelVal 1 (xb b))))

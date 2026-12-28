@@ -13,7 +13,7 @@ Let `α = b ⊔ c` be a building with a marked sphere `c`. The invariant `bInv �
 
 * **`Building.IsMarked.hasCurves_of_isHolomorphic`**: for a holomorphic `α` the invariant of `b` is realized. `Building.hasCurves_of_inv`: this includes the case in which `α` is the sphere alone.
 * **`Building.IsMarked.hasCurves_of_parts`**: it is realized if the invariants of the block without `c` and of the pieces on the other floors are.
-* **`PartData.isMarked_y`**: the part of a building `p` with a marked sphere, over a range of floors which contains the marked points, has a marked sphere, if every open and closed part of the range, closed under the nodal pairs in the range, has a point off the trivial cylinders.
+* **`PartData.isMarked_y`**: the part of a building `p` with a marked sphere, over a range of floors which contains the marked points of the sphere, has a marked sphere, if every open and closed part of the range, closed under the nodal pairs in the range, has a point off the trivial cylinders.
 * `Building.IsMarked.exists_split_block`: the invariant of `b` as a composition of the floors below, the block without `c`, and the floors above. `Building.finite_blockClasses`: finitely many classes of blocks for a given invariant.
 * **`finite_markedPatterns`**: for a given class only finitely many patterns occur, consisting of the class of the block and the classes of the pieces below and above, with multiplicities, if the invariants of all parts are realized.
 -/
@@ -54,7 +54,7 @@ theorem exists_isRealized_iff {t : Invariants H} : (∃ j, IsRealized δ t j) �
 theorem hasCurves_of_inv (h : α.inv = sphereInv) : (∃ s, none ∉ s ∧ α.bInv = Invariants.cyl s) ∨ maxHeight δ α.bInv ≠ 0 :=
   Or.inl ⟨0, Multiset.notMem_zero _, (eq_bInv (t := Invariants.cyl 0) (h.trans (zero_add sphereInv).symm)).symm⟩
 
-/-- **The marked sphere is one of the pieces**: the piece which contains the marked points has the invariant of the sphere. -/
+/-- **The marked sphere is one of the pieces**: the piece which contains the marked points of the sphere has the invariant of the sphere. -/
 theorem IsMarked.exists_piece_sphere (h : α.IsMarked) : ∃ p : α.floorPieces, pieceFloor p = α.sphereFloor ∧ (α.piece p).inv = sphereInv := by
   obtain ⟨x, hx, -, hsp, hc, hi⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   obtain ⟨p, hp⟩ := exists_pieceSet (h.mark_subset hx).2
@@ -64,10 +64,10 @@ theorem IsMarked.exists_piece_sphere (h : α.IsMarked) : ∃ p : α.floorPieces,
     refine ⟨fun h1 => ?_, fun h1 => ?_⟩
     · have h2 : y ∈ α.data.special ∩ connectedComponent x := ⟨BuildingData.punct_subset_special h1, hy⟩
       rw [hsp] at h2
-      exact notMem_punct_of_mark h2 h1
+      exact notMem_punct_of_mark h2.1 h1
     · have h2 : y ∈ α.data.special ∩ connectedComponent x := ⟨Or.inr h1, hy⟩
       rw [hsp] at h2
-      exact disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr h2)) h1
+      exact disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr h2.1)) h1
   have e : pieceSet p = connectedComponent x := by
     refine Subset.antisymm (fun y hy => ?_) (component_subset (isPart_pieceSet p).clopen hp)
     refine NodedSurface.mem_of_pieceOf_eq (X := α.data.inner) hC (fun a b hab ha => ((hq a ha).2 ⟨_, (BuildingData.mem_inner_nodes.1 hab).1, Sym2.mem_mk_left _ _⟩).elim) (x := x) ?_ mem_connectedComponent
@@ -224,10 +224,31 @@ theorem NodedSurface.IsEmb.halfEuler_eq {X Y : NodedSurface} {ι : Y.S → X.S} 
   have h3 := SFT.halfEuler_eq e (h1 ▸ (hW.preimage h.continuous).1) (h2 ▸ hW.1)
   rwa [h1, h2] at h3
 
+/-- **Area, Euler characteristic and number of marked points of an open and closed set `K` in the image of an embedding `ι`**, if `ι` respects the maps to `Q`, and over `K` the special and the marked points. -/
+theorem NodedSurface.IsEmb.partInv_preimage {X Y : NodedSurface} {B : BuildingData H X} {C : BuildingData H Y} {ι : Y.S → X.S} (h : NodedSurface.IsEmb (X := X) (Y := Y) ι) (hu : ∀ y, C.u y = B.u (ι y)) {κ : ℕ} {δ₁ : OrbitsStar H → ℝ}
+    (hB : B.IsBuilding κ δ₁) (hC : C.IsBuilding κ δ₁) (hκ : 3 ≤ κ) (hδ : ∀ o, 0 < δ₁ o) {K : Set X.S} (hK : IsClopen K) (hr : K ⊆ Set.range ι) (hs : ∀ y, ι y ∈ K → (ι y ∈ B.special ↔ y ∈ C.special)) (hm : ∀ y, ι y ∈ K → (ι y ∈ B.mark ↔ y ∈ C.mark)) :
+    C.partInv (ι ⁻¹' K) = B.partInv K := by
+  have hn : ∀ (A : Set X.S) (A' : Set Y.S), (∀ y, ι y ∈ K → (ι y ∈ A ↔ y ∈ A')) → (A' ∩ ι ⁻¹' K).ncard = (A ∩ K).ncard := fun A A' hA => by
+    rw [← ncard_image_of_injective _ h.injective, show A' ∩ ι ⁻¹' K = ι ⁻¹' (A ∩ K) from Set.ext fun y => and_congr_left fun hy => (hA y hy).symm, image_preimage_eq_of_subset (inter_subset_right.trans hr)]
+  have h2 := h.surfaceIntegral_eq (hB.integrable hκ hδ) ((funext hu : C.u = fun y => B.u (ι y)) ▸ hC.integrable hκ hδ) hK hr
+  rw [← (funext hu : C.u = fun y => B.u (ι y))] at h2
+  have hne : Nonempty Y.S := by obtain ⟨y, -⟩ := hC.nontrivial 0 (Nat.zero_le _); exact ⟨y⟩
+  refine Prod.ext h2 (Prod.ext ?_ (hn _ _ hm))
+  change C.partEuler _ = B.partEuler _
+  rw [hC.partEuler_eq, hB.partEuler_eq, hn (B.special \ B.mark) (C.special \ C.mark) fun y hy => and_congr (hs y hy) (not_congr (hm y hy)), h.halfEuler_eq hK hr hne]
+
+/-- **The marked points of the sphere of a building without its trivial floors.** -/
+theorem BuildingData.IsDrop.mem_sphereMark {X Y : NodedSurface} {B : BuildingData H X} {C : BuildingData H Y} {W : Set X.S} {l m : ℕ} {ε : Y.S → X.S} (D : BuildingData.IsDrop B W m C ε) (hW : B.IsRange W l m) {κ : ℕ} {δ₁ : OrbitsStar H → ℝ}
+    (hB : B.IsBuilding κ δ₁) (hC : C.IsBuilding κ δ₁) (hκ : 3 ≤ κ) (hδ : ∀ o, 0 < δ₁ o) (y : Y.S) : ε y ∈ B.sphereMark ↔ y ∈ C.sphereMark := by
+  have hl : LocallyConnectedSpace X.S := ChartedSpace.locallyConnectedSpace E2 X.S
+  have h1 := D.emb.partInv_preimage D.u hB hC hκ hδ (K := connectedComponent (ε y)) ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩ (D.emb.isClopen_range.connectedComponent_subset ⟨y, rfl⟩) (fun y _ => D.special_iff hW hB hC y) fun y _ => D.mark y
+  rw [D.emb.preimage_component] at h1
+  exact and_congr (D.mark y) (by rw [h1])
+
 variable {p : Building H 3 (δ.δ 0).δ}
 
-/-- **The part of a limit which contains the marked points has a marked sphere**, if every open and closed part of its range, closed under the nodal pairs in the range, has a point which does not lie on a trivial cylinder. This condition holds if a connected piece without trivial cylinders of a building near `p` comes from the range. -/
-theorem PartData.isMarked_y (hp : p.IsMarked) (P : PartData p) (hm : p.data.mark ⊆ P.W)
+/-- **The part of a limit which contains the marked points of the sphere has a marked sphere**, if every open and closed part of its range, closed under the nodal pairs in the range, has a point which does not lie on a trivial cylinder. This condition holds if a connected piece without trivial cylinders of a building near `p` comes from the range. -/
+theorem PartData.isMarked_y (hp : p.IsMarked) (P : PartData p) (hm : p.data.sphereMark ⊆ P.W)
     (hne : ∀ A ⊆ P.W, IsClopen A → A.Nonempty → (∀ x y, s(x, y) ∈ p.dom.nodes → x ∈ A → y ∈ P.W → y ∈ A) → ∃ x ∈ A, ¬ p.data.IsTrivialCyl x) : P.y.IsMarked := by
   have hB := p.isBuilding
   have hC := P.y.isBuilding
@@ -236,85 +257,37 @@ theorem PartData.isMarked_y (hp : p.IsMarked) (P : PartData p) (hm : p.data.mark
   have hlY : LocallyConnectedSpace P.y.dom.S := ChartedSpace.locallyConnectedSpace E2 P.y.dom.S
   have hsur : ∀ x ∈ P.W, p.data.Kept P.W (p.data.floor x) → ∃ y, P.ε y = x := fun x hx hk => hD.range.superset ⟨hx, P.range.floor_le x hx, hk⟩
   have hmem : ∀ y, P.ε y ∈ P.W ∧ p.data.Kept P.W (p.data.floor (P.ε y)) := fun y => ⟨(hD.range.subset ⟨y, rfl⟩).1, (hD.range.subset ⟨y, rfl⟩).2.2⟩
-  have hmk : ∀ x ∈ p.data.mark, ∃ y, P.ε y = x := fun x hx => hsur x (hm hx) ⟨x, hm hx, rfl, fun ht => Building.notMem_mark_of_isTrivialCyl ht hx⟩
-  have him : P.ε '' P.y.data.mark = p.data.mark := by
-    ext x
-    constructor
-    · rintro ⟨z, hz, rfl⟩; exact (hD.mark z).2 hz
-    · intro hx
-      obtain ⟨z, rfl⟩ := hmk x hx
-      exact ⟨z, (hD.mark z).1 hx, rfl⟩
-  have h3 : P.y.data.mark.ncard = 3 := by rw [← ncard_image_of_injective _ hD.emb.injective, him]; exact hp.marks
-  refine ⟨h3, ?_, fun c o hc => ?_⟩
-  · -- the marked sphere
-    obtain ⟨x, hx, -, hsp, hcx, hi⟩ := hp.exists_sphere le_rfl (δ.δ 0).pos
-    obtain ⟨z, rfl⟩ := hmk x hx
-    have hCo : IsClopen (connectedComponent (P.ε z)) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
-    have hCz : IsClopen (connectedComponent z) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
-    have hr : connectedComponent (P.ε z) ⊆ Set.range P.ε := hD.emb.isClopen_range.connectedComponent_subset ⟨z, rfl⟩
-    have hsub : ∀ w ∈ connectedComponent z, w ∈ P.y.data.special → w ∈ P.y.data.mark := fun w hw h => by
-      have h1 : P.ε w ∈ p.data.special ∩ connectedComponent (P.ε z) := ⟨(hD.special_iff P.range hB hC w).2 h, hD.emb.image_component z ▸ ⟨w, hw, rfl⟩⟩
-      rw [hsp] at h1
-      exact (hD.mark w).1 h1
-    have hq : ∀ w ∈ connectedComponent z, w ∉ P.y.data.punct := fun w hw h => Building.notMem_punct_of_mark (hsub w hw (BuildingData.punct_subset_special h)) h
-    have hcz : P.y.connSet (P.y.dom.pieceOf z) = connectedComponent z := by
-      refine Subset.antisymm (fun w hw => ?_) (component_subset (P.y.isClopen_connSet _) rfl)
-      refine NodedSurface.mem_of_pieceOf_eq hCz (fun a b hab ha => ?_) (show P.y.dom.pieceOf z = P.y.dom.pieceOf w from (hw : _ = _).symm) mem_connectedComponent
-      have h1 : a ∈ P.y.dom.nodalPts := ⟨_, hab, Sym2.mem_mk_left _ _⟩
-      exact (disjoint_left.1 hC.free_nodal (Or.inl (Or.inr (hsub a ha (Or.inr h1)))) h1).elim
-    have hzero : ∀ A : Set P.y.dom.S, A ⊆ P.y.data.punct → labels (A ∩ connectedComponent z) P.y.data.orbit = 0 := fun A hA => by
-      rw [show A ∩ connectedComponent z = ∅ from eq_empty_of_forall_notMem fun w hw => hq w hw.2 (hA hw.1)]
-      exact labels_empty _
-    have e1 : p.data.partInv (connectedComponent (P.ε z)) = (0, 2, 3) := by rw [← hcx]; exact congrArg (fun t => t.1) hi
-    refine ⟨P.y.dom.pieceOf z, Prod.ext ?_ (Prod.ext ?_ ?_)⟩
-    · change P.y.data.partInv (P.y.connSet (P.y.dom.pieceOf z)) = (0, 2, 3)
-      rw [hcz]
-      refine Prod.ext ?_ (Prod.ext ?_ ?_)
-      · refine Eq.trans ?_ (congrArg (fun t => t.1) e1)
-        have hu : P.y.data.u = fun y => p.data.u (P.ε y) := funext hD.u
-        have h1 := hD.emb.surfaceIntegral_eq (hB.integrable le_rfl (δ.δ 0).pos) (hu ▸ hC.integrable le_rfl (δ.δ 0).pos) hCo hr
-        rw [hD.emb.preimage_component, ← hu] at h1
-        exact h1
-      · refine Eq.trans ?_ (congrArg (fun t => t.2.1) e1)
-        change P.y.data.partEuler _ = p.data.partEuler _
-        have h1 := hD.emb.halfEuler_eq hCo hr ⟨z⟩
-        rw [hD.emb.preimage_component] at h1
-        rw [hC.partEuler_eq, hB.partEuler_eq, h1, show (P.y.data.special \ P.y.data.mark) ∩ connectedComponent z = ∅ from eq_empty_of_forall_notMem fun w hw => hw.1.2 (hsub w hw.2 hw.1.1),
-          show (p.data.special \ p.data.mark) ∩ connectedComponent (P.ε z) = ∅ from eq_empty_of_forall_notMem fun w hw => hw.1.2 (hsp.subset ⟨hw.1.1, hw.2⟩), ncard_empty, ncard_empty]
-      · change (P.y.data.mark ∩ connectedComponent z).ncard = 3
-        rw [inter_eq_left.2 fun w hw => ?_, h3]
-        have h1 : P.ε w ∈ p.data.special ∩ connectedComponent (P.ε z) := hsp.superset ((hD.mark w).2 hw)
-        exact hD.emb.preimage_component z ▸ h1.2
-    · change labels (P.y.data.neg ∩ P.y.connSet _) _ = _
-      rw [hcz]; exact hzero _ fun w hw => Or.inr (Or.inl hw)
-    · change labels (P.y.data.pos ∩ P.y.connSet _) _ = _
-      rw [hcz]; exact hzero _ fun w hw => Or.inl (Or.inl hw)
-  · -- a connected part of trivial cylinders
-    obtain ⟨z₀, hz₀⟩ := P.y.exists_pieceOf c
-    have hcl := P.y.isClopen_connSet c
-    have ht : ∀ w ∈ P.y.connSet c, P.y.data.IsTrivialCyl w := (hC.trivial_iff le_rfl (δ.δ 0).pos hcl).2 (congrArg (fun t => t.1) hc)
-    set D : Set p.dom.S := P.ε '' P.y.connSet c with hDdef
-    have hDc : IsClopen D := ⟨(hcl.1.isCompact.image hD.emb.continuous).isClosed, hD.emb.emb.isOpenMap _ hcl.2⟩
-    have hsat : ∀ a b, s(a, b) ∈ P.y.dom.nodes → (P.ε a ∈ D ↔ P.ε b ∈ D) := fun a b hab => by
-      rw [hDdef, hD.emb.injective.mem_set_image, hD.emb.injective.mem_set_image]
-      exact ⟨fun h => (P.y.dom.pieceOf_eq hab).symm.trans h, fun h => (P.y.dom.pieceOf_eq hab).trans h⟩
-    have hn : ∀ x y, p.data.IsNode x y → x ∈ D → y ∈ P.W → y ∈ D := fun x y hxy hx hy => by
-      obtain ⟨a, ha, rfl⟩ := hx
-      obtain ⟨b, rfl⟩ := hD.node_mem P.range a y hxy
-      exact (hsat a b ((hD.node a b).2 hxy).1).1 ⟨a, ha, rfl⟩
-    have hch : ∀ z q R, BuildingData.Chain p.data P.W z q R → p.data.Kept P.W (p.data.floor q) → (z ∈ D ↔ q ∈ D) := fun z q R h hk => by
-      obtain ⟨a, rfl⟩ := hsur z h.mem_left.1 h.mem_left.2.1
-      obtain ⟨b, rfl⟩ := hsur q h.mem_right.1 hk
-      exact hsat a b ((hD.iface a b).2 ⟨R, h⟩).1
-    let A : Set p.dom.S := {x | x ∈ P.W ∧ BuildingData.Near p.data P.W D x}
-    have hAc : ∀ x ∈ A, connectedComponent x ⊆ A := fun x hx y hy => ⟨P.range.mem_component hB hx.1 hy, hx.2.component hB hDc hy⟩
-    have hA : IsClopen A := by
-      refine ⟨⟨isOpen_iff_mem_nhds.2 fun x hx => ?_⟩, isOpen_iff_mem_nhds.2 fun x hx => Filter.mem_of_superset (isOpen_connectedComponent.mem_nhds mem_connectedComponent) (hAc x hx)⟩
-      refine Filter.mem_of_superset (isOpen_connectedComponent.mem_nhds mem_connectedComponent) fun y hy hyA => hx (hAc y hyA ?_)
-      rw [← connectedComponent_eq hy]; exact mem_connectedComponent
-    obtain ⟨x, hx, hxt⟩ := hne A (fun x hx => hx.1) hA ⟨P.ε z₀, (hmem z₀).1, fun _ => ⟨z₀, hz₀, rfl⟩, fun h => absurd (hmem z₀).2 h⟩ fun x y hxy hx hy => ⟨hy, hx.2.node hB hn hch hxy hx.1 hy⟩
-    obtain ⟨w, hw, rfl⟩ := hx.2.1 ⟨x, hx.1, rfl, hxt⟩
-    exact hxt ((hD.trivial w).1 (ht w hw))
+  have him : P.ε '' P.y.data.sphereMark = p.data.sphereMark := by
+    refine Subset.antisymm (image_subset_iff.2 fun z hz => (hD.mem_sphereMark P.range hB hC le_rfl (δ.δ 0).pos z).2 hz) fun x hx => ?_
+    obtain ⟨z, rfl⟩ := hsur x (hm hx) ⟨x, hm hx, rfl, fun ht => Building.notMem_mark_of_isTrivialCyl ht hx.1⟩
+    exact ⟨z, (hD.mem_sphereMark P.range hB hC le_rfl (δ.δ 0).pos z).1 hx, rfl⟩
+  refine Building.isMarked_of_ncard le_rfl (δ.δ 0).pos (by rw [← ncard_image_of_injective _ hD.emb.injective, him]; exact hp.marks) fun c o hc => ?_
+  -- a connected part of trivial cylinders
+  obtain ⟨z₀, hz₀⟩ := P.y.exists_pieceOf c
+  have hcl := P.y.isClopen_connSet c
+  have ht : ∀ w ∈ P.y.connSet c, P.y.data.IsTrivialCyl w := (hC.trivial_iff le_rfl (δ.δ 0).pos hcl).2 (congrArg (fun t => t.1) hc)
+  set D : Set p.dom.S := P.ε '' P.y.connSet c with hDdef
+  have hDc : IsClopen D := ⟨(hcl.1.isCompact.image hD.emb.continuous).isClosed, hD.emb.emb.isOpenMap _ hcl.2⟩
+  have hsat : ∀ a b, s(a, b) ∈ P.y.dom.nodes → (P.ε a ∈ D ↔ P.ε b ∈ D) := fun a b hab => by
+    rw [hDdef, hD.emb.injective.mem_set_image, hD.emb.injective.mem_set_image]
+    exact ⟨fun h => (P.y.dom.pieceOf_eq hab).symm.trans h, fun h => (P.y.dom.pieceOf_eq hab).trans h⟩
+  have hn : ∀ x y, p.data.IsNode x y → x ∈ D → y ∈ P.W → y ∈ D := fun x y hxy hx hy => by
+    obtain ⟨a, ha, rfl⟩ := hx
+    obtain ⟨b, rfl⟩ := hD.node_mem P.range a y hxy
+    exact (hsat a b ((hD.node a b).2 hxy).1).1 ⟨a, ha, rfl⟩
+  have hch : ∀ z q R, BuildingData.Chain p.data P.W z q R → p.data.Kept P.W (p.data.floor q) → (z ∈ D ↔ q ∈ D) := fun z q R h hk => by
+    obtain ⟨a, rfl⟩ := hsur z h.mem_left.1 h.mem_left.2.1
+    obtain ⟨b, rfl⟩ := hsur q h.mem_right.1 hk
+    exact hsat a b ((hD.iface a b).2 ⟨R, h⟩).1
+  let A : Set p.dom.S := {x | x ∈ P.W ∧ BuildingData.Near p.data P.W D x}
+  have hAc : ∀ x ∈ A, connectedComponent x ⊆ A := fun x hx y hy => ⟨P.range.mem_component hB hx.1 hy, hx.2.component hB hDc hy⟩
+  have hA : IsClopen A := by
+    refine ⟨⟨isOpen_iff_mem_nhds.2 fun x hx => ?_⟩, isOpen_iff_mem_nhds.2 fun x hx => Filter.mem_of_superset (isOpen_connectedComponent.mem_nhds mem_connectedComponent) (hAc x hx)⟩
+    refine Filter.mem_of_superset (isOpen_connectedComponent.mem_nhds mem_connectedComponent) fun y hy hyA => hx (hAc y hyA ?_)
+    rw [← connectedComponent_eq hy]; exact mem_connectedComponent
+  obtain ⟨x, hx, hxt⟩ := hne A (fun x hx => hx.1) hA ⟨P.ε z₀, (hmem z₀).1, fun _ => ⟨z₀, hz₀, rfl⟩, fun h => absurd (hmem z₀).2 h⟩ fun x y hxy hx hy => ⟨hy, hx.2.node hB hn hch hxy hx.1 hy⟩
+  obtain ⟨w, hw, rfl⟩ := hx.2.1 ⟨x, hx.1, rfl, hxt⟩
+  exact hxt ((hD.trivial w).1 (ht w hw))
 
 /-! ## 3. Finitely many patterns -/
 

@@ -226,9 +226,9 @@ end PreChart.UnionFam
 
 /-- **The restrictions to all unions exist.** -/
 theorem exists_unionFam [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (h0 : B.top = 0) (hcyl : ∀ x, ¬ B.IsTrivialCyl x) {β : ℝ → ℝ} (hβ : IsCutoff β) :
-    ∃ (N : ℕ) (L : BaseLoops B N) (R : TargetProj L) (D : PreChart δ B hB L R), Nonempty (D.Dom hβ) ∧ ∃ P : ∀ T : Set I, T.Nonempty → D.IndexPart T, ∀ T hT, Nonempty ((P T hT).𝔮.D'.Dom hβ) := by
-  obtain ⟨N, L, R, D, h1, h2⟩ := exists_indexParts hB h0 hcyl hβ
+    ∃ (N : ℕ) (L : BaseLoops B N) (R : TargetProj L) (D : PreChart δ B hB L R), Nonempty (D.Dom hβ) ∧ (∀ S : D.Dom hβ, (D.chart S).AreaNear) ∧ ∃ P : ∀ T : Set I, T.Nonempty → D.IndexPart T, ∀ T hT, Nonempty ((P T hT).𝔮.D'.Dom hβ) := by
+  obtain ⟨N, L, R, D, h1, hA, h2⟩ := exists_indexParts hB h0 hcyl hβ
   choose P hP using h2
-  exact ⟨N, L, R, D, h1, P, hP⟩
+  exact ⟨N, L, R, D, h1, hA, P, hP⟩
 
 end SFT

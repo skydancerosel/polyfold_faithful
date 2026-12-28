@@ -104,7 +104,7 @@ theorem exists_partsNear_in_chart (hn : 2 ≤ n) (hE : CollarExists K R) (hU : C
     {X : ChartData δ} (hX : X.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (𝒞 : PartCover Φ p.cls) {W : Set (X.Sp 0)} (hW : W ∈ 𝓝 X.center) :
     ∃ N : Set (BldSpace δ), IsOpen N ∧ buildingClass δ p ∈ N ∧ ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ N → (∃ (s : ℝ) (e : α.Forms), 0 < Λ (formClass α e) ∧ α.cr = s • e) →
       ∃ x ∈ W, ∃ hx : x ∈ X.O, Nonempty (Building.Iso α (X.glued x hx)) ∧ ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m),
-        ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hx hS := by
+        ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hx hS := by
   have := 𝒞.fin
   obtain ⟨X', Φ', hX', hN⟩ := exists_partsNearOver_of_collar hn hE hU hc h𝒟 hp hΛ
   obtain ⟨C⟩ := Change.nonempty (X := X') X.center_mem (Φ'.symm.trans Φ)
@@ -130,7 +130,7 @@ theorem exists_partsNear_in_chart (hn : 2 ≤ n) (hE : CollarExists K R) (hU : C
     rw [← Building.actCLE_cr g, hs, map_smul]⟩ _ m hS'
   obtain ⟨g', hg'⟩ := Building.exists_iso_isPart e hS' hS himg
   refine ⟨i, fun h => i1 fun y hy => h ?_, over_of_points hF2 (k4 hr).2 hS.clopen (isRange_partSet Φ _).clopen fun y hy => ?_, r', hr', G.trans g', i3, fun j z hz => ?_⟩
-  · rw [← e.mark]; exact mem_image_of_mem _ hy
+  · rw [← e.sphereMark]; exact mem_image_of_mem _ hy
   · have h1 := k3 y hy i hr hf e he _ i2
     rwa [himg] at h1
   · obtain ⟨w, hw, hw'⟩ := i4 (Fin.cast (congrFun (hm i) ()).symm j) z ((Set.ext_iff.1 (hC i j) z).2 hz)

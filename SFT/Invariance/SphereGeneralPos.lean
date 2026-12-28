@@ -4,6 +4,7 @@ import SFT.Invariance.SphereOver
 import SFT.Invariance.SphereVarLift
 import SFT.Invariance.SphereMarkDerivative
 import SFT.Invariance.SphereRegular
+import SFT.Invariance.SphereChartAreas
 import SFT.Invariance.BlockPosition
 
 /-!
@@ -53,13 +54,13 @@ theorem dMark_sub {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteD
 
 /-- **The identity of a chart carries `Λ` to `Λ`**, if the forms with `Λ > 0` are `0` on the marked sphere. -/
 theorem ChartPair.carries_refl {𝒰 : Set (BldSpace δ)} (h𝒰 : IsOpen 𝒰) {Λ : FormSpace δ → ℚ≥0} (hΛ : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → α.IsMarked → ∀ e : α.Forms, 0 < Λ (formClass α e) → SphereZero e)
-    {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) (hi : buildingClass δ (bld i.X.hB) ∈ 𝒰) : (ChartPair.refl i i.X.sph).Carries Λ Λ := by
-  filter_upwards [i.full.eventually_class_mem h𝒰 hi, i.full.eventually_class_mem isClopen_markedSet.isOpen (mem_markedSet.2 hX.marked)] with p h1 h2 hp hd ξ hξ hpos
-  exact ⟨hpos, fun y hy => hX.evF_eq_zero i.D.toFormData hp hξ (hΛ _ (h1 hp) (mem_markedSet.1 (h2 hp)) _ hpos) hy⟩
+    {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) (hA : i.X.AreaNear) (hi : buildingClass δ (bld i.X.hB) ∈ 𝒰) : (ChartPair.refl i i.X.sph).Carries Λ Λ := by
+  filter_upwards [i.full.eventually_class_mem h𝒰 hi, i.full.eventually_class_mem isClopen_markedSet.isOpen (mem_markedSet.2 hX.marked), hA] with p h1 h2 h3 hp hd ξ hξ hpos
+  exact ⟨hpos, fun y hy => hX.evF_eq_zero i.D.toFormData hp (hX.sphereSet_glued hp (h3 hp)) hξ (hΛ _ (h1 hp) (mem_markedSet.1 (h2 hp)) _ hpos) hy⟩
 
 set_option maxHeartbeats 1000000 in
 /-- **Preimages with the field `0` on the marked sphere.** The building at the centre of the chart is a solution with the constant value `q` on the marked sphere, the operator `L` is onto, and the derivative of the value of the marked sphere is onto on its kernel. -/
-theorem exists_preimage_zero_on_sphere (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hf : R.S.A.E.IsScFredholmSectionFunctor R.F) {Λ : FormSpace δ → ℚ≥0} {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j)
+theorem exists_preimage_zero_on_sphere (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hf : R.S.A.E.IsScFredholmSectionFunctor R.F) {Λ : FormSpace δ → ℚ≥0} {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) (hA : i.X.AreaNear)
     {x : R.S.A.X.PObj.Level 1} (t : TrivAt R i (R.S.A.X.PObj.levelVal 1 x)) (hP : (ChartPair.refl i i.X.sph).Carries Λ Λ) (hd : Nonempty (LocalLinData R.S.A (pullΛ R Λ) x)) (𝒜 : Ambient J (emC i.X.L))
     (ht : i.X.B.top = 0) (hl : ∀ m, (bld i.X.hB).IsLevel δ m) {r : ℝ} {q : Q} (ha : ∀ y ∈ i.X.sph, i.X.B.a y = r) (hu : ∀ y ∈ i.X.sph, i.X.B.u y = q) (hcr : ∀ y ∈ i.X.sph, (bld i.X.hB).crSection δ y = 0)
     {q₁ : Q} {Φ : Q → E} (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ Φ) (hq₁ : q ∈ (chartAt E q₁).source) (hΦq : ∀ᶠ q' in 𝓝 q, Φ q' = extChartAt 𝓘(ℝ, E) q₁ q')
@@ -80,7 +81,7 @@ theorem exists_preimage_zero_on_sphere (hR : ⟦R⟧ = dbarJ (buildingsData δ) 
   obtain ⟨a, ξ, rfl⟩ := 𝒜.exists_tv_of hc1
   have ha0 : a = 0 := hc3 j hX.levelPart.anchor
   subst ha0
-  have h4 := dMark_of_const hf hΦ hX t ht hs hu (τ₀ - κ) u hu' hc2
+  have h4 := dMark_of_const hf hΦ hX hA t ht hs hu (τ₀ - κ) u hu' hc2
   rw [h2] at h4
   have h5 : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) q₁) q := Filter.EventuallyEq.mfderiv_eq hΦq
   have h6 : ξ = 0 := by
@@ -92,14 +93,14 @@ theorem exists_preimage_zero_on_sphere (hR : ⟦R⟧ = dbarJ (buildingsData δ) 
   rw [hc2 y hy]
   exact Prod.ext rfl (map_zero _)
 
-/-- **A chart adapted to the marked sphere** at a given building, with the data for the bundle, such that the additional points are not mapped to `q`. -/
+/-- **A chart adapted to the marked sphere** at a given building, with the data for the bundle, such that the additional points are not mapped to `q`, and with constant areas near the centre, also for the chart with the value `q`. -/
 theorem exists_sphereCRChart (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) (q : Q) :
-    ∃ (i : CRChart δ fun _ => True) (j : Fin (i.X.B.top + 1)), i.X.IsSphereChart j ∧ Nonempty (Building.Iso (bld i.X.hB) α) ∧ ∀ z ∈ i.X.P, (i.X.K.type z).lev = none → i.X.B.u z ≠ q := by
-  obtain ⟨X, -, -, ⟨e⟩, ⟨j, hX⟩, hZ⟩ := exists_full_sphereChart α h (Set.finite_singleton q)
+    ∃ (i : CRChart δ fun _ => True) (j : Fin (i.X.B.top + 1)) (hX : i.X.IsSphereChart j), i.X.AreaNear ∧ Nonempty (Building.Iso (bld i.X.hB) α) ∧ ∃ hq : ∀ z ∈ i.X.P, (i.X.K.type z).lev = none → i.X.B.u z ≠ q, (hX.chart q hq).AreaNear := by
+  obtain ⟨X, hA₁, ⟨e⟩, j, hX, hq, hA⟩ := exists_sphereChart_areas α h q
   obtain ⟨W, hW, h1⟩ := X.exists_nhds_crData (.of_compactSpace X.L.smooth X.L.embedding.injective X.L.immersion)
   obtain ⟨U, a1, a2, a3, a4, h2, -, h3⟩ := X.exists_isFull hW
   obtain ⟨D⟩ := h1 U a1 a2 a3 a4 h2
-  exact ⟨⟨X.withU U a1 a2 a3 a4, h3, trivial, D⟩, j, ⟨hX.marked, hX.anchors, hX.disj, hX.split⟩, ⟨e⟩, hZ⟩
+  exact ⟨⟨X.withU U a1 a2 a3 a4, h3, trivial, D⟩, j, ⟨hX.marked, hX.anchors, hX.disj, hX.split⟩, hA₁.withU a1 a2 a3 a4, ⟨e⟩, hq, hA⟩
 
 namespace ChartData.IsSphereChart
 
@@ -134,11 +135,12 @@ theorem isReducedOntoAtPt_viaSphere (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildi
   obtain ⟨T⟩ := ChartTriv.nonempty R (R.S.A.X.PObj.levelVal 1 x)
   obtain ⟨f₀⟩ := buildingClass_eq.1 (hα.symm.trans (buildingClass_bld T T.mem).symm)
   have hlα : ∀ m, α.IsLevel δ m := fun m => f₀.isLevel (T.isLevel_of_smooth T.mem hxs m)
-  obtain ⟨i, j, hX, ⟨e⟩, hq⟩ := exists_sphereCRChart α h q
+  obtain ⟨i, j, hX, hA₁, ⟨e⟩, hq, hA⟩ := exists_sphereCRChart α h q
   obtain ⟨t⟩ := exists_trivAt (T.rep T.mem) (f₀.symm.trans e.symm)
   obtain ⟨U, u1, u2, u3, u4, F, ⟨D₂⟩⟩ := hX.exists_chartU hq
   obtain ⟨e₂⟩ := hX.nonempty_iso_chartU hq u1 u2 u3 u4
   have hX₂ := hX.chartU_isSphereChart hq u1 u2 u3 u4
+  have hA₂ : (hX.chartU hq u1 u2 u3 u4).AreaNear := hA.withU u1 u2 u3 u4
   have hcl : buildingClass δ (bld (hX.chartU hq u1 u2 u3 u4).hB) = buildingClass δ (α.setSphere h q) := by
     rw [← buildingClass_eq.2 ⟨e₂⟩, ← setSphereClass_buildingClass, ← setSphereClass_buildingClass, buildingClass_eq.2 ⟨e⟩]
   obtain ⟨T₀⟩ := ChartTriv.nonempty R (R.S.A.X.PObj.levelVal 1 x₀)
@@ -158,29 +160,30 @@ theorem isReducedOntoAtPt_viaSphere (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildi
   obtain ⟨𝒜⟩ : Nonempty (Ambient J (emC i.X.L)) := SFT.Fredholm.exists_ambient J (isProperEmbedding_emC i.X.L)
   obtain ⟨𝒜₂⟩ : Nonempty (Ambient J (emC (hX.chartU hq u1 u2 u3 u4).L)) := SFT.Fredholm.exists_ambient J (isProperEmbedding_emC _)
   -- the pair of charts and the germ
-  have hP := hX.carries_spherePair hq u1 u2 u3 u4 F D₂ Λ₀
-  have hP₂ := ChartPair.carries_refl hV₀ hz₀ (i := (⟨hX.chartU hq u1 u2 u3 u4, F, trivial, D₂⟩ : CRChart δ fun _ => True)) hX₂ (hcl ▸ hαV)
+  have hP := hX.carries_spherePair hq u1 u2 u3 u4 F D₂ hA₁ Λ₀
+  have hP₂ := ChartPair.carries_refl hV₀ hz₀ (i := (⟨hX.chartU hq u1 u2 u3 u4, F, trivial, D₂⟩ : CRChart δ fun _ => True)) hX₂ hA₂ (hcl ▸ hαV)
   have hd : Nonempty (LocalLinData R.S.A (pullΛ R Λ₀) x₀) := nonempty_localLinData_of_hasRepNear ((sphereClass R).hasRepNear (hΛ.2 _ (by change R.g _ ∈ V₀; rw [hx₀]; exact hαV)))
-  refine ((hX.spherePair hq u1 u2 u3 u4 F D₂).germ t t' hti hs hR hsec).isReducedOntoAtPt_of_sub_mem hf ((hX.spherePair hq u1 u2 u3 u4 F D₂).supports_germ t t' hti hs hR hsec hP) (fun _ => hd)
+  refine ((hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).germ t t' hti hs hR hsec).isReducedOntoAtPt_of_sub_mem hf ((hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).supports_germ t t' hti hs hR hsec hP) (fun _ => hd)
     (sphereFib R (R.S.A.X.PObj.levelVal 1 x) : Set _) (exists_sub_mem_sphereFib hn hR hxb hnear hpos) fun Lb hLb w hw => ?_
-  have hUs := (hX.spherePair hq u1 u2 u3 u4 F D₂).isOpen_varSet t t'
+  have hUs := (hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).isOpen_varSet t t'
   -- the form of `w` is `0` on the marked sphere
   have hw0 : ∀ y ∈ i.X.sph, evF 0 y (show i.X.Fm 0 from t.toTriv.vec w.1) = 0 := fun y hy => by
     obtain ⟨g₁⟩ := buildingClass_eq.1 (hα.symm.trans (buildingClass_bld t.toTriv t.toTriv.mem).symm)
     have h1 := (mem_sphereVec_iff t.toTriv.mem w).1 hw (h.iso g₁ le_rfl (δ.δ 0).pos (δ.δ 0).lt)
-    exact hX.evF_eq_zero i.D.toFormData (t.toTriv.pt (R.S.A.X.PObj.levelVal 1 x)).2 (t.toTriv.vec_mem t.toTriv.mem w.2) ((t.toTriv.up_form t.toTriv.mem w) ▸ h1) hy
+    exact hX.evF_eq_zero i.D.toFormData (t.toTriv.pt (R.S.A.X.PObj.levelVal 1 x)).2 (ChartData.IsSphereChart.sphereSet_center _ (congrArg (fun c => c.down.1) t.center)) (t.toTriv.vec_mem t.toTriv.mem w.2) ((t.toTriv.up_form t.toTriv.mem w) ▸ h1) hy
   -- a tangent vector at `x₀`
-  obtain ⟨w', hw'⟩ := (hX.spherePair hq u1 u2 u3 u4 F D₂).exists_fib t t' w
+  obtain ⟨w', hw'⟩ := (hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).exists_fib t t' w
   have hw'0 : ∀ y ∈ i.X.sph, evF (hB := hX.hBS q) 0 y (hX.cutU hq u1 u2 u3 u4 0 (t.toTriv.vec w.1)) = 0 := fun y hy => ContinuousLinearMap.ext fun e => by
     rw [hX.evF_cutU hq u1 u2 u3 u4 y _ e, show hX.cutOp 0 (t.toTriv.vec w.1) = t.toTriv.vec w.1 from hX.levelPart.free.cutF_eq_self i.X.hB hw0, hw0 y hy]; rfl
-  obtain ⟨τ, u', h1, h2, h3⟩ := exists_preimage_zero_on_sphere hR hf hX₂ t' hP₂ hd 𝒜₂ hti₂ hl₂ (fun y hy => hX.aS_mem hy) (fun y hy => hX.uS_mem hy) hcr₂ hΦ hq₁ hΦq (hLb ()) (hgp _ (hLb ())) (hreg _ (hLb ())) w'
-    fun y hy => (congrArg (evF (hB := hX.hBS q) 0 y) hw').trans (hw'0 y hy)
+  have hsph : (hX.chartU hq u1 u2 u3 u4).sph = i.X.sph := hX.sph_chart hq
+  obtain ⟨τ, u', h1, h2, h3⟩ := exists_preimage_zero_on_sphere (i := (⟨hX.chartU hq u1 u2 u3 u4, F, trivial, D₂⟩ : CRChart δ fun _ => True)) hR hf hX₂ hA₂ t' hP₂ hd 𝒜₂ hti₂ hl₂ (fun y hy => hX.aS_mem (hsph.subset hy)) (fun y hy => hX.uS_mem (hsph.subset hy)) hcr₂ hΦ hq₁ hΦq (hLb ()) (hgp _ (hLb ())) (hreg _ (hLb ())) w'
+    fun y hy => (congrArg (evF (hB := hX.hBS q) 0 y) hw').trans (hw'0 y (hsph.subset hy))
   -- the variation at `x`
-  obtain ⟨v, h4, h5⟩ := hX.exists_var_lift hq u1 u2 u3 u4 hl hs₂ hti i.D 𝒜 ha hu hcr u' h3
+  obtain ⟨v, h4, h5⟩ := hX.exists_var_lift hq u1 u2 u3 u4 hl hs₂ hti i.D 𝒜 ha hu hcr u' fun y hy => h3 y (hsph.superset hy)
   refine ⟨v, fun _ => τ, fun _ => ⟨?_, ?_⟩, fun y => ?_⟩
-  · refine h1.symm.trans (h4.symm.trans (hX.scDeriv_repU hq u1 u2 u3 u4 hs hUs ((hX.spherePair hq u1 u2 u3 u4 F D₂).zero_mem_varSet t t' hs) (fun _ hu => ((hX.spherePair hq u1 u2 u3 u4 F D₂).varSet_subset t t' hu).1) v).symm)
+  · refine h1.symm.trans (h4.symm.trans (hX.scDeriv_repU hq u1 u2 u3 u4 hs hUs ((hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).zero_mem_varSet t t' hs) (fun _ hu => ((hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).varSet_subset t t' hu).1) v).symm)
   · exact (congrArg (t'.toTriv.chart.fiberLin t'.mem_source) h2).trans hw'
-  · exact ((hX.spherePair hq u1 u2 u3 u4 F D₂).dY_germ t t' hti hs hR hsec y v).trans ((h5 y.1 y.2).trans (hw0 y.1 y.2).symm)
+  · exact ((hX.spherePair hq u1 u2 u3 u4 F D₂ hA₁).dY_germ t t' hti hs hR hsec y v).trans ((h5 y.1 y.2).trans (hw0 y.1 y.2).symm)
 
 /-- **General position after the replacement of the marked sphere** (Eliashberg–Givental–Hofer, 2.3 and 2.4): if `Λ₀` is in general position over `V₀` and without perturbation on the marked sphere, and if `q` is a regular value of the marked sphere on the solutions for `Λ₀` with one floor, then `Λ₀ ∘ r_q` is in general position at its solutions with one floor. -/
 theorem generalPos_viaSphere (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) {V₀ : Set (BldSpace δ)} {Λ₀ : FormSpace δ → ℚ≥0} {q : Q} (hV₀ : IsOpen V₀)

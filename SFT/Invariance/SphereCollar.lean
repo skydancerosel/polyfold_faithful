@@ -33,8 +33,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-! ## 1. One decomposition -/
 
-/-- All marked points of a building with a marked sphere lie on one component. -/
-theorem Building.IsMarked.mark_comp {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) : α.data.special ∩ connectedComponent x = α.data.mark := by
+/-- The marked points of the sphere of a building with a marked sphere lie on one component. -/
+theorem Building.IsMarked.mark_comp {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) : α.data.special ∩ connectedComponent x = α.data.sphereMark := by
   obtain ⟨x₀, -, -, h1, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   rw [connectedComponent_eq (h1.superset hx).2] at h1
   exact h1
@@ -44,7 +44,7 @@ namespace Decomposition
 variable {K : Type} {ρ : EndStraightening H} {L : ℝ} {d : K → DiscFam δ} {β : K → Building H 3 (δ.δ 0).δ} {α : Building H 3 (δ.δ 0).δ} {D : Decomposition ρ L d β α}
 
 /-- **The marked sphere of `β_b` meets no disc at a free puncture**: a disc is connected, and the sphere has no punctures. -/
-theorem notMem_disc_of_sphere {b : K} (hm : (β b).IsMarked) {x y : (β b).dom.S} (hx : x ∈ (β b).data.mark) (hy : y ∈ connectedComponent x) {e : Σ b, (β b).dom.S} (he : e ∈ freeEnds β) : (⟨b, y⟩ : Σ b, (β b).dom.S) ∉ (endDiscs D.φ).D e := fun hp => by
+theorem notMem_disc_of_sphere {b : K} (hm : (β b).IsMarked) {x y : (β b).dom.S} (hx : x ∈ (β b).data.sphereMark) (hy : y ∈ connectedComponent x) {e : Σ b, (β b).dom.S} (he : e ∈ freeEnds β) : (⟨b, y⟩ : Σ b, (β b).dom.S) ∉ (endDiscs D.φ).D e := fun hp => by
   obtain ⟨y', h1, h2, h3⟩ := exists_of_mem_endDiscs hp
   obtain ⟨rfl, h1⟩ := Sigma.mk.inj h1
   obtain rfl := eq_of_heq h1
@@ -52,11 +52,11 @@ theorem notMem_disc_of_sphere {b : K} (hm : (β b).IsMarked) {x y : (β b).dom.S
   have h4 : IsPreconnected ((D.φ e).symm '' Metric.ball 0 1) := ((convex_ball (0 : ℂ) 1).isPreconnected).image _ ((D.φ e).continuousOn_symm.mono fun z hz => mem_target_of_isDiscs D.discs he (mem_ball_zero_iff.1 hz))
   have h5 : e.2 ∈ connectedComponent y := h4.subset_connectedComponent ⟨_, mem_ball_zero_iff.2 h3, (D.φ e).left_inv h2⟩ ⟨0, Metric.mem_ball_self one_pos, by rw [← hφ.2.1]; exact (D.φ e).left_inv hφ.1⟩
   rw [← connectedComponent_eq hy] at h5
-  have h6 : e.2 ∈ (β e.1).data.mark := (hm.mark_comp hx).subset ⟨he.elim (fun h => Or.inl (Or.inl (Or.inl h))) fun h => Or.inl (Or.inr h), h5⟩
-  exact notMem_punct_of_mark h6 (he.elim (fun h => Or.inr (Or.inl h)) fun h => Or.inl (Or.inl h))
+  have h6 : e.2 ∈ (β e.1).data.sphereMark := (hm.mark_comp hx).subset ⟨he.elim (fun h => Or.inl (Or.inl (Or.inl h))) fun h => Or.inl (Or.inr h), h5⟩
+  exact notMem_punct_of_mark h6.1 (he.elim (fun h => Or.inr (Or.inl h)) fun h => Or.inl (Or.inl h))
 
 /-- **`Θ` maps the marked sphere of `β_b` onto a component of `α`**, which is the marked sphere of `α`. -/
-theorem image_sphere [Finite K] {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) {b : K} (hm : (β b).IsMarked) {x : (β b).dom.S} (hx : x ∈ (β b).data.mark) :
+theorem image_sphere [Finite K] {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) {b : K} (hm : (β b).IsMarked) {x : (β b).dom.S} (hx : x ∈ (β b).data.sphereMark) :
     (fun y => D.Θ ⟨b, y⟩) '' connectedComponent x = connectedComponent (D.Θ ⟨b, x⟩) := by
   have hl : LocallyConnectedSpace (β b).dom.S := ChartedSpace.locallyConnectedSpace E2 (β b).dom.S
   have h1 : ∀ y ∈ connectedComponent x, IsLocalHolIso (β b).dom α.dom (fun y => D.Θ ⟨b, y⟩) y := fun y hy => hD.isLocalHolIso hL fun e he hp => (notMem_disc_of_sphere hm hx hy he hp).elim
@@ -70,10 +70,64 @@ theorem image_sphere [Finite K] {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (
     rw [g2] at h2
     exact mem_of_superset h2 (by rintro _ ⟨z, hz, rfl⟩; exact ⟨z, hz, (g2 z).symm⟩)
 
+/-- **The image of the marked sphere of `β_b` has the area, the Euler characteristic and the number of marked points of the marked sphere**, so the marked points of the sphere of `β_b` are mapped to marked points of a sphere of `α`. -/
+theorem mem_sphereMark [Finite K] {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) {b : K} (hm : (β b).IsMarked) {x : (β b).dom.S} (hx : x ∈ (β b).data.sphereMark) : D.Θ ⟨b, x⟩ ∈ α.data.sphereMark := by
+  refine ⟨(hD.mark _).2 ⟨b, x, hx.1, rfl⟩, ?_⟩
+  have hl : LocallyConnectedSpace (β b).dom.S := ChartedSpace.locallyConnectedSpace E2 (β b).dom.S
+  have hl' : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
+  have hB := (β b).isBuilding
+  have hC : IsClopen (connectedComponent x) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
+  have hsp : ∀ y ∈ connectedComponent x, y ∈ (β b).data.special → y ∈ (β b).data.mark := fun y hy h => ((hm.mark_comp hx).subset ⟨h, hy⟩).1
+  have hpu : ∀ y ∈ connectedComponent x, y ∉ (β b).data.punct := fun y hy h => notMem_punct_of_mark (hsp y hy (BuildingData.punct_subset_special h)) h
+  have hsh : ∀ y ∈ connectedComponent x, ∀ M, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow M := fun y hy M e he hp => (notMem_disc_of_sphere hm hx hy he hp).elim
+  have hfl : ∀ y ∈ connectedComponent x, (β b).data.floor y = (β b).data.floor x := fun y hy => hB.floor_const.apply_eq_of_isPreconnected isPreconnected_connectedComponent hy mem_connectedComponent
+  -- the sphere as a building
+  have hp : (β b).data.IsPart (connectedComponent x) ((β b).data.floor x) ((β b).data.floor x) :=
+    ⟨hC, fun y z hyz hy => have hn : y ∈ (β b).dom.nodalPts := ⟨_, hyz.1, Sym2.mem_mk_left _ _⟩; (disjoint_left.1 hB.free_nodal (Or.inl (Or.inr (hsp y hy (Or.inr hn)))) hn).elim, le_rfl, fun y hy => (hfl y hy).ge, fun y hy => (hfl y hy).le, fun y hy _ _ => hfl y hy, fun y hy _ _ => hfl y hy,
+      fun i h1 h2 => ⟨x, mem_connectedComponent, le_antisymm h1 h2, fun ht => notMem_mark_of_isTrivialCyl ht hx.1⟩⟩
+  have hA := agree_part hp
+  have hin : ∀ z, Building.partIncl hp z ∈ connectedComponent x := fun z => ((β b).dom.range_incl hC).subset ⟨z, rfl⟩
+  have hι : NodedSurface.IsEmb (X := α.dom) (Y := (Building.part hp).dom) fun z => D.Θ ⟨b, Building.partIncl hp z⟩ :=
+    NodedSurface.isEmb_of_good (fun z z' h => hA.emb.injective (eq_of_heq (Sigma.mk.inj (hD.shallow_injOn hL (hsh _ (hin z) _) (hsh _ (hin z') _) h)).2)) fun z =>
+      (IsLocalHolIso.comp (Θ' := fun y => D.Θ ⟨b, y⟩) (hD.isLocalHolIso hL (hsh _ (hin z) _)) ⟨Eventually.of_forall hA.emb.intertwines, univ, univ_mem, hA.emb.injective.injOn⟩).good
+  have hr : range (fun z => D.Θ ⟨b, Building.partIncl hp z⟩) = connectedComponent (D.Θ ⟨b, x⟩) := by
+    exact (range_comp (fun y => D.Θ ⟨b, y⟩) (Building.partIncl hp)).trans ((congrArg _ ((β b).dom.range_incl hC)).trans (image_sphere hD hL hm hx))
+  -- the special points of `β` have small depth
+  have hcl : ∀ (c : K) (y : (β c).dom.S), y ∈ (β c).data.mark ∨ y ∈ (β c).dom.nodalPts → (⟨c, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) := fun c y hy e he hp => by
+    obtain ⟨y', h1, -⟩ := exists_of_mem_endDiscs hp
+    obtain ⟨rfl, h1⟩ := Sigma.mk.inj h1
+    obtain rfl := eq_of_heq h1
+    have h2 := hD.clean e he y (hy.elim (fun h => Or.inl (Or.inl (Or.inr h))) Or.inr) hp
+    refine (hy.elim (fun h => ?_) fun h => ?_ : False).elim
+    · exact notMem_punct_of_mark h (h2 ▸ he.elim (fun h => Or.inr (Or.inl h)) fun h => Or.inl (Or.inl h))
+    · exact disjoint_left.1 (β e.1).isBuilding.free_nodal (h2 ▸ he.elim (fun h => Or.inl (Or.inl h)) Or.inr) h
+  have hmk : ∀ z, D.Θ ⟨b, Building.partIncl hp z⟩ ∈ α.data.mark ↔ z ∈ (Building.part hp).data.mark := fun z => by
+    rw [← hA.mark, hD.mark]
+    refine ⟨fun ⟨c, y, hy, h⟩ => ?_, fun h => ⟨b, _, h, rfl⟩⟩
+    obtain ⟨rfl, h1⟩ := Sigma.mk.inj (hD.shallow_injOn hL (hcl c y (Or.inl hy)) (hsh _ (hin z) _) h)
+    exact eq_of_heq h1 ▸ hy
+  have key := hι.partInv_preimage (fun z => (hA.u z).trans (D.map_shallow hL hρ (hsh _ (hin z) _) (hpu _ (hin z))).1) α.isBuilding (Building.part hp).isBuilding le_rfl (δ.δ 0).pos (K := connectedComponent (D.Θ ⟨b, x⟩))
+    ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩ hr.ge (fun z _ => ?_) fun z _ => hmk z
+  · rw [← key, ← hx.2, ← hA.partInv_eq hB (Building.part hp).isBuilding le_rfl (δ.δ 0).pos hC ((β b).dom.range_incl hC).ge]
+    exact congrArg _ ((preimage_eq_univ_iff.2 hr.le).trans (preimage_eq_univ_iff.2 ((β b).dom.range_incl hC).le).symm)
+  · rw [← hA.special hB.floor_node]
+    refine ⟨fun h => ?_, fun h => ?_⟩
+    · by_contra h0
+      by_cases h1 : D.Θ ⟨b, Building.partIncl hp z⟩ ∈ α.data.punct
+      · exact hD.notMem_punct hL hρ (hsh _ (hin z) _) (hpu _ (hin z)) h1
+      rcases (BuildingData.mem_special_iff α.isBuilding.floor_node).1 h with h2 | h2 | ⟨w, h2⟩
+      · exact h0 (Or.inl (Or.inl (Or.inr ((hA.mark z).2 ((hmk z).1 h2)))))
+      · exact h1 h2
+      · obtain ⟨c, y, y', h3, h4, -⟩ := hD.exists_node _ _ h2
+        have h5 : y ∈ (β c).dom.nodalPts := ⟨_, h3, Sym2.mem_mk_left _ _⟩
+        obtain ⟨rfl, h6⟩ := Sigma.mk.inj (hD.shallow_injOn hL (hcl c y (Or.inr h5)) (hsh _ (hin z) _) h4)
+        exact h0 (Or.inr (eq_of_heq h6 ▸ h5))
+    · exact Or.inl (Or.inl (Or.inr ((hD.mark _).2 ⟨b, _, hsp _ (hin z) h, rfl⟩)))
+
 /-- **If the form of the block is `0` on the marked sphere, then so is the form of the building.** -/
-theorem sphereZero [Finite K] {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) {b : K} (hm : (β b).IsMarked) (hα : α.IsMarked) {e : α.Forms} {eb : ∀ b, (β b).Forms} (h : D.IsCoreForm e eb) (hz : SphereZero (eb b)) : SphereZero e := by
+theorem sphereZero [Finite K] {N : ∀ b, ∀ x : (β b).dom.S, Set (CoordAt (β b).dom x)} (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) {b : K} (hm : (β b).IsMarked) (hα : α.IsMarked) {e : α.Forms} {eb : ∀ b, (β b).Forms} (h : D.IsCoreForm e eb) (hz : SphereZero (eb b)) : SphereZero e := by
   obtain ⟨x, hx, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
-  have h1 : D.Θ ⟨b, x⟩ ∈ α.data.mark := (hD.mark _).2 ⟨b, x, hx, rfl⟩
+  have h1 : D.Θ ⟨b, x⟩ ∈ α.data.sphereMark := mem_sphereMark hD hL hρ hm hx
   intro x' hx' y' hy' v
   rw [← connectedComponent_eq ((hα.mark_comp h1).superset hx').2, ← image_sphere hD hL hm hx] at hy'
   obtain ⟨y, hy, rfl⟩ := hy'
@@ -128,7 +182,7 @@ theorem IsCollarAt.exists_sphereZero {p : Building H 3 (δ.δ 0).δ} [p.Partitio
   have h8 : buildingClass δ (β b) ∈ W ∩ markedSet δ := by
     rw [buildingClass_eq.2 ⟨Ψ b⟩]; exact a1 b rfl (hq b)
   have h9 : α.IsMarked := (mem_markedSet.1 hγ.2).iso g le_rfl (δ.δ 0).pos (δ.δ 0).lt
-  have h10 := SphereZero.iso g.symm (Decomposition.sphereZero a2 hL (mem_markedSet.1 h8.2) h9 h6 (hz _ h8.1 _ h7))
+  have h10 := SphereZero.iso g.symm (Decomposition.sphereZero a2 hL isStraightening_stdRho (mem_markedSet.1 h8.2) h9 h6 (hz _ h8.1 _ h7))
   have h11 : g.symm.actCLE (g.actCLE e) = e := g.actCLE.symm_apply_apply e
   rwa [h11] at h10
 

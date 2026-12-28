@@ -51,6 +51,8 @@ structure CompCharts (γ : Building H 3 (δ.δ 0).δ) where
   top : B.top = 0
   not_cyl : ∀ x, ¬ B.IsTrivialCyl x
   full : (D.chart S).IsFull
+  /-- the areas of the parts are constant near the centre -/
+  area : (D.chart S).AreaNear
   fullT : ∀ T hT, (F.X T hT).IsFull
   Φ : Building.Iso γ ((D.chart S).glued (D.chart S).center (D.chart S).center_mem)
 
@@ -63,12 +65,12 @@ theorem nonempty_compCharts {γ : Building H 3 (δ.δ 0).δ} (hγ : γ.IsPlain) 
   have hB : (γ.data.pull φ).IsBuilding 3 (δ.δ 0).δ := γ.isBuilding.pull φ le_rfl (δ.δ 0).pos
   have hc : ∀ x, ¬ (γ.data.pull φ).IsTrivialCyl x := fun x h => hγ.not_cyl _ ((BuildingData.isTrivialCyl_pull _ φ x).1 h)
   have hβ := GWMemoir.Neck.isCutoff_stdCutoff
-  obtain ⟨N, L, R, D, ⟨S⟩, h1⟩ := exists_indexParts hB hγ.top hc hβ
+  obtain ⟨N, L, R, D, ⟨S⟩, hA, h1⟩ := exists_indexParts hB hγ.top hc hβ
   obtain ⟨S', -, hS'⟩ := S.exists_full (W := univ) univ_mem
   choose P hP using h1
   choose T' _ hT' using fun T hT => (hP T hT).some.exists_full (W := univ) univ_mem
   obtain ⟨Θ, -⟩ := (D.chart S').exists_isoCenter
-  exact ⟨⟨I, inferInstance, Y, _, hB, N, L, R, D, _, hβ, S', ⟨P, T'⟩, hγ.top, hc, hS', hT', (γ.transportIso le_rfl (δ.δ 0).pos _ φ).symm.trans Θ⟩⟩
+  exact ⟨⟨I, inferInstance, Y, _, hB, N, L, R, D, _, hβ, S', ⟨P, T'⟩, hγ.top, hc, hS', hA S', hT', (γ.transportIso le_rfl (δ.δ 0).pos _ φ).symm.trans Θ⟩⟩
 
 namespace CompCharts
 

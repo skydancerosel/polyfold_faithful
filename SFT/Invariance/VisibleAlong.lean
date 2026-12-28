@@ -53,7 +53,7 @@ variable {Φ}
 /-- **Near the centre every part with one floor is identified with a member of the chart at a part of the cover.** -/
 theorem partsVisibleAlong (hcyl : p.CylHolomorphic) {a : BClass H} (𝒞 : PartCover Φ a) (ℓ : ℝ) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m),
-      ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ ∃ r ∈ 𝒞.U i, ∃ (hr : r ∈ (𝒞.Xc i).O) (e : ((𝒞.Xc i).glued r hr).dom.Iso ((X.glued x hx).restrict le_rfl (δ.δ 0).pos hS).dom), IsVisibleAlong Φ (𝒞.P i) (𝒞.Φc i) (𝒞.𝒩 i) ℓ hx hS hr e := by
+      ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ ∃ r ∈ 𝒞.U i, ∃ (hr : r ∈ (𝒞.Xc i).O) (e : ((𝒞.Xc i).glued r hr).dom.Iso ((X.glued x hx).restrict le_rfl (δ.δ 0).pos hS).dom), IsVisibleAlong Φ (𝒞.P i) (𝒞.Φc i) (𝒞.𝒩 i) ℓ hx hS hr e := by
   filter_upwards [partsVisiblyNear_range hcyl 𝒞 ℓ] with x h hx S m hS
   obtain ⟨i, a1, a2, -, ⟨r, hr, e, b1, b2, b3⟩, -⟩ := h hx S m hS
   exact ⟨i, a1, r, b1, hr, e, a2, b2, b3⟩

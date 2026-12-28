@@ -1,3 +1,4 @@
+import SFT.Invariance.SphereCollar
 import SFT.Invariance.SpherePieces
 import SFT.Invariance.SphereCompSet
 import SFT.Perturbation.CollarExistsMove
@@ -121,11 +122,11 @@ variable (hD : D.IsExact N) (hL : 0 < L)
 include hD hL
 
 /-- **`Θ` maps the marked sphere of a piece onto the marked sphere of `α`.** -/
-theorem image_sphereSet (hα : α.IsMarked) {b : K} (hb : (β b).IsMarked) : (fun y => D.Θ ⟨b, y⟩) '' (β b).sphereSet = α.sphereSet := by
+theorem image_sphereSet (hρ : IsStraightening ρ) (hα : α.IsMarked) {b : K} (hb : (β b).IsMarked) : (fun y => D.Θ ⟨b, y⟩) '' (β b).sphereSet = α.sphereSet := by
   have hs : ∀ y ∈ (β b).sphereSet, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) := fun y hy => shallow_of_clopen hb.isClopen_sphereSet (fun _ => hb.notMem_punct) hy _
   obtain ⟨x, hx⟩ := hb.nonempty_mark
   have hx' := mark_subset_sphereSet hx
-  have h1 : D.Θ ⟨b, x⟩ ∈ α.data.mark := (hD.mark _).2 ⟨b, x, hx, rfl⟩
+  have h1 : D.Θ ⟨b, x⟩ ∈ α.data.sphereMark := Decomposition.mem_sphereMark hD hL hρ hb hx
   have hc : ContinuousOn (fun y => D.Θ ⟨b, y⟩) (β b).sphereSet := fun y hy => (hD.isLocalHolIso hL (hs y hy)).mdifferentiableAt.continuousAt.continuousWithinAt
   have hp : IsPreconnected (β b).sphereSet := by rw [hb.sphereSet_eq hx]; exact isPreconnected_connectedComponent
   have ho : IsOpen ((fun y => D.Θ ⟨b, y⟩) '' (β b).sphereSet) := isOpen_iff_mem_nhds.2 (forall_mem_image.2 fun y hy => by
@@ -137,19 +138,17 @@ theorem image_sphereSet (hα : α.IsMarked) {b : K} (hb : (β b).IsMarked) : (fu
   exact Subset.antisymm ((hp.image _ hc).subset_connectedComponent (mem_image_of_mem _ hx')) (IsClopen.connectedComponent_subset ⟨hk, ho⟩ (mem_image_of_mem _ hx'))
 
 /-- **The marked sphere of a piece consists of the points which `Θ` maps to the marked sphere of `α`.** -/
-theorem mem_replSet_iff (hα : α.IsMarked) (hβ : ∀ b, (β b).IsMarked ∨ (β b).data.mark = ∅) {b : K} {y : (β b).dom.S} (hy : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4)) : D.Θ ⟨b, y⟩ ∈ α.replSet ↔ y ∈ (β b).replSet := by
+theorem mem_replSet_iff (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∃ b, (β b).IsMarked) {b : K} {y : (β b).dom.S} (hy : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4)) : D.Θ ⟨b, y⟩ ∈ α.replSet ↔ y ∈ (β b).replSet := by
   rw [replSet_of_marked hα]
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · obtain ⟨x, hx⟩ := hα.nonempty_mark
-    obtain ⟨c, z, hz, -⟩ := (hD.mark x).1 hx
-    have hc : (β c).IsMarked := (hβ c).resolve_right fun h1 => by rw [h1] at hz; exact hz
-    rw [← hD.image_sphereSet hL hα hc] at h
+  · obtain ⟨c, hc⟩ := hβ
+    rw [← hD.image_sphereSet hL hρ hα hc] at h
     obtain ⟨w, hw, h1⟩ := h
     have h2 := hD.shallow_injOn hL (shallow_of_clopen hc.isClopen_sphereSet (fun _ => hc.notMem_punct) hw _) hy h1
     obtain rfl : c = b := congrArg Sigma.fst h2
     obtain rfl := eq_of_heq (Sigma.mk.inj h2).2
     exact ⟨hc, hw⟩
-  · rw [← hD.image_sphereSet hL hα h.1]; exact ⟨y, h.2, rfl⟩
+  · rw [← hD.image_sphereSet hL hρ hα h.1]; exact ⟨y, h.2, rfl⟩
 
 /-- **The levels of the two spheres** differ by the shift of the piece. -/
 theorem replLevel_eq (hρ : IsStraightening ρ) (hα : α.IsMarked) {b : K} (hb : (β b).IsMarked) : (β b).replLevel = α.replLevel + D.c b := by
@@ -157,7 +156,7 @@ theorem replLevel_eq (hρ : IsStraightening ρ) (hα : α.IsMarked) {b : K} (hb 
   have hs : ∀ y ∈ (β b).sphereSet, ∀ M, (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow M := fun y hy M => shallow_of_clopen hb.isClopen_sphereSet (fun _ => hb.notMem_punct) hy M
   obtain ⟨_, x, g, hx, hg, hM, hr⟩ := hb.exists_centrePar
   have hgs : ∀ s, g s ∈ (β b).sphereSet := fun s => hr ▸ mem_range_self s
-  have hm : D.Θ ⟨b, x⟩ ∈ α.data.mark := (hD.mark _).2 ⟨b, x, hx, rfl⟩
+  have hm : D.Θ ⟨b, x⟩ ∈ α.data.sphereMark := Decomposition.mem_sphereMark hD hL hρ hb hx
   have : Nonempty α.dom.S := ⟨D.Θ ⟨b, x⟩⟩
   have hl : ∀ s, IsLocalHolIso (β b).dom α.dom (fun y => D.Θ ⟨b, y⟩) (g s) := fun s => hD.isLocalHolIso hL (hs _ (hgs s) _)
   have hch : ∀ s v, p1soDg α.dom.conn (fun s => D.Θ ⟨b, g s⟩) s v = tm (β b).dom α.dom (fun y => D.Θ ⟨b, y⟩) (g s) (p1soDg (β b).dom.conn g s v) := fun s v =>
@@ -170,16 +169,16 @@ theorem replLevel_eq (hρ : IsStraightening ρ) (hα : α.IsMarked) {b : K} (hb 
     · have h2 := hD.shallow_injOn hL (hs _ (hgs s) _) (hs _ (hgs s') _) h
       exact hg.inj (eq_of_heq (Sigma.mk.inj h2).2)
     · change range ((fun y => D.Θ ⟨b, y⟩) ∘ g) = connectedComponent (D.Θ ⟨b, x⟩)
-      rw [range_comp, hr, hD.image_sphereSet hL hα hb, hα.sphereSet_eq hm]
+      rw [range_comp, hr, hD.image_sphereSet hL hρ hα hb, hα.sphereSet_eq hm]
     · rw [hch, hch] at h1
       exact hg.dinj s (hti s h1)
     · rw [hch, hch, hg.holo]
       obtain ⟨T, t1, t2⟩ := (hl s).good.holo
       have t3 : tm (β b).dom α.dom (fun y => D.Θ ⟨b, y⟩) (g s) = T := t1.mfderiv
       rw [t3]; exact t2 _
-  have hmk : (fun s => D.Θ ⟨b, g s⟩) '' rootPts = α.data.mark := by
-    have h1 : (fun s => D.Θ ⟨b, g s⟩) '' rootPts = (fun y => D.Θ ⟨b, y⟩) '' (β b).data.mark := by rw [← hM, ← image_comp]; rfl
-    refine eq_of_subset_of_ncard_le (h1 ▸ forall_mem_image.2 fun y hy => (hD.mark _).2 ⟨b, y, hy, rfl⟩) ?_ α.isBuilding.finite_mark
+  have hmk : (fun s => D.Θ ⟨b, g s⟩) '' rootPts = α.data.sphereMark := by
+    have h1 : (fun s => D.Θ ⟨b, g s⟩) '' rootPts = (fun y => D.Θ ⟨b, y⟩) '' (β b).data.sphereMark := by rw [← hM, ← image_comp]; rfl
+    refine eq_of_subset_of_ncard_le (h1 ▸ forall_mem_image.2 fun y hy => Decomposition.mem_sphereMark hD hL hρ hb hy) ?_ (α.isBuilding.finite_mark.subset BuildingData.sphereMark_subset)
     rw [hα.marks]
     exact ((ncard_image_of_injective rootPts hpar.inj).trans ncard_rootPts).ge
   have c1 : (α.sphereCentres hα : Set α.dom.S) = {D.Θ ⟨b, g zeroS⟩, D.Θ ⟨b, g inftyS⟩} := (coe_sphereCentres hα).trans (centres_eq hpar hmk)
@@ -197,10 +196,10 @@ end IsExact
 /-! ## 3. The decomposition of the building with a constant marked sphere -/
 
 /-- The data of `repl q` at a point of small depth of a piece. -/
-theorem IsExact.repl_map (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∀ b, (β b).IsMarked ∨ (β b).data.mark = ∅) (q : Q) {b : K} {y : (β b).dom.S} (hy : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4))
+theorem IsExact.repl_map (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∃ b, (β b).IsMarked) (q : Q) {b : K} {y : (β b).dom.S} (hy : (⟨b, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4))
     (h : (β b).data.u y = α.data.u (D.Θ ⟨b, y⟩) ∧ (β b).data.a y = α.data.a (D.Θ ⟨b, y⟩) + D.c b) :
     (repl q (β b)).data.u y = (repl q α).data.u (D.Θ ⟨b, y⟩) ∧ (repl q (β b)).data.a y = (repl q α).data.a (D.Θ ⟨b, y⟩) + D.c b := by
-  have h1 := hD.mem_replSet_iff hL hα hβ hy
+  have h1 := hD.mem_replSet_iff hL hρ hα hβ hy
   by_cases h2 : y ∈ (β b).replSet
   · refine ⟨(BuildingData.constOn_u_mem h2).trans (BuildingData.constOn_u_mem (h1.2 h2)).symm, ?_⟩
     exact (BuildingData.constOn_a_mem h2).trans ((hD.replLevel_eq hL hρ hα h2.1).trans (congrArg (· + D.c b) (BuildingData.constOn_a_mem (h1.2 h2)).symm))
@@ -209,18 +208,18 @@ theorem IsExact.repl_map (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening 
     exact (BuildingData.constOn_a_notMem h2).trans (h.2.trans (congrArg (· + D.c b) (BuildingData.constOn_a_notMem h3).symm))
 
 /-- The maps of `repl q` on the discs at the free punctures. -/
-theorem IsExact.repl_map_end (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∀ b, (β b).IsMarked ∨ (β b).data.mark = ∅) (q : Q) (e : Σ b, (β b).dom.S) (he : e ∈ freeEnds β) (s t : ℝ) (hs : 0 < s) :
+theorem IsExact.repl_map_end (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∃ b, (β b).IsMarked) (q : Q) (e : Σ b, (β b).dom.S) (he : e ∈ freeEnds β) (s t : ℝ) (hs : 0 < s) :
     ((repl q (β e.1)).data.a ((β e.1).dom.polar (D.φ e) (s, t)), (repl q (β e.1)).data.u ((β e.1).dom.polar (D.φ e) (s, t))) =
       ρ ((β e.1).data.orbit e.2) (endSign (β e.1).data e.2) L (fun z => ((repl q α).data.a (D.Θ ⟨e.1, (β e.1).dom.polar (D.φ e) z⟩) + D.c e.1, (repl q α).data.u (D.Θ ⟨e.1, (β e.1).dom.polar (D.φ e) z⟩))) (s, t) := by
   have h1 : ∀ z : ℝ × ℝ, 0 < z.1 → (β e.1).dom.polar (D.φ e) z ∉ (β e.1).replSet := fun z hz h2 => by
     have h3 : ‖expPolar z‖ < 1 := by rw [GWMemoir.norm_expPolar]; exact Real.exp_lt_one_iff.2 (by nlinarith [Real.pi_pos])
     exact notMem_disc (D := D) isClopen_replSet (fun _ => notMem_punct_of_replSet) h2 he (symm_mem_endDiscs D.discs he h3).1
   refine (Prod.ext (BuildingData.constOn_a_notMem (q := q) (h1 (s, t) hs)) (BuildingData.constOn_u_notMem (a₀ := (β e.1).replLevel) (h1 (s, t) hs))).trans ((D.map_end e he s t hs).trans (hρ.congr _ _ _ _ _ hL (fun z h0 hz => ?_) (s, t) hs))
-  have h6 : D.Θ ⟨e.1, (β e.1).dom.polar (D.φ e) z⟩ ∉ α.replSet := fun h7 => h1 z h0 ((hD.mem_replSet_iff hL hα hβ (polar_shallow he h0 (by linarith))).1 h7)
+  have h6 : D.Θ ⟨e.1, (β e.1).dom.polar (D.φ e) z⟩ ∉ α.replSet := fun h7 => h1 z h0 ((hD.mem_replSet_iff hL hρ hα hβ (polar_shallow he h0 (by linarith))).1 h7)
   exact Prod.ext (congrArg (· + D.c e.1) (BuildingData.constOn_a_notMem (q := q) h6).symm) (BuildingData.constOn_u_notMem (a₀ := α.replLevel) h6).symm
 
 /-- **An exact decomposition of `α` gives an exact decomposition of the building with the constant map `q` on the marked sphere**, with the same map `Θ`, the same discs and the same pairs of ends. -/
-theorem exists_replace (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∀ b, (β b).IsMarked ∨ (β b).data.mark = ∅) (q : Q)
+theorem exists_replace (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (hα : α.IsMarked) (hβ : ∃ b, (β b).IsMarked) (q : Q)
     (hd : ∀ b, ∀ ζ ∈ (β b).data.neg ∪ (β b).data.pos, d' b (repl q (β b)) ζ = d b (β b) ζ) :
     ∃ D' : Decomposition ρ L d' (fun b => repl q (β b)) (repl q α), D'.IsExact N ∧ D'.Θ = D.Θ ∧ D'.φ = D.φ ∧ D'.𝔓 = D.𝔓 := by
   have hcyl : ∀ {x y : α.dom.S}, CylJoined α.data x y → CylJoined (repl q α).data x y := fun h => h.along (agreesAlong_repl (q := q)) (fun t => repl_isTrivialCyl t)

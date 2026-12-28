@@ -65,15 +65,15 @@ theorem exists_shallow_pieceOf {M : ℝ} (hM : 0 < M) (b : K) (y : (β b).dom.S)
     have h6 : (β e.1).dom.polar (D.φ e) (M / 2, 0) ∈ connectedComponent y := h4.subset_connectedComponent ⟨_, mem_ball_zero_iff.2 h3, (D.φ e).left_inv h2⟩ ⟨_, mem_ball_zero_iff.2 h5, rfl⟩
     exact ((β e.1).dom.isClopen_piece ((β e.1).dom.pieceOf y)).connectedComponent_subset rfl h6
 
-variable (hD : D.IsExact N) (hL : 0 < L) (h : α.IsMarked) {a : K} (hm : (β a).IsMarked)
-include hD hL h hm
+variable (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraightening ρ) (h : α.IsMarked) {a : K} (hm : (β a).IsMarked)
+include hD hL hρ h hm
 
 /-- The points of the marked sphere of `β_a` have small depth and are mapped to the marked sphere of `α`. -/
 theorem sphere_mem {y : (β a).dom.S} (hy : (β a).dom.pieceOf y = sphereIdx hm) (M : ℝ) : (⟨a, y⟩ : Σ b, (β b).dom.S) ∈ D.shallow M ∧ α.dom.pieceOf (D.Θ ⟨a, y⟩) = sphereIdx h := by
   obtain ⟨x, hx, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
   have h1 : y ∈ connectedComponent x := by rw [← connSet_sphereIdx hm hx]; exact hy
   refine ⟨fun e he hp => (notMem_disc_of_sphere hm hx h1 he hp).elim, ?_⟩
-  have h2 : D.Θ ⟨a, x⟩ ∈ α.data.mark := (hD.mark _).2 ⟨a, x, hx, rfl⟩
+  have h2 : D.Θ ⟨a, x⟩ ∈ α.data.sphereMark := Decomposition.mem_sphereMark hD hL hρ hm hx
   have h3 : D.Θ ⟨a, y⟩ ∈ connectedComponent (D.Θ ⟨a, x⟩) := (image_sphere hD hL hm hx).subset ⟨y, h1, rfl⟩
   rw [← connSet_sphereIdx h h2] at h3
   exact h3
@@ -81,11 +81,11 @@ theorem sphere_mem {y : (β a).dom.S} (hy : (β a).dom.pieceOf y = sphereIdx hm)
 /-- **Only points of the marked sphere of `β_a` are mapped to the marked sphere of `α`**. -/
 theorem of_sphere {p : Σ b, (β b).dom.S} (hp : p ∈ D.shallow (L + 4)) (h1 : α.dom.pieceOf (D.Θ p) = sphereIdx h) : ∃ y, (β a).dom.pieceOf y = sphereIdx hm ∧ p = ⟨a, y⟩ := by
   obtain ⟨x, hx, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
-  have h2 : D.Θ ⟨a, x⟩ ∈ α.data.mark := (hD.mark _).2 ⟨a, x, hx, rfl⟩
+  have h2 : D.Θ ⟨a, x⟩ ∈ α.data.sphereMark := Decomposition.mem_sphereMark hD hL hρ hm hx
   have h3 : D.Θ p ∈ connectedComponent (D.Θ ⟨a, x⟩) := by rw [← connSet_sphereIdx h h2]; exact h1
   obtain ⟨y, hy, h4⟩ := (image_sphere hD hL hm hx).superset h3
   have h5 : (β a).dom.pieceOf y = sphereIdx hm := by rw [← connSet_sphereIdx hm hx] at hy; exact hy
-  exact ⟨y, h5, (hD.shallow_injOn hL (sphere_mem hD hL h hm h5 _).1 hp h4).symm⟩
+  exact ⟨y, h5, (hD.shallow_injOn hL (sphere_mem hD hL hρ h hm h5 _).1 hp h4).symm⟩
 
 section Parts
 
@@ -94,7 +94,7 @@ include P
 
 /-- A point of small depth off the marked sphere belongs to exactly one part. -/
 theorem existsUnique_part {p : Σ b, (β b).dom.S} (hp : p ∈ D.shallow (L + 4)) (h1 : ¬ ∃ y, (β a).dom.pieceOf y = sphereIdx hm ∧ p = ⟨a, y⟩) : ∃! i, ∃ k, ∃ y ∈ W i k, (⟨f i k, y⟩ : Σ b, (β b).dom.S) = p := by
-  have h2 : α.dom.pieceOf (D.Θ p) ≠ sphereIdx h := fun h2 => h1 (of_sphere hD hL h hm hp h2)
+  have h2 : α.dom.pieceOf (D.Θ p) ≠ sphereIdx h := fun h2 => h1 (of_sphere hD hL hρ h hm hp h2)
   refine ⟨⟨_, h2⟩, ((P _).shallow p hp).1 (Or.inl rfl), fun i hi => ?_⟩
   rcases ((P i).shallow p hp).2 hi with h3 | h3
   · exact Subtype.ext (Eq.symm h3)
@@ -104,7 +104,7 @@ theorem existsUnique_part {p : Σ b, (β b).dom.S} (hp : p ∈ D.shallow (L + 4)
 theorem exists_unique_part (hW : ∀ i k, f i k ≠ a → W i k = univ) {b : K} (hb : b ≠ a) : ∃! i, ∃ k, f i k = b := by
   obtain ⟨y, -, -⟩ := (β b).isBuilding.nontrivial 0 (Nat.zero_le _)
   obtain ⟨y', -, h1⟩ := exists_shallow_pieceOf (D := D) (M := L + 4) (by linarith) b y
-  obtain ⟨i, ⟨k, z, -, h2⟩, h3⟩ := existsUnique_part hD hL h hm P h1 fun ⟨_, _, h⟩ => hb (Sigma.mk.inj h).1
+  obtain ⟨i, ⟨k, z, -, h2⟩, h3⟩ := existsUnique_part hD hL hρ h hm P h1 fun ⟨_, _, h⟩ => hb (Sigma.mk.inj h).1
   refine ⟨i, ⟨k, (Sigma.mk.inj h2).1⟩, fun i' ⟨k', hk'⟩ => h3 i' ⟨k', ?_⟩⟩
   subst hk'
   exact ⟨y', by rw [hW i' k' hb]; exact mem_univ _, rfl⟩
@@ -114,7 +114,7 @@ theorem exists_unique_comp {c : ∀ i, K' i} (hc : ∀ i, f i (c i) = a) (ht : (
     ∃! i, ∀ y, (β a).dom.pieceOf y = j → ∃ y' ∈ W i (c i), (⟨f i (c i), y'⟩ : Σ b, (β b).dom.S) = ⟨a, y⟩ := by
   obtain ⟨y₀, h0⟩ := (β a).exists_pieceOf j
   obtain ⟨y₁, h1, h2⟩ := exists_shallow_pieceOf (D := D) (M := L + 4) (by linarith) a y₀
-  obtain ⟨i, ⟨k, z, hz, h3⟩, h4⟩ := existsUnique_part hD hL h hm P h2 fun ⟨y, h5, h6⟩ => by
+  obtain ⟨i, ⟨k, z, hz, h3⟩, h4⟩ := existsUnique_part hD hL hρ h hm P h2 fun ⟨y, h5, h6⟩ => by
     obtain rfl := eq_of_heq (Sigma.mk.inj h6).2
     exact hj (h0.symm.trans (h1.symm.trans h5))
   refine ⟨i, fun y hy => ?_, fun i' h' => ?_⟩
@@ -127,12 +127,12 @@ theorem exists_unique_comp {c : ∀ i, K' i} (hc : ∀ i, f i (c i) = a) (ht : (
   · obtain ⟨y', a1, a2⟩ := h' y₁ (h1.trans h0)
     exact h4 i' ⟨_, y', a1, a2⟩
 
-/-- The marked points of `β_a` belong to all parts. -/
-theorem mark_mem_part {c : ∀ i, K' i} (hc : ∀ i, f i (c i) = a) (i) : ∀ x ∈ (β (f i (c i))).data.mark, x ∈ W i (c i) := by
+/-- The marked points of the sphere of `β_a` belong to all parts. -/
+theorem mark_mem_part {c : ∀ i, K' i} (hc : ∀ i, f i (c i) = a) (i) : ∀ x ∈ (β (f i (c i))).data.sphereMark, x ∈ W i (c i) := by
   intro x hx
-  have key : ∀ b, b = a → ∀ x ∈ (β b).data.mark, (⟨b, x⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) ∧ α.dom.pieceOf (D.Θ ⟨b, x⟩) = sphereIdx h := by
+  have key : ∀ b, b = a → ∀ x ∈ (β b).data.sphereMark, (⟨b, x⟩ : Σ b, (β b).dom.S) ∈ D.shallow (L + 4) ∧ α.dom.pieceOf (D.Θ ⟨b, x⟩) = sphereIdx h := by
     rintro b rfl x hx
-    exact sphere_mem hD hL h hm (pieceOf_eq_sphereIdx hm hx) _
+    exact sphere_mem hD hL hρ h hm (pieceOf_eq_sphereIdx hm hx) _
   obtain ⟨h1, h2⟩ := key _ (hc i) x hx
   obtain ⟨k, y, hy, h3⟩ := ((P i).shallow _ h1).1 (Or.inr h2)
   obtain ⟨h4, h5⟩ := Sigma.mk.inj h3
@@ -152,7 +152,7 @@ variable {𝒟 : Position × BClass H → ClassData δ}
 
 open Classical in
 /-- The value at a part of `β_a` is the product over the components in this part. -/
-theorem value_at_block {K : Type} {β : K → Building H 3 (δ.δ 0).δ} {eb : ∀ b, (β b).Forms} {a b : K} (hb : b = a) (hm : (β a).IsMarked) (ht : (β a).data.top = 0) {W : Set (β b).dom.S} (hp : (β b).data.IsPart W 0 0) (hW : ∀ x ∈ (β b).data.mark, x ∈ W) {Λ' : FormSpace δ → ℚ≥0}
+theorem value_at_block {K : Type} {β : K → Building H 3 (δ.δ 0).δ} {eb : ∀ b, (β b).Forms} {a b : K} (hb : b = a) (hm : (β a).IsMarked) (ht : (β a).data.top = 0) {W : Set (β b).dom.S} (hp : (β b).data.IsPart W 0 0) (hW : ∀ x ∈ (β b).data.sphereMark, x ∈ W) {Λ' : FormSpace δ → ℚ≥0}
     (hv : ∀ h' : (Building.part hp).IsMarked, IsBlockProductFor 𝒟 Λ' h' (Nat.sub_self _)) :
     (¬ SphereZero (eb a) → Λ' (formClass (Building.part hp) (resPart hp (eb b))) = 0) ∧ (SphereZero (eb a) → Λ' (formClass (Building.part hp) (resPart hp (eb b))) =
       ∏ j with j ≠ sphereIdx hm ∧ ∀ y, (β a).dom.pieceOf y = j → ∃ y' ∈ W, (⟨b, y'⟩ : Σ b, (β b).dom.S) = ⟨a, y⟩, compVal 𝒟 hm ht (eb a) j) := by
@@ -190,8 +190,8 @@ theorem isCollarValue_parts (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraighteni
       exact ⟨⟨i, hi⟩, Or.inr hx⟩
     · exact ⟨⟨_, hx⟩, Or.inl rfl⟩
   · refine Finset.prod_eq_zero (Finset.mem_univ a) ?_
-    rw [hv (eb a), if_neg fun h2 => hz (sphereZero hD hL hm h heb h2)]
-  · have key := fun i => value_at_block (𝒟 := 𝒟) (eb := eb) (hc i) hm hta ((P i).hW (c i)) (mark_mem_part hD hL h hm P hc i) (hv' i)
+    rw [hv (eb a), if_neg fun h2 => hz (sphereZero hD hL hρ hm h heb h2)]
+  · have key := fun i => value_at_block (𝒟 := 𝒟) (eb := eb) (hc i) hm hta ((P i).hW (c i)) (mark_mem_part hD hL hρ h hm P hc i) (hv' i)
     by_cases h2 : SphereZero (eb a)
     · -- the buildings besides `β_a`
       have h3 : ∀ i, ∏ k, Λ' i k (formClass ((P i).bld k) (resPart ((P i).hW k) (eb (f i k)))) =
@@ -208,10 +208,10 @@ theorem isCollarValue_parts (hD : D.IsExact N) (hL : 0 < L) (hρ : IsStraighteni
         rw [hv (eb a), if_pos h2]
         exact (Finset.prod_subtype (p := fun i => i ≠ sphereIdx hm) (Finset.univ.filter fun i => i ≠ sphereIdx hm) (fun i => by simp) (compVal 𝒟 hm hta (eb a))).symm
       · intro b hb
-        obtain ⟨i, h4, h5⟩ := exists_unique_part hD hL h hm P hW hb
+        obtain ⟨i, h4, h5⟩ := exists_unique_part hD hL hρ h hm P hW hb
         exact ⟨i, ⟨hb, h4⟩, fun i' h6 => h5 i' h6.2⟩
       · intro j hj
-        obtain ⟨i, h4, h5⟩ := exists_unique_comp hD hL h hm P hc hta hj
+        obtain ⟨i, h4, h5⟩ := exists_unique_comp hD hL hρ h hm P hc hta hj
         exact ⟨i, ⟨hj, h4⟩, fun i' h6 => h5 i' h6.2⟩
     · obtain ⟨i, hi⟩ := hne
       rw [Finset.prod_eq_zero (Finset.mem_univ a) (by rw [hv (eb a), if_neg h2]), Finset.prod_eq_zero (Finset.mem_univ (⟨i, hi⟩ : {i : α.dom.PieceIdx // i ≠ sphereIdx h})) (Finset.prod_eq_zero (Finset.mem_univ (c ⟨i, hi⟩)) ((key ⟨i, hi⟩).1 h2))]

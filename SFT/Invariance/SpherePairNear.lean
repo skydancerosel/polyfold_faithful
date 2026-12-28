@@ -64,7 +64,7 @@ variable {db : p.floorPieces → DiscFam δ} {V V' : p.floorPieces → Set (Buil
 set_option maxHeartbeats 1000000 in
 /-- **Decompositions near `p` and near `repl q p` correspond to each other.** Let `d_b` be fields of discs on `V_b ∋ p_b` and on `V'_b ∋ repl q p_b`, with `repl q β ∈ V'_b` and equal discs at `β` and at `repl q β` for `β ∈ V_b`. -/
 theorem eventually_pairAt (hp : p.IsMarked) (hpq : ∀ b : p.floorPieces, (letI := P.repl q; (repl q p).piece b) = repl q (p.piece b)) (hV : ∀ b, IsDiscField (V b) (db b)) (hVp : ∀ b, p.piece b ∈ V b) (hV' : ∀ b, IsDiscField (V' b) (db b)) (hVp' : ∀ b, repl q (p.piece b) ∈ V' b)
-    (hm : ∀ b, ∀ β ∈ V b, β.IsMarked ∨ β.data.mark = ∅) (hVV : ∀ b, ∀ β ∈ V b, repl q β ∈ V' b) (hd : ∀ b, ∀ β ∈ V b, ∀ ζ ∈ β.data.neg ∪ β.data.pos, db b (repl q β) ζ = db b β ζ)
+    (hm : ∃ b, ∀ β ∈ V b, β.IsMarked) (hVV : ∀ b, ∀ β ∈ V b, repl q β ∈ V' b) (hd : ∀ b, ∀ β ∈ V b, ∀ ζ ∈ β.data.neg ∪ β.data.pos, db b (repl q β) ζ = db b β ζ)
     (h : NearDecompositionId stdRho p db G) (h' : letI := P.repl q; NearDecompositionId stdRho (repl q p) db G') (Y : ReplChart q p) : ∀ᶠ x in 𝓝 Y.X.center, ∀ hx : x ∈ Y.X.O, PairAt q db V G G' (Y.X.glued x hx) := by
   have Yb : ∀ b : p.floorPieces, ReplChart q (p.piece b) := fun b => (exists_replChart q (p.piece b)).some
   choose g hg using exists_iso_piece_repl (q := q) hpq
@@ -90,7 +90,7 @@ theorem eventually_pairAt (hp : p.IsMarked) (hpq : ∀ b : p.floorPieces, (letI 
   obtain ⟨α', Ψ₀', r', hr', β', Ψ', hrU', D', hD', hDN', hDG'⟩ := c4 hx'
   have hα : α.IsMarked := mem_markedSet.1 (hM.invariant _ _ ⟨Ψ₀.symm⟩ (c6 hx))
   have hβ : ∀ b, β b ∈ V b := fun b => (hV b).invariant _ _ ⟨(Ψ b).symm⟩ ((hrU b).2.1 (hr b))
-  obtain ⟨D₁, h1, h2, h3, h4⟩ := Decomposition.exists_replace hD hL isStraightening_stdRho hα (fun b => hm b _ (hβ b)) q (d' := db) fun b => hd b _ (hβ b)
+  obtain ⟨D₁, h1, h2, h3, h4⟩ := Decomposition.exists_replace hD hL isStraightening_stdRho hα (hm.imp fun b h => h _ (hβ b)) q (d' := db) fun b => hd b _ (hβ b)
   choose hr₁ fb hfb hsub using fun b => (hrU b).2.2 (hr b)
   let Ψ₁ : ∀ b, Building.Iso (repl q (β b)) ((Yb b).X'.glued ((Yb b).ρ (r b)) (hr₁ b)) := fun b => ((Ψ b).repl q).trans (fb b)
   let Ψ₀₁ : Building.Iso (repl q α) (Y.X'.glued (Y.ρ x) hx') := (Ψ₀.repl q).trans f

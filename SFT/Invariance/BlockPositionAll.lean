@@ -31,7 +31,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q] {R : CRRep δ}
 
 /-- The replacement of the values on the marked sphere is a map between the charts which carries `Λ ∘ r_q` to `Λ`. -/
-theorem hasSpherePairMaps : HasSpherePairMaps δ := fun _ _ hX _ hq _ u1 u2 u3 u4 F D₂ => ⟨hX.spherePair hq u1 u2 u3 u4 F D₂, rfl, fun Λ => hX.carries_spherePair hq u1 u2 u3 u4 F D₂ Λ⟩
+theorem hasSpherePairMaps : HasSpherePairMaps δ := fun _ _ hX hA _ hq _ u1 u2 u3 u4 F D₂ => ⟨hX.spherePair hq u1 u2 u3 u4 F D₂ hA, rfl, fun Λ => hX.carries_spherePair hq u1 u2 u3 u4 F D₂ hA Λ⟩
 
 /-- **Every chart which is adapted to the marked sphere has a partner.** -/
 theorem hasSpherePairs : HasSpherePairs δ := hasSpherePairs_of_maps hasSpherePairMaps

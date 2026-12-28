@@ -94,14 +94,14 @@ include h h₀ h₁ in
 /-- **The floors of a solution are solutions**: for `Λ` the floor of the marked sphere, for `Λ₀` the floors below it, and for `Λ₁` the floors above it. -/
 theorem isSolutionFor_floor {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) {i : ℕ} (hi : i ≤ α.data.top) :
     (i = α.sphereFloor → IsSolutionFor 𝒰 Λ (α.floorBlock hi)) ∧ (i < α.sphereFloor → IsSolutionFor 𝒰₀ Λ₀ (α.floorBlock hi)) ∧ (α.sphereFloor < i → IsSolutionFor 𝒰₁ Λ₁ (α.floorBlock hi)) := by
-  obtain ⟨-, h2, h3, h4⟩ := (h.solution_iff α (h.isMarked hα)).1 hα
+  obtain ⟨-, h2, h3, h4⟩ := (h.solution_iff α (h.isMarked hα) (h.ncard_mark_eq hα)).1 hα
   exact ⟨fun h5 => by subst h5; exact h2, fun h5 => h₀.isSolutionFor_floorBlock hi fun p hp => h3 p (hp ▸ h5), fun h5 => h₁.isSolutionFor_floorBlock hi fun p hp => h4 p (hp ▸ h5)⟩
 
 /-- The floor of the marked sphere is the floor whose building has a marked sphere. -/
 theorem _root_.SFT.Building.IsMarked.sphereFloor_eq_of_floorBlock {γ : Building H 3 (δ.δ 0).δ} (hγ : γ.IsMarked) {i : ℕ} (hi : i ≤ γ.data.top) (hm : (γ.floorBlock hi).IsMarked) : γ.sphereFloor = i := by
   obtain ⟨y, hy, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
   have hA := agree_part (γ.isPart_floorPart hi)
-  rw [← hγ.floor_eq ((hA.mark y).2 hy)]
+  rw [← hγ.floor_eq ((hA.sphereMark y).2 hy)]
   exact (γ.dom.incl_mem (γ.isPart_floorPart hi).clopen y).1
 
 include h in
@@ -138,7 +138,7 @@ theorem exists_branch_product_floor {ι : Type} [Fintype ι] [DecidableEq ι] {�
   letI P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
   have hs : IsSection R.S.A.P R.F := hF.1.1.1
   have hαm := h.isMarked hα
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, h1, 𝔓, hdg, hxb, hfl⟩ := exists_faceGerm_floor hR hs 𝒜 ((h.solution_iff α hαm).1 hα).1 hx (h.mem_smoothSet hR hF hα hx)
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, h1, 𝔓, hdg, hxb, hfl⟩ := exists_faceGerm_floor hR hs 𝒜 ((h.solution_iff α hαm (h.ncard_mark_eq hα)).1 hα).1 hx (h.mem_smoothSet hR hF hα hx)
   have hsol := fun b => h.isSolutionFor_floor h₀ h₁ hα (Nat.lt_succ_iff.1 (e b).2)
   -- representations by sections
   have hrep : ∀ b, HasRepNear (pullΛ R (blockWeight Λ₀ Λ₁ Λ α.sphereFloor (e b))) (R.S.A.X.PObj.levelVal 1 (xb b)) := fun b => by

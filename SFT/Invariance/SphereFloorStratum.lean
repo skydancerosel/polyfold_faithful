@@ -1,5 +1,6 @@
 import SFT.Invariance.MarkedOpen
 import SFT.Invariance.MarkedBlock
+import SFT.Invariance.AreaTriv
 import SFT.Perturbation.OneFloorNear
 import SFT.Perturbation.ProductPositionTrivAt
 
@@ -54,25 +55,35 @@ theorem eventually_zero_iff : ∀ᶠ y in 𝓝 x, a.S.A.X.PObj.degIndex y = a.S.
   have h7 := Finset.ext_iff.1 h6 m
   simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using h7
 
-/-- **The floor of the marked sphere along a stratum**, in a chart. -/
-theorem eventually_sphereFloor (hx : (T.bld x).IsMarked) : ∀ᶠ y in 𝓝 x, a.S.A.X.PObj.degIndex y = a.S.A.X.PObj.degIndex x → (T.bld y).sphereFloor = (T.bld x).sphereFloor := by
-  filter_upwards [T.eventually_zero_iff] with y hy hd
-  have hfl : ∀ {z : a.S.A.Obj} {s}, s ∈ T.i.X.B.mark → (T.bld z).data.floor (ChartData.pr (X := T.i.X) (T.pt z).1 s) = floorIndex (T.pt z).1.1.1 (T.i.X.B.floor s) := fun {z s} hs =>
-    ChartData.floor_glued (T.pt z).2 (MultiDisks.core_subset_dom (T.i.X.𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hs))))
-  have hm : ∀ z : a.S.A.Obj, (T.bld z).data.mark = ChartData.pr (X := T.i.X) (T.pt z).1 '' T.i.X.B.mark := fun z => rfl
-  have hne : (T.bld y).data.mark.Nonempty := by
+/-- **The floor of the marked sphere along a stratum**, in a chart in which the parts of the buildings near `x` have the areas of those at the centre. -/
+theorem eventually_sphereFloor (hx : (T.bld x).IsMarked) (hA : ∀ᶠ y in 𝓝 x, SameAreas (T.i.X.𝓕.agrees_parO (T.pt y).1) H T.i.X.B.u (T.bld y).data.u) : ∀ᶠ y in 𝓝 x, a.S.A.X.PObj.degIndex y = a.S.A.X.PObj.degIndex x → (T.bld y).sphereFloor = (T.bld x).sphereFloor := by
+  filter_upwards [T.eventually_zero_iff, hA] with y hy hAy hd
+  have hfl : ∀ {z : a.S.A.Obj} {s}, s ∈ T.i.X.B.sphereMark → (T.bld z).data.floor (ChartData.pr (X := T.i.X) (T.pt z).1 s) = floorIndex (T.pt z).1.1.1 (T.i.X.B.floor s) := fun {z s} hs =>
+    ChartData.floor_glued (T.pt z).2 (MultiDisks.core_subset_dom (T.i.X.𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hs.1))))
+  have hm : ∀ {z : a.S.A.Obj}, SameAreas (T.i.X.𝓕.agrees_parO (T.pt z).1) H T.i.X.B.u (T.bld z).data.u → (T.bld z).data.sphereMark = ChartData.pr (X := T.i.X) (T.pt z).1 '' T.i.X.B.sphereMark := fun h => ChartData.sphereMark_glued _ h
+  have hne : (T.bld y).data.sphereMark.Nonempty := by
     obtain ⟨w, hw, -⟩ := hx.exists_sphere le_rfl (δ.δ 0).pos
-    obtain ⟨s, hs, -⟩ := (hm x).subset hw
-    exact ⟨_, (hm y).superset ⟨s, hs, rfl⟩⟩
-  obtain ⟨s, hs, hs'⟩ := (hm y).subset hne.some_mem
-  rw [sphereFloor, dif_pos hne, ← hs', hfl hs, ← hx.floor_eq ((hm x).superset ⟨s, hs, rfl⟩), hfl hs]
+    obtain ⟨s, hs, -⟩ := (hm hA.self_of_nhds).subset hw
+    exact ⟨_, (hm hAy).superset ⟨s, hs, rfl⟩⟩
+  obtain ⟨s, hs, hs'⟩ := (hm hAy).subset hne.some_mem
+  rw [sphereFloor, dif_pos hne, ← hs', hfl hs, ← hx.floor_eq ((hm hA.self_of_nhds).superset ⟨s, hs, rfl⟩), hfl hs]
   exact congrArg Finset.card (Finset.filter_congr fun m _ => and_congr_right fun _ => hy hd m)
 
 end ChartTriv
 
 /-- **The floor of the marked sphere is constant along the strata**: near an object `x` over a building with a marked sphere, all objects with the degeneracy index of `x` have the marked sphere on the same floor. -/
 theorem eventually_sphereFloor {R : CRRep δ} {x : R.S.A.Obj} (T : ChartTriv R x) (hx : R.g x ∈ markedSet δ) :
-    ∀ᶠ y in 𝓝 x, R.S.A.X.PObj.degIndex y = R.S.A.X.PObj.degIndex x → (T.bld y).sphereFloor = (T.bld x).sphereFloor :=
-  T.eventually_sphereFloor (mem_markedSet.1 ((buildingClass_bld T T.mem).symm ▸ hx))
+    ∀ᶠ y in 𝓝 x, R.S.A.X.PObj.degIndex y = R.S.A.X.PObj.degIndex x → (T.bld y).sphereFloor = (T.bld x).sphereFloor := by
+  obtain ⟨T', -, -, V, hV, hVo, hxV, hA⟩ := exists_triv_sameAreas R x
+  have key : ∀ {y : R.S.A.Obj}, y ∈ T.V → y ∈ T'.V → (T'.bld y).IsMarked → (T.bld y).sphereFloor = (T'.bld y).sphereFloor := fun {y} h1 h2 h3 => by
+    obtain ⟨f⟩ := buildingClass_eq.1 ((buildingClass_bld T' h2).trans (buildingClass_bld T h1).symm)
+    obtain ⟨z, hz⟩ : (T'.bld y).data.sphereMark.Nonempty := nonempty_of_ncard_ne_zero (by rw [h3.marks]; norm_num)
+    rw [← (h3.iso f le_rfl (δ.δ 0).pos (δ.δ 0).lt).floor_eq (f.sphereMark.subset ⟨z, hz, rfl⟩), ← h3.floor_eq hz, f.floor]
+  have hm : (T'.bld x).IsMarked := mem_markedSet.1 ((buildingClass_bld T' T'.mem).symm ▸ hx)
+  have h4 : ∀ᶠ y in 𝓝 x, (T'.bld y).IsMarked := by
+    filter_upwards [((isClopen_markedSet (δ := δ)).2.preimage (continuous_g R)).mem_nhds hx, hVo.mem_nhds hxV] with y h5 h6
+    exact mem_markedSet.1 ((buildingClass_bld T' (hV h6)).symm ▸ h5)
+  filter_upwards [T'.eventually_sphereFloor hm (Filter.mem_of_superset (hVo.mem_nhds hxV) hA), h4, T.iso.base.isOpen_source.mem_nhds T.mem, hVo.mem_nhds hxV] with y h5 h6 h7 h8 hd
+  rw [key h7 (hV h8) h6, key T.mem T'.mem hm, h5 hd]
 
 end SFT

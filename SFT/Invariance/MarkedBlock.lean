@@ -155,8 +155,8 @@ section Block
 variable (α : Building H 3 (δ.δ 0).δ)
 
 open Classical in
-/-- **The floor of the marked points.** It is used for buildings with a marked sphere, where all marked points lie on one floor; without marked points it is `0`. -/
-def sphereFloor : ℕ := if h : α.data.mark.Nonempty then α.data.floor h.some else 0
+/-- **The floor of the marked sphere.** It is used for buildings with a marked sphere, where the marked points of the sphere lie on one floor; without such points it is `0`. -/
+def sphereFloor : ℕ := if h : α.data.sphereMark.Nonempty then α.data.floor h.some else 0
 
 theorem sphereFloor_le : α.sphereFloor ≤ α.data.top := by
   unfold sphereFloor
@@ -174,17 +174,17 @@ variable {α}
 
 theorem resBlock_cr [HasProperEmbedding E Q] : α.resBlock α.cr = α.block.cr := resPart_cr _
 
-/-- **All marked points of a building with a marked sphere lie on one floor.** -/
-theorem IsMarked.floor_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) : α.data.floor x = α.sphereFloor := by
+/-- **The marked points of the marked sphere lie on one floor.** -/
+theorem IsMarked.floor_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) : α.data.floor x = α.sphereFloor := by
   obtain ⟨c, hc, -, hsp, -, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
-  have h1 : ∀ y ∈ α.data.mark, α.data.floor y = α.data.floor c := fun y hy => by
+  have h1 : ∀ y ∈ α.data.sphereMark, α.data.floor y = α.data.floor c := fun y hy => by
     rw [← hsp] at hy
     exact component_subset (α.isBuilding.isClopen_floor (· = α.data.floor c)) (x := c) rfl hy.2
-  have h2 : α.data.mark.Nonempty := ⟨x, hx⟩
+  have h2 : α.data.sphereMark.Nonempty := ⟨x, hx⟩
   rw [sphereFloor, dif_pos h2, h1 _ hx, h1 _ h2.some_mem]
 
-/-- The marked points lie on the block. -/
-theorem IsMarked.mark_subset (h : α.IsMarked) : α.data.mark ⊆ α.floorPart α.sphereFloor := fun _ hx => ⟨h.floor_eq hx, fun ht => notMem_mark_of_isTrivialCyl ht hx⟩
+/-- The marked points of the sphere lie on the block. -/
+theorem IsMarked.mark_subset (h : α.IsMarked) : α.data.sphereMark ⊆ α.floorPart α.sphereFloor := fun _ hx => ⟨h.floor_eq hx, fun ht => notMem_mark_of_isTrivialCyl ht hx.1⟩
 
 /-- The block of a building with a marked sphere and one floor is everything. -/
 theorem IsMarked.floorPart_eq_univ [CompactSpace Q] (h : α.IsMarked) (ht : α.data.top = 0) : α.floorPart α.sphereFloor = univ := eq_univ_of_forall fun x =>
@@ -204,16 +204,10 @@ theorem IsMarked.isMarked_block [CompactSpace Q] (h : α.IsMarked) : α.block.Is
   have hA := agree_part (α.isPart_floorPart α.sphereFloor_le)
   set ι : α.block.dom.S → α.dom.S := partIncl (α.isPart_floorPart α.sphereFloor_le) with hι
   have hr : range ι = α.floorPart α.sphereFloor := α.dom.range_incl (α.isPart_floorPart α.sphereFloor_le).clopen
-  have hsub : ∀ y, y ∈ α.data.mark → y ∈ range ι := fun y hy => hr ▸ h.mark_subset hy
+  have hsub : ∀ y, y ∈ α.data.sphereMark → y ∈ range ι := fun y hy => hr ▸ h.mark_subset hy
   obtain ⟨x, hx, -, hsp, hc, hi⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   refine ⟨?_, ?_, fun c P hcP => ?_⟩
-  · have h1 : ι '' α.block.data.mark = α.data.mark := by
-      ext y
-      constructor
-      · rintro ⟨z, hz, rfl⟩; exact (hA.mark z).2 hz
-      · intro hy
-        obtain ⟨z, rfl⟩ := hsub y hy
-        exact ⟨z, (hA.mark z).1 hy, rfl⟩
+  · have h1 : ι '' α.block.data.sphereMark = α.data.sphereMark := hA.image_sphereMark hsub
     rw [← ncard_image_of_injective _ hA.emb.injective, h1]; exact h.marks
   · obtain ⟨y₀, rfl⟩ := hsub x hx
     have hl : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
@@ -236,7 +230,7 @@ theorem IsMarked.isMarked_block [CompactSpace Q] (h : α.IsMarked) : α.block.Is
         rcases h5 with (h5 | ⟨w, h5⟩) | (h5 | ⟨w, h5⟩)
         exacts [Or.inl (Or.inr h5), Or.inr h5.mem_nodalPts.1, Or.inl (Or.inl (Or.inl h5)), Or.inr h5.mem_nodalPts.2]
       rw [hsp] at h6
-      exact notMem_punct_of_mark h6 h5
+      exact notMem_punct_of_mark h6.1 h5
     refine ⟨α.block.dom.pieceOf y₀, Prod.ext ?_ (Prod.ext ?_ ?_)⟩
     · change α.block.data.partInv _ = _
       rw [h1, hA.partInv_eq hB hC le_rfl (δ.δ 0).pos hCo hCr, ← hc]

@@ -7,8 +7,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 shifted. Here `b` may have marked points itself. So the marked points do not determine `c`, and `c` is described by its invariant `sphereInv = ((0, 2, 3), 0, 0)`.
 
 * **`Building.HasSphere`**: exactly one connected part of the building has the invariant `sphereInv`, and no connected part has the invariant of a trivial cylinder.
-* **`Building.isMarked_iff_hasSphere`**: the buildings with a marked sphere, `Building.IsMarked`, are those with this property and exactly three marked points.
-* **`Building.connInv_eq_sphereInv_iff`**, `Building.connInv_eq_sphereInv_iff_comp`: a connected part has the invariant `sphereInv` if and only if it has the area `0`, the Euler characteristic `2` and three marked points; this can be read off from one component of the surface.
+* **`Building.isMarked_iff_hasSphere`**: the buildings with a marked sphere, `Building.IsMarked`, are those with this property.
 * `Building.sphereMark α`: the marked points on the connected parts with the invariant `sphereInv`. In a building with the property these are three points, **`Building.HasSphere.ncard_sphereMark`**, on one component, **`Building.HasSphere.exists_sphere`**.
 * `Building.HasSphere.iso`: isomorphisms preserve the property. `Building.hasSphere_of_inv`: the constant sphere alone has it.
 * `Building.hasSphere_glued`: a glued building of a chart has the property if and only if the building at the centre has it. **`isClopen_hasSphereSet`**: the set of the points of the space of stable buildings with this property is open and closed.
@@ -36,65 +35,7 @@ namespace Building
 
 variable {k : ℕ} {δ : OrbitsStar H → ℝ} {α β : Building H k δ}
 
-/-! ## 1. The connected parts with the invariant of the sphere -/
-
-section Part
-
-variable [T2Space Q]
-
-/-- **An open and closed set with area `0`, `χ = 2` and three marked points which is contained in one connected part and closed under the nodal pairs** is one component `C`; it is simply connected, and its only special points are three marked points. -/
-theorem exists_sphere_of_partInv (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) {c : α.dom.PieceIdx} (h : α.data.partInv (α.connSet c) = (0, 2, 3)) :
-    ∃ x ∈ α.data.mark, α.dom.pieceOf x = c ∧ SimplyConnectedSpace (connectedComponent x) ∧ α.data.special ∩ connectedComponent x = α.data.mark ∩ connectedComponent x ∧ α.connSet c = connectedComponent x := by
-  obtain ⟨x, hxc, hx, hs, hsp, -⟩ := α.isBuilding.exists_sphere_of_partInv hk hδ (α.isClopen_connSet c) h fun x => notMem_mark_of_isTrivialCyl
-  obtain rfl : α.dom.pieceOf x = c := hxc
-  have hl : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
-  have hC : IsClopen (connectedComponent x) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
-  have he : α.connSet (α.dom.pieceOf x) = connectedComponent x := by
-    refine Subset.antisymm (fun y hy => ?_) (component_subset (α.isClopen_connSet _) rfl)
-    refine NodedSurface.mem_of_pieceOf_eq hC (fun a b hab ha => ?_) (show α.dom.pieceOf x = α.dom.pieceOf y from (hy : _ = _).symm) mem_connectedComponent
-    have h3 : a ∈ α.data.special ∩ connectedComponent x := ⟨Or.inr ⟨_, hab, Sym2.mem_mk_left _ _⟩, ha⟩
-    rw [hsp] at h3
-    exact (disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr h3.1)) ⟨_, hab, Sym2.mem_mk_left _ _⟩).elim
-  exact ⟨x, hx, rfl, hs, he ▸ hsp, he⟩
-
-/-- A component whose special points are marked points has no punctures. -/
-theorem notMem_punct_of_special {x y : α.dom.S} (h : α.data.special ∩ connectedComponent x = α.data.mark ∩ connectedComponent x) (hy : y ∈ connectedComponent x) : y ∉ α.data.punct := fun h1 =>
-  notMem_punct_of_mark (h.subset ⟨BuildingData.punct_subset_special h1, hy⟩).1 h1
-
-/-- A component whose special points are marked points has no nodal points. -/
-theorem notMem_nodalPts_of_special {x y : α.dom.S} (h : α.data.special ∩ connectedComponent x = α.data.mark ∩ connectedComponent x) (hy : y ∈ connectedComponent x) : y ∉ α.dom.nodalPts := fun h1 =>
-  disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr (h.subset ⟨Or.inr h1, hy⟩).1)) h1
-
-/-- **A connected part has the invariant `sphereInv` if and only if its area is `0`, its Euler characteristic `2` and the number of its marked points `3`.** It then has no ends. -/
-theorem connInv_eq_sphereInv_iff (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (c : α.dom.PieceIdx) : α.connInv c = sphereInv ↔ α.data.partInv (α.connSet c) = (0, 2, 3) := by
-  refine ⟨fun h => congrArg (fun t => t.1) h, fun h => ?_⟩
-  obtain ⟨x, -, -, -, hsp, he⟩ := exists_sphere_of_partInv hk hδ h
-  have h3 : ∀ A : Set α.dom.S, A ⊆ α.data.punct → labels (A ∩ α.connSet c) α.data.orbit = 0 := fun A hA => by
-    rw [he, show A ∩ connectedComponent x = ∅ from eq_empty_of_forall_notMem fun y hy => notMem_punct_of_special hsp hy.2 (hA hy.1)]
-    exact labels_empty _
-  exact Prod.ext h (Prod.ext (h3 _ fun y hy => Or.inr (Or.inl hy)) (h3 _ fun y hy => Or.inl (Or.inl hy)))
-
-/-- **The same condition on one component of the surface**: the connected part of `x` has the invariant `sphereInv` if and only if the component of `x` has the area `0`, the Euler characteristic `2` and three marked points. -/
-theorem connInv_eq_sphereInv_iff_comp (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (x : α.dom.S) : α.connInv (α.dom.pieceOf x) = sphereInv ↔ α.data.partInv (connectedComponent x) = (0, 2, 3) := by
-  have hl : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
-  have hC : IsClopen (connectedComponent x) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
-  rw [connInv_eq_sphereInv_iff hk hδ]
-  constructor
-  · intro h
-    obtain ⟨y, -, -, -, -, he⟩ := exists_sphere_of_partInv hk hδ h
-    have h1 : x ∈ connectedComponent y := he ▸ (rfl : α.dom.pieceOf x = α.dom.pieceOf x)
-    rwa [he, connectedComponent_eq h1] at h
-  · intro h
-    obtain ⟨y, hy, -, -, hsp, -⟩ := α.isBuilding.exists_sphere_of_partInv hk hδ hC h fun x => notMem_mark_of_isTrivialCyl
-    rw [← connectedComponent_eq hy] at hsp
-    have he : α.connSet (α.dom.pieceOf x) = connectedComponent x := by
-      refine Subset.antisymm (fun z hz => ?_) (component_subset (α.isClopen_connSet _) rfl)
-      exact NodedSurface.mem_of_pieceOf_eq hC (fun a b hab ha => (notMem_nodalPts_of_special hsp ha ⟨_, hab, Sym2.mem_mk_left _ _⟩).elim) (show α.dom.pieceOf x = α.dom.pieceOf z from (hz : _ = _).symm) mem_connectedComponent
-    rwa [he]
-
-end Part
-
-/-! ## 2. The property -/
+/-! ## 1. The property -/
 
 /-- **A building with one constant sphere**: exactly one connected part has the invariant of a constant sphere with three marked points, and no connected part has the invariant of a trivial cylinder. There may be further marked points on the other parts. -/
 structure HasSphere (α : Building H k δ) : Prop where
@@ -106,11 +47,12 @@ def sphereMark (α : Building H k δ) : Set α.dom.S := {x | x ∈ α.data.mark 
 
 theorem sphereMark_subset : α.sphereMark ⊆ α.data.mark := fun _ h => h.1
 
+/-- They are the marked points of the spheres of the underlying data. -/
+theorem sphereMark_eq_data [T2Space Q] (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) : α.sphereMark = α.data.sphereMark := Set.ext fun _ => (mem_sphereMark_iff hk hδ).symm
+
 /-- **Isomorphisms map the marked points of the spheres to the marked points of the spheres.** -/
-theorem mem_sphereMark_iso [T2Space Q] (f : Iso α β) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (hδ' : ∀ o, δ o < 2 * Real.pi) (x : α.dom.S) : f.φ.φ x ∈ β.sphereMark ↔ x ∈ α.sphereMark := by
-  refine and_congr ?_ (by rw [connInv_iso f hk hδ hδ'])
-  rw [← f.mark]
-  exact f.φ.φ.injective.mem_set_image
+theorem mem_sphereMark_iso' [T2Space Q] (f : Iso α β) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (x : α.dom.S) : f.φ.φ x ∈ β.sphereMark ↔ x ∈ α.sphereMark := by
+  rw [sphereMark_eq_data hk hδ, sphereMark_eq_data hk hδ]; exact mem_sphereMark_iso f hk hδ x
 
 /-- **Isomorphisms preserve the property.** -/
 theorem HasSphere.iso [T2Space Q] (h : α.HasSphere) (f : Iso α β) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (hδ' : ∀ o, δ o < 2 * Real.pi) : β.HasSphere := by
@@ -141,28 +83,14 @@ theorem HasSphere.ncard_sphereMark [T2Space Q] (h : α.HasSphere) (hk : 3 ≤ k)
   rw [← h1]
   refine congrArg ncard (Set.ext fun y => ⟨fun hy => ⟨hy.1, he ▸ (hsp.superset hy).2⟩, fun hy => hsp.subset ⟨Or.inl (Or.inl (Or.inr hy.1)), he ▸ hy.2⟩⟩)
 
-/-- **The buildings with a marked sphere are the buildings with one constant sphere and three marked points.** A second part with the invariant `sphereInv` would have three further marked points. -/
-theorem isMarked_iff_hasSphere : α.IsMarked ↔ α.HasSphere ∧ α.data.mark.ncard = 3 := by
-  refine ⟨fun h => ⟨⟨?_, h.no_cyl⟩, h.marks⟩, fun h => ⟨h.2, h.1.sphere.exists, h.1.no_cyl⟩⟩
-  obtain ⟨c, hc⟩ := h.sphere
-  have h1 : ∀ d, α.connInv d = sphereInv → α.data.mark ⊆ α.connSet d := fun d hd => by
-    have h2 : (α.data.mark ∩ α.connSet d).ncard = 3 := congrArg (fun t => t.1.2.2) hd
-    exact inter_eq_left.1 (eq_of_subset_of_ncard_le inter_subset_left (by rw [h2, h.marks]) α.isBuilding.finite_mark)
-  obtain ⟨x, hx⟩ : α.data.mark.Nonempty := nonempty_of_ncard_ne_zero (by rw [h.marks]; decide)
-  exact ⟨c, hc, fun d hd => (h1 d hd hx : α.dom.pieceOf x = d).symm.trans (h1 c hc hx)⟩
+/-- **The buildings with a marked sphere are the buildings with this property.** -/
+theorem isMarked_iff_hasSphere [T2Space Q] (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) : α.IsMarked ↔ α.HasSphere :=
+  (isMarked_iff_existsUnique hk hδ).trans ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.sphere, h.no_cyl⟩⟩
 
-theorem IsMarked.hasSphere (h : α.IsMarked) : α.HasSphere := (isMarked_iff_hasSphere.1 h).1
-
-/-- In a building with a marked sphere all marked points lie on the sphere. -/
-theorem IsMarked.sphereMark_eq (h : α.IsMarked) : α.sphereMark = α.data.mark := by
-  refine Subset.antisymm sphereMark_subset fun x hx => ⟨hx, ?_⟩
-  obtain ⟨c, hc⟩ := h.sphere
-  have h2 : (α.data.mark ∩ α.connSet c).ncard = 3 := congrArg (fun t => t.1.2.2) hc
-  have h3 : α.data.mark ⊆ α.connSet c := inter_eq_left.1 (eq_of_subset_of_ncard_le inter_subset_left (by rw [h2, h.marks]) α.isBuilding.finite_mark)
-  exact (congrArg α.connInv (show α.dom.pieceOf x = c from h3 hx)).trans hc
+theorem IsMarked.hasSphere [T2Space Q] (h : α.IsMarked) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) : α.HasSphere := (isMarked_iff_hasSphere hk hδ).1 h
 
 /-- **The buildings with the invariant `sphereInv` have the property.** -/
-theorem hasSphere_of_inv [T2Space Q] [CompactSpace Q] (h : α.inv = sphereInv) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) : α.HasSphere := (isMarked_of_inv h hk hδ).hasSphere
+theorem hasSphere_of_inv [T2Space Q] [CompactSpace Q] (h : α.inv = sphereInv) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) : α.HasSphere := (isMarked_of_inv h hk hδ).hasSphere hk hδ
 
 /-- **A building with one floor and without a connected part with the invariant of a trivial cylinder has no trivial cylinders.** -/
 theorem not_isTrivialCyl_of_no_cyl [T2Space Q] [CompactSpace Q] (h : ∀ c P, α.connInv c ≠ Invariants.cyl {P}) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (ht : α.data.top = 0) (x : α.dom.S) : ¬ α.data.IsTrivialCyl x := fun hx => by
@@ -201,7 +129,7 @@ theorem HasSphere.not_isTrivialCyl [T2Space Q] [CompactSpace Q] (h : α.HasSpher
 
 end Building
 
-/-! ## 3. Glued buildings -/
+/-! ## 2. Glued buildings -/
 
 variable {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
 
@@ -253,7 +181,7 @@ theorem hasSphere_glued {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.ag
 
 end ChartData
 
-/-! ## 4. The set of the buildings with one constant sphere -/
+/-! ## 3. The set of the buildings with one constant sphere -/
 
 variable [CompactSpace Q]
 
@@ -294,7 +222,7 @@ theorem mem_hasSphereSet {α : Building H 3 (δ.δ 0).δ} : buildingClass δ α 
   exact (hasSphere_iff_of_iso f).1 h2
 
 /-- The buildings with a marked sphere belong to the set. -/
-theorem markedSet_subset : markedSet δ ⊆ hasSphereSet δ := fun _ ⟨α, h1, h2⟩ => ⟨α, h1, h2.hasSphere⟩
+theorem markedSet_subset : markedSet δ ⊆ hasSphereSet δ := fun _ ⟨α, h1, h2⟩ => ⟨α, h1, h2.hasSphere le_rfl (δ.δ 0).pos⟩
 
 /-- **Near `[α]` all buildings have the property, or none.** -/
 theorem eventually_hasSphere_iff (α : Building H 3 (δ.δ 0).δ) : ∀ᶠ z in @nhds (BldSpace δ) _ (buildingClass δ α), ∀ β : Building H 3 (δ.δ 0).δ, buildingClass δ β = z → (β.HasSphere ↔ α.HasSphere) := by

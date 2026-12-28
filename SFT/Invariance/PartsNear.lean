@@ -11,7 +11,7 @@ Let `X` be a chart at a building `p` whose trivial cylinders are orbit cylinders
 
 * `PartChart Φ`: a part `P` of `p` with a chart, a neighbourhood of its centre, and a test; `PartChart.Near`: a part `S` of `Ψ(x)` with one floor is near `P` in the norm of the chart, by an isomorphism which is compatible with the inclusions.
 * **`partNear_of_holOff`**: one range `W` of floors of `p`, which contains with a point of an interface also its partner. If `Ψ(x)` has one floor and is holomorphic at large depth, then `Ψ(x)` has a part near `p|_W`.
-* **`partsNear_of_holOff`**: every part `S` with one floor of such a `Ψ(x)` is near a part `p|_W`; if `S` contains the marked points, then so does `W`.
+* **`partsNear_of_holOff`**: every part `S` with one floor of such a `Ψ(x)` is near a part `p|_W`; if `S` contains the marked points of the sphere, then so does `W`.
 -/
 
 set_option autoImplicit false
@@ -165,14 +165,14 @@ section Member
 
 variable {R F : Set (NodedSurface.sigma X.Y).S} {𝓕 : BuildingFamily (partBase Φ) R F} {N : ℕ} {L : BaseLoops (partBase Φ) N} {β : ℝ → ℝ} {p' : (𝓕.PSp N (partBase_isBuilding Φ)) 0}
 
-/-- The marked points of the centre lie in the glued surface, and they are the marked points of the member. -/
-theorem mark_member (hp : IsMember 𝓕 L β p') : (partBase Φ).mark ⊆ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1) ∧ hp.bld.data.mark = 𝓕.prP p' '' (partBase Φ).mark :=
-  ⟨fun _ hy => MultiDisks.core_subset_dom (𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hy))), rfl⟩
+/-- The marked points of the sphere of the centre lie in the glued surface, and they are those of the member. -/
+theorem mark_member (hp : IsMember 𝓕 L β p') (ha : SameAreas (𝓕.agrees_parO p') H (partBase Φ).u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p') p'.1).u) : (partBase Φ).sphereMark ⊆ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1) ∧ hp.bld.data.sphereMark = 𝓕.prP p' '' (partBase Φ).sphereMark :=
+  ⟨fun _ hy => MultiDisks.core_subset_dom (𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hy.1))), sphereMark_member hp ha⟩
 
 /-- **Every part of the member with one floor lies over a range of floors of `p`**, whose inner interfaces are glued. Let `e : α ≅ Ψ(p')`, where the components of `Ψ(p')` have the areas of the components at the centre, and let `S` be a part of `α` on the floor `m`. Then there is a part `P` in the cover, such that `S` corresponds to the points over `P`. -/
 theorem PartCover.exists_index {a : BClass H} (𝒞 : PartCover Φ a) (hp : IsMember 𝓕 L β p') (ha : SameAreas (𝓕.agrees_parO p') H (partBase Φ).u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p') p'.1).u) {α : Building H 3 (δ.δ 0).δ} (e : Building.Iso α hp.bld)
     {S : Set α.dom.S} {m : ℕ} (hS : α.data.IsPart S m m) :
-    ∃ i, (α.data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (𝒞.P i).h ≤ p.data.top ∧ ∃ hq : IsPieceAt 𝓕 L β (partSet Φ (𝒞.P i)) (𝒞.P i).l (𝒞.P i).h p', (∀ m : Fin (partBase Φ).top, (𝒞.P i).l ≤ m → (m : ℕ) < (𝒞.P i).h → p'.1.1 m ≠ 0) ∧
+    ∃ i, (α.data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (𝒞.P i).h ≤ p.data.top ∧ ∃ hq : IsPieceAt 𝓕 L β (partSet Φ (𝒞.P i)) (𝒞.P i).l (𝒞.P i).h p', (∀ m : Fin (partBase Φ).top, (𝒞.P i).l ≤ m → (m : ℕ) < (𝒞.P i).h → p'.1.1 m ≠ 0) ∧
         ∃ Ψ : Building.Iso (α.restrict le_rfl (δ.δ 0).pos hS) (hp.bld.restrict le_rfl (δ.δ 0).pos hq.isPart), ∀ y, hp.bld.dom.incl hq.isPart.clopen (Ψ.φ.φ y) = e.φ.φ (α.dom.incl hS.clopen y) := by
   have hk := 𝓕.agrees_parO p'
   have hS' : hp.bld.data.IsPart (e.φ.φ '' S) m m := Building.isPart_image e hS
@@ -210,11 +210,11 @@ theorem PartCover.exists_index {a : BClass H} (𝒞 : PartCover Φ a) (hp : IsMe
     ⟨hp.dom.2, by rw [hset, i2, i3]; exact hnext, hp.isBuilding, hp.value, hpart⟩
   refine ⟨i, fun hm x hx => ?_, i3.trans_le hh, hq, fun m' hm hm' h0 => ?_, ?_⟩
   · obtain ⟨y, rfl⟩ : ∃ y, ξ.φ y = x := ξ.φ.surjective x
-    have h1 : y ∈ (partBase Φ).mark := hx
+    have h1 : y ∈ (partBase Φ).sphereMark := (((BuildingData.Agree.refl p.data).pullIso (readIso Φ).φ).sphereMark (α := p) (β := bld (partBase_isBuilding Φ)) y).1 hx
     rw [i1]
-    refine (hξ y).2 ((hWV y ((mark_member hp).1 h1)).1 ?_)
-    have h2 : 𝓕.prP p' y ∈ hp.bld.data.mark := ⟨y, h1, rfl⟩
-    rw [← e.mark] at h2
+    refine (hξ y).2 ((hWV y ((mark_member hp ha).1 h1)).1 ?_)
+    have h2 : 𝓕.prP p' y ∈ hp.bld.data.sphereMark := (mark_member hp ha).2.superset ⟨y, h1, rfl⟩
+    rw [← e.sphereMark] at h2
     exact image_mono hm h2
   · have h3 := floorIndex_succ_of_eq h0
     have h4 : m ≤ floorIndex p'.1.1 m' := by rw [← hl, ← i2]; exact floorIndex_mono p'.1.1 hm
@@ -289,12 +289,12 @@ theorem partNear_of_holOff (hn : 2 ≤ n) (hp : p.CylHolomorphic) (c : PartChart
   obtain ⟨Ψ, hΨ⟩ := Building.exists_iso_isPart e hS hq.isPart (Building.image_image_symm e _)
   exact ⟨_, (h3 () hh.le hq (fun m _ _ => h4 m) hS Ψ hΨ).congr e1 e2⟩
 
-/-- **All parts of a building near `p`**, for a cover by parts of `p` with charts, neighbourhoods and tests. For `x` near the centre: if `∂̄_J̃` vanishes on `Ψ(x)` at the depth `> ℓ₀` and at the points of the trivial cylinders of the centre, then every part `S` of `Ψ(x)` with one floor is near a part `P` of the cover, in the norm of the chart; if `S` contains the marked points, then so does `P`.
+/-- **All parts of a building near `p`**, for a cover by parts of `p` with charts, neighbourhoods and tests. For `x` near the centre: if `∂̄_J̃` vanishes on `Ψ(x)` at the depth `> ℓ₀` and at the points of the trivial cylinders of the centre, then every part `S` of `Ψ(x)` with one floor is near a part `P` of the cover, in the norm of the chart; if `S` contains the marked points of the sphere, then so does `P`.
 Different parts `S` may have components in common. -/
 theorem partsNear_of_holOff (hn : 2 ≤ n) (hp : p.CylHolomorphic) {a : BClass H} (𝒞 : PartCover Φ a) (ℓ₀ : ℝ) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.B.punct ℓ₀ ∪ {y | X.B.IsTrivialCyl y}) (X.glued x hx).cr.down →
       ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.Srf.nodalPts ℓ₀) (X.glued x hx).cr.down →
-      ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m), ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (𝒞.partChart i).Near hx hS := by
+      ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m), ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (𝒞.partChart i).Near hx hS := by
   have := 𝒞.fin
   filter_upwards [exists_member_near hn hp 𝒞.partChart ℓ₀] with x h hx h1 h2 S m hS
   obtain ⟨R, F, 𝓕, N, L, p', hp', e, ha, h3⟩ := h hx h1 h2

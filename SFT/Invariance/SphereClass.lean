@@ -37,7 +37,7 @@ namespace Building
 
 variable {α β : Building H 3 (δ.δ 0).δ}
 
-theorem sphereZero_iff {e : α.Forms} : SphereZero e ↔ ∀ x ∈ α.data.mark, ∀ y ∈ connectedComponent x, e.down.1 y = 0 :=
+theorem sphereZero_iff {e : α.Forms} : SphereZero e ↔ ∀ x ∈ α.data.sphereMark, ∀ y ∈ connectedComponent x, e.down.1 y = 0 :=
   forall₂_congr fun _ _ => forall₂_congr fun _ _ => ⟨fun h => ContinuousLinearMap.ext h, fun h v => congrArg (fun L : E2 →L[ℝ] _ => L v) h⟩
 
 theorem sphereZero_zero : SphereZero (0 : α.Forms) := sphereZero_iff.2 fun _ _ _ _ => rfl
@@ -52,7 +52,7 @@ theorem SphereZero.smul {e : α.Forms} (r : ℝ) (h : SphereZero e) : SphereZero
 
 /-- The condition is invariant under isomorphisms. -/
 theorem SphereZero.iso (f : Iso α β) {e : α.Forms} (h : SphereZero e) : SphereZero (f.actCLE e) := sphereZero_iff.2 fun x hx y hy => by
-  rw [← f.mark] at hx
+  rw [← f.sphereMark] at hx
   obtain ⟨x, hx, rfl⟩ := hx
   obtain ⟨y, rfl⟩ := f.φ.surjective y
   have h1 : y ∈ connectedComponent x := by

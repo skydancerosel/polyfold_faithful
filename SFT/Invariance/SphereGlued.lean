@@ -62,7 +62,7 @@ theorem piece_spec {c : X.I} (hc : X.sph = {x | x.1 = c}) : SimplyConnectedSpace
     have h2 : range (fun z : (X.Y c).S => (⟨c, z⟩ : (NodedSurface.sigma X.Y).S)) = connectedComponent x := hr.trans (hX.marked.sphereSet_eq hx)
     have e : (X.Y c).S ≃ₜ connectedComponent x := (Topology.IsOpenEmbedding.sigmaMk (σ := fun c => (X.Y c).S) (i := c)).isEmbedding.toHomeomorph.trans (Homeomorph.setCongr h2)
     exact e.toHomotopyEquiv.simplyConnectedSpace
-  · have h3 : (fun z : (X.Y c).S => (⟨c, z⟩ : (NodedSurface.sigma X.Y).S)) '' (markedPieces X.B X.P c).Z = X.B.mark := by
+  · have h3 : (fun z : (X.Y c).S => (⟨c, z⟩ : (NodedSurface.sigma X.Y).S)) '' (markedPieces X.B X.P c).Z = X.B.sphereMark := by
       ext y
       constructor
       · rintro ⟨z, hz, rfl⟩
@@ -70,14 +70,14 @@ theorem piece_spec {c : X.I} (hc : X.sph = {x | x.1 = c}) : SimplyConnectedSpace
         rcases hz with hz | hz
         · rcases mem_marks_markedPieces.1 hz with ((h | h) | h) | h
           · exact absurd (Or.inr (Or.inl h)) (hX.marked.notMem_punct hzC)
-          · exact h
+          · exact hX.marked.special_inter.subset ⟨Or.inl (Or.inl (Or.inr h)), hzC⟩
           · exact absurd (Or.inl (Or.inl h)) (hX.marked.notMem_punct hzC)
           · exact absurd hzC (hX.disj _ h)
         · exact absurd (nodal_piece.2 hz) (hX.marked.notMem_nodalPts hzC)
       · intro hy
         have hyC : y ∈ range (fun z : (X.Y c).S => (⟨c, z⟩ : (NodedSurface.sigma X.Y).S)) := hr ▸ mark_subset_sphereSet (α := bld X.hB) hy
         obtain ⟨z, rfl⟩ := hyC
-        exact ⟨z, Or.inl (mem_marks_markedPieces.2 (Or.inl (Or.inl (Or.inr hy)))), rfl⟩
+        exact ⟨z, Or.inl (mem_marks_markedPieces.2 (Or.inl (Or.inl (Or.inr hy.1)))), rfl⟩
     have h4 : Injective (fun z : (X.Y c).S => (⟨c, z⟩ : (NodedSurface.sigma X.Y).S)) := sigma_mk_injective (β := fun c => (X.Y c).S) (i := c)
     refine (ncard_image_of_injective (markedPieces X.B X.P c).Z h4).symm.trans ?_
     exact (congrArg ncard h3).trans hX.marked.marks
@@ -136,27 +136,60 @@ theorem par_glued (p : X.Sp 0) (hp : p ∈ X.O) [Nonempty (NodedSurface.sigma X.
     have h1 := hX.j_eq (X.𝓕.parO p) (hC s)
     exact (congrArg (fun j : AlmostComplexStructure E2 (X.Y (g s).1).S => j.J (g s).2 (p1soDg (NodedSurface.sigma X.Y).conn g s v)) h1).symm
 
+/-- If the parts of the glued building have the areas of the parts at the centre, then its marked sphere is the image of the marked sphere. -/
+theorem sphereSet_glued [CompactSpace Q] {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (glued p hp).data.u) : (glued p hp).sphereSet = pr p '' X.sph := by
+  have h0 := sphereMark_glued hp ha
+  ext ζ; constructor
+  · rintro ⟨z, hz, h⟩
+    obtain ⟨x, hx, rfl⟩ := h0.subset hz
+    rw [hX.image_sph p (mark_subset_sphereSet (α := bld X.hB) hx)]; exact h
+  · intro h
+    obtain ⟨x, hx⟩ := hX.marked.nonempty_mark
+    rw [hX.image_sph p (mark_subset_sphereSet (α := bld X.hB) hx)] at h
+    exact ⟨pr p x, h0.superset ⟨x, hx, rfl⟩, h⟩
+
+omit hX in
+/-- At the centre the marked sphere of the glued building is the image of the marked sphere. -/
+theorem sphereSet_center {p : X.Sp 0} (hp : p ∈ X.O) (h : p = X.center) : (glued p hp).sphereSet = pr p '' X.sph := by
+  subst h
+  obtain ⟨Φ, hΦ⟩ := X.exists_isoCenter
+  ext ζ; constructor
+  · intro h
+    obtain ⟨y, rfl⟩ := Φ.φ.surjective ζ
+    exact ⟨y, (mem_sphereSet_iso Φ).1 h, (hΦ y).symm⟩
+  · rintro ⟨y, hy, rfl⟩
+    rw [← hΦ y]; exact (mem_sphereSet_iso Φ).2 hy
+
+/-- If the marked sphere of the glued building is the image of the marked sphere, then its marked points are the images of the marked points of the sphere. -/
+theorem sphereMark_of_set {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) : (glued p hp).data.sphereMark = pr p '' X.B.sphereMark := by
+  have hm : (glued p hp).data.mark = pr p '' X.B.mark := rfl
+  ext ζ; constructor
+  · intro hζ
+    obtain ⟨x, hx, rfl⟩ := hm.subset hζ.1
+    obtain ⟨y, hy, hxy⟩ := hs.subset (mark_subset_sphereSet hζ)
+    have h1 : y = x := MultiDisks.injOn_core (X.𝓕.agrees_parO p) (hX.mem_core p hy) (X.𝓕.𝔅.free_subset_core (gluePar p.1) (Or.inl (Or.inr hx))) hxy
+    subst h1
+    exact ⟨y, hX.marked.special_inter.subset ⟨Or.inl (Or.inl (Or.inr hx)), hy⟩, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨hm.superset ⟨x, hx.1, rfl⟩, ?_⟩
+    obtain ⟨y, hy, h1⟩ := hs.superset ⟨x, mark_subset_sphereSet (α := bld X.hB) hx, rfl⟩
+    rw [← connectedComponent_eq h1]; exact hy.2
+
 /-- **The centres of the sphere of the glued building** are the classes of the anchors. -/
-theorem centres_glued {p : X.Sp 0} (hp : p ∈ X.O) : (glued p hp).dom.centres (glued p hp).data.mark = pr p '' (X.A.Υ i : Set (NodedSurface.sigma X.Y).S) := by
+theorem centres_glued {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) : (glued p hp).dom.centres (glued p hp).data.sphereMark = pr p '' (X.A.Υ i : Set (NodedSurface.sigma X.Y).S) := by
   obtain ⟨hne, x, g, hx, hg, hM, hr⟩ := hX.marked.exists_centrePar
   have hne' : Nonempty (glued p hp).dom.S := ⟨pr p x⟩
   have h1 := hX.par_glued p hp (mark_subset_sphereSet (α := bld X.hB) hx) hg hr
-  have h2 : (fun s => pr p (g s)) '' rootPts = (glued p hp).data.mark := by
-    refine Eq.trans ?_ (congrArg (pr p '' ·) hM)
+  have h2 : (fun s => pr p (g s)) '' rootPts = (glued p hp).data.sphereMark := by
+    refine Eq.trans ?_ ((congrArg (pr p '' ·) hM).trans (hX.sphereMark_of_set hp hs).symm)
     rw [← image_comp]; rfl
   have h3 : (X.A.Υ i : Set (NodedSurface.sigma X.Y).S) = {g zeroS, g inftyS} := by
     rw [hX.anchors, coe_sphereCentres]; exact NodedSurface.centres_eq hg hM
   rw [NodedSurface.centres_eq h1 h2, h3]
   exact (image_pair _ _ _).symm
 
-theorem sphereSet_glued {p : X.Sp 0} (hp : p ∈ X.O) : (glued p hp).sphereSet = pr p '' X.sph := by
-  ext ζ; constructor
-  · rintro ⟨_, ⟨x, hx, rfl⟩, h⟩
-    rw [hX.image_sph p (mark_subset_sphereSet (α := bld X.hB) hx)]; exact h
-  · intro h
-    obtain ⟨x, hx⟩ := hX.marked.nonempty_mark
-    rw [hX.image_sph p (mark_subset_sphereSet (α := bld X.hB) hx)] at h
-    exact ⟨pr p x, ⟨x, hx, rfl⟩, h⟩
+/-- The marked sphere of the building with the value `q`. -/
+theorem sph_chart [CompactSpace Q] {q : Q} (hq : ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ≠ q) : (hX.chart q hq).sph = X.sph := sphereSet_setSphere (α := bld X.hB) (q := q) hX.marked
 
 /-- **The chart with the value `q` is adapted to the marked sphere.** -/
 theorem chart_isSphereChart [CompactSpace Q] {q : Q} (hq : ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ≠ q) : (hX.chart q hq).IsSphereChart i where
@@ -164,16 +197,16 @@ theorem chart_isSphereChart [CompactSpace Q] {q : Q} (hq : ∀ z ∈ X.P, (X.K.t
   anchors := by
     have h1 := sphereCentres_setSphere (q := q) hX.marked (hX.marked.setSphere q)
     exact hX.anchors.trans (congrArg (fun s : Finset (NodedSurface.sigma X.Y).S => (s : Set (NodedSurface.sigma X.Y).S)) h1).symm
-  disj := hX.disj
+  disj z hz h := hX.disj z hz ((hX.sph_chart hq).subset h)
   split := hX.split
 
 /-! ## The glued buildings -/
 
 /-- **The level of the sphere of the glued building.** -/
-theorem sphereLevel_glued {p : X.Sp 0} (hp : p ∈ X.O) (h : (glued p hp).IsMarked) : (glued p hp).sphereLevel h = X.level p i + gluedShift p.1.1 i := by
+theorem sphereLevel_glued {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) (h : (glued p hp).IsMarked) : (glued p hp).sphereLevel h = X.level p i + gluedShift p.1.1 i := by
   classical
   have h0 : Set.InjOn (pr p) (X.A.Υ i : Set (NodedSurface.sigma X.Y).S) := fun y hy z hz => MultiDisks.injOn_core (X.𝓕.agrees_parO p) (hX.mem_core p (hX.levelPart.anchor y hy)) (hX.mem_core p (hX.levelPart.anchor z hz))
-  have h1 : (glued p hp).sphereCentres h = (X.A.Υ i).image (pr p) := Finset.coe_injective ((coe_sphereCentres h).trans ((hX.centres_glued hp).trans (Finset.coe_image (f := pr p) (s := X.A.Υ i)).symm))
+  have h1 : (glued p hp).sphereCentres h = (X.A.Υ i).image (pr p) := Finset.coe_injective ((coe_sphereCentres h).trans ((hX.centres_glued hp hs).trans (Finset.coe_image (f := pr p) (s := X.A.Υ i)).symm))
   have h2 : ∀ y ∈ X.A.Υ i, (glued p hp).data.a (pr p y) = (mapOf δ X.𝓕.𝔅 X.L X.hB p.1.2.2 y).1 + gluedShift p.1.1 i := fun y hy => by
     have hyC := hX.levelPart.anchor y hy
     have h3 := congrArg Prod.fst ((glueMap_core X.𝓕.𝔅 X.L (X.𝓕.agrees_parO p) X.hβ p.1 (hX.mem_core p hyC)).trans (shiftedMap_apply X.𝓕.𝔅 X.L p.1 (hX.marked.notMem_punct hyC)))
@@ -268,20 +301,17 @@ theorem isBuilding_chart {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) : (glueBuil
 
 theorem glued_chart {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) : glued (X := hX.chart q hq) p hp = ⟨_, _, hX.isBuilding_chart hq hp⟩ := rfl
 
-theorem sphereSet_chart {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) : (⟨_, _, hX.isBuilding_chart hq hp⟩ : Building H 3 (δ.δ 0).δ).sphereSet = MultiDisks.proj X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p) '' X.sph :=
-  (hX.chart_isSphereChart hq).sphereSet_glued hp
-
-theorem sphereLevel_chart {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) (h : (⟨_, _, hX.isBuilding_chart hq hp⟩ : Building H 3 (δ.δ 0).δ).IsMarked) : (⟨_, _, hX.isBuilding_chart hq hp⟩ : Building H 3 (δ.δ 0).δ).sphereLevel h = anchorLevel X.𝓕.𝔅 X.L X.hB X.A p.1.2.2 i + gluedShift p.1.1 i :=
-  (hX.chart_isSphereChart hq).sphereLevel_glued hp h
+theorem sphereLevel_chart {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) (hs : (glued (X := hX.chart q hq) p hp).sphereSet = pr (X := hX.chart q hq) p '' (hX.chart q hq).sph) (h : (⟨_, _, hX.isBuilding_chart hq hp⟩ : Building H 3 (δ.δ 0).δ).IsMarked) : (⟨_, _, hX.isBuilding_chart hq hp⟩ : Building H 3 (δ.δ 0).δ).sphereLevel h = anchorLevel X.𝓕.𝔅 X.L X.hB X.A p.1.2.2 i + gluedShift p.1.1 i :=
+  (hX.chart_isSphereChart hq).sphereLevel_glued hp hs h
 
 set_option maxHeartbeats 1000000 in
 /-- **The building of `X_{q'}` at `ρ_{q₁}(p)`** is the building of `X_q` at `p` with the constant map `q₁` on the marked sphere; the isomorphism is the identity on the common surface. The value `q₁` does not have to be the value `q'` of the chart. -/
-theorem exists_iso_glued_rep (q₁ : Q) {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) (hp' : hX.rep q₁ p ∈ (hX.chart q' hq').O) (h : (glued (X := hX.chart q hq) p hp).IsMarked) :
+theorem exists_iso_glued_rep (q₁ : Q) {p : X.Sp 0} (hp : p ∈ (hX.chart q hq).O) (hp' : hX.rep q₁ p ∈ (hX.chart q' hq').O) (hs : (glued (X := hX.chart q hq) p hp).sphereSet = pr (X := hX.chart q hq) p '' (hX.chart q hq).sph) (h : (glued (X := hX.chart q hq) p hp).IsMarked) :
     ∃ f : Building.Iso ((glued (X := hX.chart q hq) p hp).setSphere h q₁) (glued (X := hX.chart q' hq') (hX.rep q₁ p) hp'), ∀ ζ : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S, f.φ.φ ζ = ζ := by
   have h2 : (glueBuilding (hB := hX.hBS q') X.β (X.𝓕.𝔅.withMaps (hX.aS q') (hX.uS q')) (X.L.withMaps (hX.aS q') (hX.uS q')) (X.𝓕.agrees_parO p) ((p.1.1, p.1.2.1, replL hX.levelPart X.𝓕.𝔅 X.L q₁ p.1.2.2) : (GSp δ X.hB X.N) 0)).IsBuilding 3 (δ.δ 0).δ := hX.isBuilding_chart hq' hp'
   have hu : ∀ y ∉ X.sph, hX.uS q' y = hX.uS q y := fun y hy => (hX.uS_notMem hy).trans (hX.uS_notMem hy).symm
-  have h3 := hX.sphereSet_chart hq hp
-  have h4 := hX.sphereLevel_chart hq hp h
+  have h3 := hs.trans (congrArg (pr (X := hX.chart q hq) p '' ·) (hX.sph_chart hq))
+  have h4 := hX.sphereLevel_chart hq hp hs h
   have h5 := exists_iso_replL (q := q₁) (x := p.1) hX.levelPart X.hβ (X.𝓕.agrees_parO p) (hX.hBS q) (hX.hBS q') hX.exists_piece.choose_spec hu (hX.isBuilding_chart hq hp) h2 h h3 h4
   exact h5
 

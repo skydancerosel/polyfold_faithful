@@ -82,6 +82,7 @@ theorem preconnected : IsPreconnected X.sph := by
   rw [sph, hX.marked.sphereSet_eq hx]; exact isPreconnected_connectedComponent
 
 theorem three_marks : 3 ≤ (X.B.mark ∩ X.sph).ncard := by
+  refine le_trans ?_ (ncard_le_ncard (inter_subset_inter_left X.sph BuildingData.sphereMark_subset) (X.hB.finite_mark.inter_of_left _))
   rw [inter_eq_left.2 (mark_subset_sphereSet (α := bld X.hB))]; exact hX.marked.marks.ge
 
 theorem pts_notMem : ∀ z ∈ X.K.pts, z ∉ X.sph := fun z hz => hX.disj z (X.pts_eq ▸ hz)
@@ -145,7 +146,10 @@ theorem isCenter : IsCenter (hB := hX.hBS q) (X.𝓕.𝔅.withMaps (hX.aS q) (hX
 /-- **The automorphisms** of the building with the value `q` agree off the sphere with automorphisms of the building of `X`. -/
 theorem exists_aut (f : Building.Iso (bld (hX.hBS q)) (bld (hX.hBS q))) : (∀ x, f.φ.φ x ∈ X.sph ↔ x ∈ X.sph) ∧ ∃ g : X.Aut, ∀ x ∉ X.sph, g.φ.φ x = f.φ.φ x := by
   obtain ⟨g, -, h⟩ := setSphere_autPatch (α := bld X.hB) (q := q) hX.marked f
-  exact ⟨fun x => mem_sphereSet_iso (α := bld (hX.hBS q)) (β := bld (hX.hBS q)) f, g, h⟩
+  have hs : (bld (hX.hBS q)).sphereSet = X.sph := sphereSet_setSphere (α := bld X.hB) (q := q) hX.marked
+  have h2 : ∀ x, f.φ.φ x ∈ (bld (hX.hBS q)).sphereSet ↔ x ∈ (bld (hX.hBS q)).sphereSet := fun x => mem_sphereSet_iso (α := bld (hX.hBS q)) (β := bld (hX.hBS q)) f
+  rw [hs] at h2
+  exact ⟨h2, g, h⟩
 
 theorem hPS (f : Building.Iso (bld (hX.hBS q)) (bld (hX.hBS q))) : f.φ.φ '' X.P = X.P := by
   obtain ⟨-, g, h⟩ := hX.exists_aut q f

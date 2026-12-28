@@ -1,7 +1,7 @@
 import SFT.Invariance.FloorGluing
 import SFT.Orientation.KeptPoints
 import SFT.Orientation.CentredChart
-import SFT.Orientation.PointContinuous
+import SFT.Invariance.AreaTriv
 
 /-!
 # The trivial cylinders at a germ whose parts are the floors
@@ -10,7 +10,6 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 Let `x` lie over `join M`, with the floors `v` (below) and `u` (above) which have no component which is a trivial cylinder (`IsFloorGerm`). The trivial cylinders of `join M` are those which are added at the free ends, and at the interface each of them meets a component of `v` or of `u`. So the buildings near `x` with one floor contain no trivial cylinder.
 
-* `ChartTriv.tendsto_pt`, `exists_triv_area_tendsto`: the parameter of an object in a trivialization is continuous at the centre.
 * **`IsFloorGerm.cylSeparated_bld`**, **`IsFloorGerm.cylSeparated`**: the trivial cylinders are separated, for the building over `x` and for every chart centred at `x`.
 * `IsFloorGerm.exists_triv`: a chart centred at `x` with this property and with the conditions on the domains, the areas and the levels.
 * **`IsFloorGerm.eventually_cyl_eq_empty`**: near the centre of such a chart, a chart centred at a glued building with positive gluing parameters has no trivial cylinders.
@@ -36,26 +35,6 @@ open NodedSurface ChartData Building SFT.Perturbation SFT.Orientation StrongPoly
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type} [TopologicalSpace Q] [T2Space Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ}
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
-
-section Triv
-
-variable {𝒞 : ChartData δ → Prop} {𝒬 : PolyfoldData (buildingUniformizers δ 𝒞) (buildingCS δ 𝒞)} {h𝒞 : HoldsForSmall 𝒞} {H₃ : FibreTransitions δ 𝒞} {a : StrongPolyfoldBundle.SectionRep (crBundle 𝒬 h𝒞 H₃)}
-
-/-- The parameter of an object is continuous at the centre of the trivialization. -/
-theorem ChartTriv.tendsto_pt {x : a.S.A.Obj} (T : ChartTriv a x) : Tendsto (fun y => (T.pt y).1) (𝓝 x) (𝓝 (T.pt x).1) := by
-  have h1 : ContinuousAt T.ψ x := T.iso.base.isScSmoothOn.continuousOn.continuousAt (T.iso.base.isOpen_source.mem_nhds T.mem)
-  exact (continuous_subtype_val.comp continuous_uliftDown).continuousAt.comp h1
-
-variable (a) in
-/-- A chart centred at `x` with constant areas of the parts near the centre, and the parameters near `x` tend to the centre. -/
-theorem exists_triv_area_tendsto (x : a.S.A.Obj) : ∃ T : ChartTriv a x, (T.pt x).1 = T.i.X.center ∧ T.i.X.AreaNear ∧ Tendsto (fun y => (T.pt y).1) (𝓝 x) (𝓝 T.i.X.center) := by
-  obtain ⟨T, h0, hA⟩ := exists_triv_area_at a x
-  have hc : (T.pt x).1 = T.i.X.center := congrArg (fun q => q.down.1) h0
-  have ht := T.tendsto_pt
-  rw [hc] at ht
-  exact ⟨T, hc, hA, ht⟩
-
-end Triv
 
 variable {R : CRRep δ} {v u : Building H 3 (δ.δ 0).δ} {hv : v.data.top = 0} {hu : u.data.top = 0} {M : PMatching v u} {x : R.S.A.X.PObj.Level 1} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)}
   {𝒥 : Type} {xb : 𝒥 → R.S.A.X.PObj.Level 1} {Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))} {Y : Type} {G : Y → ScBanach} {𝔤 : VarGerm R.S.A x xb G} {bv bu : 𝒥}

@@ -153,13 +153,13 @@ theorem withSphere_node (h : α.IsMarked) (i : α.dom.PieceIdx) (x y : α.dom.S)
 /-- The marked sphere of `b_i ⊔ c` is the marked sphere of `α`. -/
 theorem pieceOf_comp_eq_sphereIdx (h : α.IsMarked) (ht : α.data.top = 0) (i : α.dom.PieceIdx) (y : (comp h ht i).dom.S) : (comp h ht i).dom.pieceOf y = sphereIdx (comp_isMarked h ht i) ↔ α.dom.pieceOf (compIncl h ht i y) = sphereIdx h := by
   obtain ⟨x, hx, -⟩ := (comp_isMarked h ht i).exists_sphere le_rfl (δ.δ 0).pos
-  rw [← pieceOf_eq_sphereIdx _ hx, ← pieceOf_eq_sphereIdx h (((agree_part (isPart_withSphere h ht i)).mark x).2 hx)]
+  rw [← pieceOf_eq_sphereIdx _ hx, ← pieceOf_eq_sphereIdx h (((agree_part (isPart_withSphere h ht i)).sphereMark x).2 hx)]
   exact (pieceOf_partIncl_iff (isPart_withSphere h ht i) (withSphere_node h i) y x).symm
 
 /-- **Isomorphisms map the marked sphere to the marked sphere.** -/
 theorem pieceOf_iso_eq_sphereIdx (h : α.IsMarked) (h' : β.IsMarked) (f : Iso α β) (y : α.dom.S) : β.dom.pieceOf (f.φ.φ y) = sphereIdx h' ↔ α.dom.pieceOf y = sphereIdx h := by
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
-  rw [← pieceOf_eq_sphereIdx h hx, ← pieceOf_eq_sphereIdx h' (f.mark ▸ mem_image_of_mem _ hx)]
+  rw [← pieceOf_eq_sphereIdx h hx, ← pieceOf_eq_sphereIdx h' (f.sphereMark ▸ mem_image_of_mem _ hx)]
   exact pieceOf_iso f.φ y x
 
 /-- **The component `b_i`** as a part of `b_i ⊔ c`. -/

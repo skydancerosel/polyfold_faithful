@@ -229,7 +229,7 @@ theorem hasFloorGerm_join {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0
   obtain ⟨x, T₀, ⟨f₀⟩⟩ := h.exists_triv hR hF hα
   have hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) := (class_bld T₀).trans (buildingClass_eq.2 ⟨f₀.symm⟩)
   have hαm := h.isMarked hα
-  have hcyl := ((h.solution_iff _ hαm).1 hα).1
+  have hcyl := ((h.solution_iff _ hαm (h.ncard_mark_eq hα)).1 hα).1
   obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, bv, bu, hne, hall, -, 𝔓, hdg, hxv, hxu, hfl, hcls, ⟨Λb, hΛv, hΛu, hprod, hsupp⟩, -⟩ := h.exists_branch_product_join h₀ h₁ hR hF 𝒜 hv hu M nv nu hα hx
   have hg : IsFloorGerm hv hu M T Tb 𝔤 bv bu := PieceVariations.isFloorGerm hv hu M nv nu hx hne hall hxv hxu 𝔓 hfl
   have hmark : ∀ (b : 𝒥) (s : ℕ), R.g (R.S.A.X.PObj.levelVal 1 (xb b)) ∈ markedSet δ → (∀ w ∈ 𝔤.U, ∃ y, (T.bld (𝔤.pt w)).data.floor y = s) → (∀ w ∈ 𝔤.U, ∀ hs : s ≤ (T.bld (𝔤.pt w)).data.top, R.g (𝔤.ptb b w) = buildingClass δ ((T.bld (𝔤.pt w)).floorBlock hs)) →
@@ -254,7 +254,7 @@ include h h₀ h₁ hR in
 theorem hasFloorGerm_upp (hn : 2 ≤ n) {v β : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : β.data.top = 0) (M : PMatching v β) (rv : IsRigid R 𝒰₀ Λ₀ v) (rβ : IsRigidBlock R 𝒰 Λ q₀ β) : HasFloorGerm R Λ Λ₀ Λ true hv hu M := by
   have nv := not_isTrivialCyl_of_conn hv rv.2.1
   have nu := h.not_isTrivialCyl_of_top rβ.1 hu
-  have hs := (isMarked_join_upp hv hu nv nu M (h.isMarked rβ.1) rv.2.2).2
+  have hs := (isMarked_join_upp hv hu nv nu M (h.isMarked rβ.1) (BuildingData.sphereMark_eq_empty rv.2.2)).2
   have h2 := h.hasFloorGerm_join h₀ h₁ hR (isTameFredholm_rep hn hR).1 hv hu M nv nu (h.isBlockFace_join_upp hn hR hv hu rv rβ M).1 true (h.isMarked rβ.1)
   rwa [hs, blockWeight_self, blockWeight_lt one_pos] at h2
 
@@ -263,7 +263,7 @@ include h h₀ h₁ hR in
 theorem hasFloorGerm_low (hn : 2 ≤ n) {β u : Building H 3 (δ.δ 0).δ} (hv : β.data.top = 0) (hu : u.data.top = 0) (M : PMatching β u) (rβ : IsRigidBlock R 𝒰 Λ q₀ β) (ru : IsRigid R 𝒰₁ Λ₁ u) : HasFloorGerm R Λ Λ Λ₁ false hv hu M := by
   have nv := h.not_isTrivialCyl_of_top rβ.1 hv
   have nu := not_isTrivialCyl_of_conn hu ru.2.1
-  have hs := (isMarked_join_low hv hu nv nu M (h.isMarked rβ.1) ru.2.2).2
+  have hs := (isMarked_join_low hv hu nv nu M (h.isMarked rβ.1) (BuildingData.sphereMark_eq_empty ru.2.2)).2
   have h2 := h.hasFloorGerm_join h₀ h₁ hR (isTameFredholm_rep hn hR).1 hv hu M nv nu (h.isBlockFace_join_low hn hR hv hu ru rβ M).1 false (h.isMarked rβ.1)
   rwa [hs, blockWeight_self, blockWeight_gt one_pos] at h2
 

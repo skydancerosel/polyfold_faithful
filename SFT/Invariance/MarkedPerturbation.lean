@@ -12,7 +12,7 @@ import SFT.SectionIndex.ParityIndex
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.3 and 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 13, 16 and 18.
 
-Let `Λ₀` and `Λ₁` be two consistent perturbations of `∂̄_J̃`. They are compared by a perturbation `Λ` of `∂̄_J̃` for the buildings `b ⊔ c` with a marked sphere `c`: below the floor of `c` it is given by `Λ₀`, above it by `Λ₁`.
+Let `Λ₀` and `Λ₁` be two consistent perturbations of `∂̄_J̃`. They are compared by a perturbation `Λ` of `∂̄_J̃` for the buildings `b ⊔ c` with a marked sphere `c` and three marked points, which lie on `c`: below the floor of `c` it is given by `Λ₀`, above it by `Λ₁`.
 
 * **`MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ`**: the conditions, in the form of `ConsistentPerturbation`: an sc⁺-multisection over an open set of buildings with a marked sphere, which contains the holomorphic ones; it vanishes on `c`; the product formula with one block; the solutions of a class are compact; general position; there are solutions only near
   holomorphic buildings. The index of a solution is not restricted.
@@ -51,19 +51,21 @@ structure MarkedPerturbation (R : CRRep δ) (𝒰₀ : Set (BldSpace δ)) (Λ₀
   isOpen : IsOpen 𝒰
   /-- the buildings in `𝒰` have a marked sphere -/
   sub : 𝒰 ⊆ markedSet δ
-  /-- `𝒰` contains the holomorphic buildings with a marked sphere -/
-  hol : ∀ α : Building H 3 (δ.δ 0).δ, α.IsHolomorphic → α.IsMarked → buildingClass δ α ∈ 𝒰
+  /-- the buildings in `𝒰` have three marked points, those of the marked sphere -/
+  three : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → α.data.mark.ncard = 3
+  /-- `𝒰` contains the holomorphic buildings with a marked sphere and no further marked points -/
+  hol : ∀ α : Building H 3 (δ.δ 0).δ, α.IsHolomorphic → α.IsMarked → α.data.mark.ncard = 3 → buildingClass δ α ∈ 𝒰
   /-- `Λ` is an sc⁺-multisection over `𝒰` -/
   multi : (scPlusGermClass R.S.A).IsOver (R.over 𝒰) (pullΛ R Λ)
-  /-- there is no perturbation on the marked sphere: a form with positive weight is `0` on the component with the marked points -/
-  vanish : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → ∀ e : α.Forms, 0 < Λ (formClass α e) → ∀ x ∈ α.data.mark, ∀ y ∈ connectedComponent x, ∀ v, e.eval y v = 0
+  /-- there is no perturbation on the marked sphere: a form with positive weight is `0` on the marked sphere -/
+  vanish : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → ∀ e : α.Forms, 0 < Λ (formClass α e) → ∀ x ∈ α.data.sphereMark, ∀ y ∈ connectedComponent x, ∀ v, e.eval y v = 0
   /-- the marked sphere without block has the weight `1` -/
   start : ∀ α : Building H 3 (δ.δ 0).δ, α.inv = sphereInv → buildingClass δ α ∈ 𝒰 → Λ (formClass α 0) = 1
   /-- the product formula with one block, where the block and the pieces lie in the three open sets -/
   product : ∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ 𝒰 → buildingClass δ α.block ∈ 𝒰 → (∀ p : α.floorPieces, pieceFloor p < α.sphereFloor → buildingClass δ (α.piece p) ∈ 𝒰₀) →
     (∀ p : α.floorPieces, α.sphereFloor < pieceFloor p → buildingClass δ (α.piece p) ∈ 𝒰₁) → ∀ e : α.Forms, IsBlockProductAt (Λ (formClass α e)) Λ₀ Λ₁ Λ e
   /-- `α` is a solution if and only if its trivial cylinders are holomorphic, its block is a solution, and its pieces are solutions for `Λ₀` below and for `Λ₁` above the block -/
-  solution_iff : ∀ α : Building H 3 (δ.δ 0).δ, α.IsMarked → (IsSolutionFor 𝒰 Λ α ↔
+  solution_iff : ∀ α : Building H 3 (δ.δ 0).δ, α.IsMarked → α.data.mark.ncard = 3 → (IsSolutionFor 𝒰 Λ α ↔
     α.CylHolomorphic ∧ IsSolutionFor 𝒰 Λ α.block ∧ (∀ p : α.floorPieces, pieceFloor p < α.sphereFloor → IsSolutionFor 𝒰₀ Λ₀ (α.piece p)) ∧ ∀ p : α.floorPieces, α.sphereFloor < pieceFloor p → IsSolutionFor 𝒰₁ Λ₁ (α.piece p))
   /-- in every class the set of solutions is compact -/
   compact : ∀ a : BClass H, IsCompact {z : BldSpace δ | ∃ α : Building H 3 (δ.δ 0).δ, buildingClass δ α = z ∧ α.cls = a ∧ IsSolutionFor 𝒰 Λ α}
@@ -89,6 +91,9 @@ namespace MarkedPerturbation
 variable {R : CRRep δ} {𝒰₀ 𝒰₁ 𝒰 : Set (BldSpace δ)} {Λ₀ Λ₁ Λ : FormSpace δ → ℚ≥0} (h : MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ)
 
 include h
+
+/-- A solution has three marked points. -/
+theorem ncard_mark_eq {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) : α.data.mark.ncard = 3 := h.three α hα.1
 
 theorem isMarked {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) : α.IsMarked := mem_markedSet.1 (h.sub hα.1)
 
@@ -142,6 +147,7 @@ end Index
 theorem exists_iso_of_inv {β : Building H 3 (δ.δ 0).δ} (hβ : IsSolutionFor 𝒰 Λ β) (hi : β.inv = sphereInv) {q₀ : Q} (hq : β.HasMarkValue q₀) {P : Set S2} (hP : P.ncard = 3) :
     Nonempty (Building.Iso (constSphere q₀ hP (δ.δ 0).δ) β) := by
   obtain ⟨x, hx, -, hu, -⟩ := exists_sphere_of_inv hi le_rfl (δ.δ 0).pos
+  have hx : x ∈ β.data.sphereMark := ⟨hx, by rw [hu]; exact congrArg (fun t => t.1) hi⟩
   have h1 : β.IsHolomorphic := Building.cr_eq_zero_iff.1 (Building.Forms.ext_eval fun y v => h.vanish β hβ.1 _ hβ.2 x hx y (hu ▸ mem_univ y) v)
   obtain ⟨f⟩ := h1.exists_iso_constSphere hi hP x
   rw [hq x hx] at f
@@ -151,7 +157,7 @@ theorem exists_iso_of_inv {β : Building H 3 (δ.δ 0).δ} (hβ : IsSolutionFor 
 theorem isRigidBlock_constSphere (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (q₀ : Q) {P : Set S2} (hP : P.ncard = 3) :
     IsRigidBlock R 𝒰 Λ q₀ (constSphere q₀ hP (δ.δ 0).δ) := by
   have h1 := isHolomorphic_constSphere q₀ hP δ
-  have h2 := h.hol _ h1 (isMarked_of_inv (inv_constSphere q₀ hP) le_rfl (δ.δ 0).pos)
+  have h2 := h.hol _ h1 (isMarked_of_inv (inv_constSphere q₀ hP) le_rfl (δ.δ 0).pos) (ncard_mark.symm.trans (congrArg (fun t : Invariants H => t.1.2.2) (inv_constSphere q₀ hP)))
   refine ⟨⟨h2, ?_⟩, hasInd_constSphere q₀ hP δ hn hR, fun x _ => rfl⟩
   rw [Building.cr_eq_zero_iff.2 h1, h.start _ (inv_constSphere q₀ hP) h2]
   exact zero_lt_one
@@ -200,7 +206,7 @@ theorem finite_le (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hn : 2 ≤ n
   rcases h.inv _ hz.1 with h5 | ⟨t, ht, h5⟩
   · exact Or.inl h5
   · refine Or.inr ⟨t, ⟨ht, ?_, ?_, ?_, ?_⟩, h5.symm⟩
-    · have h6 : z.out.inv.1.2.2 = 3 := ncard_mark.trans (h.isMarked hz.1).marks
+    · have h6 : z.out.inv.1.2.2 = 3 := ncard_mark.trans (h.ncard_mark_eq hz.1)
       rw [h5] at h6
       exact Nat.add_right_cancel (h6.trans (Nat.zero_add 3).symm)
     · rw [h5] at h2
@@ -219,7 +225,7 @@ theorem finite_le (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hn : 2 ≤ n
 def blockCount (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) {q₀ : Q} (hq : IsGenericValue R 𝒰 Λ q₀) {bp : orbits H → Q}
     (w : DecoWeight δ (czParity J) bp) (hw : ∀ β d, w.σ β d ≠ 0 → IsRigidBlock R 𝒰 Λ q₀ β) : BlockCount δ (czParity J) bp where
   toDecoWeight := w
-  marks β d hd := (h.isMarked (hw β d hd).1).marks
+  marks β d hd := h.ncard_mark_eq (hw β d hd).1
   even β d hd := by
     rw [hasInd_parity hn hR (isTameFredholm_rep hn hR).1 (hw β d hd).2.1]
     push_cast

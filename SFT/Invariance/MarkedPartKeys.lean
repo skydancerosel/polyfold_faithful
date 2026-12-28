@@ -129,24 +129,24 @@ variable [CompactSpace Q] [HasProperEmbedding E Q]
 
 /-- The position of the part `P`: `block` if it contains the marked sphere. -/
 def PartData.pos {p : Building H 3 (δ.δ 0).δ} (P : PartData p) : Position := by
-  classical exact if (p.data.mark ∩ P.W).Nonempty then .block else if P.h < p.sphereFloor then .below else .above
+  classical exact if (p.data.sphereMark ∩ P.W).Nonempty then .block else if P.h < p.sphereFloor then .below else .above
 
 /-- **The parts which can be limits of parts of buildings with a marked sphere.** A part with the sphere contains all components of its floor which are not trivial cylinders, and has a marked sphere itself. A part without the sphere has no floor on the level of the sphere. -/
 structure PartData.FitsBlock {p : Building H 3 (δ.δ 0).δ} (P : PartData p) : Prop where
-  subset : (p.data.mark ∩ P.W).Nonempty → p.floorPart p.sphereFloor ⊆ P.W
-  isMarked : (p.data.mark ∩ P.W).Nonempty → P.y.IsMarked
-  floor : ¬ (p.data.mark ∩ P.W).Nonempty → P.h < p.sphereFloor ∨ p.sphereFloor < P.l
+  subset : (p.data.sphereMark ∩ P.W).Nonempty → p.floorPart p.sphereFloor ⊆ P.W
+  isMarked : (p.data.sphereMark ∩ P.W).Nonempty → P.y.IsMarked
+  floor : ¬ (p.data.sphereMark ∩ P.W).Nonempty → P.h < p.sphereFloor ∨ p.sphereFloor < P.l
 
 namespace PartData
 
 variable {p : Building H 3 (δ.δ 0).δ} (P : PartData p)
 
-theorem pos_of_nonempty (h : (p.data.mark ∩ P.W).Nonempty) : P.pos = .block := if_pos h
-theorem pos_of_lt (h : ¬ (p.data.mark ∩ P.W).Nonempty) (h' : P.h < p.sphereFloor) : P.pos = .below := (if_neg h).trans (if_pos h')
-theorem pos_of_gt (h : ¬ (p.data.mark ∩ P.W).Nonempty) (h' : ¬ P.h < p.sphereFloor) : P.pos = .above := (if_neg h).trans (if_neg h')
+theorem pos_of_nonempty (h : (p.data.sphereMark ∩ P.W).Nonempty) : P.pos = .block := if_pos h
+theorem pos_of_lt (h : ¬ (p.data.sphereMark ∩ P.W).Nonempty) (h' : P.h < p.sphereFloor) : P.pos = .below := (if_neg h).trans (if_pos h')
+theorem pos_of_gt (h : ¬ (p.data.sphereMark ∩ P.W).Nonempty) (h' : ¬ P.h < p.sphereFloor) : P.pos = .above := (if_neg h).trans (if_neg h')
 
 /-- The floor of a part without the sphere. -/
-theorem position_of_mem (hF : P.FitsBlock) (h : ¬ (p.data.mark ∩ P.W).Nonempty) {x : p.dom.S} (hx : x ∈ P.W) : Position.of p.sphereFloor (p.data.floor x) = P.pos := by
+theorem position_of_mem (hF : P.FitsBlock) (h : ¬ (p.data.sphereMark ∩ P.W).Nonempty) {x : p.dom.S} (hx : x ∈ P.W) : Position.of p.sphereFloor (p.data.floor x) = P.pos := by
   have h1 := P.range.floor_ge x hx
   have h2 := P.range.floor_le x hx
   by_cases h3 : P.h < p.sphereFloor
@@ -154,13 +154,13 @@ theorem position_of_mem (hF : P.FitsBlock) (h : ¬ (p.data.mark ∩ P.W).Nonempt
   · rw [P.pos_of_gt h h3, Position.of_gt (by have := hF.floor h; omega)]
 
 /-- The floor of the sphere in the building of a part with the sphere. -/
-theorem exists_sphere (hp : p.IsMarked) (hF : P.FitsBlock) (h : (p.data.mark ∩ P.W).Nonempty) : ∃ z, P.y.data.floor z = P.y.sphereFloor ∧ p.data.floor (P.ε z) = p.sphereFloor := by
+theorem exists_sphere (hp : p.IsMarked) (hF : P.FitsBlock) (h : (p.data.sphereMark ∩ P.W).Nonempty) : ∃ z, P.y.data.floor z = P.y.sphereFloor ∧ p.data.floor (P.ε z) = p.sphereFloor := by
   obtain ⟨x, hx, hxW⟩ := h
   obtain ⟨z, rfl⟩ := P.exists_of_mem hxW (hp.mark_subset hx).2
-  exact ⟨z, (hF.isMarked ⟨_, hx, hxW⟩).floor_eq ((P.drop.mark z).1 hx), hp.floor_eq hx⟩
+  exact ⟨z, (hF.isMarked ⟨_, hx, hxW⟩).floor_eq ((P.drop.mem_sphereMark P.range p.isBuilding P.y.isBuilding le_rfl (δ.δ 0).pos z).1 hx), hp.floor_eq hx⟩
 
 /-- **The block of the building of a part with the sphere** is the block of `p`. -/
-theorem image_floorPart (hp : p.IsMarked) (hF : P.FitsBlock) (h : (p.data.mark ∩ P.W).Nonempty) : P.ε '' P.y.floorPart P.y.sphereFloor = p.floorPart p.sphereFloor := by
+theorem image_floorPart (hp : p.IsMarked) (hF : P.FitsBlock) (h : (p.data.sphereMark ∩ P.W).Nonempty) : P.ε '' P.y.floorPart P.y.sphereFloor = p.floorPart p.sphereFloor := by
   obtain ⟨z₀, h1, h2⟩ := P.exists_sphere hp hF h
   ext x
   constructor
@@ -175,7 +175,7 @@ end PartData
 /-! ## 4. The parts of a part of a limit -/
 
 /-- The parts of `y = p|_c` for a part with the sphere. -/
-theorem PartData.pieces_block {p : Building H 3 (δ.δ 0).δ} (P : PartData p) (hp : p.IsMarked) (hF : P.FitsBlock) (h : (p.data.mark ∩ P.W).Nonempty) :
+theorem PartData.pieces_block {p : Building H 3 (δ.δ 0).δ} (P : PartData p) (hp : p.IsMarked) (hF : P.FitsBlock) (h : (p.data.sphereMark ∩ P.W).Nonempty) :
     ∃ f : P.y.blockPartition.idx → p.blockPartition.idx, Injective f ∧ Set.range f = {b | p.blockPartition.set b ⊆ P.W} ∧
       ∀ b', Position.key P.y .block b' = Position.key p .block (f b') ∧ letI := P.y.blockPartition; letI := p.blockPartition; ∃ Ψ : Building.Iso (P.y.piece b') (p.piece (f b')), ∀ z, p.pieceIncl (f b') (Ψ.φ.φ z) = P.ε (P.y.pieceIncl b' z) := by
   obtain ⟨z₀, h1, h2⟩ := P.exists_sphere hp hF h
@@ -216,7 +216,7 @@ theorem PartData.pieces_block {p : Building H 3 (δ.δ 0).δ} (P : PartData p) (
     | some b => exact ⟨hpos b.1, f3 b.1⟩
 
 /-- The parts of `y = p|_c` for a part without the sphere. -/
-theorem PartData.pieces_other {p : Building H 3 (δ.δ 0).δ} (P : PartData p) (hF : P.FitsBlock) (h : ¬ (p.data.mark ∩ P.W).Nonempty) :
+theorem PartData.pieces_other {p : Building H 3 (δ.δ 0).δ} (P : PartData p) (hF : P.FitsBlock) (h : ¬ (p.data.sphereMark ∩ P.W).Nonempty) :
     ∃ f : P.y.floorPieces → p.blockPartition.idx, Injective f ∧ Set.range f = {b | p.blockPartition.set b ⊆ P.W} ∧
       ∀ b', P.pos = Position.key p .block (f b') ∧ ∃ Ψ : Building.Iso (P.y.piece b') (letI := p.blockPartition; p.piece (f b')), ∀ z, (letI := p.blockPartition; p.pieceIncl (f b')) (Ψ.φ.φ z) = P.ε (P.y.pieceIncl b' z) := by
   obtain ⟨f, f1, f2, f3⟩ := P.piecesOfPart
@@ -267,23 +267,23 @@ theorem fitsBlock_of_near {p : Building H 3 (δ.δ 0).δ} (hm : p.IsMarked) (Θ 
     (hl : floorIndex p'.1.1 P.l = α.data.floor (α.blockPartition.base c)) (hh : floorIndex p'.1.1 P.h = α.data.floor (α.blockPartition.base c)) : P.FitsBlock ∧ Position.key α .block c = P.pos := by
   have hk := 𝓕.agrees_parO p'
   have hmono := floorIndex_mono p'.1.1
-  have hdom : ∀ y ∈ B.mark, y ∈ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1) := fun y hy => MultiDisks.core_subset_dom (𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hy)))
-  have hmk : ∀ y ∈ B.mark, 𝓕.prP p' y ∈ hp.bld.data.mark := fun y hy => ⟨y, hy, rfl⟩
+  have hdom : ∀ y ∈ B.sphereMark, y ∈ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1) := fun y hy => MultiDisks.core_subset_dom (𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hy.1)))
+  have hmk : ∀ y ∈ B.sphereMark, 𝓕.prP p' y ∈ hp.bld.data.sphereMark := fun y hy => (sphereMark_member hp ha).superset ⟨y, hy, rfl⟩
   have hfl : ∀ y ∈ MultiDisks.dom 𝓕.𝔅.𝒟 (gluePar p'.1), hp.bld.data.floor (𝓕.prP p' y) = floorIndex p'.1.1 (B.floor y) := fun y hy => glueBuilding_floor hk hp.dom hy
-  have hΘm : ∀ y, y ∈ B.mark ↔ Θ.φ.φ y ∈ p.data.mark := fun y => by
-    rw [← Θ.mark]; exact (Θ.φ.φ.injective.mem_set_image).symm
-  have hem : ∀ y, y ∈ α.data.mark ↔ e.φ.φ y ∈ hp.bld.data.mark := fun y => by
-    rw [← e.mark]; exact (e.φ.φ.injective.mem_set_image).symm
+  have hΘm : ∀ y, y ∈ B.sphereMark ↔ Θ.φ.φ y ∈ p.data.sphereMark := fun y => by
+    rw [← Θ.sphereMark]; exact (Θ.φ.φ.injective.mem_set_image).symm
+  have hem : ∀ y, y ∈ α.data.sphereMark ↔ e.φ.φ y ∈ hp.bld.data.sphereMark := fun y => by
+    rw [← e.sphereMark]; exact (e.φ.φ.injective.mem_set_image).symm
   -- the floor of the sphere
   obtain ⟨m, hm1, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
   obtain ⟨m, rfl⟩ : ∃ y', Θ.φ.φ y' = m := Θ.φ.φ.surjective _
-  have hmB : m ∈ B.mark := (hΘm m).2 hm1
+  have hmB : m ∈ B.sphereMark := (hΘm m).2 hm1
   have hs : α.sphereFloor = floorIndex p'.1.1 p.sphereFloor := by
     obtain ⟨x, hx⟩ : ∃ x, e.φ.φ x = 𝓕.prP p' m := e.φ.φ.surjective _
-    have h1 : x ∈ α.data.mark := (hem x).2 (hx ▸ hmk m hmB)
+    have h1 : x ∈ α.data.sphereMark := (hem x).2 (hx ▸ hmk m hmB)
     rw [← hα.floor_eq h1, ← e.floor, hx, hfl m (hdom m hmB), ← hm.floor_eq hm1, Θ.floor]
   -- points with marks
-  have hmW : ∀ y ∈ B.mark, (Θ.φ.φ y ∈ P.W ↔ c = none) := fun y hy => by
+  have hmW : ∀ y ∈ B.sphereMark, (Θ.φ.φ y ∈ P.W ↔ c = none) := fun y hy => by
     rw [← hW y (hdom y hy)]
     obtain ⟨x, hx⟩ : ∃ x, e.φ.φ x = 𝓕.prP p' y := e.φ.φ.surjective _
     have h1 : x ∈ α.blockPartition.set none := hα.mark_subset ((hem x).2 (hx ▸ hmk y hy))
@@ -292,7 +292,7 @@ theorem fitsBlock_of_near {p : Building H 3 (δ.δ 0).δ} (hm : p.IsMarked) (Θ 
     refine ⟨fun h2 => ?_, fun h2 => h2 ▸ h1⟩
     by_contra h3
     exact disjoint_left.1 (α.blockPartition.disjoint h3) h2 h1
-  have hne : (p.data.mark ∩ P.W).Nonempty ↔ c = none := by
+  have hne : (p.data.sphereMark ∩ P.W).Nonempty ↔ c = none := by
     constructor
     · rintro ⟨x, h1, h2⟩
       obtain ⟨y, rfl⟩ : ∃ y', Θ.φ.φ y' = x := Θ.φ.φ.surjective _
@@ -331,7 +331,7 @@ theorem fitsBlock_of_near {p : Building H 3 (δ.δ 0).δ} (hm : p.IsMarked) (Θ 
       exact h4.2 ((isTrivialCyl_iso e x).1 (h5 ▸ hVt _ ((hVA q hq).2 hqA)))
     refine ⟨⟨fun _ => hsub, fun _ => hmark, fun h => absurd hN h⟩, ?_⟩
     rw [P.pos_of_nonempty hN, Position.key, floor_base_none, Position.of_self]
-  · have hN : ¬ (p.data.mark ∩ P.W).Nonempty := fun h => hc (hne.1 h)
+  · have hN : ¬ (p.data.sphereMark ∩ P.W).Nonempty := fun h => hc (hne.1 h)
     have hcf : α.data.floor (α.blockPartition.base c) ≠ α.sphereFloor := fun h => hc ((floor_base_eq_iff c).1 h)
     have hfloor : P.h < p.sphereFloor ∨ p.sphereFloor < P.l := by
       by_contra h
@@ -387,7 +387,7 @@ def Position.Side {p : Building H 3 (δ.δ 0).δ} (α : Building H 3 (δ.δ 0).�
     · suffices H : ∀ k : Position × BClass H, k = (P.pos, P.y.cls) → (letI := (markedDataKeys δ).part k P.y; letI := p.blockPartition; ∃ f : P.y.floorPieces → p.floorPieces, Injective f ∧ Set.range f = {b | Building.pieceSet b ⊆ P.W} ∧
           ∀ b', (markedDataKeys δ).key k P.y b' = (markedDataKeys δ).key (.block, b) p (f b') ∧ ∃ Ψ : Building.Iso (P.y.piece b') (p.piece (f b')), ∀ z, p.pieceIncl (f b') (Ψ.φ.φ z) = P.ε (P.y.pieceIncl b' z)) from H _ rfl
       intro k hk
-      by_cases hN : (p.data.mark ∩ P.W).Nonempty
+      by_cases hN : (p.data.sphereMark ∩ P.W).Nonempty
       · obtain ⟨f, h1, h2, h3⟩ := P.pieces_block (h.1 rfl) (hF rfl) hN
         rw [P.pos_of_nonempty hN] at hk
         subst hk

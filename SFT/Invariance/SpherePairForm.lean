@@ -105,21 +105,20 @@ theorem formB_pt {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.repU hq u1 u2 u3 u4 p �
     (fun y hy => hX.wAt_rep p hy) ξ (D.formOf ⟨p, hp⟩ ξ hξ).down.1 (hX.formB hq u1 u2 u3 u4 D D' hp hp' ξ hξ).down.1 hv hv' ζ
 
 set_option maxHeartbeats 1000000 in
-theorem exists_iso_formB {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.repU hq u1 u2 u3 u4 p ∈ (hX.chartU hq u1 u2 u3 u4).O) (h : (glued p hp).IsMarked) :
+theorem exists_iso_formB {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.repU hq u1 u2 u3 u4 p ∈ (hX.chartU hq u1 u2 u3 u4).O) (hs : (glued p hp).sphereSet = ChartData.pr p '' X.sph) (h : (glued p hp).IsMarked) :
     ∃ f : Building.Iso ((glued p hp).setSphere h q) (⟨_, _, hX.isBld_rep hq u1 u2 u3 u4 hp'⟩ : Building H 3 (δ.δ 0).δ), (∀ ζ : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S, f.φ.φ ζ = ζ) ∧
       ∀ ξ (hξ : ξ ∈ D.model.fib ⟨p, hp⟩), f.actCLE ((glued p hp).setSphereForm h q (D.formOf ⟨p, hp⟩ ξ hξ)) = hX.formB hq u1 u2 u3 u4 D D' hp hp' ξ hξ := by
-  obtain ⟨f, hf⟩ := hX.exists_iso_self hp (hX.isBld_rep hq u1 u2 u3 u4 hp') h
+  obtain ⟨f, hf⟩ := hX.exists_iso_self hp (hX.isBld_rep hq u1 u2 u3 u4 hp') hs h
   refine ⟨f, hf, fun ξ hξ => ?_⟩
   have h1 := hX.formB_pt hq u1 u2 u3 u4 D D' hp hp' ξ hξ
-  have h2 := hX.sphereSet_glued hp
-  exact actCLE_setSphereForm (h₁ := isBuilding hp) (h₂ := hX.isBld_rep hq u1 u2 u3 u4 hp') h f hf (D.formOf ⟨p, hp⟩ ξ hξ) (hX.formB hq u1 u2 u3 u4 D D' hp hp' ξ hξ) fun ζ => ⟨fun hz => (h1 ζ).1 (h2.subset hz), fun hz => (h1 ζ).2 fun h3 => hz (h2.superset h3)⟩
+  exact actCLE_setSphereForm (h₁ := isBuilding hp) (h₂ := hX.isBld_rep hq u1 u2 u3 u4 hp') h f hf (D.formOf ⟨p, hp⟩ ξ hξ) (hX.formB hq u1 u2 u3 u4 D D' hp hp' ξ hξ) fun ζ => ⟨fun hz => (h1 ζ).1 (hs.subset hz), fun hz => (h1 ζ).2 fun h3 => hz (hs.superset h3)⟩
 
 set_option maxHeartbeats 4000000 in
 /-- **The map between the charts on the forms.** For `p` with a marked sphere there is an isomorphism from the building of `X` at `p` with the constant map `q` on the marked sphere to the building of `X_q` at `ρ_q(p)`; it is the identity on the points, and it carries the form of `ξ`, set to `0` on the marked sphere, to the form of `T ξ`, for all `ξ`. -/
-theorem exists_iso_formU {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.repU hq u1 u2 u3 u4 p ∈ (hX.chartU hq u1 u2 u3 u4).O) (h : (glued p hp).IsMarked) :
+theorem exists_iso_formU {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.repU hq u1 u2 u3 u4 p ∈ (hX.chartU hq u1 u2 u3 u4).O) (hs : (glued p hp).sphereSet = ChartData.pr p '' X.sph) (h : (glued p hp).IsMarked) :
     ∃ f : Building.Iso ((glued p hp).setSphere h q) (glued (X := hX.chartU hq u1 u2 u3 u4) (hX.repU hq u1 u2 u3 u4 p) hp'), (∀ ζ : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S, f.φ.φ ζ = ζ) ∧
       ∀ ξ (hξ : ξ ∈ D.model.fib ⟨p, hp⟩), f.actCLE ((glued p hp).setSphereForm h q (D.formOf ⟨p, hp⟩ ξ hξ)) = D'.formOf ⟨hX.repU hq u1 u2 u3 u4 p, hp'⟩ (hX.cutU hq u1 u2 u3 u4 0 ξ) (hX.cutU_mem hq u1 u2 u3 u4 D D' hp hp' hξ) :=
-  hX.exists_iso_formB hq u1 u2 u3 u4 D D' hp hp' h
+  hX.exists_iso_formB hq u1 u2 u3 u4 D D' hp hp' hs h
 
 end ChartData.IsSphereChart
 

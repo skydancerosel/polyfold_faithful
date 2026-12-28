@@ -33,18 +33,18 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 namespace Building
 
-/-- **The marked sphere as a building**: the component of the marked points is a part with the invariant `sphereInv`. -/
+/-- **The marked sphere as a building**: the component of the marked points of the sphere is a part with the invariant `sphereInv`. -/
 theorem IsMarked.exists_part {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) :
-    ∃ x ∈ α.data.mark, α.data.mark ⊆ connectedComponent x ∧ ∃ hp : α.data.IsPart (connectedComponent x) α.sphereFloor α.sphereFloor, (part hp).inv = sphereInv := by
+    ∃ x ∈ α.data.sphereMark, α.data.sphereMark ⊆ connectedComponent x ∧ ∃ hp : α.data.IsPart (connectedComponent x) α.sphereFloor α.sphereFloor, (part hp).inv = sphereInv := by
   obtain ⟨x, hx, -, hsp, hc, hi⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   have hl : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
   have hC : IsClopen (connectedComponent x) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
-  have hm : ∀ y ∈ connectedComponent x, y ∈ α.data.special → y ∈ α.data.mark := fun y hy h1 => by
+  have hm : ∀ y ∈ connectedComponent x, y ∈ α.data.special → y ∈ α.data.sphereMark := fun y hy h1 => by
     have h2 : y ∈ α.data.special ∩ connectedComponent x := ⟨h1, hy⟩
     rwa [hsp] at h2
-  have hnod : ∀ y ∈ connectedComponent x, y ∉ α.dom.nodalPts := fun y hy h1 => disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr (hm y hy (Or.inr h1)))) h1
+  have hnod : ∀ y ∈ connectedComponent x, y ∉ α.dom.nodalPts := fun y hy h1 => disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr (hm y hy (Or.inr h1)).1)) h1
   have hpu : ∀ y ∈ connectedComponent x, y ∉ α.data.punct := fun y hy h1 => by
-    refine notMem_punct_of_mark (hm y hy ?_) h1
+    refine notMem_punct_of_mark (hm y hy ?_).1 h1
     rcases h1 with (h1 | ⟨w, h1⟩) | (h1 | ⟨w, h1⟩)
     exacts [Or.inl (Or.inr h1), Or.inr h1.mem_nodalPts.1, Or.inl (Or.inl (Or.inl h1)), Or.inr h1.mem_nodalPts.2]
   have hfl : connectedComponent x ⊆ α.floorPart α.sphereFloor := component_subset (α.isPart_floorPart α.sphereFloor_le).clopen (h.mark_subset hx)
@@ -89,7 +89,7 @@ theorem MarkedPerturbation.exists_hasMarkValue (h : MarkedPerturbation R 𝒰₀
   refine ⟨(part hp).data.u z, fun y hy => ?_⟩
   obtain ⟨w, rfl⟩ := key y (hsub hy)
   refine ((agree_part hp).u w).symm.trans ?_
-  have hw : w ∈ (part hp).data.mark := ((agree_part hp).mark w).1 hy
-  exact (f.comm_u w (notMem_punct_of_mark hw)).symm
+  have hw : w ∈ (part hp).data.sphereMark := ((agree_part hp).sphereMark w).1 hy
+  exact (f.comm_u w (notMem_punct_of_mark hw.1)).symm
 
 end SFT

@@ -91,13 +91,12 @@ theorem isBld_rep {p : X.Sp 0} (hp' : hX.rep q p ∈ (hX.chartU hq u1 u2 u3 u4).
 
 set_option maxHeartbeats 1000000 in
 /-- **The building of `X_q` at `ρ_q(p)`** is the building of `X` at `p` with the constant map `q` on the marked sphere. -/
-theorem exists_iso_self {p : X.Sp 0} (hp : p ∈ X.O) (hb : hX.IsBld q p) (h : (glued p hp).IsMarked) :
+theorem exists_iso_self {p : X.Sp 0} (hp : p ∈ X.O) (hb : hX.IsBld q p) (hs : (glued p hp).sphereSet = pr p '' X.sph) (h : (glued p hp).IsMarked) :
     ∃ f : Building.Iso ((glued p hp).setSphere h q) (⟨_, _, hb⟩ : Building H 3 (δ.δ 0).δ), ∀ ζ : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S, f.φ.φ ζ = ζ := by
   have h1 : (glueBuilding (hB := X.hB) X.β (X.𝓕.𝔅.withMaps X.B.a X.B.u) (X.L.withMaps X.B.a X.B.u) (X.𝓕.agrees_parO p) p.1).IsBuilding 3 (δ.δ 0).δ := isBuilding hp
   have h2 : (glueBuilding (hB := hX.hBS q) X.β (X.𝓕.𝔅.withMaps (hX.aS q) (hX.uS q)) (X.L.withMaps (hX.aS q) (hX.uS q)) (X.𝓕.agrees_parO p) ((p.1.1, p.1.2.1, replL hX.levelPart X.𝓕.𝔅 X.L q p.1.2.2) : (GSp δ X.hB X.N) 0)).IsBuilding 3 (δ.δ 0).δ := hb
-  have h3 := hX.sphereSet_glued hp
-  have h4 := hX.sphereLevel_glued hp h
-  have h5 := exists_iso_replL (q := q) (x := p.1) hX.levelPart X.hβ (X.𝓕.agrees_parO p) X.hB (hX.hBS q) hX.exists_piece.choose_spec (fun y hy => hX.uS_notMem hy) h1 h2 h h3 h4
+  have h4 := hX.sphereLevel_glued hp hs h
+  have h5 := exists_iso_replL (q := q) (x := p.1) hX.levelPart X.hβ (X.𝓕.agrees_parO p) X.hB (hX.hBS q) hX.exists_piece.choose_spec (fun y hy => hX.uS_notMem hy) h1 h2 h hs h4
   exact h5
 
 variable (D : X.FormData) (D' : (hX.chartU hq u1 u2 u3 u4).FormData)

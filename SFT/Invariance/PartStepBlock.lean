@@ -37,13 +37,13 @@ attribute [local instance] markedDataKeys
 
 /-! ## 1. Near a solution with one floor -/
 
-/-- If a part of a building with a marked sphere has a marked sphere, then it contains the marked points. -/
-theorem Building.IsMarked.mark_subset_part {β : Building H 3 (δ.δ 0).δ} (h : β.IsMarked) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (h' : (Building.part hp).IsMarked) : β.data.mark ⊆ W := by
+/-- If a part of a building with a marked sphere has a marked sphere, then it contains the marked points of the sphere. -/
+theorem Building.IsMarked.mark_subset_part {β : Building H 3 (δ.δ 0).δ} (h : β.IsMarked) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (h' : (Building.part hp).IsMarked) : β.data.sphereMark ⊆ W := by
   have hA := agree_part hp
   have hr : range (Building.partIncl hp) = W := β.dom.range_incl hp.clopen
-  have h1 : Building.partIncl hp '' (Building.part hp).data.mark ⊆ β.data.mark := by rintro _ ⟨x, hx, rfl⟩; exact (hA.mark x).2 hx
-  have h2 : (Building.partIncl hp '' (Building.part hp).data.mark).ncard = 3 := by rw [ncard_image_of_injective _ hA.emb.injective]; exact h'.marks
-  have h3 := eq_of_subset_of_ncard_le h1 (by rw [h2, h.marks]) β.isBuilding.finite_mark
+  have h1 : Building.partIncl hp '' (Building.part hp).data.sphereMark ⊆ β.data.sphereMark := by rintro _ ⟨x, hx, rfl⟩; exact (hA.sphereMark x).2 hx
+  have h2 : (Building.partIncl hp '' (Building.part hp).data.sphereMark).ncard = 3 := by rw [ncard_image_of_injective _ hA.emb.injective]; exact h'.marks
+  have h3 := eq_of_subset_of_ncard_le h1 (by rw [h2, h.marks]) (β.isBuilding.finite_mark.subset BuildingData.sphereMark_subset)
   rw [← h3]
   exact (image_subset_range _ _).trans hr.subset
 
@@ -120,7 +120,7 @@ include hc h𝒟 hinv hp
 
 set_option maxHeartbeats 1600000 in
 /-- **The collar formula at the parts over `P`**, for the data of the recursion. The map `f` carries the pieces of `P.y` to the pieces of `p`; the piece `c` is the block of `P.y`. -/
-theorem exists_blockStep (P : PartData p) (hP : p.data.mark ⊆ P.W) (hy : P.y.IsMarked) (hlt : DataKeys.Lt δ ((.block, P.y.cls) : Position × BClass H) (.block, b)) {X Y : ChartData δ} (hY : Y.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Ψ : Building.Iso P.y (Y.glued Y.center Y.center_mem)) :
+theorem exists_blockStep (P : PartData p) (hP : p.data.sphereMark ⊆ P.W) (hy : P.y.IsMarked) (hlt : DataKeys.Lt δ ((.block, P.y.cls) : Position × BClass H) (.block, b)) {X Y : ChartData δ} (hY : Y.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Ψ : Building.Iso P.y (Y.glued Y.center Y.center_mem)) :
     letI := p.blockPartition; letI := P.y.blockPartition
     ∀ U : ∀ b, CompCharts (p.piece b), ∃ (f : P.y.floorPieces → p.floorPieces) (hf : P.PieceOver f) (d' : P.y.floorPieces → DiscFam δ) (Λ' : P.y.floorPieces → FormSpace δ → ℚ≥0) (c : P.y.floorPieces), f c = none ∧ (∀ k, f k ≠ none → P.over (f k) = univ) ∧
       (∀ k, f k ≠ none → Λ' k = (𝒟 ((markedDataKeys δ).key ((.block, b) : Position × BClass H) p (f k))).Λ) ∧

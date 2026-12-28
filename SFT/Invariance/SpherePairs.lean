@@ -84,17 +84,17 @@ variable [CompactSpace Q] [HasProperEmbedding E Q]
 variable (δ) in
 /-- **The map from the chart `X` to the chart `X_q`** is `ρ_q` on the parameters, and it carries `Λ ∘ r_q` to `Λ`. -/
 def HasSpherePairMaps : Prop :=
-  ∀ (i : CRChart δ fun _ => True) (j : Fin (i.X.B.top + 1)) (hX : i.X.IsSphereChart j) (q : Q) (hq : ∀ z ∈ i.X.P, (i.X.K.type z).lev = none → i.X.B.u z ≠ q)
+  ∀ (i : CRChart δ fun _ => True) (j : Fin (i.X.B.top + 1)) (hX : i.X.IsSphereChart j) (_ : i.X.AreaNear) (q : Q) (hq : ∀ z ∈ i.X.P, (i.X.K.type z).lev = none → i.X.B.u z ≠ q)
     (U : Set ((hX.chart q hq).Sp 0)) (u1 : IsOpen U) (u2 : (hX.chart q hq).center ∈ U) (u3 : (hX.chart q hq).𝓕.IsInvariant (hX.chart q hq).h₀ (hX.chart q hq).hP U) (u4 : U ⊆ (hX.chart q hq).U)
     (F : (hX.chartU hq u1 u2 u3 u4).IsFull) (D₂ : (hX.chartU hq u1 u2 u3 u4).CRData),
     ∃ P : ChartPair i ⟨hX.chartU hq u1 u2 u3 u4, F, trivial, D₂⟩ i.X.sph, P.m = hX.repC hq u1 u2 u3 u4 ∧ ∀ Λ : FormSpace δ → ℚ≥0, P.Carries (viaSphere q Λ) Λ
 
 /-- **Every chart which is adapted to the marked sphere has a partner.** -/
 theorem hasSpherePairs_of_maps (h : HasSpherePairMaps δ) : HasSpherePairs δ := by
-  intro i j hX _ hl
+  intro i j hX hA _ hl
   obtain ⟨q, hq⟩ := hX.exists_value
   obtain ⟨U, u1, u2, u3, u4, F, ⟨D₂⟩⟩ := hX.exists_chartU hq
-  obtain ⟨P, hm, hP⟩ := h i j hX q hq U u1 u2 u3 u4 F D₂
+  obtain ⟨P, hm, hP⟩ := h i j hX hA q hq U u1 u2 u3 u4 F D₂
   refine ⟨q, ⟨hX.chartU hq u1 u2 u3 u4, F, trivial, D₂⟩, P, hX.nonempty_iso_chartU hq u1 u2 u3 u4, hP, fun r q₀ ha hu U' hU' h0 hs η => ?_⟩
   rw [hm]
   exact hX.scDeriv_repC hq u1 u2 u3 u4 hl ha hu hU' h0 hs η

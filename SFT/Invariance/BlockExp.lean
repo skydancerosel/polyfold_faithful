@@ -251,7 +251,7 @@ end BlockCount
 theorem IsoAt.nonempty (h : β.IsMarked) (ht : β.data.top = 0) (h' : β'.IsMarked) (ht' : β'.data.top = 0) {i : β.dom.PieceIdx} {j : β'.dom.PieceIdx} (hi : i ≠ sphereIdx h) (hj : j ≠ sphereIdx h') (g : IsoAt (β := β) (β' := β') i j) :
     Nonempty (Iso (comp h ht i) (comp h' ht' j)) ∧ Nonempty (Iso (rest h ht i hi) (rest h' ht' j hj)) := by
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
-  have hs : g.1.φ.φ '' β.connSet (sphereIdx h) = β'.connSet (sphereIdx h') := (image_connSet_iff _ _ g.1).2 ⟨x, pieceOf_eq_sphereIdx h hx, pieceOf_eq_sphereIdx h' (g.1.mark ▸ mem_image_of_mem _ hx)⟩
+  have hs : g.1.φ.φ '' β.connSet (sphereIdx h) = β'.connSet (sphereIdx h') := (image_connSet_iff _ _ g.1).2 ⟨x, pieceOf_eq_sphereIdx h hx, pieceOf_eq_sphereIdx h' (g.1.sphereMark.subset (mem_image_of_mem _ hx))⟩
   have e : ∀ {X : Type} (ι : X → β.dom.S), (fun y => g.1.φ.φ (ι y)) '' univ = g.1.φ.φ '' range ι := fun ι => by rw [image_univ, ← range_comp]; rfl
   refine ⟨⟨isoOfAgree (agree_part (isPart_withSphere h ht i)) (agree_part (isPart_withSphere h' ht' j)) g.1 ((e _).trans ?_)⟩, ⟨isoOfAgree (agree_part (isPart_rest h ht i hi)) (agree_part (isPart_rest h' ht' j hj)) g.1 ((e _).trans ?_)⟩⟩
   · refine (congrArg _ (range_compIncl h ht i)).trans (Eq.trans ?_ (range_compIncl h' ht' j).symm)
@@ -718,7 +718,7 @@ theorem exists_isProduct (hbp : IsBase H bp) (q₀ : Q) : ∃ (c₀ : Building H
   obtain ⟨P, hP⟩ := Infinite.exists_subset_card_eq S2 3
   have hP' : (P : Set S2).ncard = 3 := by rw [ncard_coe_finset, hP]
   have hi := inv_constSphere (H := H) (δ' := (δ.δ 0).δ) q₀ hP'
-  have hm : (constSphere (H := H) q₀ hP' (δ.δ 0).δ).data.mark.Nonempty := nonempty_of_ncard_ne_zero (by rw [(isMarked_of_inv hi le_rfl (δ.δ 0).pos).marks]; norm_num)
+  have hm : (constSphere (H := H) q₀ hP' (δ.δ 0).δ).data.sphereMark.Nonempty := nonempty_of_ncard_ne_zero (by rw [(isMarked_of_inv hi le_rfl (δ.δ 0).pos).marks]; norm_num)
   exact ⟨_, product par bp hi, isNormalized_product hi rfl, ⟨hm, fun _ _ => rfl⟩, isHol_product hi, isProduct_product hi fun α => (Deco.exists_deco le_rfl (δ.δ 0).pos (δ.δ 0).lt hbp α).some⟩
 
 end BlockCount

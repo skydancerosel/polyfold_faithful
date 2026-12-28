@@ -41,7 +41,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 namespace Building
 
-variable {k : ℕ} {δ' : OrbitsStar H → ℝ} {α β γ a b s α' a' b' s' : Building H k δ'}
+section Union
+
+variable {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J} {α β γ a b s α' a' b' s' : Building H 3 (δ.δ 0).δ}
 
 /-! ## 1. The shift of an isomorphism -/
 
@@ -63,14 +65,14 @@ theorem Iso.IsShift.trans {f : Iso α β} {g : Iso β γ} {c c' : ℝ} (h : f.Is
   change γ.data.a (g.φ.φ (f.φ.φ x)) = _
   rw [h' _ fun h1 => hx ((f.punct_iff x).1 h1), h x hx, add_assoc]
 
-/-- There are marked points, and the `ℝ`-component has the value `l` there. -/
-def HasLevel (α : Building H k δ') (l : ℝ) : Prop := α.data.mark.Nonempty ∧ ∀ x ∈ α.data.mark, α.data.a x = l
+/-- There are marked points on the sphere, and the `ℝ`-component has the value `l` there. -/
+def HasLevel (α : Building H 3 (δ.δ 0).δ) (l : ℝ) : Prop := α.data.sphereMark.Nonempty ∧ ∀ x ∈ α.data.sphereMark, α.data.a x = l
 
 /-- **The shift is the difference of the levels of the marked points.** -/
 theorem Iso.IsShift.eq_sub {f : Iso α β} {c l l' : ℝ} (h : f.IsShift c) (hl : α.HasLevel l) (hl' : β.HasLevel l') : c = l' - l := by
   obtain ⟨⟨x, hx⟩, h1⟩ := hl
-  have h2 := h x (notMem_punct_of_mark hx)
-  rw [hl'.2 _ (f.mark ▸ mem_image_of_mem _ hx), h1 x hx] at h2
+  have h2 := h x (notMem_punct_of_mark hx.1)
+  rw [hl'.2 _ (f.sphereMark ▸ mem_image_of_mem _ hx), h1 x hx] at h2
   linarith
 
 theorem Iso.isShift_sub (f : Iso α β) (ht : α.data.top = 0) {l l' : ℝ} (hl : α.HasLevel l) (hl' : β.HasLevel l') : f.IsShift (l' - l) := by
@@ -80,7 +82,7 @@ theorem Iso.isShift_sub (f : Iso α β) (ht : α.data.top = 0) {l l' : ℝ} (hl 
 /-! ## 2. Unions of two parts on one floor -/
 
 /-- **`α` is the disjoint union of `a` and `b`**, with the inclusions `ι`, `κ`; all three have one floor. -/
-structure IsUnion (α a b : Building H k δ') (ι : a.dom.S → α.dom.S) (κ : b.dom.S → α.dom.S) : Prop where
+structure IsUnion (α a b : Building H 3 (δ.δ 0).δ) (ι : a.dom.S → α.dom.S) (κ : b.dom.S → α.dom.S) : Prop where
   left : BuildingData.Agree ι a.data α.data 0
   right : BuildingData.Agree κ b.data α.data 0
   cover : range ι ∪ range κ = univ
@@ -101,8 +103,8 @@ theorem isNode {x x' : α.dom.S} (hx : s(x, x') ∈ α.dom.nodes) : α.data.IsNo
 include h h' in
 /-- **Isomorphisms of the two parts with the same shift give an isomorphism.** -/
 theorem exists_iso (u : Iso a a') (v : Iso b b') {c : ℝ} (hu : u.IsShift c) (hv : v.IsShift c) : ∃ g : Iso α α', (∀ z, g.φ.φ (ι z) = ι' (u.φ.φ z)) ∧ ∀ z, g.φ.φ (κ z) = κ' (v.φ.φ z) := by
-  have key : ∀ {α a b : Building H k δ'} {ι : a.dom.S → α.dom.S} {κ : b.dom.S → α.dom.S} (h : IsUnion α a b ι κ),
-      let γ : Bool → Building H k δ' := fun j => match j with | true => a | false => b
+  have key : ∀ {α a b : Building H 3 (δ.δ 0).δ} {ι : a.dom.S → α.dom.S} {κ : b.dom.S → α.dom.S} (h : IsUnion α a b ι κ),
+      let γ : Bool → Building H 3 (δ.δ 0).δ := fun j => match j with | true => a | false => b
       let Φ : ∀ j, (γ j).dom.S → α.dom.S := fun j => match j with | true => ι | false => κ
       (∀ j, BuildingData.Agree (Φ j) (γ j).data α.data 0) ∧ (∀ x, ∃ j z, Φ j z = x) ∧ (∀ j j' z z', Φ j z = Φ j' z' → j = j') ∧ ∀ x x', s(x, x') ∈ α.dom.nodes → ∃ j z z', Φ j z = x ∧ Φ j z' = x' := fun {α a b ι κ} h => by
     intro γ Φ
@@ -178,6 +180,8 @@ theorem card_iso {l l' : ℝ} (hl : b.HasLevel l) (hl' : b'.HasLevel l') :
 
 end IsUnion
 
+end Union
+
 
 /-! ## 3. The connected parts of a part -/
 
@@ -252,20 +256,20 @@ theorem top_right : b.data.top = 0 := by
   omega
 
 /-- **The union of a building without marked points and trivial cylinders with a building with a marked sphere** has a marked sphere. -/
-theorem isMarked (hb : b.IsMarked) (ha : a.data.mark = ∅) (hc : ∀ x, ¬ a.data.IsTrivialCyl x) : α.IsMarked := by
+theorem isMarked (hb : b.IsMarked) (ha : a.data.sphereMark = ∅) (hc : ∀ x, ¬ a.data.IsTrivialCyl x) : α.IsMarked := by
   have hnt : ∀ x, ¬ α.data.IsTrivialCyl x := fun x => by
     rcases h.cover.superset (mem_univ x) with ⟨z, rfl⟩ | ⟨z, rfl⟩
     · exact fun h1 => hc z ((isTrivialCyl_agree h.left z).2 h1)
     · exact fun h1 => hb.not_isTrivialCyl le_rfl (δ.δ 0).pos h.top_right z ((isTrivialCyl_agree h.right z).2 h1)
   refine ⟨?_, ?_, fun c P hP => ?_⟩
-  · have h1 : α.data.mark = κ '' b.data.mark := by
+  · have h1 : α.data.sphereMark = κ '' b.data.sphereMark := by
       ext x
       constructor
       · intro hx
         rcases h.cover.superset (mem_univ x) with ⟨z, rfl⟩ | ⟨z, rfl⟩
-        · have := (h.left.mark z).1 hx; rw [ha] at this; exact this.elim
-        · exact ⟨z, (h.right.mark z).1 hx, rfl⟩
-      · rintro ⟨z, hz, rfl⟩; exact (h.right.mark z).2 hz
+        · have := (h.left.sphereMark z).1 hx; rw [ha] at this; exact this.elim
+        · exact ⟨z, (h.right.sphereMark z).1 hx, rfl⟩
+      · rintro ⟨z, hz, rfl⟩; exact (h.right.sphereMark z).2 hz
     rw [h1, ncard_image_of_injective _ h.right.emb.injective]; exact hb.marks
   · obtain ⟨c, hc⟩ := hb.sphere
     obtain ⟨y, rfl⟩ := b.exists_pieceOf c
@@ -297,24 +301,24 @@ theorem exists_iso_of_range {ι : a.dom.S → α.dom.S} {κ : y.dom.S → α.dom
   refine ⟨isoOfAgree hA hB (Iso.refl α) h, fun z _ => ?_, isoOfAgree_apply hA hB (Iso.refl α) h⟩
   rw [hB.a, isoOfAgree_apply hA hB (Iso.refl α) h, add_zero, hA.a]; rfl
 
-/-- The level of a part which contains the marked points. -/
-theorem HasLevel.of_agree {κ : y.dom.S → α.dom.S} (hB : BuildingData.Agree κ y.data α.data 0) (hm : α.data.mark ⊆ range κ) {l : ℝ} : α.HasLevel l ↔ y.HasLevel l := by
+/-- The level of a part which contains the marked points of the sphere. -/
+theorem HasLevel.of_agree {κ : y.dom.S → α.dom.S} (hB : BuildingData.Agree κ y.data α.data 0) (hm : α.data.sphereMark ⊆ range κ) {l : ℝ} : α.HasLevel l ↔ y.HasLevel l := by
   constructor
   · rintro ⟨⟨x, hx⟩, h⟩
     obtain ⟨z, rfl⟩ := hm hx
-    exact ⟨⟨z, (hB.mark z).1 hx⟩, fun w hw => by rw [hB.a]; exact h _ ((hB.mark w).2 hw)⟩
+    exact ⟨⟨z, (hB.sphereMark z).1 hx⟩, fun w hw => by rw [hB.a]; exact h _ ((hB.sphereMark w).2 hw)⟩
   · rintro ⟨⟨x, hx⟩, h⟩
-    refine ⟨⟨_, (hB.mark x).2 hx⟩, fun w hw => ?_⟩
+    refine ⟨⟨_, (hB.sphereMark x).2 hx⟩, fun w hw => ?_⟩
     obtain ⟨z, rfl⟩ := hm hw
-    rw [← hB.a]; exact h _ ((hB.mark z).1 hw)
+    rw [← hB.a]; exact h _ ((hB.sphereMark z).1 hw)
 
 theorem HasLevel.iso (f : Iso α β) {l : ℝ} (ht : α.data.top = 0) (h : α.HasLevel l) : ∃ l', β.HasLevel l' := by
   obtain ⟨c, hc⟩ := f.exists_isShift ht
   obtain ⟨⟨x, hx⟩, h1⟩ := h
-  refine ⟨l + c, ⟨_, f.mark ▸ mem_image_of_mem _ hx⟩, fun w hw => ?_⟩
-  rw [← f.mark] at hw
+  refine ⟨l + c, ⟨_, f.sphereMark ▸ mem_image_of_mem _ hx⟩, fun w hw => ?_⟩
+  rw [← f.sphereMark] at hw
   obtain ⟨z, hz, rfl⟩ := hw
-  rw [hc z (notMem_punct_of_mark hz), h1 z hz]
+  rw [hc z (notMem_punct_of_mark hz.1), h1 z hz]
 
 theorem HasLevel.unique {l l' : ℝ} (h : α.HasLevel l) (h' : α.HasLevel l') : l = l' := by
   obtain ⟨⟨x, hx⟩, h1⟩ := h
@@ -336,7 +340,7 @@ abbrev sph : Building H 3 (δ.δ 0).δ := own h ht (sphereIdx h)
 
 theorem range_ownIncl : range (ownIncl h ht i) = β.connSet i := β.dom.range_incl (isPart_connSet h ht i).clopen
 
-theorem mem_mark_sphere {x : β.dom.S} (hx : x ∈ β.data.mark) : β.dom.pieceOf x = sphereIdx h := pieceOf_eq_sphereIdx h hx
+theorem mem_mark_sphere {x : β.dom.S} (hx : x ∈ β.data.sphereMark) : β.dom.pieceOf x = sphereIdx h := pieceOf_eq_sphereIdx h hx
 
 include ht in
 theorem isPart_rest (hi : i ≠ sphereIdx h) : β.data.IsPart (β.connSet i)ᶜ 0 0 := by
@@ -355,7 +359,7 @@ abbrev restIncl : (rest h ht i hi).dom.S → β.dom.S := partIncl (isPart_rest h
 theorem range_restIncl : range (restIncl h ht i hi) = (β.connSet i)ᶜ := β.dom.range_incl (isPart_rest h ht i hi).clopen
 
 include h hi in
-theorem mark_subset_rest : β.data.mark ⊆ (β.connSet i)ᶜ := fun _ hx hc => hi ((show β.dom.pieceOf _ = i from hc).symm.trans (mem_mark_sphere h hx))
+theorem mark_subset_rest : β.data.sphereMark ⊆ (β.connSet i)ᶜ := fun _ hx hc => hi ((show β.dom.pieceOf _ = i from hc).symm.trans (mem_mark_sphere h hx))
 
 theorem rest_isMarked : (rest h ht i hi).IsMarked := h.part _ (mark_subset_rest h i hi) fun x _ => h.not_isTrivialCyl le_rfl (δ.δ 0).pos ht x
 
@@ -462,11 +466,11 @@ theorem card_isoAt_mul : Nat.card (IsoAt (β := β) (β' := β') i i') * Nat.car
 
 /-! ## 5. The union of two blocks -/
 
-/-- The spheres of `α` and of a part which contains the marked points are isomorphic. -/
-theorem nonempty_iso_sph {κ : y.dom.S → β.dom.S} (hB : BuildingData.Agree κ y.data β.data 0) (hy : y.IsMarked) (hty : y.data.top = 0) (hm : β.data.mark ⊆ range κ) : Nonempty (Iso (sph h ht) (sph hy hty)) := by
+/-- The spheres of `α` and of a part which contains the marked points of the sphere are isomorphic. -/
+theorem nonempty_iso_sph {κ : y.dom.S → β.dom.S} (hB : BuildingData.Agree κ y.data β.data 0) (hy : y.IsMarked) (hty : y.data.top = 0) (hm : β.data.sphereMark ⊆ range κ) : Nonempty (Iso (sph h ht) (sph hy hty)) := by
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   obtain ⟨z, rfl⟩ := hm hx
-  have hz := (hB.mark z).1 hx
+  have hz := (hB.sphereMark z).1 hx
   have hA := hB.comp (agree_part (isPart_connSet hy hty (sphereIdx hy)))
   obtain ⟨f, -, -⟩ := exists_iso_of_range (agree_part (isPart_connSet h ht (sphereIdx h))) hA (by
     refine (range_ownIncl h ht _).trans (Subset.antisymm (fun w hw => ?_) ?_)
@@ -495,7 +499,7 @@ theorem exists_union {i₁ : β'.dom.PieceIdx} (h1 : i₁ ≠ sphereIdx h') (hon
   let γ := side a₁ β le_rfl (δ.δ 0).pos ha₁
   have hγt : γ.data.top = 0 := ha₀
   have hU : IsUnion γ a₁ β (sideL a₁ β) (sideR a₁ β) := ⟨agree_sideL, agree_sideR, side_union, side_disjoint, hγt⟩
-  have hm₀ : a₀.data.mark = ∅ := eq_empty_of_forall_notMem fun x hx => h1 (((range_ownIncl h' ht' i₁).subset ⟨x, rfl⟩ : β'.dom.pieceOf _ = i₁).symm.trans (pieceOf_eq_sphereIdx h' ((hA₀.mark x).2 hx)))
+  have hm₀ : a₀.data.sphereMark = ∅ := eq_empty_of_forall_notMem fun x hx => h1 (((range_ownIncl h' ht' i₁).subset ⟨x, rfl⟩ : β'.dom.pieceOf _ = i₁).symm.trans (pieceOf_eq_sphereIdx h' ((hA₀.sphereMark x).2 hx)))
   have hc₁ : ∀ x, ¬ a₁.data.IsTrivialCyl x := fun x => by
     obtain ⟨z, rfl⟩ := f₀.φ.surjective x
     intro h2
@@ -513,9 +517,9 @@ theorem exists_union {i₁ : β'.dom.PieceIdx} (h1 : i₁ ≠ sphereIdx h') (hon
     refine Subset.antisymm ?_ fun x hx => mem_range_of_pieceOf hU.left hγt (y := z₀) (show γ.dom.pieceOf x = i from hx).symm
     rintro _ ⟨z, rfl⟩
     exact (pieceOf_agree_iff hU.left hγt z z₀).2 (hconn _ _)
-  have hmR : γ.data.mark ⊆ range (sideR a₁ β) := fun x hx => by
+  have hmR : γ.data.sphereMark ⊆ range (sideR a₁ β) := fun x hx => by
     rcases hU.cover.superset (mem_univ x) with ⟨z, rfl⟩ | h2
-    · have h3 : z ∈ a₀.data.mark := (hU.left.mark z).1 hx
+    · have h3 : z ∈ a₀.data.sphereMark := (hU.left.sphereMark z).1 hx
       rw [hm₀] at h3; exact h3.elim
     · exact h2
   have hi : i ≠ sphereIdx hγ := fun h2 => by

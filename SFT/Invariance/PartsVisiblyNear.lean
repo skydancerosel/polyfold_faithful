@@ -58,10 +58,10 @@ def PartChart.VisiblyNear (c : PartChart Φ) {x : X.Sp 0} (hx : x ∈ X.O) {S : 
     ∀ j, ∀ z ∈ c.𝒩.C () j, ∃ s ∈ c.𝒩.V () j, (X.glued x hx).dom.incl hS.clopen (e.φ (c.Xc.pr r z)) = X.pr x s
 
 /-- **All parts of the buildings near `p` are visibly near parts of `p`.** Let the trivial cylinders of `p` be holomorphic. For every chart at `p`, every cover by parts with charts, neighbourhoods and tests, every depth `ℓ` and every finite set `F` of points off the punctures and nodal points: for `x` near the centre every part `S` of `Ψ(x)` with one floor agrees up to the depth `ℓ` with a member of the chart at a part `P` of `p`, by an identification which is near the inclusion.
-`S` has the area, the Euler characteristic and the number of marked points of `P`; if `S` contains the marked points, then so does `P`; and for `s ∈ F` the point `[s]` lies in `S` if and only if `s` lies over `P`. -/
+`S` has the area, the Euler characteristic and the number of marked points of `P`; if `S` contains the marked points of the sphere, then so does `P`; and for `s ∈ F` the point `[s]` lies in `S` if and only if `s` lies over `P`. -/
 theorem partsVisiblyNear (hcyl : p.CylHolomorphic) {a : BClass H} (𝒞 : PartCover Φ a) (ℓ : ℝ) {F : Set (NodedSurface.sigma X.Y).S} (hF : F.Finite) (hF' : ∀ s ∈ F, s ∉ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m),
-      ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (∀ s ∈ F, X.pr x s ∈ S ↔ s ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).VisiblyNear hx hS ℓ ∧
+      ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (∀ s ∈ F, X.pr x s ∈ S ↔ s ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).VisiblyNear hx hS ℓ ∧
         ((X.glued x hx).restrict le_rfl (δ.δ 0).pos hS).data.partInv univ = (𝒞.P i).y.data.partInv univ := by
   have := 𝒞.fin
   have := hF.to_subtype

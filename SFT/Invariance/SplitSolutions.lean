@@ -45,12 +45,12 @@ theorem node_of_isPart (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.I
   have h0 : ∀ z, β.data.floor z = 0 := fun z => Nat.le_zero.1 ((β.isBuilding.floor_le z).trans ht.le)
   exact hp.node x y ⟨hxy, by rw [h0, h0]⟩ hx
 
-theorem isMarked_part (h : β.IsMarked) (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.mark ⊆ W) : (Building.part hp).IsMarked :=
+theorem isMarked_part (h : β.IsMarked) (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.sphereMark ⊆ W) : (Building.part hp).IsMarked :=
   h.part hp hW fun x _ => h.not_isTrivialCyl le_rfl (δ.δ 0).pos ht x
 
-theorem IsSplit.mark_left {h : β.IsMarked} {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂) : β.data.mark ⊆ W₁ := (mark_subset_sphereIdx h).trans (hW.inter.superset.trans inter_subset_left)
+theorem IsSplit.mark_left {h : β.IsMarked} {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂) : β.data.sphereMark ⊆ W₁ := (mark_subset_sphereIdx h).trans (hW.inter.superset.trans inter_subset_left)
 
-theorem IsSplit.mark_right {h : β.IsMarked} {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂) : β.data.mark ⊆ W₂ := (mark_subset_sphereIdx h).trans (hW.inter.superset.trans inter_subset_right)
+theorem IsSplit.mark_right {h : β.IsMarked} {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂) : β.data.sphereMark ⊆ W₂ := (mark_subset_sphereIdx h).trans (hW.inter.superset.trans inter_subset_right)
 
 /-- The marked sphere is a part. -/
 theorem IsSplit.isPart_inter {h : β.IsMarked} (ht : β.data.top = 0) {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂) : β.data.IsPart (W₁ ∩ W₂) 0 0 := by
@@ -61,7 +61,7 @@ end Building
 /-! ## 2. The index -/
 
 /-- **The index of a part** is the sum of the indices of the pieces in it. -/
-theorem hasInd_part (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (h : β.IsMarked) (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.mark ⊆ W) {ip : β.floorPieces → ℤ} (hip : ∀ p, HasInd R (β.piece p) (ip p)) {j : ℤ}
+theorem hasInd_part (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (h : β.IsMarked) (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.sphereMark ⊆ W) {ip : β.floorPieces → ℤ} (hip : ∀ p, HasInd R (β.piece p) (ip p)) {j : ℤ}
     (hj : HasInd R (Building.part hp) j) : open Classical in j = ∑ p : β.floorPieces with (Building.pieceBase p : β.dom.S) ∈ W, ip p := by
   classical
   have hF := (isTameFredholm_rep hn hR).1
@@ -126,7 +126,7 @@ theorem mem_sols_iso (f : Building.Iso α β) : (buildingClass δ α, t) ∈ (�
   rw [cls_eq_of_iso f, buildingClass_eq.2 ⟨f⟩]
 
 /-- **The equations for the parts of a part** which contains the marked sphere. -/
-theorem isBlockSol_part_iff (h : β.IsMarked) (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.mark ⊆ W) (h' : (Building.part hp).IsMarked) (ht' : (Building.part hp).data.top = 0) :
+theorem isBlockSol_part_iff (h : β.IsMarked) (ht : β.data.top = 0) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.sphereMark ⊆ W) (h' : (Building.part hp).IsMarked) (ht' : (Building.part hp).data.top = 0) :
     IsBlockSol 𝒟 h' ht' t ↔ t ∈ Icc (0 : ℝ) 1 ∧ SphereZero β.cr ∧ ∀ x ∈ W, β.dom.pieceOf x ≠ sphereIdx h → (buildingClass δ (comp h ht (β.dom.pieceOf x)), t) ∈ (𝒟 (.block, (comp h ht (β.dom.pieceOf x)).cls)).sols := by
   have hrW : range (Building.partIncl hp) = W := β.dom.range_incl hp.clopen
   refine and_congr_right fun _ => and_congr (by rw [← resPart_cr, sphereZero_resPart hp hW]) ⟨fun h1 x hx hs => ?_, fun h1 i hi => ?_⟩
@@ -160,14 +160,24 @@ theorem MarkedData.mem_sols_iff_isBlockSol (h : MarkedData R 𝒟₀ 𝒟₁ �
     (buildingClass δ β, t) ∈ (𝒟 (.block, β.cls)).sols ↔ IsBlockSol 𝒟 hm ht t :=
   ⟨fun h1 => (hS _ (h.not_empty h1) β hm ht t rfl).1 h1, fun h1 => (hS _ (not_isEmpty_of_comp hm ht fun i hi => h.not_empty (h1.2.2 i hi)) β hm ht t rfl).2 h1⟩
 
+/-- A part with the marked sphere has three marked points if and only if all marked points in the part lie on the sphere. -/
+theorem ncard_mark_part_iff {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (h' : (Building.part hp).IsMarked) : (Building.part hp).data.mark.ncard = 3 ↔ ∀ x ∈ W, x ∈ β.data.mark → x ∈ β.data.sphereMark := by
+  have hA := agree_part hp
+  rw [h'.ncard_eq_iff]
+  refine ⟨fun h1 x hx hm => ?_, fun h1 y hy => (hA.sphereMark y).1 (h1 _ ((β.dom.range_incl hp.clopen).subset ⟨y, rfl⟩) ((hA.mark y).2 hy))⟩
+  obtain ⟨y, rfl⟩ := (β.dom.range_incl hp.clopen).superset hx
+  exact (hA.sphereMark y).2 (h1 ((hA.mark y).1 hm))
+
 /-- **`b₁ ⊔ b₂ ⊔ c` is a solution if and only if `b₁ ⊔ c` and `b₂ ⊔ c` are.** -/
 theorem Building.IsSplit.isSolutionFor_iff (hD : MarkedData R 𝒟₀ 𝒟₁ 𝒟) (hS : ∀ b, ¬ Position.Empty δ .block b → HasBlockSols 𝒟 b) {h : β.IsMarked} (ht : β.data.top = 0) {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂) :
     IsSolutionFor (unionU (blockData 𝒟)) (unionΛ (blockData 𝒟)) β ↔ IsSolutionFor (unionU (blockData 𝒟)) (unionΛ (blockData 𝒟)) (Building.part hW.left) ∧ IsSolutionFor (unionU (blockData 𝒟)) (unionΛ (blockData 𝒟)) (Building.part hW.right) := by
   have h₁ := isMarked_part h ht hW.left hW.mark_left
   have h₂ := isMarked_part h ht hW.right hW.mark_right
-  simp only [hD.isSolutionFor_iff, blockData]
+  rw [hD.isSolutionFor_iff, hD.isSolutionFor_iff, hD.isSolutionFor_iff, h.ncard_eq_iff, ncard_mark_part_iff hW.left h₁, ncard_mark_part_iff hW.right h₂]
   rw [hD.mem_sols_iff_isBlockSol hS h ht, hD.mem_sols_iff_isBlockSol hS h₁ (Nat.sub_self _), hD.mem_sols_iff_isBlockSol hS h₂ (Nat.sub_self _)]
-  exact hW.isBlockSol_iff ht h₁ h₂
+  rw [hW.isBlockSol_iff ht h₁ h₂]
+  refine ⟨fun ⟨a, b, c⟩ => ⟨⟨fun x _ hx => a hx, b⟩, fun x _ hx => a hx, c⟩, fun ⟨⟨a, b⟩, a', c⟩ => ⟨fun x hx => ?_, b, c⟩⟩
+  exact (hW.union.superset (mem_univ x)).elim (fun h1 => a x h1 hx) fun h1 => a' x h1 hx
 
 /-- The marked sphere of a solution is a solution. -/
 theorem Building.IsSplit.isSolutionFor_inter (hD : MarkedData R 𝒟₀ 𝒟₁ 𝒟) (hS : ∀ b, ¬ Position.Empty δ .block b → HasBlockSols 𝒟 b) {h : β.IsMarked} (ht : β.data.top = 0) {W₁ W₂ : Set β.dom.S} (hW : β.IsSplit h W₁ W₂)
@@ -175,7 +185,8 @@ theorem Building.IsSplit.isSolutionFor_inter (hD : MarkedData R 𝒟₀ 𝒟₁ 
   have h₀ := subset_inter hW.mark_left hW.mark_right
   have h₁ := isMarked_part h ht (hW.isPart_inter ht) h₀
   rw [hD.isSolutionFor_iff] at hβ ⊢
-  have h2 := (hD.mem_sols_iff_isBlockSol hS h ht).1 hβ
+  have h2 := (hD.mem_sols_iff_isBlockSol hS h ht).1 hβ.2
+  refine ⟨h.ncard_mark_agree hβ.1 (agree_part (hW.isPart_inter ht)) h₁, ?_⟩
   refine (hD.mem_sols_iff_isBlockSol hS h₁ (Nat.sub_self _)).2 ((isBlockSol_part_iff h ht (hW.isPart_inter ht) h₀ h₁ _).2 ⟨h2.1, h2.2.1, fun x hx hs => ?_⟩)
   exact absurd (hW.inter.subset hx) hs
 
@@ -190,12 +201,12 @@ theorem exists_ncard_three : ∃ P : Set S2, P.ncard = 3 := by
 
 theorem hasMarkValue_part {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) {q : Q} (hq : β.HasMarkValue q) : (Building.part hp).HasMarkValue q := fun x hx => by
   have hA := agree_part hp
-  exact (hA.u x).trans (hq _ ((hA.mark x).2 hx))
+  exact (hA.u x).trans (hq _ ((hA.sphereMark x).2 hx))
 
-theorem hasMarkValue_of_part {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.mark ⊆ W) {q : Q} (hq : (Building.part hp).HasMarkValue q) : β.HasMarkValue q := fun x hx => by
+theorem hasMarkValue_of_part {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.sphereMark ⊆ W) {q : Q} (hq : (Building.part hp).HasMarkValue q) : β.HasMarkValue q := fun x hx => by
   have hA := agree_part hp
   obtain ⟨y, rfl⟩ := (β.dom.range_incl hp.clopen).superset (hW hx)
-  exact (hA.u y).symm.trans (hq y ((hA.mark y).1 hx))
+  exact (hA.u y).symm.trans (hq y ((hA.sphereMark y).1 hx))
 
 section Rigid
 

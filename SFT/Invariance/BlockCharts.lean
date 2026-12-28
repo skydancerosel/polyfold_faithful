@@ -93,7 +93,6 @@ structure BlockCharts (R : CRRep δ) (x : R.S.A.Obj) where
   hB : B.IsBuilding 3 (δ.δ 0).δ
   top : B.top = 0
   c₀ : I
-  marks : ∀ z ∈ B.mark, z.1 = c₀
   N : ℕ
   L : BaseLoops B N
   P : TargetProj L
@@ -102,6 +101,7 @@ structure BlockCharts (R : CRRep δ) (x : R.S.A.Obj) where
   hβ : IsCutoff β
   F : D.UnionFam β hβ
   S : D.Dom hβ
+  marks : ∀ᶠ p in 𝓝 (D.chart S).center, ∀ hp : p ∈ (D.chart S).O, ∀ z ∈ (ChartData.glued p hp).data.sphereMark, z.1 = c₀
   full : (D.chart S).IsFull
   K : (D.chart S).CRData
   full' : ∀ T hT, (F.X T hT).IsFull
@@ -121,14 +121,15 @@ theorem exists_blockCharts {R : CRRep δ} {x : R.S.A.Obj} {α : Building H 3 (δ
   have hm : (bld hB).IsMarked := h.iso (g.trans f.symm) le_rfl (δ.δ 0).pos (δ.δ 0).lt
   have h0 : (bld hB).data.top = 0 := (g.trans f.symm).top.trans ht
   obtain ⟨β, hβ⟩ : ∃ β : ℝ → ℝ, IsCutoff β := ⟨_, GWMemoir.Neck.isCutoff_stdCutoff⟩
-  obtain ⟨N, L, P, D, ⟨S₀⟩, F, hF⟩ := exists_unionFam hB h0 (fun z => hm.not_isTrivialCyl le_rfl (δ.δ 0).pos h0 z) hβ
+  obtain ⟨N, L, P, D, ⟨S₀⟩, hA, F, hF⟩ := exists_unionFam hB h0 (fun z => hm.not_isTrivialCyl le_rfl (δ.δ 0).pos h0 z) hβ
   obtain ⟨S, h1, -, ⟨K⟩⟩ := S₀.exists_good (holdsForSmall_true (δ := δ))
   choose S' h1' _ h3' using fun T hT => (hF T hT).some.exists_good (holdsForSmall_true (δ := δ))
   obtain ⟨t⟩ := exists_trivAt (a := R) (i := ⟨D.chart S, h1, trivial, K⟩) (T.rep T.mem) f.symm
   choose y hy using fun (T : Set I) (hT : T.Nonempty) => exists_obj R (bld (F T hT).hC)
   have h4 : ∀ T hT, Nonempty (TrivAt R ⟨(F T hT).𝔮.D'.chart (S' T hT), h1' T hT, trivial, (h3' T hT).some⟩ (y T hT)) := fun T hT => exists_trivAt (a := R) (i := ⟨(F T hT).𝔮.D'.chart (S' T hT), h1' T hT, trivial, (h3' T hT).some⟩) (hy T hT) (Building.Iso.refl _)
   obtain ⟨z₀, hz₀, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
-  refine ⟨{
+  have hz : ∀ z ∈ (bld hB).data.sphereMark, z.1 = z₀.1 := fun z hz => (NodedSurface.pieceOf_sigma z z₀).1 ((pieceOf_eq_sphereIdx hm hz).trans (pieceOf_eq_sphereIdx hm hz₀).symm)
+  exact ⟨{
     I := I
     finI := hI
     Y := Y
@@ -136,7 +137,6 @@ theorem exists_blockCharts {R : CRRep δ} {x : R.S.A.Obj} {α : Building H 3 (δ
     hB := hB
     top := h0
     c₀ := z₀.1
-    marks := fun z hz => ?_
     N := N
     L := L
     P := P
@@ -145,6 +145,11 @@ theorem exists_blockCharts {R : CRRep δ} {x : R.S.A.Obj} {α : Building H 3 (δ
     hβ := hβ
     F := ⟨F, S'⟩
     S := S
+    marks := by
+      filter_upwards [hA S] with p ha hp z hz'
+      rw [ChartData.sphereMark_glued hp (ha hp)] at hz'
+      obtain ⟨y, hy, rfl⟩ := hz'
+      exact hz y hy
     full := h1
     K := K
     full' := h1'
@@ -152,6 +157,5 @@ theorem exists_blockCharts {R : CRRep δ} {x : R.S.A.Obj} {α : Building H 3 (δ
     t := t
     x' := y
     t' := fun T hT => (h4 T hT).some }⟩
-  exact (NodedSurface.pieceOf_sigma z z₀).1 ((pieceOf_eq_sphereIdx hm hz).trans (pieceOf_eq_sphereIdx hm hz₀).symm)
 
 end SFT

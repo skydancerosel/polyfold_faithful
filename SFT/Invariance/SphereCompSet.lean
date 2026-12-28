@@ -103,10 +103,10 @@ theorem sphereLevel_comp : (comp h ht i).sphereLevel (comp_isMarked h ht i) = α
   classical
   have hA := agree_part (isPart_withSphere h ht i)
   have hcl : IsClosed (range (compIncl h ht i)) := by rw [range_compIncl]; exact (isPart_withSphere h ht i).clopen.1
-  have hm : compIncl h ht i '' (comp h ht i).data.mark = α.data.mark := by
-    refine Subset.antisymm (by rintro _ ⟨y, hy, rfl⟩; exact (hA.mark y).2 hy) fun x hx => ?_
+  have hm : compIncl h ht i '' (comp h ht i).data.sphereMark = α.data.sphereMark := by
+    refine Subset.antisymm (by rintro _ ⟨y, hy, rfl⟩; exact (hA.sphereMark y).2 hy) fun x hx => ?_
     obtain ⟨y, rfl⟩ := (range_compIncl h ht i).superset (Or.inr (mark_subset_sphereIdx h hx))
-    exact ⟨y, (hA.mark y).1 hx, rfl⟩
+    exact ⟨y, (hA.sphereMark y).1 hx, rfl⟩
   have h1 : ((comp h ht i).sphereCentres (comp_isMarked h ht i)).image (compIncl h ht i) = α.sphereCentres h := by
     refine Finset.eq_of_subset_of_card_le ?_ ?_
     · rw [← Finset.coe_subset, Finset.coe_image, coe_sphereCentres, coe_sphereCentres, ← hm]
@@ -118,7 +118,7 @@ theorem sphereLevel_comp : (comp h ht i).sphereLevel (comp_isMarked h ht i) = α
 /-- The marked sphere is the same connected part. -/
 theorem sphereIdx_setSphere (q : Q) (h' : (α.setSphere h q).IsMarked) : sphereIdx h' = sphereIdx h := by
   obtain ⟨x, hx⟩ := h.nonempty_mark
-  exact (pieceOf_eq_sphereIdx h' (x := x) hx).symm.trans (pieceOf_eq_sphereIdx h hx)
+  exact (pieceOf_eq_sphereIdx h' (x := x) ((sphereMark_setSphere h).superset hx)).symm.trans (pieceOf_eq_sphereIdx h hx)
 
 /-- **The parts `b_i ⊔ c` of the building with a constant marked sphere** are the parts of `α` with a constant marked sphere, over the inclusions. -/
 theorem comp_setSphere (q : Q) (h' : (α.setSphere h q).IsMarked) :

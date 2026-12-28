@@ -15,7 +15,7 @@ Let `α_k` be buildings with parts `S_k` which have one floor. Different parts m
 
 * `exists_vanish_of_sols`: near a solution the perturbations vanish at large depth, for one floor and for several floors.
 * **`exists_tendsto_part`**: if solutions `γ_k` converge to a solution `y`, then their parts `S_k` converge to a part of `y`.
-* **`exists_partData_of_tendsto`**: if buildings `α_k` converge to `p`, and their parts `S_{k,c}`, which cover `α_k` and contain the marked points, converge to buildings `y_c`, then the `y_c` are parts of `p` which cover `p` and contain the marked points. The `α_k` need not be solutions.
+* **`exists_partData_of_tendsto`**: if buildings `α_k` converge to `p`, and their parts `S_{k,c}`, which cover `α_k` and contain the marked points of the sphere, converge to buildings `y_c`, then the `y_c` are parts of `p` which cover `p` and contain the marked points of the sphere. The `α_k` need not be solutions.
 -/
 
 set_option autoImplicit false
@@ -144,11 +144,11 @@ theorem nonempty_iso_of_eventually_visible {X : ChartData δ} {𝒰 : Ultrafilte
   have hw2 : Tendsto (fun k => (w k).2) 𝒰 (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨(continuous_snd.tendsto _).comp hw, hw'.mono hG⟩
   exact nonempty_iso_of_visible_eventually h𝒰 hy (r := fun k => (w k).1) (ℓ := fun k => (w k).2⁻¹) ((continuous_fst.tendsto _).comp hw) (tendsto_inv_nhdsGT_zero.comp hw2) (hw'.and (hnum.and (eventually_cls hy))) (fun k h => h.1.2) (fun k h => h.2.1) fun k h => h.2.2
 
-/-- **The limits of parts are parts of the limit.** Let the buildings `α_k` converge to `p`, whose trivial cylinders are holomorphic. For finitely many indices `c` let `S_{k,c}` be parts of `α_k` with one floor which contain the marked points and together cover `α_k`, and which converge to buildings `y_c`. Then there are parts `P_c` of `p`, `P_c ≅ y_c`, which contain the marked points and cover `p`. -/
+/-- **The limits of parts are parts of the limit.** Let the buildings `α_k` converge to `p`, whose trivial cylinders are holomorphic. For finitely many indices `c` let `S_{k,c}` be parts of `α_k` with one floor which contain the marked points of the sphere and together cover `α_k`, and which converge to buildings `y_c`. Then there are parts `P_c` of `p`, `P_c ≅ y_c`, which contain the marked points of the sphere and cover `p`. -/
 theorem exists_partData_of_tendsto {𝒰 : Ultrafilter ℕ} (h𝒰 : (𝒰 : Filter ℕ) ≤ atTop) {p : Building H 3 (δ.δ 0).δ} (hp : p.CylHolomorphic) {α : ℕ → Building H 3 (δ.δ 0).δ} (hα : Tendsto (fun k => bldClass (α k)) 𝒰 (𝓝 (bldClass p)))
-    {K : Type} [Finite K] {S : ∀ k, K → Set (α k).dom.S} {m : ℕ → K → ℕ} (hS : ∀ k c, (α k).data.IsPart (S k c) (m k c) (m k c)) (hm : ∀ k c, (α k).data.mark ⊆ S k c) (hcov : ∀ k x, ∃ c, x ∈ S k c)
+    {K : Type} [Finite K] {S : ∀ k, K → Set (α k).dom.S} {m : ℕ → K → ℕ} (hS : ∀ k c, (α k).data.IsPart (S k c) (m k c) (m k c)) (hm : ∀ k c, (α k).data.sphereMark ⊆ S k c) (hcov : ∀ k x, ∃ c, x ∈ S k c)
     {y : K → Building H 3 (δ.δ 0).δ} (hy : ∀ c, Tendsto (fun k => bldClass (Building.part (hS k c))) 𝒰 (𝓝 (bldClass (y c)))) :
-    ∃ P : K → PartData p, (∀ c, p.data.mark ⊆ (P c).W) ∧ (∀ c, Nonempty (Building.Iso (y c) (P c).y)) ∧ ∀ x, ∃ c, x ∈ (P c).W := by
+    ∃ P : K → PartData p, (∀ c, p.data.sphereMark ⊆ (P c).W) ∧ (∀ c, Nonempty (Building.Iso (y c) (P c).y)) ∧ ∀ x, ∃ c, x ∈ (P c).W := by
   obtain ⟨X, hX, ⟨Φ⟩⟩ := SFT.Perturbation.exists_center p
   obtain ⟨𝒞, -⟩ := exists_partCover Φ p.cls hp (fun _ _ _ => univ) (fun _ _ _ => univ_mem) fun _ _ _ => NearTest.empty _ _ _ _
   have := 𝒞.fin
@@ -156,7 +156,7 @@ theorem exists_partData_of_tendsto {𝒰 : Ultrafilter ℕ} (h𝒰 : (𝒰 : Fil
   obtain ⟨T, hT, hT', hTc⟩ := exists_points_components (NodedSurface.sigma X.Y) hsp
   -- the members for given neighbourhoods and depth
   let G : (K → 𝒞.ι) → (∀ i, Set ((𝒞.Xc i).Sp 0)) → ℝ → ℕ → Prop := fun I U ℓ k => ∃ (x : X.Sp 0) (hx : x ∈ X.O) (f : Building.Iso (α k) (X.glued x hx)), ∀ c,
-    p.data.mark ⊆ (𝒞.P (I c)).W ∧ (∀ s ∈ T, X.pr x s ∈ f.φ.φ '' S k c → s ∈ partSet Φ (𝒞.P (I c))) ∧ (Building.part (hS k c)).data.partInv univ = (𝒞.P (I c)).y.data.partInv univ ∧
+    p.data.sphereMark ⊆ (𝒞.P (I c)).W ∧ (∀ s ∈ T, X.pr x s ∈ f.φ.φ '' S k c → s ∈ partSet Φ (𝒞.P (I c))) ∧ (Building.part (hS k c)).data.partInv univ = (𝒞.P (I c)).y.data.partInv univ ∧
       ∃ (r : (𝒞.Xc (I c)).Sp 0) (hr : r ∈ (𝒞.Xc (I c)).O) (e : ((𝒞.Xc (I c)).glued r hr).dom.Iso (Building.part (hS k c)).dom), r ∈ U (I c) ∧ BuildingData.AgreesAlong e ((𝒞.Xc (I c)).glued r hr).data (Building.part (hS k c)).data (ChartData.hidden r ℓ)
   have hG : ∀ I U U' ℓ ℓ' k, (∀ i, U i ⊆ U' i) → ℓ' ≤ ℓ → G I U ℓ k → G I U' ℓ' k := fun I U U' ℓ ℓ' k h1 h2 ⟨x, hx, f, h3⟩ =>
     ⟨x, hx, f, fun c => by obtain ⟨a1, a2, a3, r, hr, e, a4, a5⟩ := h3 c; exact ⟨a1, a2, a3, r, hr, e, h1 _ a4, a5.mono (hidden_anti r h2)⟩⟩
@@ -170,7 +170,7 @@ theorem exists_partData_of_tendsto {𝒰 : Ultrafilter ℕ} (h𝒰 : (𝒰 : Fil
     refine ⟨I, x, hx, f, fun c => ?_⟩
     obtain ⟨g, -⟩ := Building.exists_iso_isPart f (hS k c) (hS' c) rfl
     obtain ⟨r, hr, e, h3, h4, -⟩ := i3 c
-    refine ⟨i1 c (by rw [← f.mark]; exact image_mono (hm k c)), fun s hs h => (i2 c s hs).1 h, (Building.partInv_iso g le_rfl (δ.δ 0).pos isClopen_univ).trans (i4 c), r, hr, e.trans g.symm.φ, h3, ?_⟩
+    refine ⟨i1 c (by rw [← f.sphereMark]; exact image_mono (hm k c)), fun s hs h => (i2 c s hs).1 h, (Building.partInv_iso g le_rfl (δ.δ 0).pos isClopen_univ).trans (i4 c), r, hr, e.trans g.symm.φ, h3, ?_⟩
     exact (h4.trans (g.symm.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt ∅)).mono (union_subset subset_rfl fun _ h => h.elim)
   obtain ⟨I, hI⟩ : ∃ I, ∀ U : ∀ i, Set ((𝒞.Xc i).Sp 0), (∀ i, U i ∈ 𝓝 (𝒞.Xc i).center) → ∀ ℓ, ∀ᶠ k in (𝒰 : Filter ℕ), G I U ℓ k := by
     by_contra hcon

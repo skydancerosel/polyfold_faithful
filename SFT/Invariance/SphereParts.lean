@@ -11,7 +11,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 Let `α` be a building with one floor and a marked sphere `c`, so `α = b₁ ⊔ … ⊔ b_k ⊔ c` with connected `b_i`. The parts `b_i ⊔ c` have the sphere in common.
 
-* `Building.sphereIdx`: the connected part `c`; `Building.connSet_sphereIdx`: it is the component of the marked points.
+* `Building.sphereIdx`: the connected part `c`; `Building.connSet_sphereIdx`: it is the component of the marked points of the sphere.
 * **`Building.comp`**: the building `b_i ⊔ c`; `Building.comp_isMarked`.
 * **`IsBlockProduct 𝒟 D`**: on the buildings of `D.U` with one floor, whose parts `b_i ⊔ c` belong to the sets `U` of their keys, the value of `D.Λ` is the product of the values at the parts if the form is `0` on `c`, and it is `0` otherwise (`IsBlockProductFor` for one building).
 * **`IsBlockDiscs 𝒟 D V`**: on the buildings of `V` with one floor, whose parts belong to the sets `U` of their keys, the discs of `D` at the free punctures of `b_i` are the discs of the data of `b_i ⊔ c` (`IsBlockDiscsFor` for one building). The set `V` is there because the discs of a class are natural under isomorphisms only near its solutions.
@@ -44,22 +44,22 @@ variable {α β : Building H 3 (δ.δ 0).δ}
 /-! ## 1. The parts `b_i ⊔ c` -/
 
 /-- **A part which contains the marked sphere has a marked sphere**, if there is no trivial cylinder in it. -/
-theorem IsMarked.part {W : Set α.dom.S} {l m : ℕ} (h : α.IsMarked) (hp : α.data.IsPart W l m) (hW : α.data.mark ⊆ W) (ht : ∀ x ∈ W, ¬ α.data.IsTrivialCyl x) : (Building.part hp).IsMarked := by
+theorem IsMarked.part {W : Set α.dom.S} {l m : ℕ} (h : α.IsMarked) (hp : α.data.IsPart W l m) (hW : α.data.sphereMark ⊆ W) (ht : ∀ x ∈ W, ¬ α.data.IsTrivialCyl x) : (Building.part hp).IsMarked := by
   have hB := α.isBuilding
   have hC := (Building.part hp).isBuilding
   have hA := agree_part hp
   set ι : (Building.part hp).dom.S → α.dom.S := partIncl hp with hι
   have hr : range ι = W := α.dom.range_incl hp.clopen
-  have hsub : ∀ y, y ∈ α.data.mark → y ∈ range ι := fun y hy => hr.superset (hW hy)
+  have hsub : ∀ y, y ∈ α.data.sphereMark → y ∈ range ι := fun y hy => hr.superset (hW hy)
   obtain ⟨x, hx, -, hsp, hc, hi⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   refine ⟨?_, ?_, fun c P hcP => ?_⟩
-  · have h1 : ι '' (Building.part hp).data.mark = α.data.mark := by
+  · have h1 : ι '' (Building.part hp).data.sphereMark = α.data.sphereMark := by
       ext y
       constructor
-      · rintro ⟨z, hz, rfl⟩; exact (hA.mark z).2 hz
+      · rintro ⟨z, hz, rfl⟩; exact (hA.sphereMark z).2 hz
       · intro hy
         obtain ⟨z, rfl⟩ := hsub y hy
-        exact ⟨z, (hA.mark z).1 hy, rfl⟩
+        exact ⟨z, (hA.sphereMark z).1 hy, rfl⟩
     rw [← ncard_image_of_injective _ hA.emb.injective, h1]; exact h.marks
   · obtain ⟨y₀, rfl⟩ := hsub x hx
     have hl : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
@@ -82,7 +82,7 @@ theorem IsMarked.part {W : Set α.dom.S} {l m : ℕ} (h : α.IsMarked) (hp : α.
         rcases h5 with (h5 | ⟨w, h5⟩) | (h5 | ⟨w, h5⟩)
         exacts [Or.inl (Or.inr h5), Or.inr h5.mem_nodalPts.1, Or.inl (Or.inl (Or.inl h5)), Or.inr h5.mem_nodalPts.2]
       rw [hsp] at h6
-      exact notMem_punct_of_mark h6 h5
+      exact notMem_punct_of_mark h6.1 h5
     refine ⟨(Building.part hp).dom.pieceOf y₀, Prod.ext ?_ (Prod.ext ?_ ?_)⟩
     · change (Building.part hp).data.partInv _ = _
       rw [h1, hA.partInv_eq hB hC le_rfl (δ.δ 0).pos hCo hCr, ← hc]
@@ -111,22 +111,24 @@ def sphereIdx (h : α.IsMarked) : α.dom.PieceIdx := h.sphere.choose
 
 theorem connInv_sphereIdx (h : α.IsMarked) : α.connInv (sphereIdx h) = sphereInv := h.sphere.choose_spec
 
-/-- All marked points lie on the marked sphere. -/
-theorem mark_subset_sphereIdx (h : α.IsMarked) : α.data.mark ⊆ α.connSet (sphereIdx h) := by
-  have h1 : (α.data.mark ∩ α.connSet (sphereIdx h)).ncard = 3 := congrArg (fun t => t.1.2.2) (connInv_sphereIdx h)
-  have h2 : α.data.mark ∩ α.connSet (sphereIdx h) = α.data.mark := eq_of_subset_of_ncard_le inter_subset_left (by rw [h.marks, h1]) α.isBuilding.finite_mark
+/-- The points of `sphereMark` lie on the marked sphere. -/
+theorem mark_subset_sphereIdx (h : α.IsMarked) : α.data.sphereMark ⊆ α.connSet (sphereIdx h) := by
+  have h1 : (α.data.sphereMark ∩ α.connSet (sphereIdx h)).ncard = 3 := by
+    refine Eq.trans (congrArg ncard (Set.ext fun x => and_congr_left fun hx => ?_)) (congrArg (fun t => t.1.2.2) (connInv_sphereIdx h) : (α.data.mark ∩ α.connSet (sphereIdx h)).ncard = 3)
+    exact (mem_sphereMark_iff le_rfl (δ.δ 0).pos).trans (and_iff_left (by rw [show α.dom.pieceOf x = sphereIdx h from hx]; exact connInv_sphereIdx h))
+  have h2 : α.data.sphereMark ∩ α.connSet (sphereIdx h) = α.data.sphereMark := eq_of_subset_of_ncard_le inter_subset_left (by rw [h.marks, h1]) (α.isBuilding.finite_mark.subset BuildingData.sphereMark_subset)
   exact h2 ▸ inter_subset_right
 
-/-- The connected part of a marked point is the marked sphere. -/
-theorem pieceOf_eq_sphereIdx (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) : α.dom.pieceOf x = sphereIdx h := mark_subset_sphereIdx h hx
+/-- The connected part of a point of `sphereMark` is the marked sphere. -/
+theorem pieceOf_eq_sphereIdx (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) : α.dom.pieceOf x = sphereIdx h := mark_subset_sphereIdx h hx
 
-/-- **The marked sphere is the component of every marked point.** -/
-theorem connSet_sphereIdx (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) : α.connSet (sphereIdx h) = connectedComponent x := by
+/-- **The marked sphere is the component of every point of `sphereMark`.** -/
+theorem connSet_sphereIdx (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) : α.connSet (sphereIdx h) = connectedComponent x := by
   obtain ⟨x₀, hx₀, -, hsp, hc, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   have h0 : x ∈ connectedComponent x₀ := (hsp.symm ▸ hx : x ∈ α.data.special ∩ connectedComponent x₀).2
   rw [← connectedComponent_eq h0, ← hc, pieceOf_eq_sphereIdx h hx₀]
 
-/-- The form `e` is `0` on the components with marked points if and only if it is `0` on the marked sphere. -/
+/-- The form `e` is `0` on the components of the points of `sphereMark` if and only if it is `0` on the marked sphere. -/
 theorem sphereZero_iff_connSet [HasProperEmbedding E Q] (h : α.IsMarked) {e : α.Forms} : SphereZero e ↔ ∀ y ∈ α.connSet (sphereIdx h), e.down.1 y = 0 := by
   rw [sphereZero_iff]
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
@@ -210,8 +212,8 @@ theorem HasBlockDiscs.exists_subset {𝒟 : Position × BClass H → ClassData �
   obtain ⟨V, h1, h2, h3⟩ := h
   exact ⟨V ∩ W, inter_subset_right, h1.mono (⟨fun α β f hα => ⟨h1.invariant α β f hα.1, hW.invariant α β f hα.2⟩, fun X hX => by filter_upwards [h1.near X hX.1, hW.near X hX.2] with p h4 h5 hp; exact ⟨h4 hp, h5 hp⟩⟩) inter_subset_left, fun α hα ht => ⟨h2 α hα ht, hs α hα ht⟩, h3.mono inter_subset_left⟩
 
-/-- **A form is `0` on the marked sphere if and only if its restriction to a part is**, if the part contains the marked points. -/
-theorem sphereZero_resPart {α : Building H 3 (δ.δ 0).δ} {W : Set α.dom.S} {l m : ℕ} (hp : α.data.IsPart W l m) (hW : α.data.mark ⊆ W) (e : α.Forms) : SphereZero (resPart hp e) ↔ SphereZero e := by
+/-- **A form is `0` on the marked sphere if and only if its restriction to a part is**, if the part contains the marked points of the sphere. -/
+theorem sphereZero_resPart {α : Building H 3 (δ.δ 0).δ} {W : Set α.dom.S} {l m : ℕ} (hp : α.data.IsPart W l m) (hW : α.data.sphereMark ⊆ W) (e : α.Forms) : SphereZero (resPart hp e) ↔ SphereZero e := by
   have hA := agree_part hp
   have hr : range (partIncl hp) = W := α.dom.range_incl hp.clopen
   have hv : ∀ y, (resPart hp e).down.1 y = 0 ↔ e.down.1 (partIncl hp y) = 0 := fun y =>
@@ -222,9 +224,9 @@ theorem sphereZero_resPart {α : Building H 3 (δ.δ 0).δ} {W : Set α.dom.S} {
     obtain ⟨x, rfl⟩ := hr.superset (hW hx)
     have hCr : connectedComponent (partIncl hp x) ⊆ range (partIncl hp) := by rw [hr]; exact component_subset hp.clopen (hW hx)
     obtain ⟨y, rfl⟩ := hCr hy
-    refine (hv y).1 (h1 x ((hA.mark x).1 hx) y ?_)
+    refine (hv y).1 (h1 x ((hA.sphereMark x).1 hx) y ?_)
     exact (isPreconnected_connectedComponent.preimage_of_isOpenMap hA.emb.injective hA.emb.emb.isOpenMap hCr).subset_connectedComponent mem_connectedComponent hy
-  · exact fun h1 x hx y hy => (hv y).2 (h1 _ ((hA.mark x).2 hx) _ (hA.emb.continuous.image_connectedComponent_subset x (mem_image_of_mem _ hy)))
+  · exact fun h1 x hx y hy => (hv y).2 (h1 _ ((hA.sphereMark x).2 hx) _ (hA.emb.continuous.image_connectedComponent_subset x (mem_image_of_mem _ hy)))
 
 /-! ## 3. One component besides the sphere, and none -/
 

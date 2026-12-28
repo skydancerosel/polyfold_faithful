@@ -53,7 +53,7 @@ theorem exists_limit_block_example {b : ℝ} (hb : 1 ≤ b) (hirr : Irrational b
   have hu : u.data.top = 0 := rfl
   have nu : ∀ y, ¬ u.data.IsTrivialCyl y := not_isTrivialCyl_plane hb
   let p := join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu (emptyMatching v u)
-  obtain ⟨mp, hs⟩ := isMarked_join_low hv hu nv nu (emptyMatching v u) mv rfl
+  obtain ⟨mp, hs⟩ := isMarked_join_low hv hu nv nu (emptyMatching v u) mv (BuildingData.sphereMark_eq_empty rfl)
   have hp : p.CylHolomorphic := (stdCyl_join hv hu nv nu (emptyMatching v u)).cylHolomorphic
   have ht : p.data.top = 1 := top_join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu _
   obtain ⟨x, hx, hx'⟩ := p.isBuilding.nontrivial 1 ht.ge

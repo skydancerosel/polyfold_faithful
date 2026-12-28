@@ -62,7 +62,7 @@ theorem isPart_index (hB : B.IsBuilding 3 (δ.δ 0).δ) (h0 : B.top = 0) (hcyl :
 
 /-- **Compatible charts at a building with one floor and at all unions of its connected parts.** -/
 theorem exists_indexParts [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (h0 : B.top = 0) (hcyl : ∀ x, ¬ B.IsTrivialCyl x) {β : ℝ → ℝ} (hβ : IsCutoff β) :
-    ∃ (N : ℕ) (L : BaseLoops B N) (R : TargetProj L) (D : PreChart δ B hB L R), Nonempty (D.Dom hβ) ∧ ∀ T : Set I, T.Nonempty → ∃ P : D.IndexPart T, Nonempty (P.𝔮.D'.Dom hβ) := by
+    ∃ (N : ℕ) (L : BaseLoops B N) (R : TargetProj L) (D : PreChart δ B hB L R), Nonempty (D.Dom hβ) ∧ (∀ S : D.Dom hβ, (D.chart S).AreaNear) ∧ ∀ T : Set I, T.Nonempty → ∃ P : D.IndexPart T, Nonempty (P.𝔮.D'.Dom hβ) := by
   obtain ⟨𝔓, h𝔓⟩ := exists_pieceSystem hB fun f c => exists_iso_piece_apply f c
   have hconn : ∀ b y y', (NodedSurface.sigma (𝔓.Y' b)).pieceOf y = (NodedSurface.sigma (𝔓.Y' b)).pieceOf y' := fun b y y' => by
     obtain ⟨g, -⟩ := h𝔓 b
@@ -96,7 +96,7 @@ theorem exists_indexParts [CompactSpace Q] (hB : B.IsBuilding 3 (δ.δ 0).δ) (h
     rw [hfst b y' y, h]
     exact hr.subset ⟨z, rfl⟩
   choose W hW using hU
-  obtain ⟨N, L, R, D, ρ, 𝔮, -, h1, -, h2⟩ := 𝔓.exists_unionParts hconn W hβ
-  exact ⟨N, L, R, D, h1, fun T hT => ⟨⟨_, _, _, _, _, _, 𝔮 ⟨T, hT⟩, hW ⟨T, hT⟩⟩, h2 ⟨T, hT⟩⟩⟩
+  obtain ⟨N, L, R, D, ρ, 𝔮, -, h1, h3, h2⟩ := 𝔓.exists_unionParts hconn W hβ
+  exact ⟨N, L, R, D, h1, h3, fun T hT => ⟨⟨_, _, _, _, _, _, 𝔮 ⟨T, hT⟩, hW ⟨T, hT⟩⟩, h2 ⟨T, hT⟩⟩⟩
 
 end SFT

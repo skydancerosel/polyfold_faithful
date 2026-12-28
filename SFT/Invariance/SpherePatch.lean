@@ -97,7 +97,9 @@ variable [T2Space Q] {α : Building H 3 (δ.δ 0).δ} {q : Q}
 theorem Building.setSphere_autPatch (h : α.IsMarked) (f : Building.Iso (α.setSphere h q) (α.setSphere h q)) :
     ∃ g : Building.Iso α α, (∀ x ∈ α.sphereSet, g.φ.φ x = x) ∧ ∀ x ∉ α.sphereSet, g.φ.φ x = f.φ.φ x := by
   have hC := h.isClopen_sphereSet
-  have he : ∀ x, f.φ.φ x ∈ α.sphereSet ↔ x ∈ α.sphereSet := fun x => Building.mem_sphereSet_iso f (y := x)
+  have he : ∀ x, f.φ.φ x ∈ α.sphereSet ↔ x ∈ α.sphereSet := fun x => by
+    have h1 := Building.mem_sphereSet_iso f (y := x)
+    rwa [Building.sphereSet_setSphere h] at h1
   have hN : ∀ x ∈ α.sphereSet, x ∉ α.dom.nodalPts := fun _ => h.notMem_nodalPts
   have hP : ∀ x ∈ α.data.punct, x ∉ α.sphereSet := fun x h1 h2 => h.notMem_punct h2 h1
   obtain ⟨c, hc⟩ := f.comm_a
@@ -110,7 +112,11 @@ theorem Building.setSphere_autPatch (h : α.IsMarked) (f : Building.Iso (α.setS
   have g2 : ∀ x ∉ α.sphereSet, g.φ x = f.φ.φ x := fun x hx => NodedSurface.Iso.patch_notMem (X := α.dom) hx
   refine ⟨⟨g, ?_, ?_, ?_, fun x => ?_, fun z z' => ?_, fun x hx => ?_, c, fun x hx => ?_⟩, g1, g2⟩
   · exact (NodedSurface.Iso.patch_image_disjoint (X := α.dom) fun x hx => hP x (Or.inr (Or.inl hx))).trans f.neg
-  · exact NodedSurface.Iso.patch_image_subset (X := α.dom) fun x hx => Building.mark_subset_sphereSet hx
+  · refine Set.eq_of_subset_of_ncard_le (image_subset_iff.2 fun x hx => ?_) (ncard_image_of_injective _ g.φ.injective).ge α.isBuilding.finite_mark
+    change g.φ x ∈ α.data.mark
+    by_cases h1 : x ∈ α.sphereSet
+    · exact (g1 x h1).symm ▸ hx
+    · exact (g2 x h1).symm ▸ (f.mark.subset (mem_image_of_mem _ hx))
   · exact (NodedSurface.Iso.patch_image_disjoint (X := α.dom) fun x hx => hP x (Or.inl (Or.inl hx))).trans f.pos
   · by_cases hx : x ∈ α.sphereSet
     · rw [g1 x hx]

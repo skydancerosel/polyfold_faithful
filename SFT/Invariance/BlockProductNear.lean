@@ -106,7 +106,7 @@ theorem eventually_isBlockProductFor {Λ : FormSpace δ → ℚ≥0} (hΛ : IsCo
   -- the parts of `p`
   obtain ⟨𝒞₀, -⟩ := exists_partCover (Φ := Φ) p.cls k3 (fun _ _ _ => univ) (fun _ _ _ => univ_mem) fun _ _ _ => NearTest.empty _ _ _ _
   have : Finite 𝒞₀.ι := 𝒞₀.fin
-  let Good : 𝒞₀.ι → Prop := fun i => p.data.mark ⊆ (𝒞₀.P i).W ∧ (𝒞₀.P i).y.IsMarked ∧ DataKeys.Lt δ ((.block, (𝒞₀.P i).y.cls) : Position × BClass H) (.block, b)
+  let Good : 𝒞₀.ι → Prop := fun i => p.data.sphereMark ⊆ (𝒞₀.P i).W ∧ (𝒞₀.P i).y.IsMarked ∧ DataKeys.Lt δ ((.block, (𝒞₀.P i).y.cls) : Position × BClass H) (.block, b)
   let _ : ∀ i, (𝒞₀.P i).y.Partition := fun i => (𝒞₀.P i).y.blockPartition
   choose f hf d' Λ' c c1 c2 c3 c4 c5 using fun i : {i // Good i} => exists_blockStep hc h𝒟 hinv hp (𝒞₀.P i.1) i.2.1 i.2.2.1 i.2.2.2 (𝒞₀.full i.1) Φ (𝒞₀.Φc i.1) U
   have hfin : Finite {i // Good i} := inferInstance

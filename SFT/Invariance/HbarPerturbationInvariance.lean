@@ -65,7 +65,7 @@ theorem exists_expRel_of_marked (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNon
   have hg := hreg.isGenericValue hM hn hR
   obtain ⟨P, hP⟩ := exists_ncard_eq_three
   obtain ⟨S', hS', hpos⟩ := S.exists_positive hM hn hR hP
-  have hm : (constSphere (H := H) q₀ hP (δ.δ 0).δ).data.mark.Nonempty := nonempty_of_ncard_ne_zero (by rw [(isMarked_of_inv (inv_constSphere q₀ hP) le_rfl (δ.δ 0).pos).marks]; norm_num)
+  have hm : (constSphere (H := H) q₀ hP (δ.δ 0).δ).data.sphereMark.Nonempty := (isMarked_of_inv (inv_constSphere q₀ hP) le_rfl (δ.δ 0).pos).nonempty_mark
   have hp := isProduct_blockCount hD h₀ h₁ hc hI hn hR hq hreg hΦ hΦq hN hM hg S S' hS' hP hpos ho hU (fun β hβ _ => hβ) dec
   obtain ⟨k₀, k₁, e⟩ := hK K hK₀ bp δ hc _ _ (S'.blockCount hM hn hR hc hN hg) (constSphere q₀ hP (δ.δ 0).δ) 0 dec (fun α d hd => a c₀ (by_contra fun h1 => hd (if_neg h1))) (fun α d hd => a c₁ (by_contra fun h1 => hd (if_neg h1)))
     (hM.isHol_blockCount hc hN hn hR hg _) (S'.isNormalized hM hn hR hc hN hg hP hpos) ⟨hm, fun _ _ => rfl⟩ hp b₀ b₁ (S'.blockBoundaryIdentity hM c₀ c₁ hn hR hc hN hq hg dec)

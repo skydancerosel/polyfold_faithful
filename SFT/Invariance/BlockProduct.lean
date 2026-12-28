@@ -83,6 +83,11 @@ theorem pt_center : (G.T.pt x).1 = (G.D.chart G.S).center := congrArg (fun z : G
 
 theorem near_pt : G.F.Near G.S (G.T.pt x).1 := by rw [pt_center]; exact (eventually_near (F := G.F) (S := G.S) G.top).self_of_nhds
 
+/-- The marked points of the sphere of the building over `x` lie on `Y_{c₀}`. -/
+theorem marks_pt : ∀ z ∈ (ChartData.glued (G.T.pt x).1 (G.T.pt x).2).data.sphereMark, z.1 = G.c₀ := by
+  have h1 : ∀ p, p = (G.D.chart G.S).center → ∀ hp : p ∈ (G.D.chart G.S).O, ∀ z ∈ (ChartData.glued p hp).data.sphereMark, z.1 = G.c₀ := by rintro _ rfl; exact G.marks.self_of_nhds
+  exact h1 _ pt_center _
+
 /-- The buildings of the chart have one floor. -/
 theorem top_bld (y : R.S.A.Obj) : (G.T.bld y).data.top = 0 := by
   have : IsEmpty (Fin (G.D.chart G.S).B.top) := ⟨fun m => absurd (G.top ▸ m.2 : m.1 < 0) (Nat.not_lt_zero _)⟩
@@ -91,7 +96,7 @@ theorem top_bld (y : R.S.A.Obj) : (G.T.bld y).data.top = 0 := by
 
 /-- **The object `x_c` lies over the part `b_c ⊔ c₀` of the building over `x`.** -/
 theorem class_xc (h : (G.T.bld x).IsMarked) (c : G.Ix) : buildingClass δ (comp h (top_bld x) (ChartData.idxEquiv (X := G.D.chart G.S) (G.T.pt x).2 c.1)) = R.g (G.xc c) := by
-  obtain ⟨f⟩ := nonempty_iso_comp G.marks h (top_bld x) (near_pt (G := G)) c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData
+  obtain ⟨f⟩ := nonempty_iso_comp marks_pt h (top_bld x) (near_pt (G := G)) c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData
   refine (buildingClass_eq.2 ⟨f⟩).trans ((G.Tc c).class_center (G.t' _ (G.pr_ne c)).center (κ_mem near_pt _ (G.pr_ne c)) ?_)
   change G.F.κ G.S _ _ (G.T.pt x).1 = _
   rw [pt_center]; exact κ_center _ (G.pr_ne c)
@@ -99,14 +104,14 @@ theorem class_xc (h : (G.T.bld x).IsMarked) (c : G.Ix) : buildingClass δ (comp 
 /-- **The parts of the building over a point near `x`** lie over the objects of the charts at the parts. -/
 theorem Good.class_comp {Oc : G.Ix → Set R.S.A.Obj} {p : (G.D.chart G.S).Sp 0} (h : G.Good Oc p) (c : G.Ix) :
     Nonempty (Iso (comp h.marked h.top (ChartData.idxEquiv (X := G.D.chart G.S) h.mem c.1)) (ChartData.glued _ (h.hq c))) ∧ buildingClass δ (ChartData.glued _ (h.hq c)) = R.g ((G.Tc c).objAt (G.q c p)) :=
-  ⟨nonempty_iso_comp G.marks h.marked h.top h.near c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData, (G.Tc c).class_objAt (h.hq c) (h.tgt c)⟩
+  ⟨nonempty_iso_comp h.marks h.marked h.top h.near c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData, (G.Tc c).class_objAt (h.hq c) (h.tgt c)⟩
 
 open Classical in
 /-- **The product formula at a building near `x`**, in terms of the restrictions in the charts, for the keys `b_c` of the parts. -/
 theorem Good.prod_value {Oc : G.Ix → Set R.S.A.Obj} {p : (G.D.chart G.S).Sp 0} (h : G.Good Oc p) {𝒟 : Position × BClass H → ClassData δ} {Λ : FormSpace δ → ℚ≥0} (hΛ : IsBlockProductFor 𝒟 Λ h.marked h.top) {b : G.Ix → BClass H} (hb : ∀ c, (ChartData.glued _ (h.hq c)).cls = b c)
     {ξ : (G.D.chart G.S).Fm 0} (hξ : ξ ∈ G.K.model.fib ⟨p, h.mem⟩) (hξ' : ∀ c : G.Ix, G.F.res _ (G.pr_ne c) 0 ξ ∈ (G.K' _ (G.pr_ne c)).model.fib ⟨_, h.hq c⟩) :
     Λ (formClass (ChartData.glued p h.mem) (G.K.formOf ⟨p, h.mem⟩ ξ hξ)) = if G.F.res {G.c₀} (singleton_nonempty _) 0 ξ = 0 then ∏ c : G.Ix, (𝒟 (.block, b c)).Λ (formClass _ ((G.K' _ (G.pr_ne c)).formOf ⟨_, h.hq c⟩ _ (hξ' c))) else 0 := by
-  have h3 := blockProduct_eq (F := G.F) G.K.toFormData (fun T hT => (G.K' T hT).toFormData) G.marks h.marked h.top h.near hΛ hξ fun c =>
+  have h3 := blockProduct_eq (F := G.F) G.K.toFormData (fun T hT => (G.K' T hT).toFormData) h.marks h.marked h.top h.near hΛ hξ fun c =>
     (h.near.nonempty_pieceIso h.mem _ (pairSet_nonempty G.c₀ c)).elim fun P₁ => (P₁.exists_formOf G.K.toFormData (G.K' _ (pairSet_nonempty G.c₀ c)).toFormData _ hξ).choose
   refine h3.trans (if_congr Iff.rfl (Finset.prod_congr rfl fun c _ => ?_) rfl)
   exact congrArg (fun a => (𝒟 (.block, a)).Λ (formClass _ ((G.K' _ (G.pr_ne c)).formOf ⟨_, h.hq c⟩ _ (hξ' c)))) (hb c)
@@ -130,7 +135,7 @@ theorem exists_comp_near {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) (ht 
   have hι : ι G.c₀ = sphereIdx h := by
     change κ₀.symm _ = _
     rw [Equiv.symm_apply_eq, k1]
-    exact idxEquiv_sphere G.marks hm
+    exact idxEquiv_sphere BlockCharts.marks_pt hm
   have hιn : ∀ c : G.Ix, ι c.1 ≠ sphereIdx h := fun c hc => c.2 (ι.injective (hc.trans hι.symm))
   let Oc : G.Ix → Set R.S.A.Obj := fun c => R.over (N (ι c.1))
   have o1 : ∀ c, IsOpen (Oc c) := fun c => R.isOpen_over (hN _ (hιn c)).1
@@ -154,7 +159,7 @@ theorem exists_comp_near {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) (ht 
   refine ⟨(ι.symm.trans (ChartData.idxEquiv (X := G.D.chart G.S) (G.T.pt y).2)).trans κ₁, ?_, fun i hi => ?_⟩
   · change κ₁ (ChartData.idxEquiv (X := G.D.chart G.S) (G.T.pt y).2 (ι.symm (sphereIdx h))) = _
     rw [← hι, ι.symm_apply_apply, ← l1]
-    exact congrArg κ₁ (idxEquiv_sphere G.marks hmy)
+    exact congrArg κ₁ (idxEquiv_sphere hg.marks hmy)
   · obtain ⟨c, rfl⟩ := ι.surjective i
     have hc : c ≠ G.c₀ := fun h1 => hi (h1 ▸ hι)
     change buildingClass δ (comp h' ht' (κ₁ (ChartData.idxEquiv (X := G.D.chart G.S) (G.T.pt y).2 (ι.symm (ι c))))) ∈ N (ι c)
@@ -181,7 +186,7 @@ theorem isOver_prod_comp {R : CRRep δ} {𝒟 : Position × BClass H → ClassDa
     have hmx := (hm (G.T.bld x) (hbx ▸ hx)).1
     have hpx := (hΛ _ hmx (BlockCharts.top_bld x) (hbx ▸ hx)).1
     let b : G.Ix → BClass H := fun c => (comp hmx (BlockCharts.top_bld x) (ChartData.idxEquiv (X := G.D.chart G.S) (G.T.pt x).2 c.1)).cls
-    have hb : ∀ c, R.g (G.xc c) ∈ (𝒟 (.block, b c)).Up := fun c => BlockCharts.class_xc hmx c ▸ hpx _ (idxEquiv_ne G.marks hmx c.2)
+    have hb : ∀ c, R.g (G.xc c) ∈ (𝒟 (.block, b c)).Up := fun c => BlockCharts.class_xc hmx c ▸ hpx _ (idxEquiv_ne BlockCharts.marks_pt hmx c.2)
     obtain ⟨O, Oc, k, s, σ, L, -, o1, o2, o3, -, -, o4, -, o5⟩ := G.exists_sections (Λc := fun c => (𝒟 (.block, b c)).Λ) (fun c => (hD (b c)).2.2 _ (hb c)) (Oc₀ := fun c => R.over (classSet δ (b c)))
       (fun c => R.isOpen_over (isClopen_classSet _).2) (fun c => by change R.g (G.xc c) ∈ classSet δ (b c); rw [← BlockCharts.class_xc hmx c]; exact mem_classSet_iff.2 rfl) (Λ := Λ) (R.isOpen_over h𝒰) hx
       (fun y hy hyV => (hm _ (by rw [buildingClass_bld G.T hyV]; exact hy)).1) fun y hy hyV h ξ hξ hξ' => by

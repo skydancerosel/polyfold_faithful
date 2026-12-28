@@ -108,12 +108,11 @@ theorem isBuilding_self {p : X.Sp 0} (hp : p ∈ X.O) : (glueBuilding (hB := X.h
 
 set_option maxHeartbeats 1000000 in
 /-- **The building of `X_q` at `ρ_{q₁}(p)`** is the building of `X` at `p` with the constant map `q₁` on the marked sphere; the isomorphism is the identity on the common surface. -/
-theorem exists_iso_glued_val (q₁ : Q) {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q₁ p ∈ (hX.chart q hq).O) (h : (glued p hp).IsMarked) :
+theorem exists_iso_glued_val (q₁ : Q) {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q₁ p ∈ (hX.chart q hq).O) (hs : (glued p hp).sphereSet = pr p '' X.sph) (h : (glued p hp).IsMarked) :
     ∃ f : Building.Iso ((glued p hp).setSphere h q₁) (glued (X := hX.chart q hq) (hX.rep q₁ p) hp'), ∀ ζ : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S, f.φ.φ ζ = ζ := by
   have h2 : (glueBuilding (hB := hX.hBS q) X.β (X.𝓕.𝔅.withMaps (hX.aS q) (hX.uS q)) (X.L.withMaps (hX.aS q) (hX.uS q)) (X.𝓕.agrees_parO p) ((p.1.1, p.1.2.1, replL hX.levelPart X.𝓕.𝔅 X.L q₁ p.1.2.2) : (GSp δ X.hB X.N) 0)).IsBuilding 3 (δ.δ 0).δ := hX.isBuilding_chart hq hp'
-  have h3 := hX.sphereSet_glued hp
-  have h4 := hX.sphereLevel_glued hp h
-  have h5 := exists_iso_replL (q := q₁) (x := p.1) (a₁ := X.B.a) (u₁ := X.B.u) hX.levelPart X.hβ (X.𝓕.agrees_parO p) X.hB (hX.hBS q) hX.exists_piece.choose_spec (fun y hy => hX.uS_notMem hy) (isBuilding_self hp) h2 h h3 h4
+  have h4 := hX.sphereLevel_glued hp hs h
+  have h5 := exists_iso_replL (q := q₁) (x := p.1) (a₁ := X.B.a) (u₁ := X.B.u) hX.levelPart X.hβ (X.𝓕.agrees_parO p) X.hB (hX.hBS q) hX.exists_piece.choose_spec (fun y hy => hX.uS_notMem hy) (isBuilding_self hp) h2 h hs h4
   exact h5
 
 end IsSphereChart
@@ -185,7 +184,7 @@ theorem continuousOn_setSphereClass : ContinuousOn (fun p : BldSpace δ × Q => 
   refine ContinuousAt.continuousWithinAt ?_
   obtain ⟨α, rfl⟩ := exists_buildingClass z₀
   have h := mem_markedSet.1 hz
-  obtain ⟨X, hF, -, ⟨e⟩, ⟨i, hX⟩, hZ⟩ := exists_full_sphereChart α h (finite_singleton q₀)
+  obtain ⟨X, hF, hA, ⟨e⟩, ⟨i, hX⟩, hZ⟩ := exists_full_sphereChart α h (finite_singleton q₀)
   have hq : ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ≠ q₀ := hZ
   obtain ⟨f, -⟩ := X.exists_isoCenter
   have hc : buildingClass δ (ChartData.glued X.centerPt.down.1 X.centerPt.down.2) = buildingClass δ α := buildingClass_eq.2 ⟨f.symm.trans e⟩
@@ -193,8 +192,8 @@ theorem continuousOn_setSphereClass : ContinuousOn (fun p : BldSpace δ × Q => 
   obtain ⟨U, a1, a2, a3, a4, -, hO, hF'⟩ := (hX.chart q₀ hq).exists_isFull univ_mem
   set X' := (hX.chart q₀ hq).withU U a1 a2 a3 a4 with hX'
   have hmem : ∀ {q₁ : Q} {p : X.Sp 0}, p ∈ X.O → hX.rep q₁ p ∈ U → hX.rep q₁ p ∈ X'.O := fun {q₁ p} hp hU => hO ▸ ⟨hX.rep_mem_self hq hp (a4 hU), hU⟩
-  have hcl : ∀ {q₁ : Q} {p : X.Sp 0} (hp : p ∈ X.O) (_ : (ChartData.glued p hp).IsMarked) (hU : hX.rep q₁ p ∈ U), setSphereClass (buildingClass δ (ChartData.glued p hp)) q₁ = buildingClass δ (ChartData.glued (X := X') (hX.rep q₁ p) (hmem hp hU)) := fun {q₁ p} hp hm hU => by
-    obtain ⟨g, -⟩ := hX.exists_iso_glued_val hq q₁ hp (hX.rep_mem_self hq hp (a4 hU)) hm
+  have hcl : ∀ {q₁ : Q} {p : X.Sp 0} (hp : p ∈ X.O) (_ : (ChartData.glued p hp).sphereSet = ChartData.pr p '' X.sph) (_ : (ChartData.glued p hp).IsMarked) (hU : hX.rep q₁ p ∈ U), setSphereClass (buildingClass δ (ChartData.glued p hp)) q₁ = buildingClass δ (ChartData.glued (X := X') (hX.rep q₁ p) (hmem hp hU)) := fun {q₁ p} hp hs hm hU => by
+    obtain ⟨g, -⟩ := hX.exists_iso_glued_val hq q₁ hp (hX.rep_mem_self hq hp (a4 hU)) hs hm
     exact (setSphereClass_buildingClass hm q₁).trans (buildingClass_eq.2 ⟨g⟩)
   have h0 : hX.rep q₀ X.center ∈ U := a2
   have hm0 : (ChartData.glued X.centerPt.down.1 X.centerPt.down.2).IsMarked := mem_markedSet.1 (hc ▸ hz)
@@ -203,10 +202,12 @@ theorem continuousOn_setSphereClass : ContinuousOn (fun p : BldSpace δ × Q => 
   have hev' : ∀ᶠ x : X.Space × Q in 𝓝 (X.centerPt, q₀), (ChartData.glued x.1.down.1 x.1.down.2).IsMarked := by
     have h2 : Continuous (Y := BldSpace δ) fun x : X.Space × Q => buildingClass δ (ChartData.glued x.1.down.1 x.1.down.2) := (ChartData.continuous_buildingClass hF).comp continuous_fst
     filter_upwards [h2.continuousAt.eventually ((isClopen_markedSet (δ := δ)).isOpen.mem_nhds (mem_markedSet.2 hm0))] with x hx using mem_markedSet.1 hx
+  have hA' : ∀ᶠ x : X.Space × Q in 𝓝 (X.centerPt, q₀), ∀ hp : x.1.down.1 ∈ X.O, SameAreas (X.𝓕.agrees_parO x.1.down.1) H X.B.u (ChartData.glued x.1.down.1 hp).data.u :=
+    (show Tendsto (fun x : X.Space × Q => x.1.down.1) (𝓝 (X.centerPt, q₀)) (𝓝 X.center) from ((continuous_subtype_val.comp continuous_uliftDown).comp continuous_fst).tendsto (X.centerPt, q₀)).eventually hA
   have hT : Tendsto (fun x : X.Space × Q => setSphereClass (buildingClass δ (ChartData.glued x.1.down.1 x.1.down.2)) x.2) (𝓝 (X.centerPt, q₀)) (𝓝 (setSphereClass (buildingClass δ α) q₀)) := by
-    rw [← hc, show setSphereClass (buildingClass δ (ChartData.glued X.centerPt.down.1 X.centerPt.down.2)) q₀ = _ from hcl X.center_mem hm0 h0]
+    rw [← hc, show setSphereClass (buildingClass δ (ChartData.glued X.centerPt.down.1 X.centerPt.down.2)) q₀ = _ from hcl X.center_mem (ChartData.IsSphereChart.sphereSet_center X.center_mem rfl) hm0 h0]
     refine ChartData.tendsto_buildingClass (X := X') hF' (g := fun x : X.Space × Q => hX.rep x.2 x.1.down.1) (hmem X.center_mem h0) (h1.tendsto (X.centerPt, q₀)) ?_
-    filter_upwards [hev, hev'] with x hx hm using ⟨hmem x.1.down.2 hx, hcl x.1.down.2 hm hx⟩
+    filter_upwards [hev, hev', hA'] with x hx hm ha using ⟨hmem x.1.down.2 hx, hcl x.1.down.2 (hX.sphereSet_glued x.1.down.2 (ha x.1.down.2)) hm hx⟩
   change Tendsto (fun p : BldSpace δ × Q => setSphereClass p.1 p.2) (𝓝 (buildingClass δ α, q₀)) (𝓝 (setSphereClass (buildingClass δ α) q₀))
   have h4 : 𝓝 ((buildingClass δ α, q₀) : BldSpace δ × Q) ≤ map (Prod.map (fun x : X.Space => (buildingClass δ (ChartData.glued x.down.1 x.down.2) : BldSpace δ)) id) (𝓝 (X.centerPt, q₀)) := by
     have h5 := ChartData.nhds_buildingClass_le hF X.centerPt

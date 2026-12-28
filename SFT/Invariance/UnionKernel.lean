@@ -8,7 +8,7 @@ import SFT.Orientation.UnionBlockSigns
 
 Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 8.1, 14.1 and 18.3; Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (GAFA 2000), Section 1.8.
 
-* `hasInd_union`: `ind D(W₁) + ind D(W₂) = ind D(α) + ind D(W₁ ∩ W₂)` for parts `W₁ ∪ W₂ = α` with the marked points in the common part.
+* `hasInd_union`: `ind D(W₁) + ind D(W₂) = ind D(α) + ind D(W₁ ∩ W₂)` for parts `W₁ ∪ W₂ = α` with the marked points of the sphere in the common part.
 * **`kernel_union`**: at a common germ, if the operators at the parts are onto and the values of the marked sphere map their kernels isomorphically onto `ℝᵐ`, then the same holds for the operator at the building. The kernel is at most `m`-dimensional, since a variation which is `0` on both parts is `0`, and the index is `m`. The building can have nodes.
 -/
 
@@ -49,9 +49,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
   {R : CRRep δ} {m : ℕ} {hF : R.S.A.E.IsScFredholmSectionFunctor R.F}
 
-/-- **The index of a building in two parts** which contain the marked points. -/
+/-- **The index of a building in two parts** which contain the marked points of the sphere. -/
 theorem hasInd_union (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) {β : Building H 3 (δ.δ 0).δ} (h : β.IsMarked) (ht : β.data.top = 0) {W₁ W₂ : Set β.dom.S} (h₁ : β.data.IsPart W₁ 0 0) (h₂ : β.data.IsPart W₂ 0 0) (hc : β.data.IsPart (W₁ ∩ W₂) 0 0)
-    (hcov : W₁ ∪ W₂ = univ) (hm : β.data.mark ⊆ W₁ ∩ W₂) {i i₁ i₂ k : ℤ} (hi : HasInd R β i) (hi₁ : HasInd R (Building.part h₁) i₁) (hi₂ : HasInd R (Building.part h₂) i₂) (hk : HasInd R (Building.part hc) k) : i₁ + i₂ = i + k := by
+    (hcov : W₁ ∪ W₂ = univ) (hm : β.data.sphereMark ⊆ W₁ ∩ W₂) {i i₁ i₂ k : ℤ} (hi : HasInd R β i) (hi₁ : HasInd R (Building.part h₁) i₁) (hi₂ : HasInd R (Building.part h₂) i₂) (hk : HasInd R (Building.part hc) k) : i₁ + i₂ = i + k := by
   classical
   have hF := (isTameFredholm_rep hn hR).1
   have hl := hi.isLevel hF

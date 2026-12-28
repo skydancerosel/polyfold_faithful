@@ -131,7 +131,7 @@ include hc h𝒟 hinv hp
 
 set_option maxHeartbeats 1600000 in
 /-- **The discs at the parts over `P`**, for the data of the recursion: the restriction of an exact decomposition of `Ψ(x)` near the identity carries the field of discs of the key of `P.y`. -/
-theorem exists_blockDiscStep (P : PartData p) (hP : p.data.mark ⊆ P.W) (hy : P.y.IsMarked) (hlt : DataKeys.Lt δ ((.block, P.y.cls) : Position × BClass H) (.block, b)) {X Y : ChartData δ} (hY : Y.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Ψ : Building.Iso P.y (Y.glued Y.center Y.center_mem)) :
+theorem exists_blockDiscStep (P : PartData p) (hP : p.data.sphereMark ⊆ P.W) (hy : P.y.IsMarked) (hlt : DataKeys.Lt δ ((.block, P.y.cls) : Position × BClass H) (.block, b)) {X Y : ChartData δ} (hY : Y.IsFull) (Φ : Building.Iso p (X.glued X.center X.center_mem)) (Ψ : Building.Iso P.y (Y.glued Y.center Y.center_mem)) :
     letI := p.blockPartition; letI := P.y.blockPartition
     ∀ U : ∀ b, CompCharts (p.piece b), ∃ (f : P.y.floorPieces → p.floorPieces) (hf : P.PieceOver f) (d' : P.y.floorPieces → DiscFam δ),
       ∀ᶠ σ in atTop, DiscStepAt hf U Φ Ψ (fun b' => (𝒟 ((markedDataKeys δ).key ((.block, b) : Position × BClass H) p b')).d) d' (𝒟 (.block, P.y.cls)).d σ := by

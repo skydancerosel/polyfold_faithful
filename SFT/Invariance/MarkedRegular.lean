@@ -133,7 +133,7 @@ theorem isLindelof_solutions (hc : ModuliCompact δ) (hN : H.IsNondegenerate) : 
       rcases h.inv α hα with h2 | ⟨t, ht, h2⟩
       · exact Or.inl h2
       · refine Or.inr ⟨t, ?_, h2.symm⟩
-        have h6 : α.inv.1.2.2 = 3 := ncard_mark.trans (h.isMarked hα).marks
+        have h6 : α.inv.1.2.2 = 3 := ncard_mark.trans (h.ncard_mark_eq hα)
         rw [h2] at h6
         obtain ⟨C, hC⟩ := exists_nat_ge (max (totalPeriod t.2.2) (max t.1.1 (-t.1.2.1 : ℝ)))
         exact mem_iUnion.2 ⟨C, ht, Nat.add_right_cancel (h6.trans (Nat.zero_add 3).symm), (le_max_left _ _).trans hC, (le_max_left _ _).trans ((le_max_right _ _).trans hC), (le_max_right _ _).trans ((le_max_right _ _).trans hC)⟩

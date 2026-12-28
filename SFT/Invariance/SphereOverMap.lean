@@ -39,7 +39,7 @@ section Agrees
 
 variable {α β : Building H 3 (δ.δ 0).δ} {e : α.dom.Iso β.dom}
 
-theorem mem_sphereSet_dom (hm : ∀ x, e.φ x ∈ β.data.mark ↔ x ∈ α.data.mark) {y : α.dom.S} : e.φ y ∈ β.sphereSet ↔ y ∈ α.sphereSet := by
+theorem mem_sphereSet_dom (hm : ∀ x, e.φ x ∈ β.data.sphereMark ↔ x ∈ α.data.sphereMark) {y : α.dom.S} : e.φ y ∈ β.sphereSet ↔ y ∈ α.sphereSet := by
   have h1 : ∀ x y : α.dom.S, e.φ y ∈ connectedComponent (e.φ x) ↔ y ∈ connectedComponent x := fun x y => by
     rw [← preimage_connectedComponent e x]; rfl
   constructor
@@ -49,12 +49,42 @@ theorem mem_sphereSet_dom (hm : ∀ x, e.φ x ∈ β.data.mark ↔ x ∈ α.data
   · rintro ⟨x, hx, hy⟩
     exact ⟨e.φ x, (hm x).2 hx, (h1 x y).2 hy⟩
 
-theorem sphereCentres_dom (hm : ∀ x, e.φ x ∈ β.data.mark ↔ x ∈ α.data.mark) (h : α.IsMarked) (h' : β.IsMarked) : e.φ '' α.sphereCentres h = β.sphereCentres h' := by
+theorem sphereCentres_dom (hm : ∀ x, e.φ x ∈ β.data.sphereMark ↔ x ∈ α.data.sphereMark) (h : α.IsMarked) (h' : β.IsMarked) : e.φ '' α.sphereCentres h = β.sphereCentres h' := by
   rw [coe_sphereCentres, coe_sphereCentres, NodedSurface.centres_iso]
   congr 1
   ext y
   obtain ⟨y, rfl⟩ := e.φ.surjective y
   exact ⟨fun ⟨z, hz, h1⟩ => (hm y).2 (e.φ.injective h1 ▸ hz), fun h1 => ⟨y, (hm y).1 h1, rfl⟩⟩
+
+/-- **The marked points of the sphere of buildings which agree off a set `S`** which does not meet the sphere. -/
+theorem sphereMark_dom {S : Set α.dom.S} (h : α.IsMarked) (h' : β.IsMarked) (hS : ∀ y ∈ α.sphereSet, y ∉ S) (he : BuildingData.AgreesAlong e α.data β.data S) (x : α.dom.S) : e.φ x ∈ β.data.sphereMark ↔ x ∈ α.data.sphereMark := by
+  have hl : LocallyConnectedSpace α.dom.S := ChartedSpace.locallyConnectedSpace E2 α.dom.S
+  have hl' : LocallyConnectedSpace β.dom.S := ChartedSpace.locallyConnectedSpace E2 β.dom.S
+  have hi : Injective e.φ := e.φ.injective
+  have hn : ∀ (A : Set α.dom.S) (A' : Set β.dom.S), (∀ y, e.φ y ∈ A' ↔ y ∈ A) → ∀ W : Set β.dom.S, (A' ∩ W).ncard = (A ∩ e.φ ⁻¹' W).ncard := fun A A' hA W => by
+    rw [← ncard_image_of_injective _ hi]
+    refine congrArg ncard (Set.ext fun y => ?_)
+    obtain ⟨y, rfl⟩ := e.φ.surjective y
+    exact (and_congr_left fun _ => hA y).trans (hi.mem_set_image (s := A ∩ e.φ ⁻¹' W)).symm
+  have key : ∀ x ∈ α.data.sphereMark, e.φ x ∈ β.data.sphereMark := fun x hx => by
+    have hW : IsClopen (connectedComponent (e.φ x)) := ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
+    have hp : e.φ ⁻¹' connectedComponent (e.φ x) = connectedComponent x := preimage_connectedComponent e x
+    have hu : ∀ y ∈ connectedComponent x, pullOm H.om α.data.u y = pullOm H.om (fun y => β.data.u (e.φ y)) y := fun y hy => pullOm_congr (by
+      filter_upwards [isOpen_connectedComponent.mem_nhds hy] with z hz using (he.comm_u z (h.notMem_punct ⟨x, hx, hz⟩) (hS z ⟨x, hx, hz⟩)).symm)
+    refine ⟨(he.mark x).2 hx.1, Eq.trans ?_ hx.2⟩
+    refine Prod.ext ?_ (Prod.ext ?_ ?_)
+    · refine (surfaceIntegral_clopen_iso e (β.isBuilding.integrable le_rfl (δ.δ 0).pos) ((β.isBuilding.pull e le_rfl (δ.δ 0).pos).integrable le_rfl (δ.δ 0).pos) hW).symm.trans (congrArg α.dom.surfaceIntegral (funext fun y => ?_))
+      rw [hp]
+      by_cases hy : y ∈ connectedComponent x
+      · exact (indicator_of_mem hy _).trans ((hu y hy).symm.trans (indicator_of_mem hy _).symm)
+      · exact (indicator_of_notMem hy _).trans (indicator_of_notMem hy _).symm
+    · change β.dom.nodalEuler _ - _ = α.dom.nodalEuler _ - _
+      rw [← nodalEuler_iso e hW, hn (α.data.neg ∪ α.data.pos) (β.data.neg ∪ β.data.pos) (fun y => or_congr (he.neg y) (he.pos y)), hp]
+    · change (β.data.mark ∩ _).ncard = (α.data.mark ∩ _).ncard
+      rw [hn _ _ he.mark, hp]
+  refine ⟨fun hx => ?_, key x⟩
+  have h1 : e.φ '' α.data.sphereMark = β.data.sphereMark := Set.eq_of_subset_of_ncard_le (image_subset_iff.2 key) (by rw [ncard_image_of_injective _ hi, h.marks, h'.marks]) (Set.finite_of_ncard_ne_zero (by rw [h'.marks]; norm_num))
+  exact (hi.mem_set_image).1 (h1.superset hx)
 
 /-- **Buildings which agree off `S` agree off `S` after the replacement of the marked sphere**, if `S` does not meet the sphere. -/
 theorem agreesAlong_setSphere {S : Set α.dom.S} (h : α.IsMarked) (h' : β.IsMarked) (hS : ∀ y ∈ α.sphereSet, y ∉ S) (he : BuildingData.AgreesAlong e α.data β.data S) (q : Q) :
@@ -67,21 +97,21 @@ theorem agreesAlong_setSphere {S : Set α.dom.S} (h : α.IsMarked) (h' : β.IsMa
   angle := he.angle
   comm_u x hx hxS := by
     by_cases hy : x ∈ α.sphereSet
-    · exact (setSphere_u_mem h' ((mem_sphereSet_dom he.mark).2 hy)).trans (setSphere_u_mem h hy).symm
-    · exact (setSphere_u_notMem h' fun h1 => hy ((mem_sphereSet_dom he.mark).1 h1)).trans ((he.comm_u x hx hxS).trans (setSphere_u_notMem h hy).symm)
+    · exact (setSphere_u_mem h' ((mem_sphereSet_dom (sphereMark_dom h h' hS he)).2 hy)).trans (setSphere_u_mem h hy).symm
+    · exact (setSphere_u_notMem h' fun h1 => hy ((mem_sphereSet_dom (sphereMark_dom h h' hS he)).1 h1)).trans ((he.comm_u x hx hxS).trans (setSphere_u_notMem h hy).symm)
   comm_a := by
     classical
     obtain ⟨c, hc⟩ := he.comm_a
     refine ⟨c, fun x hx hxS => ?_⟩
     by_cases hy : x ∈ α.sphereSet
-    · refine (setSphere_a_mem h' ((mem_sphereSet_dom he.mark).2 hy)).trans (Eq.trans ?_ (congrArg (· + c (α.data.floor x)) (setSphere_a_mem h hy).symm))
-      have h1 : β.sphereCentres h' = (α.sphereCentres h).image e.φ := Finset.coe_injective (by rw [Finset.coe_image]; exact (sphereCentres_dom he.mark h h').symm)
+    · refine (setSphere_a_mem h' ((mem_sphereSet_dom (sphereMark_dom h h' hS he)).2 hy)).trans (Eq.trans ?_ (congrArg (· + c (α.data.floor x)) (setSphere_a_mem h hy).symm))
+      have h1 : β.sphereCentres h' = (α.sphereCentres h).image e.φ := Finset.coe_injective (by rw [Finset.coe_image]; exact (sphereCentres_dom (sphereMark_dom h h' hS he) h h').symm)
       have h2 : ((α.sphereCentres h).card : ℝ) ≠ 0 := by rw [card_sphereCentres h]; norm_num
       have hi : Injective e.φ := e.φ.injective
       have h3 : ∑ z ∈ α.sphereCentres h, β.data.a (e.φ z) = ∑ z ∈ α.sphereCentres h, (α.data.a z + c (α.data.floor x)) :=
         Finset.sum_congr rfl fun z hz => (hc z (h.notMem_punct (mem_sphereSet_of_centre h hz)) (hS z (mem_sphereSet_of_centre h hz))).trans (by rw [h.floor_const (mem_sphereSet_of_centre h hz) hy])
       rw [sphereLevel, sphereLevel, h1, Finset.card_image_of_injective _ hi, Finset.sum_image fun x _ y _ h => hi h, h3, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, mul_add, ← mul_assoc, inv_mul_cancel₀ h2, one_mul]
-    · exact (setSphere_a_notMem h' fun h1 => hy ((mem_sphereSet_dom he.mark).1 h1)).trans ((hc x hx hxS).trans (congrArg (· + c (α.data.floor x)) (setSphere_a_notMem h hy).symm))
+    · exact (setSphere_a_notMem h' fun h1 => hy ((mem_sphereSet_dom (sphereMark_dom h h' hS he)).1 h1)).trans ((hc x hx hxS).trans (congrArg (· + c (α.data.floor x)) (setSphere_a_notMem h hy).symm))
 
 end Agrees
 
@@ -285,16 +315,16 @@ theorem ebClass_mem (P : SphereMap q T.i T'.i) (hT : T.ψ x = T.i.X.centerPt) (h
     have h0 : ∀ ζ, e.φ ζ = e₀.φ ζ := fun ζ => by
       obtain ⟨z, hz, rfl⟩ := T.i.X.exists_pr (T.pt y).1 ζ
       exact (he z hz).trans (he₀ z hz).symm
-    have hsph : e.φ ζ ∈ (T.i.X.glued _ h'.mem).sphereSet ↔ ζ ∈ (T.i.X.glued _ h.mem).sphereSet := by rw [h0]; exact mem_sphereSet_dom hal.mark
+    have hS : ∀ ζ ∈ (T.i.X.glued _ h.mem).sphereSet, ζ ∉ ChartData.deep (T.pt y).1 (discPart (X := T.i.X.Srf) T.i.X.𝓕.𝔅.chart T.i.X.freePts (ℓ + 1)) := fun ζ h9 h10 => by
+      obtain ⟨z, hz, rfl⟩ := T.i.X.exists_pr (T.pt y).1 ζ
+      exact P.disj z (P.sphere _ h.mem h.dom z hz h9) (discPart_anti _ _ (by linarith) (h10 z hz rfl))
+    have hsph : e.φ ζ ∈ (T.i.X.glued _ h'.mem).sphereSet ↔ ζ ∈ (T.i.X.glued _ h.mem).sphereSet := by rw [h0]; exact mem_sphereSet_dom (sphereMark_dom h.marked h'.marked hS hal)
     refine (congrArg (fun f : (T.bld y').Forms => f.eval (e.φ ζ) (e.D ζ v)) e2).trans (Eq.trans ?_ (congrArg (fun f : (T.bld y).Forms => f.eval ζ v) e1).symm)
     by_cases hζ : ζ ∈ (T.i.X.glued _ h.mem).sphereSet
     · obtain ⟨x₁, b1, b2⟩ := hsph.2 hζ
       obtain ⟨x₂, b3, b4⟩ := hζ
       exact (congrArg (fun L : E2 →L[ℝ] ℝ × E => L _) (sphereZero_iff.1 h2' x₁ b1 _ b2)).trans (congrArg (fun L : E2 →L[ℝ] ℝ × E => L v) (sphereZero_iff.1 h2 x₂ b3 _ b4)).symm
     · refine (hoff _ h' f' i hξ' h3' (e.φ ζ) (fun h9 => hζ (hsph.1 h9)) (e.D ζ v)).symm.trans (Eq.trans ?_ (hoff _ h f i hξ h3 ζ hζ v))
-      have hS : ∀ ζ ∈ (T.i.X.glued _ h.mem).sphereSet, ζ ∉ ChartData.deep (T.pt y).1 (discPart (X := T.i.X.Srf) T.i.X.𝓕.𝔅.chart T.i.X.freePts (ℓ + 1)) := fun ζ h9 h10 => by
-        obtain ⟨z, hz, rfl⟩ := T.i.X.exists_pr (T.pt y).1 ζ
-        exact P.disj z (P.sphere _ h.mem h.dom z hz h9) (discPart_anti _ _ (by linarith) (h10 z hz rfl))
       have k1 := agreesAlong_setSphere h.marked h'.marked hS hal q
       have k2 := ((f.symm.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt ∅).trans k1).trans (f'.agreesAlong le_rfl (δ.δ 0).pos (δ.δ 0).lt ∅)
       have k3 : ∀ (g : (T.i.X.glued _ h.mem).dom.Iso (T.i.X.glued _ h'.mem).dom), (∀ z ∈ MultiDisks.dom T.i.X.𝓕.𝔅.𝒟 (gluePar (T.pt y).1.1), g.φ (T.i.X.pr (T.pt y).1 z) = T.i.X.pr (T.pt y').1 z) →

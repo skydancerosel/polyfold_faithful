@@ -41,8 +41,8 @@ namespace Building
 
 variable {α : Building H 3 (δ.δ 0).δ}
 
-/-- **The connected piece with a marked point is the marked sphere.** -/
-theorem IsMarked.pieceSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) {p : α.floorPieces} (hp : x ∈ pieceSet p) : pieceSet p = connectedComponent x := by
+/-- **The connected piece with a marked point of the sphere is the marked sphere.** -/
+theorem IsMarked.pieceSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) {p : α.floorPieces} (hp : x ∈ pieceSet p) : pieceSet p = connectedComponent x := by
   obtain ⟨x₀, -, -, hsp, -, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   have h0 : x ∈ connectedComponent x₀ := (hsp.symm ▸ hx : x ∈ α.data.special ∩ connectedComponent x₀).2
   rw [← connectedComponent_eq h0]
@@ -51,16 +51,15 @@ theorem IsMarked.pieceSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.dat
   have hq : ∀ y ∈ connectedComponent x₀, y ∉ α.dom.nodalPts := fun y hy h1 => by
     have h2 : y ∈ α.data.special ∩ connectedComponent x₀ := ⟨Or.inr h1, hy⟩
     rw [hsp] at h2
-    exact disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr h2)) h1
+    exact disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr h2.1)) h1
   refine Subset.antisymm (fun y hy => ?_) ((connectedComponent_eq h0).trans_subset (component_subset (isPart_pieceSet p).clopen hp))
   refine NodedSurface.mem_of_pieceOf_eq (X := α.data.inner) hC (fun a b hab ha => ((hq a ha) ⟨_, (BuildingData.mem_inner_nodes.1 hab).1, Sym2.mem_mk_left _ _⟩).elim) (x := x) ?_ h0
   exact ((mem_pieceSet_iff α p x).1 hp).trans ((mem_pieceSet_iff α p y).1 hy).symm
 
-/-- A piece with the invariant of the marked sphere has a marked point. -/
-theorem exists_mark_of_inv {p : α.floorPieces} (hi : (α.piece p).inv = sphereInv) : ∃ x ∈ α.data.mark, x ∈ pieceSet p := by
-  have h1 : (α.data.mark ∩ pieceSet p).ncard = 3 := congrArg (fun t => t.1.2.2) ((inv_pieceBuilding le_rfl (δ.δ 0).pos p).symm.trans hi)
-  obtain ⟨x, hx⟩ := nonempty_of_ncard_ne_zero (s := α.data.mark ∩ pieceSet p) (by rw [h1]; norm_num)
-  exact ⟨x, hx.1, hx.2⟩
+/-- A piece with the invariant of the marked sphere has a marked point of the sphere. -/
+theorem exists_mark_of_inv {p : α.floorPieces} (hi : (α.piece p).inv = sphereInv) : ∃ x ∈ α.data.sphereMark, x ∈ pieceSet p := by
+  obtain ⟨x, hx⟩ := nonempty_of_ncard_ne_zero (s := (α.piece p).data.sphereMark) (by rw [(isMarked_of_inv hi le_rfl (δ.δ 0).pos).marks]; norm_num)
+  exact ⟨_, ((agree_piece α p).sphereMark x).2 hx, (α.dom.range_incl _).subset ⟨x, rfl⟩⟩
 
 /-- **The condition on the marked sphere, on the piece which is the marked sphere.** -/
 theorem IsMarked.sphereZero_iff_piece (h : α.IsMarked) {p : α.floorPieces} (hi : (α.piece p).inv = sphereInv) {e : α.Forms} : SphereZero e ↔ ∀ y ∈ pieceSet p, e.down.1 y = 0 := by
@@ -69,7 +68,7 @@ theorem IsMarked.sphereZero_iff_piece (h : α.IsMarked) {p : α.floorPieces} (hi
   rw [sphereZero_iff]
   refine ⟨fun h2 y hy => h2 x hx y (h1 ▸ hy), fun h2 x' hx' y hy => h2 y ?_⟩
   obtain ⟨x₀, -, -, hsp, -, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
-  have h3 : ∀ z ∈ α.data.mark, connectedComponent x₀ = connectedComponent z := fun z hz => connectedComponent_eq (hsp.symm ▸ hz : z ∈ α.data.special ∩ connectedComponent x₀).2
+  have h3 : ∀ z ∈ α.data.sphereMark, connectedComponent x₀ = connectedComponent z := fun z hz => connectedComponent_eq (hsp.symm ▸ hz : z ∈ α.data.special ∩ connectedComponent x₀).2
   rw [h1, ← h3 x hx, h3 x' hx']; exact hy
 
 /-- The restriction to a piece where the form is `0`. -/

@@ -161,7 +161,7 @@ theorem IsBlockFace.iso {α β : Building H 3 (δ.δ 0).δ} (h : IsBlockFace R �
 /-- The value of the marked sphere of a building is the one of its block. -/
 theorem Building.HasMarkValue.block (hq : α.HasMarkValue q₀) : α.block.HasMarkValue q₀ := fun x hx => by
   have hA := agree_part (α.isPart_floorPart α.sphereFloor_le)
-  exact (hA.u x).trans (hq _ ((hA.mark x).2 hx))
+  exact (hA.u x).trans (hq _ ((hA.sphereMark x).2 hx))
 
 namespace MarkedPerturbation
 
@@ -177,12 +177,12 @@ theorem isSolutionFor_join_upp {v β : Building H 3 (δ.δ 0).δ} (hv : v.data.t
   have hF := (isTameFredholm_rep hn hR).1
   have nv := not_isTrivialCyl_of_conn hv cv
   have nu := h.not_isTrivialCyl_of_top sβ hu
-  obtain ⟨hm, hs⟩ := isMarked_join_upp hv hu nv nu M (h.isMarked sβ) mv
+  obtain ⟨hm, hs⟩ := isMarked_join_upp hv hu nv nu M (h.isMarked sβ) (BuildingData.sphereMark_eq_empty mv)
   set α := join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M with hα
   have hcyl : α.CylHolomorphic := (stdCyl_join hv hu nv nu M).cylHolomorphic
   obtain ⟨p, p1, p2, p3⟩ := exists_piece_join_low hv hu M cv
   have hb : Nonempty (Building.Iso α.block β) := nonempty_iso_block hs le_rfl (floorBlock_join_upp hv hu M nu)
-  have hsol : IsSolutionFor 𝒰 Λ α := (h.solution_iff α hm).2 ⟨hcyl, sβ.iso ⟨hb.some.symm⟩, fun q hq => by
+  have hsol : IsSolutionFor 𝒰 Λ α := (h.solution_iff α hm ((ncard_mark_join_upp hv hu M mv).trans (h.ncard_mark_eq sβ))).2 ⟨hcyl, sβ.iso ⟨hb.some.symm⟩, fun q hq => by
     rw [hs] at hq
     obtain rfl := p2 q (Nat.lt_one_iff.1 hq)
     exact sv.iso ⟨p3.some.symm⟩, fun q hq => by
@@ -209,12 +209,12 @@ theorem isSolutionFor_join_low {β u : Building H 3 (δ.δ 0).δ} (hv : β.data.
   have hF := (isTameFredholm_rep hn hR).1
   have nu := not_isTrivialCyl_of_conn hu cu
   have nv := h.not_isTrivialCyl_of_top sβ hv
-  obtain ⟨hm, hs⟩ := isMarked_join_low hv hu nv nu M (h.isMarked sβ) mu
+  obtain ⟨hm, hs⟩ := isMarked_join_low hv hu nv nu M (h.isMarked sβ) (BuildingData.sphereMark_eq_empty mu)
   set α := join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M with hα
   have hcyl : α.CylHolomorphic := (stdCyl_join hv hu nv nu M).cylHolomorphic
   obtain ⟨p, p1, p2, p3⟩ := exists_piece_join_upp hv hu M cu
   have hb : Nonempty (Building.Iso α.block β) := nonempty_iso_block hs (Nat.zero_le _) (floorBlock_join_low hv hu M nv)
-  have hsol : IsSolutionFor 𝒰 Λ α := (h.solution_iff α hm).2 ⟨hcyl, sβ.iso ⟨hb.some.symm⟩, fun q hq => by
+  have hsol : IsSolutionFor 𝒰 Λ α := (h.solution_iff α hm ((ncard_mark_join_low hv hu M mu).trans (h.ncard_mark_eq sβ))).2 ⟨hcyl, sβ.iso ⟨hb.some.symm⟩, fun q hq => by
     rw [hs] at hq
     exact absurd hq (Nat.not_lt_zero _), fun q hq => by
     rw [hs] at hq
@@ -238,14 +238,14 @@ include h hn hR in
 theorem isBlockFace_join_upp {v β : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : β.data.top = 0) (rv : IsRigid R 𝒰₀ Λ₀ v) (rβ : IsRigidBlock R 𝒰 Λ q₀ β) (M : PMatching v β) :
     IsBlockFace R 𝒰 Λ q₀ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) := by
   obtain ⟨h1, h2⟩ := h.isSolutionFor_join_upp hn hR hv hu rv.1.1 rv.2.1 rv.2.2 rβ.1 M
-  exact ⟨h1, h2 _ _ rv.1.2 rβ.2.1, rfl, (hasMarkValue_join_iff hv hu M).2 ⟨fun x hx => (rv.2.2 ▸ hx : x ∈ (∅ : Set _)).elim, rβ.2.2⟩⟩
+  exact ⟨h1, h2 _ _ rv.1.2 rβ.2.1, rfl, (hasMarkValue_join_iff hv hu M).2 ⟨fun x hx => (rv.2.2 ▸ hx.1 : x ∈ (∅ : Set _)).elim, rβ.2.2⟩⟩
 
 include h hn hR in
 /-- **A rigid curve of `Λ₁` above a rigid block** is a boundary point, for every partial matching. -/
 theorem isBlockFace_join_low {β u : Building H 3 (δ.δ 0).δ} (hv : β.data.top = 0) (hu : u.data.top = 0) (ru : IsRigid R 𝒰₁ Λ₁ u) (rβ : IsRigidBlock R 𝒰 Λ q₀ β) (M : PMatching β u) :
     IsBlockFace R 𝒰 Λ q₀ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) := by
   obtain ⟨h1, h2⟩ := h.isSolutionFor_join_low hn hR hv hu ru.1.1 ru.2.1 ru.2.2 rβ.1 M
-  exact ⟨h1, h2 _ _ ru.1.2 rβ.2.1, rfl, (hasMarkValue_join_iff hv hu M).2 ⟨rβ.2.2, fun x hx => (ru.2.2 ▸ hx : x ∈ (∅ : Set _)).elim⟩⟩
+  exact ⟨h1, h2 _ _ ru.1.2 rβ.2.1, rfl, (hasMarkValue_join_iff hv hu M).2 ⟨rβ.2.2, fun x hx => (ru.2.2 ▸ hx.1 : x ∈ (∅ : Set _)).elim⟩⟩
 
 include h hn hR in
 /-- **The indices of the parts of a solution over `q₀`**: the block has `ind D ≥ 2 n`, the pieces on the other floors have `ind D ≥ 1`. -/
@@ -253,7 +253,7 @@ theorem card_otherPieces_le (h₀ : ConsistentPerturbation R 𝒰₀ Λ₀) (h�
     ∃ (j : ℤ) (ip : α.floorPieces → ℤ), HasInd R α.block j ∧ (∀ p, pieceFloor p ≠ α.sphereFloor → HasInd R (α.piece p) (ip p) ∧ 1 ≤ ip p) ∧ 2 * (n : ℤ) ≤ j ∧ i = j + ∑ p ∈ α.otherPieces, ip p ∧ 2 * (n : ℤ) + α.otherPieces.card ≤ i := by
   have hF := (isTameFredholm_rep hn hR).1
   have hm := h.isMarked hα
-  obtain ⟨hcyl, sb, s0, s1⟩ := (h.solution_iff α hm).1 hα
+  obtain ⟨hcyl, sb, s0, s1⟩ := (h.solution_iff α hm (h.ncard_mark_eq hα)).1 hα
   obtain ⟨j, hj, -⟩ := h.existsUnique_ind hR hF sb
   have h1 : ∀ p : α.floorPieces, ∃ a : ℤ, pieceFloor p ≠ α.sphereFloor → HasInd R (α.piece p) a ∧ 1 ≤ a := fun p => by
     by_cases hp : pieceFloor p ≠ α.sphereFloor
@@ -299,7 +299,7 @@ theorem exists_join_of_isBlockFace (h₀ : ConsistentPerturbation R 𝒰₀ Λ�
       ∃ (β u : Building H 3 (δ.δ 0).δ) (hv : β.data.top = 0) (hu : u.data.top = 0) (M : PMatching β u), IsRigidBlock R 𝒰 Λ q₀ β ∧ IsRigid R 𝒰₁ Λ₁ u ∧ Nonempty (Building.Iso (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) α) := by
   obtain ⟨sα, hi, ht, hv⟩ := hα
   have hm := h.isMarked sα
-  obtain ⟨hcyl, sb, s0, s1⟩ := (h.solution_iff α hm).1 sα
+  obtain ⟨hcyl, sb, s0, s1⟩ := (h.solution_iff α hm (h.ncard_mark_eq sα)).1 sα
   obtain ⟨j, ip, hj, hip, h1, h2, h3⟩ := h.card_otherPieces_le hn hR h₀ h₁ hq sα hv hi
   have hne := (otherPieces_nonempty (ht ▸ zero_lt_one)).card_pos
   obtain ⟨p, hp⟩ := Finset.card_eq_one.1 (show α.otherPieces.card = 1 by omega)
@@ -314,7 +314,7 @@ theorem exists_join_of_isBlockFace (h₀ : ConsistentPerturbation R 𝒰₀ Λ�
   have hmp : (α.piece p).data.mark = ∅ := eq_empty_of_forall_notMem fun x hx => by
     have hA := α.agree_piece p
     refine hpo ?_
-    rw [← hm.floor_eq ((hA.mark x).2 hx)]
+    rw [← hm.floor_eq ((hm.sphereMark_eq (h.ncard_mark_eq sα)).superset ((hA.mark x).2 hx))]
     exact (floor_of_mem_pieceSet ((α.dom.range_incl _).subset ⟨x, rfl⟩)).symm
   have htp : (α.piece p).data.top = 0 := top_pieceBuilding _ _ p
   have cp : (α.piece p).cls.IsConn := cls_pieceBuilding_isConn p

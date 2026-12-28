@@ -1,6 +1,7 @@
 import SFT.Invariance.MarkedPart
 import SFT.Building.FiltrationLocal
 import SFT.Perturbation.InductionClasses
+import SFT.Perturbation.PieceLimitsTrivial
 
 /-!
 # The buildings with a marked sphere form an open and closed set
@@ -73,41 +74,68 @@ open Building
 
 /-! ## 2. The glued buildings of a chart -/
 
-namespace ChartData
+section Member
 
-variable {X : ChartData δ}
+variable {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {hB : B.IsBuilding 3 (δ.δ 0).δ} {P F : Set (NodedSurface.sigma Y).S} {N : ℕ} {𝓕 : BuildingFamily B P F} {L : BaseLoops B N} {β : ℝ → ℝ} {p : (𝓕.PSp N hB) 0}
 
 /-- **The connected parts of a glued building** have the invariants of the corresponding parts of the building at the centre. -/
-theorem connInv_glued {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (glued p hp).data.u) (ζ : (glued p hp).dom.S) (y : (NodedSurface.sigma X.Y).S) (h : ζ.1 = y.1) :
-    (glued p hp).connInv ((glued p hp).dom.pieceOf ζ) = (bld X.hB).connInv ((bld X.hB).dom.pieceOf y) := by
-  have hS := isShape_withAngles X.𝓕.𝔅 (hB := X.hB) p.1.2.2
-  have hc := X.𝓕.𝔅.free_subset_core (gluePar p.1)
-  have hi := MultiDisks.injOn_core (𝒟 := X.𝓕.𝔅.𝒟) (a := gluePar p.1) (X.𝓕.agrees_parO p)
-  have ho : ∀ y ∈ MultiDisks.core X.𝓕.𝔅.𝒟 (gluePar p.1), (glued p hp).data.orbit (pr p y) = X.B.orbit y := fun y hy =>
-    hS.glue_orbit (X.𝓕.agrees_parO p) hc (MultiDisks.core_subset_dom hy)
-  have h1 : (glued p hp).connSet ((glued p hp).dom.pieceOf ζ) = {x | x.1 = y.1} := by
+theorem connInv_member (hp : IsMember 𝓕 L β p) (ha : SameAreas (𝓕.agrees_parO p) H B.u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p) p.1).u) (ζ : hp.bld.dom.S) (y : (NodedSurface.sigma Y).S) (h : ζ.1 = y.1) :
+    hp.bld.connInv (hp.bld.dom.pieceOf ζ) = (bld hB).connInv ((bld hB).dom.pieceOf y) := by
+  have hS := isShape_withAngles 𝓕.𝔅 (hB := hB) p.1.2.2
+  have hc := 𝓕.𝔅.free_subset_core (gluePar p.1)
+  have hi := MultiDisks.injOn_core (𝒟 := 𝓕.𝔅.𝒟) (a := gluePar p.1) (𝓕.agrees_parO p)
+  have ho : ∀ y ∈ MultiDisks.core 𝓕.𝔅.𝒟 (gluePar p.1), hp.bld.data.orbit (𝓕.prP p y) = B.orbit y := fun y hy =>
+    hS.glue_orbit (𝓕.agrees_parO p) hc (MultiDisks.core_subset_dom hy)
+  have h1 : hp.bld.connSet (hp.bld.dom.pieceOf ζ) = {x | x.1 = y.1} := by
     ext x; exact (NodedSurface.pieceOf_sigma x ζ).trans (by rw [h]; rfl)
-  have h2 : (bld X.hB).connSet ((bld X.hB).dom.pieceOf y) = {x | x.1 = y.1} := by
+  have h2 : (bld hB).connSet ((bld hB).dom.pieceOf y) = {x | x.1 = y.1} := by
     ext x; exact NodedSurface.pieceOf_sigma x y
-  have h3 : ∀ A : Set (NodedSurface.sigma X.Y).S, pr p '' A ∩ {x | x.1 = y.1} = pr p '' (A ∩ {x | x.1 = y.1}) := fun A => by
+  have h3 : ∀ A : Set (NodedSurface.sigma Y).S, 𝓕.prP p '' A ∩ {x | x.1 = y.1} = 𝓕.prP p '' (A ∩ {x | x.1 = y.1}) := fun A => by
     ext z
     constructor
     · rintro ⟨⟨w, hw, rfl⟩, h4⟩; exact ⟨w, ⟨hw, h4⟩, rfl⟩
     · rintro ⟨w, ⟨hw, h4⟩, rfl⟩; exact ⟨⟨w, hw, rfl⟩, h4⟩
   unfold connInv
   rw [h1, h2]
-  refine Prod.ext (partInv_glued hp ha (NodedSurface.isClopen_fst _) (NodedSurface.isClopen_fst _) (fun _ _ => Iff.rfl) fun z z' hz _ => ?_) (Prod.ext ?_ ?_)
-  · have h4 := NodedSurface.fst_eq_of_mem_nodes hz
-    change z.1 = y.1 ↔ z'.1 = y.1
-    rw [h4]
-  · refine (congrArg (fun A => labels A (glued p hp).data.orbit) (h3 X.B.neg)).trans ?_
+  refine Prod.ext (partInv_glueBuilding _ ha (NodedSurface.isClopen_fst _) (NodedSurface.isClopen_fst _) (fun _ _ => Iff.rfl)) (Prod.ext ?_ ?_)
+  · refine (congrArg (fun A => labels A hp.bld.data.orbit) (h3 B.neg)).trans ?_
     exact labels_image (hi.mono fun y hy => hc (Or.inl (Or.inl hy.1))) fun y hy => ho y (hc (Or.inl (Or.inl hy.1)))
-  · refine (congrArg (fun A => labels A (glued p hp).data.orbit) (h3 X.B.pos)).trans ?_
+  · refine (congrArg (fun A => labels A hp.bld.data.orbit) (h3 B.pos)).trans ?_
     exact labels_image (hi.mono fun y hy => hc (Or.inr hy.1)) fun y hy => ho y (hc (Or.inr hy.1))
+
+/-- **The marked points of the spheres of a glued building** are the images of those of the building at the centre. -/
+theorem sphereMark_member (hp : IsMember 𝓕 L β p) (ha : SameAreas (𝓕.agrees_parO p) H B.u (glueBuilding β 𝓕.𝔅 L (𝓕.agrees_parO p) p.1).u) : hp.bld.data.sphereMark = 𝓕.prP p '' B.sphereMark := by
+  have h1 : hp.bld.data.mark = 𝓕.prP p '' B.mark := rfl
+  have h2 : ∀ y : (NodedSurface.sigma Y).S, y ∈ B.mark → (𝓕.prP p y ∈ hp.bld.data.sphereMark ↔ y ∈ B.sphereMark) := fun y hy =>
+    (mem_sphereMark_iff le_rfl (δ.δ 0).pos).trans <| Iff.trans (and_congr (iff_of_true (h1 ▸ mem_image_of_mem _ hy) hy) (by rw [connInv_member hp ha (𝓕.prP p y) y rfl])) (mem_sphereMark_iff (α := bld hB) le_rfl (δ.δ 0).pos).symm
+  ext z
+  constructor
+  · intro hz
+    obtain ⟨y, hy, rfl⟩ := h1.subset hz.1
+    exact ⟨y, (h2 y hy).1 hz, rfl⟩
+  · rintro ⟨y, hy, rfl⟩
+    exact (h2 y hy.1).2 hy
+
+end Member
+
+namespace ChartData
+
+variable {X : ChartData δ}
+
+/-- **The connected parts of a glued building of a chart.** -/
+theorem connInv_glued {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (glued p hp).data.u) (ζ : (glued p hp).dom.S) (y : (NodedSurface.sigma X.Y).S) (h : ζ.1 = y.1) :
+    (glued p hp).connInv ((glued p hp).dom.pieceOf ζ) = (bld X.hB).connInv ((bld X.hB).dom.pieceOf y) :=
+  connInv_member (isMember hp) ha ζ y h
+
+/-- **The marked points of the spheres of a glued building of a chart.** -/
+theorem sphereMark_glued {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (glued p hp).data.u) : (glued p hp).data.sphereMark = pr p '' X.B.sphereMark :=
+  sphereMark_member (isMember hp) ha
 
 /-- **A glued building has a marked sphere if and only if the building at the centre has one.** -/
 theorem isMarked_glued {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (glued p hp).data.u) : (glued p hp).IsMarked ↔ (bld X.hB).IsMarked := by
-  have h1 : (glued p hp).data.mark.ncard = (bld X.hB).data.mark.ncard := congrArg (fun t => t.2.1) (type_glued hp)
+  have h1 : (glued p hp).data.sphereMark.ncard = (bld X.hB).data.sphereMark.ncard := by
+    rw [sphereMark_glued hp ha]
+    exact ncard_image_of_injOn ((MultiDisks.injOn_core (𝒟 := X.𝓕.𝔅.𝒟) (a := gluePar p.1) (X.𝓕.agrees_parO p)).mono fun y hy => X.𝓕.𝔅.free_subset_core (gluePar p.1) (Or.inl (Or.inr hy.1)))
   have h2 : ∀ c, ∃ c', (glued p hp).connInv c = (bld X.hB).connInv c' := fun c => by
     obtain ⟨ζ, rfl⟩ := (glued p hp).exists_pieceOf c
     obtain ⟨y, -, rfl⟩ := MultiDisks.exists_rep (X.𝓕.agrees_parO p) ζ

@@ -39,7 +39,7 @@ theorem Building.IsMarked.centres_spec {α : Building H 3 (δ.δ 0).δ} (h : α.
 
 /-- Points of unstable components do not lie on the marked sphere, which contains three special points. -/
 theorem Building.IsMarked.notMem_sphereSet {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) {x : α.dom.S} (hx : α.data.IsUnstable x) : x ∉ α.sphereSet := fun h0 => by
-  have h1 : α.data.special ∩ connectedComponent x = α.data.mark := by rw [h.component_eq h0, h.special_inter]
+  have h1 : α.data.special ∩ connectedComponent x = α.data.sphereMark := by rw [h.component_eq h0, h.special_inter]
   rcases hx with ⟨-, h2⟩ | ⟨-, h2⟩
   · rw [h1, h.marks] at h2; omega
   · rw [h1] at h2; exact h.nonempty_mark.ne_empty h2

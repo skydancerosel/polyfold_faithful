@@ -39,10 +39,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} {δ : WeightSequence J} [CompactSpace Q] [HasProperEmbedding E Q] {R : CRRep δ}
 
 variable (δ) in
-/-- **Partners of the charts for the replacement of the marked sphere.** For every chart `X` with one floor which is adapted to the marked sphere `C` there are a point `q`, a chart `X'` at the building with the constant map `q` on `C`, and maps of the parameters and of the forms from `X` to `X'` such that
+/-- **Partners of the charts for the replacement of the marked sphere.** For every chart `X` with one floor which is adapted to the marked sphere `C`, with constant areas of the parts near the centre, there are a point `q`, a chart `X'` at the building with the constant map `q` on `C`, and maps of the parameters and of the forms from `X` to `X'` such that
 `Λ ∘ r_q` is carried to `Λ` for all `Λ`; the map of the parameters does not depend on the map on `C`, to first order at constant maps. -/
 def HasSpherePairs : Prop :=
-  ∀ (i : CRChart δ fun _ => True) (j : Fin (i.X.B.top + 1)) (hX : i.X.IsSphereChart j), i.X.B.top = 0 → (∀ m, (bld i.X.hB).IsLevel δ m) →
+  ∀ (i : CRChart δ fun _ => True) (j : Fin (i.X.B.top + 1)) (hX : i.X.IsSphereChart j), i.X.AreaNear → i.X.B.top = 0 → (∀ m, (bld i.X.hB).IsLevel δ m) →
     ∃ (q : Q) (i' : CRChart δ fun _ => True) (P : ChartPair i i' i.X.sph), Nonempty (Building.Iso ((bld i.X.hB).setSphere hX.marked q) (bld i'.X.hB)) ∧ (∀ Λ : FormSpace δ → ℚ≥0, P.Carries (viaSphere q Λ) Λ) ∧
       ∀ (r : ℝ) (q₀ : Q), (∀ y ∈ i.X.sph, i.X.B.a y = r) → (∀ y ∈ i.X.sph, i.X.B.u y = q₀) → ∀ {U : Set (i.X.Var 0)}, IsOpen U → (0 : i.X.Var 0) ∈ U → U ⊆ i.X.varDom →
         ∀ η : E, scDeriv (E := i.X.Var) (F := i'.X.Sp) U (fun u => P.m (i.X.var u)) 0 (hX.slideOp 0 (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, RN i.X.N) i.X.L.emb q₀ η)) = 0
@@ -72,11 +72,11 @@ theorem ChartPair.carries_of_sphereFree {D : ClassData δ} (hD : D.SphereFree) (
 set_option maxHeartbeats 1000000 in
 /-- **The correction on the marked sphere** for a multisection which does not depend on the map on the marked sphere. -/
 theorem exists_eq_zero_of_sphereFree (hpairs : HasSpherePairs δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hf : R.S.A.E.IsScFredholmSectionFunctor R.F) {D : ClassData δ} (hD : D.SphereFree) (hUp : IsOpen D.Up)
-    (hover : (sphereClass R).IsOver (R.over D.Up) (pullΛ R D.Λ)) {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) {x : R.S.A.X.PObj.Level 1} (t : TrivAt R i (R.S.A.X.PObj.levelVal 1 x))
+    (hover : (sphereClass R).IsOver (R.over D.Up) (pullΛ R D.Λ)) {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) (hA : i.X.AreaNear) {x : R.S.A.X.PObj.Level 1} (t : TrivAt R i (R.S.A.X.PObj.levelVal 1 x))
     (ht : i.X.B.top = 0) (hl : ∀ m, (bld i.X.hB).IsLevel δ m) (hα : buildingClass δ (bld i.X.hB) ∈ D.Up) (hcr : SphereZero (bld i.X.hB).cr) :
     ∀ L ∈ (linearization R.F (pullΛ R D.Λ) x).support, ∀ τ : R.S.A.X.PObj.tangentFiber x, (∀ y ∈ i.X.sph, evF 0 y (show i.X.Fm 0 from t.toTriv.vec (L τ).1) = 0) →
       ∃ τ' : R.S.A.X.PObj.tangentFiber x, L τ' = L τ ∧ ∀ y ∈ i.X.sph, (endSystem δ i.X.hB).ev (ℝ × RN i.X.N) (Nat.le_succ 2) 0 y (ZSp.rest (t.coord τ').1.2.2) = 0 := by
-  obtain ⟨q, i', P, ⟨f⟩, hP, hPm⟩ := hpairs i j hX ht hl
+  obtain ⟨q, i', P, ⟨f⟩, hP, hPm⟩ := hpairs i j hX hA ht hl
   obtain ⟨r, q₀, ha, hu⟩ := hX.marked.exists_const hcr
   have hl' : ∀ m, (bld i'.X.hB).IsLevel δ m := fun m => f.isLevel_near (Building.isLevel_setSphere hX.marked q (hl m))
   obtain ⟨x', ⟨t'⟩, hx'⟩ := exists_trivAt_center (R := R) i' hl'
@@ -93,7 +93,7 @@ theorem exists_eq_zero_of_sphereFree (hpairs : HasSpherePairs δ) (hR : ⟦R⟧ 
 variable (R) in
 /-- **The local sections of a product over the components**: if `Λ` is the product over the components near the building of the chart, then its branches are locally unions of branches of the factors. The parts are `Y_k ⊔ C`, one component `Y_k` with the marked sphere `C`. -/
 def HasProductSupports : Prop :=
-  ∀ {x : R.S.A.X.PObj.Level 1} {𝒦 : Type} [Finite 𝒦] (F : UnionSetup R x 𝒦) {j : Fin (F.X.B.top + 1)}, F.X.IsSphereChart j → ∀ {U : Set (F.X.Var 0)} (G : F.GermDom U)
+  ∀ {x : R.S.A.X.PObj.Level 1} {𝒦 : Type} [Finite 𝒦] (F : UnionSetup R x 𝒦) {j : Fin (F.X.B.top + 1)}, F.X.IsSphereChart j → F.X.AreaNear → ∀ {U : Set (F.X.Var 0)} (G : F.GermDom U)
     (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hsec : IsSection R.S.A.P R.F)
     {𝒟 : Position × BClass H → ClassData δ} {Λ : FormSpace δ → ℚ≥0} (b : 𝒦 → BClass H), (∀ k, (bld (F.hC k)).cls = b k) →
     ∀ c : 𝒦 → F.X.I, (∀ k, ∀ z ∈ F.X.sph, z.1 ≠ c k) → (∀ k, range (F.e k) = {z | z.1 = c k} ∪ F.X.sph) →
@@ -182,7 +182,7 @@ theorem isReducedOntoAtPt_of_product (hpairs : HasSpherePairs δ) (hsupp : HasPr
     by_cases h1 : α.dom.pieceOf z = sphereIdx h
     · exact ⟨⟨i₀, hi₀⟩, Or.inr h1⟩
     · exact ⟨⟨_, h1⟩, Or.inl rfl⟩
-  obtain ⟨F, g, hg, hX, hXb⟩ := exists_sphereUnionSetup hxs T T.mem f₀ ht h (fun k : 𝒦 => isPart_withSphere h ht k.1) hcov fun k => (mark_subset_sphereIdx h).trans subset_union_right
+  obtain ⟨F, g, hg, hA, hAb, hX, hXb⟩ := exists_sphereUnionSetup hxs T T.mem f₀ ht h (fun k : 𝒦 => isPart_withSphere h ht k.1) hcov fun k => (mark_subset_sphereIdx h).trans subset_union_right
   choose gk hgk using hg
   -- the parts in the surface of the chart
   have hr : ∀ k z, z ∈ range (F.e k) ↔ α.dom.pieceOf (g.φ.φ z) = k.1 ∨ z ∈ F.X.sph := fun k z => by
@@ -213,7 +213,7 @@ theorem isReducedOntoAtPt_of_product (hpairs : HasSpherePairs δ) (hsupp : HasPr
     exact buildingClass_eq.2 ⟨φ.symm.trans (gk k)⟩
   have hb : ∀ k, (bld (F.hC k)).cls = (comp h ht k.1).cls := fun k => (cls_eq_of_iso (gk k)).symm
   obtain ⟨U, G, -⟩ := F.exists_germDom univ_mem
-  have hS := hsupp F (hX 0) G hR hsec (𝒟 := 𝒟) (Λ := Λ) (fun k : 𝒦 => (comp h ht k.1).cls) hb c hsph hrange (by
+  have hS := hsupp F (hX 0) hA G hR hsec (𝒟 := 𝒟) (Λ := Λ) (fun k : 𝒦 => (comp h ht k.1).cls) hb c hsph hrange (by
     have h1 : buildingClass δ (bld F.X.hB) ∈ W := by rw [show buildingClass δ (bld F.X.hB) = buildingClass δ α from buildingClass_eq.2 ⟨g⟩, ← hα]; exact hxW
     filter_upwards [F.tendsto_var.eventually (F.full.eventually_class_mem hW h1)] with u h2 hu h' ht'
     refine hprod _ h' ht' ?_
@@ -229,7 +229,7 @@ theorem isReducedOntoAtPt_of_product (hpairs : HasSpherePairs δ) (hsupp : HasPr
     exact h2
   · obtain ⟨d1, d2, d3, d4, -⟩ := hD k.1 k.2
     have hl : ∀ m, (bld (F.hC k)).IsLevel δ m := fun m => (gk k).isLevel ((isPart_withSphere h ht k.1).isBuilding (f₀.isLevel (T.isLevel_of_smooth T.mem hxs m)) (by omega) (δ.δ m).pos)
-    exact exists_eq_zero_of_sphereFree hpairs hR hf d1 d2 d3 (hXb k 0) (F.tb k) (F.𝔮 k).top hl (by rw [show buildingClass δ (bld (F.Xb k).hB) = buildingClass δ (comp h ht k.1) from buildingClass_eq.2 ⟨gk k⟩]; exact d4) (sphereZero_cr_iso (gk k) (sphereZero_comp_cr h ht hz k.1))
+    exact exists_eq_zero_of_sphereFree hpairs hR hf d1 d2 d3 (hXb k 0) (hAb k) (F.tb k) (F.𝔮 k).top hl (by rw [show buildingClass δ (bld (F.Xb k).hB) = buildingClass δ (comp h ht k.1) from buildingClass_eq.2 ⟨gk k⟩]; exact d4) (sphereZero_cr_iso (gk k) (sphereZero_comp_cr h ht hz k.1))
 
 attribute [local instance] markedDataKeys
 

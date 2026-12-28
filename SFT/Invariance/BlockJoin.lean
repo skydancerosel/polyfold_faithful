@@ -266,19 +266,19 @@ end Join
 
 /-! ## 4. The marked sphere -/
 
-/-- **A building which contains a part with a marked sphere on one floor**, no other marked points, and a point off the trivial cylinders in every connected part, has a marked sphere. -/
-theorem isMarked_of_agree [CompactSpace Q] {w : Building H 3 (δ.δ 0).δ} {ι : w.dom.S → α.dom.S} {s : ℕ} (hA : BuildingData.Agree ι w.data α.data s) (hw : w.IsMarked) (hm : α.data.mark ⊆ range ι)
-    (hc : ∀ x, ∃ y, α.dom.pieceOf y = α.dom.pieceOf x ∧ ¬ α.data.IsTrivialCyl y) : α.IsMarked ∧ ∀ x ∈ α.data.mark, α.data.floor x = w.sphereFloor + s := by
+/-- **A building which contains a part with a marked sphere on one floor**, no other connected part with the invariant of the sphere, and a point off the trivial cylinders in every connected part, has a marked sphere. -/
+theorem isMarked_of_agree [CompactSpace Q] {w : Building H 3 (δ.δ 0).δ} {ι : w.dom.S → α.dom.S} {s : ℕ} (hA : BuildingData.Agree ι w.data α.data s) (hw : w.IsMarked) (hm : α.data.sphereMark ⊆ range ι)
+    (hc : ∀ x, ∃ y, α.dom.pieceOf y = α.dom.pieceOf x ∧ ¬ α.data.IsTrivialCyl y) : α.IsMarked ∧ ∀ x ∈ α.data.sphereMark, α.data.floor x = w.sphereFloor + s := by
   have hB := α.isBuilding
   have hC := w.isBuilding
   obtain ⟨x, hx, -, hsp, hcx, hi⟩ := hw.exists_sphere le_rfl (δ.δ 0).pos
-  have him : ι '' w.data.mark = α.data.mark := by
+  have him : ι '' w.data.sphereMark = α.data.sphereMark := by
     ext y
     constructor
-    · rintro ⟨z, hz, rfl⟩; exact (hA.mark z).2 hz
+    · rintro ⟨z, hz, rfl⟩; exact (hA.sphereMark z).2 hz
     · intro hy
       obtain ⟨z, rfl⟩ := hm hy
-      exact ⟨z, (hA.mark z).1 hy, rfl⟩
+      exact ⟨z, (hA.sphereMark z).1 hy, rfl⟩
   refine ⟨⟨?_, ?_, fun c P hcP => ?_⟩, fun y hy => ?_⟩
   · rw [← him, ncard_image_of_injective _ hA.emb.injective]; exact hw.marks
   · have hl : LocallyConnectedSpace w.dom.S := ChartedSpace.locallyConnectedSpace E2 w.dom.S
@@ -290,11 +290,11 @@ theorem isMarked_of_agree [CompactSpace Q] {w : Building H 3 (δ.δ 0).δ} {ι :
     have h3 : ∀ y ∈ connectedComponent x, y ∉ w.data.punct := fun y hy h4 => by
       have h6 : y ∈ w.data.special ∩ connectedComponent x := ⟨BuildingData.punct_subset_special h4, hy⟩
       rw [hsp] at h6
-      exact notMem_punct_of_mark h6 h4
+      exact notMem_punct_of_mark h6.1 h4
     have h4 : ∀ y ∈ connectedComponent x, y ∉ w.dom.nodalPts := fun y hy h5 => by
       have h6 : y ∈ w.data.special ∩ connectedComponent x := ⟨Or.inr h5, hy⟩
       rw [hsp] at h6
-      exact disjoint_left.1 hC.free_nodal (Or.inl (Or.inr h6)) h5
+      exact disjoint_left.1 hC.free_nodal (Or.inl (Or.inr h6.1)) h5
     have h5 : ∀ a b, s(a, b) ∈ α.dom.nodes → a ∈ ι '' connectedComponent x → b ∈ ι '' connectedComponent x := fun a b hab ha => by
       obtain ⟨y, hy, rfl⟩ := ha
       obtain ⟨-, h7⟩ := hA.mem_nodalPts α.isBuilding (h3 y hy) (h4 y hy)
@@ -329,37 +329,57 @@ variable [CompactSpace Q] {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0
 
 include nv nu in
 /-- **The block below, a curve above.** -/
-theorem isMarked_join_low (hw : v.IsMarked) (h0 : u.data.mark = ∅) : (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).IsMarked ∧ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor = 0 := by
+theorem isMarked_join_low (hw : v.IsMarked) (h0 : u.data.sphereMark = ∅) : (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).IsMarked ∧ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor = 0 := by
   obtain ⟨h1, h2⟩ := isMarked_of_agree (agree_joinLow hv hu M) hw (fun x hx => by
     rcases join_cases hv hu M x with h | ⟨y, rfl⟩ | h
     · exact h
-    · exact (h0 ▸ (((agree_joinUpp hv hu M).mark y).1 hx) : y ∈ (∅ : Set _)).elim
-    · exact (notMem_mark_of_isTrivialCyl h hx).elim) (exists_not_trivial_join hv hu M nv nu)
+    · exact (h0 ▸ (((agree_joinUpp hv hu M).sphereMark y).1 hx) : y ∈ (∅ : Set _)).elim
+    · exact (notMem_mark_of_isTrivialCyl h hx.1).elim) (exists_not_trivial_join hv hu M nv nu)
   obtain ⟨x, hx, -⟩ := h1.exists_sphere le_rfl (δ.δ 0).pos
   refine ⟨h1, (h1.floor_eq hx).symm.trans ((h2 x hx).trans ?_)⟩
   exact Nat.le_zero.1 (v.sphereFloor_le.trans hv.le)
 
 include nv nu in
 /-- **A curve below, the block above.** -/
-theorem isMarked_join_upp (hw : u.IsMarked) (h0 : v.data.mark = ∅) : (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).IsMarked ∧ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor = 1 := by
+theorem isMarked_join_upp (hw : u.IsMarked) (h0 : v.data.sphereMark = ∅) : (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).IsMarked ∧ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).sphereFloor = 1 := by
   obtain ⟨h1, h2⟩ := isMarked_of_agree (agree_joinUpp hv hu M) hw (fun x hx => by
     rcases join_cases hv hu M x with ⟨y, rfl⟩ | h | h
-    · exact (h0 ▸ (((agree_joinLow hv hu M).mark y).1 hx) : y ∈ (∅ : Set _)).elim
+    · exact (h0 ▸ (((agree_joinLow hv hu M).sphereMark y).1 hx) : y ∈ (∅ : Set _)).elim
     · exact h
-    · exact (notMem_mark_of_isTrivialCyl h hx).elim) (exists_not_trivial_join hv hu M nv nu)
+    · exact (notMem_mark_of_isTrivialCyl h hx.1).elim) (exists_not_trivial_join hv hu M nv nu)
   obtain ⟨x, hx, -⟩ := h1.exists_sphere le_rfl (δ.δ 0).pos
   refine ⟨h1, (h1.floor_eq hx).symm.trans ((h2 x hx).trans ?_)⟩
   exact congrArg (· + 1) (Nat.le_zero.1 (u.sphereFloor_le.trans hu.le))
 
+/-- The number of all marked points, if they lie on the lower floor. -/
+theorem ncard_mark_join_low (h0 : u.data.mark = ∅) : (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.mark.ncard = v.data.mark.ncard := by
+  have hA := agree_joinLow hv hu M
+  rw [← ncard_image_of_injective _ hA.emb.injective]
+  refine congrArg ncard (Subset.antisymm (fun x hx => ?_) (image_subset_iff.2 fun y hy => (hA.mark y).2 hy))
+  rcases join_cases hv hu M x with ⟨y, rfl⟩ | ⟨y, rfl⟩ | h
+  · exact ⟨y, (hA.mark y).1 hx, rfl⟩
+  · exact (h0 ▸ (((agree_joinUpp hv hu M).mark y).1 hx) : y ∈ (∅ : Set _)).elim
+  · exact (notMem_mark_of_isTrivialCyl h hx).elim
+
+/-- The number of all marked points, if they lie on the upper floor. -/
+theorem ncard_mark_join_upp (h0 : v.data.mark = ∅) : (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.mark.ncard = u.data.mark.ncard := by
+  have hA := agree_joinUpp hv hu M
+  rw [← ncard_image_of_injective _ hA.emb.injective]
+  refine congrArg ncard (Subset.antisymm (fun x hx => ?_) (image_subset_iff.2 fun y hy => (hA.mark y).2 hy))
+  rcases join_cases hv hu M x with ⟨y, rfl⟩ | ⟨y, rfl⟩ | h
+  · exact (h0 ▸ (((agree_joinLow hv hu M).mark y).1 hx) : y ∈ (∅ : Set _)).elim
+  · exact ⟨y, (hA.mark y).1 hx, rfl⟩
+  · exact (notMem_mark_of_isTrivialCyl h hx).elim
+
 /-- The value of the marked sphere of a joined building is the one of the block. -/
-theorem hasMarkValue_join_iff {q : Q} : (∀ x ∈ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.mark, (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.u x = q) ↔ (∀ x ∈ v.data.mark, v.data.u x = q) ∧ ∀ x ∈ u.data.mark, u.data.u x = q := by
+theorem hasMarkValue_join_iff {q : Q} : (∀ x ∈ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.sphereMark, (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.u x = q) ↔ (∀ x ∈ v.data.sphereMark, v.data.u x = q) ∧ ∀ x ∈ u.data.sphereMark, u.data.u x = q := by
   have hA := agree_joinLow hv hu M
   have hB := agree_joinUpp hv hu M
-  refine ⟨fun h => ⟨fun x hx => (hA.u x).trans (h _ ((hA.mark x).2 hx)), fun x hx => (hB.u x).trans (h _ ((hB.mark x).2 hx))⟩, fun ⟨h1, h2⟩ x hx => ?_⟩
+  refine ⟨fun h => ⟨fun x hx => (hA.u x).trans (h _ ((hA.sphereMark x).2 hx)), fun x hx => (hB.u x).trans (h _ ((hB.sphereMark x).2 hx))⟩, fun ⟨h1, h2⟩ x hx => ?_⟩
   rcases join_cases hv hu M x with ⟨y, rfl⟩ | ⟨y, rfl⟩ | h
-  · exact (hA.u y).symm.trans (h1 y ((hA.mark y).1 hx))
-  · exact (hB.u y).symm.trans (h2 y ((hB.mark y).1 hx))
-  · exact (notMem_mark_of_isTrivialCyl h hx).elim
+  · exact (hA.u y).symm.trans (h1 y ((hA.sphereMark y).1 hx))
+  · exact (hB.u y).symm.trans (h2 y ((hB.sphereMark y).1 hx))
+  · exact (notMem_mark_of_isTrivialCyl h hx.1).elim
 
 end Join
 

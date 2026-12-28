@@ -99,7 +99,7 @@ theorem exists_iso (k : P.y.floorPieces) : ∃ g : Building.Iso (P.y.piece k) (B
 end PieceOver
 
 /-- **The pieces of a part which contains the marked sphere**, for the partitions with one block. -/
-theorem exists_pieceOver (hm : p.IsMarked) (hP : p.data.mark ⊆ P.W) (hy : P.y.IsMarked) : letI := p.blockPartition; letI := P.y.blockPartition
+theorem exists_pieceOver (hm : p.IsMarked) (hP : p.data.sphereMark ⊆ P.W) (hy : P.y.IsMarked) : letI := p.blockPartition; letI := P.y.blockPartition
     ∃ f : P.y.floorPieces → p.floorPieces, P.PieceOver f ∧ f none = none ∧ (∀ k, Position.of P.y.sphereFloor (pieceFloor k) = Position.of p.sphereFloor (pieceFloor (f k))) ∧ ∀ k, k ≠ none → f k ≠ none ∧ P.over (f k) = univ ∧ (p.piece (f k)).cls.IsConn := by
   classical
   obtain ⟨g, g1, g2, g3⟩ := P.piecesOfPart

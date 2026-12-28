@@ -51,7 +51,7 @@ theorem key_none (y : Building H 3 (δ.δ 0).δ) (b : BClass H) : (markedDataKey
 
 /-- **The key of a part `P` of a product of solutions which contains the marked sphere is not empty**, and if it is earlier than the key of `p`, then `P.y` is a solution for its key. -/
 theorem key_of_partData (hc : ModuliCompact δ) {p : Building H 3 (δ.δ 0).δ} {b : BClass H} (h : EarlierGood R stdRho 𝒟 ((.block, b) : Position × BClass H))
-    (hS : ∀ b', ¬ Position.Empty δ .block b' → DataKeys.Lt δ ((.block, b') : Position × BClass H) (.block, b) → HasBlockSols 𝒟 b') (hs : (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H)) (P : PartData p) (hP : p.data.mark ⊆ P.W) (hy : P.y.IsMarked) :
+    (hS : ∀ b', ¬ Position.Empty δ .block b' → DataKeys.Lt δ ((.block, b') : Position × BClass H) (.block, b) → HasBlockSols 𝒟 b') (hs : (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H)) (P : PartData p) (hP : p.data.sphereMark ⊆ P.W) (hy : P.y.IsMarked) :
     ¬ Position.Empty δ .block P.y.cls ∧ (DataKeys.Lt δ ((.block, P.y.cls) : Position × BClass H) (.block, b) → (buildingClass δ P.y, t) ∈ (𝒟 (.block, P.y.cls)).sols) := by
   obtain ⟨k1, -, k3, k4⟩ := mem_prodSols.1 hs
   have hm : p.IsMarked := k1.1 rfl
@@ -61,7 +61,7 @@ theorem key_of_partData (hc : ModuliCompact δ) {p : Building H 3 (δ.δ 0).δ} 
   have hn : ∀ x y, s(x, y) ∈ p.block.dom.nodes → x ∈ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W → y ∈ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x y hxy hx => by
     refine hp.node x y ⟨hxy, ?_⟩ hx
     rw [show p.block.data.floor x = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le x).trans (top_floorBlock _).le), show p.block.data.floor y = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le y).trans (top_floorBlock _).le)]
-  have hW : p.block.data.mark ⊆ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x hx => hP ((hA.mark x).2 hx)
+  have hW : p.block.data.sphereMark ⊆ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x hx => hP ((hA.sphereMark x).2 hx)
   have hC : (Building.part hp).IsMarked := hy.isMarked_block.iso f le_rfl (δ.δ 0).pos (δ.δ 0).lt
   have htC : (Building.part hp).data.top = 0 := Nat.sub_self _
   -- the block of `p`

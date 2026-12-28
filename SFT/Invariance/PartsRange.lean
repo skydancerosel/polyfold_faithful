@@ -12,7 +12,7 @@ Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07
 
 * `exists_finite_meets`: a finite set off a given finite set, which meets every component.
 * **`partsVisiblyNear_range`**: every part `S` with one floor of `Ψ(x)`, `x` near the centre, is the set of the points `[y]`, `y` over a part `P` of the cover, and it is visibly near this `P`.
-* `isMarked_y_of_range`: if `Ψ(x)` has one floor and a marked sphere and `S` contains the marked points, then `P.y` has a marked sphere.
+* `isMarked_y_of_range`: if `Ψ(x)` has one floor and a marked sphere and `S` contains the marked points of the sphere, then `P.y` has a marked sphere.
 -/
 
 set_option autoImplicit false
@@ -50,7 +50,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 /-- **All parts of the buildings near `p` are the points over parts of `p`**, and visibly near them. As `partsVisiblyNear`; the part `S` is the set of all `[y]` for `y` in the domain over `P`. -/
 theorem partsVisiblyNear_range {Φ : Building.Iso p (X.glued X.center X.center_mem)} (hcyl : p.CylHolomorphic) {a : BClass H} (𝒞 : PartCover Φ a) (ℓ : ℝ) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m),
-      ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ S = X.pr x '' (partSet Φ (𝒞.P i) ∩ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1)) ∧ (𝒞.partChart i).VisiblyNear hx hS ℓ ∧
+      ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ S = X.pr x '' (partSet Φ (𝒞.P i) ∩ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1)) ∧ (𝒞.partChart i).VisiblyNear hx hS ℓ ∧
         ((X.glued x hx).restrict le_rfl (δ.δ 0).pos hS).data.partInv univ = (𝒞.P i).y.data.partInv univ := by
   have hZ : (X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts).Finite := X.hB.finite_punct.union (NodedSurface.sigma X.Y).finite_nodalPts
   have : LocallyConnectedSpace (NodedSurface.sigma X.Y).S := ChartedSpace.locallyConnectedSpace E2 _
@@ -76,9 +76,9 @@ theorem partsVisiblyNear_range {Φ : Building.Iso p (X.glued X.center X.center_m
   · rintro ⟨y, ⟨b1, b2⟩, rfl⟩
     exact (hA' y b2).2 b1
 
-/-- **A part of `p` which contains the marked points and lies under a part of a building with a marked sphere and one floor has a marked sphere.** Let `Ψ(x)` have one floor, a marked sphere, and components with the areas of the components at the centre. If the points over `P` are an open and closed subset `S` of `Ψ(x)`, then `P.y` has a marked sphere: a connected piece of `P.y` of trivial cylinders only would give a trivial cylinder in `Ψ(x)`. -/
+/-- **A part of `p` which contains the marked points of the sphere and lies under a part of a building with a marked sphere and one floor has a marked sphere.** Let `Ψ(x)` have one floor, a marked sphere, and components with the areas of the components at the centre. If the points over `P` are an open and closed subset `S` of `Ψ(x)`, then `P.y` has a marked sphere: a connected piece of `P.y` of trivial cylinders only would give a trivial cylinder in `Ψ(x)`. -/
 theorem isMarked_y_of_range {Φ : Building.Iso p (X.glued X.center X.center_mem)} (hp : p.IsMarked) {x : X.Sp 0} (hx : x ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO x) H X.B.u (X.glued x hx).data.u) (h : (X.glued x hx).IsMarked) (ht : (X.glued x hx).data.top = 0)
-    (P : PartData p) (hP : p.data.mark ⊆ P.W) {S : Set (X.glued x hx).dom.S} (hS : ∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ P) : P.y.IsMarked := by
+    (P : PartData p) (hP : p.data.sphereMark ⊆ P.W) {S : Set (X.glued x hx).dom.S} (hS : ∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ P) : P.y.IsMarked := by
   have hk := X.𝓕.agrees_parO x
   refine P.isMarked_y hp hP fun A hA hAc hAne hAn => ?_
   by_contra hn

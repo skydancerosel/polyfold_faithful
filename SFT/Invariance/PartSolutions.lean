@@ -42,13 +42,13 @@ namespace Building
 variable {α : Building H 3 (δ.δ 0).δ}
 
 /-- **The parts `b_i ⊔ c` of a part which contains the marked sphere** are parts `b_i ⊔ c` of the building. -/
-theorem nonempty_iso_comp_part (h : α.IsMarked) (ht : α.data.top = 0) {W : Set α.dom.S} (hp : α.data.IsPart W 0 0) (hn : ∀ x y, s(x, y) ∈ α.dom.nodes → x ∈ W → y ∈ W) (hW : α.data.mark ⊆ W) (h' : (Building.part hp).IsMarked) (ht' : (Building.part hp).data.top = 0) (z : (Building.part hp).dom.S) :
+theorem nonempty_iso_comp_part (h : α.IsMarked) (ht : α.data.top = 0) {W : Set α.dom.S} (hp : α.data.IsPart W 0 0) (hn : ∀ x y, s(x, y) ∈ α.dom.nodes → x ∈ W → y ∈ W) (hW : α.data.sphereMark ⊆ W) (h' : (Building.part hp).IsMarked) (ht' : (Building.part hp).data.top = 0) (z : (Building.part hp).dom.S) :
     Nonempty (Iso (comp h' ht' ((Building.part hp).dom.pieceOf z)) (comp h ht (α.dom.pieceOf (Building.partIncl hp z)))) ∧ ((Building.part hp).dom.pieceOf z = sphereIdx h' ↔ α.dom.pieceOf (Building.partIncl hp z) = sphereIdx h) := by
   have hA := agree_part hp
   have hr : range (Building.partIncl hp) = W := α.dom.range_incl hp.clopen
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   obtain ⟨x, rfl⟩ := hr.superset (hW hx)
-  have hx' : x ∈ (Building.part hp).data.mark := (hA.mark x).1 hx
+  have hx' : x ∈ (Building.part hp).data.sphereMark := (hA.sphereMark x).1 hx
   have hs : ∀ w, (Building.part hp).dom.pieceOf w = sphereIdx h' ↔ α.dom.pieceOf (Building.partIncl hp w) = sphereIdx h := fun w => by
     rw [← pieceOf_eq_sphereIdx h' hx', ← pieceOf_eq_sphereIdx h hx]
     exact (pieceOf_partIncl_iff hp hn w x).symm
@@ -100,7 +100,7 @@ theorem agree_floor {W : Set P.y.dom.S} {j m : ℕ} (hW : P.y.data.IsPart W j j)
     exact ⟨z', congrArg P.ε hz'⟩
   · rw [(Building.part hW).isBuilding.angle_empty z z' fun h => by have := h.2; rw [h0, h0] at this; omega, p.isBuilding.angle_empty _ _ fun h => by have := h.2; rw [hf, hf] at this; omega, preimage_empty]
 
-variable {P} (hm : p.IsMarked) (hP : p.data.mark ⊆ P.W)
+variable {P} (hm : p.IsMarked) (hP : p.data.sphereMark ⊆ P.W)
 include hm hP
 
 /-- The floors of `P.y` lie below, on or above the floor of the marked sphere, as in `p`. -/
@@ -109,7 +109,7 @@ theorem position_floor (hy : P.y.IsMarked) (z : P.y.dom.S) : Position.of P.y.sph
   obtain ⟨x, hx, -⟩ := hy.exists_sphere le_rfl (δ.δ 0).pos
   have h1 : p.data.Kept P.W (p.data.floor (P.ε z)) := (hD.range.subset ⟨z, rfl⟩).2.2
   have h2 : p.data.Kept P.W (p.data.floor (P.ε x)) := (hD.range.subset ⟨x, rfl⟩).2.2
-  rw [← hy.floor_eq hx, ← hm.floor_eq ((hD.mark x).2 hx), hD.floor, hD.floor]
+  rw [← hy.floor_eq hx, ← hm.floor_eq ((hD.mem_sphereMark P.range p.isBuilding P.y.isBuilding le_rfl (δ.δ 0).pos x).2 hx), hD.floor, hD.floor]
   rcases lt_trichotomy (p.data.floor (P.ε z)) (p.data.floor (P.ε x)) with h | h | h
   · rw [Position.of_lt h, Position.of_lt (BuildingData.rank_lt h h1)]
   · rw [h, Position.of_self, Position.of_self]
@@ -121,7 +121,7 @@ theorem isPart_block : p.block.data.IsPart (Building.partIncl (p.isPart_floorPar
   · refine P.range.node _ _ ⟨(hA.nodes x y).2 hxy, ?_⟩ hx
     rw [hA.floor, hA.floor, show p.block.data.floor x = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le x).trans (top_floorBlock _).le), show p.block.data.floor y = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le y).trans (top_floorBlock _).le)]
   · obtain ⟨x, hx, -⟩ := hm.isMarked_block.exists_sphere le_rfl (δ.δ 0).pos
-    exact ⟨x, hP ((hA.mark x).2 hx)⟩
+    exact ⟨x, hP ((hA.sphereMark x).2 hx)⟩
 
 /-- **The block of `P.y` is the part of the block of `p` over `P`.** -/
 theorem nonempty_iso_block (hy : P.y.IsMarked) : Nonempty (Building.Iso P.y.block (Building.part (isPart_block hm hP))) := by
@@ -180,7 +180,7 @@ theorem block_mem_sols {y : Building H 3 (δ.δ 0).δ} (hy : (buildingClass δ y
     exact h2
 
 /-- **The solutions among the parts of `p`, from one part `P` which contains the marked sphere.** Let `P.y` be a solution for its key. Then `p` is holomorphic on the marked sphere; the pieces of `p` in `P` off the floor of the sphere are solutions for their positions; and the parts `b_i ⊔ c` of the block of `p` with `b_i` in `P` are solutions. -/
-theorem isBlockSol_of_partData {p : Building H 3 (δ.δ 0).δ} (hm : p.IsMarked) (P : PartData p) (hP : p.data.mark ⊆ P.W) (hs : (buildingClass δ P.y, t) ∈ (𝒟 (.block, P.y.cls)).sols) (hg : IsGood R stdRho 𝒟 ((.block, P.y.cls) : Position × BClass H)) (hS : HasBlockSols 𝒟 P.y.block.cls) :
+theorem isBlockSol_of_partData {p : Building H 3 (δ.δ 0).δ} (hm : p.IsMarked) (P : PartData p) (hP : p.data.sphereMark ⊆ P.W) (hs : (buildingClass δ P.y, t) ∈ (𝒟 (.block, P.y.cls)).sols) (hg : IsGood R stdRho 𝒟 ((.block, P.y.cls) : Position × BClass H)) (hS : HasBlockSols 𝒟 P.y.block.cls) :
     t ∈ Icc (0 : ℝ) 1 ∧ SphereZero p.block.cr ∧ (∀ b : p.floorPieces, pieceFloor b ≠ p.sphereFloor → pieceSet b ⊆ P.W → (buildingClass δ (p.piece b), t) ∈ (𝒟 (.of p.sphereFloor (pieceFloor b), (p.piece b).cls)).sols) ∧
       ∀ x : p.block.dom.S, Building.partIncl (p.isPart_floorPart p.sphereFloor_le) x ∈ P.W → p.block.dom.pieceOf x ≠ sphereIdx hm.isMarked_block →
         (buildingClass δ (comp hm.isMarked_block (top_floorBlock _) (p.block.dom.pieceOf x)), t) ∈ (𝒟 (.block, (comp hm.isMarked_block (top_floorBlock _) (p.block.dom.pieceOf x)).cls)).sols := by
@@ -189,7 +189,7 @@ theorem isBlockSol_of_partData {p : Building H 3 (δ.δ 0).δ} (hm : p.IsMarked)
   have hA := agree_part (p.isPart_floorPart p.sphereFloor_le)
   obtain ⟨f⟩ := P.nonempty_iso_block hm hP hy
   have hp := PartData.isPart_block hm hP
-  have hW : p.block.data.mark ⊆ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x hx => hP ((hA.mark x).2 hx)
+  have hW : p.block.data.sphereMark ⊆ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x hx => hP ((hA.sphereMark x).2 hx)
   have hn : ∀ x y, s(x, y) ∈ p.block.dom.nodes → x ∈ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W → y ∈ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x y hxy hx => by
     refine hp.node x y ⟨hxy, ?_⟩ hx
     rw [show p.block.data.floor x = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le x).trans (top_floorBlock _).le), show p.block.data.floor y = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le y).trans (top_floorBlock _).le)]

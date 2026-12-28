@@ -8,7 +8,7 @@ import SFT.Perturbation.CollarExistsBranch
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.3 and 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 8.1 and 14, §18.3.
 
-Let `B` be a building with one floor on `⨆ Y_c`, `c ∈ I`, whose marked points lie on `Y_{c₀}`, and `p` a point of the chart at `B` near the centre for which the building `Ψ(p)` has a marked sphere.
+Let `B` be a building with one floor on `⨆ Y_c`, `c ∈ I`, whose marked points of the sphere lie on `Y_{c₀}`, and `p` a point of the chart at `B` near the centre for which the building `Ψ(p)` has a marked sphere.
 
 * `ChartData.idxEquiv p : I ≃ connected parts of Ψ(p)`; it maps `c₀` to the marked sphere (`PreChart.UnionFam.idxEquiv_sphere`).
 * `PreChart.UnionFam.nonempty_iso_comp`: the part of `Ψ(p)` which consists of the component `c` and the marked sphere is the building `Ψ(q)` of the chart at `Y_c ⊔ Y_{c₀}`; **`PreChart.UnionFam.formClass_comp`**: the restriction of a form along `Ψ(p)` to this part is its restriction in the charts.
@@ -113,15 +113,13 @@ variable {c₀ : I}
 
 section Marked
 
-variable (hm : ∀ x ∈ B.mark, x.1 = c₀) {hp : p ∈ (D.chart S).O} (h : (ChartData.glued p hp).IsMarked)
+variable {hp : p ∈ (D.chart S).O} (hm : ∀ x ∈ (ChartData.glued p hp).data.sphereMark, x.1 = c₀) (h : (ChartData.glued p hp).IsMarked)
 include hm
 
 theorem idxEquiv_sphere : ChartData.idxEquiv hp c₀ = sphereIdx h := by
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   rw [← pieceOf_eq_sphereIdx h hx]
-  rw [ChartData.mark_glued (X := D.chart S) hp] at hx
-  obtain ⟨y, hy, rfl⟩ := hx
-  exact ((ChartData.pieceOf_eq_idx (X := D.chart S) hp _ c₀).2 (hm y hy)).symm
+  exact ((ChartData.pieceOf_eq_idx (X := D.chart S) hp _ c₀).2 (hm x hx)).symm
 
 theorem idxEquiv_ne {c : I} (hc : c ≠ c₀) : ChartData.idxEquiv (X := D.chart S) hp c ≠ sphereIdx h := fun h1 => hc ((ChartData.idxEquiv (X := D.chart S) hp).injective (h1.trans (idxEquiv_sphere hm h).symm))
 

@@ -125,12 +125,12 @@ theorem core_repl (h1 : D₁.φ = D.φ) (b : K) : D₁.core b = D.core b := by
   rw [h2, h1]; rfl
 
 /-- **The collar formula for `α` and for the building with a constant marked sphere.** If the values of the pieces do not depend on the map on the marked sphere, and vanish for forms which are not `0` on it, then the same holds for `α`. -/
-theorem collarValue_repl (hD : D.IsExact N) (hL : 0 < L) (hα : α.IsMarked) (hβ : ∀ b, (β b).IsMarked ∨ (β b).data.mark = ∅) (h0 : D₁.Θ = D.Θ) (h1 : D₁.φ = D.φ) {Λb : K → FormSpace δ → ℚ≥0} (hΛ : ∀ b, ∀ e : (β b).Forms, viaSphere q (Λb b) (formClass (β b) e) = Λb b (formClass (β b) e))
+theorem collarValue_repl (hD : D.IsExact N) (hL : 0 < L) (hα : α.IsMarked) (hβ : ∃ b, (β b).IsMarked) (h0 : D₁.Θ = D.Θ) (h1 : D₁.φ = D.φ) {Λb : K → FormSpace δ → ℚ≥0} (hΛ : ∀ b, ∀ e : (β b).Forms, viaSphere q (Λb b) (formClass (β b) e) = Λb b (formClass (β b) e))
     {Λ : FormSpace δ → ℚ≥0} {e : α.Forms} {x : ℚ≥0} (hx : D.IsCollarValue Λb e x) (h' : ∀ e' : (repl q α).Forms, D₁.IsCollarValue Λb e' (Λ (formClass (repl q α) e'))) : x = viaSphere q Λ (formClass α e) := by
   classical
   obtain ⟨e', he'⟩ := exists_replForm q e
   have hcore : ∀ b, ∀ y ∈ (β b).replSet, y ∈ D.core b := fun b y hy c hc hp => absurd hp (Decomposition.notMem_disc isClopen_replSet (fun _ => notMem_punct_of_replSet) hy hc)
-  have hmem : ∀ b, ∀ y ∈ D.core b, (D.Θ ⟨b, y⟩ ∈ α.replSet ↔ y ∈ (β b).replSet) := fun b y hy => hD.mem_replSet_iff hL hα hβ (D.core_shallow (by linarith) hy)
+  have hmem : ∀ b, ∀ y ∈ D.core b, (D.Θ ⟨b, y⟩ ∈ α.replSet ↔ y ∈ (β b).replSet) := fun b y hy => hD.mem_replSet_iff hL isStraightening_stdRho hα hβ (D.core_shallow (by linarith) hy)
   rw [viaSphere_repl Λ he']
   by_cases hz : ∀ y ∈ α.replSet, e.down.1 y = 0
   · rw [if_pos hz]
@@ -190,11 +190,9 @@ theorem collarValue_repl (hD : D.IsExact N) (hL : 0 < L) (hα : α.IsMarked) (h�
       rw [hx.1 eb heb]
       push Not at hz
       obtain ⟨y, hy, hne⟩ := hz
-      obtain ⟨x, hxm⟩ := hα.nonempty_mark
-      obtain ⟨b, z, hzm, -⟩ := (hD.mark x).1 hxm
-      have hb : (β b).IsMarked := (hβ b).resolve_right fun h2 => by rw [h2] at hzm; exact hzm
+      obtain ⟨b, hb⟩ := hβ
       have h2 := hy.2
-      rw [← hD.image_sphereSet hL hα hb] at h2
+      rw [← hD.image_sphereSet hL isStraightening_stdRho hα hb] at h2
       obtain ⟨w, hw, rfl⟩ := h2
       have hw' : w ∈ (β b).replSet := ⟨hb, hw⟩
       refine Finset.prod_eq_zero (Finset.mem_univ b) ?_
@@ -243,14 +241,14 @@ variable [P : p.Partition] {q : Q} {db : p.floorPieces → DiscFam δ} {V : p.fl
 
 /-- **The values of the collar formula** at `γ` and at `repl q γ`. -/
 theorem PairAt.collar {Λb : p.floorPieces → FormSpace δ → ℚ≥0} {Λ₁ Λ : FormSpace δ → ℚ≥0} (h : PairAt q db V (fun {_ _ α} D => ∀ e : α.Forms, D.IsCollarValue Λb e (Λ₁ (formClass α e))) (fun {_ _ α} D => ∀ e : α.Forms, D.IsCollarValue Λb e (Λ (formClass α e))) γ)
-    (hV : ∀ b, ∀ β ∈ V b, β.IsMarked ∨ β.data.mark = ∅) (hΛ : ∀ b, ∀ β ∈ V b, ∀ e : β.Forms, viaSphere q (Λb b) (formClass β e) = Λb b (formClass β e)) (e : γ.Forms) : Λ₁ (formClass γ e) = viaSphere q Λ (formClass γ e) := by
+    (hV : ∃ b, ∀ β ∈ V b, β.IsMarked) (hΛ : ∀ b, ∀ β ∈ V b, ∀ e : β.Forms, viaSphere q (Λb b) (formClass β e) = Λb b (formClass β e)) (e : γ.Forms) : Λ₁ (formClass γ e) = viaSphere q Λ (formClass γ e) := by
   obtain ⟨L, α, Ψ, β, N, D, D₁, α', β', N', D', Ξ, F, hL, hα, hD, hG, hβ, hD₁, h0, h1, hP, hD', hG', T, hA, ⟨T'⟩⟩ := h
   have h2 : ∀ e' : (repl q α).Forms, D₁.IsCollarValue Λb e' (Λ (formClass (repl q α) e')) := fun e' => by
     have h3 := T'.isCollarValue (hD'.mdifferentiableAt hL.le) (hD₁.mdifferentiableAt hL.le) (hG' (Ξ.symm.actCLE e'))
     have h4 : Ξ.actCLE (Ξ.symm.actCLE e') = e' := by
       rw [← Building.Iso.actCLE_trans, show Ξ.symm.trans Ξ = Building.Iso.refl _ from Building.Iso.ext (by ext x; exact Ξ.φ.φ_symm_apply x), Building.Iso.actCLE_refl]
     rwa [h4, formClass_iso] at h3
-  have h3 := collarValue_repl hD hL hα (fun b => hV b _ (hβ b)) h0 h1 (fun b => hΛ b _ (hβ b)) (hG (Ψ.symm.actCLE e)) h2
+  have h3 := collarValue_repl hD hL hα (hV.imp fun b h => h _ (hβ b)) h0 h1 (fun b => hΛ b _ (hβ b)) (hG (Ψ.symm.actCLE e)) h2
   rwa [formClass_iso] at h3
 
 /-- **The discs** at `γ` and at `repl q γ`. -/

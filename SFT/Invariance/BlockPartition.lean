@@ -35,7 +35,7 @@ namespace Building
 
 /-! ## 1. The partition -/
 
-/-- **The partition of the floors with one block**: the part `none` consists of the components of the floor of the marked points which are not trivial cylinders; the other parts are the connected pieces of the other floors. It is not an instance. -/
+/-- **The partition of the floors with one block**: the part `none` consists of the components of the floor of the marked sphere which are not trivial cylinders; the other parts are the connected pieces of the other floors. It is not an instance. -/
 @[reducible] def blockPartition (α : Building H 3 (δ.δ 0).δ) : α.Partition where
   idx := Option {p : α.floorPieces // pieceFloor p ≠ α.sphereFloor}
   fintype := by classical exact inferInstance
@@ -79,7 +79,7 @@ variable {α β : Building H 3 (δ.δ 0).δ}
 /-- The floor of the block. -/
 theorem floor_base_none : α.data.floor (α.blockPartition.base none) = α.sphereFloor := (α.isBuilding.nontrivial α.sphereFloor α.sphereFloor_le).choose_spec.1
 
-/-- A part is the block if and only if it lies on the floor of the marked points. -/
+/-- A part is the block if and only if it lies on the floor of the marked sphere. -/
 theorem floor_base_eq_iff (c : α.blockPartition.idx) : α.data.floor (α.blockPartition.base c) = α.sphereFloor ↔ c = none := by
   cases c with
   | none => exact iff_of_true floor_base_none rfl
@@ -87,10 +87,10 @@ theorem floor_base_eq_iff (c : α.blockPartition.idx) : α.data.floor (α.blockP
 
 variable [CompactSpace Q] [HasProperEmbedding E Q]
 
-/-- The floor of the marked points is preserved by isomorphisms of buildings with a marked sphere. -/
+/-- The floor of the marked sphere is preserved by isomorphisms of buildings with a marked sphere. -/
 theorem IsMarked.sphereFloor_iso (h : α.IsMarked) (h' : β.IsMarked) (f : Iso α β) : β.sphereFloor = α.sphereFloor := by
   obtain ⟨x, hx, -⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
-  have h1 : f.φ.φ x ∈ β.data.mark := by rw [← f.mark]; exact ⟨x, hx, rfl⟩
+  have h1 : f.φ.φ x ∈ β.data.sphereMark := by rw [← f.sphereMark]; exact ⟨x, hx, rfl⟩
   rw [← h.floor_eq hx, ← h'.floor_eq h1, f.floor]
 
 /-- **Isomorphisms of buildings with a marked sphere carry the block to the block** and the connected pieces of the other floors to connected pieces. -/
@@ -163,14 +163,14 @@ namespace FaceSetup
 variable (F : FaceSetup a x 𝒥) {p : F.X.Sp 0} (hp : p ∈ F.X.O) (hr : ∀ m, p.1.1 m = 0)
 
 include hr in
-/-- **The floor of the marked sphere does not change** for `r = 0`. -/
-theorem sphereFloor_glued (hm : (bld F.hB).IsMarked) : (F.X.glued p hp).sphereFloor = (bld F.hB).sphereFloor := by
-  have h1 : (F.X.glued p hp).data.mark = ChartData.pr (X := F.X) p '' F.B.mark := mark_glued hp
-  have hne : (F.X.glued p hp).data.mark.Nonempty := by
+/-- **The floor of the marked sphere does not change** for `r = 0`, if the parts have the areas of those at the centre. -/
+theorem sphereFloor_glued (hm : (bld F.hB).IsMarked) (ha : SameAreas (F.D.𝓕.agrees_parO p) H F.B.u (F.X.glued p hp).data.u) : (F.X.glued p hp).sphereFloor = (bld F.hB).sphereFloor := by
+  have h1 : (F.X.glued p hp).data.sphereMark = ChartData.pr (X := F.X) p '' F.B.sphereMark := sphereMark_glued hp ha
+  have hne : (F.X.glued p hp).data.sphereMark.Nonempty := by
     obtain ⟨y, hy, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
     rw [h1]; exact ⟨_, y, hy, rfl⟩
   obtain ⟨y, hy, hy'⟩ := h1.subset hne.some_mem
-  rw [sphereFloor, dif_pos hne, ← hy', F.floor_pr hp hr (MultiDisks.core_subset_dom (F.D.𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hy))))]
+  rw [sphereFloor, dif_pos hne, ← hy', F.floor_pr hp hr (MultiDisks.core_subset_dom (F.D.𝓕.𝔅.free_subset_core _ (Or.inl (Or.inr hy.1))))]
   exact hm.floor_eq hy
 
 include hr in
@@ -178,7 +178,7 @@ include hr in
 theorem exists_blockPart (hm : (bld F.hB).IsMarked) (e : 𝒥 → (bld F.hB).blockPartition.idx) (he : ∀ b, range (F.𝔓.e b) = (bld F.hB).blockPartition.set (e b)) (hc : ∀ b, e b ≠ none → (bld (F.𝔓.hC b)).cls.IsConn)
     (ha : SameAreas (F.D.𝓕.agrees_parO p) H F.B.u (F.X.glued p hp).data.u) {b : 𝒥} (hq : ∃ q, (F.𝔮 b).IsPieceAt F.S (F.S' b) p q) :
     ∃ c : (F.X.glued p hp).blockPartition.idx, (F.X.glued p hp).blockPartition.set c = ChartData.pr (X := F.X) p '' (range (F.𝔓.e b) ∩ MultiDisks.dom F.D.𝓕.𝔅.𝒟 (gluePar p.1)) := by
-  have hs := F.sphereFloor_glued hp hr hm
+  have hs := F.sphereFloor_glued hp hr hm ha
   have he1 := he b
   have hc1 := hc b
   cases h : e b with

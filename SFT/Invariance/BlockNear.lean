@@ -147,7 +147,7 @@ theorem exists_nhds_isBlockNear {γ : Building H 3 (δ.δ 0).δ} (h : γ.IsMarke
   exact ⟨Vc i, (hVc i hi).1.natural, ((isOpen_buildingClass_image R (hVc i hi).1.toIsLevelOpen).2 _).1 h2.2⟩
 
 /-- **The discs of a part which contains the marked sphere are the discs of the building**, if both are given by the parts `b_i ⊔ c`. -/
-theorem IsBlockNear.discAlong {β : Building H 3 (δ.δ 0).δ} {h : β.IsMarked} {ht : β.data.top = 0} {D D' : ClassData δ} (h₁ : IsBlockNear 𝒟 D h ht) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.mark ⊆ W) (h' : (Building.part hp).IsMarked) (ht' : (Building.part hp).data.top = 0)
+theorem IsBlockNear.discAlong {β : Building H 3 (δ.δ 0).δ} {h : β.IsMarked} {ht : β.data.top = 0} {D D' : ClassData δ} (h₁ : IsBlockNear 𝒟 D h ht) {W : Set β.dom.S} (hp : β.data.IsPart W 0 0) (hW : β.data.sphereMark ⊆ W) (h' : (Building.part hp).IsMarked) (ht' : (Building.part hp).data.top = 0)
     (h₂ : IsBlockNear 𝒟 D' h' ht') {z : (Building.part hp).dom.S} (hz : z ∈ (Building.part hp).data.neg ∪ (Building.part hp).data.pos) : DiscAlong (Building.partIncl hp) z (D'.d (Building.part hp) z) (D.d β (Building.partIncl hp z)) := by
   have hA := agree_part hp
   have hB := agree_part (isPart_withSphere h' ht' ((Building.part hp).dom.pieceOf z))

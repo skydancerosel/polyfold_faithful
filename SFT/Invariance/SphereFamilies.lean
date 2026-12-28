@@ -1,3 +1,4 @@
+import SFT.Invariance.AreaTriv
 import SFT.Invariance.SphereOnto
 import SFT.Perturbation.EndBlindFamilies
 
@@ -46,33 +47,38 @@ theorem eventually_isMarked_bld {x : R.S.A.Obj} (T : ChartTriv R x) : ∀ᶠ y i
     rw [← buildingClass_bld T hy] at h
     exact iff_of_false (fun h' => h (mem_markedSet.2 h')) hm
 
-/-- The marked points of a building with a marked sphere lie on one part of the chart. -/
-theorem ChartTriv.exists_markIndex {x : R.S.A.Obj} (T : ChartTriv R x) (hm : (T.bld x).IsMarked) : ∃ c₀ : T.i.X.I, ∀ y : R.S.A.Obj, ∀ ζ ∈ (T.bld y).data.mark, ζ.1 = c₀ := by
+/-- The marked points of the sphere of a building with a marked sphere lie on one part of the chart, for all buildings near the centre. -/
+theorem ChartTriv.exists_markIndex {x : R.S.A.Obj} (T : ChartTriv R x) (hT : T.ψ x = T.i.X.centerPt) (hA : T.i.X.AreaNear) (hm : (T.bld x).IsMarked) : ∃ c₀ : T.i.X.I, ∀ᶠ y in 𝓝 x, ∀ ζ ∈ (T.bld y).data.sphereMark, ζ.1 = c₀ := by
   obtain ⟨z, -, -, hsp, -, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
-  have h1 : ∀ ζ ∈ (T.bld x).data.mark, ζ.1 = z.1 := fun ζ hζ => (NodedSurface.isClopen_fst z.1).connectedComponent_subset rfl (hsp.symm ▸ hζ : ζ ∈ (T.bld x).data.special ∩ connectedComponent z).2
+  have h1 : ∀ ζ ∈ (T.bld x).data.sphereMark, ζ.1 = z.1 := fun ζ hζ => (NodedSurface.isClopen_fst z.1).connectedComponent_subset rfl (hsp.symm ▸ hζ : ζ ∈ (T.bld x).data.special ∩ connectedComponent z).2
   refine ⟨z.1, ?_⟩
-  rintro y _ ⟨m, hmk, rfl⟩
-  exact h1 _ ⟨m, hmk, rfl⟩
+  have hc : (T.pt x).1 = T.i.X.center := congrArg (fun q => q.down.1) hT
+  have h3 : Tendsto (fun y => (T.pt y).1) (𝓝 x) (𝓝 T.i.X.center) := hc ▸ T.tendsto_pt
+  have h4 := h3.eventually hA
+  have h5 := h4.self_of_nhds
+  filter_upwards [h4] with y hy ζ hζ
+  obtain ⟨m, hmk, rfl⟩ := (sphereMark_glued (T.pt y).2 (hy _)).subset hζ
+  exact h1 _ ((sphereMark_glued (T.pt x).2 (h5 _)).superset ⟨m, hmk, rfl⟩)
 
 /-- **Values of sections which vanish on the marked sphere.** There is a subspace of the fibre over the centre `x`, consisting of values of sections `Γ(·, η)`, `η` a smooth form off the punctures and the nodal points, which vanish on the marked spheres near `x`; it is dense in the vectors over `x` which vanish on the marked sphere. -/
-theorem ChartTriv.exists_sphereSub {x : R.S.A.Obj} (T : ChartTriv R x) (hT : T.ψ x = T.i.X.centerPt) (h0 : T.i.X.B.top = 0) :
+theorem ChartTriv.exists_sphereSub {x : R.S.A.Obj} (T : ChartTriv R x) (hT : T.ψ x = T.i.X.centerPt) (hA : T.i.X.AreaNear) (h0 : T.i.X.B.top = 0) :
     ∃ D : Submodule ℝ (R.S.A.P ⁻¹' {x}), (∀ d ∈ D, ∃ η, η ∈ T.i.X.offF ∧ T.offSec η x = d.1 ∧ ∀ᶠ y in 𝓝 x, T.offSec η y ∈ sphereVec R) ∧
       ∀ w ∈ sphereFib R x, (w : R.S.A.W) ∈ closure (Subtype.val '' (D : Set (R.S.A.P ⁻¹' {x}))) := by
   have hV := T.iso.base.isOpen_source.mem_nhds T.mem
   by_cases hm : (T.bld x).IsMarked
-  · obtain ⟨c₀, hc₀⟩ := T.exists_markIndex hm
+  · obtain ⟨c₀, hc₀⟩ := T.exists_markIndex hT hA hm
     refine ⟨T.offSubc c₀, fun d hd => ?_, fun w hw => T.mem_closure_offSubc hT c₀ w fun ζ hζ => ?_⟩
     · obtain ⟨η, hη, h1⟩ := (T.mem_offSubc_iff d).1 hd
       refine ⟨η, T.i.X.offFc_le c₀ hη, h1, ?_⟩
       have hc : ContinuousAt (fun y => (T.pt y).1) x := (continuous_subtype_val.comp continuous_uliftDown).continuousAt.comp (T.iso.base.isScSmoothOn.continuousOn.continuousAt hV)
       have h2 : (T.pt x).1 = T.i.X.center := congrArg (fun p : T.i.X.Space => p.down.1) hT
       have h3 := hc.eventually (p := fun p => hatRho T.i.X.𝓕.𝔅 T.i.X.hB T.i.X.hβ (hatPar p.1) 0 η = η) (by beta_reduce; rw [h2]; exact eventually_hatRho_eq h0 (T.i.X.offFc_le c₀ hη))
-      filter_upwards [h3, hV] with y h4 hy
+      filter_upwards [h3, hV, hc₀] with y h4 hy hcy
       refine (mem_sphereVec_iff hy ⟨T.offSec η y, T.isSection_offSec η y⟩).2 fun _ => sphereZero_iff.2 fun z hz ζ hζ => ?_
-      exact T.form_offSec_eq_zero hη hy h4 _ rfl ζ ((NodedSurface.isClopen_fst c₀).connectedComponent_subset (hc₀ y z hz) hζ)
+      exact T.form_offSec_eq_zero hη hy h4 _ rfl ζ ((NodedSurface.isClopen_fst c₀).connectedComponent_subset (hcy z hz) hζ)
     · obtain ⟨p, -, hp⟩ := hm.exists_piece_sphere
       obtain ⟨z, hz, -, hsp, hcs, -⟩ := hm.exists_sphere le_rfl (δ.δ 0).pos
-      have h1 : ζ ∈ (T.bld x).connSet ((T.bld x).dom.pieceOf z) := (NodedSurface.pieceOf_sigma ζ z).2 (hζ.trans (hc₀ x z hz).symm)
+      have h1 : ζ ∈ (T.bld x).connSet ((T.bld x).dom.pieceOf z) := (NodedSurface.pieceOf_sigma ζ z).2 (hζ.trans (hc₀.self_of_nhds z hz).symm)
       exact sphereZero_iff.1 ((mem_sphereVec_iff T.mem w).1 hw hm) z hz ζ (hcs ▸ h1)
   · refine ⟨T.offSub, fun d hd => ?_, fun w _ => T.mem_closure_offSub w⟩
     obtain ⟨η, hη, h1⟩ := (T.mem_offSub_iff d).1 hd
@@ -148,8 +154,9 @@ theorem hasFamilies_sphereClass (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsD
   have hpos₀ : 0 < Λ₀ (R.F y₀) := by rw [hΛ₀P _ (by rw [hsec]; exact hCP hxC)]; exact hpos
   -- the vectors
   obtain ⟨ℓ₀, S₀, hS₀, W₀, -, hxW₀, hW₀⟩ := exists_preSeedRel hX (MPolyfold.AdmitsBumpFunctions.hasScPlusSectionsThrough hbump) hf hft hΛ₀ hpos₀
-  obtain ⟨T, hT, hT0⟩ := exists_triv_centered R y₀
-  obtain ⟨D, hD, hD'⟩ := T.exists_sphereSub hT (hT0 hxZ)
+  obtain ⟨T, hT, hA⟩ := exists_triv_area_at R y₀
+  have hT0 := T.top_eq_zero hT
+  obtain ⟨D, hD, hD'⟩ := T.exists_sphereSub hT hA (hT0 hxZ)
   have hnear₀ : SphereNear R Λ₀ y₀ := (hΛ.2 y₀ (hCV hxC)).2.mono_near (hPo.mem_nhds (hCP hxC)) hΛ₀P
   obtain ⟨ℓ, d, hd, hd'⟩ := exists_isParamOntoVecRel_of_closure hf hΛ₀ (hW₀ x hxW₀ hpos₀) (D := D) fun L hL φ hφ hx m W T' hT' w =>
     let ⟨u, hu, h⟩ := exists_sub_mem_sphereFib hn hR hxZ hnear₀ hpos₀ L hL φ hφ hx m W T' hT' w

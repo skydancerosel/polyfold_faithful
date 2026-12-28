@@ -63,17 +63,18 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} {δ : WeightSequence J} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q]
 
 /-- **The mean value in a chart**, through a function `F` on `ℝᴺ` with `F ∘ ι = Φ`. -/
-theorem ChartData.markMean_glued {X : ChartData δ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {Φ : Q → V} {F : RN X.N → V} (h1 : ∀ q, F (X.L.emb q) = Φ q) [Fintype X.B.mark] {p : X.Sp 0} (hp : p ∈ X.O) :
-    (glued p hp).markMean Φ = (3 : ℝ)⁻¹ • ∑ y : X.B.mark, F (markCLM X y.1 p) := by
-  have hfin := X.hB.finite_mark
+theorem ChartData.markMean_glued {X : ChartData δ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {Φ : Q → V} {F : RN X.N → V} (h1 : ∀ q, F (X.L.emb q) = Φ q) [Fintype X.B.sphereMark] {p : X.Sp 0} (hp : p ∈ X.O) (ha : SameAreas (X.𝓕.agrees_parO p) H X.B.u (glued p hp).data.u) :
+    (glued p hp).markMean Φ = (3 : ℝ)⁻¹ • ∑ y : X.B.sphereMark, F (markCLM X y.1 p) := by
+  have hfin := X.hB.finite_mark.subset BuildingData.sphereMark_subset
   unfold Building.markMean
+  rw [sphereMark_glued hp ha]
   refine congrArg _ ?_
   have hc := X.𝓕.𝔅.free_subset_core (gluePar p.1)
-  have hi : InjOn (pr p) X.B.mark := (MultiDisks.injOn_core (𝒟 := X.𝓕.𝔅.𝒟) (a := gluePar p.1) (X.𝓕.agrees_parO p)).mono fun y hy => hc (Or.inl (Or.inr hy))
+  have hi : InjOn (pr p) X.B.sphereMark := (MultiDisks.injOn_core (𝒟 := X.𝓕.𝔅.𝒟) (a := gluePar p.1) (X.𝓕.agrees_parO p)).mono fun y hy => hc (Or.inl (Or.inr hy.1))
   refine (finsum_mem_image (f := fun x => Φ ((glued p hp).data.u x)) (g := pr p) hi).trans ?_
   rw [finsum_mem_eq_finite_toFinset_sum _ hfin, ← Finset.sum_coe_sort]
-  refine Finset.sum_bij (fun y _ => ⟨y.1, hfin.mem_toFinset.1 y.2⟩) (fun _ _ => Finset.mem_univ _) (fun a _ b _ h => Subtype.ext (congrArg (fun c : X.B.mark => c.1) h)) (fun b _ => ⟨⟨b.1, hfin.mem_toFinset.2 b.2⟩, Finset.mem_univ _, rfl⟩) fun y _ => ?_
-  exact (h1 _).symm.trans (congrArg F (emb_glued_mark hp (hfin.mem_toFinset.1 y.2)))
+  refine Finset.sum_bij (fun y _ => ⟨y.1, hfin.mem_toFinset.1 y.2⟩) (fun _ _ => Finset.mem_univ _) (fun a _ b _ h => Subtype.ext (congrArg (fun c : X.B.sphereMark => c.1) h)) (fun b _ => ⟨⟨b.1, hfin.mem_toFinset.2 b.2⟩, Finset.mem_univ _, rfl⟩) fun y _ => ?_
+  exact (h1 _).symm.trans (congrArg F (emb_glued_mark hp (hfin.mem_toFinset.1 y.2).1))
 
 /-- **The field on the sphere** determines the values of the vector there. -/
 theorem ChartData.IsSphereChart.ev_dVar_eq {X : ChartData δ} {j : Fin (X.B.top + 1)} (hX : X.IsSphereChart j) {u : X.Var 0} {q : Q} {a : ℝ} {ξ : E} {y : (NodedSurface.sigma X.Y).S} (hy : y ∈ X.sph) (hc : X.fldV u y = Ambient.tv (emC X.L) q a ξ) :
@@ -108,9 +109,9 @@ theorem ChartTriv.markMean_bld {V : Type} [NormedAddCommGroup V] [NormedSpace �
   exact h1 _ hz
 
 /-- **The mean value at a point of a chart of a representative.** -/
-theorem ChartTriv.markVal_symm {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {R : CRRep δ} {Φ : Q → V} {x : R.S.A.Obj} (T : ChartTriv R x) {F : RN T.i.X.N → V} (h1 : ∀ q, F (T.i.X.L.emb q) = Φ q) [Fintype T.i.X.B.mark]
-    {p : T.i.X.Sp 0} (hp : p ∈ T.i.X.O) (hm : (ULift.up ⟨p, hp⟩ : T.i.X.Space) ∈ T.V') : (markVal R Φ (T.chart.φ.symm p)).down = (3 : ℝ)⁻¹ • ∑ y : T.i.X.B.mark, F (markCLM T.i.X y.1 p) := by
-  exact ((T.markVal_eq_bld Φ (T.chart_symm_mem hp hm)).trans (T.markMean_bld Φ hp (T.pt_chart_symm hp hm))).trans (ChartData.markMean_glued h1 hp)
+theorem ChartTriv.markVal_symm {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {R : CRRep δ} {Φ : Q → V} {x : R.S.A.Obj} (T : ChartTriv R x) {F : RN T.i.X.N → V} (h1 : ∀ q, F (T.i.X.L.emb q) = Φ q) [Fintype T.i.X.B.sphereMark]
+    {p : T.i.X.Sp 0} (hp : p ∈ T.i.X.O) (ha : SameAreas (T.i.X.𝓕.agrees_parO p) H T.i.X.B.u (glued p hp).data.u) (hm : (ULift.up ⟨p, hp⟩ : T.i.X.Space) ∈ T.V') : (markVal R Φ (T.chart.φ.symm p)).down = (3 : ℝ)⁻¹ • ∑ y : T.i.X.B.sphereMark, F (markCLM T.i.X y.1 p) := by
+  exact ((T.markVal_eq_bld Φ (T.chart_symm_mem hp hm)).trans (T.markMean_bld Φ hp (T.pt_chart_symm hp hm))).trans (ChartData.markMean_glued h1 hp ha)
 
 /-- The mean of three equal values. -/
 theorem mean_const {ι V : Type} [Fintype ι] [NormedAddCommGroup V] [NormedSpace ℝ V] (h : Fintype.card ι = 3) {f : ι → V} {v : V} (hf : ∀ y, f y = v) : (3 : ℝ)⁻¹ • ∑ y, f y = v := by
@@ -127,38 +128,42 @@ theorem ChartData.IsSphereChart.markCLM_center {X : ChartData δ} {j : Fin (X.B.
 
 /-- **The derivative of the value of the marked sphere** in the direction of a variation whose field on the constant sphere is `(a, dι ξ)`. -/
 theorem dMark_of_const {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {R : CRRep δ} (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) {Φ : Q → V} (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V) ∞ Φ)
-    {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) {x : R.S.A.X.PObj.Level 1} (t : TrivAt R i (R.S.A.X.PObj.levelVal 1 x)) (ht : i.X.B.top = 0) (hs : i.X.v₀ ∈ (ZSp δ i.X.hB i.X.N).smooth)
+    {i : CRChart δ fun _ => True} {j : Fin (i.X.B.top + 1)} (hX : i.X.IsSphereChart j) (hA : i.X.AreaNear) {x : R.S.A.X.PObj.Level 1} (t : TrivAt R i (R.S.A.X.PObj.levelVal 1 x)) (ht : i.X.B.top = 0) (hs : i.X.v₀ ∈ (ZSp δ i.X.hB i.X.N).smooth)
     {q : Q} (hu : ∀ y ∈ i.X.sph, i.X.B.u y = q) (τ : R.S.A.X.PObj.tangentFiber x) (u : i.X.Var 0) (hτ : i.X.dVar u = t.coord τ) {a : ℝ} {ξ : E}
     (hc : ∀ y ∈ i.X.sph, i.X.fldV u y = Ambient.tv (emC i.X.L) q a ξ) : dMark R hΦ τ.1 = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, V) Φ q ξ := by
   classical
   have hsm := i.X.isScSmooth_var hs
   have hO := i.X.eventually_var_mem_space hs t.iso.base.isOpen_target (t.center ▸ t.iso.base.mapsTo t.mem)
-  obtain ⟨U, hUs, hU, h0⟩ := _root_.mem_nhds_iff.1 (inter_mem hO (i.X.isOpen_varDom.mem_nhds i.X.zero_mem_varDom))
+  have hvc : Tendsto i.X.var (𝓝 0) (𝓝 i.X.center) := by
+    have h1 := (hsm.isSc1.isSc0.continuousOn_base.continuousAt (i.X.isOpen_varDom.mem_nhds i.X.zero_mem_varDom)).tendsto
+    rwa [i.X.var_zero] at h1
+  obtain ⟨U, hUs', hU, h0⟩ := _root_.mem_nhds_iff.1 (inter_mem (inter_mem hO (i.X.isOpen_varDom.mem_nhds i.X.zero_mem_varDom)) (hvc.eventually hA))
+  have hUs := hUs'.trans inter_subset_left
   have hUd := (relOpen_univ' hU).isScDomain
   have hvU : IsScSmooth (E := i.X.Var) (F := i.X.Sp) U i.X.var := hsm.of_subset hUd fun _ h => (hUs h).2
   have hd : scDeriv (E := i.X.Var) (F := i.X.Sp) U i.X.var 0 = i.X.dVar := scDeriv_shrink hU (fun _ h => (hUs h).2) h0 hsm.isSc1
   obtain ⟨F, hF1, h1⟩ := exists_contDiff_extension (IsProperEmbedding.of_compactSpace i.X.L.smooth i.X.L.embedding.injective i.X.L.immersion) hΦ
-  let _ := i.X.hB.finite_mark.fintype
+  let _ := (i.X.hB.finite_mark.subset BuildingData.sphereMark_subset).fintype
   have h2 := imageVec_eq_scDeriv (hf := isScSmoothMap_markVal (R := R) hΦ) (hU := hU) (h0 := h0) t.toTriv.chart.isChart (g := i.X.var) hvU (fun e he => (t.toTriv.mem_chart_O (p := i.X.var e)).2 (hUs he).1) t.mem_source (i.X.var_zero.trans t.chart_center.symm) (α := τ.1) (congrArg _ τ.2) (w := u) ((hτ.symm.trans (congrArg (fun T => T u) hd.symm)))
-  have hcen : ∀ y : i.X.B.mark, markCLM i.X y.1 (i.X.var 0) = i.X.L.emb q := fun y => by
+  have hcen : ∀ y : i.X.B.sphereMark, markCLM i.X y.1 (i.X.var 0) = i.X.L.emb q := fun y => by
     have hys := mark_subset_sphereSet (α := bld i.X.hB) y.2
     rw [i.X.var_zero]; exact hX.markCLM_center hys (hu y.1 hys)
   have hFd : HasFDerivAt F (fderiv ℝ F (i.X.L.emb q)) (i.X.L.emb q) := (hF1.differentiable (by simp) _).hasFDerivAt
-  let T : i.X.Sp 0 →L[ℝ] (i.X.B.mark → RN i.X.N) := ContinuousLinearMap.pi fun y : i.X.B.mark => markCLM i.X y.1
-  have hg := hasFDerivAt_mean (ι := i.X.B.mark) (F := F) (F' := fderiv ℝ F (i.X.L.emb q)) (w := T (i.X.var 0)) fun y => (hcen y).symm ▸ hFd
-  have h3 := scDeriv_comp_clm hU h0 hvU T hg h2.1 (fun e he => t.toTriv.markVal_symm h1 (hUs he).1.choose (hUs he).1.choose_spec) u
+  let T : i.X.Sp 0 →L[ℝ] (i.X.B.sphereMark → RN i.X.N) := ContinuousLinearMap.pi fun y : i.X.B.sphereMark => markCLM i.X y.1
+  have hg := hasFDerivAt_mean (ι := i.X.B.sphereMark) (F := F) (F' := fderiv ℝ F (i.X.L.emb q)) (w := T (i.X.var 0)) fun y => (hcen y).symm ▸ hFd
+  have h3 := scDeriv_comp_clm hU h0 hvU T hg h2.1 (fun e he => t.toTriv.markVal_symm h1 (hUs he).1.choose ((hUs' he).2 _) (hUs he).1.choose_spec) u
   refine (h2.2.trans h3).trans ?_
-  have h4 : ∀ y : i.X.B.mark, markCLM i.X y.1 (i.X.dVar u) = (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, RN i.X.N) i.X.L.emb q ξ : RN i.X.N) := fun y =>
+  have h4 : ∀ y : i.X.B.sphereMark, markCLM i.X y.1 (i.X.dVar u) = (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, RN i.X.N) i.X.L.emb q ξ : RN i.X.N) := fun y =>
     congrArg Prod.snd (hX.ev_dVar_eq (mark_subset_sphereSet (α := bld i.X.hB) y.2) (hc y.1 (mark_subset_sphereSet (α := bld i.X.hB) y.2)))
   have h5 : fderiv ℝ F (i.X.L.emb q) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, RN i.X.N) i.X.L.emb q ξ) = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, V) Φ q ξ := by
     have h6 : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, V) (F ∘ i.X.L.emb) q ((fderiv ℝ F (i.X.L.emb q)) ∘L (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, RN i.X.N) i.X.L.emb q : E →L[ℝ] RN i.X.N)) :=
       HasMFDerivAt.comp (I' := 𝓘(ℝ, RN i.X.N)) q hFd.hasMFDerivAt ((i.X.L.smooth _).mdifferentiableAt (by simp)).hasMFDerivAt
     rw [show F ∘ i.X.L.emb = Φ from funext h1] at h6
     exact (congrArg (fun T : E →L[ℝ] V => T ξ) h6.mfderiv).symm
-  have h7 : Fintype.card i.X.B.mark = 3 := by rw [← Nat.card_eq_fintype_card]; exact hX.marked.marks
+  have h7 : Fintype.card i.X.B.sphereMark = 3 := by rw [← Nat.card_eq_fintype_card]; exact hX.marked.marks
   rw [hd]
-  have h8 : ∀ y : i.X.B.mark, fderiv ℝ F (i.X.L.emb q) (T (i.X.dVar u) y) = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, V) Φ q ξ := fun y => (congrArg _ (h4 y)).trans h5
-  have h9 : ((3 : ℝ)⁻¹ • ∑ y : i.X.B.mark, fderiv ℝ F (i.X.L.emb q) ∘L ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : i.X.B.mark => RN i.X.N) y) (T (i.X.dVar u)) = (3 : ℝ)⁻¹ • ∑ y : i.X.B.mark, fderiv ℝ F (i.X.L.emb q) (T (i.X.dVar u) y) := by
+  have h8 : ∀ y : i.X.B.sphereMark, fderiv ℝ F (i.X.L.emb q) (T (i.X.dVar u) y) = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, V) Φ q ξ := fun y => (congrArg _ (h4 y)).trans h5
+  have h9 : ((3 : ℝ)⁻¹ • ∑ y : i.X.B.sphereMark, fderiv ℝ F (i.X.L.emb q) ∘L ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : i.X.B.sphereMark => RN i.X.N) y) (T (i.X.dVar u)) = (3 : ℝ)⁻¹ • ∑ y : i.X.B.sphereMark, fderiv ℝ F (i.X.L.emb q) (T (i.X.dVar u) y) := by
     rw [smul_apply, sum_apply]; rfl
   exact h9.trans (mean_const h7 h8)
 

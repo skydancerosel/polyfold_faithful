@@ -150,7 +150,7 @@ namespace Building
 variable {α β : Building H 3 (δ.δ 0).δ} {q q' : Q}
 
 theorem IsMarked.not_unstable (h : α.IsMarked) {y : α.dom.S} (hy : y ∈ α.sphereSet) : ¬ α.data.IsUnstable y := fun h1 => by
-  have h2 : α.data.special ∩ connectedComponent y = α.data.mark := by rw [h.component_eq hy, h.special_inter]
+  have h2 : α.data.special ∩ connectedComponent y = α.data.sphereMark := by rw [h.component_eq hy, h.special_inter]
   rcases h1 with ⟨-, h1⟩ | ⟨-, h1⟩
   · rw [h2, h.marks] at h1; omega
   · rw [h2] at h1; exact h.nonempty_mark.ne_empty h1
@@ -192,18 +192,23 @@ theorem connInv_setSphere (c : α.dom.PieceIdx) : (α.setSphere h q).connInv c =
     · exact BuildingData.constOn_integral_notMem h.isClopen_sphereSet (disjoint_left.2 fun y h1 h2 => hc ⟨y, h1, h2⟩)
   exact Prod.ext (Prod.ext key rfl) rfl
 
+/-- The marked points of the sphere are the same. -/
+theorem sphereMark_setSphere : (α.setSphere h q).data.sphereMark = α.data.sphereMark := Set.ext fun x => by
+  refine (mem_sphereMark_iff (α := α.setSphere h q) le_rfl (δ.δ 0).pos).trans (Iff.trans ?_ (mem_sphereMark_iff (α := α) le_rfl (δ.δ 0).pos).symm)
+  exact and_congr Iff.rfl (by rw [show (α.setSphere h q).connInv ((α.setSphere h q).dom.pieceOf x) = α.connInv (α.dom.pieceOf x) from connInv_setSphere h _])
+
 theorem IsMarked.setSphere (q : Q) : (α.setSphere h q).IsMarked := by
-  refine ⟨h.marks, ?_, fun c P => ?_⟩
+  refine ⟨(congrArg ncard (sphereMark_setSphere h)).trans h.marks, ?_, fun c P => ?_⟩
   · obtain ⟨c, hc⟩ := h.sphere
     exact ⟨c, (connInv_setSphere h c).trans hc⟩
   · rw [connInv_setSphere h c]; exact h.no_cyl c P
 
-theorem sphereSet_setSphere : (α.setSphere h q).sphereSet = α.sphereSet := rfl
+theorem sphereSet_setSphere : (α.setSphere h q).sphereSet = α.sphereSet := Set.ext fun _ => exists_congr fun x => and_congr_left fun _ => Set.ext_iff.1 (sphereMark_setSphere h) x
 
-theorem sphereCentres_setSphere (h' : (α.setSphere h q).IsMarked) : (α.setSphere h q).sphereCentres h' = α.sphereCentres h := Finset.coe_injective ((coe_sphereCentres h').trans (coe_sphereCentres h).symm)
+theorem sphereCentres_setSphere (h' : (α.setSphere h q).IsMarked) : (α.setSphere h q).sphereCentres h' = α.sphereCentres h := Finset.coe_injective ((coe_sphereCentres h').trans ((congrArg α.dom.centres (sphereMark_setSphere h)).trans (coe_sphereCentres h).symm))
 
 /-- **The marked points have the value `q`.** -/
-theorem setSphere_hasMarkValue : (α.setSphere h q).HasMarkValue q := fun _ hx => setSphere_u_mem h (mark_subset_sphereSet hx)
+theorem setSphere_hasMarkValue : (α.setSphere h q).HasMarkValue q := fun _ hx => setSphere_u_mem h (mark_subset_sphereSet ((sphereMark_setSphere h).subset hx))
 
 /-- The mean value of a constant. -/
 theorem sphereLevel_eq {c : ℝ} (hc : ∀ x ∈ α.sphereCentres h, α.data.a x = c) : α.sphereLevel h = c := by
@@ -223,8 +228,8 @@ theorem ext_data {α β : Building H 3 (δ.δ 0).δ} (h1 : α.dom = β.dom) (h2 
 /-- **The last value counts.** -/
 theorem setSphere_setSphere (h' : (α.setSphere h q).IsMarked) : (α.setSphere h q).setSphere h' q' = α.setSphere h q' := by
   refine ext_data rfl ?_
-  change ((α.data.constOn α.sphereSet (α.sphereLevel h) q).constOn α.sphereSet ((α.setSphere h q).sphereLevel h') q') = α.data.constOn α.sphereSet (α.sphereLevel h) q'
-  rw [sphereLevel_setSphere h h']
+  change ((α.data.constOn α.sphereSet (α.sphereLevel h) q).constOn (α.setSphere h q).sphereSet ((α.setSphere h q).sphereLevel h') q') = α.data.constOn α.sphereSet (α.sphereLevel h) q'
+  rw [sphereLevel_setSphere h h', sphereSet_setSphere h]
   simp only [BuildingData.constOn]
   congr 1 <;> funext y <;> by_cases hy : y ∈ α.sphereSet <;> simp [hy]
 
@@ -328,7 +333,7 @@ theorem setSphereForm_mem (e : α.Forms) {y : α.dom.S} (hy : y ∈ α.sphereSet
 theorem setSphereForm_notMem (e : α.Forms) {y : α.dom.S} (hy : y ∉ α.sphereSet) : (α.setSphereForm h q e).down.1 y = e.down.1 y := compl_ind_notMem hy _
 
 /-- The new form is `0` on the marked sphere. -/
-theorem sphereZero_setSphereForm (e : α.Forms) : SphereZero (α.setSphereForm h q e) := sphereZero_iff.2 fun x hx _ hy => setSphereForm_mem h e ⟨x, hx, hy⟩
+theorem sphereZero_setSphereForm (e : α.Forms) : SphereZero (α.setSphereForm h q e) := sphereZero_iff.2 fun x hx _ hy => setSphereForm_mem h e ⟨x, (sphereMark_setSphere h).subset hx, hy⟩
 
 /-- **The Cauchy–Riemann form goes to the Cauchy–Riemann form.** -/
 theorem setSphereForm_cr : α.setSphereForm h q α.cr = (α.setSphere h q).cr := by

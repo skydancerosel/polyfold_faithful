@@ -38,15 +38,15 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-- **Charts adapted to the marked sphere**, whose additional points of the first kind have values off a finite set. -/
 theorem Building.exists_sphereChart (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) {Z : Set Q} (hZ : Z.Finite) :
-    ∃ (X : ChartData δ) (i : Fin (X.B.top + 1)), Nonempty (Building.Iso α (X.glued X.center X.center_mem)) ∧ X.IsSphereChart i ∧ ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ∉ Z := by
+    ∃ (X : ChartData δ) (i : Fin (X.B.top + 1)), Nonempty (Building.Iso α (X.glued X.center X.center_mem)) ∧ X.IsSphereChart i ∧ X.AreaNear ∧ ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ∉ Z := by
   obtain ⟨x, hx⟩ := h.nonempty_mark
   have hx' := mark_subset_sphereSet hx
-  obtain ⟨X, -, ⟨e⟩, ht, ⟨ρ, hN⟩, -, -, hΦ, hU, hZv⟩ := Building.exists_nat_chartData_area_anchors_off (fun P => ⟨_, P.1.reps_nonempty.some_mem⟩) δ α hZ {α.data.floor x} (fun _ => α.sphereCentres h) (fun _ _ _ => sphereCentres_nonempty h)
+  obtain ⟨X, -, ⟨e⟩, ht, ⟨ρ, hN⟩, hA, -, hΦ, hU, hZv⟩ := Building.exists_nat_chartData_area_anchors_off (fun P => ⟨_, P.1.reps_nonempty.some_mem⟩) δ α hZ {α.data.floor x} (fun _ => α.sphereCentres h) (fun _ _ _ => sphereCentres_nonempty h)
     (fun i hi z hz => by rw [mem_singleton_iff.1 hi]; exact h.centres_spec hx' z hz) (fun _ _ f => sphereCentres_iso h h f) Neck.isCutoff_stdCutoff
   have hlt : α.data.floor x < X.B.top + 1 := by rw [ht]; exact Nat.lt_succ_of_le (α.isBuilding.floor_le x)
   obtain ⟨Φ, -⟩ := X.exists_isoCenter
   have hm : (bld X.hB).IsMarked := h.iso e.symm le_rfl (δ.δ 0).pos (δ.δ 0).lt
-  refine ⟨X, ⟨_, hlt⟩, ⟨e.symm.trans Φ⟩, ⟨hm, ?_, fun z hz hzs => ?_, hN.split⟩, hZv⟩
+  refine ⟨X, ⟨_, hlt⟩, ⟨e.symm.trans Φ⟩, ⟨hm, ?_, fun z hz hzs => ?_, hN.split⟩, hA, hZv⟩
   · exact e.φ.injective.image_injective ((hΦ e ⟨_, hlt⟩ rfl).trans (sphereCentres_iso hm h e).symm)
   · exact h.notMem_sphereSet (hU e z hz) ((mem_sphereSet_iso e).2 hzs)
 
@@ -130,11 +130,11 @@ theorem Reads.congr_disc {p : X.Sp 0} {z : (NodedSurface.sigma X.Y).S} {hz : z �
 
 set_option maxHeartbeats 2000000 in
 /-- **The building of `X_q` at `ρ_q(p)`** is the building of `X` at `p` with the constant map `q` on the marked sphere. -/
-theorem exists_iso_rep {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q p ∈ (hX.chart q hq).O) (h : (X.glued p hp).IsMarked) :
+theorem exists_iso_rep {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q p ∈ (hX.chart q hq).O) (hs : (X.glued p hp).sphereSet = X.pr p '' X.sph) (h : (X.glued p hp).IsMarked) :
     ∃ f : Building.Iso ((glued p hp).setSphere h q) (glued (X := hX.chart q hq) (hX.rep q p) hp'), ∀ ζ : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S, f.φ.φ ζ = ζ := by
   have h1 := isBuilding hp
   have h2 := isBuilding (X := hX.chart q hq) hp'
-  have h3 := exists_iso_replL (a₁ := X.B.a) (u₁ := X.B.u) (q := q) (x := p.1) hX.levelPart X.hβ (X.𝓕.agrees_parO p) X.hB (hX.hBS q) hX.exists_piece.choose_spec (fun y hy => hX.uS_notMem hy) h1 h2 h (hX.sphereSet_glued hp) (hX.sphereLevel_glued hp h)
+  have h3 := exists_iso_replL (a₁ := X.B.a) (u₁ := X.B.u) (q := q) (x := p.1) hX.levelPart X.hβ (X.𝓕.agrees_parO p) X.hB (hX.hBS q) hX.exists_piece.choose_spec (fun y hy => hX.uS_notMem hy) h1 h2 h hs (hX.sphereLevel_glued hp hs h)
   exact h3
 
 /-- A property of the points of `X_q` near the centre holds at the points `ρ_q(p)` for `p` near the centre. -/
@@ -143,10 +143,10 @@ theorem eventually_rep {P : X.Sp 0 → Prop} (h : ∀ᶠ p : X.Sp 0 in 𝓝 (hX.
 
 set_option maxHeartbeats 2000000 in
 /-- **The reading of `d ∘ r_q` in `X`** is the reading of `d` in `X_q`. -/
-theorem reads_via {V : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (hd : Natural V d) (hV : IsoInvariant V) {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q p ∈ (hX.chart q hq).O) (h : (X.glued p hp).IsMarked)
+theorem reads_via {V : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (hd : Natural V d) (hV : IsoInvariant V) {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q p ∈ (hX.chart q hq).O) (hs : (X.glued p hp).sphereSet = X.pr p '' X.sph) (h : (X.glued p hp).IsMarked)
     (hV' : (hX.chart q hq).glued (hX.rep q p) hp' ∈ V) {z : (NodedSurface.sigma X.Y).S} (hz : z ∈ X.B.neg ∪ X.B.pos) {k : ℂ → ℂ}
     (hr : Reads (hX.chart q hq) (hX.rep q p) (z := z) hz (d ((hX.chart q hq).glued (hX.rep q p) hp')) k) : Reads X p hz (discVia q d (X.glued p hp)) k := by
-  obtain ⟨f, hf⟩ := exists_iso_rep hX hq hp hp' h
+  obtain ⟨f, hf⟩ := exists_iso_rep hX hq hp hp' hs h
   have h1 := Reads.pull (X := X) (X' := hX.chart q hq) (p := p) (p' := hX.rep q p) (z := z) (hz := hz) (z' := z) (hz' := hz) f.φ isCoord_id' (Eventually.of_forall fun w => hf _) hr
   refine Reads.congr_disc h1 ?_
   rw [discVia_apply q d h]
@@ -159,10 +159,10 @@ variable [HasProperEmbedding E Q]
 include hX hq in
 set_option maxHeartbeats 2000000 in
 /-- **The local form of `d ∘ r_q`** near the centre of a chart which is adapted to the marked sphere. -/
-theorem hasDiscForm_via (R : CRRep δ) {V : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (hd : IsDiscField V d) (h : (X.glued X.center X.center_mem).IsMarked) (hV : (X.glued X.center X.center_mem).setSphere h q ∈ V)
+theorem hasDiscForm_via (R : CRRep δ) (hA : X.AreaNear) {V : Set (Building H 3 (δ.δ 0).δ)} {d : DiscFam δ} (hd : IsDiscField V d) (h : (X.glued X.center X.center_mem).IsMarked) (hV : (X.glued X.center X.center_mem).setSphere h q ∈ V)
     {z : (NodedSurface.sigma X.Y).S} (hz : z ∈ X.B.neg ∪ X.B.pos) : HasDiscForm X X.center hz (discVia q d) := by
   have h0 : (hX.chart q hq).glued (hX.chart q hq).center (hX.chart q hq).center_mem ∈ V := by
-    obtain ⟨f, -⟩ := exists_iso_rep hX hq X.center_mem (hX.chart q hq).center_mem h
+    obtain ⟨f, -⟩ := exists_iso_rep hX hq X.center_mem (hX.chart q hq).center_mem (ChartData.IsSphereChart.sphereSet_center X.center_mem rfl) h
     exact hd.invariant _ _ ⟨f⟩ hV
   obtain ⟨m, K, 𝒰, l, G, k1, -, k3, k4, k5, k6⟩ := hd.form (hX.chart q hq) h0 z hz
   have k1' : Core X K := k1
@@ -173,12 +173,12 @@ theorem hasDiscForm_via (R : CRRep δ) {V : Set (Building H 3 (δ.δ 0).δ)} {d 
   have hb : ∀ p : X.Sp 0, ((hX.chart q hq).𝓕.famPar (hX.rep q p), uOf (X := hX.chart q hq) (hX.rep q p)) = (X.𝓕.famPar p, repU i q (uOf p)) := fun p =>
     Prod.ext ((hX.famPar_S q (hX.rep q p)).trans rfl) (uOf_rep hX q p)
   have hb0 := hb X.center
-  refine ⟨m, repK i K, {x | (x.1, repU i q x.2) ∈ 𝒰}, fun b u => l b (repU i q u), G, core_repK hX k1', visible_center (core_repK hX k1'), levelSmoothOn_repU hX q k3, ?_, ?_, ?_⟩
+  refine ⟨m, repK i K, {x | (x.1, repU (X := X) i q x.2) ∈ 𝒰}, fun b u => l b (repU (X := X) i q u), G, core_repK hX k1', visible_center (core_repK hX k1'), levelSmoothOn_repU hX q k3, ?_, ?_, ?_⟩
   · exact (congrArg (fun x : ParOf X × CoreMap X => x ∈ 𝒰) hb0).mp k4
   · exact (congrArg (fun x : ParOf X × CoreMap X => IsHolFam G (l x.1 x.2)) hb0).mp k5
-  · filter_upwards [hU, hm, hn, hk] with p a1 a2 a3 a4 hp
+  · filter_upwards [hU, hm, hn, hk, hA] with p a1 a2 a3 a4 a5 hp
     have hp' := hX.rep_mem_of_mem hq hp a1
-    have h7 := reads_via hX hq hd.natural hd.invariant hp hp' (mem_markedSet.1 (a2 hp)) (a3 hp') hz (a4 hp')
+    have h7 := reads_via hX hq hd.natural hd.invariant hp hp' (hX.sphereSet_glued hp (a5 hp)) (mem_markedSet.1 (a2 hp)) (a3 hp') hz (a4 hp')
     exact (congrArg (fun x : ParOf X × CoreMap X => Reads X p hz (discVia q d (X.glued p hp)) fun ζ => ζ * Complex.exp (G (l x.1 x.2, ζ))) (hb p)).mp h7
 
 end Form
@@ -200,18 +200,18 @@ theorem _root_.SFT.Perturbation.IsDiscField.via (R : CRRep δ) {V : Set (Buildin
     rw [discVia_apply q d h, discVia_apply q d h']
     exact hd.natural _ _ (f.setSphere h h' q) hα ζ hζ
   · rintro α ⟨h, hα⟩
-    obtain ⟨X, i, ⟨e⟩, hX, hZ⟩ := α.exists_sphereChart h (finite_singleton q)
+    obtain ⟨X, i, ⟨e⟩, hX, hA, hZ⟩ := α.exists_sphereChart h (finite_singleton q)
     have hq : ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ≠ q := fun z hz hl he => hZ z hz hl he
     obtain ⟨h1, h2⟩ := hI _ _ ⟨e⟩ ⟨h, hα⟩
-    refine ⟨X, X.center, X.center_mem, ⟨e⟩, ?_, fun z hz => hasDiscForm_via hX (q := q) hq R hd h1 h2 hz⟩
+    refine ⟨X, X.center, X.center_mem, ⟨e⟩, ?_, fun z hz => hasDiscForm_via hX (q := q) hq R hA hd h1 h2 hz⟩
     have h0 : (hX.chart q hq).glued (hX.chart q hq).center (hX.chart q hq).center_mem ∈ V := by
-      obtain ⟨f, -⟩ := exists_iso_rep hX hq X.center_mem (hX.chart q hq).center_mem h1
+      obtain ⟨f, -⟩ := exists_iso_rep hX hq X.center_mem (hX.chart q hq).center_mem (ChartData.IsSphereChart.sphereSet_center X.center_mem rfl) h1
       exact hd.invariant _ _ ⟨f⟩ h2
     filter_upwards [(hX.continuous_rep q).continuousAt.eventually ((hX.chart q hq).isOpen_U.mem_nhds (hX.chart q hq).center_mem_U),
-      (isLevelOpen_buildingClass R (isClopen_markedSet (δ := δ)).isOpen).near X (mem_markedSet.2 h1), eventually_rep hX hq (hd.near (hX.chart q hq) h0)] with p a1 a2 a3 hp
+      (isLevelOpen_buildingClass R (isClopen_markedSet (δ := δ)).isOpen).near X (mem_markedSet.2 h1), eventually_rep hX hq (hd.near (hX.chart q hq) h0), hA] with p a1 a2 a3 a4 hp
     have hp' := hX.rep_mem_of_mem hq hp a1
     have hm := mem_markedSet.1 (a2 hp)
-    obtain ⟨f, -⟩ := exists_iso_rep hX hq hp hp' hm
+    obtain ⟨f, -⟩ := exists_iso_rep hX hq hp hp' (hX.sphereSet_glued hp (a4 hp)) hm
     exact ⟨hm, hd.invariant _ _ ⟨f.symm⟩ (a3 hp')⟩
 
 end SFT

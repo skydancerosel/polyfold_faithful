@@ -83,8 +83,9 @@ theorem formClass_congr {α β : Building H 3 (δ.δ 0).δ} (h : α = β) {e : �
 theorem formClass_setSphere_setSphere {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) {q q' : Q} (h' : (α.setSphere h q).IsMarked) (e : α.Forms) :
     formClass ((α.setSphere h q).setSphere h' q') ((α.setSphere h q).setSphereForm h' q' (α.setSphereForm h q e)) = formClass (α.setSphere h q') (α.setSphereForm h q' e) := by
   refine formClass_congr (setSphere_setSphere h h') (heq_of_eq (funext fun y => ?_))
-  change (α.sphereSetᶜ).indicator ((α.sphereSetᶜ).indicator e.down.1) y = (α.sphereSetᶜ).indicator e.down.1 y
-  rw [indicator_indicator, inter_self]
+  by_cases hy : y ∈ α.sphereSet
+  · exact (setSphereForm_mem h' _ ((sphereSet_setSphere h).superset hy)).trans (setSphereForm_mem h e hy).symm
+  · exact (setSphereForm_notMem h' _ fun h1 => hy ((sphereSet_setSphere h).subset h1)).trans ((setSphereForm_notMem h e hy).trans (setSphereForm_notMem h e hy).symm)
 
 /-- A form which is `0` on the marked sphere does not change, if the sphere is constant with the value `q`. -/
 theorem formClass_setSphere_self {α : Building H 3 (δ.δ 0).δ} (h : α.IsMarked) {q : Q} (hq : α.setSphere h q = α) {e : α.Forms} (he : SphereZero e) : formClass (α.setSphere h q) (α.setSphereForm h q e) = formClass α e := by

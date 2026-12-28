@@ -1047,6 +1047,7 @@ import SFT.Index.OrbitIndexExample
 import SFT.Index.PolarDecomposition
 import SFT.Index.ReturnSigns
 import SFT.Index.SymplecticGroup
+import SFT.Invariance.AreaTriv
 import SFT.Invariance.BlockAlgebra
 import SFT.Invariance.BlockBoundary
 import SFT.Invariance.BlockCharts
@@ -1280,6 +1281,7 @@ import SFT.Invariance.SmoothCurvePosition
 import SFT.Invariance.SphereBuilding
 import SFT.Invariance.SphereCentres
 import SFT.Invariance.SphereChart
+import SFT.Invariance.SphereChartAreas
 import SFT.Invariance.SphereChartMap
 import SFT.Invariance.SphereChartPair
 import SFT.Invariance.SphereChartU

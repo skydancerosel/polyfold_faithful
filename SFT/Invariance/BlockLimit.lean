@@ -469,9 +469,9 @@ theorem exists_limit_block [HasProperEmbedding E Q] {𝒰 : Ultrafilter ℕ} (h�
   have hsf : p.sphereFloor = l + y₀.sphereFloor := by
     obtain ⟨x, hx, -⟩ := my.isMarked_block.exists_sphere le_rfl (δ.δ 0).pos
     obtain ⟨z, rfl⟩ := g.φ.φ.surjective x
-    have h5 : z ∈ (p.floorBlock hle).data.mark := (g.rel.mark ▸ hx : _)
+    have h5 : z ∈ (p.floorBlock hle).data.sphereMark := (Building.mem_sphereMark_iso g le_rfl (δ.δ 0).pos z).1 hx
     have hA := Building.agree_part (p.isPart_floorPart hle)
-    rw [← mp.floor_eq ((hA.mark z).2 h5)]
+    rw [← mp.floor_eq ((hA.sphereMark z).2 h5)]
     exact ((p.dom.range_incl (p.isPart_floorPart hle).clopen).subset ⟨z, rfl⟩).1
   refine ⟨p, hp.lim, hp.cyl, hp.cls, mp, ht.mono fun i hi => hi.trans_le hp.top, my, Building.nonempty_iso_block hsf hle ⟨g⟩, fun b => ⟨fun hb => ?_, fun hb => ?_⟩⟩
   all_goals

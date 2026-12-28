@@ -144,7 +144,7 @@ theorem Building.exists_iso_incOf {α β : Building H 3 (δ.δ 0).δ} {W W' : Se
 
 /-- **The part `b_c ⊔ c₀` of `Ψ(p)` is the member of the chart at `Y_c ⊔ Y_{c₀}`**, compatible with the inclusions. -/
 theorem PreChart.UnionFam.exists_incIso {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {hB : B.IsBuilding 3 (δ.δ 0).δ} {N : ℕ} {L : BaseLoops B N} {R : TargetProj L}
-    {D : PreChart δ B hB L R} {β : ℝ → ℝ} {hβ : IsCutoff β} {F : D.UnionFam β hβ} {S : D.Dom hβ} {p : (D.chart S).Sp 0} {hp : p ∈ (D.chart S).O} {c₀ : I} (hm : ∀ m ∈ B.mark, m.1 = c₀) (h : (ChartData.glued p hp).IsMarked) (ht : (ChartData.glued p hp).data.top = 0) (c : I)
+    {D : PreChart δ B hB L R} {β : ℝ → ℝ} {hβ : IsCutoff β} {F : D.UnionFam β hβ} {S : D.Dom hβ} {p : (D.chart S).Sp 0} {hp : p ∈ (D.chart S).O} {c₀ : I} (hm : ∀ m ∈ (ChartData.glued p hp).data.sphereMark, m.1 = c₀) (h : (ChartData.glued p hp).IsMarked) (ht : (ChartData.glued p hp).data.top = 0) (c : I)
     (P : (F.part _ (pairSet_nonempty c₀ c)).PieceIso S (F.S _ (pairSet_nonempty c₀ c)) p (F.κ S _ (pairSet_nonempty c₀ c) p)) :
     ∃ f : Iso (comp h ht (ChartData.idxEquiv hp c)) (ChartData.glued _ P.hq), ∀ y, P.inc (f.φ.φ y) = compIncl h ht (ChartData.idxEquiv hp c) y := by
   have h3 : withSphere h (ChartData.idxEquiv hp c) = ChartData.pr (X := D.chart S) p '' (range (F.P _ (pairSet_nonempty c₀ c)).e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) := by
@@ -183,6 +183,7 @@ theorem isDiscField_block (hV : ∀ b, IsDiscField (V b) (𝒟 (.block, b)).d) (
     exact h1 ⟨X.center, X.center_mem⟩ (Subtype.ext BlockCharts.pt_center)
   obtain ⟨hm, ht, hγ⟩ := hinv _ _ hX hα
   have hn₀ : G.F.Near G.S X.center := (eventually_near (F := G.F) (S := G.S) G.top).self_of_nhds
+  have m₀ : ∀ z ∈ (X.glued X.center X.center_mem).data.sphereMark, z.1 = G.c₀ := G.marks.self_of_nhds _
   have htop : ∀ p (hp : p ∈ X.O), (X.glued p hp).data.top = 0 := fun p hp => by
     have : IsEmpty (Fin X.B.top) := ⟨fun m => absurd (G.top ▸ m.2 : m.1 < 0) (Nat.not_lt_zero _)⟩
     refine (ChartData.glued_top hp).trans ?_
@@ -193,9 +194,9 @@ theorem isDiscField_block (hV : ∀ b, IsDiscField (V b) (𝒟 (.block, b)).d) (
     have h1 : ∀ q (hq : q ∈ (G.F.X _ (G.pr_ne c)).O), q = (G.F.X _ (G.pr_ne c)).center → (G.F.X _ (G.pr_ne c)).glued q hq ∈ V ((G.F.X _ (G.pr_ne c)).glued q hq).cls → (G.F.X _ (G.pr_ne c)).glued _ (G.F.X _ (G.pr_ne c)).center_mem ∈ V (b c) := by
       rintro _ _ rfl h; exact h
     refine h1 _ (κ_mem hn₀ _ (G.pr_ne c)) (κ_center _ (G.pr_ne c)) ?_
-    obtain ⟨g⟩ := nonempty_iso_comp (hp := X.center_mem) G.marks hm ht hn₀ c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData
+    obtain ⟨g⟩ := nonempty_iso_comp (hp := X.center_mem) m₀ hm ht hn₀ c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData
     rw [cls_eq_of_iso g]
-    exact (hV _).invariant _ _ ⟨g⟩ (hγ _ (idxEquiv_ne G.marks hm c.2))
+    exact (hV _).invariant _ _ ⟨g⟩ (hγ _ (idxEquiv_ne m₀ hm c.2))
   have e1 : ∀ᶠ p in 𝓝 X.center, ∀ c : G.Ix, ∀ hq : G.F.κ G.S _ (G.pr_ne c) p ∈ (G.F.X _ (G.pr_ne c)).O, (G.F.X _ (G.pr_ne c)).glued _ hq ∈ V (b c) ∧ ((G.F.X _ (G.pr_ne c)).glued _ hq).cls = b c :=
     eventually_all.2 fun c => by
       have h1 : ∀ᶠ q in 𝓝 (G.F.X _ (G.pr_ne c)).center, ∀ hq : q ∈ (G.F.X _ (G.pr_ne c)).O, (G.F.X _ (G.pr_ne c)).glued q hq ∈ V (b c) ∧ ((G.F.X _ (G.pr_ne c)).glued q hq).cls = b c := by
@@ -206,18 +207,18 @@ theorem isDiscField_block (hV : ∀ b, IsDiscField (V b) (𝒟 (.block, b)).d) (
   have e2 : ∀ᶠ p in 𝓝 X.center, ∀ hp : p ∈ X.O, (X.glued p hp).IsMarked := ((isLevelOpen_buildingClass R hM).near X ((hM' _).2 ⟨fun _ => hm, rfl⟩)).mono fun p a hp => ((hM' _).1 (a hp)).1 rfl
   have e3 := eventually_near (F := G.F) (S := G.S) G.top
   refine ⟨X, X.center, X.center_mem, hX, ?_, fun z hz => ?_⟩
-  · filter_upwards [e1, e2, e3] with p a1 a2 a3 hp
+  · filter_upwards [e1, e2, e3, G.marks] with p a1 a2 a3 a4 hp
     refine ⟨a2 hp, htop p hp, fun i hi => ?_⟩
     obtain ⟨c, rfl⟩ := (ChartData.idxEquiv (X := X) hp).surjective i
-    have hc : c ≠ G.c₀ := fun h1 => hi (by rw [h1]; exact idxEquiv_sphere G.marks (a2 hp))
-    obtain ⟨g⟩ := nonempty_iso_comp (hp := hp) G.marks (a2 hp) (htop p hp) a3 c G.K.toFormData (G.K' _ (G.pr_ne ⟨c, hc⟩)).toFormData
+    have hc : c ≠ G.c₀ := fun h1 => hi (by rw [h1]; exact idxEquiv_sphere (a4 hp) (a2 hp))
+    obtain ⟨g⟩ := nonempty_iso_comp (hp := hp) (a4 hp) (a2 hp) (htop p hp) a3 c G.K.toFormData (G.K' _ (G.pr_ne ⟨c, hc⟩)).toFormData
     obtain ⟨b1, b2⟩ := a1 ⟨c, hc⟩ (κ_mem a3 _ (G.pr_ne ⟨c, hc⟩))
     have b3 : (comp (a2 hp) (htop p hp) (ChartData.idxEquiv (X := X) hp c)).cls = b ⟨c, hc⟩ := (cls_eq_of_iso g).symm.trans b2
     rw [b3]
     exact (hV _).invariant _ _ ⟨g.symm⟩ b1
   · have hc : z.1 ≠ G.c₀ := fun h1 => by
       have h2 : X.pr X.center z ∈ (X.glued X.center X.center_mem).data.punct := free_punct ((free_glued X.center_mem).superset (mem_image_of_mem _ hz))
-      exact hm.notMem_punct ((mem_sphereSet_iff hm).2 (((ChartData.pieceOf_eq_idx (X := X) X.center_mem _ G.c₀).2 h1).trans (idxEquiv_sphere G.marks hm))) h2
+      exact hm.notMem_punct ((mem_sphereSet_iff hm).2 (((ChartData.pieceOf_eq_idx (X := X) X.center_mem _ G.c₀).2 h1).trans (idxEquiv_sphere m₀ hm))) h2
     obtain ⟨c, hzc⟩ : ∃ c : G.Ix, z.1 = c.1 := ⟨⟨z.1, hc⟩, rfl⟩
     obtain ⟨z, rfl⟩ := (G.F.mem_range (hT := G.pr_ne c) z).2 (Or.inl hzc)
     let 𝔮 := G.F.part _ (G.pr_ne c)
@@ -227,15 +228,15 @@ theorem isDiscField_block (hV : ∀ b, IsDiscField (V b) (𝒟 (.block, b)).d) (
       · exact Or.inl (((𝔮.hR.negAll z).1 (Or.inl h1)).resolve_right fun ⟨w, hw⟩ => hf _ _ hw)
       · exact Or.inr (((𝔮.hR.posAll z).1 (Or.inl h1)).resolve_right fun ⟨w, hw⟩ => hf _ _ hw)
     refine G.F.hasDiscForm G.S G.top _ (G.pr_ne c) hz' hz ((hV (b c)).form _ (hbV c) z hz') ?_
-    filter_upwards [e1, e2] with p a1 a2 hp
+    filter_upwards [e1, e2, G.marks] with p a1 a2 a4 hp
     refine ⟨htop p hp, fun P => ?_⟩
-    obtain ⟨g, hg⟩ := exists_incIso G.marks (a2 hp) (htop p hp) c.1 P
+    obtain ⟨g, hg⟩ := exists_incIso (a4 hp) (a2 hp) (htop p hp) c.1 P
     obtain ⟨b1, b2⟩ := a1 c P.hq
     have b3 : (comp (a2 hp) (htop p hp) (ChartData.idxEquiv (X := X) hp c.1)).cls = b c := (cls_eq_of_iso g).symm.trans b2
     obtain ⟨w, hw⟩ := g.φ.surjective (ChartData.pr (X := G.F.X _ (G.pr_ne c)) _ z)
     have b4 : w ∈ (comp (a2 hp) (htop p hp) (ChartData.idxEquiv (X := X) hp c.1)).data.neg ∪ (comp (a2 hp) (htop p hp) (ChartData.idxEquiv (X := X) hp c.1)).data.pos :=
       (g.mem_free w).1 (by rw [hw]; exact (free_glued P.hq).superset (mem_image_of_mem _ hz'))
-    have b5 := hd _ (a2 hp) (htop p hp) _ (idxEquiv_ne G.marks (a2 hp) c.2) w b4
+    have b5 := hd _ (a2 hp) (htop p hp) _ (idxEquiv_ne (a4 hp) (a2 hp) c.2) w b4
     rw [b3] at b5
     exact DiscAlong.of_iso (isEmb_incOf P.hW P.Φ) g.φ hg ((hV (b c)).natural _ _ g ((hV _).invariant _ _ ⟨g.symm⟩ b1) w b4) b5 _ hw
 

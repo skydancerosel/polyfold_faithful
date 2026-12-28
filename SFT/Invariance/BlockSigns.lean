@@ -420,7 +420,7 @@ theorem blockBoundaryIdentity : BlockBoundaryIdentity hN (S₀.rigidCount h₀ h
     obtain ⟨x, T, ⟨f⟩⟩ := h.exists_triv hR hF rv.1
     exact ⟨x, T, f, S.count_eq (h.isCountable hR hF) hF (Or.inl rv) (Deco.Along.map f d)⟩
   have hdis : ∀ {𝒰' : Set (BldSpace δ)} {Λ' : FormSpace δ → ℚ≥0} (v : Building H 3 (δ.δ 0).δ), IsRigid R 𝒰' Λ' v → ¬ IsRigidBlock R 𝒰 Λ q₀ v := fun v hv hb => by
-    have h1 := (h.isMarked hb.1).marks
+    have h1 := h.ncard_mark_eq hb.1
     rw [hv.2.2, ncard_empty] at h1
     exact absurd h1 (by decide)
   have hset : ∀ i, blockClasses (IsRigid R 𝒰₀ Λ₀) (IsRigidBlock R 𝒰 Λ q₀) (IsRigid R 𝒰₁ Λ₁) i = {z : Cl H 3 (δ.δ 0).δ | z.out.inv = i ∧ IsBlockFace R 𝒰 Λ q₀ z.out} := fun i => Set.ext fun z => h.mem_blockClasses_iff hn hR h₀ h₁ hq

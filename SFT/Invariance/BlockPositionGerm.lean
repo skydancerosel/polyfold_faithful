@@ -53,9 +53,9 @@ theorem subsingleton_defPar {c : X.I} (hc : X.sph = {x | x.1 = c}) : Subsingleto
   exact e.injective.subsingleton
 
 /-- **A form which is `0` on the marked sphere** has coordinates which are `0` there. -/
-theorem evF_eq_zero [CompactSpace Q] [HasProperEmbedding E Q] (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) {ξ : X.Fm 0} (hξ : ξ ∈ D.model.fib ⟨p, hp⟩) (hz : SphereZero (D.formOf ⟨p, hp⟩ ξ hξ)) {y : X.Srf.S} (hy : y ∈ X.sph) : evF 0 y ξ = 0 := by
+theorem evF_eq_zero [CompactSpace Q] [HasProperEmbedding E Q] (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) {ξ : X.Fm 0} (hξ : ξ ∈ D.model.fib ⟨p, hp⟩) (hz : SphereZero (D.formOf ⟨p, hp⟩ ξ hξ)) {y : X.Srf.S} (hy : y ∈ X.sph) : evF 0 y ξ = 0 := by
   have h0 := fun w => (D.fibreEquiv_apply ⟨p, hp⟩ Building.isLevel_zero (Nat.zero_le 1) ⟨ξ, by rw [ScBanach.levelSub_zero]; exact hξ⟩ (hX.isFreeSet.mem_mid hp hy) w).symm
-  have h1 : pr p y ∈ (glued p hp).sphereSet := (hX.sphereSet_glued hp).superset ⟨y, hy, rfl⟩
+  have h1 : pr p y ∈ (glued p hp).sphereSet := hs.superset ⟨y, hy, rfl⟩
   obtain ⟨x, hx, hxy⟩ := h1
   have h2 : (D.formOf ⟨p, hp⟩ ξ hξ).down.1 (pr p y) = 0 := sphereZero_iff.1 hz x hx _ hxy
   have h4 : (MultiDisks.withK (X.str p)).j.J y = X.Srf.j.J y := congrArg (fun j : AlmostComplexStructure E2 (X.Y y.1).S => j.J y.2) (hX.j_eq (X.𝓕.parO p) hy)
@@ -89,8 +89,8 @@ theorem TrivAt.evF_eq_zero {i : CRChart δ fun _ => True} {y₀ : R.S.A.Obj} (t 
   have h2 := (mem_sphereVec_iff t.toTriv.mem w).1 hw h1
   have h3 := t.toTriv.up_form t.toTriv.mem w
   rw [h3] at h2
-  have key : ∀ (p : i.X.O) (ξ : i.X.Fm 0) (hξ : ξ ∈ i.D.model.fib p), SphereZero (i.D.formOf p ξ hξ) → evF 0 y ξ = 0 := fun p ξ hξ h => hX.evF_eq_zero i.D.toFormData p.2 hξ h hy
-  exact key (t.toTriv.pt y₀) (t.toTriv.vec w.1) (t.toTriv.vec_mem t.toTriv.mem w.2) h2
+  have key : ∀ p : i.X.O, p.1 = i.X.center → ∀ (ξ : i.X.Fm 0) (hξ : ξ ∈ i.D.model.fib p), SphereZero (i.D.formOf p ξ hξ) → evF 0 y ξ = 0 := fun p h0 ξ hξ h => hX.evF_eq_zero i.D.toFormData p.2 (ChartData.IsSphereChart.sphereSet_center p.2 h0) hξ h hy
+  exact key (t.toTriv.pt y₀) (congrArg Subtype.val h0) (t.toTriv.vec w.1) (t.toTriv.vec_mem t.toTriv.mem w.2) h2
 
 namespace UnionSetup
 

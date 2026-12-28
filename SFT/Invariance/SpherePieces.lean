@@ -75,13 +75,13 @@ theorem range_partIncl {W : Set α.dom.S} {l m : ℕ} (hp : α.data.IsPart W l m
 
 section Contains
 
-variable {h} {W : Set α.dom.S} {l m : ℕ} (hp : α.data.IsPart W l m) (hW : α.data.mark ⊆ W)
+variable {h} {W : Set α.dom.S} {l m : ℕ} (hp : α.data.IsPart W l m) (hW : α.data.sphereMark ⊆ W)
 include hW
 
-theorem image_mark_part : partIncl hp '' (part hp).data.mark = α.data.mark := by
-  refine Subset.antisymm (by rintro _ ⟨y, hy, rfl⟩; exact ((agree_part hp).mark y).2 hy) fun x hx => ?_
+theorem image_mark_part : partIncl hp '' (part hp).data.sphereMark = α.data.sphereMark := by
+  refine Subset.antisymm (by rintro _ ⟨y, hy, rfl⟩; exact ((agree_part hp).sphereMark y).2 hy) fun x hx => ?_
   obtain ⟨y, rfl⟩ := (range_partIncl hp).superset (hW hx)
-  exact ⟨y, ((agree_part hp).mark y).1 hx, rfl⟩
+  exact ⟨y, ((agree_part hp).sphereMark y).1 hx, rfl⟩
 
 /-- The marked sphere of a part. -/
 theorem mem_sphereSet_part (y : (part hp).dom.S) : partIncl hp y ∈ α.sphereSet ↔ y ∈ (part hp).sphereSet := by
@@ -95,7 +95,7 @@ theorem mem_sphereSet_part (y : (part hp).dom.S) : partIncl hp y ∈ α.sphereSe
     obtain ⟨x, hx, rfl⟩ := hx
     exact ⟨x, hx, (key x).1 hy⟩
   · rintro ⟨x, hx, hy⟩
-    exact ⟨_, (hA.mark x).2 hx, (key x).2 hy⟩
+    exact ⟨_, (hA.sphereMark x).2 hx, (key x).2 hy⟩
 
 /-- **The height of the marked sphere is the same in the part.** -/
 theorem sphereLevel_part (h : α.IsMarked) (hm : (part hp).IsMarked) : (part hp).sphereLevel hm = α.sphereLevel h := by
@@ -148,6 +148,11 @@ theorem IsMarked.sphereSet_subset (h : α.IsMarked) : α.sphereSet ⊆ α.floorP
   rw [h.sphereSet_eq hx]
   exact (α.isPart_floorPart α.sphereFloor_le).clopen.connectedComponent_subset (h.mark_subset hx)
 
+/-- The sphere lies on the same floor. -/
+theorem sphereFloor_setSphere : (α.setSphere h q).sphereFloor = α.sphereFloor := by
+  obtain ⟨x, hx⟩ := h.nonempty_mark
+  exact ((h.setSphere q).floor_eq (x := x) ((sphereMark_setSphere h).superset hx)).symm.trans (h.floor_eq hx)
+
 /-- **The pieces of `α'` are pieces of `α`**, on the same floors. -/
 theorem exists_blockPiece (c : (α.setSphere h q).blockPartition.idx) : ∃ c' : α.blockPartition.idx, (α.setSphere h q).blockPartition.set c = α.blockPartition.set c' ∧
     α.data.floor ((α.setSphere h q).blockPartition.base c) = α.data.floor (α.blockPartition.base c') ∧ (c = none ↔ c' = none) := by
@@ -155,8 +160,8 @@ theorem exists_blockPiece (c : (α.setSphere h q).blockPartition.idx) : ∃ c' :
   | none =>
     refine ⟨none, ?_, ?_, iff_of_true rfl rfl⟩
     · ext x
-      exact and_congr_right fun _ => not_congr (setSphere_isTrivialCyl h x)
-    · exact ((α.setSphere h q).floor_base_none).trans α.floor_base_none.symm
+      exact and_congr (iff_of_eq (congrArg (α.data.floor x = ·) (sphereFloor_setSphere h q))) (not_congr (setSphere_isTrivialCyl h x))
+    · exact ((α.setSphere h q).floor_base_none).trans ((sphereFloor_setSphere h q).trans α.floor_base_none.symm)
   | some p =>
     obtain ⟨p, hp⟩ := p
     have h1 : p.1 ∈ α.connPieces := by
@@ -165,7 +170,7 @@ theorem exists_blockPiece (c : (α.setSphere h q).blockPartition.idx) : ∃ c' :
     let p' : α.floorPieces := ⟨p.1, h1⟩
     have h2 : (pieceSet (α := α.setSphere h q) p : Set α.dom.S) = pieceSet p' := ext fun x => ((α.setSphere h q).mem_pieceSet_iff p x).trans (α.mem_pieceSet_iff p' x).symm
     have h3 : α.data.floor (pieceBase (α := α.setSphere h q) p) = pieceFloor p' := floor_of_mem_pieceSet (h2.subset (pieceBase_mem_pieceSet (α := α.setSphere h q) p))
-    exact ⟨some ⟨p', fun h4 => hp (h3.trans h4)⟩, h2, h3, iff_of_false (Option.some_ne_none _) (Option.some_ne_none _)⟩
+    exact ⟨some ⟨p', fun h4 => hp (h3.trans (h4.trans (sphereFloor_setSphere h q).symm))⟩, h2, h3, iff_of_false (Option.some_ne_none _) (Option.some_ne_none _)⟩
 
 /-- **Every piece of `α` is a piece of `α'`.** -/
 theorem exists_blockPiece' (c' : α.blockPartition.idx) : ∃ c : (α.setSphere h q).blockPartition.idx, (α.setSphere h q).blockPartition.set c = α.blockPartition.set c' ∧
@@ -275,7 +280,7 @@ theorem mem_prodSols_setSphere (hc : ModuliCompact δ) {𝒟 : Position × BClas
       rw [piece_setSphere_none]
       exact h9
     · have e0 := piece_setSphere_some hβ q a1 a2 hc'
-      have e1 : DataKeys.key (Position.block, b) (β.setSphere hβ q) c = DataKeys.key (Position.block, b) β c' := Prod.ext (congrArg (Position.of β.sphereFloor) a2) (congrArg cls e0)
+      have e1 : DataKeys.key (Position.block, b) (β.setSphere hβ q) c = DataKeys.key (Position.block, b) β c' := Prod.ext (congrArg₂ Position.of (sphereFloor_setSphere hβ q) a2) (congrArg cls e0)
       rw [e1]
       change (buildingClass δ (letI := (β.setSphere hβ q).blockPartition; (β.setSphere hβ q).piece c), t) ∈ _
       rw [e0]

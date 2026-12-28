@@ -52,9 +52,9 @@ variable {𝒞 : ChartData δ → Prop} [HasProperEmbedding E Q] {𝒬 : Polyfol
 /-- **There are compatible charts and trivializations at every smooth object over a building with one floor and a marked sphere, adapted to the sphere**, and at objects over the parts of a finite cover all of which contain the sphere. The isomorphism `g` of the building at the centre with `α` takes the inclusions of
 the parts to those of the given parts `W_k`. -/
 theorem exists_sphereUnionSetup {a : StrongPolyfoldBundle.SectionRep (crBundle 𝒬 h𝒞 H₃)} {x : a.S.A.X.PObj.Level 1} (hx : a.S.A.X.PObj.levelVal 1 x ∈ a.S.A.X.PObj.smoothSet) {α : Building H 3 (δ.δ 0).δ} {x₀ : a.S.A.Obj} (T : ChartTriv a x₀) (hT : a.S.A.X.PObj.levelVal 1 x ∈ T.V) (f₀ : Building.Iso α (T.bld (a.S.A.X.PObj.levelVal 1 x)))
-    (h0 : α.data.top = 0) (hm : α.IsMarked) {𝒦 : Type} [Finite 𝒦] {W : 𝒦 → Set α.dom.S} (hW : ∀ k, α.data.IsPart (W k) 0 0) (hcov : ∀ z, ∃ k, z ∈ W k) (hS : ∀ k, α.data.mark ⊆ W k) :
+    (h0 : α.data.top = 0) (hm : α.IsMarked) {𝒦 : Type} [Finite 𝒦] {W : 𝒦 → Set α.dom.S} (hW : ∀ k, α.data.IsPart (W k) 0 0) (hcov : ∀ z, ∃ k, z ∈ W k) (hS : ∀ k, α.data.sphereMark ⊆ W k) :
     ∃ (F : UnionSetup a x 𝒦) (g : Building.Iso (bld F.hB) α), (∀ k, ∃ gk : Building.Iso (bld (F.hC k)) (Building.part (hW k)), ∀ y, Building.partIncl (hW k) (gk.φ.φ y) = g.φ.φ (F.e k y)) ∧
-      (∀ i, F.X.IsSphereChart i) ∧ ∀ k i, (F.Xb k).IsSphereChart i := by
+      F.X.AreaNear ∧ (∀ k, (F.Xb k).AreaNear) ∧ (∀ i, F.X.IsSphereChart i) ∧ ∀ k i, (F.Xb k).IsSphereChart i := by
   have hcyl : ∀ z, ¬ α.data.IsTrivialCyl z := hm.not_isTrivialCyl le_rfl (δ.δ 0).pos h0
   have hα := T.rep hT
   have hl := T.isLevel_of_smooth hT hx
@@ -72,20 +72,20 @@ theorem exists_sphereUnionSetup {a : StrongPolyfoldBundle.SectionRep (crBundle �
   -- all parts contain the marked sphere
   have hmk : ∀ k, (Building.part (hW k)).IsMarked := fun k => isMarked_part hm h0 (hW k) (hS k)
   have hmW : ∀ k, (bld (𝒲 k).hC).IsMarked := fun k => by
-    have h1 : (bld hB).data.mark ⊆ f.symm.φ.φ '' W k := by
-      rw [← f.symm.mark]; exact image_mono (hS k)
+    have h1 : (bld hB).data.sphereMark ⊆ f.symm.φ.φ '' W k := by
+      rw [← f.symm.sphereMark]; exact image_mono (hS k)
     exact (isMarked_part hmB h0 (hWB k) h1).iso (g k).symm le_rfl (δ.δ 0).pos (δ.δ 0).lt
   have hcen : ∀ k, ∃ y, (𝒲 k).e y ∈ (bld hB).sphereCentres hmB := fun k => by
     obtain ⟨y, hy⟩ := sphereCentres_nonempty (hmW k)
     exact ⟨y, (image_sphereCentres (α := bld hB) (γ := bld (𝒲 k).hC) (𝒲 k).agree hmB (hmW k)).subset ⟨y, hy, rfl⟩⟩
   obtain ⟨β, hβ⟩ : ∃ β : ℝ → ℝ, IsCutoff β := ⟨_, isCutoff_stdCutoff⟩
-  obtain ⟨N, L, R, D, ρ, 𝔮, hnat, ⟨S₀⟩, hS', hΥ, hP⟩ := 𝔓.exists_unionParts_anchors hconn h0 ((bld hB).sphereCentres hmB) (sphereCentres_nonempty hmB) (fun x hx => (sphereCentres_not_special hmB x hx).symm)
+  obtain ⟨N, L, R, D, ρ, 𝔮, hnat, ⟨S₀⟩, hA, hS', hΥ, hP⟩ := 𝔓.exists_unionParts_anchors hconn h0 ((bld hB).sphereCentres hmB) (sphereCentres_nonempty hmB) (fun x hx => (sphereCentres_not_special hmB x hx).symm)
     (fun x y h hx => PieceSystem.rel_sphereCentres hconn h0 hmB h hx) 𝒲 hcen hβ
   have hP' : ∀ z ∈ D.P, z ∉ (bld hB).sphereSet := fun z hz h => by
     obtain ⟨w, hw, h1⟩ := hP z hz
     exact hmB.notMem_sphereSet (x := w) hw (PieceSystem.rel_sphereSet hconn h0 hmB (𝔓.rel_symm h1) h)
   obtain ⟨S, h1, h2, ⟨K⟩⟩ := S₀.exists_good h𝒞
-  choose S' h1' h2' h3' using fun k => (hS' k).some.exists_good h𝒞
+  choose S' h1' h2' h3' using fun k => (hS' k).1.some.exists_good h𝒞
   obtain ⟨t⟩ := exists_trivAt (i := (⟨D.chart S, h1, h2, K⟩ : CRChart δ 𝒞)) hα (f.trans f₀).symm
   choose y hy using fun k => exists_obj a (bld (𝒲 k).hC)
   have h4 : ∀ k, Nonempty (TrivAt a (⟨(𝔮 k).D'.chart (S' k), h1' k, h2' k, (h3' k).some⟩ : CRChart δ 𝒞) (y k)) := fun k => exists_trivAt (i := (⟨(𝔮 k).D'.chart (S' k), h1' k, h2' k, (h3' k).some⟩ : CRChart δ 𝒞)) (hy k) (Building.Iso.refl _)
@@ -99,7 +99,7 @@ theorem exists_sphereUnionSetup {a : StrongPolyfoldBundle.SectionRep (crBundle �
     I := I, finI := hI, Y := Y, B := _, hB := hB, top := h0, level := hlB, I₁ := fun k => (𝒲 k).I₁, fin₁ := fun k => (𝒲 k).fin, Y₁ := fun k => (𝒲 k).Y₁, C := fun k => (𝒲 k).C, hC := fun k => (𝒲 k).hC, e := fun k => (𝒲 k).e, cover := hcov'
     N := N, L := L, R := R, D := D, ρ := ρ, nat := hnat, 𝔮 := 𝔮, β := β, hβ := hβ, S := S, full := h1, cond := h2, K := K
     S' := S', full' := h1', cond' := h2', K' := fun k => (h3' k).some, t := t, xb := fun k => a.S.A.X.PObj.levelMk 1 (y k) (h5 k), tb := fun k => (h4 k).some }
-  refine ⟨F, f, fun k => ?_, fun i => PreChart.isSphereChart S hmB (congrArg _ (hΥ i)) hP', fun k i => (𝔮 k).isSphereChart (S' k) hmB (hmW k) (congrArg _ (hΥ _)) hP' i⟩
+  refine ⟨F, f, fun k => ?_, hA S, fun k => (hS' k).2 (S' k), fun i => PreChart.isSphereChart S hmB (congrArg _ (hΥ i)) hP', fun k i => (𝔮 k).isSphereChart (S' k) hmB (hmW k) (congrArg _ (hΥ _)) hP' i⟩
   have h6 : (fun y => f.φ.φ (Building.partIncl (hWB k) y)) '' univ = range (Building.partIncl (hW k)) := by
     rw [image_univ, range_comp' f.φ.φ]
     exact (congrArg (f.φ.φ '' ·) ((bld hB).dom.range_incl (hWB k).clopen)).trans ((Building.image_image_symm f (W k)).trans (α.dom.range_incl (hW k).clopen).symm)

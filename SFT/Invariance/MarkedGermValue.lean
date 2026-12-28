@@ -8,7 +8,7 @@ import SFT.Perturbation.ProductPosition
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.3 and 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 13 and 18.
 
-* `BuildingData.Agree.markMean_eq`: a part of a building which has three marked points, as the building has, has the same mean value at the marked points; `Building.markMean_floorBlock`: the case of a floor.
+* `BuildingData.Agree.markMean_eq`: a part of a building which has three marked points on the sphere, as the building has, has the same mean value at these points; `Building.markMean_floorBlock`: the case of a floor.
 * **`markVal_eq_part`**: along a germ of variations with a part `b` which lies over the floor `s` of the varied building, where `x` and `x_b` lie over marked buildings, the value of the marked sphere at the variation of `x` is its value at the variation of the part `b`. `markVal_eq_block`: the case in which `x` lies over a marked building `α` and `x_b` over its block.
 * `eventually_floor`: the hypothesis on the variations, from the building over the variation in a chart.
 -/
@@ -34,11 +34,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ} {H : StableHamiltonian E Q n} [T2Space Q] [CompactSpace Q] {J : H.CompatibleJ} {δ : WeightSequence J}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **A part with all marked points has the same mean value.** -/
-theorem BuildingData.Agree.markMean_eq {k : ℕ} {δ' : OrbitsStar H → ℝ} {α β : Building H k δ'} {ι : β.dom.S → α.dom.S} {s : ℕ} (h : BuildingData.Agree ι β.data α.data s) (hα : α.data.mark.ncard = 3) (hβ : β.data.mark.ncard = 3) (Φ : Q → V) :
+/-- **A part with all marked points of the sphere has the same mean value.** -/
+theorem BuildingData.Agree.markMean_eq {α β : Building H 3 (δ.δ 0).δ} {ι : β.dom.S → α.dom.S} {s : ℕ} (h : BuildingData.Agree ι β.data α.data s) (hα : α.data.sphereMark.ncard = 3) (hβ : β.data.sphereMark.ncard = 3) (Φ : Q → V) :
     β.markMean Φ = α.markMean Φ := by
   have hi : Injective ι := h.emb.injective
-  have h1 : ι '' β.data.mark = α.data.mark := eq_of_subset_of_ncard_le (image_subset_iff.2 fun y hy => (h.mark y).2 hy) (by rw [ncard_image_of_injective _ hi, hα, hβ]) (finite_of_ncard_ne_zero (by rw [hα]; norm_num))
+  have h1 : ι '' β.data.sphereMark = α.data.sphereMark := eq_of_subset_of_ncard_le (image_subset_iff.2 fun y hy => (h.sphereMark y).2 hy) (by rw [ncard_image_of_injective _ hi, hα, hβ]) (finite_of_ncard_ne_zero (by rw [hα]; norm_num))
   unfold Building.markMean
   rw [← h1, finsum_mem_image hi.injOn]
   exact congrArg _ (finsum_mem_congr rfl fun y _ => congrArg Φ (h.u y))
@@ -55,7 +55,7 @@ end Building
 
 variable [HasProperEmbedding E Q] {R : CRRep δ}
 
-/-- **The value of the marked sphere along a germ of variations is its value at the part which contains the marked points.** Let `x` and `x_b` lie over marked buildings, and near `0` let the part `b` of the variation lie over the floor `s` of the building over the variation. Then near `0` the value at the variation of `x` is the value at the part `b`. -/
+/-- **The value of the marked sphere along a germ of variations is its value at the part which contains the marked points of the sphere.** Let `x` and `x_b` lie over marked buildings, and near `0` let the part `b` of the variation lie over the floor `s` of the building over the variation. Then near `0` the value at the variation of `x` is the value at the part `b`. -/
 theorem markVal_eq_part {x : R.S.A.X.PObj.Level 1} {𝒥 : Type} {xb : 𝒥 → R.S.A.X.PObj.Level 1} {Y : Type} {G : Y → ScBanach} (𝔤 : VarGerm R.S.A x xb G) (b : 𝒥) (s : ℕ)
     (hx : R.g (R.S.A.X.PObj.levelVal 1 x) ∈ markedSet δ) (hb : R.g (R.S.A.X.PObj.levelVal 1 (xb b)) ∈ markedSet δ)
     (h : ∀ᶠ u in 𝓝 (0 : 𝔤.V 0), ∃ (γ : Building H 3 (δ.δ 0).δ) (hs : s ≤ γ.data.top), R.g (𝔤.pt u) = buildingClass δ γ ∧ R.g (𝔤.ptb b u) = buildingClass δ (γ.floorBlock hs)) :

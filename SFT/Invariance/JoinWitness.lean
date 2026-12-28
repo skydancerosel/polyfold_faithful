@@ -66,8 +66,8 @@ theorem exists_floorGerm_hasFloors (hR : ⟦R⟧ = dbarJ (buildingsData δ) hold
   · obtain ⟨e', h2, h3, -⟩ := hfl w hw
     exact restrictsToFloor_of_restrictsTo (e' b) (h2 b) (h3 b)
 
-/-- Without marked points the mean value at the marked points is `0`. -/
-theorem markVal_eq_zero {x : R.S.A.Obj} {α : Building H 3 (δ.δ 0).δ} (hx : R.g x = buildingClass δ α) (hm : α.data.mark = ∅) {k : ℕ} (Ψ : Q → EuclideanSpace ℝ (Fin k)) : markVal R Ψ x = ULift.up 0 := by
+/-- Without marked points on a sphere with the invariant `sphereInv` the mean value at these points is `0`. -/
+theorem markVal_eq_zero {x : R.S.A.Obj} {α : Building H 3 (δ.δ 0).δ} (hx : R.g x = buildingClass δ α) (hm : α.data.sphereMark = ∅) {k : ℕ} (Ψ : Q → EuclideanSpace ℝ (Fin k)) : markVal R Ψ x = ULift.up 0 := by
   rw [markVal, hx, markMeanC_buildingClass, Building.markMean, hm]
   simp
 
@@ -112,7 +112,7 @@ theorem ConsistentPerturbation.exists_joinGerm {𝒰 : Set (BldSpace δ)} {Λ : 
       deriv := hdg
       value := fun Ψ => by
         filter_upwards [𝔤.isOpen.mem_nhds 𝔤.zero_mem] with w hw
-        exact (markVal_eq_zero (buildingClass_bld T (𝔓'.mem_V w hw)).symm (T.mark_bld hmark _) Ψ).trans (markVal_eq_zero (buildingClass_bld (Tb bm) (𝔓'.mem_Vb bm w hw)).symm ((Tb bm).mark_bld (hrig bm).2.2 _) Ψ).symm }
+        exact (markVal_eq_zero (buildingClass_bld T (𝔓'.mem_V w hw)).symm (BuildingData.sphereMark_eq_empty (T.mark_bld hmark _)) Ψ).trans (markVal_eq_zero (buildingClass_bld (Tb bm) (𝔓'.mem_Vb bm w hw)).symm (BuildingData.sphereMark_eq_empty ((Tb bm).mark_bld (hrig bm).2.2 _)) Ψ).symm }
 
 /-- **`HasFloorGerm` at two rigid curves**, for the same perturbation at both floors. -/
 theorem ConsistentPerturbation.hasFloorGerm {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} (h : ConsistentPerturbation R 𝒰 Λ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hF : R.S.A.E.IsScFredholmSectionFunctor R.F) (hadd : IndexAdditive R)

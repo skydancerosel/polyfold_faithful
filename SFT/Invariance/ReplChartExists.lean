@@ -127,18 +127,18 @@ theorem exists_replChart (q : Q) (p : Building H 3 (δ.δ 0).δ) : Nonempty (Rep
   obtain ⟨R, -⟩ := Quotient.exists_rep (dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
   have hcl := isClopen_markedSet (δ := δ)
   by_cases h : p.IsMarked
-  · obtain ⟨X, hF, -, ⟨e⟩, ⟨i, hX⟩, hZ⟩ := exists_full_sphereChart p h (finite_singleton q)
+  · obtain ⟨X, hF, hA, ⟨e⟩, ⟨i, hX⟩, hZ⟩ := exists_full_sphereChart p h (finite_singleton q)
     have hq : ∀ z ∈ X.P, (X.K.type z).lev = none → X.B.u z ≠ q := hZ
     obtain ⟨g, -⟩ := X.exists_isoCenter
     let Φ : Building.Iso p (X.glued X.center X.center_mem) := e.symm.trans g
     have hm0 : (X.glued X.center X.center_mem).IsMarked := (isMarked_iff_of_iso Φ).2 h
     obtain ⟨U, a1, a2, a3, a4, -, hO, hF'⟩ := (hX.chart q hq).exists_isFull univ_mem
     refine replChart_of_charts (X := X) (X' := (hX.chart q hq).withU U a1 a2 a3 a4) (Homeomorph.refl _) (fun _ => Iff.rfl) (fun _ _ _ _ => rfl) hF hF' Φ (fun _ => Iff.rfl) (fun _ => Iff.rfl) (hX.rep q) (hX.continuous_rep q).continuousAt rfl ?_
-    filter_upwards [(hX.continuous_rep q).continuousAt.eventually (a1.mem_nhds a2), (isLevelOpen_buildingClass R hcl.isOpen).near X (mem_markedSet.2 hm0)] with x h1 h2 hx
+    filter_upwards [(hX.continuous_rep q).continuousAt.eventually (a1.mem_nhds a2), (isLevelOpen_buildingClass R hcl.isOpen).near X (mem_markedSet.2 hm0), hA] with x h1 h2 h3 hx
     have hm : (X.glued x hx).IsMarked := mem_markedSet.1 (h2 hx)
     have hx1 : hX.rep q x ∈ (hX.chart q hq).O := hX.rep_mem_self hq hx (a4 h1)
     have hx' : hX.rep q x ∈ ((hX.chart q hq).withU U a1 a2 a3 a4).O := hO ▸ ⟨hx1, h1⟩
-    obtain ⟨f, hf⟩ := hX.exists_iso_glued_val hq q hx hx1 hm
+    obtain ⟨f, hf⟩ := hX.exists_iso_glued_val hq q hx hx1 (hX.sphereSet_glued hx (h3 hx)) hm
     obtain ⟨f₀, hf₀⟩ := Building.exists_iso_repl_setSphere hm q
     exact ⟨hx', f₀.trans f, fun s => (congrArg f.φ.φ (hf₀ _)).trans (hf _)⟩
   · obtain ⟨X, hF, ⟨Φ⟩⟩ := Perturbation.exists_center p

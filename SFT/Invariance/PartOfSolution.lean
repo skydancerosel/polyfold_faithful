@@ -6,7 +6,7 @@ import SFT.Invariance.PartsRange
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.3 and 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 13, 16 and 18.
 
-Let `p` be a building with a marked sphere, on any number of floors, and `P` a part of `p` which contains the marked points; `P.y` is this part without the floors on which it consists of trivial cylinders.
+Let `p` be a building with a marked sphere, on any number of floors, and `P` a part of `p` which contains the marked points of the sphere; `P.y` is this part without the floors on which it consists of trivial cylinders.
 
 * **`mem_sols_of_partData`**: if `p` is a product of solutions and `P.y` has a marked sphere, then `P.y` is a solution for its key. This is the converse of `isBlockSol_of_partData`, for one part.
 * **`compsOverSolutions`**: the parts `b_i ⊔ c` of the buildings near `p` are the points over such parts `P`, and are visibly near them.
@@ -36,14 +36,14 @@ attribute [local instance] markedDataKeys
 variable {𝒟 : Position × BClass H → ClassData δ} {R : CRRep δ} {t : ℝ}
 
 /-- **A part `P` of a product of solutions which contains the marked sphere is a solution** for its key. The invariant on the solutions is used at the block of `p`, from the building to its parts `b_i ⊔ c`, and at the block of `P.y`, from the parts to the building. -/
-theorem mem_sols_of_partData {p : Building H 3 (δ.δ 0).δ} {b : BClass H} (hs : (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H)) (P : PartData p) (hP : p.data.mark ⊆ P.W) (hy : P.y.IsMarked)
+theorem mem_sols_of_partData {p : Building H 3 (δ.δ 0).δ} {b : BClass H} (hs : (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H)) (P : PartData p) (hP : p.data.sphereMark ⊆ P.W) (hy : P.y.IsMarked)
     (hg : IsGood R stdRho 𝒟 ((.block, P.y.cls) : Position × BClass H)) (hS : HasBlockSols 𝒟 p.block.cls) (hS' : HasBlockSols 𝒟 P.y.block.cls) : (buildingClass δ P.y, t) ∈ (𝒟 (.block, P.y.cls)).sols := by
   obtain ⟨k1, -, k3, k4⟩ := mem_prodSols.1 hs
   have hm : p.IsMarked := k1.1 rfl
   have hA := agree_part (p.isPart_floorPart p.sphereFloor_le)
   obtain ⟨f⟩ := P.nonempty_iso_block hm hP hy
   have hp := PartData.isPart_block hm hP
-  have hW : p.block.data.mark ⊆ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x hx => hP ((hA.mark x).2 hx)
+  have hW : p.block.data.sphereMark ⊆ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x hx => hP ((hA.sphereMark x).2 hx)
   have hn : ∀ x y, s(x, y) ∈ p.block.dom.nodes → x ∈ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W → y ∈ Building.partIncl (p.isPart_floorPart p.sphereFloor_le) ⁻¹' P.W := fun x y hxy hx => by
     refine hp.node x y ⟨hxy, ?_⟩ hx
     rw [show p.block.data.floor x = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le x).trans (top_floorBlock _).le), show p.block.data.floor y = 0 from Nat.le_zero.1 ((p.block.isBuilding.floor_le y).trans (top_floorBlock _).le)]
@@ -89,10 +89,10 @@ theorem mem_sols_of_partData {p : Building H 3 (δ.δ 0).δ} {b : BClass H} (hs 
       rw [← h8, ← buildingClass_eq.2 ⟨Ψ⟩, cls_eq_of_iso Ψ] at h10
       exact h10
 
-/-- **The parts `b_i ⊔ c` of the buildings near a product of solutions `p` lie over parts of `p` which are solutions.** Let `X` be a chart at `p` with the areas of the centre near the centre. For `x` near the centre, if `Ψ(x)` has one floor and a marked sphere, then for every `i` there is a part `P` in the cover, such that `b_i ⊔ c` is the set of the points `[y]` with `y` over `P`, `P` contains the marked points, `P.y` has a marked sphere, `b_i ⊔ c` is visibly near `P`, and `P.y` is a solution for its key if this key is good and the invariant on the solutions holds at the blocks of `p` and `P.y`. -/
+/-- **The parts `b_i ⊔ c` of the buildings near a product of solutions `p` lie over parts of `p` which are solutions.** Let `X` be a chart at `p` with the areas of the centre near the centre. For `x` near the centre, if `Ψ(x)` has one floor and a marked sphere, then for every `i` there is a part `P` in the cover, such that `b_i ⊔ c` is the set of the points `[y]` with `y` over `P`, `P` contains the marked points of the sphere, `P.y` has a marked sphere, `b_i ⊔ c` is visibly near `P`, and `P.y` is a solution for its key if this key is good and the invariant on the solutions holds at the blocks of `p` and `P.y`. -/
 theorem compsOverSolutions {p : Building H 3 (δ.δ 0).δ} {b : BClass H} (hs : (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H)) {X : ChartData δ} (hX : X.AreaNear) {Φ : Building.Iso p (X.glued X.center X.center_mem)} {a : BClass H} (𝒞 : PartCover Φ a) (ℓ : ℝ) :
     ∀ᶠ x in 𝓝 X.center, ∀ (hx : x ∈ X.O) (h : (X.glued x hx).IsMarked) (ht : (X.glued x hx).data.top = 0) (i : (X.glued x hx).dom.PieceIdx),
-      ∃ j, p.data.mark ⊆ (𝒞.P j).W ∧ (𝒞.P j).y.IsMarked ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ withSphere h i ↔ y ∈ partSet Φ (𝒞.P j)) ∧ (𝒞.partChart j).VisiblyNear hx (isPart_withSphere h ht i) ℓ ∧
+      ∃ j, p.data.sphereMark ⊆ (𝒞.P j).W ∧ (𝒞.P j).y.IsMarked ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ withSphere h i ↔ y ∈ partSet Φ (𝒞.P j)) ∧ (𝒞.partChart j).VisiblyNear hx (isPart_withSphere h ht i) ℓ ∧
         (IsGood R stdRho 𝒟 ((.block, (𝒞.P j).y.cls) : Position × BClass H) → HasBlockSols 𝒟 p.block.cls → HasBlockSols 𝒟 (𝒞.P j).y.block.cls → (buildingClass δ (𝒞.P j).y, t) ∈ (𝒟 (.block, (𝒞.P j).y.cls)).sols) := by
   obtain ⟨k1, -, k3, -⟩ := mem_prodSols.1 hs
   have hm : p.IsMarked := k1.1 rfl

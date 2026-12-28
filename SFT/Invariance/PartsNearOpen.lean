@@ -165,7 +165,7 @@ theorem eventually_over {y : (NodedSurface.sigma X.Y).S} (hy : y ∉ X.B.punct �
   exact Iff.of_eq (congrArg (· ∈ U.idx S₀) h3)
 
 /-- **The parts `b_i ⊔ c` of a building near `Ψ(x₀)`** lie over the components of a part `b_{i₀} ⊔ c` of `Ψ(x₀)`. -/
-theorem exists_image_withSphere (h₀ : (X.glued x₀ hx₀).IsMarked) {q : U.X.Sp 0} {hq : q ∈ U.X.O} {β : Building H 3 (δ.δ 0).δ} (e : Building.Iso (U.X.glued q hq) β) (h : β.IsMarked) {i : β.dom.PieceIdx} (hi : i ≠ sphereIdx h) :
+theorem exists_image_withSphere (h₀ : (X.glued x₀ hx₀).IsMarked) {q : U.X.Sp 0} {hq : q ∈ U.X.O} (ha : SameAreas (U.X.𝓕.agrees_parO q) H U.X.B.u (U.X.glued q hq).data.u) {β : Building H 3 (δ.δ 0).δ} (e : Building.Iso (U.X.glued q hq) β) (h : β.IsMarked) {i : β.dom.PieceIdx} (hi : i ≠ sphereIdx h) :
     ∃ i₀, i₀ ≠ sphereIdx h₀ ∧ e.φ.φ '' {ζ | ζ.1 ∈ U.idx (withSphere h₀ i₀)} = withSphere h i := by
   have hs := (NodedSurface.pieceOf_sigma (Y := U.X.Y))
   have hs' : ∀ ζ ζ' : (U.X.glued q hq).dom.S, (U.X.glued q hq).dom.pieceOf ζ = (U.X.glued q hq).dom.pieceOf ζ' ↔ ζ.1 = ζ'.1 := fun ζ ζ' => NodedSurface.pieceOf_sigma ζ ζ'
@@ -174,12 +174,12 @@ theorem exists_image_withSphere (h₀ : (X.glued x₀ hx₀).IsMarked) {q : U.X.
   -- a marked point
   obtain ⟨m, hm⟩ := h₀.nonempty_mark
   obtain ⟨m, rfl⟩ := (readIso U.Φ).φ.φ.surjective m
-  have hm' : m ∈ U.X.B.mark := by
-    have h1 := (readIso U.Φ).mark
+  have hm' : m ∈ U.X.B.sphereMark := by
+    have h1 := (readIso U.Φ).sphereMark
     rw [← h1] at hm
     exact (Function.Injective.mem_set_image (readIso U.Φ).φ.φ.injective).1 hm
-  have hmq : e.φ.φ (U.X.pr q m) ∈ β.data.mark := by
-    rw [← e.mark]; exact mem_image_of_mem _ ⟨m, hm', rfl⟩
+  have hmq : e.φ.φ (U.X.pr q m) ∈ β.data.sphereMark := by
+    rw [← e.sphereMark]; exact mem_image_of_mem _ ((sphereMark_glued hq ha).superset ⟨m, hm', rfl⟩)
   have b1 := Building.pieceOf_eq_sphereIdx h hmq
   have b2 := Building.pieceOf_eq_sphereIdx h₀ hm
   -- a point of the part `i`
@@ -234,12 +234,12 @@ theorem exists_nhds_near {ι : Type} [Finite ι] (c : ι → PartChart Φ) (hcU 
   have e1 := eventually_all.2 fun i => (hJ3 i).eventually U C ht₀ (c (J i)) (hcU _) (hdom _) (hdom' _)
   have e2 := (eventually_all_finite hF).2 fun s hs => eventually_all.2 fun i : {i // i ≠ sphereIdx h₀} => eventually_over U C ht₀ (hF' s hs) (hFd.self_of_nhds s hs) (isPart_withSphere h₀ ht₀ i.1)
   have e3 := eventually_nhdsWithin_iff.1 (C.tendsto_f.eventually (inter_mem hW hFd))
-  obtain ⟨N, n1, n2, n3⟩ := exists_open_member U.full U.Φ ((e1.and e2).and (e3.and C.eventually_iso))
+  obtain ⟨N, n1, n2, n3⟩ := exists_open_member U.full U.Φ (((e1.and e2).and (e3.and C.eventually_iso)).and U.area)
   refine ⟨N, n1, n2, fun γ hγ => ?_⟩
-  obtain ⟨q, ⟨⟨k1, k2⟩, k3, k4⟩, hq, ⟨g⟩⟩ := n3 γ hγ
+  obtain ⟨q, ⟨⟨⟨k1, k2⟩, k3, k4⟩, k5⟩, hq, ⟨g⟩⟩ := n3 γ hγ
   obtain ⟨-, -, hf, e, he⟩ := k4 hq
   refine ⟨C.f q, (k3 hq).1, hf, ⟨g.trans e⟩, fun h ht i hi => ?_⟩
-  obtain ⟨i₀, hi₀, hset⟩ := exists_image_withSphere U h₀ e h hi
+  obtain ⟨i₀, hi₀, hset⟩ := exists_image_withSphere U h₀ (k5 hq) e h hi
   obtain ⟨hS, hn⟩ := k1 ⟨i₀, hi₀⟩ hq hf e he
   refine ⟨J ⟨i₀, hi₀⟩, hJ1 _, over_of_points hF2 (k3 hq).2 (isPart_withSphere h ht i).clopen (isRange_partSet Φ _).clopen fun s hs => ?_, ?_⟩
   · have h1 := k2 s hs ⟨i₀, hi₀⟩ hq hf e he

@@ -80,7 +80,7 @@ theorem eq_zero_of_pos {z : R.S.A.Obj} {α : Building H 3 (δ.δ 0).δ} (hα : �
   have h1 : (T.bld z).inv = sphereInv := by rw [← Building.inv_cls, mem_classSet_iff.1 hz', Building.inv_cls, hα]
   obtain ⟨x, hx, -, hu, -⟩ := exists_sphere_of_inv h1 le_rfl (δ.δ 0).pos
   refine (form_eq_zero_iff T w).1 (Building.Forms.ext_eval fun y v => ?_)
-  exact h.vanish _ hz _ hw x hx y (hu ▸ mem_univ y) v
+  exact h.vanish _ hz _ hw x ⟨hx, by rw [hu]; exact congrArg (fun t => t.1) h1⟩ y (hu ▸ mem_univ y) v
 
 include h in
 /-- **The linearization at a sphere without block has at most one operator.** -/

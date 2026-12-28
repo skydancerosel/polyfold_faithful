@@ -60,7 +60,7 @@ theorem IsMarked.exists_clopen (h : α.IsMarked) : ∃ C : Set α.dom.S, IsClope
       rcases h1 with (h1 | ⟨w, h1⟩) | (h1 | ⟨w, h1⟩)
       exacts [Or.inl (Or.inr h1), Or.inr h1.mem_nodalPts.1, Or.inl (Or.inl (Or.inl h1)), Or.inr h1.mem_nodalPts.2]
     rw [hsp] at h2
-    exact notMem_punct_of_mark h2 h1
+    exact notMem_punct_of_mark h2.1 h1
   refine ⟨connectedComponent x, hC, component_subset (α.isPart_floorPart α.sphereFloor_le).clopen (h.mark_subset hx), fun a b hab => ⟨fun h1 => (hp a h1 (Or.inl (Or.inr ⟨b, hab⟩))).elim, fun h1 => (hp b h1 (Or.inr (Or.inr ⟨a, hab⟩))).elim⟩, ⟨x, mem_connectedComponent⟩, fun l k => ?_⟩
   have h3 : ∀ A : Set α.dom.S, A ⊆ α.data.punct → labels (A ∩ connectedComponent x) α.data.orbit = 0 := fun A hA => by
     rw [show A ∩ connectedComponent x = ∅ from eq_empty_of_forall_notMem fun y hy => hp y hy.2 (hA hy.1)]

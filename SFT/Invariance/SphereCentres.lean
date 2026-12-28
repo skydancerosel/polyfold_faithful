@@ -14,7 +14,7 @@ A sphere with three marked points is `S² = ℂ ∪ {∞}` with the marked point
 * **`HolAutS2.image_poles`**: a holomorphic automorphism of `S²` which preserves `rootPts` preserves `{0, ∞}`.
 * `NodedSurface.centres M`: the images of `0, ∞` under the parametrizations of a component by `S²` which map `rootPts` onto `M`; `centres_eq`: one parametrization suffices; `centres_iso`: they are carried along by isomorphisms.
 * **`Building.sphereCentres`**: the two centres of the marked sphere of a building; `sphereCentres_iso`, `sphereCentres_not_special`, `mem_sphereSet_of_centre`.
-* `Building.IsMarked.connSet_eq`: in a building with a marked sphere the connected part of every marked point is its component.
+* `Building.IsMarked.connSet_eq`: in a building with a marked sphere the connected part of every marked point of the sphere is its component.
 -/
 
 set_option autoImplicit false
@@ -217,39 +217,39 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {Q : Type} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q] {n : ℕ} {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] {δ : WeightSequence J}
   {α β : Building H 3 (δ.δ 0).δ}
 
-/-- **The marked sphere**: the points on the components with marked points. -/
-def sphereSet (α : Building H 3 (δ.δ 0).δ) : Set α.dom.S := {y | ∃ x ∈ α.data.mark, y ∈ connectedComponent x}
+/-- **The marked sphere**: the points on the components with marked points which have the invariant `sphereInv`. -/
+def sphereSet (α : Building H 3 (δ.δ 0).δ) : Set α.dom.S := {y | ∃ x ∈ α.data.sphereMark, y ∈ connectedComponent x}
 
-/-- All marked points lie on one component, a sphere, on which there are no other special points; its connected part is this component. -/
-theorem IsMarked.component (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) :
-    SimplyConnectedSpace (connectedComponent x) ∧ α.data.special ∩ connectedComponent x = α.data.mark ∧ α.connSet (α.dom.pieceOf x) = connectedComponent x ∧ α.connInv (α.dom.pieceOf x) = sphereInv := by
+/-- All marked points of the marked sphere lie on one component, a sphere, on which there are no other special points; its connected part is this component. -/
+theorem IsMarked.component (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) :
+    SimplyConnectedSpace (connectedComponent x) ∧ α.data.special ∩ connectedComponent x = α.data.sphereMark ∧ α.connSet (α.dom.pieceOf x) = connectedComponent x ∧ α.connInv (α.dom.pieceOf x) = sphereInv := by
   obtain ⟨y, hy, h1, h2, h3, h4⟩ := h.exists_sphere le_rfl (δ.δ 0).pos
   have h5 : x ∈ connectedComponent y := (h2.symm.subset hx).2
   have h6 : α.dom.pieceOf x = α.dom.pieceOf y := h3.symm.subset h5
   rw [← connectedComponent_eq h5, h6]
   exact ⟨h1, h2, h3, h4⟩
 
-/-- **The connected part of a marked point is its component.** -/
-theorem IsMarked.connSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) : α.connSet (α.dom.pieceOf x) = connectedComponent x := (h.component hx).2.2.1
+/-- **The connected part of a marked point of the sphere is its component.** -/
+theorem IsMarked.connSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) : α.connSet (α.dom.pieceOf x) = connectedComponent x := (h.component hx).2.2.1
 
-theorem IsMarked.sphereSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.mark) : α.sphereSet = connectedComponent x := by
+theorem IsMarked.sphereSet_eq (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.data.sphereMark) : α.sphereSet = connectedComponent x := by
   ext y
   refine ⟨fun ⟨x', hx', hy⟩ => ?_, fun hy => ⟨x, hx, hy⟩⟩
   have h1 : x' ∈ connectedComponent x := ((h.component hx).2.1.symm.subset hx').2
   rwa [connectedComponent_eq h1]
 
-theorem IsMarked.nonempty_mark (h : α.IsMarked) : α.data.mark.Nonempty := nonempty_of_ncard_ne_zero (by rw [h.marks]; norm_num)
+theorem IsMarked.nonempty_mark (h : α.IsMarked) : α.data.sphereMark.Nonempty := nonempty_of_ncard_ne_zero (by rw [h.marks]; norm_num)
 
 theorem IsMarked.isClopen_sphereSet (h : α.IsMarked) : IsClopen α.sphereSet := by
   obtain ⟨x, hx⟩ := h.nonempty_mark
   rw [h.sphereSet_eq hx, ← h.connSet_eq hx]
   exact α.isClopen_connSet _
 
-theorem IsMarked.special_inter (h : α.IsMarked) : α.data.special ∩ α.sphereSet = α.data.mark := by
+theorem IsMarked.special_inter (h : α.IsMarked) : α.data.special ∩ α.sphereSet = α.data.sphereMark := by
   obtain ⟨x, hx⟩ := h.nonempty_mark
   rw [h.sphereSet_eq hx]; exact (h.component hx).2.1
 
-theorem mark_subset_sphereSet : α.data.mark ⊆ α.sphereSet := fun x hx => ⟨x, hx, mem_connectedComponent⟩
+theorem mark_subset_sphereSet : α.data.sphereMark ⊆ α.sphereSet := fun x hx => ⟨x, hx, mem_connectedComponent⟩
 
 /-- A component which meets the marked sphere is the marked sphere. -/
 theorem IsMarked.component_eq (h : α.IsMarked) {y : α.dom.S} (hy : y ∈ α.sphereSet) : connectedComponent y = α.sphereSet := by
@@ -257,10 +257,10 @@ theorem IsMarked.component_eq (h : α.IsMarked) {y : α.dom.S} (hy : y ∈ α.sp
   rw [h.sphereSet_eq hx, connectedComponent_eq hxy]
 
 theorem IsMarked.notMem_punct (h : α.IsMarked) {y : α.dom.S} (hy : y ∈ α.sphereSet) : y ∉ α.data.punct := fun h1 =>
-  notMem_punct_of_mark (h.special_inter.subset ⟨BuildingData.punct_subset_special h1, hy⟩) h1
+  notMem_punct_of_mark (h.special_inter.subset ⟨BuildingData.punct_subset_special h1, hy⟩).1 h1
 
 theorem IsMarked.notMem_nodalPts (h : α.IsMarked) {y : α.dom.S} (hy : y ∈ α.sphereSet) : y ∉ α.dom.nodalPts := fun h1 =>
-  disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr (h.special_inter.subset ⟨Or.inr h1, hy⟩))) h1
+  disjoint_left.1 α.isBuilding.free_nodal (Or.inl (Or.inr (h.special_inter.subset ⟨Or.inr h1, hy⟩).1)) h1
 
 theorem IsMarked.not_trivial (h : α.IsMarked) {y : α.dom.S} (hy : y ∈ α.sphereSet) : ¬ α.data.IsTrivialCyl y := fun ⟨_, z, hz, z', _, _, h1, _⟩ => by
   have h2 : z ∈ α.data.special ∩ connectedComponent y := h1.symm ▸ Or.inl rfl
@@ -276,26 +276,26 @@ theorem mem_sphereSet_iso (f : Iso α β) {y : α.dom.S} : f.φ.φ y ∈ β.sphe
     rw [← preimage_connectedComponent f.φ x]; rfl
   constructor
   · rintro ⟨x, hx, hy⟩
-    rw [← f.mark] at hx
+    rw [← f.sphereMark] at hx
     obtain ⟨x, hx, rfl⟩ := hx
     exact ⟨x, hx, (h1 x y).1 hy⟩
   · rintro ⟨x, hx, hy⟩
-    exact ⟨f.φ.φ x, f.mark ▸ mem_image_of_mem _ hx, (h1 x y).2 hy⟩
+    exact ⟨f.φ.φ x, f.sphereMark ▸ mem_image_of_mem _ hx, (h1 x y).2 hy⟩
 
-theorem IsMarked.exists_centrePar (h : α.IsMarked) : ∃ (_ : Nonempty α.dom.S) (x : α.dom.S) (g : S2 → α.dom.S), x ∈ α.data.mark ∧ P1soPar α.dom.conn x g ∧ g '' rootPts = α.data.mark ∧ range g = α.sphereSet := by
+theorem IsMarked.exists_centrePar (h : α.IsMarked) : ∃ (_ : Nonempty α.dom.S) (x : α.dom.S) (g : S2 → α.dom.S), x ∈ α.data.sphereMark ∧ P1soPar α.dom.conn x g ∧ g '' rootPts = α.data.sphereMark ∧ range g = α.sphereSet := by
   obtain ⟨x, hx⟩ := h.nonempty_mark
   have : Nonempty α.dom.S := ⟨x⟩
   obtain ⟨g, hg, h1⟩ := NodedSurface.exists_centrePar (h.component hx).1 h.marks fun y hy => ((h.component hx).2.1.symm.subset hy).2
   exact ⟨this, x, g, hx, hg, h1, (hg.range_eq).trans (h.sphereSet_eq hx).symm⟩
 
-theorem IsMarked.finite_centres (h : α.IsMarked) : (α.dom.centres α.data.mark).Finite := by
+theorem IsMarked.finite_centres (h : α.IsMarked) : (α.dom.centres α.data.sphereMark).Finite := by
   obtain ⟨_, x, g, -, hg, h1, -⟩ := h.exists_centrePar
   rw [NodedSurface.centres_eq hg h1]; exact Set.toFinite _
 
 /-- **The two centres of the marked sphere**: the points `0, ∞` if the marked points are the third roots of unity. -/
 def sphereCentres (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) : Finset α.dom.S := h.finite_centres.toFinset
 
-theorem coe_sphereCentres (h : α.IsMarked) : (α.sphereCentres h : Set α.dom.S) = α.dom.centres α.data.mark := h.finite_centres.coe_toFinset
+theorem coe_sphereCentres (h : α.IsMarked) : (α.sphereCentres h : Set α.dom.S) = α.dom.centres α.data.sphereMark := h.finite_centres.coe_toFinset
 
 theorem card_sphereCentres (h : α.IsMarked) : (α.sphereCentres h).card = 2 := by
   obtain ⟨_, x, g, -, hg, h1, -⟩ := h.exists_centrePar
@@ -316,7 +316,7 @@ theorem mem_sphereSet_of_centre (h : α.IsMarked) {x : α.dom.S} (hx : x ∈ α.
 theorem sphereCentres_not_special (h : α.IsMarked) : ∀ x ∈ α.sphereCentres h, x ∉ α.data.special ∧ ¬ α.data.IsTrivialCyl x := fun x hx => by
   have h0 := mem_sphereSet_of_centre h hx
   refine ⟨fun h4 => ?_, h.not_trivial h0⟩
-  have h5 : x ∈ α.data.mark := h.special_inter.subset ⟨h4, h0⟩
+  have h5 : x ∈ α.data.sphereMark := h.special_inter.subset ⟨h4, h0⟩
   obtain ⟨_, x', g, -, hg, h1, h2⟩ := h.exists_centrePar
   have h3 : x ∈ (α.sphereCentres h : Set α.dom.S) := hx
   rw [coe_sphereCentres, NodedSurface.centres_eq hg h1] at h3
@@ -328,7 +328,7 @@ theorem sphereCentres_not_special (h : α.IsMarked) : ∀ x ∈ α.sphereCentres
 
 /-- **The centres are invariant under isomorphisms.** -/
 theorem sphereCentres_iso (h : α.IsMarked) (h' : β.IsMarked) (f : Iso α β) : f.φ.φ '' α.sphereCentres h = β.sphereCentres h' := by
-  rw [coe_sphereCentres, coe_sphereCentres, NodedSurface.centres_iso, f.mark]
+  rw [coe_sphereCentres, coe_sphereCentres, NodedSurface.centres_iso, f.sphereMark]
 
 end Building
 

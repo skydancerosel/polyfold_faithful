@@ -156,7 +156,7 @@ theorem isHolOrMarked {β : Building H 3 (δ.δ 0).δ} (hβ : IsSolutionFor 𝒰
   rcases h.inv β hβ with h1 | ⟨t, ht, h1⟩
   · exact Or.inl h1
   · refine Or.inr ⟨t, ⟨ht, ?_⟩, Or.inr h1⟩
-    have h6 : β.inv.1.2.2 = 3 := ncard_mark.trans (h.isMarked hβ).marks
+    have h6 : β.inv.1.2.2 = 3 := ncard_mark.trans (h.ncard_mark_eq hβ)
     rw [h1] at h6
     exact Nat.add_right_cancel (h6.trans (Nat.zero_add 3).symm)
 
@@ -174,7 +174,7 @@ theorem mem_blockClasses_iff {i : Invariants H} {z : Cl H 3 (δ.δ 0).δ} : z �
     · exact h.isBlockFace_join_upp hn hR x.1.2 x.2.2 h1 h2 M
     · exact h.isBlockFace_join_low hn hR x.1.2 x.2.2 h2 h1 M
   · have hm := h.isMarked hz.1
-    have hs := ((h.solution_iff _ hm).1 hz.1).1.stdCyl
+    have hs := ((h.solution_iff _ hm (h.ncard_mark_eq hz.1)).1 hz.1).1.stdCyl
     -- the pair of the representatives
     have key : ∀ (v u : Building H 3 (δ.δ 0).δ) (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u), (∀ a, ¬ v.data.IsTrivialCyl a) → (∀ a, ¬ u.data.IsTrivialCyl a) → Nonempty (Building.Iso (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) z.out) →
         ∃ x : ClOne δ × ClOne δ, Nonempty (Building.Iso v x.1.1.out) ∧ Nonempty (Building.Iso u x.2.1.out) ∧ ∃ M : PMatching x.1.1.out x.2.1.out, (joinOut x M).toCl = z := fun v u hv hu M nv nu ⟨e⟩ => by

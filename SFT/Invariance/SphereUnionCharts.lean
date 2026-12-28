@@ -44,8 +44,8 @@ section Sphere
 
 variable {α γ : Building H 3 (δ.δ 0).δ} {ι : γ.dom.S → α.dom.S} {s : ℕ}
 
-theorem Building.image_mark (hA : BuildingData.Agree ι γ.data α.data s) (h : α.IsMarked) (h' : γ.IsMarked) : ι '' γ.data.mark = α.data.mark := by
-  refine Set.eq_of_subset_of_ncard_le (image_subset_iff.2 fun y hy => (hA.mark y).2 hy) ?_ (Set.finite_of_ncard_ne_zero (by rw [h.marks]; norm_num))
+theorem Building.image_mark (hA : BuildingData.Agree ι γ.data α.data s) (h : α.IsMarked) (h' : γ.IsMarked) : ι '' γ.data.sphereMark = α.data.sphereMark := by
+  refine Set.eq_of_subset_of_ncard_le (image_subset_iff.2 fun y hy => (hA.sphereMark y).2 hy) ?_ (Set.finite_of_ncard_ne_zero (by rw [h.marks]; norm_num))
   rw [ncard_image_of_injective _ hA.emb.injective, h.marks, h'.marks]
 
 /-- **The centres of the marked sphere of a part** are those of the building. -/
@@ -58,7 +58,7 @@ theorem Building.image_sphereCentres (hA : BuildingData.Agree ι γ.data α.data
 /-- **The marked sphere of a part** is that of the building. -/
 theorem Building.mem_sphereSet_emb (hA : BuildingData.Agree ι γ.data α.data s) (h : α.IsMarked) (h' : γ.IsMarked) {y : γ.dom.S} : ι y ∈ α.sphereSet ↔ y ∈ γ.sphereSet := by
   obtain ⟨x, hx⟩ := h'.nonempty_mark
-  rw [h'.sphereSet_eq hx, h.sphereSet_eq ((hA.mark x).2 hx), ← hA.emb.image_connectedComponent hA.emb.isClopen_range.1, hA.emb.injective.mem_set_image]
+  rw [h'.sphereSet_eq hx, h.sphereSet_eq ((hA.sphereMark x).2 hx), ← hA.emb.image_connectedComponent hA.emb.isClopen_range.1, hA.emb.injective.mem_set_image]
 
 end Sphere
 
@@ -187,33 +187,37 @@ theorem Union.isAdapted_of_anchor (hconn : ∀ b y y', (NodedSurface.sigma (𝔓
 theorem exists_unionParts_anchors [CompactSpace Q] [Finite 𝒥] (𝔓 : PieceSystem hB 𝒥) (hconn : ∀ b y y', (NodedSurface.sigma (𝔓.Y' b)).pieceOf y = (NodedSurface.sigma (𝔓.Y' b)).pieceOf y') (hT : B.top = 0) (Υ : Finset (NodedSurface.sigma Y).S) (hne : Υ.Nonempty)
     (hΥ : ∀ x ∈ Υ, ¬ B.IsTrivialCyl x ∧ x ∉ B.special) (hrel : ∀ x y, 𝔓.Rel x y → x ∈ Υ → y ∈ Υ) {𝒦 : Type} [Finite 𝒦] (W : 𝒦 → 𝔓.Union) (hW : ∀ k, ∃ y, (W k).e y ∈ Υ) {β : ℝ → ℝ} (hβ : IsCutoff β) :
     ∃ (N : ℕ) (L : BaseLoops B N) (R : TargetProj L) (D : PreChart δ B hB L R) (ρ : ℝ) (𝔮 : ∀ k, D.Part (W k).hC (W k).e),
-      D.𝓕.IsNat ρ ∧ Nonempty (D.Dom hβ) ∧ (∀ k, Nonempty ((𝔮 k).D'.Dom hβ)) ∧ (∀ i, D.A.Υ i = Υ) ∧ ∀ z ∈ D.P, ∃ w, B.IsUnstable w ∧ 𝔓.Rel w z := by
+      D.𝓕.IsNat ρ ∧ Nonempty (D.Dom hβ) ∧ (∀ S : D.Dom hβ, (D.chart S).AreaNear) ∧ (∀ k, Nonempty ((𝔮 k).D'.Dom hβ) ∧ ∀ S' : (𝔮 k).D'.Dom hβ, ((𝔮 k).D'.chart S').AreaNear) ∧ (∀ i, D.A.Υ i = Υ) ∧ ∀ z ∈ D.P, ∃ w, B.IsUnstable w ∧ 𝔓.Rel w z := by
   obtain ⟨V₀, hV₀, h1⟩ := PreChart.exists_dom hB
+  obtain ⟨V₁, hV₁, ha⟩ := exists_areas_near hB
   choose V' hV' h1' using fun k => PreChart.exists_dom (W k).hC
-  let U : (NodedSurface.sigma Y).S → Set (NodedSurface.sigma Y).S := fun z => V₀ z ∩ {x | ∀ k y, (W k).e y = z → x ∈ (W k).e '' V' k y}
+  choose V₂ hV₂ ha' using fun k => exists_areas_near (W k).hC
+  let U : (NodedSurface.sigma Y).S → Set (NodedSurface.sigma Y).S := fun z => (V₀ z ∩ V₁ z) ∩ {x | ∀ k y, (W k).e y = z → x ∈ (W k).e '' (V' k y ∩ V₂ k y)}
   have hU : ∀ z, U z ∈ 𝓝 z := fun z => by
-    refine inter_mem (hV₀ z) (eventually_all.2 fun k => ?_)
+    refine inter_mem (inter_mem (hV₀ z) (hV₁ z)) (eventually_all.2 fun k => ?_)
     by_cases h : ∃ y, (W k).e y = z
     · obtain ⟨y, rfl⟩ := h
-      filter_upwards [(W k).hR.emb.emb.isOpenMap.image_mem_nhds (hV' k y)] with x hx y' hy'
+      filter_upwards [(W k).hR.emb.emb.isOpenMap.image_mem_nhds (inter_mem (hV' k y) (hV₂ k y))] with x hx y' hy'
       rw [(W k).hR.emb.injective hy']
       exact hx
     · exact Eventually.of_forall fun x y hy => absurd ⟨y, hy⟩ h
   obtain ⟨N, L, R, D, ρ, h2, h3, h4, h5, h6⟩ := 𝔓.exists_relClosed hT Υ hne hΥ hrel hU
   choose D' hD' using fun k => D.exists_restr h2 (W k).hR (W k).agree ((W k).isAdapted_of_anchor hconn h4 (by rw [h5]; exact hW k)) D.hL
-  have hsm : ∀ k, ∀ y ∈ (W k).C.punct ∪ (NodedSurface.sigma (W k).Y₁).nodalPts, ((D' k).𝓕.𝔅.chart y).symm '' closedBall 0 1 ⊆ V' k y := by
+  have hsm : ∀ k, ∀ y ∈ (W k).C.punct ∪ (NodedSurface.sigma (W k).Y₁).nodalPts, ((D' k).𝓕.𝔅.chart y).symm '' closedBall 0 1 ⊆ V' k y ∩ V₂ k y := by
     rintro k y hy _ ⟨w, hw, rfl⟩
     have h5 := (hD' k).disc y hy w hw
     obtain ⟨x, hx, h6⟩ := (h3 _ ((W k).hR.mem_ends (W k).hC hy) ⟨w, hw, rfl⟩).2 k y rfl
     exact (W k).hR.emb.injective (h6.trans h5.symm) ▸ hx
   exact ⟨N, L, R, D, ρ, fun k => ⟨(W k).hR, (W k).i, (W k).agree, (W k).part, (W k).top, fun y => ((W k).not_cyl y).2, D' k, hD' k, (hD' k).par.choose, (hD' k).par.choose_spec.choose, (hD' k).par.choose_spec.choose_spec.choose, (hD' k).par.choose_spec.choose_spec.choose_spec⟩, h2,
-    h1 D (fun z hz => (h3 z hz).trans fun x hx => hx.1) hβ, fun k => h1' k (D' k) (fun y hy => hsm k y hy) hβ, h5, h6⟩
+    h1 D (fun z hz => (h3 z hz).trans fun x hx => hx.1.1) hβ,
+    fun S => (ha D.𝓕 (fun z hz => (h3 z hz).trans fun x hx => hx.1.2) L hβ D.h₀).mono fun p hp hpO => hp (ChartData.isMember (X := D.chart S) hpO), fun k => ⟨h1' k (D' k) (fun y hy x hx => (hsm k y hy hx).1) hβ,
+    fun S' => (ha' k (D' k).𝓕 (fun y hy x hx => (hsm k y hy hx).2) _ hβ (D' k).h₀).mono fun p hp hpO => hp (ChartData.isMember (X := (D' k).chart S') hpO)⟩, h5, h6⟩
 
 /-! ## 4. The centres of the marked sphere as anchors -/
 
 variable [CompactSpace Q]
 
-/-- **The marked sphere is one of the pieces**: there is a piece with a marked sphere which contains all marked points. -/
+/-- **The marked sphere is one of the pieces**: there is a piece with a marked sphere which contains all marked points of the sphere. -/
 theorem exists_spherePiece (hconn : ∀ b y y', (NodedSurface.sigma (𝔓.Y' b)).pieceOf y = (NodedSurface.sigma (𝔓.Y' b)).pieceOf y') (hT : B.top = 0) (hm : (bld hB).IsMarked) : ∃ c, (bld (𝔓.hC c)).IsMarked := by
   obtain ⟨x, hx⟩ := hm.nonempty_mark
   have hf : ∀ y, B.floor y = 0 := fun y => Nat.le_zero.1 ((hB.floor_le y).trans hT.le)
@@ -222,7 +226,7 @@ theorem exists_spherePiece (hconn : ∀ b y y', (NodedSurface.sigma (𝔓.Y' b))
   have hA : BuildingData.Agree (𝔓.e c) (𝔓.C c) B 0 := hi ▸ 𝔓.agree c
   have hp : (bld hB).data.IsPart (range (𝔓.e c)) 0 0 := by have := 𝔓.part c; rw [hi] at this; exact this
   have hr := range_eq_connected hA hf (hconn c) z
-  have h1 : (bld hB).data.mark ⊆ range (𝔓.e c) := fun y hy => by
+  have h1 : (bld hB).data.sphereMark ⊆ range (𝔓.e c) := fun y hy => by
     rw [hr, hz]
     exact (hm.connSet_eq hx).superset ((hm.component hx).2.1.symm.subset hy).2
   have h2 := isMarked_part hm hT hp h1
@@ -251,7 +255,7 @@ theorem rel_sphereSet (hconn : ∀ b y y', (NodedSurface.sigma (𝔓.Y' b)).piec
     have hf : ∀ y, B.floor y = 0 := fun y => Nat.le_zero.1 ((hB.floor_le y).trans hT.le)
     have hi : ((𝔓.i c : Fin (B.top + 1)) : ℕ) = 0 := by have := (𝔓.i c).2; omega
     have hA : BuildingData.Agree (𝔓.e c) (𝔓.C c) B 0 := hi ▸ 𝔓.agree c
-    have hmk' : 𝔓.e c m ∈ B.mark := (hA.mark m).2 hmk
+    have hmk' : 𝔓.e c m ∈ B.sphereMark := (BuildingData.Agree.sphereMark (α := bld hB) (β := bld (𝔓.hC c)) hA m).2 hmk
     have h1 : 𝔓.e b z ∈ range (𝔓.e c) := by
       rw [range_eq_connected hA hf (hconn c) m]
       rw [hm.sphereSet_eq hmk', ← hm.connSet_eq hmk'] at hx

@@ -44,12 +44,12 @@ theorem cutOp_mem_self (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) {ξ : X.Fm
 
 set_option maxHeartbeats 2000000 in
 /-- **The form of `T ξ` in the same chart** is `0` on the marked sphere, and it is the form of `ξ` off the sphere. -/
-theorem formOf_cutOp_self (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) {ξ : X.Fm 0} (h : ξ ∈ D.model.fib ⟨p, hp⟩) (ζ : (glued p hp).dom.S) :
+theorem formOf_cutOp_self (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) {ξ : X.Fm 0} (h : ξ ∈ D.model.fib ⟨p, hp⟩) (ζ : (glued p hp).dom.S) :
     (ζ ∈ (glued p hp).sphereSet → (D.formOf ⟨p, hp⟩ _ (hX.cutOp_mem_self D hp h)).down.1 ζ = 0) ∧ (ζ ∉ (glued p hp).sphereSet → (D.formOf ⟨p, hp⟩ _ (hX.cutOp_mem_self D hp h)).down.1 ζ = (D.formOf ⟨p, hp⟩ ξ h).down.1 ζ) := by
   obtain ⟨c, hc⟩ := hX.exists_piece
   have h1 := hX.levelPart.free.fibreEquiv_cutF_pt X.hB X.hβ X.𝓕.𝔅 X.L (X.𝓕.agrees_parO p) X.B.a X.B.u X.hB (x := p.1) (s' := p.1.2.2.2) (mem_hatDom hp) (mem_hatDom hp) (D.good p hp) (D.good p hp) (isBuilding hp) (isBuilding hp) D.proper D.isCxProj D.isCxProj
     (wAt_mem hp) (wAt_mem hp) hc (fun _ _ => rfl) Building.isLevel_zero Building.isLevel_zero ⟨ξ, (D.mem_level_iff ⟨p, hp⟩ (m := 0) ξ).1 h⟩ ⟨hX.cutOp 0 ξ, (D.mem_level_iff ⟨p, hp⟩ (m := 0) _).1 (hX.cutOp_mem_self D hp h)⟩ rfl ζ
-  rw [hX.sphereSet_glued hp]
+  rw [hs]
   exact h1
 
 theorem formOf_congr (D : X.FormData) {p : X.O} {ξ ξ' : X.Fm 0} (e : ξ = ξ') (h : ξ ∈ D.model.fib p) (h' : ξ' ∈ D.model.fib p) : D.formOf p ξ h = D.formOf p ξ' h' := by subst e; rfl
@@ -57,17 +57,17 @@ theorem formOf_congr (D : X.FormData) {p : X.O} {ξ ξ' : X.Fm 0} (e : ξ = ξ')
 theorem cutOp_cutOp (ξ : X.Fm 0) : hX.cutOp 0 (hX.cutOp 0 ξ) = hX.cutOp 0 ξ := hX.levelPart.free.cutF_eq_self X.hB fun _ hy => hX.levelPart.free.ev_cutF_mem X.hB 0 ξ hy
 
 /-- **A form which is `0` on the marked sphere does not change.** -/
-theorem cutOp_eq_self (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) {ξ : X.Fm 0} (h : ξ ∈ D.model.fib ⟨p, hp⟩) (hz : SphereZero (D.formOf ⟨p, hp⟩ ξ h)) : hX.cutOp 0 ξ = ξ := by
+theorem cutOp_eq_self (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) {ξ : X.Fm 0} (h : ξ ∈ D.model.fib ⟨p, hp⟩) (hz : SphereZero (D.formOf ⟨p, hp⟩ ξ h)) : hX.cutOp 0 ξ = ξ := by
   refine D.formOf_inj (h := hX.cutOp_mem_self D hp h) (h' := h) (ULift.ext _ _ (Subtype.ext (funext fun ζ => ?_)))
-  obtain ⟨h1, h2⟩ := hX.formOf_cutOp_self D hp h ζ
+  obtain ⟨h1, h2⟩ := hX.formOf_cutOp_self D hp hs h ζ
   by_cases hζ : ζ ∈ (glued p hp).sphereSet
   · obtain ⟨x, hx, hy⟩ := hζ
     exact (h1 ⟨x, hx, hy⟩).trans (sphereZero_iff.1 hz x hx ζ hy).symm
   · exact h2 hζ
 
-theorem sphereZero_cutOp (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) {ξ : X.Fm 0} (h : hX.cutOp 0 ξ ∈ D.model.fib ⟨p, hp⟩) : SphereZero (D.formOf ⟨p, hp⟩ _ h) := by
+theorem sphereZero_cutOp (D : X.FormData) {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) {ξ : X.Fm 0} (h : hX.cutOp 0 ξ ∈ D.model.fib ⟨p, hp⟩) : SphereZero (D.formOf ⟨p, hp⟩ _ h) := by
   rw [← formOf_congr D (hX.cutOp_cutOp ξ) (hX.cutOp_mem_self D hp h) h]
-  exact sphereZero_iff.2 fun x hx y hy => (hX.formOf_cutOp_self D hp h y).1 ⟨x, hx, hy⟩
+  exact sphereZero_iff.2 fun x hx y hy => (hX.formOf_cutOp_self D hp hs h y).1 ⟨x, hx, hy⟩
 
 /-! ## 2. The operator from the chart with the value `q` -/
 
@@ -90,11 +90,12 @@ theorem cutOp_mem_back {p : X.Sp 0} (hp : p ∈ X.O) (hp' : hX.rep q p ∈ (hX.c
 
 set_option maxHeartbeats 1000000 in
 /-- A form of the chart with the value `q` which is `0` on the marked sphere does not change. -/
-theorem cutOp_eq_self_chart {p : X.Sp 0} (hp' : hX.rep q p ∈ (hX.chartU hq u1 u2 u3 u4).O) {ξ : X.Fm 0} (h : ξ ∈ D'.model.fib ⟨hX.rep q p, hp'⟩) (hz : SphereZero (D'.formOf ⟨hX.rep q p, hp'⟩ ξ h)) : hX.cutOp 0 ξ = ξ := by
+theorem cutOp_eq_self_chart {p : X.Sp 0} (hp' : hX.rep q p ∈ (hX.chartU hq u1 u2 u3 u4).O)
+    (hs : (glued (X := hX.chartU hq u1 u2 u3 u4) (hX.rep q p) hp').sphereSet = pr (X := hX.chartU hq u1 u2 u3 u4) (hX.rep q p) '' (hX.chartU hq u1 u2 u3 u4).sph) {ξ : X.Fm 0} (h : ξ ∈ D'.model.fib ⟨hX.rep q p, hp'⟩) (hz : SphereZero (D'.formOf ⟨hX.rep q p, hp'⟩ ξ h)) : hX.cutOp 0 ξ = ξ := by
   have hX' := hX.chartU_isSphereChart hq u1 u2 u3 u4
-  have h1 := hX'.cutOp_eq_self D' hp' h hz
+  have h1 := hX'.cutOp_eq_self D' hp' hs h hz
   refine hX.levelPart.free.cutF_eq_self X.hB fun y hy => ?_
-  have h2 := hX'.levelPart.free.ev_cutF_mem (hX.chartU hq u1 u2 u3 u4).hB 0 ξ (y := y) hy
+  have h2 := hX'.levelPart.free.ev_cutF_mem (hX.chartU hq u1 u2 u3 u4).hB 0 ξ (y := y) ((hX.sph_chart hq).superset hy)
   exact (congrArg (fun η => evF 0 y η) h1).symm.trans h2
 
 /-! ## 3. The glued surfaces -/
@@ -107,9 +108,9 @@ theorem discs_disj {y : X.Srf.S} (hy : y ∈ X.sph) : y ∉ discPart (X := X.Srf
   exact mem_closedBall_zero_iff.2 h2.le
 
 include hX in
-theorem sphere_pr {p : X.Sp 0} (hp : p ∈ X.O) {y : X.Srf.S} (h : pr p y ∈ (glued p hp).sphereSet) : y ∈ X.sph := by
+theorem sphere_pr {p : X.Sp 0} (hp : p ∈ X.O) (hs : (glued p hp).sphereSet = pr p '' X.sph) {y : X.Srf.S} (h : pr p y ∈ (glued p hp).sphereSet) : y ∈ X.sph := by
   obtain ⟨c, hc⟩ := hX.exists_piece
-  obtain ⟨y', hy', e⟩ := (hX.sphereSet_glued hp).subset h
+  obtain ⟨y', hy', e⟩ := hs.subset h
   have h1 : y'.1 = y.1 := congrArg (fun z : (MultiDisks.glued X.𝓕.𝔅.𝒟 (gluePar p.1) (X.𝓕.agrees_parO p)).S => z.1) e
   rw [hc] at hy' ⊢
   exact h1.symm.trans hy'

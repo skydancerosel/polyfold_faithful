@@ -36,15 +36,13 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-- **A form over `p` is `0` on the marked sphere if and only if its restriction to a union which contains the sphere is.** -/
 theorem PreChart.UnionFam.sphereZero_res_iff {I : Type} [Fintype I] {Y : I → NodalSurface 0} {B : BuildingData H (NodedSurface.sigma Y)} {hB : B.IsBuilding 3 (δ.δ 0).δ} {N : ℕ} {L : BaseLoops B N} {R : TargetProj L}
-    {D : PreChart δ B hB L R} {β : ℝ → ℝ} {hβ : IsCutoff β} {F : D.UnionFam β hβ} {S : D.Dom hβ} {p : (D.chart S).Sp 0} (K : (D.chart S).FormData) {T : Set I} {hT : T.Nonempty} (K₁ : (F.X T hT).FormData) {c₀ : I} (hm : ∀ x ∈ B.mark, x.1 = c₀) (hc : c₀ ∈ T)
-    (P : (F.part T hT).PieceIso S (F.S T hT) p (F.κ S T hT p)) {ξ : (D.chart S).Fm 0} (hξ : ξ ∈ K.model.fib ⟨p, P.hp⟩) (hξ' : F.res T hT 0 ξ ∈ K₁.model.fib ⟨_, P.hq⟩) :
+    {D : PreChart δ B hB L R} {β : ℝ → ℝ} {hβ : IsCutoff β} {F : D.UnionFam β hβ} {S : D.Dom hβ} {p : (D.chart S).Sp 0} (K : (D.chart S).FormData) {T : Set I} {hT : T.Nonempty} (K₁ : (F.X T hT).FormData) {c₀ : I} (hc : c₀ ∈ T)
+    (P : (F.part T hT).PieceIso S (F.S T hT) p (F.κ S T hT p)) (hm : ∀ x ∈ (ChartData.glued p P.hp).data.sphereMark, x.1 = c₀) {ξ : (D.chart S).Fm 0} (hξ : ξ ∈ K.model.fib ⟨p, P.hp⟩) (hξ' : F.res T hT 0 ξ ∈ K₁.model.fib ⟨_, P.hq⟩) :
     SphereZero (K₁.formOf ⟨_, P.hq⟩ _ hξ') ↔ SphereZero (K.formOf ⟨p, P.hp⟩ ξ hξ) := by
   obtain ⟨h1, h2⟩ := P.exists_formOf K K₁ ξ hξ
-  have h3 : (ChartData.glued p P.hp).data.mark ⊆ ChartData.pr (X := D.chart S) p '' (range (F.P T hT).e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) := by
+  have h3 : (ChartData.glued p P.hp).data.sphereMark ⊆ ChartData.pr (X := D.chart S) p '' (range (F.P T hT).e ∩ MultiDisks.dom D.𝓕.𝔅.𝒟 (gluePar p.1)) := by
     refine fun ζ hζ => (partSet_eq T hT).superset ?_
-    rw [ChartData.mark_glued (X := D.chart S) P.hp] at hζ
-    obtain ⟨y, hy, rfl⟩ := hζ
-    exact show y.1 ∈ T from (hm y hy).symm ▸ hc
+    exact show ζ.1 ∈ T from (hm ζ hζ).symm ▸ hc
   refine Iff.trans ?_ (sphereZero_resPart P.hW h3 _)
   rw [show K₁.formOf ⟨_, P.hq⟩ _ hξ' = _ from h2]
   exact ⟨fun h => by have := SphereZero.iso P.Φ.symm h; rwa [actCLE_symm] at this, fun h => h.iso P.Φ⟩
@@ -102,6 +100,7 @@ structure Good (Oc : G.Ix → Set R.S.A.Obj) (p : (G.D.chart G.S).Sp 0) : Prop w
   mem : p ∈ (G.D.chart G.S).O
   near : G.F.Near G.S p
   marked : (ChartData.glued p mem).IsMarked
+  marks : ∀ z ∈ (ChartData.glued p mem).data.sphereMark, z.1 = G.c₀
   tgt : ∀ c, (ULift.up ⟨G.q c p, κ_mem near _ (G.pr_ne c)⟩ : (G.Tc c).i.X.Space) ∈ (G.Tc c).V'
   obj : ∀ c, (G.Tc c).objAt (G.q c p) ∈ Oc c
 
@@ -120,7 +119,7 @@ theorem top : (ChartData.glued p h.mem).data.top = 0 := by
 
 /-- **The part `b_c ⊔ c₀` of `Ψ(p)` has a marked sphere.** -/
 theorem marked_part (c : G.Ix) : (ChartData.glued (G.q c p) (h.hq c)).IsMarked := by
-  obtain ⟨f⟩ := nonempty_iso_comp G.marks h.marked h.top h.near c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData
+  obtain ⟨f⟩ := nonempty_iso_comp h.marks h.marked h.top h.near c.1 G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData
   exact (comp_isMarked h.marked h.top _).iso f le_rfl (δ.δ 0).pos (δ.δ 0).lt
 
 section Sections
@@ -151,8 +150,8 @@ theorem exists_lift (c : G.Ix) : ∃ ξ : (formSc G.N δ G.hB) 0, G.F.res _ (G.p
   have h4 : SphereZero ((G.K' _ (G.pr_ne c)).formOf ⟨_, h.hq c⟩ _ h3) := by
     have h5 : (G.K' _ (G.pr_ne c)).formOf ⟨_, h.hq c⟩ _ h3 = (G.K' _ (G.pr_ne c)).formOf ⟨_, h.hq c⟩ _ (h.vecAt_mem hO hs c) := by congr 1
     rw [h5, ← h.secForm_eq hO hs c]; exact hz c
-  have h6 := (sphereZero_res_iff G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData G.marks (Or.inr rfl) P h1 h3).1 h4
-  exact (sphereZero_iff G.K.toFormData G.marks h.marked h.near h1 (G.K' _ _).toFormData).1 h6
+  have h6 := (sphereZero_res_iff G.K.toFormData (G.K' _ (G.pr_ne c)).toFormData (Or.inr rfl) P h.marks h1 h3).1 h4
+  exact (sphereZero_iff G.K.toFormData h.marks h.marked h.near h1 (G.K' _ _).toFormData).1 h6
 
 /-- **The forms over `p` with the restrictions `s_c` which are `0` on the marked sphere**: this is the sum of the extensions only. -/
 theorem eq_sec_iff (ξ : (formSc G.N δ G.hB) 0) : (G.F.res {G.c₀} (singleton_nonempty _) 0 ξ = 0 ∧ ∀ c : G.Ix, G.F.res _ (G.pr_ne c) 0 ξ = G.vecAt c (s c) p) ↔ ξ = G.sec s p := eq_sum_iff (h.exists_lift hO hs hz) ξ
@@ -188,8 +187,8 @@ theorem vecAt_mem_of {G : BlockCharts R x} (c : G.Ix) {p : (G.D.chart G.S).Sp 0}
 theorem eventually_good {Oc : G.Ix → Set R.S.A.Obj} (hO : ∀ c, IsOpen (Oc c)) (hx : ∀ c, G.xc c ∈ Oc c) : ∀ᶠ p in 𝓝 (G.D.chart G.S).center, ∀ hp : p ∈ (G.D.chart G.S).O, (ChartData.glued p hp).IsMarked → G.Good Oc p := by
   have h1 : ∀ᶠ p in 𝓝 (G.D.chart G.S).center, ∀ c : G.Ix, ∀ hr : G.q c p ∈ (G.Tc c).i.X.O, (ULift.up ⟨G.q c p, hr⟩ : (G.Tc c).i.X.Space) ∈ (G.Tc c).V' ∧ (G.Tc c).objAt (G.q c p) ∈ Oc c :=
     eventually_all.2 fun c => (tendsto_κ (F := G.F) (S := G.S) _ (G.pr_ne c)).eventually ((G.Tc c).eventually_objAt (G.t' _ (G.pr_ne c)).center (hO c) (hx c))
-  filter_upwards [h1, eventually_near (F := G.F) (S := G.S) G.top] with p a1 a2 hp hm
-  exact ⟨hp, a2, hm, fun c => (a1 c _).1, fun c => (a1 c (κ_mem a2 _ (G.pr_ne c))).2⟩
+  filter_upwards [h1, eventually_near (F := G.F) (S := G.S) G.top, G.marks] with p a1 a2 a3 hp hm
+  exact ⟨hp, a2, hm, a3 hp, fun c => (a1 c _).1, fun c => (a1 c (κ_mem a2 _ (G.pr_ne c))).2⟩
 
 set_option maxHeartbeats 1000000 in
 /-- **The sum of the extensions of sc⁺-sections is an sc⁺-section.** -/
@@ -307,7 +306,7 @@ theorem exists_sections {Λc : G.Ix → FormSpace δ → ℚ≥0} (hc : ∀ c, (
     have hyO : y ∈ O := hy ▸ hw
     rw [← hy]
     have h := hgood y hyO
-    have h' : G.Good Oc₀ (G.T.pt y).1 := ⟨h.mem, h.near, h.marked, h.tgt, fun c => (h.obj c).2⟩
+    have h' : G.Good Oc₀ (G.T.pt y).1 := ⟨h.mem, h.near, h.marked, h.marks, h.tgt, fun c => (h.obj c).2⟩
     have hξ := G.T.vec_mem hyO.1.1 (w := w) hy.symm
     have hξ' : ∀ c : G.Ix, G.F.res _ (G.pr_ne c) 0 (G.T.vec w) ∈ (G.K' _ (G.pr_ne c)).model.fib ⟨_, h'.hq c⟩ := fun c =>
       let ⟨P⟩ := h.near.nonempty_pieceIso h.mem _ (G.pr_ne c)

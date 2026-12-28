@@ -125,7 +125,7 @@ theorem HasSphere.sphereMarkMean_eq (h : α.HasSphere) (hk : 3 ≤ k) (hδ : ∀
 theorem image_sphereMark (f : Iso α β) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (hδ' : ∀ o, δ o < 2 * Real.pi) : f.φ.φ '' α.sphereMark = β.sphereMark := by
   ext y
   obtain ⟨x, rfl⟩ := f.φ.surjective y
-  rw [mem_sphereMark_iso f hk hδ hδ' x]
+  rw [mem_sphereMark_iso' f hk hδ x]
   exact f.φ.φ.injective.mem_set_image
 
 theorem image_restMark (f : Iso α β) (hk : 3 ≤ k) (hδ : ∀ o, 0 < δ o) (hδ' : ∀ o, δ o < 2 * Real.pi) : f.φ.φ '' α.restMark = β.restMark := by
@@ -138,7 +138,7 @@ theorem Iso.markHeight_eq (f : Iso α β) (h : α.HasSphere) (hk : 3 ≤ k) (hδ
   obtain ⟨x, hx, -⟩ := h.exists_sphere hk hδ
   have h1 : β.sphereMarkFloor = α.sphereMarkFloor := by
     rw [← h.floor_sphereMark hk hδ hx, ← f.floor x]
-    exact (h'.floor_sphereMark hk hδ ((mem_sphereMark_iso f hk hδ hδ' x).2 hx)).symm
+    exact (h'.floor_sphereMark hk hδ ((mem_sphereMark_iso' f hk hδ x).2 hx)).symm
   have h2 : β.sphereMarkMean = α.sphereMarkMean + c α.sphereMarkFloor := h'.sphereMarkMean_eq hk hδ f.φ.φ f.φ.φ.injective.injOn (image_sphereMark f hk hδ hδ') α.data.a _ fun x hx => by
     rw [hc x (notMem_punct_of_mark hx.1), h.floor_sphereMark hk hδ hx]
   unfold markHeight

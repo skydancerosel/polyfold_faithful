@@ -37,12 +37,12 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 /-! ## 1. The parts of the buildings of a chart -/
 
 /-- **One component with the marked sphere** in a building of a chart: the image of `Y_c ∪ C` is the connected part of `Y_c` together with the marked sphere. -/
-theorem ChartData.IsSphereChart.image_pr_eq_withSphere {X : ChartData δ} {j : Fin (X.B.top + 1)} (hX : X.IsSphereChart j) {p : X.Sp 0} (hp : p ∈ X.O) (h : (ChartData.glued p hp).IsMarked) {c : X.I} {A : Set X.Srf.S} (hA : A = {z | z.1 = c} ∪ X.sph) :
+theorem ChartData.IsSphereChart.image_pr_eq_withSphere {X : ChartData δ} {j : Fin (X.B.top + 1)} (hX : X.IsSphereChart j) {p : X.Sp 0} (hp : p ∈ X.O) (hs : (ChartData.glued p hp).sphereSet = ChartData.pr p '' X.sph) (h : (ChartData.glued p hp).IsMarked) {c : X.I} {A : Set X.Srf.S} (hA : A = {z | z.1 = c} ∪ X.sph) :
     ChartData.pr p '' (A ∩ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar p.1)) = withSphere h (ChartData.idxEquiv hp c) := by
   subst hA
   ext ζ
   have h1 : ζ ∈ withSphere h (ChartData.idxEquiv hp c) ↔ ζ.1 = c ∨ ζ ∈ ChartData.pr p '' X.sph :=
-    or_congr (ChartData.pieceOf_eq_idx hp ζ c) ((mem_sphereSet_iff h).symm.trans (Set.ext_iff.1 (hX.sphereSet_glued hp) ζ))
+    or_congr (ChartData.pieceOf_eq_idx hp ζ c) ((mem_sphereSet_iff h).symm.trans (Set.ext_iff.1 hs ζ))
   refine Iff.trans ?_ h1.symm
   constructor
   · rintro ⟨z, ⟨hz | hz, -⟩, rfl⟩
@@ -53,10 +53,10 @@ theorem ChartData.IsSphereChart.image_pr_eq_withSphere {X : ChartData δ} {j : F
     · exact ⟨z, ⟨Or.inr hz, hX.mem_dom p hz⟩, rfl⟩
 
 /-- A component without points of the marked sphere is not the marked sphere of the buildings of the chart. -/
-theorem ChartData.IsSphereChart.idxEquiv_ne_sphereIdx {X : ChartData δ} {j : Fin (X.B.top + 1)} (hX : X.IsSphereChart j) {p : X.Sp 0} (hp : p ∈ X.O) (h : (ChartData.glued p hp).IsMarked) {c : X.I} (hc : ∀ z ∈ X.sph, z.1 ≠ c) : ChartData.idxEquiv hp c ≠ sphereIdx h := fun h1 => by
+theorem ChartData.IsSphereChart.idxEquiv_ne_sphereIdx {X : ChartData δ} {j : Fin (X.B.top + 1)} (hX : X.IsSphereChart j) {p : X.Sp 0} (hp : p ∈ X.O) (hs : (ChartData.glued p hp).sphereSet = ChartData.pr p '' X.sph) (h : (ChartData.glued p hp).IsMarked) {c : X.I} (hc : ∀ z ∈ X.sph, z.1 ≠ c) : ChartData.idxEquiv hp c ≠ sphereIdx h := fun h1 => by
   obtain ⟨x, hx⟩ := h.nonempty_mark
   have h2 : (ChartData.glued p hp).dom.pieceOf x = sphereIdx h := pieceOf_eq_sphereIdx h hx
-  obtain ⟨z, hz, rfl⟩ := (hX.sphereSet_glued hp).subset ((mem_sphereSet_iff h).2 h2)
+  obtain ⟨z, hz, rfl⟩ := hs.subset ((mem_sphereSet_iff h).2 h2)
   exact hc z hz ((ChartData.pieceOf_eq_idx hp _ c).1 (h2.trans h1.symm))
 
 /-! ## 2. The factors of a positive product -/
@@ -81,9 +81,18 @@ end Factor
 
 /-! ## 3. The support of the product along the germ -/
 
+/-- The marked sphere of the buildings along the germ is the image of the marked sphere of the building at the centre. -/
+theorem UnionSetup.eventually_sphereSet {R : CRRep δ} {x : R.S.A.X.PObj.Level 1} {𝒦 : Type} [Finite 𝒦] (F : UnionSetup R x 𝒦) {j : Fin (F.X.B.top + 1)} (hX : F.X.IsSphereChart j) (hA : F.X.AreaNear) {U : Set (F.X.Var 0)} (G : F.GermDom U) :
+    ∀ᶠ u in 𝓝 (0 : F.X.Var 0), (F.T.bld ((F.germ G).pt u)).sphereSet = ChartData.pr (F.T.pt ((F.germ G).pt u)).1 '' F.X.sph := by
+  have h2 := (F.germ G).continuousAt_pt.tendsto
+  rw [(F.germ G).pt_zero] at h2
+  have hc : (F.T.pt (R.S.A.X.PObj.levelVal 1 x)).1 = F.X.center := congrArg (fun c => c.down.1) F.t.center
+  have h3 := (F.T.tendsto_pt.comp h2).mono_right (congrArg 𝓝 hc).le
+  exact (h3.eventually hA).mono fun u ha => hX.sphereSet_glued _ (ha _)
+
 /-- **The local sections of a product over the components are unions of local sections of the factors** (Eliashberg–Givental–Hofer, 2.3): near `x`, a vector with positive value of the product restricts to vectors with positive values on the parts `Y_k ⊔ C`. The same component may occur for several `k`, and isomorphic components are allowed; no local representation of the factors is used. -/
 theorem hasProductSupports (R : CRRep δ) : HasProductSupports R := by
-  intro x 𝒦 _ F j hX U G hR hsec 𝒟 Λ b hb c hc hrange hΛ
+  intro x 𝒦 _ F j hX hA U G hR hsec 𝒟 Λ b hb c hc hrange hΛ
   have hU : ∀ᶠ u in 𝓝 (0 : F.X.Var 0), u ∈ U := G.isOpen.mem_nhds G.zero_mem
   -- the buildings near `x` have a marked sphere
   have h1 : ∀ᶠ u in 𝓝 (0 : F.X.Var 0), (F.T.bld ((F.germ G).pt u)).IsMarked := by
@@ -106,15 +115,17 @@ theorem hasProductSupports (R : CRRep δ) : HasProductSupports R := by
       exact mem_classSet_iff.2 (hb k)
     filter_upwards [h2.eventually ((R.isOpen_over (isClopen_classSet _).2).mem_nhds h3), hU] with u h4 hu
     exact mem_classSet_iff.1 ((buildingClass_bld (F.Tb k) (UnionSetup.ptb_mem G k hu)).symm ▸ h4)
+  -- the marked sphere of the buildings near `x`
+  have h3 := F.eventually_sphereSet hX hA G
   change ∀ᶠ u in 𝓝 (0 : F.X.Var 0), _
-  filter_upwards [hU, h1, h2, hΛ] with u hu h h2 hΛ w hw hpos
+  filter_upwards [hU, h1, h2, h3, hΛ] with u hu h h2 hs hΛ w hw hpos
   refine ⟨fun k => ?_, fun y => y.elim⟩
   have ht := F.bld_top ((F.germ G).pt u)
   obtain ⟨hp, ⟨f⟩, h3⟩ := (UnionSetup.restrictsToPart_germ G k hu).exists_value (UnionSetup.ptb_mem G k hu)
   obtain ⟨w', h4, h5⟩ := h3 ⟨w, hw⟩
   refine ⟨w', w'.2, ?_, h4⟩
   rw [h5]
-  refine factor_pos_of_product h ht (hΛ hu h ht) (hX.idxEquiv_ne_sphereIdx (F.T.pt ((F.germ G).pt u)).2 h (hc k)) (hX.image_pr_eq_withSphere (F.T.pt ((F.germ G).pt u)).2 h (hrange k)) hp ((cls_eq_of_iso f).symm.trans (h2 k)) ?_
+  refine factor_pos_of_product h ht (hΛ hu h ht) (hX.idxEquiv_ne_sphereIdx (F.T.pt ((F.germ G).pt u)).2 hs h (hc k)) (hX.image_pr_eq_withSphere (F.T.pt ((F.germ G).pt u)).2 hs h (hrange k)) hp ((cls_eq_of_iso f).symm.trans (h2 k)) ?_
   have h6 := pullΛ_form (T := F.T) (UnionSetup.pt_mem G hu) Λ (⟨w, hw⟩ : R.S.A.P ⁻¹' {(F.germ G).pt u})
   exact h6 ▸ hpos
 

@@ -44,7 +44,7 @@ variable [CompactSpace Q] [HasProperEmbedding E Q] {p : Building H 3 (δ.δ 0).�
 theorem partsNear_points (hn : 2 ≤ n) (hp : p.CylHolomorphic) {a : BClass H} (𝒞 : PartCover Φ a) (ℓ : ℝ) {F : Set (NodedSurface.sigma X.Y).S} (hF : F.Finite) (hF' : ∀ s ∈ F, s ∉ X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.B.punct ℓ ∪ {y | X.B.IsTrivialCyl y}) (X.glued x hx).cr.down →
       ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.Srf.nodalPts ℓ) (X.glued x hx).cr.down →
-      ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m), ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (∀ s ∈ F, X.pr x s ∈ S ↔ s ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hx hS := by
+      ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m), ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (∀ s ∈ F, X.pr x s ∈ S ↔ s ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hx hS := by
   have := 𝒞.fin
   have := hF.to_subtype
   let c := 𝒞.partChart
@@ -128,7 +128,7 @@ theorem partsNear_points (hn : 2 ≤ n) (hp : p.CylHolomorphic) {a : BClass H} (
 theorem partsNearOver_of_holOff (hn : 2 ≤ n) (hp : p.CylHolomorphic) {a : BClass H} (𝒞 : PartCover Φ a) (ℓ : ℝ) :
     ∀ᶠ x in 𝓝 X.center, ∀ hx : x ∈ X.O, ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.B.punct ℓ ∪ {y | X.B.IsTrivialCyl y}) (X.glued x hx).cr.down →
       ChartData.VanishesOn (p := ⟨x, hx⟩) (discPart X.𝓕.𝔅.chart X.Srf.nodalPts ℓ) (X.glued x hx).cr.down →
-      ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m), ∃ i, ((X.glued x hx).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hx hS := by
+      ∀ (S : Set (X.glued x hx).dom.S) (m : ℕ) (hS : (X.glued x hx).data.IsPart S m m), ∃ i, ((X.glued x hx).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar x.1), X.pr x y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hx hS := by
   have hZ : (X.B.punct ∪ (NodedSurface.sigma X.Y).nodalPts).Finite := X.hB.finite_punct.union (NodedSurface.sigma X.Y).finite_nodalPts
   have : LocallyConnectedSpace (NodedSurface.sigma X.Y).S := ChartedSpace.locallyConnectedSpace E2 _
   obtain ⟨F, hF, hF', hF2⟩ := exists_finite_meets (NodedSurface.sigma X.Y) hZ
@@ -153,7 +153,7 @@ variable {K : Type} [DataKeys δ K] {R : CRRep δ} {𝒟 : K → ClassData δ} {
 theorem exists_partsNearOver_of_collar (hn : 2 ≤ n) (hE : CollarExists K R) (hU : CollarUnique K R) (hc : ModuliCompact δ) (h𝒟 : EarlierGood R stdRho 𝒟 a) (hp : (buildingClass δ p, t) ∈ prodSols 𝒟 a) (hΛ : IsCollar stdRho 𝒟 a p Λ) :
     ∃ (X : ChartData δ) (Φ : Building.Iso p (X.glued X.center X.center_mem)), X.IsFull ∧ ∀ 𝒞 : PartCover Φ p.cls, ∀ᶠ r in 𝓝 X.center, ∀ hr : r ∈ X.O,
       (∃ (s : ℝ) (e : (X.glued r hr).Forms), 0 < Λ (formClass (X.glued r hr) e) ∧ (X.glued r hr).cr = s • e) →
-      ∀ (S : Set (X.glued r hr).dom.S) (m : ℕ) (hS : (X.glued r hr).data.IsPart S m m), ∃ i, ((X.glued r hr).data.mark ⊆ S → p.data.mark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar r.1), X.pr r y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hr hS := by
+      ∀ (S : Set (X.glued r hr).dom.S) (m : ℕ) (hS : (X.glued r hr).data.IsPart S m m), ∃ i, ((X.glued r hr).data.sphereMark ⊆ S → p.data.sphereMark ⊆ (𝒞.P i).W) ∧ (∀ y ∈ MultiDisks.dom X.𝓕.𝔅.𝒟 (gluePar r.1), X.pr r y ∈ S ↔ y ∈ partSet Φ (𝒞.P i)) ∧ (𝒞.partChart i).Near hr hS := by
   obtain ⟨X, Φ, ℓ₀, x1, x2, x3⟩ := exists_vanish_of_collar hE hU hc h𝒟 hp hΛ
   refine ⟨X, Φ, x1, fun 𝒞 => ?_⟩
   filter_upwards [x3, partsNearOver_of_holOff hn (mem_prodSols.1 hp).2.2.1 𝒞 ℓ₀] with r h1 h2 hr ⟨s, e, he, hs⟩
