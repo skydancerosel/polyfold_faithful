@@ -27,7 +27,7 @@ paths to the other objects (`limDeco`; `repOr hn hR 𝔉` is this choice for `R`
 * There are no statements on symplectic cobordisms and the maps which they induce.
 
 **Differences from Eliashberg–Givental–Hofer.**
-* They take the homology of `[H, ·]` on an algebra with the powers `ħ^g`, `g ≥ 0`. Here `ħ` is invertible, in the algebra of `H` and in the completion in which the homology is taken. So `exists_homologyEquiv_perturbation` says nothing on elements which a power of `ħ` annihilates in their homology.
+* They take the homology of `[H, ·]` on an algebra with the powers `ħ^g`, `g ≥ 0`. Here `ħ` is invertible, in the algebra of `H` and in the completion in which the homology is taken. So `exists_homologyEquiv_perturbation` says nothing on elements which a power of `ħ` annihilates in their homology. The homology on the algebra with the powers `ħ^g`, `g ≥ 0`, and its invariance are in `HbarInvarianceTheorem` (`exists_hbarHomologyEquiv_perturbation`).
 * Their coefficients contain the group algebra of `H₂(Q)`, and a curve is recorded by its class. Here the variable `T` records only the number `A = ∫ u*ω`.
 * The coefficients are rational.
 * The factor `(-1)^{b(N)}` does not occur in their formula. It belongs to our choice of the order of the ends: with this choice of orientations it is the factor for which the gluing relation gives `H H = 0`. The substitution `q_γ ↦ (-1)^{|γ|} q_γ` removes it.

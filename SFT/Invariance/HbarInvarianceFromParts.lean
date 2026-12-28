@@ -15,7 +15,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 **What is proved**: the first three statements have no hypotheses besides `2 ≤ n`, the choice of the representative `R` of `∂̄_J̃` and the data which they name.
 
-**What is still a hypothesis** in the last theorem, besides the data which it names: the sign rule `HasBlockUnions` for the orientations `repOr hn hR 𝔉`, for every perturbation of the buildings with a marked sphere between the two perturbations. It is not proved in this file. By `exists_markedData_blockInv` and `MarkedData.markedPerturbation` there are such perturbations, so the hypothesis is not empty; this does not show that the sign rule holds for them.
+**What is still a hypothesis** in the last theorem, besides the data which it names: the sign rule `HasBlockUnions` for the orientations `repOr hn hR 𝔉`, for every perturbation of the buildings with a marked sphere between the two perturbations. It is not proved in this file. By `exists_markedData_blockInv` and `MarkedData.markedPerturbation` there are such perturbations, so the hypothesis is not empty. The sign rule is proved for them in `UnionBlockRule` (`hasBlockUnions_repOr`), and the theorem without this hypothesis is in `HbarInvarianceTheorem`.
 -/
 
 set_option autoImplicit false
@@ -67,7 +67,7 @@ end Step
 
 /-- **The homology over `ħ` does not depend on the perturbation, from the sign rule of a union.** The data and the conclusion are those of `exists_hbarHomologyEquiv_of_blockStep`; the steps of the recursion are proved (`blockStep`).
 
-One statement is a hypothesis here: the sign rule `HasBlockUnions` for unions with a common marked sphere, for the orientations `repOr hn hR 𝔉`, at the rigid blocks of each perturbation between `𝒟₀` and `𝒟₁`. It is not proved in this file. The data `R`, `𝒟₀`, `𝒟₁`, `𝔉`, `dec` exist by `exists_homologyData`. -/
+One statement is a hypothesis here: the sign rule `HasBlockUnions` for unions with a common marked sphere, for the orientations `repOr hn hR 𝔉`, at the rigid blocks of each perturbation between `𝒟₀` and `𝒟₁`. It is proved in `UnionBlockRule` (`hasBlockUnions_repOr`); the theorem without this hypothesis is `exists_hbarHomologyEquiv_perturbation` in `HbarInvarianceTheorem`. The data `R`, `𝒟₀`, `𝒟₁`, `𝔉`, `dec` exist by `exists_homologyData`. -/
 theorem exists_hbarHomologyEquiv_of_blockUnions [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
