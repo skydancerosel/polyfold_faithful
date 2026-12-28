@@ -7,7 +7,7 @@ import SFT.Examples.MappingTorusUnstable
 `Q` is the mapping torus of `B = (1 1; 3 4)` with its stable Hamiltonian structure, and `P₀`, `P₁`, `P₂` are the simple periodic orbits through `(0, 0)`, `(1/3, 0)`, `(2/21, 1/7)`, of the periods `1, 1, 2`. The Hamiltonian is that of Eliashberg–Givental–Hofer, *Introduction to symplectic field theory* (arXiv math/0010059), section 2.2.3, for the perturbations of Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147).
 
 * `pantsMon`: the monomial `ħ⁻¹ q_{P₀} q_{P₁} p_{P₂} T^{1/21}`.
-* **`hamiltonian_pantsMon`**: for every compatible `J` of an `EigenBasis`, every weight sequence, every representative of `∂̄_J̃`, all frames and every perturbation which comes from the induction over the classes, the coefficient of the Hamiltonian at `pantsMon` is `1` or `-1`.
+* **`hamiltonian_pantsMon`**: for the `J` of every `EigenBasis`, every weight sequence, every representative of `∂̄_J̃`, all frames and every perturbation which comes from the induction over the classes, the coefficient of the Hamiltonian at `pantsMon` is `1` or `-1`.
 * **`hamiltonian_ne_zero`**: so the Hamiltonian is not zero.
 * `exists_hamiltonian_ne_zero`: the data in these theorems exist.
 
