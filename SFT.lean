@@ -705,6 +705,7 @@ import SFT.Compactness.DomainSequence
 import SFT.Compactness.DomainSequenceExample
 import SFT.Compactness.DomainWindows
 import SFT.Compactness.FloorAttach
+import SFT.Compactness.FloorConst
 import SFT.Compactness.FloorForms
 import SFT.Compactness.FloorInduction
 import SFT.Compactness.FloorInductionExample
@@ -720,6 +721,7 @@ import SFT.Compactness.InsertSphere
 import SFT.Compactness.LamEnergy
 import SFT.Compactness.LargeDiscs
 import SFT.Compactness.LevelOrder
+import SFT.Compactness.LevelsProof
 import SFT.Compactness.LimitBuilding
 import SFT.Compactness.LimitBuildingExample
 import SFT.Compactness.LimitData
@@ -1404,6 +1406,7 @@ import SFT.Orientation.ExchangePath
 import SFT.Orientation.FaceCentre
 import SFT.Orientation.FaceCentreRead
 import SFT.Orientation.FaceChartPar
+import SFT.Orientation.FaceChoices
 import SFT.Orientation.FaceCommonTransport
 import SFT.Orientation.FaceConditions
 import SFT.Orientation.FaceConditionsGluing
@@ -1454,6 +1457,7 @@ import SFT.Orientation.FloorIso
 import SFT.Orientation.FloorKodaira
 import SFT.Orientation.FloorMove
 import SFT.Orientation.FloorPath
+import SFT.Orientation.FloorPieceIso
 import SFT.Orientation.FloorPoints
 import SFT.Orientation.FloorPull
 import SFT.Orientation.FloorSections
