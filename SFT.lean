@@ -1408,6 +1408,7 @@ import SFT.Lift.UnitSigns
 import SFT.LoopConjugation
 import SFT.LoopDerivative
 import SFT.LoopOperator
+import SFT.Marked.CutMap
 import SFT.Marked.StokesFaces
 import SFT.Marked.StokesOver
 import SFT.Marked.StokesOverExample
