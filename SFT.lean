@@ -773,10 +773,17 @@ import SFT.Examples.MappingTorusFlow
 import SFT.Examples.MappingTorusFrame
 import SFT.Examples.MappingTorusHomology
 import SFT.Examples.MappingTorusIndex
+import SFT.Examples.MappingTorusIndexNumber
 import SFT.Examples.MappingTorusJ
 import SFT.Examples.MappingTorusKernel
 import SFT.Examples.MappingTorusOrbits
 import SFT.Examples.MappingTorusRegular
+import SFT.Examples.PantsEnergy
+import SFT.Examples.PantsIntegral
+import SFT.Examples.PantsMatrix
+import SFT.Examples.PantsOperator
+import SFT.Examples.PantsPlane
+import SFT.Examples.PantsSolution
 import SFT.Examples.QuotientManifold
 import SFT.Filler.AntiGluing
 import SFT.Filler.AverageNorm
@@ -2476,6 +2483,7 @@ import SFT.SectionIndex.BuildingIndex
 import SFT.SectionIndex.CentreIndex
 import SFT.SectionIndex.ChernAmbient
 import SFT.SectionIndex.ConstraintIndex
+import SFT.SectionIndex.ContactFrame
 import SFT.SectionIndex.CountIndex
 import SFT.SectionIndex.GermIndex
 import SFT.SectionIndex.GermIndexCR
