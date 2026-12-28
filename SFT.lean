@@ -681,6 +681,7 @@ import SFT.Building.TransitionStart
 import SFT.Building.TransitionSurfaceIso
 import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
+import SFT.Building.UnstableArea
 import SFT.Building.VaryGluingLifts
 import SFT.Building.VisiblePoints
 import SFT.Compactness.AddedPoints
@@ -769,6 +770,7 @@ import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
 import SFT.Examples.LiftPrimitive
 import SFT.Examples.MappingTorus
+import SFT.Examples.MappingTorusCoefficient
 import SFT.Examples.MappingTorusFlow
 import SFT.Examples.MappingTorusFrame
 import SFT.Examples.MappingTorusHomology
@@ -1170,6 +1172,7 @@ import SFT.Invariance.JoinSplitting
 import SFT.Invariance.JoinWitness
 import SFT.Invariance.KernelSplitting
 import SFT.Invariance.LinearizedChart
+import SFT.Invariance.LowOrderTerms
 import SFT.Invariance.MarkedBlock
 import SFT.Invariance.MarkedConstant
 import SFT.Invariance.MarkedData
@@ -1306,6 +1309,7 @@ import SFT.Invariance.SplitSolutions
 import SFT.Invariance.StabColumns
 import SFT.Invariance.StepDataSols
 import SFT.Invariance.ThreePointChart
+import SFT.Invariance.ThreePointClass
 import SFT.Invariance.UnionAt
 import SFT.Invariance.UnionAtSetup
 import SFT.Invariance.UnionBlockRule
@@ -1340,6 +1344,8 @@ import SFT.Invariance.UnionTangent
 import SFT.Invariance.UnionValue
 import SFT.Invariance.VisibleAlong
 import SFT.Invariance.VisibleT
+import SFT.Invariance.ZeroBranch
+import SFT.Invariance.ZeroClassCount
 import SFT.Lift.AdmissibleExample
 import SFT.Lift.AdmissiblePart
 import SFT.Lift.BasePoints
@@ -2477,6 +2483,7 @@ import SFT.Perturbation.VisibleRigidPoints
 import SFT.Perturbation.VisibleRigidSame
 import SFT.Perturbation.VisibleRigidTends
 import SFT.Perturbation.VisibleRigidValues
+import SFT.Perturbation.ZeroOnClasses
 import SFT.ReebFlow
 import SFT.ReebTube
 import SFT.SectionIndex.BuildingIndex
