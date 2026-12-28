@@ -1443,6 +1443,7 @@ import SFT.Orientation.FaceStab
 import SFT.Orientation.FaceTransport
 import SFT.Orientation.Family
 import SFT.Orientation.FillDeriv
+import SFT.Orientation.FillFace
 import SFT.Orientation.FillGlue
 import SFT.Orientation.FillLift
 import SFT.Orientation.FillLines
@@ -1468,6 +1469,7 @@ import SFT.Orientation.FloorCoord
 import SFT.Orientation.FloorCoordGerm
 import SFT.Orientation.FloorCoordUnique
 import SFT.Orientation.FloorCurveOf
+import SFT.Orientation.FloorCurveOr
 import SFT.Orientation.FloorCurveRel
 import SFT.Orientation.FloorCylinderOr
 import SFT.Orientation.FloorDense
@@ -1495,6 +1497,7 @@ import SFT.Orientation.FloorTransfer
 import SFT.Orientation.FloorTransit
 import SFT.Orientation.FloorTypes
 import SFT.Orientation.FloorsNearFace
+import SFT.Orientation.FloorsNearGerm
 import SFT.Orientation.FloorsSplit
 import SFT.Orientation.FormFamily
 import SFT.Orientation.FrameAsy
@@ -1509,6 +1512,10 @@ import SFT.Orientation.FullChart
 import SFT.Orientation.FullContinuity
 import SFT.Orientation.FullRead
 import SFT.Orientation.GermChart
+import SFT.Orientation.GermConsts
+import SFT.Orientation.GermConstsExists
+import SFT.Orientation.GermFloors
+import SFT.Orientation.GermNeck
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
 import SFT.Orientation.GlueConditions
@@ -1538,6 +1545,7 @@ import SFT.Orientation.JoinFactors
 import SFT.Orientation.JoinWords
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.KeptPoints
+import SFT.Orientation.KernelTerm
 import SFT.Orientation.LevelIndex
 import SFT.Orientation.LevelShear
 import SFT.Orientation.LimitDeco
@@ -1765,6 +1773,7 @@ import SFT.Orientation.TotGlueComm
 import SFT.Orientation.TotPath
 import SFT.Orientation.Transport
 import SFT.Orientation.TransportExists
+import SFT.Orientation.TransportPath
 import SFT.Orientation.TransportRead
 import SFT.Orientation.TwistStructure
 import SFT.Orientation.TwoFloors
