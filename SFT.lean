@@ -1514,7 +1514,9 @@ import SFT.Orientation.FullRead
 import SFT.Orientation.GermChart
 import SFT.Orientation.GermConsts
 import SFT.Orientation.GermConstsExists
+import SFT.Orientation.GermCurveFactor
 import SFT.Orientation.GermFloors
+import SFT.Orientation.GermInput
 import SFT.Orientation.GermNeck
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
@@ -1643,6 +1645,7 @@ import SFT.Orientation.NeckMapRate
 import SFT.Orientation.NeckMarkers
 import SFT.Orientation.NeckMatchStab
 import SFT.Orientation.NeckNear
+import SFT.Orientation.NeckNearFace
 import SFT.Orientation.NeckOffForms
 import SFT.Orientation.NeckOpLim
 import SFT.Orientation.NeckOperator
