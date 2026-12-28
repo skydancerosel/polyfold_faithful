@@ -767,6 +767,13 @@ import SFT.Compactness.ZeroArea
 import SFT.CoordinateChange
 import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
+import SFT.Examples.MappingTorus
+import SFT.Examples.MappingTorusFlow
+import SFT.Examples.MappingTorusHomology
+import SFT.Examples.MappingTorusIndex
+import SFT.Examples.MappingTorusJ
+import SFT.Examples.MappingTorusOrbits
+import SFT.Examples.QuotientManifold
 import SFT.Filler.AntiGluing
 import SFT.Filler.AverageNorm
 import SFT.Filler.CurvesInQ
@@ -1184,6 +1191,7 @@ import SFT.Invariance.OverTest
 import SFT.Invariance.PaperAlgebra
 import SFT.Invariance.PaperConjugation
 import SFT.Invariance.PaperExample
+import SFT.Invariance.PaperHomologyExample
 import SFT.Invariance.PaperInvarianceTheorem
 import SFT.Invariance.PaperPeriods
 import SFT.Invariance.PartDiscForm
@@ -1223,6 +1231,7 @@ import SFT.Invariance.SheetOperator
 import SFT.Invariance.SheetRegular
 import SFT.Invariance.SheetSard
 import SFT.Invariance.SheetSurj
+import SFT.Invariance.SmoothCurvePosition
 import SFT.Invariance.SphereBuilding
 import SFT.Invariance.SphereCentres
 import SFT.Invariance.SphereChart

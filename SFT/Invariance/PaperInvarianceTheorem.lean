@@ -6,7 +6,7 @@ import SFT.Invariance.PaperPeriods
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.2 to 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 13 to 18.
 
-The algebra of 2.2.3 consists of all series `∑ f_{Γ,g}(q, z) p^Γ ħ^g`, `g ≥ 0`, where the coefficients are polynomials in the `q` and Laurent polynomials in the `z`. There is no bound which is common to all terms. It is `Weyl.WPPos V True`, see `Weyl.mem_WPPos_iff`; the powers of `T` stand for the `z`.
+The algebra of 2.2.3 consists of all series `∑ f_{Γ,g}(q, z) p^Γ ħ^g`, `g ≥ 0`, where the coefficients are polynomials in the `q` and Laurent polynomials in the `z`. There is no bound which is common to all terms. It is `Weyl.WPPos V True`, see `Weyl.mem_WPPos_iff`, with one change: in place of the `z`, which record the class of a curve in `H₂(Q)`, there are the real powers of `T`, which record its area; see below.
 
 Let `Q` be a closed manifold of dimension `2n - 1`, `2 ≤ n`, not empty, with a stable Hamiltonian structure `(λ, ω)` whose periodic orbits are non-degenerate, and let `J` be a compatible complex structure on `ker λ`.
 
@@ -17,7 +17,9 @@ There is no condition on the perturbations besides `PerturbationData`.
 
 **The relation to the version with a common bound.** `exists_hbarHomologyEquiv_perturbation` has no condition on `(λ, ω, J)`; there each series has one constant `c` with `T(N) ≤ T(P) + K A + c` for all its terms. That version stays the general one. Neither of the two algebras contains the other (`PaperExample`), so neither theorem follows from the other; both come from the same relation `H₀ U = U H₁`, `U = :e^F:` (`exists_expRel_perturbation`). Without a condition on `(λ, ω, J)` the periods at the lower ends are not bounded by those at the upper ends, and it is not shown here that `H` acts on the algebra without a common bound.
 
-**What is not stated here.** The restrictions of `HbarInvarianceTheorem` apply: `J`, the weight sequence `δ`, the representative `R` of `∂̄_J̃` and the frames `𝔉` are the same for the two perturbations; the theorems assert that an isomorphism exists and do not name one; there are no marked points and no cobordisms; the coefficients are rational, and `T` records only the number `∫ u*ω` of a curve, not its class in `H₂(Q)`.
+**What is not stated here.** The restrictions of `HbarInvarianceTheorem` apply: `J`, the weight sequence `δ`, the representative `R` of `∂̄_J̃` and the frames `𝔉` are the same for the two perturbations; the theorems assert that an isomorphism exists and do not name one; there are no marked points and no cobordisms; the coefficients are rational, and `T` records only the number `∫ u*ω` of a curve, not its class in `H₂(Q)`. The contact form or the pair `(λ, ω)` is the same for the two perturbations as well, while the independence of the choice of `λ` and `J` is a part of the invariance in the source. Only the parity is respected, nothing is said on the gradings; the algebra has no variables `t`. The homology rings on the two algebras, or for different constants `K`, are not compared; for an algebraic Hamiltonian they can be different (`PaperHomologyExample`).
+
+**The variable `T` for contact forms.** If `ω = dλ`, then `∫ ω = 0` on every class in `H₂(Q)`, and the area of a curve is `T(P) - T(N)`. So `T` has no information besides the ends, and the substitution `p_γ ↦ T^{T(γ)} p_γ`, `q_γ ↦ T^{-T(γ)} q_γ` removes it from `H`. For contact forms the theorem is therefore the statement of the source with `z = 1` and `t = 0`.
 -/
 
 set_option autoImplicit false

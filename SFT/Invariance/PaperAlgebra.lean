@@ -4,7 +4,7 @@ import SFT.Hamiltonian.HbarHomology
 /-!
 # The Weyl algebra of Eliashberg–Givental–Hofer
 
-Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.2.3. The Weyl algebra there consists of all series `∑ f_{Γ,g}(q, z) p^Γ ħ^g`, `g ≥ 0`, where `f_{Γ,g}` is a polynomial in the `q` and a Laurent polynomial in the `z`. No bound is asked which is common to all `Γ`, `g`. The completions `W V` and `WHat V K` have such a common bound, so they are different algebras. This file has the algebra of the source; as before, the real powers `T^A` stand for the powers of `z`.
+Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 2.2.3. The Weyl algebra there consists of all series `∑ f_{Γ,g}(q, z) p^Γ ħ^g`, `g ≥ 0`, where `f_{Γ,g}` is a polynomial in the `q` and a Laurent polynomial in the `z`. No bound is asked which is common to all `Γ`, `g`. The completions `W V` and `WHat V K` have such a common bound, so they are different algebras. This file has the algebra of the source, with the real powers `T^A` in place of the powers of `z`. The `z` record a class in `H₂`, `T` records only an area.
 
 * `Mon.dg`: the number `h + |P|` for the monomial `q^N p^P ħ^h T^A`. It is additive for products with contractions.
 * **`Vars.AdmP V pol`**: `h + |P|` is bounded below, and for each `C` the monomials with `T(P) ≤ C`, `h ≤ C` have only finitely many exponents `N`, and only finitely many of them have the area `A ≤ C'`; if `pol` holds, there are only finitely many. So for `pol = True` the coefficients are Laurent polynomials in `T`, for `pol = False` they are series in the completed group ring, in which only finitely many terms have an area below a given number.
