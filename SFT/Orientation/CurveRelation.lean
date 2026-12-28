@@ -47,24 +47,6 @@ attribute [local instance] Classical.propDecidable
 
 /-! ## 1. The relation -/
 
-/-- The multiples of two forms with the same value at a point of a part. -/
-theorem smul_val_part (𝒰 : W.Partition Bool) (i : Bool) (A : Omega01 X.j) (B : Omega01 (𝒰.surf i).j) (c : ℂ) (y : (𝒰.surf i).S) (v : E2) (h : (A.val (𝒰.val i y) v : E2) = B.val y v) : ((c • A).val (𝒰.val i y) v : E2) = (c • B).val y v := by
-  have e1 : ((c • A).val (𝒰.val i y) v : E2) = c.re • A.val (𝒰.val i y) v + c.im • (X.j.J (𝒰.val i y) (A.val (𝒰.val i y) v) : E2) := Omega01.smul_apply _ _ _ _
-  have e2 : ((c • B).val y v : E2) = c.re • B.val y v + c.im • ((𝒰.surf i).j.J y (B.val y v) : E2) := Omega01.smul_apply _ _ _ _
-  rw [e1, e2, h]; rfl
-
-/-- **The restriction of a vector field to a part**, with its `∂̄`. -/
-theorem isDbar_part (𝒰 : W.Partition Bool) (i : Bool) (y₀ : (𝒰.surf i).S) {Y : X.S → E2} (hY : SmoothVectorField Y) {A : Omega01 X.j} (hA : IsDbar X.j Y A.val) :
-    SmoothVectorField (fun y => Y (𝒰.val i y)) ∧ IsDbar (𝒰.surf i).j (fun y => Y (𝒰.val i y)) fun y => A.val (𝒰.val i y) := by
-  have : Nonempty (𝒰.surf i).S := ⟨y₀⟩
-  have : Nonempty X.S := ⟨𝒰.val i y₀⟩
-  let e : HolEmb (𝒰.surf i).j X.j := HolEmb.ofOpens X.j (𝒰.U i) y₀
-  have k0 : ∀ y, ∀ v : E2, (tf e.f y : E2 →L[ℝ] E2) v = v := fun y v => congrArg (fun L : E2 →L[ℝ] E2 => L v) (mfderiv_opens_val (U := 𝒰.U i) y)
-  have k1 : e.pullV Y = fun y => Y (𝒰.val i y) := funext fun y => (k0 y _).symm.trans (e.tf_tg y (Y (e.f y)))
-  have k2 : (e.pullΩ A).val = fun y => A.val (𝒰.val i y) := funext fun y => ContinuousLinearMap.ext fun v =>
-    (k0 y _).symm.trans ((e.tf_pullΩ A y v).trans (congrArg (fun z : E2 => (A.val (e.f y) z : E2)) (k0 y v)))
-  exact ⟨k1 ▸ (e.pullV_mem (Z := ∅) (Z' := ∅) (mapsTo_empty _ _) ⟨hY, fun _ h => h.elim⟩).1, k1 ▸ k2 ▸ e.isDbar_pull (X := X.conn) (X' := (𝒰.surf i).conn) hY hA⟩
-
 section Rel
 
 variable (𝒜 : Ambient J Φ) {a : X.S → ℝ} {u : X.S → Q} (h : W.IsSmoothCylMap J.Jtilde a u) (𝒰 : W.Partition Bool) (i : Bool) [∀ i, Fintype (𝒰.sys i).Γ] (D₀ : PunctChoice W J a u) (D' : PunctChoice (𝒰.sys i) J (fun y => a (𝒰.val i y)) fun y => u (𝒰.val i y)) {ℓ : ℕ} (hℓ : 2 ≤ ℓ) (m : ℕ)
@@ -84,13 +66,6 @@ section Two
 variable (𝒜 : Ambient J Φ) {a : X.S → ℝ} {u : X.S → Q} (h : W.IsSmoothCylMap J.Jtilde a u) {𝒪 : OrbitData W J a u} (D₀ : PunctChoice W J a u) {ℓ : ℕ} (hℓ : 2 ≤ ℓ) (m : ℕ) {K : Type} [Fintype K] [DecidableEq K] {𝓁 : FloorLevels W K} [∀ i, Fintype (𝓁.cylPart.sys i).Γ]
   {Z₀ Z Z₂ : Set X.S} {V₁ V : Type} [NormedAddCommGroup V₁] [NormedSpace ℝ V₁] [FiniteDimensional ℝ V₁] [CompleteSpace V₁] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CompleteSpace V] (𝒱₁ : DomainVar X.j Z V₁) (𝒱 : DomainVar X.j Z₂ V)
   (D' : PunctChoice (𝓁.cylPart.sys true) J (fun y => a (𝓁.cylPart.val true y)) fun y => u (𝓁.cylPart.val true y)) {Z' : Set (𝓁.cylPart.surf true).S} {V' : Type} [NormedAddCommGroup V'] [NormedSpace ℝ V'] [FiniteDimensional ℝ V'] [CompleteSpace V'] (𝒱' : DomainVar (𝓁.cylPart.surf true).j Z' V')
-
-omit [Fintype W.Γ] [Fintype K] [DecidableEq K] [∀ i, Fintype (𝓁.cylPart.sys i).Γ] in
-/-- The variation of the map by a vector field on the part. -/
-theorem tanField_part (𝒰 : W.Partition Bool) (i : Bool) (hh : W.IsSmoothCylMap J.Jtilde a u) (𝒜 : Ambient J Φ) (Y : (𝒰.surf i).S → E2) {y : (𝒰.surf i).S} (hy : y ∉ (𝒰.sys i).pts) :
-    tanField Φ (fun y => a (𝒰.val i y)) (fun y => u (𝒰.val i y)) Y y = X.d (ambMap Φ a u) (𝒰.val i y) (Y y) := by
-  have h1 : 𝒰.val i y ∉ W.pts := fun h1 => hy ((pts_restr (𝒰.sat i)).2 h1)
-  exact congrArg (fun L : E2 →L[ℝ] ℝ × (ι → ℝ) => L (Y y)) (d_part (hU := 𝒰.closed i) ((smooth_ambMap 𝒜 (hh.smooth _ h1).1 (hh.smooth _ h1).2).mdifferentiableAt (by simp)))
 
 set_option maxHeartbeats 1000000 in
 /-- The relation in a floor with trivial cylinders. -/
@@ -197,7 +172,7 @@ theorem hasFactor_curves [Nonempty X.S] [Subsingleton (𝒱.partV 𝓁.cylPart f
     Orientation.HasFactor S₀ T' (conjOr (ContinuousLinearEquiv.refl ℝ _) (ContinuousLinearEquiv.refl ℝ _) k (floorSurfOr 𝒜 h D₀ hℓ m 𝒱₁ 𝒦 hW₁ ht c τ hU hl hl')) (glue nc (floorSurfOr 𝒜 (𝓁.cylPart.restr_map h true) D' hℓ m 𝒱' 𝒦' hW' ht' c' τ (hU.part true) hA hA'))
       (Weyl.koszulExp (ptPr 𝒪 𝔉) l₀ (lA.map (Partition.IsSplit.pt 𝓁.cylPart true) ++ (pairList pp nn lC).map (Partition.IsSplit.pt 𝓁.cylPart false)))
       (fun x w => IsRelatedOnPart 𝒜 h 𝓁.cylPart true D₀ D' hℓ m Z₀ 𝒱₁ 𝒱' 𝓁 (c.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱₁ 𝒦 hW₁ c).incl x)) (c'.incl ((floorSplit 𝒜 (𝓁.cylPart.restr_map h true) (𝓁.cylPart.orbits 𝒪 true).hasOrbitEnds D' hℓ m 𝒱' 𝒦' hW' c').incl (α.symm w))))
-      (fun f g => ∀ y ∉ (𝓁.cylPart.sys true).pts, ∀ v, (mapBundle 𝒜 (𝓁.cylPart.restr_map h true)).ev hℓ m y (γ.symm g) v = (mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val true y) f v) (IsHolAmb W 𝒜 a u) := by
+      (fun f g => ∀ y ∉ (𝓁.cylPart.sys true).pts, ∀ v, (mapBundle 𝒜 (𝓁.cylPart.restr_map h true)).ev hℓ m y (γ.symm g) v = (mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val true y) f v) (IsHolAmb (𝓁.cylPart.sys false) 𝒜 (fun y => a (𝓁.cylPart.val false y)) (fun y => u (𝓁.cylPart.val false y))) := by
   obtain ⟨c₃, -⟩ := ConstraintCut.exists_ofKer (cylConV_surjective 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝓁.cylPart (DomainVar.partE hd) (𝒦.sub s) fun q => ht q.1)
   obtain ⟨A, G, nu, hI, ku, e1, e2, e3, e4, e5⟩ := exists_glue_curveFactor 𝒜 h D₀ hℓ m hU 𝒱₁ hW₁ ht c τ hfl hcyl D' 𝒱' hW' ht' c' nc hl hl' hA hA' 𝒱 hd p hW c₃ hZ₀ hZ hP hol hsc hs hs' hZ' hP' hol' k hC hn hm hp
   refine ⟨_, A, G, nu, hI, ku, e1, fun x => ?_, fun f y _ v => ?_, e4, e5⟩
@@ -221,7 +196,7 @@ theorem hasFactor_curves_of_empty [Nonempty X.S] (h0 : 𝓁.cyl = ∅) (hW : W.p
     Orientation.HasFactor S₀ T' (conjOr (ContinuousLinearEquiv.refl ℝ _) (ContinuousLinearEquiv.refl ℝ _) k (floorSurfOr 𝒜 h D₀ hℓ m 𝒱₁ 𝒦 hW₁ ht c τ hU hl hl')) (glue nc (floorSurfOr 𝒜 (𝓁.cylPart.restr_map h true) D' hℓ m 𝒱' 𝒦' hW' ht' c' τ (hU.part true) hA hA'))
       (Weyl.koszulExp (ptPr 𝒪 𝔉) l₀ (lA.map (Partition.IsSplit.pt 𝓁.cylPart true)))
       (fun x w => IsRelatedOnPart 𝒜 h 𝓁.cylPart true D₀ D' hℓ m Z₀ 𝒱₁ 𝒱' 𝓁 (c.incl ((floorSplit 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝒱₁ 𝒦 hW₁ c).incl x)) (c'.incl ((floorSplit 𝒜 (𝓁.cylPart.restr_map h true) (𝓁.cylPart.orbits 𝒪 true).hasOrbitEnds D' hℓ m 𝒱' 𝒦' hW' c').incl (α.symm w))))
-      (fun f g => ∀ y ∉ (𝓁.cylPart.sys true).pts, ∀ v, (mapBundle 𝒜 (𝓁.cylPart.restr_map h true)).ev hℓ m y (γ.symm g) v = (mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val true y) f v) (IsHolAmb W 𝒜 a u) := by
+      (fun f g => ∀ y ∉ (𝓁.cylPart.sys true).pts, ∀ v, (mapBundle 𝒜 (𝓁.cylPart.restr_map h true)).ev hℓ m y (γ.symm g) v = (mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val true y) f v) (IsHolAmb (𝓁.cylPart.sys false) 𝒜 (fun y => a (𝓁.cylPart.val false y)) (fun y => u (𝓁.cylPart.val false y))) := by
   have hx : ∀ x, x ∈ 𝓁.cylPart.U true := fun x => 𝓁.mem_cylPart_true.2 (h0 ▸ notMem_empty x)
   obtain ⟨A, G, nu, hI, ku, e1, e2, e3, e5⟩ := exists_glue_curveFactor_of_empty 𝒜 h D₀ hℓ m hU 𝒱₁ hW₁ ht c τ hfl hcyl D' 𝒱' hW' ht' c' nc hl hl' hA hA' h0 hx hW hZ₀ hZ hP hol hZ' hP' hol' k hp
   refine ⟨_, A, G, nu, hI, ku, e1, fun x => isRelatedOnPart_of_iso 𝒜 h D₀ hℓ m 𝒱₁ D' 𝒱' h0 hx (e2 x), fun f y hy v => ?_, fun _ x => Subsingleton.elim _ _, e5⟩

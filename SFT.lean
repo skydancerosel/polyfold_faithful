@@ -1046,6 +1046,7 @@ import SFT.Invariance.FacePathStab
 import SFT.Invariance.FacePathTangent
 import SFT.Invariance.FacePathValues
 import SFT.Invariance.FacePathVanish
+import SFT.Invariance.FaceSetupExists
 import SFT.Invariance.FibreColumns
 import SFT.Invariance.FibreColumnsAppend
 import SFT.Invariance.FibreSection
@@ -1055,6 +1056,7 @@ import SFT.Invariance.FloorGerm
 import SFT.Invariance.FloorGermAssembly
 import SFT.Invariance.FloorGermCompare
 import SFT.Invariance.FloorGermCyl
+import SFT.Invariance.FloorGermPath
 import SFT.Invariance.FloorGermRead
 import SFT.Invariance.FloorGermShift
 import SFT.Invariance.FloorGermStab
@@ -1326,6 +1328,7 @@ import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
 import SFT.Orientation.CentreConst
 import SFT.Orientation.CentreCsts
+import SFT.Orientation.CentreCstsFactor
 import SFT.Orientation.CentreDeco
 import SFT.Orientation.CentreDeriv
 import SFT.Orientation.CentreEmbedding
@@ -1388,6 +1391,8 @@ import SFT.Orientation.CoordShift
 import SFT.Orientation.CoordSwap
 import SFT.Orientation.CrossChange
 import SFT.Orientation.CstValuesRestr
+import SFT.Orientation.CurveCentre
+import SFT.Orientation.CurveCentreOr
 import SFT.Orientation.CurveCylinderOr
 import SFT.Orientation.CurveCylinders
 import SFT.Orientation.CurveFactor

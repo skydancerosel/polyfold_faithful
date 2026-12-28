@@ -12,7 +12,8 @@ The operator of a floor is, up to a compact operator, the operator of its curves
 * `exists_lineOr`: the orientation of the shift of one floor for which `ℝ^I ≅ ℝ` gives `lineK`.
 * `exists_glue_first`: another name for the first summand.
 * `holFields_part`: no holomorphic fields on a part. `isoPart`: a part which contains every point is the whole surface.
-* `op_eq_of_related`: at a holomorphic map related elements have the same image.
+* `varForm_eq_cr_part`: the form of a variation on a part where the map is holomorphic.
+* `ev_op_of_related`, `op_eq_of_related`: where the map is holomorphic related elements have the same image.
 * **`exists_glue_curveFactor`**: a floor with trivial cylinders. **`exists_glue_curveFactor_of_empty`**: a floor without trivial cylinders.
 -/
 
@@ -124,7 +125,60 @@ theorem pval_isoPart (hx : ∀ x, x ∈ U) (x : X.S) : pval hU ((isoPart (hU := 
 
 end Whole
 
-/-! ## 3. Related elements and the operators -/
+/-! ## 3. Vector fields and variations on a part -/
+
+section Parts
+
+/-- The multiples of two forms with the same value at a point of a part. -/
+theorem smul_val_part (𝒰 : W.Partition Bool) (i : Bool) (A : Omega01 X.j) (B : Omega01 (𝒰.surf i).j) (c : ℂ) (y : (𝒰.surf i).S) (v : E2) (h : (A.val (𝒰.val i y) v : E2) = B.val y v) : ((c • A).val (𝒰.val i y) v : E2) = (c • B).val y v := by
+  have e1 : ((c • A).val (𝒰.val i y) v : E2) = c.re • A.val (𝒰.val i y) v + c.im • (X.j.J (𝒰.val i y) (A.val (𝒰.val i y) v) : E2) := Omega01.smul_apply _ _ _ _
+  have e2 : ((c • B).val y v : E2) = c.re • B.val y v + c.im • ((𝒰.surf i).j.J y (B.val y v) : E2) := Omega01.smul_apply _ _ _ _
+  rw [e1, e2, h]; rfl
+
+/-- **The restriction of a vector field to a part**, with its `∂̄`. -/
+theorem isDbar_part (𝒰 : W.Partition Bool) (i : Bool) (y₀ : (𝒰.surf i).S) {Y : X.S → E2} (hY : SmoothVectorField Y) {A : Omega01 X.j} (hA : IsDbar X.j Y A.val) :
+    SmoothVectorField (fun y => Y (𝒰.val i y)) ∧ IsDbar (𝒰.surf i).j (fun y => Y (𝒰.val i y)) fun y => A.val (𝒰.val i y) := by
+  have : Nonempty (𝒰.surf i).S := ⟨y₀⟩
+  have : Nonempty X.S := ⟨𝒰.val i y₀⟩
+  let e : HolEmb (𝒰.surf i).j X.j := HolEmb.ofOpens X.j (𝒰.U i) y₀
+  have k0 : ∀ y, ∀ v : E2, (tf e.f y : E2 →L[ℝ] E2) v = v := fun y v => congrArg (fun L : E2 →L[ℝ] E2 => L v) (mfderiv_opens_val (U := 𝒰.U i) y)
+  have k1 : e.pullV Y = fun y => Y (𝒰.val i y) := funext fun y => (k0 y _).symm.trans (e.tf_tg y (Y (e.f y)))
+  have k2 : (e.pullΩ A).val = fun y => A.val (𝒰.val i y) := funext fun y => ContinuousLinearMap.ext fun v =>
+    (k0 y _).symm.trans ((e.tf_pullΩ A y v).trans (congrArg (fun z : E2 => (A.val (e.f y) z : E2)) (k0 y v)))
+  exact ⟨k1 ▸ (e.pullV_mem (Z := ∅) (Z' := ∅) (mapsTo_empty _ _) ⟨hY, fun _ h => h.elim⟩).1, k1 ▸ k2 ▸ e.isDbar_pull (X := X.conn) (X' := (𝒰.surf i).conn) hY hA⟩
+
+omit [Fintype W.Γ] in
+/-- The variation of the map by a vector field on the part. -/
+theorem tanField_part {a : X.S → ℝ} {u : X.S → Q} (𝒰 : W.Partition Bool) (i : Bool) (hh : W.IsSmoothCylMap J.Jtilde a u) (𝒜 : Ambient J Φ) (Y : (𝒰.surf i).S → E2) {y : (𝒰.surf i).S} (hy : y ∉ (𝒰.sys i).pts) :
+    tanField Φ (fun y => a (𝒰.val i y)) (fun y => u (𝒰.val i y)) Y y = X.d (ambMap Φ a u) (𝒰.val i y) (Y y) := by
+  have h1 : 𝒰.val i y ∉ W.pts := fun h1 => hy ((pts_restr (𝒰.sat i)).2 h1)
+  exact congrArg (fun L : E2 →L[ℝ] ℝ × (ι → ℝ) => L (Y y)) (d_part (hU := 𝒰.closed i) ((smooth_ambMap 𝒜 (hh.smooth _ h1).1 (hh.smooth _ h1).2).mdifferentiableAt (by simp)))
+
+/-- **On a part where the map is holomorphic, the form of a variation is the linearized operator applied to `T(a,u) Y`.** -/
+theorem varForm_eq_cr_part (𝒜 : Ambient J Φ) {a : X.S → ℝ} {u : X.S → Q} (h : W.IsSmoothCylMap J.Jtilde a u) (𝒰 : W.Partition Bool) [∀ i, Fintype (𝒰.sys i).Γ] (i : Bool) (hJ : IsHolAmb (𝒰.sys i) 𝒜 (fun y => a (𝒰.val i y)) fun y => u (𝒰.val i y))
+    {Y : X.S → E2} (hY : SmoothVectorField Y) {B : Omega01 X.j} (hB : IsDbar X.j Y ((Complex.I / 2) • B).val) (hB0 : ∀ y ∈ W.pts, B.val y = 0) (y : (𝒰.surf i).S) :
+    varForm 𝒜 a u B.val (𝒰.val i y) = (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) (tanField Φ a u Y) (𝒰.val i y) := by
+  by_cases hy : y ∈ (𝒰.sys i).pts
+  · have hy' := (pts_restr (𝒰.sat i)).1 hy
+    rw [cr_pt _ _ hy', varForm_zero 𝒜 a u (hB0 _ hy')]
+  have : Nonempty (𝒰.surf i).S := ⟨y⟩
+  have : Nonempty X.S := ⟨𝒰.val i y⟩
+  obtain ⟨B', hB'⟩ : ∃ B' : Omega01 (𝒰.surf i).j, ∀ y, B'.val y = B.val (𝒰.val i y) := by
+    let e : HolEmb (𝒰.surf i).j X.j := HolEmb.ofOpens X.j (𝒰.U i) y
+    have k0 : ∀ y, ∀ v : E2, (tf e.f y : E2 →L[ℝ] E2) v = v := fun y v => congrArg (fun L : E2 →L[ℝ] E2 => L v) (mfderiv_opens_val (U := 𝒰.U i) y)
+    exact ⟨e.pullΩ B, fun y => ContinuousLinearMap.ext fun v => (k0 y _).symm.trans ((e.tf_pullΩ B y v).trans (congrArg (fun z : E2 => (B.val (e.f y) z : E2)) (k0 y v)))⟩
+  obtain ⟨k1, k2⟩ := isDbar_part 𝒰 i y hY hB
+  have k3 : (fun y => ((Complex.I / 2) • B).val (𝒰.val i y)) = ((Complex.I / 2) • B').val := funext fun y => ContinuousLinearMap.ext fun v =>
+    smul_val_part 𝒰 i B B' _ y v (congrArg (fun L : E2 →L[ℝ] E2 => L v) (hB' y)).symm
+  have k4 : IsDbar (𝒰.surf i).j (fun y => Y (𝒰.val i y)) ((Complex.I / 2) • B').val := k3 ▸ k2
+  have e1 := varForm_eq_cr (𝒰.restr_map h i) hJ k1 k4 (fun z hz => (hB' z).trans (hB0 _ ((pts_restr (𝒰.sat i)).1 hz))) y
+  have sp := isSplit_map 𝒜 h 𝒰
+  refine (varForm_part 𝒰 𝒜 h (hB' y).symm hy).trans (e1.trans ((congrFun (cr_congr_off fun z hz => tanField_part 𝒰 i h 𝒜 _ hz) y).trans (𝒰.cr_restr sp.P sp.K sp.A (h := tanField Φ a u Y) i y fun h1 => ?_)))
+  exact (smooth_tanField (𝒜 := 𝒜) h hY h1).mdifferentiableAt (by simp)
+
+end Parts
+
+/-! ## 4. Related elements and the operators -/
 
 section Op
 
@@ -146,9 +200,10 @@ variable (𝒜 : Ambient J Φ) {a : X.S → ℝ} {u : X.S → Q} (h : W.IsSmooth
   {I : Type} [Fintype I] [DecidableEq I] {Z₀ Z₁ Z₂ : Set X.S} {V₁ V₂ : Type} [NormedAddCommGroup V₁] [NormedSpace ℝ V₁] [FiniteDimensional ℝ V₁] [CompleteSpace V₁] [NormedAddCommGroup V₂] [NormedSpace ℝ V₂] [FiniteDimensional ℝ V₂] [CompleteSpace V₂]
   (𝒱₁ : DomainVar X.j Z₁ V₁) (𝒱₂ : DomainVar X.j Z₂ V₂) (𝓁 : FloorLevels W I) (hW₁ : W.pts ⊆ Z₁) (hW₂ : W.pts ⊆ Z₂)
 
-/-- **At a holomorphic map related elements have the same image under the operators with variations.** -/
-theorem op_eq_of_related (hJ : IsHolAmb W 𝒜 a u) {w₁ : V₁ × Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ} {w₂ : V₂ × Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ} {t : ℝ} (hw : IsRelated 𝒜 h D₀ D₁ hℓ m Z₀ 𝒱₁ 𝒱₂ 𝓁 w₁ w₂ t) :
-    plusOp (varCol 𝒜 h ho D₁ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₁ hℓ m) w₂ = plusOp (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m) w₁ := by
+/-- **At a point where the map is holomorphic related elements have the same image under the operators with variations.** The hypothesis `hv` is the equation of the variations at `y`; it holds if the map is holomorphic near `y`. -/
+theorem ev_op_of_related {y : X.S} (hv : ∀ {Y : X.S → E2}, SmoothVectorField Y → ∀ {B : Omega01 X.j}, IsDbar X.j Y ((Complex.I / 2) • B).val → (∀ y ∈ W.pts, B.val y = 0) → varForm 𝒜 a u B.val y = (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) (tanField Φ a u Y) y)
+    {w₁ : V₁ × Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ} {w₂ : V₂ × Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ} {t : ℝ} (hw : IsRelated 𝒜 h D₀ D₁ hℓ m Z₀ 𝒱₁ 𝒱₂ 𝓁 w₁ w₂ t) :
+    (mapBundle 𝒜 h).ev hℓ m y (plusOp (varCol 𝒜 h ho D₁ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₁ hℓ m) w₂) = (mapBundle 𝒜 h).ev hℓ m y (plusOp (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m) w₁) := by
   obtain ⟨r, Y, a1, a2, a3, a4⟩ := hw
   obtain ⟨s, hs, hs0⟩ := 𝓁.exists_shift (𝒜 := 𝒜) h m D₀ hℓ
   obtain ⟨s', hs', hs0'⟩ := 𝓁.exists_cylShift (𝒜 := 𝒜) h m D₀ hℓ
@@ -163,13 +218,12 @@ theorem op_eq_of_related (hJ : IsHolAmb W 𝒜 a u) {w₁ : V₁ × Dom (W.Γ �
   have e2 : (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) (fun z => fullEv m (isMatched_mapBundle 𝒜 h) (D₁.fields 𝒜 h) hℓ z w₂.2) =
       (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) fun z => fullEv m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ z w₁.2 + (tanField Φ a u Y z + fullEv m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ z q) :=
     cr_congr_off fun y hy => by rw [a4 y hy, hq y hy]
-  refine EndSystem.EndBundle.ev_inj (B := mapBundle 𝒜 h) fun y => ?_
   refine (plusOp_varCol 𝒜 h ho D₁ hℓ m 𝒱₂ hW₂ w₂.1 w₂.2.1 w₂.2.2 y).trans (Eq.symm ((plusOp_varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁ w₁.1 w₁.2.1 w₁.2.2 y).trans ?_))
   have e3 : (mapBundle 𝒜 h).cr (mapTerm 𝒜 a u) (fun z => fullEv m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ z q) y = 0 := by
     refine ((D₀.fields 𝒜 h).crFull_ev (isMatched_mapBundle 𝒜 h) (isZeroOrder_mapTerm 𝒜 h) hℓ m q.1 q.2 y).symm.trans ?_
     rw [show ((q.1, q.2) : Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ) = q from rfl, hq0, map_zero]
-  have e6 := varForm_eq_cr h hJ a1 a3 (fun x hx => ContinuousLinearMap.ext fun v => by
-    rw [omega_sub_apply, (𝒱₁.off _ _ (hW₁ hx)).self_of_nhds, (𝒱₂.off _ _ (hW₂ hx)).self_of_nhds, sub_self]; rfl) y
+  have e6 := hv a1 a3 (fun x hx => ContinuousLinearMap.ext fun v => by
+    rw [omega_sub_apply, (𝒱₁.off _ _ (hW₁ hx)).self_of_nhds, (𝒱₂.off _ _ (hW₂ hx)).self_of_nhds, sub_self]; rfl)
   have e4 := (congrFun e2 y).trans ((cr_add_off (B := mapBundle 𝒜 h) (A := mapTerm 𝒜 a u) (hd D₀ w₁.2) (g := fun z => tanField Φ a u Y z + fullEv m (isMatched_mapBundle 𝒜 h) (D₀.fields 𝒜 h) hℓ z q) (fun z hz => (ht z hz).add (hd D₀ q z hz)) y).trans
     (congrArg (_ + ·) ((cr_add_off ht (hd D₀ q) y).trans ((congrArg₂ (· + ·) e6.symm e3).trans (add_zero _)))))
   have e5 : varForm 𝒜 a u (𝒱₁.A w₁.1).val y = varForm 𝒜 a u (𝒱₁.A w₁.1 - 𝒱₂.A w₂.1).val y + varForm 𝒜 a u (𝒱₂.A w₂.1).val y := by
@@ -180,9 +234,14 @@ theorem op_eq_of_related (hJ : IsHolAmb W 𝒜 a u) {w₁ : V₁ × Dom (W.Γ �
   rw [e5, ← add_assoc]
   exact congrArg (· + _) e4.symm
 
+/-- **At a holomorphic map related elements have the same image under the operators with variations.** -/
+theorem op_eq_of_related (hJ : IsHolAmb W 𝒜 a u) {w₁ : V₁ × Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ} {w₂ : V₂ × Dom (W.Γ → ℝ × ℝ) m (isMatched_mapBundle 𝒜 h) hℓ} {t : ℝ} (hw : IsRelated 𝒜 h D₀ D₁ hℓ m Z₀ 𝒱₁ 𝒱₂ 𝓁 w₁ w₂ t) :
+    plusOp (varCol 𝒜 h ho D₁ hℓ m 𝒱₂ hW₂) (floorMapOp 𝒜 h ho D₁ hℓ m) w₂ = plusOp (varCol 𝒜 h ho D₀ hℓ m 𝒱₁ hW₁) (floorMapOp 𝒜 h ho D₀ hℓ m) w₁ :=
+  EndSystem.EndBundle.ev_inj (B := mapBundle 𝒜 h) fun y => ev_op_of_related 𝒜 h ho D₀ D₁ hℓ m 𝒱₁ 𝒱₂ 𝓁 hW₁ hW₂ (fun hY _ hB hB0 => varForm_eq_cr h hJ hY hB hB0 y) hw
+
 end Op
 
-/-! ## 4. A floor with trivial cylinders -/
+/-! ## 5. A floor with trivial cylinders -/
 
 section Floor
 
@@ -226,7 +285,7 @@ theorem exists_glue_curveFactor [Nonempty X.S] [Subsingleton (𝒱.partV 𝓁.cy
         IsRelated 𝒜 (𝓁.cylPart.restr_map h true) (𝓁.cylPart.choice D₀ true) D' hℓ m (𝓁.cylPart.val true ⁻¹' Z₀) (DomainVar.restr 𝓁.cylPart p 𝒱 (DomainVar.partE hd) (DomainVar.partE_val hd) true) 𝒱' (𝓁.onPart 𝓁.anchor_cylPart) w
           (c'.incl ((floorSplit 𝒜 (𝓁.cylPart.restr_map h true) (𝓁.cylPart.orbits 𝒪 true).hasOrbitEnds D' hℓ m 𝒱' 𝒦' hW' c').incl (α.symm (A x).1))) 1) ∧
       (∀ f, G f = (γ (((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m).symm f).1, (((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m).symm f).2)) ∧
-      (IsHolAmb W 𝒜 a u → ∀ x, (G (S₀.1 x)).2 = (cylFactor (𝒪 := 𝒪) 𝒜 h D₀ hℓ m 𝒱 hd p hW c₃).1 (A x).2) ∧
+      (IsHolAmb (𝓁.cylPart.sys false) 𝒜 (fun y => a (𝓁.cylPart.val false y)) (fun y => u (𝓁.cylPart.val false y)) → ∀ x, (G (S₀.1 x)).2 = (cylFactor (𝒪 := 𝒪) 𝒜 h D₀ hℓ m 𝒱 hd p hW c₃).1 (A x).2) ∧
       glue nu (conjOr (ContinuousLinearEquiv.refl ℝ _) (ContinuousLinearEquiv.refl ℝ _) k (floorSurfOr 𝒜 h D₀ hℓ m 𝒱₁ 𝒦 hW₁ ht c τ hU hl hl')) =
         sgn ku (sumRay (glue nc (floorSurfOr 𝒜 (𝓁.cylPart.restr_map h true) D' hℓ m 𝒱' 𝒦' hW' ht' c' τ (hU.part true) hA hA')) (unitOr hI)) := by
   have hWs : W.pts ⊆ Z₀ ∪ range (𝒦.sub s).pt := hW.trans subset_union_left
@@ -250,16 +309,17 @@ theorem exists_glue_curveFactor [Nonempty X.S] [Subsingleton (𝒱.partV 𝓁.cy
     have h2 : α.symm ((A.trans ((Θ.trans α).prodCongr (ContinuousLinearEquiv.refl ℝ X₃))) x).1 = Θ (A x).1 := α.symm_apply_apply _
     rw [h2]; exact h1
   · exact Prod.ext (congrArg γ (congrArg Prod.fst (e3 f))) (congrArg Prod.snd (e3 f) :)
-  · have h1 := op_eq_of_related 𝒜 h 𝒪.hasOrbitEnds D₀ D₀ hℓ m 𝒱₁ 𝒱 𝓁 hW₁ hWs hJ (e2 x)
-    have h2 := (k x).trans h1.symm
-    have h3 := h2.trans (op_pairS 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝓁.cylPart p 𝒱 (DomainVar.partE hd) (DomainVar.partE_val hd) hWs (c₂.incl ((floorSplit 𝒜 (𝓁.cylPart.restr_map h true) (𝓁.cylPart.orbits 𝒪 true).hasOrbitEnds (𝓁.cylPart.choice D₀ true) hℓ m (DomainVar.restr 𝓁.cylPart p 𝒱 (DomainVar.partE hd) (DomainVar.partE_val hd) true) ((𝒦.sub s).onPart 𝓁.anchor_cylPart) (pts_part 𝓁.cylPart hWs true) c₂).incl (A x).1), c₃.incl (A x).2)).symm
-    have h4 := (e3 (S₀.1 x)).trans ((congrArg ((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m).symm h3).trans (((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m).symm_apply_apply _))
-    exact (congrArg Prod.snd h4 :)
+  · have h3 := op_pairS 𝒜 h 𝒪.hasOrbitEnds D₀ hℓ m 𝓁.cylPart p 𝒱 (DomainVar.partE hd) (DomainVar.partE_val hd) hWs (c₂.incl ((floorSplit 𝒜 (𝓁.cylPart.restr_map h true) (𝓁.cylPart.orbits 𝒪 true).hasOrbitEnds (𝓁.cylPart.choice D₀ true) hℓ m (DomainVar.restr 𝓁.cylPart p 𝒱 (DomainVar.partE hd) (DomainVar.partE_val hd) true) ((𝒦.sub s).onPart 𝓁.anchor_cylPart) (pts_part 𝓁.cylPart hWs true) c₂).incl (A x).1), c₃.incl (A x).2)
+    refine (congrArg Prod.snd (e3 (S₀.1 x)) :).trans (EndSystem.EndBundle.ev_inj (B := mapBundle 𝒜 (𝓁.cylPart.restr_map h false)) fun y => ?_)
+    have h1 := ev_op_of_related 𝒜 h 𝒪.hasOrbitEnds D₀ D₀ hℓ m 𝒱₁ 𝒱 𝓁 hW₁ hWs (y := 𝓁.cylPart.val false y) (fun hY _ hB hB0 => varForm_eq_cr_part 𝒜 h 𝓁.cylPart false hJ hY hB hB0 y) (e2 x)
+    have h4 : ∀ g, (mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val false y) ((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m g) = (mapBundle 𝒜 (𝓁.cylPart.restr_map h false)).ev hℓ m y g.2 := fun g => (isSplit_map 𝒜 h 𝓁.cylPart).formS_apply hℓ _ false y
+    have h5 := (h4 (((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m).symm (S₀.1 x))).symm.trans (congrArg ((mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val false y)) ((((isSplit_map 𝒜 h 𝓁.cylPart).formU hℓ m).apply_symm_apply _).trans (k x)))
+    exact h5.trans (h1.symm.trans ((congrArg ((mapBundle 𝒜 h).ev hℓ m (𝓁.cylPart.val false y)) h3).symm.trans (h4 _)))
   · rw [← glue_glue hΘ nc, r2]
 
 end Cylinders
 
-/-! ## 5. A floor without trivial cylinders -/
+/-! ## 6. A floor without trivial cylinders -/
 
 /-- The map to the part respects the points with weights. -/
 theorem compatOn_isoPart {U : Opens X.S} {hU : IsClosed (U : Set X.S)} (hx : ∀ x, x ∈ U) : CompatOn (isoPart (hU := hU) hx) W (W.restr U hU) where
