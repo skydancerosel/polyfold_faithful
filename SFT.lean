@@ -1420,6 +1420,7 @@ import SFT.Marked.AltWord
 import SFT.Marked.CutMap
 import SFT.Marked.CutTangent
 import SFT.Marked.EvaluationForms
+import SFT.Marked.FaceNull
 import SFT.Marked.FaceTangent
 import SFT.Marked.FloorTangent
 import SFT.Marked.NullVectors
