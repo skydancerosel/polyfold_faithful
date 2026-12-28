@@ -116,11 +116,11 @@ theorem exists_index_floors {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFo
 set_option maxHeartbeats 4000000 in
 include h hn hR in
 /-- **The tangent spaces at a solution with two floors.** Let `x` lie over a solution `α` with two floors. There are a germ of variations with one part for each floor and a cut map with values `cut_b`, defined on an open neighbourhood `O` of `x`, such that the branches at `x` have on the face the tangent spaces `ker L ∩ T^R_x = ker L_0 × ker L_1` through the derivatives of `cut_0`, `cut_1`, with `L_b`
-branches at the floors, and the weight of `E_0 × E_1` is the product of the weights of `E_0` and `E_1`. -/
+branches at the floors, and the weight of `E_0 × E_1` is the product of the weights of `E_0` and `E_1`. The germ separates the objects of the face by their floors. -/
 theorem exists_tangentProduct {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} (𝒜 : Ambient J Φ) {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) (ht : α.data.top = 1) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
-      (e : 𝒥 ≃ Fin (α.data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S α e O ∧
+      (e : 𝒥 ≃ Fin (α.data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S α e O ∧ SeparatesFloors T 𝔤 ∧
         (∀ b, R.g (R.S.A.X.PObj.levelVal 1 (xb b)) = buildingClass δ (α.floorBlock (Nat.lt_succ_iff.1 (e b).2))) ∧
           IsTangentProduct R.F (pullΛ R Λ) x (fun _ => pullΛ R Λ) xb N fun b => (MPolyfold.tangentMapOnCLM (hS.isScSmoothOn_cut b) (𝔤.mem_cutDom S) (VarGerm.cut_center b) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb b)) := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
@@ -129,7 +129,7 @@ theorem exists_tangentProduct {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q 
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
   have hprod := h.eventually_product hR hF hα hx
   let _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hface, 𝔓, h0, hS, he⟩ := exists_faceGerm_cut hR hs 𝒜 hfl.1 hx hsm
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hface, 𝔓, h0, hS, hsep, he⟩ := exists_faceGerm_cut hR hs 𝒜 hfl.1 hx hsm
   obtain ⟨O, -, hO⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
   have hxb : ∀ b, R.g (R.S.A.X.PObj.levelVal 1 (xb b)) = buildingClass δ (α.floorBlock (Nat.lt_succ_iff.1 (e b).2)) := fun b =>
     (congrArg R.g (VarGerm.cut_center b).symm).trans (hO.floor _ hO.mem rfl α hx b (Nat.lt_succ_iff.1 (e b).2))
@@ -163,7 +163,7 @@ theorem exists_tangentProduct {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q 
   have rb := fun b => h.isPartReady hR hF hft (hfl.2 _ _) (hib b) (hxb b)
   have hl : ∀ m, (T.bld (R.S.A.X.PObj.levelVal 1 x)).IsLevel δ m := T.isLevel_of_smooth T.mem hsm
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (buildingClass_bld T T.mem).symm)
-  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, (𝔓.toPartGerm hR hs).valSpace, hface, 𝔓, hO, hxb, ?_⟩
+  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, (𝔓.toPartGerm hR hs).valSpace, hface, 𝔓, hO, hsep, hxb, ?_⟩
   exact (𝔓.toPartGerm hR hs).isTangentProduct_cut (𝔓.onto hR hs hl (hfl.1.iso f)) hF (supports_of_isProductAt 𝔓 hR hs hp) r.lin.some (fun b => (rb b).lin) hsm
     (fun b => (h.exists_level hR hF (hfl.2 _ _) (hxb b)).choose_spec.2.1) (isTame_rep R) (hasScPlusSectionsThrough_rep R) (by rw [degIndex_eq_top hx, ht]) r.ker (fun b => (rb b).ker) (fun b => (rb b).onto) r.index (fun b => (rb b).index) h0
     (isProductAlong_of_isProductAt 𝔓 hp) r.pos hS hdeg
@@ -179,7 +179,7 @@ theorem exists_ker_equiv {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor �
           ∃ E : ↥(LinearMap.ker L ⊓ R.S.A.X.PObj.redFiber x) ≃ₗ[ℝ] ∀ i, LinearMap.ker (Lb i), ∀ v i, (E v i).1 = MPolyfold.tangentMapOnCLM (hc i) hxO (hxb i) v.1 := by
   obtain ⟨N, Φ, hΦ⟩ := HasProperEmbedding.exists_emb (E := E) (Q := Q)
   obtain ⟨𝒜⟩ := SFT.Fredholm.exists_ambient J (hΦ.linearEquiv_comp (EuclideanSpace.equiv (Fin N) ℝ))
-  obtain ⟨𝒥, _, T, xb, Tb, 𝔤, e, S, hS, O, N, -, -, hO, -, hT⟩ := h.exists_tangentProduct hn hR 𝒜 hα ht hx
+  obtain ⟨𝒥, _, T, xb, Tb, 𝔤, e, S, hS, O, N, -, -, hO, -, -, hT⟩ := h.exists_tangentProduct hn hR 𝒜 hα ht hx
   have hdx : R.S.A.X.PObj.degIndex (R.S.A.X.PObj.levelVal 1 x) = α.data.top := degIndex_eq_top hx
   refine ⟨O, hO.mem, fun i => 𝔤.cut S (e.symm i), fun i => xb (e.symm i), fun i => (hS.isScSmoothOn_cut _).mono hO.isOpen hO.subset, fun i => VarGerm.cut_center _, fun y hy hd γ hγ i hi => ?_, fun L hL => ?_⟩
   · obtain ⟨b, rfl⟩ := e.surjective i

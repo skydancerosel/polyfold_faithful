@@ -64,7 +64,7 @@ theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
     (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
-      (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧
+      (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧ SeparatesFloors T 𝔤 ∧
         IsTangentProduct R.F (pullΛ R Λ) x (fun _ => pullΛ R Λ) xb N (fun b => (tangentMapOnCLM (hS.isScSmoothOn_cut b) (𝔤.mem_cutDom S) (VarGerm.cut_center b) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb b))) ∧
           (∀ L ∈ (linearization R.F (pullΛ R Λ) x).support, ∃ Lb, (∀ b, Lb b ∈ (linearization R.F (pullΛ R Λ) (xb b)).support) ∧ 𝔤.Related L Lb) ∧
           (e bv).1 = 0 ∧ (e bu).1 = 1 ∧ IsFloorGerm hv hu M T Tb 𝔤 bv bu ∧ ∀ (d : Deco 𝔉.basePoint v) (d' : Deco 𝔉.basePoint u), Fits M d d' →
@@ -81,7 +81,7 @@ theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
   have hprod := h.eventually_product hR hF hα hx
   let _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hface, 𝔓, h0, hS, he⟩ := exists_faceGerm_cut hR hs 𝒜 hfl.1 hx hsm
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hface, 𝔓, h0, hS, hsep, he⟩ := exists_faceGerm_cut hR hs 𝒜 hfl.1 hx hsm
   obtain ⟨O, -, hO⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
   have hxb : ∀ b, R.g (R.S.A.X.PObj.levelVal 1 (xb b)) = buildingClass δ ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).floorBlock (Nat.lt_succ_iff.1 (e b).2)) := fun b =>
     (congrArg R.g (VarGerm.cut_center b).symm).trans (hO.floor _ hO.mem rfl _ hx b (Nat.lt_succ_iff.1 (e b).2))
@@ -139,7 +139,7 @@ theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
   have hfg : IsFloorGerm hv hu M T Tb 𝔤 bv bu := PieceVariations.isFloorGerm hv hu M nv nu hx hne hall ((hxb bv).trans hcv) ((hxb bu).trans hcu) 𝔓 fun w hw => by
     obtain ⟨e', h2, h3, -⟩ := he w hw
     exact ⟨⟨e' bv, (h2 bv).trans hv0, h3 bv⟩, e' bu, (h2 bu).trans hu1, h3 bu⟩
-  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, (𝔓.toPartGerm hR hs).valSpace, bv, bu, hface, 𝔓, hO, hT, fun L hL => (𝔓.toPartGerm hR hs).exists_related_branches hF hsupp r.lin.some (fun b => (rb b).lin) hL, hv0, hu1, hfg, fun d d' hd => ?_⟩
+  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, (𝔓.toPartGerm hR hs).valSpace, bv, bu, hface, 𝔓, hO, hsep, hT, fun L hL => (𝔓.toPartGerm hR hs).exists_related_branches hF hsupp r.lin.some (fun b => (rb b).lin) hL, hv0, hu1, hfg, fun d d' hd => ?_⟩
   obtain ⟨fv, fu, e', hN, hP, hg⟩ := isGluedFloors_limDeco hn hR 𝔉 hv hu trivial trivial M d d' hd T Tb (𝔓.toPartGerm hR hs) hfg
   refine ⟨fv, fu, e', hN, hP, fun hys hyu hyv a ha L hL Lb hLb hrel => ?_⟩
   have h0' : ∀ v, (𝔓.toPartGerm hR hs).dg hys v = 0 → ∀ b, (𝔓.toPartGerm hR hs).dgb hsb b v = 0 := fun v hv b => Subtype.ext (h0 v (congrArg Subtype.val hv) b)
@@ -189,7 +189,7 @@ theorem exists_orientedProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι 
     (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
-      (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧
+      (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧ SeparatesFloors T 𝔤 ∧
         IsTangentProduct R.F (pullΛ R Λ) x (fun _ => pullΛ R Λ) xb N (fun b => (tangentMapOnCLM (hS.isScSmoothOn_cut b) (𝔤.mem_cutDom S) (VarGerm.cut_center b) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb b))) ∧
           (∀ L ∈ (linearization R.F (pullΛ R Λ) x).support, ∃ Lb, (∀ b, Lb b ∈ (linearization R.F (pullΛ R Λ) (xb b)).support) ∧ 𝔤.Related L Lb) ∧
           (e bv).1 = 0 ∧ (e bu).1 = 1 ∧ IsFloorGerm hv hu M T Tb 𝔤 bv bu ∧ ∀ (d : Deco 𝔉.basePoint v) (d' : Deco 𝔉.basePoint u), Fits M d d' → ∀ {V Vu Vv : Set R.S.A.Obj} (_ : R.S.A.X.PObj.levelVal 1 x ∈ V) (_ : R.S.A.X.PObj.levelVal 1 (xb bu) ∈ Vu) (_ : R.S.A.X.PObj.levelVal 1 (xb bv) ∈ Vv)
@@ -200,8 +200,8 @@ theorem exists_orientedProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι 
                     IsOrientedProduct (tangentMapOnCLM (hS.isScSmoothOn_cut bu) (𝔤.mem_cutDom S) (VarGerm.cut_center bu) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb bu)) (tangentMapOnCLM (hS.isScSmoothOn_cut bv) (𝔤.mem_cutDom S) (VarGerm.cut_center bv) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb bv))
                       (LinearMap.ker L ⊓ R.S.A.X.PObj.redFiber x) (LinearMap.ker (Lb bu)) (LinearMap.ker (Lb bv)) (R.S.A.X.PObj.boundaryOp (linOr (isTameFredholm_rep hn hR).1.2 hys (o _ hys) L)) (linOr (isTameFredholm_rep hn hR).1.2 hyu (ou _ hyu) (Lb bu)) (linOr (isTameFredholm_rep hn hR).1.2 hyv (ov _ hyv) (Lb bv))
                       ((-1) ^ a * faceSign M d d' 𝔉.orbPar) := by
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h.exists_orientedProduct hn hR 𝔉 𝒜 hv hu M nv nu hα hx
-  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, h4, h5, h6, h7, h8, fun d d' hd V Vu Vv hxV hxu hxv o ou ov ho hou hov hys hyu hyv a ha L hL Lb hLb hrel => ?_⟩
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, h9⟩ := h.exists_orientedProduct hn hR 𝔉 𝒜 hv hu M nv nu hα hx
+  refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, fun d d' hd V Vu Vv hxV hxu hxv o ou ov ho hou hov hys hyu hyv a ha L hL Lb hLb hrel => ?_⟩
   obtain ⟨fv, fu, e', hN, hP, h10⟩ := h9 d d' hd
   have k0 : repOr hn hR 𝔉 x T e' hys = o _ hys := ho T T.mem hxV hys e'.num ⟨hN, hP⟩
   have ku : repOr hn hR 𝔉 (xb bu) (Tb bu) (d'.map fu) hyu = ou _ hyu := hou (Tb bu) (Tb bu).mem hxu hyu (d'.map fu).num (Deco.Along.map fu d').orbits

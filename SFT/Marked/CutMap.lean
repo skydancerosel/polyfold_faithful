@@ -1,6 +1,7 @@
 import SFT.Invariance.FloorGerm
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.BlockJoin
+import SFT.Marked.FloorInjective
 
 /-!
 # Cutting a building into its floors
@@ -169,12 +170,12 @@ variable (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransi
 
 set_option maxHeartbeats 8000000 in
 include hR hs in
-/-- **At every smooth object over a building which is holomorphic on its trivial cylinders there is a germ of variations with one part for each floor and with a cut map.** -/
+/-- **At every smooth object over a building which is holomorphic on its trivial cylinders there is a germ of variations with one part for each floor and with a cut map.** The germ separates the objects of the face by their floors. -/
 theorem exists_faceGerm_cut {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} (𝒜 : Ambient J Φ) {α : Building H 3 (δ.δ 0).δ} (hα : α.CylHolomorphic)
     {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α) (hsm : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
-      (e : 𝒥 ≃ Fin (α.data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ (∀ w, scDeriv 𝔤.U 𝔤.g 0 w = 0 → ∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 w = 0) ∧ 𝔤.IsCut S ∧
+      (e : 𝒥 ≃ Fin (α.data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ (∀ w, scDeriv 𝔤.U 𝔤.g 0 w = 0 → ∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 w = 0) ∧ 𝔤.IsCut S ∧ SeparatesFloors T 𝔤 ∧
         ∀ u ∈ 𝔤.U, ∃ e' : 𝒥 ≃ (T.bld (𝔤.pt u)).floorPieces, (∀ b, pieceFloor (e' b) = (e b).1) ∧ (∀ b, RestrictsTo T (Tb b) (𝔤.pt u) (𝔤.ptb b u) (e' b) fun w w' => ((𝔤.cb b) w').2 = 𝔤.n b u (𝔤.c w).2) ∧
           ∀ b (hb : (e b).1 ≤ (T.bld (𝔤.pt u)).data.top), R.g (𝔤.ptb b u) = buildingClass δ ((T.bld (𝔤.pt u)).floorBlock hb) := by
   let _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
@@ -189,16 +190,22 @@ theorem exists_faceGerm_cut {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q �
   obtain ⟨Λ, U, G, k1, k2⟩ := FaceSetup.exists_pieceVariations 𝒜 (ontoCylStatement (𝒜 := 𝒜)) F hP hR hs
   have k3 : ∀ w, scDeriv (F.germ G Λ).U (F.germ G Λ).g 0 w = 0 → ∀ b, scDeriv (F.germ G Λ).U ((F.germ G Λ).gb b) 0 w = 0 := fun w hw b => G.deriv_gb hw b
   have k4 := F.isCut G Λ
+  have hi : ∀ b, (F.𝔓.i b).1 = (e b).1 := fun b => by
+    obtain ⟨g, hg⟩ := he b
+    obtain ⟨y, -⟩ := (F.𝔓.hC b).nontrivial 0 (Nat.zero_le _)
+    have h3 : (bld F.hB).pieceIncl (e b) (g.φ.φ y) ∈ pieceSet (e b) := ((bld F.hB).dom.range_incl _).subset ⟨_, rfl⟩
+    exact (F.𝔓.floor b y).symm.trans ((congrArg F.B.floor (hg y).symm).trans ((floor_of_mem_pieceSet h3).trans (floor_base_floor (α := bld F.hB) (e b))))
+  have k5 : SeparatesFloors F.T (F.germ G Λ) := F.separatesFloors_germ ⟨fun b b' hb => e.injective (Fin.ext ((hi b).symm.trans ((congrArg Fin.val hb).trans (hi b')))), fun m => ⟨e.symm m, Fin.ext ((hi _).trans (congrArg Fin.val (e.apply_symm_apply m)))⟩⟩ G Λ
   have h𝒥' := Fintype.ofFinite 𝒥
-  obtain ⟨T, xb, Tb, 𝔤, S, h1, h2, h0, h4⟩ : ∃ (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
+  obtain ⟨T, xb, Tb, 𝔤, S, h1, h2, h0, h4, h5⟩ : ∃ (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (S : ScOperator 𝔤.c.φ.model.E 𝔤.V),
-      IsFaceGerm T xb Tb 𝔤 ∧ ((∀ z, (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.IsTrivialCyl z → (T.bld (R.S.A.X.PObj.levelVal 1 x)).crSection δ z = 0) → PieceVariations T xb Tb 𝒜 𝔤) ∧ (∀ w, scDeriv 𝔤.U 𝔤.g 0 w = 0 → ∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 w = 0) ∧ 𝔤.IsCut S :=
-    ⟨F.T, F.xb, F.Tb, F.germ G Λ, _, k1, k2, k3, k4⟩
-  clear k4 k3 k2 k1 hP he e
+      IsFaceGerm T xb Tb 𝔤 ∧ ((∀ z, (T.bld (R.S.A.X.PObj.levelVal 1 x)).data.IsTrivialCyl z → (T.bld (R.S.A.X.PObj.levelVal 1 x)).crSection δ z = 0) → PieceVariations T xb Tb 𝒜 𝔤) ∧ (∀ w, scDeriv 𝔤.U 𝔤.g 0 w = 0 → ∀ b, scDeriv 𝔤.U (𝔤.gb b) 0 w = 0) ∧ 𝔤.IsCut S ∧ SeparatesFloors T 𝔤 :=
+    ⟨F.T, F.xb, F.Tb, F.germ G Λ, _, k1, k2, k3, k4, k5⟩
+  clear k5 hi k4 k3 k2 k1 hP he e
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (buildingClass_bld T T.mem).symm)
   have 𝔓 := h2 (hα.iso f)
   obtain ⟨e, he⟩ := h1.exists_floorEquiv hx 𝔓.mem_Vb
-  exact ⟨𝒥, h𝒥', T, xb, Tb, 𝔤, e, S, h1, 𝔓, h0, h4, he⟩
+  exact ⟨𝒥, h𝒥', T, xb, Tb, 𝔤, e, S, h1, 𝔓, h0, h4, h5, he⟩
 
 /-! ## 3. The floors of the objects of the face -/
 
@@ -326,7 +333,7 @@ theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰
   obtain ⟨N, Φ, hΦ⟩ := HasProperEmbedding.exists_emb (E := E) (Q := Q)
   obtain ⟨𝒜⟩ := SFT.Fredholm.exists_ambient J (hΦ.linearEquiv_comp (EuclideanSpace.equiv (Fin N) ℝ))
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
-  obtain ⟨𝒥, _, T, xb, Tb, 𝔤, e, S, -, -, -, hS, he⟩ := exists_faceGerm_cut hR hs 𝒜 ((h.solution_iff α₀).1 hα).1 hx hsm
+  obtain ⟨𝒥, _, T, xb, Tb, 𝔤, e, S, -, -, -, hS, -, he⟩ := exists_faceGerm_cut hR hs 𝒜 ((h.solution_iff α₀).1 hα).1 hx hsm
   have hfl0 := (h.isSolutionFor_iff_floors.1 hα).2
   obtain ⟨O₀, -, hO₀⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
   have hdx : R.S.A.X.PObj.degIndex (R.S.A.X.PObj.levelVal 1 x) = α₀.data.top := degIndex_eq_top hx
