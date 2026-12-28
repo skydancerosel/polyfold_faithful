@@ -1418,6 +1418,7 @@ import SFT.LoopDerivative
 import SFT.LoopOperator
 import SFT.Marked.AltWord
 import SFT.Marked.ClassPieces
+import SFT.Marked.Coefficients
 import SFT.Marked.CutMap
 import SFT.Marked.CutTangent
 import SFT.Marked.EvaluationForms
@@ -1428,7 +1429,9 @@ import SFT.Marked.FloorOrientation
 import SFT.Marked.FloorTangent
 import SFT.Marked.NullVectors
 import SFT.Marked.OrientedProduct
+import SFT.Marked.PartValue
 import SFT.Marked.ProductSheet
+import SFT.Marked.ReversedOrientation
 import SFT.Marked.SheetCompare
 import SFT.Marked.SheetFamilyImage
 import SFT.Marked.SheetImage
