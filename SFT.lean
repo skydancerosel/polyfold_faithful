@@ -1418,14 +1418,19 @@ import SFT.LoopDerivative
 import SFT.LoopOperator
 import SFT.Marked.AltWord
 import SFT.Marked.BranchCentre
+import SFT.Marked.BranchDeco
 import SFT.Marked.BranchFrames
 import SFT.Marked.BranchNearby
+import SFT.Marked.BranchNull
 import SFT.Marked.BranchProduct
+import SFT.Marked.BranchSigns
 import SFT.Marked.BranchTransport
 import SFT.Marked.CentreSigns
+import SFT.Marked.ChartOrientation
 import SFT.Marked.ClassPieces
 import SFT.Marked.Coefficients
 import SFT.Marked.CutCompare
+import SFT.Marked.CutDeco
 import SFT.Marked.CutInjective
 import SFT.Marked.CutMap
 import SFT.Marked.CutTangent
@@ -1450,6 +1455,8 @@ import SFT.Marked.FrameProduct
 import SFT.Marked.GermFormula
 import SFT.Marked.InteriorFull
 import SFT.Marked.InteriorMeasure
+import SFT.Marked.IsotropyNull
+import SFT.Marked.JoinFormula
 import SFT.Marked.JoinLimit
 import SFT.Marked.LocalCount
 import SFT.Marked.LocalProduct
@@ -1458,6 +1465,7 @@ import SFT.Marked.MarkedFamilies
 import SFT.Marked.MarkedSigns
 import SFT.Marked.NearbyJoin
 import SFT.Marked.NullVectors
+import SFT.Marked.OppositeBoundary
 import SFT.Marked.OrientedProduct
 import SFT.Marked.PartIntegral
 import SFT.Marked.PartValue
