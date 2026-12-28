@@ -11,8 +11,8 @@ Let `x` lie over a solution `join v u M` with two floors, and let `d`, `d'` be d
 oriented branches are the products of those at `cut_u(a)`, `cut_v(a)`, with a sign `± s`, `s = (-1)^{ind u} · faceSign`. It is `s` at each `a` at which the automorphisms of `cut_u(a)` and `cut_v(a)` do not move the tangent spaces of the boundary sheets. The other `a` form a null set.
 
 * `exists_boundarySheet_of_branch`: at a point of the face `ker L ∩ T^R_yX` is for each branch `L` the tangent space of a boundary sheet;
-* **`ConsistentPerturbation.eventually_isBranchProduct_null`**: the statement above;
-* **`ConsistentPerturbation.exists_faceGerm_branches`**: a germ of variations with cut maps for which it holds, for all decorations which fit to `M`.
+* **`PerturbationOver.eventually_isBranchProduct_null`**: the statement above;
+* **`PerturbationOver.exists_faceGerm_branches`**: a germ of variations with cut maps for which it holds, for all decorations which fit to `M`.
 -/
 
 set_option autoImplicit false
@@ -39,9 +39,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0}
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ)
+variable (h : PerturbationOver R 𝒰 Λ)
 
 /-! ## 1. The branches and the boundary sheets -/
 
@@ -90,7 +90,7 @@ include h in
 /-- **The weighted oriented branches at the solutions of the face near `x`, for all ends, with the sign `s` outside a null set.** Let `x` lie over the solution `join v u M` with two floors, let `S` give the cut maps `cut_b` of a germ at `x` which carries the decorations `d`, `d'` along, and let `b_v`, `b_u` be the parts over the lower and the upper floor.
 Let `o` be an orientation over a neighbourhood `V` of `x` which belongs to the lists of the orbits at `N_u' N_v` and `P_u P_v'`, and let `C` be a branching structure at `x` for the solutions in `V`, oriented by `o` or by another orientation `o'`. At the floors take the orientations `chartOr` for `f_u d'`, `f_v d`.
 There is a set `Z₀`, null in the parameters of each graph chart of each boundary sheet near `x`, such that at all solutions `a` near `x` with `d(a) = 1` the weighted oriented branches at `a` are the products of those at `cut_u(a)`, `cut_v(a)` through `T cut_u`, `T cut_v`, with a sign `± s`, which is `s = (-1)^k · faceSign`, `k = ind u`, if `a ∉ Z₀`. -/
-theorem eventually_isBranchProduct_null (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (𝒜 : Ambient J Φ) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
+theorem eventually_isBranchProduct_null (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (𝒜 : Ambient J Φ) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
     (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hS : 𝔤.IsCut S) (hO : CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O) (hbv : (e bv).1 = 0) (hbu : (e bu).1 = 1)
     (hT : ∀ w ∈ 𝔤.U, 𝔤.pt w ∈ T.V) (hTb : ∀ b, ∀ w ∈ 𝔤.U, 𝔤.ptb b w ∈ (Tb b).V) {d : Deco 𝔉.basePoint v} {d' : Deco 𝔉.basePoint u} {fv : Building.Iso v ((Tb bv).bld (R.S.A.X.PObj.levelVal 1 (xb bv)))} {fu : Building.Iso u ((Tb bu).bld (R.S.A.X.PObj.levelVal 1 (xb bu)))}
     (hc : CarriesDeco M d d' T Tb 𝔤 bv bu fv fu) {b : BClass H} {V : Set R.S.A.Obj} (hVb : V ⊆ classPart R 𝒰 b) (hV : IsOpen V) (hxV : R.S.A.X.PObj.levelVal 1 x ∈ V)
@@ -108,7 +108,7 @@ theorem eventually_isBranchProduct_null (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (
   refine ⟨movedSet R.S.A.X (fun b => hS.isScSmoothOn_cut b) C.boundarySheet, ?_, ?_⟩
   · obtain ⟨D, hD, hxD, h1⟩ := exists_movedSet_null (X := R.S.A.X) (fun b => hS.isScSmoothOn_cut b) C.isSubmanifoldOfDim_boundarySheet fun _ => 𝔤.mem_cutDom S
     exact ⟨D, hD.mem_nhds hxD, h1⟩
-  · filter_upwards [h.eventually_isBranchProduct_deco hn hR 𝔉 𝒜 nu hα hx hS hO hbv hbu hT hTb hc hV hxV ho hk, hV.mem_nhds hxV, C.isOpen_U.mem_nhds C.mem_U] with a h1 haV haC hda hpos y yu yv hy hyS hyu hyv hs hsu hsv
+  · filter_upwards [h.eventually_isBranchProduct_deco hn hR 𝔉 𝒜 nu hα hsp hx hS hO hbv hbu hT hTb hc hV hxV ho hk, hV.mem_nhds hxV, C.isOpen_U.mem_nhds C.mem_U] with a h1 haV haC hda hpos y yu yv hy hyS hyu hyv hs hsu hsv
     obtain ⟨⟨φu, φv, hφu, hφv, iu, ju, iv, jv, h2⟩, s', hs', h3⟩ := h1 hda hpos y yu yv hy hyS hyu hyv hs hsu hsv
     by_cases haZ : a ∈ movedSet R.S.A.X (fun b => hS.isScSmoothOn_cut b) C.boundarySheet
     · exact ⟨s', hs', fun hc => absurd haZ hc, h3⟩
@@ -136,7 +136,7 @@ set_option maxHeartbeats 8000000 in
 include h hn hR in
 /-- **At every solution with two floors there is a germ of variations with cut maps which carries all decorations along.** The germ separates the objects of the face by their floors, `b_v`, `b_u` are its parts over `v` and `u`, and the weighted tangent spaces of the face at `x` are the products of those at the floors, through the derivatives of the cut maps.
 So `eventually_isBranchProduct_null` holds for it, for all `d`, `d'` which fit to `M`. -/
-theorem exists_faceGerm_branches (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
+theorem exists_faceGerm_branches (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
     {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
@@ -145,9 +145,9 @@ theorem exists_faceGerm_branches (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.�
           (∀ w ∈ 𝔤.U, 𝔤.pt w ∈ T.V) ∧ (∀ b, ∀ w ∈ 𝔤.U, 𝔤.ptb b w ∈ (Tb b).V) ∧ ∀ {bp : orbits H → Q} {d : Deco bp v} {d' : Deco bp u}, Fits M d d' → ∃ fv fu, CarriesDeco M d d' T Tb 𝔤 bv bu fv fu := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
   have hs : IsSection R.S.A.P R.F := hF.1.1.1
-  have hfl := h.isSolutionFor_iff_floors.1 hα
+  have hfl := hsp.self.solution_iff.1 hα
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
-  have hprod := h.eventually_product hR hF hα hx
+  have hprod := hsp.eventually hx
   let _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
   obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, bv, bu, hface, 𝔓, h0, hS, hsep, he, hv0, hu1, hcar⟩ := exists_faceGerm_cut_deco hR hs 𝒜 hv hu M nv nu hfl.1 hx hsm
   obtain ⟨O, -, hO⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
@@ -173,11 +173,11 @@ theorem exists_faceGerm_branches (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.�
       ∀ e₁ : (T.bld (𝔤.pt u)).Forms, IsProductAt (Λ (formClass (T.bld (𝔤.pt u)) e₁)) (fun _ => Λ) e₁ := by
     filter_upwards [h1, hpt.eventually hprod] with u h2 h3 hu
     obtain ⟨e', -, h4, h5⟩ := he u hu
-    refine ⟨e', h4, (h3 _ (buildingClass_bld T (𝔓.mem_V u hu)).symm (htop u hu)).isProductAt_floors h fun i hi => ?_⟩
+    refine ⟨e', h4, (h3 _ (buildingClass_bld T (𝔓.mem_V u hu)).symm (htop u hu)).product fun i hi => ?_⟩
     have h6 := h5 (e.symm ⟨i, by rw [← htop u hu]; omega⟩)
     rw [e.apply_symm_apply] at h6
     exact h6 hi ▸ h2 _
-  obtain ⟨i, hi, hib⟩ := h.exists_index_floors hn hR hα rfl e
+  obtain ⟨i, hi, hib⟩ := h.exists_index_floors hn hR hα hsp rfl e
   have r := h.isPartReady hR hF hft hα hi hx
   have rb := fun b => h.isPartReady hR hF hft (hfl.2 _ _) (hib b) (hxb b)
   have hl : ∀ m, (T.bld (R.S.A.X.PObj.levelVal 1 x)).IsLevel δ m := T.isLevel_of_smooth T.mem hsm
@@ -201,6 +201,6 @@ theorem exists_faceGerm_branches (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.�
     (fun b => (h.exists_level hR hF (hfl.2 _ _) (hxb b)).choose_spec.2.1) (isTame_rep R) (hasScPlusSectionsThrough_rep R) (degIndex_eq_top hx) r.ker (fun b => (rb b).ker) (fun b => (rb b).onto) r.index (fun b => (rb b).index) h0
     (isProductAlong_of_isProductAt 𝔓 hp) r.pos hS hdeg
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

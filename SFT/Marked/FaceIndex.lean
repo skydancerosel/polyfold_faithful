@@ -7,9 +7,9 @@ import SFT.Marked.LocalCount
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 1.8 and 2.2; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 14.1, 15.4 and 18.4.
 
 * `localValue_evalEp_eq_zero`: the local values of `Ω_w` are `0` at the solutions whose number of marked points is not the number of letters of `w`.
-* `ConsistentPerturbation.hasInd_join`: the dimension at a joined solution is one more than the sum of the dimensions at the floors.
-* `ConsistentPerturbation.exists_bdPart_eq_empty`: near a solution of another dimension the boundary of the part of dimension `m + 1` is empty.
-* `ConsistentPerturbation.exists_floorData`: an object, a chart and an isomorphism at a solution.
+* `PerturbationOver.hasInd_join`: the dimension at a joined solution is one more than the sum of the dimensions at the floors.
+* `PerturbationOver.exists_bdPart_eq_empty`: near a solution of another dimension the boundary of the part of dimension `m + 1` is empty.
+* `PerturbationOver.exists_floorData`: an object, a chart and an isomorphism at a solution.
 -/
 
 universe u
@@ -51,7 +51,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 set_option maxHeartbeats 3200000 in
 /-- **The local value of `Ω_w` is `0` if the number of the marked points is not the number of the letters.** -/
 theorem localValue_evalEp_eq_zero {α : Building H 3 (δ.δ 0).δ} {x : R.S.A.X.PObj.Level 1} (o : PtOrientation R hn hR) (V : Set R.S.A.Obj) (w : List τ) (hw : α.cls.1.2.1 ≠ w.length) (K : Set (BldSpace δ)) :
-    localValue 𝒰 Λ α.cls o V x (ConsistentPerturbation.evalEp (R := R) Θ hΘ w) K = 0 := by
+    localValue 𝒰 Λ α.cls o V x (PerturbationOver.evalEp (R := R) Θ hΘ w) K = 0 := by
   have hz : ∀ y : R.S.A.X.PObj.Level 1, R.S.A.X.PObj.levelVal 1 y ∈ indexClassPart R 𝒰 α.cls (wordDeg d w) → evalForm R Θ w y = 0 := fun y hy => by
     obtain ⟨T⟩ := ChartTriv.nonempty R (R.S.A.X.PObj.levelVal 1 y)
     have h1 := class_bld T
@@ -83,19 +83,17 @@ theorem localValue_evalEp_eq_zero {α : Building H 3 (δ.δ 0).δ} {x : R.S.A.X.
 
 /-! ## 2. The index -/
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {v u : Building H 3 (δ.δ 0).δ}
+variable (h : PerturbationOver R 𝒰 Λ) {v u : Building H 3 (δ.δ 0).δ}
 
 include h in
 /-- **The dimension at a joined solution** is one more than the sum of the dimensions at the floors. -/
-theorem hasInd_join (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hv : v.data.top = 0) (hu : u.data.top = 0) (cv : v.cls.IsConn) (cu : u.cls.IsConn) (sv : IsSolutionFor 𝒰 Λ v) (su : IsSolutionFor 𝒰 Λ u) (M : PMatching v u) {p q : ℕ} (hiu : HasInd R u ((p : ℤ) + 1)) (hiv : HasInd R v ((q : ℤ) + 1)) :
+theorem hasInd_join (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hv : v.data.top = 0) (hu : u.data.top = 0) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (M : PMatching v u)
+    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {p q : ℕ} (hiu : HasInd R u ((p : ℤ) + 1)) (hiv : HasInd R v ((q : ℤ) + 1)) :
     HasInd R (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) (((p + q + 1 : ℕ) : ℤ) + 1) := by
-  have nv := not_isTrivialCyl_of_conn hv cv
-  have nu := not_isTrivialCyl_of_conn hu cu
-  have hα := (h.isSolutionFor_join hv hu nv nu sv su M).1
   obtain ⟨i, hi, -⟩ := h.existsUnique_ind hR (isTameFredholm_rep hn hR).1 hα
-  have h1 := hasInd_floors hn hR (h.isSolutionFor_iff_floors.1 hα).1 hi (j := fun m : Fin (1 + 1) => if m.1 = 0 then (q : ℤ) + 1 else (p : ℤ) + 1) (fun m => by
+  have h1 := hasInd_floors hn hR (hsp.self.solution_iff.1 hα).1 hi (j := fun m : Fin (1 + 1) => if m.1 = 0 then (q : ℤ) + 1 else (p : ℤ) + 1) (fun m => by
     have hm2 : m.1 = 0 ∨ m.1 = 1 := by have h0 : m.1 < 1 + 1 := m.2; omega
     obtain ⟨m, hm'⟩ := m
     obtain rfl | rfl := hm2
@@ -132,7 +130,7 @@ theorem exists_bdPart_eq_empty (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsDa
   obtain ⟨x, hx⟩ := surjective_g R (buildingClass δ α)
   have hxi : x ∉ indexClassPart R 𝒰 α.cls (m + 1 : ℕ) := fun h1 => hp (h.dim_eq_of_mem hn hR hα hi hx h1)
   have hO := h.isOpen_classPart_diff (a := α.cls) (isTameFredholm_rep hn hR).2 (m + 1 : ℕ)
-  have h1 := image_g_mem_nhds hO ⟨mem_classPart_of_solution hα hx, hxi⟩ hx
+  have h1 := image_g_mem_nhds hO ⟨ConsistentPerturbation.mem_classPart_of_solution hα hx, hxi⟩ hx
   obtain ⟨W₁, w1, w2, w3⟩ := mem_nhds_iff.1 h1
   refine ⟨W₁, w2, w3, fun Z hZ => eq_empty_of_forall_notMem fun q hq => ?_⟩
   obtain ⟨y, hy, hqy⟩ := q.2
@@ -153,6 +151,6 @@ theorem exists_floorData (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ)
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (class_bld T))
   exact ⟨x, T, f, hx, (h.exists_level hR (isTameFredholm_rep hn hR).1 hα hx).choose_spec.2.1⟩
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

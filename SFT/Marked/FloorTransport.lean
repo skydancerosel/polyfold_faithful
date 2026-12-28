@@ -18,6 +18,7 @@ open Set Function Filter Topology TopologicalSpace MeasureTheory
 open scoped Manifold ContDiff NNRat
 open GWMemoir GWMemoir.General Polyfold Polyfold.CylinderSobolev Polyfold.GroupoidalCategory Polyfold.SBLocalization
 open EpGroupoid StrongPolyfoldBundle SFT.Perturbation SFT.Orientation
+open SFT.ConsistentPerturbation (branchSum)
 
 noncomputable section
 
@@ -46,9 +47,9 @@ theorem IsContOver.exists_opposite {V : Set R.S.A.Obj} {o : PtOrientation R hn h
   unfold IsContOver
   simpa only [e, Equiv.apply_symm_apply] using h3
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V V' : Set R.S.A.Obj}
+variable (h : PerturbationOver R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V V' : Set R.S.A.Obj}
 
 set_option maxHeartbeats 6400000 in
 include h in
@@ -129,6 +130,6 @@ theorem exists_floorValue_eq_zero {x : R.S.A.X.PObj.Level 1} {C : R.S.A.X.Orient
   push_cast at h3
   linarith
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

@@ -300,7 +300,7 @@ theorem alternating_eq_zero_of_finrank {k : ℕ} (a : V₀ [⋀^Fin k]→ₗ[ℝ
   rw [Fintype.card_fin] at h2
   omega
 
-/-- **The products of the wrong degrees vanish.** Let `τ₀`, `τ₁` carry the vectors `β` into spaces of the dimensions `p` and `q`, and let `k + l = p + q`. If `k ≠ p`, then `(τ₀^*a ∧ τ₁^*b)(β) = 0`. -/
+/-- **The products of the other degrees vanish.** Let `τ₀`, `τ₁` carry the vectors `β` into spaces of the dimensions `p` and `q`, and let `k + l = p + q`. If `k ≠ p`, then `(τ₀^*a ∧ τ₁^*b)(β) = 0`. -/
 theorem altWedge_eq_zero_of_finrank {k l p q r : ℕ} (a : V₀ [⋀^Fin k]→ₗ[ℝ] ℝ) (b : V₁ [⋀^Fin l]→ₗ[ℝ] ℝ) (τ₀ : V →ₗ[ℝ] V₀) (τ₁ : V →ₗ[ℝ] V₁) (E₀ : Submodule ℝ V₀) (E₁ : Submodule ℝ V₁) [FiniteDimensional ℝ E₀] [FiniteDimensional ℝ E₁]
     (h₀ : Module.finrank ℝ E₀ = p) (h₁ : Module.finrank ℝ E₁ = q) (hr : k + l = r) (hr' : p + q = r) (hk : k ≠ p) (β : Fin r → V) (hβ₀ : ∀ i, τ₀ (β i) ∈ E₀) (hβ₁ : ∀ i, τ₁ (β i) ∈ E₁) :
     ((altWedge (a.compLinearMap τ₀) (b.compLinearMap τ₁)).domDomCongr (finCongr hr)) β = 0 := by

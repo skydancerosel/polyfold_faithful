@@ -123,9 +123,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
   {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} {hn : 2 ≤ n} {hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions}
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V V' W : Set R.S.A.Obj}
+variable (h : PerturbationOver R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V V' W : Set R.S.A.Obj}
 
 theorem indicator_modelTheta_mor (hWs : R.S.A.X.IsSaturated W) (ψ : R.S.A.Mor) : W.indicator (modelTheta R Λ) (R.S.A.X.src ψ) = W.indicator (modelTheta R Λ) (R.S.A.X.tgt ψ) := by
   by_cases h3 : R.S.A.X.src ψ ∈ W
@@ -158,6 +158,6 @@ theorem exists_sheetValue_mor (hm : 0 < m) (hWa : W ⊆ classPart R 𝒰 a) (hWs
   rw [sheetValue_eq_sheetSum hm hC'.sheets η hKm, sheetValue_eq_sheetSum hm hC.sheets η hKm]
   exact hDD (R.g ⁻¹' K) (fun ψ => by rw [mem_preimage, mem_preimage, hg ψ]) (isMeas_preimage_g C hKm) (fun w hw => hW₁' w (C.U_eq ▸ hw.1) (hK hw.2).1) (fun w hw => hW₂' w (C'.U_eq ▸ hw.1) (hK hw.2).2)
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

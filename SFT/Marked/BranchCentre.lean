@@ -8,7 +8,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 * `PartGerm.related_unique`: the operators at the parts are determined by the operator at `x`, if the variations reach all tangent vectors at the parts;
 * **`PartGerm.isBranchProduct`**: if the perturbation is along a germ with two parts the product of the perturbations at the parts, and all related branches satisfy the relation of the orientations, then the weighted oriented branches at the centre are the products of those at the parts;
-* **`ConsistentPerturbation.exists_isBranchProduct`**: this at each solution `join v u M` with two floors, for the derivatives of the cut maps and the orientations which belong to decorations; `exists_isBranchProduct_lists`: for the orientations which belong to lists of ends.
+* **`PerturbationOver.exists_isBranchProduct`**: this at each solution `join v u M` with two floors, for the derivatives of the cut maps and the orientations which belong to decorations; `exists_isBranchProduct_lists`: for the orientations which belong to lists of ends.
 -/
 
 set_option autoImplicit false
@@ -102,15 +102,15 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0}
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
+variable (h : PerturbationOver R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
 set_option maxHeartbeats 8000000 in
 include h hn hR in
 /-- **The weighted oriented branches at a solution with two floors are products.** Let `x` lie over a solution `join v u M` with `v` below and `u` above. There are a germ of variations with one part for each floor and a cut map, and `b_v`, `b_u` are the parts over `v`, `u`; the tangent vectors of the variations are the vectors of `T^R_xX`. Let `d`, `d'` be decorations which fit to `M`. There are isomorphisms `f_v`, `f_u` of the floors with the buildings over the parts and a decoration `e` over `x` with the negative ends `N_u' N_v` and the positive ends `P_u P_v'`, such that for the orientations which belong to these decorations the branches at `x` are the products of those at the parts, through the derivatives of the cut maps, with the sign `(-1)^a · faceSign`, `a = ind u`. -/
 theorem exists_isBranchProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z)
-    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
+    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧ SeparatesFloors T 𝔤 ∧
@@ -124,9 +124,9 @@ theorem exists_isBranchProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
                     (repOr hn hR 𝔉 x T e' hys) (repOr hn hR 𝔉 (xb bu) (Tb bu) (d'.map fu) hyu) (repOr hn hR 𝔉 (xb bv) (Tb bv) (d.map fv) hyv) ((-1) ^ a * faceSign M d d' 𝔉.orbPar) := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
   have hs : IsSection R.S.A.P R.F := hF.1.1.1
-  have hfl := h.isSolutionFor_iff_floors.1 hα
+  have hfl := hsp.self.solution_iff.1 hα
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
-  have hprod := h.eventually_product hR hF hα hx
+  have hprod := hsp.eventually hx
   let _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
   obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hface, 𝔓, h0, hS, hsep, he⟩ := exists_faceGerm_cut hR hs 𝒜 hfl.1 hx hsm
   obtain ⟨O, -, hO⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
@@ -153,11 +153,11 @@ theorem exists_isBranchProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
       ∀ e₁ : (T.bld (𝔤.pt u)).Forms, IsProductAt (Λ (formClass (T.bld (𝔤.pt u)) e₁)) (fun _ => Λ) e₁ := by
     filter_upwards [h1, hpt.eventually hprod] with u h2 h3 hu
     obtain ⟨e', -, h4, h5⟩ := he u hu
-    refine ⟨e', h4, (h3 _ (buildingClass_bld T (𝔓.mem_V u hu)).symm (htop u hu)).isProductAt_floors h fun i hi => ?_⟩
+    refine ⟨e', h4, (h3 _ (buildingClass_bld T (𝔓.mem_V u hu)).symm (htop u hu)).product fun i hi => ?_⟩
     have h6 := h5 (e.symm ⟨i, by rw [← htop u hu]; omega⟩)
     rw [e.apply_symm_apply] at h6
     exact h6 hi ▸ h2 _
-  obtain ⟨i, hi, hib⟩ := h.exists_index_floors hn hR hα rfl e
+  obtain ⟨i, hi, hib⟩ := h.exists_index_floors hn hR hα hsp rfl e
   have r := h.isPartReady hR hF hft hα hi hx
   have rb := fun b => h.isPartReady hR hF hft (hfl.2 _ _) (hib b) (hxb b)
   have hl : ∀ m, (T.bld (R.S.A.X.PObj.levelVal 1 x)).IsLevel δ m := T.isLevel_of_smooth T.mem hsm
@@ -209,7 +209,7 @@ set_option maxHeartbeats 4000000 in
 include h hn hR in
 /-- **The weighted oriented branches at a solution with two floors, for the orientations which belong to lists of ends.** -/
 theorem exists_isBranchProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z)
-    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
+    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧ SeparatesFloors T 𝔤 ∧
@@ -220,7 +220,7 @@ theorem exists_isBranchProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι 
                 ∀ (hys : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) (hyu : R.S.A.X.PObj.levelVal 1 (xb bu) ∈ R.S.A.X.PObj.smoothSet) (hyv : R.S.A.X.PObj.levelVal 1 (xb bv) ∈ R.S.A.X.PObj.smoothSet) {a : ℕ}, HasInd R u a →
                   IsBranchProduct (isTameFredholm_rep hn hR).1.2 (pullΛ R Λ) (tangentMapOnCLM (hS.isScSmoothOn_cut bu) (𝔤.mem_cutDom S) (VarGerm.cut_center bu) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb bu))
                     (tangentMapOnCLM (hS.isScSmoothOn_cut bv) (𝔤.mem_cutDom S) (VarGerm.cut_center bv) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb bv)) (o _ hys) (ou _ hyu) (ov _ hyv) ((-1) ^ a * faceSign M d d' 𝔉.orbPar) := by
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, h9⟩ := h.exists_isBranchProduct hn hR 𝔉 𝒜 hv hu M nv nu hα hx
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, h9⟩ := h.exists_isBranchProduct hn hR 𝔉 𝒜 hv hu M nv nu hα hsp hx
   refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, fun d d' hd V Vu Vv hxV hxu hxv o ou ov ho hou hov hys hyu hyv a ha => ?_⟩
   obtain ⟨fv, fu, e', hN, hP, h10⟩ := h9 d d' hd
   have k0 : repOr hn hR 𝔉 x T e' hys = o _ hys := ho T T.mem hxV hys e'.num ⟨hN, hP⟩
@@ -230,6 +230,6 @@ theorem exists_isBranchProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι 
   rw [k0, ku, kv] at h11
   exact h11
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

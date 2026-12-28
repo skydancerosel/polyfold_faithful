@@ -10,10 +10,10 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 Let `v` (below) and `u` (above) be solutions with one floor, joined along a partial matching `M` of their ends, let `a = ind u`, and let `d`, `d'` be decorations of `v`, `u` which fit to `M`.
 
-* **`ConsistentPerturbation.exists_orientedProduct`**: at an object `x` over the joined building the derivatives of the cut maps carry, for every branch, `ker L ∩ T^R_xX` with the boundary orientation (outward vector first) to `(-1)^a · faceSign · (ker L_u ∧ ker L_v)`. The orientations are those of `limDeco` for the decorations `d'` at `u`, `d` at `v`, and at `x` for a decoration with the
+* **`PerturbationOver.exists_orientedProduct`**: at an object `x` over the joined building the derivatives of the cut maps carry, for every branch, `ker L ∩ T^R_xX` with the boundary orientation (outward vector first) to `(-1)^a · faceSign · (ker L_u ∧ ker L_v)`. The orientations are those of `limDeco` for the decorations `d'` at `u`, `d` at `v`, and at `x` for a decoration with the
   negative ends `N_u' N_v` and the positive ends `P_u P_v'`, where `'` stands for the ends which are not matched. All indices are allowed;
-* **`ConsistentPerturbation.exists_orientedProduct_lists`**: the same for orientations `o`, `o_u`, `o_v` over open sets which belong to lists of orbits at the ends, as in `exists_isOrientationOver_lists`;
-* `IsListOrientation`: this property of `o`. `ConsistentPerturbation.exists_orientation_lists`: over the part of index `k` of a class with good orbits at the ends, and no odd orbit twice at the ends of one sign, there are such orientations; `mem_indexClassPart_of_solution`: the objects over solutions lie in these parts.
+* **`PerturbationOver.exists_orientedProduct_lists`**: the same for orientations `o`, `o_u`, `o_v` over open sets which belong to lists of orbits at the ends, as in `exists_isOrientationOver_lists`;
+* `IsListOrientation`: this property of `o`. `PerturbationOver.exists_orientation_lists`: over the part of index `k` of a class with good orbits at the ends, and no odd orbit twice at the ends of one sign, there are such orientations; `mem_indexClassPart_of_solution`: the objects over solutions lie in these parts.
 
 The sign is the one of `IsGluedFloors`, with the exponent `1 + ind S_u + m`, `(-1)^m = faceSign`: after division by the translations of the floor `u` the index is `ind S_u = a - 1`, so the exponent is `a + m`.
 -/
@@ -42,11 +42,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0}
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
+variable (h : PerturbationOver R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
 
 /-! ## 1. The orientations for decorations -/
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
 theorem neg_one_pow_of_even {j a m : ℕ} (h : Even (j + (1 + a + m))) : (-1 : ℚ) ^ j = (-1) ^ (a + 1) * (-1) ^ m := by
   rw [← pow_add]
@@ -61,7 +61,7 @@ include h hn hR in
 /-- **The orientation at a solution with two floors.** Let `x` lie over a solution `join v u M` with two floors, `v` below and `u` above. There are a germ of variations with one part for each floor and a cut map as in `exists_tangentProduct`, and `b_v`, `b_u` are the parts over `v`, `u`. Let `d`, `d'` be decorations which fit to `M`. There are isomorphisms `f_v`, `f_u` of the floors with
 the buildings over the parts, and a decoration `e` over `x` with the negative ends `N_u' N_v` and the positive ends `P_u P_v'`, such that for all related branches `L`, `L_b` the derivatives of the cut maps carry `ker L ∩ T^R_xX` with the boundary orientation for `e` to `(-1)^a · faceSign · (ker L_u ∧ ker L_v)`, `a = ind u`. -/
 theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z)
-    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
+    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧ SeparatesFloors T 𝔤 ∧
@@ -77,9 +77,9 @@ theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
                       ((-1) ^ a * faceSign M d d' 𝔉.orbPar) := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
   have hs : IsSection R.S.A.P R.F := hF.1.1.1
-  have hfl := h.isSolutionFor_iff_floors.1 hα
+  have hfl := hsp.self.solution_iff.1 hα
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
-  have hprod := h.eventually_product hR hF hα hx
+  have hprod := hsp.eventually hx
   let _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
   obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hface, 𝔓, h0, hS, hsep, he⟩ := exists_faceGerm_cut hR hs 𝒜 hfl.1 hx hsm
   obtain ⟨O, -, hO⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
@@ -106,11 +106,11 @@ theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
       ∀ e₁ : (T.bld (𝔤.pt u)).Forms, IsProductAt (Λ (formClass (T.bld (𝔤.pt u)) e₁)) (fun _ => Λ) e₁ := by
     filter_upwards [h1, hpt.eventually hprod] with u h2 h3 hu
     obtain ⟨e', -, h4, h5⟩ := he u hu
-    refine ⟨e', h4, (h3 _ (buildingClass_bld T (𝔓.mem_V u hu)).symm (htop u hu)).isProductAt_floors h fun i hi => ?_⟩
+    refine ⟨e', h4, (h3 _ (buildingClass_bld T (𝔓.mem_V u hu)).symm (htop u hu)).product fun i hi => ?_⟩
     have h6 := h5 (e.symm ⟨i, by rw [← htop u hu]; omega⟩)
     rw [e.apply_symm_apply] at h6
     exact h6 hi ▸ h2 _
-  obtain ⟨i, hi, hib⟩ := h.exists_index_floors hn hR hα rfl e
+  obtain ⟨i, hi, hib⟩ := h.exists_index_floors hn hR hα hsp rfl e
   have r := h.isPartReady hR hF hft hα hi hx
   have rb := fun b => h.isPartReady hR hF hft (hfl.2 _ _) (hib b) (hxb b)
   have hl : ∀ m, (T.bld (R.S.A.X.PObj.levelVal 1 x)).IsLevel δ m := T.isLevel_of_smooth T.mem hsm
@@ -152,7 +152,7 @@ theorem exists_orientedProduct (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type
   rw [← hm, hai, ← neg_one_pow_of_even hj]
   exact h4 _ _ _ j hE
 
-end ConsistentPerturbation
+end PerturbationOver
 
 /-! ## 2. The orientations which belong to lists of ends -/
 
@@ -162,7 +162,7 @@ def IsListOrientation (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (V : Set R.S.A.Obj)
   ∀ {x₀ x : R.S.A.Obj} (T : ChartTriv R x₀) (hx : x ∈ T.V) (_ : x ∈ V) (hxs : x ∈ R.S.A.X.PObj.smoothSet) (e : NumDeco 𝔉.basePoint (T.bld x)), e.HasLists LN LP →
     decoOrx hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint T hx hxs e = o x hxs
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
 include h in
 /-- **Such orientations exist** over the part of index `k` of a class `a` whose ends are good and have no odd orbit twice at the ends of one sign, for all lists. -/
@@ -179,14 +179,14 @@ include h hn hR in
 /-- The objects over a solution `α` lie in the part of its class and its index. -/
 theorem mem_indexClassPart_of_solution {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) {k : ℤ} (hi : HasInd R α (k + 1)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α) : R.S.A.X.PObj.levelVal 1 x ∈ indexClassPart R 𝒰 α.cls k := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
-  exact (mem_indexClassPart_iff hft (h.exists_level hR hF hα hx).choose_spec.2.1).2 ⟨mem_classPart_of_solution hα hx, (add_sub_cancel_right k 1) ▸ h.isIndexAt_of_hasInd hR hF hα hi hx⟩
+  exact (mem_indexClassPart_iff hft (h.exists_level hR hF hα hx).choose_spec.2.1).2 ⟨ConsistentPerturbation.mem_classPart_of_solution hα hx, (add_sub_cancel_right k 1) ▸ h.isIndexAt_of_hasInd hR hF hα hi hx⟩
 
 set_option maxHeartbeats 4000000 in
 include h hn hR in
 /-- **The orientation at a solution with two floors, for the orientations which belong to lists of ends.** Let `o`, `o_u`, `o_v` be orientations over sets which contain the objects `x`, `x_u`, `x_v`, for the lists of the orbits at `N_u' N_v` and `P_u P_v'`, at the ends of `d'`, and at the ends of `d`. Then for all related branches the derivatives of the cut maps carry
 `ker L ∩ T^R_xX` with the boundary orientation of Definition 9.3.8 to `(-1)^a · faceSign · (ker L_u ∧ ker L_v)`, `a = ind u`. -/
 theorem exists_orientedProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} (𝒜 : Ambient J Φ) {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0) (hu : u.data.top = 0) (M : PMatching v u) (nv : ∀ z, ¬ v.data.IsTrivialCyl z) (nu : ∀ z, ¬ u.data.IsTrivialCyl z)
-    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
+    (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) :
     letI _P : ∀ β : Building H 3 (δ.δ 0).δ, β.Partition := fun β => β.floorPartition
     ∃ (𝒥 : Type) (_ : Fintype 𝒥) (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (xb : 𝒥 → R.S.A.X.PObj.Level 1) (Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))) (𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι)
       (e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)) (S : ScOperator 𝔤.c.φ.model.E 𝔤.V) (hS : 𝔤.IsCut S) (O : Set R.S.A.Obj) (N : Submodule ℝ (R.S.A.X.PObj.tangentFiber x)) (bv bu : 𝒥), IsFaceGerm T xb Tb 𝔤 ∧ PieceVariations T xb Tb 𝒜 𝔤 ∧ CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O ∧ SeparatesFloors T 𝔤 ∧
@@ -200,7 +200,7 @@ theorem exists_orientedProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι 
                     IsOrientedProduct (tangentMapOnCLM (hS.isScSmoothOn_cut bu) (𝔤.mem_cutDom S) (VarGerm.cut_center bu) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb bu)) (tangentMapOnCLM (hS.isScSmoothOn_cut bv) (𝔤.mem_cutDom S) (VarGerm.cut_center bv) : R.S.A.X.PObj.tangentFiber x →ₗ[ℝ] R.S.A.X.PObj.tangentFiber (xb bv))
                       (LinearMap.ker L ⊓ R.S.A.X.PObj.redFiber x) (LinearMap.ker (Lb bu)) (LinearMap.ker (Lb bv)) (R.S.A.X.PObj.boundaryOp (linOr (isTameFredholm_rep hn hR).1.2 hys (o _ hys) L)) (linOr (isTameFredholm_rep hn hR).1.2 hyu (ou _ hyu) (Lb bu)) (linOr (isTameFredholm_rep hn hR).1.2 hyv (ov _ hyv) (Lb bv))
                       ((-1) ^ a * faceSign M d d' 𝔉.orbPar) := by
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, h9⟩ := h.exists_orientedProduct hn hR 𝔉 𝒜 hv hu M nv nu hα hx
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, h9⟩ := h.exists_orientedProduct hn hR 𝔉 𝒜 hv hu M nv nu hα hsp hx
   refine ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, h1, h2, h3, hsep, h4, h5, h6, h7, h8, fun d d' hd V Vu Vv hxV hxu hxv o ou ov ho hou hov hys hyu hyv a ha L hL Lb hLb hrel => ?_⟩
   obtain ⟨fv, fu, e', hN, hP, h10⟩ := h9 d d' hd
   have k0 : repOr hn hR 𝔉 x T e' hys = o _ hys := ho T T.mem hxV hys e'.num ⟨hN, hP⟩
@@ -210,6 +210,6 @@ theorem exists_orientedProduct_lists (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) {ι 
   rw [k0, ku, kv] at h11
   exact h11
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

@@ -33,6 +33,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 namespace ConsistentPerturbation
 
+open PerturbationOver (evalEp)
+
 variable (h : ConsistentPerturbation R 𝒰 Λ)
 
 variable {odd : τ → Prop} {hN : H.IsNondegenerate} {I : ClassIntegrals hN 𝔉.orbPar odd ℝ} {𝒪 : ClassOrientations R 𝒰 hn hR 𝔉 I.L}
@@ -50,7 +52,7 @@ theorem exists_floorNumber_eq_classMeasure {α : Building H 3 (δ.δ 0).δ} (cα
     have e2 : (I.L α.cls.1.2.2.2).map (fun g => some g.1) = d₀.P.map α.data.orbit := by
       rw [map_orbit_goodWord fun z hz => hg z (Or.inl ((d₀.memP z).1 hz)), wP]
     rw [e1, e2] at hl
-    obtain ⟨E, k1, k2⟩ := h.exists_floorNumber_eq T f hs d₀ hα hx (𝒪.isOr α.cls (wordDeg d w') gN gP) @hl (evalEp Θ hΘ w')
+    obtain ⟨E, k1, k2⟩ := h.over.exists_floorNumber_eq T f hs d₀ hα hx (𝒪.isOr α.cls (wordDeg d w') gN gP) @hl (evalEp Θ hΘ w')
     exact ⟨E, k1, fun K hK hKm => by rw [k2 K hK hKm, classMeasure, dif_pos hf]⟩
   · refine ⟨univ, univ_mem, fun K _ _ => ?_⟩
     rw [classMeasure, dif_neg fun hf => hw hf.2.1, floorNumber_self, localValue_evalEp_eq_zero _ _ w' hw, mul_zero]
@@ -72,8 +74,8 @@ theorem localProduct (b : BClass H) (eN : GoodEnds 𝔉.orbPar b.1.2.2.1) (eP : 
     · exact ⟨d₁, fun h1 => absurd h1 hg⟩
   obtain ⟨dv, wv⟩ := words v
   obtain ⟨du, wu⟩ := words u
-  obtain ⟨xv, Tv, fv, hgv, hsv⟩ := h.exists_floorData hn hR sv
-  obtain ⟨xu, Tu, fu, hgu, hsu⟩ := h.exists_floorData hn hR su
+  obtain ⟨xv, Tv, fv, hgv, hsv⟩ := h.over.exists_floorData hn hR sv
+  obtain ⟨xu, Tu, fu, hgu, hsu⟩ := h.over.exists_floorData hn hR su
   refine (h.faceGerm hN I.coe_L 𝒪 hb eN eP w hm hv hu cv cu sv su dv du fv fu hgv hgu hsv hsu).localProduct hb cv cu wv wu fun a1 a2 a3 a4 => ?_
   have ev := (Building.endsGood_iff v).2 ⟨a1.1, a2.1⟩
   have eu := (Building.endsGood_iff u).2 ⟨a3.1, a4.1⟩

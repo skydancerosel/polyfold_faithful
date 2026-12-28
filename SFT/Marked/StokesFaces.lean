@@ -2,6 +2,7 @@ import SFT.Marked.StokesOver
 import SFT.Lift.SignedBoundary
 import SFT.Lift.PerturbationOriented
 import SFT.Invariance.BlockStokes
+import SFT.Marked.PerturbationOver
 
 /-!
 # Stokes' theorem for the solutions in a class, with the boundary as a sum over pairs of floors
@@ -14,8 +15,8 @@ branched suborbifold `S` of dimension `m + 1`. It is compact if `V` is the whole
 * **`Building.faceLabel`**: the classes of the connected pieces of the floors `0` and `1` which are not trivial cylinders, with multiplicities. It is invariant under isomorphisms, and
   **`isFaceLabel_objLabel`**: it is locally constant on the buildings with two floors;
 * **`ConsistentPerturbation.finite_faceLabels`**: only finitely many labels occur for the solutions of a class;
-* `ConsistentPerturbation.isTransversal`: at a solution a branch is a boundary point of index one only if the building has two floors. This is the general position in (P5);
-* **`ConsistentPerturbation.boundaryMeasure_corners`**: the solutions with three or more floors have measure zero in the boundary;
+* `PerturbationOver.isTransversal`: at a solution a branch is a boundary point of index one only if the building has two floors. This is the general position in (P5);
+* **`PerturbationOver.boundaryMeasure_corners`**: the solutions with three or more floors have measure zero in the boundary;
 * `ConsistentPerturbation.mem_face_iff`: the points of the face `(N₀, N₁)` are the classes of the solutions in `V` with two floors, with the pieces `N₀` on the lower and `N₁` on the upper floor;
 * **`ConsistentPerturbation.stokes_faces`**: `∫_S dω = ∑ μ_ω(face (N₀, N₁))`, where the sum is over the finitely many labels; **`ConsistentPerturbation.sum_faces_eq_zero`**: the sum is zero for a closed form `ω`.
 
@@ -193,7 +194,14 @@ theorem finite_faceLabels (hc : ModuliCompact δ) (a : BClass H) : {l | ∃ α :
 /-- The finite set of the labels of the solutions in the class `a`. -/
 def faceLabels (hc : ModuliCompact δ) (a : BClass H) : Finset (Multiset (BClass H) × Multiset (BClass H)) := (h.finite_faceLabels hc a).toFinset
 
+end ConsistentPerturbation
+
 /-! ## 3. General position at the boundary -/
+
+namespace PerturbationOver
+
+variable (h : PerturbationOver R 𝒰 Λ)
+include h
 
 variable {hF : R.S.A.E.IsScFredholmSectionFunctor R.F} {hft : R.S.A.B.IsScFredholmSectionTame R.F} {hsec : R.S.A.B.HasScPlusSectionsThrough}
   {o : ∀ y (hy : y ∈ R.S.A.X.PObj.smoothSet), Orx R.F hF.2 y hy} {V : Set R.S.A.Obj}
@@ -228,6 +236,37 @@ theorem boundaryMeasure_corners (η : R.S.A.baseEP.epFormsInfty m) {D : Set (R.S
   obtain ⟨α, hα⟩ := exists_g_eq R y
   exact hd q hq y α hy hα ((degIndex_eq_top hα).symm.trans hy1)
 
+/-- **Stokes' theorem with the boundary as a sum over the faces**, if the labels of all solutions in the class `a` with two floors lie in the finite set `N`. -/
+theorem stokes_faces_of (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (N : Finset (Multiset (BClass H) × Multiset (BClass H))) (hN : ∀ α : Building H 3 (δ.δ 0).δ, α.cls = a → IsSolutionFor 𝒰 Λ α → α.faceLabel ∈ N) (η : R.S.A.baseEP.epFormsInfty m) :
+    let h1 := h.tameOrientedOver_of_orientation hV ho
+    (R.S.A.baseEP.epFormsInftyEval (m + 1)).tameBranchedIntegral (Nat.succ_pos m) (h1.isBranched hcpt) (h1.isCompactBranched hcpt) h1.isOrientation h1.exists_represents (R.S.A.baseEP.epFormsInftyD m η) =
+      ∑ l ∈ N, h.boundaryMeasure hm hV ho hcpt η (R.S.A.baseEP.face V (modelTheta R Λ) (objLabel R) l) := by
+  intro h1
+  refine h1.stokes_faces R.S.A.baseEP hm hcpt (h.isTransversal (hF := hF) (hft := hft) (hV.trans (indexClassPart_subset _))) (isFaceLabel_objLabel h1) _ (fun y hy _ => ?_) η
+  have h2 := (supp_boundaryTheta_subset _ hy).2
+  rw [supp_indicator] at h2
+  obtain ⟨h3, β, h4, h5⟩ := (hV h2.1).1
+  have h6 : R.g y = buildingClass δ β.1 := h4.symm.trans ((buildingClass_eq_iff (α' := β.1) β.2).2 ⟨Building.Iso.refl _⟩).symm
+  have h7 : 0 < pullΛ R Λ (R.F y) := by
+    have h8 : (0 : ℚ) < modelTheta R Λ y := h2.2
+    exact_mod_cast h8
+  exact objLabel_eq h6 ▸ hN β.1 h5 ⟨h6 ▸ h3, by rw [← pullΛ_section hR hF.1.1.1 Λ h6]; exact h7⟩
+
+end PerturbationOver
+
+namespace ConsistentPerturbation
+
+variable (h : ConsistentPerturbation R 𝒰 Λ)
+include h
+
+variable {hF : R.S.A.E.IsScFredholmSectionFunctor R.F} {hft : R.S.A.B.IsScFredholmSectionTame R.F} {hsec : R.S.A.B.HasScPlusSectionsThrough}
+  {o : ∀ y (hy : y ∈ R.S.A.X.PObj.smoothSet), Orx R.F hF.2 y hy} {V : Set R.S.A.Obj}
+
+variable {m : ℕ} (hm : 0 < m) (hV : V ⊆ indexClassPart R 𝒰 a (m + 1 : ℕ)) (ho : IsOrientationOver (isTame_rep R) hF hft hsec V o) (hcpt : IsCompact (R.S.A.X.π '' (V ∩ EpGroupoid.supp (modelTheta R Λ))))
+
+/-- **The boundary measure of the solutions in `V`**, for a form `η` of degree `m`. -/
+abbrev boundaryMeasure (η : R.S.A.baseEP.epFormsInfty m) : @SignedMeasure (R.S.A.baseEP.bdOver V (modelTheta R Λ)) (R.S.A.baseEP.bdSigma m V (modelTheta R Λ)) := h.over.boundaryMeasure hm hV ho hcpt η
+
 omit h in
 /-- **The points of a face**: they are the orbits in the boundary over buildings with two floors and with the given classes of pieces on the floors. -/
 theorem mem_face_iff {l : Multiset (BClass H) × Multiset (BClass H)} {q : R.S.A.baseEP.bdOver V (modelTheta R Λ)} {y : R.S.A.Obj} (hy : R.S.A.X.π y = q.1) {α : Building H 3 (δ.δ 0).δ} (hα : R.g y = buildingClass δ α) :
@@ -242,17 +281,8 @@ theorem mem_face_iff {l : Multiset (BClass H) × Multiset (BClass H)} {q : R.S.A
 theorem stokes_faces (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hc : ModuliCompact δ) (η : R.S.A.baseEP.epFormsInfty m) :
     let h1 := h.tameOrientedOver_of_orientation hV ho
     (R.S.A.baseEP.epFormsInftyEval (m + 1)).tameBranchedIntegral (Nat.succ_pos m) (h1.isBranched hcpt) (h1.isCompactBranched hcpt) h1.isOrientation h1.exists_represents (R.S.A.baseEP.epFormsInftyD m η) =
-      ∑ l ∈ h.faceLabels hc a, h.boundaryMeasure hm hV ho hcpt η (R.S.A.baseEP.face V (modelTheta R Λ) (objLabel R) l) := by
-  intro h1
-  refine h1.stokes_faces R.S.A.baseEP hm hcpt (h.isTransversal (hF := hF) (hft := hft) (hV.trans (indexClassPart_subset _))) (isFaceLabel_objLabel h1) _ (fun y hy _ => ?_) η
-  have h2 := (supp_boundaryTheta_subset _ hy).2
-  rw [supp_indicator] at h2
-  obtain ⟨h3, β, h4, h5⟩ := (hV h2.1).1
-  have h6 : R.g y = buildingClass δ β.1 := h4.symm.trans ((buildingClass_eq_iff (α' := β.1) β.2).2 ⟨Building.Iso.refl _⟩).symm
-  have h7 : 0 < pullΛ R Λ (R.F y) := by
-    have h8 : (0 : ℚ) < modelTheta R Λ y := h2.2
-    exact_mod_cast h8
-  exact (h.finite_faceLabels hc a).mem_toFinset.2 ⟨β.1, h5, ⟨h6 ▸ h3, by rw [← pullΛ_section hR hF.1.1.1 Λ h6]; exact h7⟩, (objLabel_eq h6).symm⟩
+      ∑ l ∈ h.faceLabels hc a, h.boundaryMeasure hm hV ho hcpt η (R.S.A.baseEP.face V (modelTheta R Λ) (objLabel R) l) :=
+  h.over.stokes_faces_of hm hV ho hcpt hR _ (fun α h1 h2 => (h.finite_faceLabels hc a).mem_toFinset.2 ⟨α, h1, h2, rfl⟩) η
 
 /-- **For a closed form the sum over the faces is zero.** For the whole part `V = indexClassPart R 𝒰 a (m + 1)` the compactness is `isCompact_support_index`. -/
 theorem sum_faces_eq_zero (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hc : ModuliCompact δ) (η : R.S.A.baseEP.epFormsInfty m) (hη : R.S.A.baseEP.epFormsInftyD m η = 0) :

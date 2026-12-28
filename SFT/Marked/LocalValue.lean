@@ -8,9 +8,9 @@ Hofer–Wysocki–Zehnder, *Polyfold and Fredholm Theory* (Springer 2021), Theor
 Near a solution `x` the measure of a form `η` on the solutions is `1/#G_x` times a sum of integrals over oriented sheets. The sheets and their orientations need an orientation of `∂̄_J̃` near `x` only. It has to be continuous, but it need not be invariant under the morphisms. So the sum of the integrals is defined also if the curve has ends at bad orbits, where no invariant orientation exists.
 
 * `IsContOver V o`: the orientation `o` is continuous over the open set `V`.
-* **`ConsistentPerturbation.exists_localStructure`**: such an orientation gives oriented sheets of the solutions near each solution in `V`.
+* **`PerturbationOver.exists_localStructure`**: such an orientation gives oriented sheets of the solutions near each solution in `V`.
 * `sheetValue C η K`: the sum of the integrals of `η` over the parts of the sheets over `K`; `localValue`: this for the structures of `exists_localStructure`; in the dimension `0` it is `ptValue`.
-* **`ConsistentPerturbation.exists_localValue_eq`**: if there is an orientation over the part of the class which is equal to `o` near `x`, then `1/#Aut · localValue = partMeasure`, for small sets `K`.
+* **`PerturbationOver.exists_localValue_eq`**: if there is an orientation over the part of the class which is equal to `o` near `x`, then `1/#Aut · localValue = partMeasure`, for small sets `K`.
 -/
 
 set_option autoImplicit false
@@ -81,9 +81,9 @@ structure IsLocalStructure (Λ : FormSpace δ → ℚ≥0) (o : PtOrientation R 
   sheets : ∀ i, C.M i ∈ (R.S.A.baseEP.epFormsInftyEval m).sheets
   represents : C.Represents (extT W (modelTheta R Λ) (canOr Λ o))
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V W : Set R.S.A.Obj}
+variable (h : PerturbationOver R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V W : Set R.S.A.Obj}
 
 include h in
 /-- **Oriented sheets near a solution**, for an orientation which is continuous near the solution. -/
@@ -141,7 +141,7 @@ theorem partMeasure_eq_sheetValue (hm : 0 < m) (ho : IsOrOver (indexClassPart R 
   rw [partMeasure, dif_pos hm, hcard]
   exact TameOrientedOver.measure_eq_sum _ hm (h.tameOrientedOver_of_orientation subset_rfl ho) (h.isCompact_support_index hR (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 m) _ C hC.sheets hC.represents hB hBU
 
-end ConsistentPerturbation
+end PerturbationOver
 
 /-! ## 3. The value near a solution, for all dimensions -/
 
@@ -161,9 +161,9 @@ theorem image_g_mem_nhds {U : Set R.S.A.Obj} (hU : IsOpen U) {x : R.S.A.Obj} (hx
   rw [h2, ← hα]
   exact h1.mem_nhds ⟨_, ⟨x, hx, rfl⟩, rfl⟩
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {m : ℕ} {o o' : PtOrientation R hn hR} {V : Set R.S.A.Obj}
+variable (h : PerturbationOver R 𝒰 Λ) {m : ℕ} {o o' : PtOrientation R hn hR} {V : Set R.S.A.Obj}
 
 include h in
 /-- If the index at `x` is not the degree of the form, then the measure is `0` near `x`. -/
@@ -203,7 +203,7 @@ theorem exists_localValue_eq {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionF
   classical
   have hF := (isTameFredholm_rep hn hR).1
   have hft := (isTameFredholm_rep hn hR).2
-  have hxc : R.S.A.X.PObj.levelVal 1 x ∈ classPart R 𝒰 α.cls := mem_classPart_of_solution hα hx
+  have hxc : R.S.A.X.PObj.levelVal 1 x ∈ classPart R 𝒰 α.cls := ConsistentPerturbation.mem_classPart_of_solution hα hx
   have hpos' : 0 < pullΛ R Λ (R.F (R.S.A.X.PObj.levelVal 1 x)) := by rw [pullΛ_section hR hF.1.1.1 Λ hx]; exact hα.2
   have hpos : 0 < modelTheta R Λ (R.S.A.X.PObj.levelVal 1 x) := by
     change (0 : ℚ) < (pullΛ R Λ (R.F _) : ℚ)
@@ -258,6 +258,6 @@ theorem exists_localValue_eq {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionF
   · obtain ⟨E, hE, h1⟩ := h.exists_partMeasure_eq_zero hx hxc hxi ho η
     exact ⟨E, hE, fun K hK hKb => by rw [localValue, if_neg hxi, mul_zero, h1 K hK]⟩
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

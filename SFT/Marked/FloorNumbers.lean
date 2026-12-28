@@ -92,9 +92,9 @@ theorem isRotated_floorNumber {v : Building H 3 (δ.δ 0).δ} {m : ℕ} (η : Ep
 
 end Number
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {m : ℕ} {o o' : PtOrientation R hn hR} {V : Set R.S.A.Obj} {x : R.S.A.X.PObj.Level 1} {α : Building H 3 (δ.δ 0).δ} (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (f : Building.Iso α (T.bld (R.S.A.X.PObj.levelVal 1 x)))
+variable (h : PerturbationOver R 𝒰 Λ) {m : ℕ} {o o' : PtOrientation R hn hR} {V : Set R.S.A.Obj} {x : R.S.A.X.PObj.Level 1} {α : Building H 3 (δ.δ 0).δ} (T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)) (f : Building.Iso α (T.bld (R.S.A.X.PObj.levelVal 1 x)))
   (hs : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet) (d₀ : Deco 𝔉.basePoint α)
 
 include h in
@@ -158,9 +158,9 @@ theorem exists_floorNumber_eq (hα : IsSolutionFor 𝒰 Λ α) (hx : R.g (R.S.A.
       exact (chartOr_eq_of_isListOrientation hn hR hl' hy.1 hy.2 hys).symm
     obtain ⟨E, e1, e2⟩ := h.exists_localValue_eq (o := chartOr hn hR 𝔉 T T.mem (d₀.map f)) (V := T.V ∩ indexClassPart R 𝒰 α.cls m) hα hx ⟨T.mem, hxi⟩ c0 ho (fun _ => he) η
     exact ⟨E, e1, fun K hK hKm => by rw [floorNumber_self]; exact e2 K hK hKm⟩
-  · obtain ⟨E, e1, e2⟩ := h.exists_partMeasure_eq_zero hx (mem_classPart_of_solution hα hx) hxi ho η
+  · obtain ⟨E, e1, e2⟩ := h.exists_partMeasure_eq_zero hx (ConsistentPerturbation.mem_classPart_of_solution hα hx) hxi ho η
     exact ⟨E, e1, fun K hK _ => by rw [floorNumber_eq_zero_of_index hxi, mul_zero, e2 K hK]⟩
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

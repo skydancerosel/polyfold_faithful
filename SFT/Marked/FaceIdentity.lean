@@ -39,7 +39,7 @@ theorem ConsistentPerturbation.nonempty_classOrientations (h : ConsistentPerturb
   have key : ∀ (a : BClass H) (m : ℕ), ∃ o : PtOrientation R hn hR, GoodEnds 𝔉.orbPar a.1.2.2.1 → GoodEnds 𝔉.orbPar a.1.2.2.2 → IsOrOver (indexClassPart R 𝒰 a m) o ∧
       IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 a m) ((L a.1.2.2.1).map fun g => some g.1) ((L a.1.2.2.2).map fun g => some g.1) o := fun a m => by
     by_cases hg : GoodEnds 𝔉.orbPar a.1.2.2.1 ∧ GoodEnds 𝔉.orbPar a.1.2.2.2
-    · obtain ⟨o, h1, h2⟩ := h.exists_orientation_lists hn hR 𝔉 a m hg.1 hg.2 ((L a.1.2.2.1).map fun g => some g.1) ((L a.1.2.2.2).map fun g => some g.1)
+    · obtain ⟨o, h1, h2⟩ := h.over.exists_orientation_lists hn hR 𝔉 a m hg.1 hg.2 ((L a.1.2.2.1).map fun g => some g.1) ((L a.1.2.2.2).map fun g => some g.1)
       exact ⟨o, fun _ _ => ⟨h1, h2⟩⟩
     · exact ⟨fun y hy => (orxLocEquiv (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) y hy).symm (exists_two_orxLoc (isTameFredholm_rep hn hR).2 hy).choose, fun h1 h2 => absurd ⟨h1, h2⟩ hg⟩
   choose o ho using key

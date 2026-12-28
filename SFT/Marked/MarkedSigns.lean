@@ -1,6 +1,7 @@
 import SFT.Marked.FloorOrientation
 import SFT.Marked.PartValue
 import SFT.Invariance.CurveSignLaws
+import SFT.Marked.FloorSplits
 
 /-!
 # The signs at the curves with marked points
@@ -193,8 +194,8 @@ theorem markedCount_join {v u : Building H 3 (δ.δ 0).δ} (hv : v.data.top = 0)
   have hα := (isEndPoint_join_iff h hn hR hv hu cv cu M).2 ⟨rv, ru⟩
   obtain ⟨N, φ, hφ⟩ := HasProperEmbedding.exists_emb (E := E) (Q := Q)
   obtain ⟨𝒜⟩ := SFT.Fredholm.exists_ambient J (hφ.linearEquiv_comp (EuclideanSpace.equiv (Fin N) ℝ))
-  obtain ⟨x, hx⟩ := h.exists_level_obj hn hR hα.1
-  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, hface, 𝔓, -, -, -, -, -, -, hg, hall⟩ := h.exists_orientedProduct hn hR 𝔉 𝒜 hv hu M (not_isTrivialCyl_of_isConn cv hv) (not_isTrivialCyl_of_isConn cu hu) hα.1 hx
+  obtain ⟨x, hx⟩ := h.over.exists_level_obj hn hR hα.1
+  obtain ⟨𝒥, h𝒥, T, xb, Tb, 𝔤, e, S, hS, O, N, bv, bu, hface, 𝔓, -, -, -, -, -, -, hg, hall⟩ := h.over.exists_orientedProduct hn hR 𝔉 𝒜 hv hu M (not_isTrivialCyl_of_isConn cv hv) (not_isTrivialCyl_of_isConn cu hu) hα.1 (h.splitsAtFloors hR hF hα.1) hx
   obtain ⟨fv, fu, e', hN, hP, key⟩ := hall d d' hd
   obtain ⟨fw⟩ := hg.iso
   have hT := hα.iso fw

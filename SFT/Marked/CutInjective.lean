@@ -7,8 +7,8 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 
 Let `x` lie over a solution with two floors, and let the germ of variations at `x` separate the objects by their floors, as the one in `exists_orientedProduct_lists`.
 
-* **`ConsistentPerturbation.exists_injOn_cut`**: near `x`, two solutions `y`, `y'` of the face with `cut_v(y) = cut_v(y')`, `cut_u(y) = cut_u(y')` are equal;
-* `ConsistentPerturbation.exists_injOn_cut_join`: the same at a solution `join v u M`, where the condition on the trivial cylinders always holds;
+* **`PerturbationOver.exists_injOn_cut`**: near `x`, two solutions `y`, `y'` of the face with `cut_v(y) = cut_v(y')`, `cut_u(y) = cut_u(y')` are equal;
+* `PerturbationOver.exists_injOn_cut_join`: the same at a solution `join v u M`, where the condition on the trivial cylinders always holds;
 * `Building.nonempty_dom_of_isConn`, **`ConsistentPerturbation.exists_join_of_isConn`**: a connected solution with two floors is `join v u M` with `v`, `u` its floors without trivial cylinders, and `M` is not empty.
 -/
 
@@ -104,39 +104,53 @@ theorem exists_join_of_isConn {α : Building H 3 (δ.δ 0).δ} (hα : IsSolution
   obtain ⟨hv, hu, M, hM, ⟨Φ⟩⟩ := Building.exists_join_of_isConn ht hfl.1.stdCyl hc
   exact ⟨_, _, hv, hu, M, hfl.2 _ _, hfl.2 _ _, not_isTrivialCyl_floorBlock _, not_isTrivialCyl_floorBlock _, hM, hα.iso ⟨Φ.symm⟩, buildingClass_eq.2 ⟨Φ.symm⟩⟩
 
+end ConsistentPerturbation
+
+/-- **A solution with two floors which splits at its floors and has no connected part of trivial cylinders is a joined building**: the floors `v`, `u` are solutions without trivial cylinders. The building need not be connected, and the matching may be empty. -/
+theorem IsFloorSplit.exists_join {α : Building H 3 (δ.δ 0).δ} (hsp : IsFloorSplit 𝒰 Λ α) (hα : IsSolutionFor 𝒰 Λ α) (ht : α.data.top = 1) (hc : NoCylPart α) :
+    ∃ (hv : (α.floorBlock (Nat.zero_le _)).data.top = 0) (hu : (α.floorBlock ht.ge).data.top = 0) (M : PMatching (α.floorBlock (Nat.zero_le _)) (α.floorBlock ht.ge)), IsSolutionFor 𝒰 Λ (α.floorBlock (Nat.zero_le _)) ∧ IsSolutionFor 𝒰 Λ (α.floorBlock ht.ge) ∧
+      Nonempty (Building.Iso (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) α) := by
+  have hfl := hsp.solution_iff.1 hα
+  obtain ⟨M, h1⟩ := exists_join_iso_floorBlock (α := α) (top_floorBlock (Nat.zero_le _)) (top_floorBlock ht.ge) ht hfl.1.stdCyl hc.connInv_ne (Building.Iso.refl _) (Building.Iso.refl _)
+  exact ⟨top_floorBlock _, top_floorBlock _, M, hfl.2 _ _, hfl.2 _ _, h1⟩
+
+namespace PerturbationOver
+
+variable (h : PerturbationOver R 𝒰 Λ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hs' : IsSection R.S.A.P R.F)
+
 variable {ι : Type} [Fintype ι] {x : R.S.A.X.PObj.Level 1} {𝒥 : Type} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)} {xb : 𝒥 → R.S.A.X.PObj.Level 1}
   {𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι} {S : ScOperator 𝔤.c.φ.model.E 𝔤.V} {bv bu : 𝒥}
 
 include h hR hs' in
 /-- **The cut map is injective on the solutions of the face near `x`**: let `x` lie over a solution with two floors which has no connected part of trivial cylinders, and let the germ separate the objects by their floors. Then two solutions of the face near `x` with the same images under `cut_u` and `cut_v` are equal. -/
-theorem exists_injOn_cut {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) (ht : α.data.top = 1) (hc : NoCylPart α) (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α) (hall : ∀ b, b = bu ∨ b = bv) (hS : 𝔤.IsCut S) (hsep : SeparatesFloors T 𝔤) :
+theorem exists_injOn_cut {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) (hsp : SplitsAtFloors 𝒰 Λ α) (ht : α.data.top = 1) (hc : NoCylPart α) (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α) (hall : ∀ b, b = bu ∨ b = bv) (hS : 𝔤.IsCut S) (hsep : SeparatesFloors T 𝔤) :
     ∃ W ∈ 𝓝 (R.S.A.X.PObj.levelVal 1 x), InjOn (fun a => (𝔤.cut S bu a, 𝔤.cut S bv a)) {a | a ∈ W ∧ R.S.A.X.PObj.degIndex a = 1 ∧ 0 < pullΛ R Λ (R.F a)} := by
   have hdx : R.S.A.X.PObj.degIndex (R.S.A.X.PObj.levelVal 1 x) = 1 := (degIndex_eq_top hx).trans ht
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (buildingClass_bld T T.mem).symm)
   have hU : ∀ᶠ a in 𝓝 (R.S.A.X.PObj.levelVal 1 x), R.g a ∈ 𝒰 := (R.isOpen_over h.isOpen).mem_nhds (show R.g _ ∈ 𝒰 from hx ▸ hα.1)
   have hV : ∀ᶠ a in 𝓝 (R.S.A.X.PObj.levelVal 1 x), a ∈ T.V := T.iso.base.isOpen_source.mem_nhds T.mem
-  refine ⟨_, hS.eventually_pt.and (hU.and hV), ?_⟩
+  refine ⟨_, hS.eventually_pt.and (hU.and (hV.and (hsp.eventually hx))), ?_⟩
   -- the trivial cylinders of a solution are holomorphic
-  have key : ∀ a, R.g a ∈ 𝒰 → a ∈ T.V → 0 < pullΛ R Λ (R.F a) → (T.bld a).CylHolomorphic := fun a h1 h2 h3 => by
+  have key : ∀ a, R.g a ∈ 𝒰 → a ∈ T.V → (∀ γ : Building H 3 (δ.δ 0).δ, R.g a = buildingClass δ γ → γ.data.top = α.data.top → IsFloorSplit 𝒰 Λ γ) → R.S.A.X.PObj.degIndex a = 1 → 0 < pullΛ R Λ (R.F a) → (T.bld a).CylHolomorphic := fun a h1 h2 h5 h6 h3 => by
     have h4 := (buildingClass_bld T h2).symm
     rw [pullΛ_section hR hs' Λ h4] at h3
-    exact (h.isSolutionFor_iff_floors.1 ⟨h4 ▸ h1, h3⟩).1
-  rintro a ⟨⟨⟨a1, a2⟩, a3, a4⟩, a5, a6⟩ a' ⟨⟨⟨b1, b2⟩, b3, b4⟩, b5, b6⟩ heq
+    exact ((h5 _ h4 ((degIndex_eq_top h4).symm.trans (h6.trans ht.symm))).solution_iff.1 ⟨h4 ▸ h1, h3⟩).1
+  rintro a ⟨⟨⟨a1, a2⟩, a3, a4, a7⟩, a5, a6⟩ a' ⟨⟨⟨b1, b2⟩, b3, b4, b7⟩, b5, b6⟩ heq
   have ha := a2 (a5.trans hdx.symm)
   have hb := b2 (b5.trans hdx.symm)
   have heq' := Prod.mk.inj heq
-  have h1 := hsep (f.top.trans ht) (hc.iso f) ((h.isSolutionFor_iff_floors.1 hα).1.iso f) (𝔤.coord S a) a1.2 (𝔤.coord S a') b1.2 (by rw [ha]; exact key a a3 a4 a6) (by rw [hb]; exact key a' b3 b4 b6) fun b => by
+  have h1 := hsep (f.top.trans ht) (hc.iso f) ((hsp.self.solution_iff.1 hα).1.iso f) (𝔤.coord S a) a1.2 (𝔤.coord S a') b1.2 (by rw [ha]; exact key a a3 a4 a7 a5 a6) (by rw [hb]; exact key a' b3 b4 b7 b5 b6) fun b => by
     rcases hall b with rfl | rfl
     exacts [heq'.1, heq'.2]
   rw [← ha, ← hb, h1]
 
 include h hR hs' in
 /-- **The cut map is injective on the solutions of the face near an object over a solution `join v u M`**, for the germs of `exists_orientedProduct_lists`. No condition on the cylinders is needed: each cylinder of a joined building is attached to `v` or `u`. -/
-theorem exists_injOn_cut_join {v u : Building H 3 (δ.δ 0).δ} {hv : v.data.top = 0} {hu : u.data.top = 0} {M : PMatching v u} (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
+theorem exists_injOn_cut_join {v u : Building H 3 (δ.δ 0).δ} {hv : v.data.top = 0} {hu : u.data.top = 0} {M : PMatching v u} (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
     (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) {Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))} (hg : IsFloorGerm hv hu M T Tb 𝔤 bv bu) (hS : 𝔤.IsCut S) (hsep : SeparatesFloors T 𝔤) :
     ∃ W ∈ 𝓝 (R.S.A.X.PObj.levelVal 1 x), InjOn (fun a => (𝔤.cut S bu a, 𝔤.cut S bv a)) {a | a ∈ W ∧ R.S.A.X.PObj.degIndex a = 1 ∧ 0 < pullΛ R Λ (R.F a)} :=
-  h.exists_injOn_cut hR hs' hα rfl (noCylPart_join hg.nv hg.nu M) hx hg.all hS hsep
+  h.exists_injOn_cut hR hs' hα hsp rfl (noCylPart_join hg.nv hg.nu M) hx hg.all hS hsep
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

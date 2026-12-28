@@ -1,6 +1,8 @@
 import SFT.Marked.ReversedOrientation
 import SFT.Marked.FloorOrientation
 import SFT.Marked.EvaluationForms
+import SFT.Hamiltonian.IndexOneFinite
+import SFT.Invariance.BlockSigns
 
 /-!
 # The value of a form on the solutions of a class
@@ -9,7 +11,7 @@ Hofer–Wysocki–Zehnder, *Polyfold and Fredholm Theory* (Springer 2021), Defin
 
 Let `Λ` be a consistent perturbation of `∂̄_J̃` over `𝒰`, `a` a class of buildings, and `o` an orientation of `∂̄_J̃` over the part `V` of index `m` of the class `a`, that is `ind D = m + 1`. Let `η` be a form of degree `m` on the ep-groupoid of the buildings.
 
-* **`ConsistentPerturbation.partValue`**: for `m > 0` the branched integral of `η` over the solutions in `V`, with the orientation given by `o`; the factor `1/#Aut` is contained in the measure. For `m = 0` the sum over the isomorphism classes of the solutions, `∑ (1/#Aut) · (∑ weight · sign) · η`. Here marked points are allowed.
+* **`PerturbationOver.partValue`**: for `m > 0` the branched integral of `η` over the solutions in `V`, with the orientation given by `o`; the factor `1/#Aut` is contained in the measure. For `m = 0` the sum over the isomorphism classes of the solutions, `∑ (1/#Aut) · (∑ weight · sign) · η`. Here marked points are allowed.
 * `bldValue_eq`: for `m = 0` the term of a solution does not depend on the object which represents it.
 * **`partValue_congr`**: the value depends on `o` only over `V`; **`partValue_neg`**: the reversed orientation gives the opposite value; `partValue_smul`: the value is homogeneous in `η`; `partValue_eq_zero`: it is `0` if `η` vanishes at the solutions in `V`.
 -/
@@ -38,7 +40,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0}
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
+variable (h : PerturbationOver R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
 
 /-- Orientations of `∂̄_J̃` at the smooth objects. -/
 abbrev PtOrientation (R : CRRep δ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) : Type _ := ∀ y (hy : y ∈ R.S.A.X.PObj.smoothSet), Orx R.F (isTameFredholm_rep hn hR).1.2 y hy
@@ -115,7 +117,7 @@ theorem _root_.Polyfold.EpGroupoid.FormEval.tameBranchedIntegral_smul {Obj Mor :
 
 theorem _root_.Polyfold.EP.epFormsInftyOf_smul (A : EP.{1}) (m : ℕ) (c : ℝ) (η : ↥(A.X.epForms m)) : A.epFormsInftyOf m 0 (c • η) = c • A.epFormsInftyOf m 0 η := map_smul (A.epFormsInftyOf m 0) c η
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
 variable {hn hR} {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR}
 
@@ -128,7 +130,7 @@ theorem ptValue_mor {V : Set R.S.A.Obj} (ho : IsOrOver V o) (η : EpForm R m) (�
     rintro _ _ rfl rfl hp hq hV
     exact ho.invariant φ hV hp hq
   unfold ptValue
-  rw [epForm_mor (A := R.S.A.baseEP) η φ hx hy, h.branchSum_mor (isTameFredholm_rep hn hR).1 φ hU hx hy (s := ptSign o x) (s' := ptSign o y) fun L _ => ?_]
+  rw [epForm_mor (A := R.S.A.baseEP) η φ hx hy, _root_.SFT.branchSum_mor_of (isTameFredholm_rep hn hR).1 φ (h.nonempty_localLinData hU) hx hy (s := ptSign o x) (s' := ptSign o y) fun L _ => ?_]
   unfold ptSign
   rw [dif_pos hys, dif_pos hxs, ← key hx.symm hy.symm hxs hys hxV]
   exact isoSign_conjOp _ _ φ _ hx hy hxs hys _ L
@@ -145,7 +147,7 @@ theorem bldValue_eq {α : Building H 3 (δ.δ 0).δ} (ho : IsOrOver (indexClassP
   have h1 : ∃ x : R.S.A.X.PObj.Level 1, R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α := ⟨x, hx⟩
   rw [bldValue, dif_pos h1]
   obtain ⟨φ, h3, h4⟩ := (GroupoidStr.π_eq_π_iff _).1 ((g_eq_iff R).1 (hx.trans h1.choose_spec.symm))
-  exact h.ptValue_mor ho η φ (h.mem_zeroPart hn hR hα hi hx) (hx ▸ hα.1) h3.symm h4.symm (smooth_of_solution h hR (isTameFredholm_rep hn hR).1 hα hx) (smooth_of_solution h hR (isTameFredholm_rep hn hR).1 hα h1.choose_spec)
+  exact h.ptValue_mor ho η φ (h.mem_zeroPart hn hR hα hi hx) (hx ▸ hα.1) h3.symm h4.symm (h.exists_level hR (isTameFredholm_rep hn hR).1 hα hx).choose_spec.2.1 (h.exists_level hR (isTameFredholm_rep hn hR).1 hα h1.choose_spec).choose_spec.2.1
 
 include h in
 theorem exists_level_obj (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) : ∃ x : R.S.A.X.PObj.Level 1, R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α := by
@@ -154,7 +156,21 @@ theorem exists_level_obj (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ)
   exact ⟨x, hx ▸ hy⟩
 
 include h in
-theorem finite_oneSolutions (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (a : BClass H) : (oneSolutions R 𝒰 Λ a).Finite := (h.finite_index_one hn hR a).subset fun _ hz => hz
+theorem finite_oneSolutions (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (a : BClass H) : (oneSolutions R 𝒰 Λ a).Finite := by
+  obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
+  obtain ⟨h0, h1, h2, h3⟩ := isTameBranched_indicator hF hft (hasScPlusSectionsThrough_rep R) isWFunctor_pullΛ (h.isOpen_indexClassPart (a := a) (0 : ℕ)) (isSaturated_indexClassPart hF (0 : ℕ)) (fun x hx => h.hasRepNear_classPart hx.1)
+    (fun x hx hpos => h.generalPos_classPart hx.1 hpos) (fun x hx hpos => h.isIndexAt_of_mem hF hft hx hpos) (h.isCompact_support_index hR hF hft (0 : ℕ))
+  have h4 := (finite_orbitSupp_of_dim_zero h0.isFunctorial h1 h2 h3).image R.S.γ
+  refine Finite.of_finite_image (f := fun z : Cl H 3 (δ.δ 0).δ => buildingClass δ z.out) (h4.subset ?_) fun z _ w _ hzw => ?_
+  · rintro _ ⟨z, ⟨rfl, h6, h7⟩, rfl⟩
+    obtain ⟨x, hx⟩ := h.exists_level_obj hn hR h6
+    have h10 := h.mem_zeroPart hn hR h6 h7 hx
+    refine ⟨_, ⟨_, ?_, rfl⟩, hx⟩
+    change (0 : ℚ) < indicator _ _ (R.S.A.X.PObj.levelVal 1 x)
+    rw [indicator_of_mem h10]
+    exact_mod_cast (h.exists_level hR hF h6 hx).choose_spec.2.2.1
+  · have h5 := toCl_eq_iff.2 (buildingClass_eq.1 hzw)
+    rwa [toCl_out, toCl_out] at h5
 
 include h in
 /-- If the values at all objects over solutions are multiplied by `c`, so is the sum. -/
@@ -249,6 +265,9 @@ theorem partValue_eq_zero (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η : Ep
     rw [zero_mul, ptValue, h0 x hx hpos]
     exact mul_zero _
 
-end ConsistentPerturbation
+end PerturbationOver
+
+/-- The value `PerturbationOver.partValue` for a consistent perturbation. -/
+abbrev ConsistentPerturbation.partValue (h : ConsistentPerturbation R 𝒰 Λ) {hn : 2 ≤ n} {hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions} {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR} (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η : EpForm R m) : ℝ := h.over.partValue ho η
 
 end SFT

@@ -7,8 +7,8 @@ import SFT.Marked.LocalProduct
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 1.8 and 2.2; Hofer–Wysocki–Zehnder, *Polyfold and Fredholm Theory* (Springer 2021), Theorems 9.5.4 and 15.4.1.
 
 * `interiorSet 𝒰 Λ a`: the solutions with one floor in the class `a`.
-* `ConsistentPerturbation.isStrataTransversal`: the branches of the solutions are transversal to all strata.
-* **`ConsistentPerturbation.exists_signedMeasure`**: the measure `partMeasure` of a form on the solutions of a class is a signed measure on the Borel sets of the space of buildings, and it vanishes outside a Borel set of interior solutions. For forms of degree `0` it is a finite sum of point masses.
+* `PerturbationOver.isStrataTransversal`: the branches of the solutions are transversal to all strata.
+* **`PerturbationOver.exists_signedMeasure`**: the measure `partMeasure` of a form on the solutions of a class is a signed measure on the Borel sets of the space of buildings, and it vanishes outside a Borel set of interior solutions. For forms of degree `0` it is a finite sum of point masses.
 * `exists_classMeasure`: the same for `classMeasure`.
 -/
 
@@ -60,9 +60,9 @@ theorem exists_solution_of_mem (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsDa
   have h2 : (0 : ℚ) < (pullΛ R Λ (R.F y) : ℚ) := hpos
   exact_mod_cast h2
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR}
+variable (h : PerturbationOver R 𝒰 Λ) {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR}
 
 include h in
 /-- **The branches of the solutions are transversal to all strata.** -/
@@ -80,6 +80,23 @@ theorem isStrataTransversal {V : Set R.S.A.Obj} (hV : V ⊆ classPart R 𝒰 a) 
   obtain ⟨h1, h2⟩ := h.generalPos_classPart (hV hyV) h0
   rw [show R.S.A.X.PObj.levelMk 1 (R.S.A.X.PObj.levelVal 1 x) h1 = x from R.S.A.X.PObj.levelVal_injective 1 (R.S.A.X.PObj.levelVal_levelMk 1 _ h1)] at h2
   exact (hasReducedCodim_linOr_iff (isTame_rep R) hF.2 hys _ hS hLS (h2 L hL) _).2 rfl
+
+include h in
+/-- **A solution with `ind D = 1` has one floor.** At a solution in general position the number of floors above the lowest one is the codimension of the reduced tangent space in the kernel of a branch, and here the kernels are zero. -/
+theorem top_eq_zero_of_ind_one (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) {α : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α) (hi : HasInd R α 1) : α.data.top = 0 := by
+  have hF := (isTameFredholm_rep hn hR).1
+  obtain ⟨x₀, hx⟩ := surjective_g R (buildingClass δ α)
+  obtain ⟨y, rfl, hs, hpos, ⟨d⟩, hred⟩ := h.exists_level hR hF hα hx
+  obtain ⟨L, hL⟩ := SBLocalization.support_nonempty hF d hpos
+  obtain ⟨c⟩ := R.S.A.X.PObj.nonempty_presentedChart (R.S.A.X.PObj.levelVal 1 y)
+  have h1 := hred L hL c.φ c.isChart c.mem_source c.n c.W c.T c.hT
+  have h2 : Surjective L := fun w => let ⟨b, hb⟩ := h1 w; ⟨b.1, hb⟩
+  have h5 : quotDim (LinearMap.ker L) (MPolyfold.reducedTangentFiber c.isChart c.mem_source c.T) = R.S.A.X.PObj.degIndex (R.S.A.X.PObj.levelVal 1 y) := by rw [quotDim_ker_eq L _ h1, MPolyfold.quotDim_reducedTangentFiber (isTame_rep R) hs c]
+  have h6 : LinearMap.ker L = ⊥ := by
+    obtain ⟨_, hf⟩ := finrank_ker_of_isIndexAt hF (hasScPlusSectionsThrough_rep R) hs d hL (h.isIndexAt_of_hasInd hR hF hα hi hx)
+    exact Submodule.finrank_eq_zero.1 (by exact_mod_cast (hf h2).trans (sub_self 1))
+  rw [h6, quotDim_bot_left] at h5
+  exact (degIndex_eq_top hx).symm.trans h5.symm
 
 /-- The solutions of index `m` with one floor, in the class `a`. -/
 def interiorIndex (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (a : BClass H) (m : ℕ) : Set (BldSpace δ) :=
@@ -128,14 +145,14 @@ theorem exists_signedMeasure (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η :
     obtain ⟨f, hf⟩ := exists_pointMeasure (X := BldSpace δ) hfin.toFinset (fun z : Cl H 3 (δ.δ 0).δ => (buildingClass δ z.out : BldSpace δ)) c
     refine ⟨f, (fun z : Cl H 3 (δ.δ 0).δ => (buildingClass δ z.out : BldSpace δ)) '' oneSolutions R 𝒰 Λ a, (hfin.image _).measurableSet, ?_, fun D hD hdis => ?_, fun K hK => ?_⟩
     · rintro _ ⟨z, ⟨hz, hs, hi⟩, rfl⟩
-      exact ⟨z.out, rfl, (h.of_ind_one hR (isTameFredholm_rep hn hR).1 hs hi).1, hz, hs⟩
+      exact ⟨z.out, rfl, h.top_eq_zero_of_ind_one hn hR hs hi, hz, hs⟩
     · rw [hf D hD]
       exact Finset.sum_eq_zero fun z hz => if_neg fun h1 => disjoint_left.1 hdis h1 ⟨z, hfin.mem_toFinset.1 hz, rfl⟩
     · rw [hf K hK, partMeasure, dif_neg hm, finsum_mem_eq_finite_toFinset_sum _ (hfin.subset fun z hz => hz.1), ← Finset.sum_filter]
       refine Finset.sum_congr (Finset.ext fun z => ?_) fun _ _ => rfl
       rw [Finset.mem_filter, hfin.mem_toFinset, Finite.mem_toFinset]; rfl
 
-end ConsistentPerturbation
+end PerturbationOver
 
 section Face
 
@@ -147,7 +164,7 @@ theorem exists_classMeasure (a : BClass H) (w : List τ) :
     ∃ (f : @SignedMeasure (BldSpace δ) (borel _)) (I : Set (BldSpace δ)), MeasurableSet[borel (BldSpace δ)] I ∧ I ⊆ interiorSet 𝒰 Λ a ∧ (∀ D, MeasurableSet[borel (BldSpace δ)] D → Disjoint D I → f D = 0) ∧
       ∀ K, MeasurableSet[borel (BldSpace δ)] K → f K = classMeasure h 𝒪 Θ hΘ a w K := by
   by_cases ha : IsFloorClass 𝔉.orbPar a w.length
-  · obtain ⟨f, I, h1, h2, h3, h4⟩ := h.exists_signedMeasure (𝒪.isOr a (wordDeg d w) ha.2.2.1 ha.2.2.2) ⟨evalForm R Θ w, evalForm_mem_epForms R Θ hΘ w⟩
+  · obtain ⟨f, I, h1, h2, h3, h4⟩ := h.over.exists_signedMeasure (𝒪.isOr a (wordDeg d w) ha.2.2.1 ha.2.2.2) ⟨evalForm R Θ w, evalForm_mem_epForms R Θ hΘ w⟩
     refine ⟨f, I, h1, h2, h3, fun K hK => (h4 K hK).trans ?_⟩
     rw [classMeasure, dif_pos ha]
   · refine ⟨0, ∅, @MeasurableSet.empty _ (borel _), empty_subset _, fun _ _ _ => rfl, fun K _ => ?_⟩

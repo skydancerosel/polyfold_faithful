@@ -2,6 +2,7 @@ import SFT.Invariance.FloorGerm
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.BlockJoin
 import SFT.Marked.FloorInjective
+import SFT.Marked.PerturbationOver
 
 /-!
 # Cutting a building into its floors
@@ -15,7 +16,7 @@ Let `x` be an object over a building `α`. The objects `y` near `x` with the sam
 * **`exists_faceGerm_cut`**: at every smooth object over a building which is holomorphic on its trivial cylinders there is a germ of variations with one part for each floor which has such an operator. No perturbation occurs;
 * `IsFloorProduct`: the only property of a perturbation which is used: the value of `Λ` at the Cauchy–Riemann form of `γ` is the product of the values for the floors of `γ`, if the trivial cylinders of `γ` are holomorphic, and `0` otherwise;
 * **`pullΛ_eq_prod_cut`**: then `Λ(∂̄ y) = ∏_b Λ_b(∂̄ y_b)` for the floors `y_b` of `y`;
-* **`ConsistentPerturbation.exists_cut`**: for a consistent perturbation and a solution `x`: the maps "floor `i`" are sc-smooth near `x`, they carry isomorphic objects of the face to isomorphic objects, and an object `y` of the face is a solution if and only if its trivial cylinders are holomorphic and all its floors are
+* **`PerturbationOver.exists_cut`**: for a perturbation and a solution `x` which splits at its floors: the maps "floor `i`" are sc-smooth near `x`, they carry isomorphic objects of the face to isomorphic objects, and an object `y` of the face is a solution if and only if its trivial cylinders are holomorphic and all its floors are
   solutions; the weight of `y` is the product of the weights of the floors.
 -/
 
@@ -316,15 +317,27 @@ theorem isSolutionFor_iff_floors {γ : Building H 3 (δ.δ 0).δ} : IsSolutionFo
   rw [hq] at h3
   exact (h.isSol_piece (h2 _ _) q).iso (buildingClass_eq.1 h3)
 
-variable (hF : R.S.A.E.IsScFredholmSectionFunctor R.F)
+end ConsistentPerturbation
+
+open Classical in
+/-- **The product formula for the floors at the Cauchy–Riemann form** for a building which splits at its floors, if the floors lie in `𝒰`. -/
+theorem IsFloorSplit.isFloorProduct {γ : Building H 3 (δ.δ 0).δ} (h : IsFloorSplit 𝒰 Λ γ) (hfl : ∀ i (hi : i ≤ γ.data.top), buildingClass δ (γ.floorBlock hi) ∈ 𝒰) : IsFloorProduct Λ (fun _ => Λ) γ := by
+  have h1 := h.product hfl γ.cr
+  unfold IsProductAt at h1
+  refine h1.trans (if_congr Iff.rfl (Finset.prod_congr rfl fun i _ => ?_) rfl)
+  exact congrArg Λ ((formClass_part_congr (floor_base_floor i) (floor_base_floor i) (γ.floorPartition.isPart i) (γ.isPart_floorPart (Nat.lt_succ_iff.1 i.2)) γ.cr).2.trans (congrArg _ (resPart_cr _)))
+
+namespace PerturbationOver
+
+variable (h : PerturbationOver R 𝒰 Λ) (hF : R.S.A.E.IsScFredholmSectionFunctor R.F)
 
 open Classical in
 set_option maxHeartbeats 2000000 in
 include h hR hF in
-/-- **The cut map at a solution of a consistent perturbation.** Let `x` lie over a solution `α`. There are an open neighbourhood `O` of `x` and maps `cut_i`, one for each floor of `α`, which are sc-smooth on `O`, such that on the face `{y ∈ O | d(y) = d(x)}`:
+/-- **The cut map at a solution which splits at its floors.** Let `x` lie over a solution `α`. There are an open neighbourhood `O` of `x` and maps `cut_i`, one for each floor of `α`, which are sc-smooth on `O`, such that on the face `{y ∈ O | d(y) = d(x)}`:
 morphisms `y → y'` give morphisms `cut_i(y) → cut_i(y')`; and if `y` lies over `γ`, then `γ` has as many floors as `α`, `cut_i(y)` lies over the floor `i` of `γ`, the weight of `y` is the product of the weights of the `cut_i(y)` if the trivial cylinders of `γ` are holomorphic and `0` otherwise, and
 `γ` is a solution if and only if its trivial cylinders are holomorphic and all `cut_i(y)` lie over solutions. -/
-theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α₀) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α₀) :
+theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰 Λ α₀) (hsp : SplitsAtFloors 𝒰 Λ α₀) {x : R.S.A.X.PObj.Level 1} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α₀) :
     ∃ (O : Set R.S.A.Obj) (cut : Fin (α₀.data.top + 1) → R.S.A.Obj → R.S.A.Obj), R.S.A.X.PObj.levelVal 1 x ∈ O ∧ (∀ i, R.S.A.X.PObj.IsScSmoothOn R.S.A.X.PObj (cut i) O) ∧
       (∀ φ : R.S.A.Mor, R.S.A.X.src φ ∈ O → R.S.A.X.tgt φ ∈ O → R.S.A.X.PObj.degIndex (R.S.A.X.src φ) = α₀.data.top → ∀ i, ∃ ψ : R.S.A.Mor, R.S.A.X.src ψ = cut i (R.S.A.X.src φ) ∧ R.S.A.X.tgt ψ = cut i (R.S.A.X.tgt φ)) ∧
       ∀ y ∈ O, R.S.A.X.PObj.degIndex y = α₀.data.top → ∀ γ : Building H 3 (δ.δ 0).δ, R.g y = buildingClass δ γ → γ.data.top = α₀.data.top ∧ (∀ i (hi : i.1 ≤ γ.data.top), R.g (cut i y) = buildingClass δ (γ.floorBlock hi)) ∧
@@ -333,8 +346,8 @@ theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰
   obtain ⟨N, Φ, hΦ⟩ := HasProperEmbedding.exists_emb (E := E) (Q := Q)
   obtain ⟨𝒜⟩ := SFT.Fredholm.exists_ambient J (hΦ.linearEquiv_comp (EuclideanSpace.equiv (Fin N) ℝ))
   obtain ⟨x', hx', hsm, -⟩ := h.exists_level hR hF hα hx
-  obtain ⟨𝒥, _, T, xb, Tb, 𝔤, e, S, -, -, -, hS, -, he⟩ := exists_faceGerm_cut hR hs 𝒜 ((h.solution_iff α₀).1 hα).1 hx hsm
-  have hfl0 := (h.isSolutionFor_iff_floors.1 hα).2
+  obtain ⟨𝒥, _, T, xb, Tb, 𝔤, e, S, -, -, -, hS, -, he⟩ := exists_faceGerm_cut hR hs 𝒜 (hsp.self.solution_iff.1 hα).1 hx hsm
+  have hfl0 := (hsp.self.solution_iff.1 hα).2
   obtain ⟨O₀, -, hO₀⟩ := exists_cutsOn hx hS (fun u hu => (he u hu).choose_spec.2.2) univ_mem
   have hdx : R.S.A.X.PObj.degIndex (R.S.A.X.PObj.levelVal 1 x) = α₀.data.top := degIndex_eq_top hx
   -- near `x` the floors lie in `𝒰`
@@ -344,8 +357,8 @@ theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰
     change R.g (𝔤.cut S b _) ∈ 𝒰
     rw [hO₀.floor _ hO₀.mem rfl α₀ hx b (Nat.lt_succ_iff.1 (e b).2)]
     exact (hfl0 _ _).1
-  obtain ⟨O, hOW, hO⟩ := exists_cutsOn (W := {y | (∀ b, R.g (𝔤.cut S b y) ∈ 𝒰) ∧ ∀ γ : Building H 3 (δ.δ 0).δ, R.g y = buildingClass δ γ → γ.data.top = α₀.data.top → HasPieceProduct 𝒰 Λ γ}) hx hS (fun u hu => (he u hu).choose_spec.2.2)
-    (h1.and (h.eventually_product hR hF hα hx))
+  obtain ⟨O, hOW, hO⟩ := exists_cutsOn (W := {y | (∀ b, R.g (𝔤.cut S b y) ∈ 𝒰) ∧ ∀ γ : Building H 3 (δ.δ 0).δ, R.g y = buildingClass δ γ → γ.data.top = α₀.data.top → IsFloorSplit 𝒰 Λ γ}) hx hS (fun u hu => (he u hu).choose_spec.2.2)
+    (h1.and (hsp.eventually hx))
   refine ⟨O, fun i => 𝔤.cut S (e.symm i), hO.mem, fun i => (hS.isScSmoothOn_cut _).mono hO.isOpen hO.subset, fun φ h2 h3 hd i => hO.exists_mor φ h2 h3 (hd.trans hdx.symm) _, fun y hy hd γ hγ => ?_⟩
   have hd' := hd.trans hdx.symm
   have ht := hO.top_eq y hy hd' γ hγ
@@ -355,9 +368,9 @@ theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰
     exact hO.floor y hy hd' γ hγ b hi
   have hU : ∀ i (hi : i ≤ γ.data.top), buildingClass δ (γ.floorBlock hi) ∈ 𝒰 := fun i hi => hcut ⟨i, by omega⟩ hi ▸ (hOW hy).1 _
   refine ⟨ht, hcut, ?_, ?_⟩
-  · rw [pullΛ_eq_prod_cut hR hs hO hy hd' hγ (((hOW hy).2 γ hγ ht).isFloorProduct h hU)]
+  · rw [pullΛ_eq_prod_cut hR hs hO hy hd' hγ (((hOW hy).2 γ hγ ht).isFloorProduct hU)]
     exact if_congr Iff.rfl (Fintype.prod_equiv e _ _ fun b => by change _ = pullΛ R Λ (R.F (𝔤.cut S (e.symm (e b)) y)); rw [e.symm_apply_apply]) rfl
-  · rw [h.isSolutionFor_iff_floors]
+  · rw [((hOW hy).2 γ hγ ht).solution_iff]
     refine and_congr_right fun _ => ⟨fun h4 i => ?_, fun h4 i hi => ?_⟩
     · have hi : i.1 ≤ γ.data.top := by have := i.2; omega
       rw [hcut i hi, pullΛ_section hR hs Λ (hcut i hi)]
@@ -366,7 +379,7 @@ theorem exists_cut {α₀ : Building H 3 (δ.δ 0).δ} (hα : IsSolutionFor 𝒰
       rw [hcut ⟨i, by omega⟩ hi, pullΛ_section hR hs Λ (hcut ⟨i, by omega⟩ hi)] at h5
       exact h5
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end Consistent
 

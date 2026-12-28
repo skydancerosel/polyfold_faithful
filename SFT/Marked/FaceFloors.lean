@@ -24,6 +24,7 @@ open scoped Manifold ContDiff NNRat
 open GWMemoir GWMemoir.General Polyfold Polyfold.CylinderSobolev Polyfold.GroupoidalCategory Polyfold.SBLocalization
 open Polyfold.GroupoidalCategory.BanachFunctor Polyfold.StrongBundle Polyfold.Linearization15 Polyfold.MPolyfold
 open EpGroupoid StrongPolyfoldBundle SFT.Perturbation SFT.Orientation
+open SFT.ConsistentPerturbation (branchSum)
 
 noncomputable section
 
@@ -95,9 +96,9 @@ theorem floorValue_of_pos {o : PtOrientation R hn hR} {m : ℕ} (hm : 0 < m) {Θ
 open Classical in
 theorem floorValue_zero {o : PtOrientation R hn hR} {Θ : R.S.A.Obj → ℚ} {x : R.S.A.X.PObj.Level 1} (C : R.S.A.X.OrientedTameStructure 0 Θ (R.S.A.X.PObj.levelVal 1 x)) (η : EpForm R 0) (K : Set (BldSpace δ)) : floorValue Λ o C η K = if R.g (R.S.A.X.PObj.levelVal 1 x) ∈ K then ptValue Λ o η x else 0 := if_pos rfl
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ)
+variable (h : PerturbationOver R 𝒰 Λ)
 
 include h in
 /-- **The sum of the integrals over the sheets at a floor.** The set `K₀` contains the same points of the sheets as the preimage of `K`. -/
@@ -137,6 +138,6 @@ theorem sum_partInteg_eq {o : PtOrientation R hn hR} {a : BClass H} {V : Set R.S
     refine Finset.sum_congr rfl fun j _ => congrArg (fun t : ℝ => (C.σ j : ℝ) * t) ?_
     exact partInteg_of_pos (A := R.S.A.baseEP) hm (C.M j) (C.orient j) η x (ext fun y => and_congr_left fun hy => hK y (C.subset_U j hy))
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

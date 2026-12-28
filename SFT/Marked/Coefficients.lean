@@ -49,6 +49,13 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-! ## 1. The value of a form, for lists of ends -/
 
+/-- **The class `a` has good ends, and the lists `LN`, `LP` contain its negative and positive ends.** The class need not be connected. -/
+structure BClass.HasEndLists (par : orbits H → ZMod 2) (a : BClass H) (LN LP : List (OrbitsStar H)) : Prop where
+  goodN : GoodEnds par a.1.2.2.1
+  goodP : GoodEnds par a.1.2.2.2
+  eqN : a.1.2.2.1 = LN
+  eqP : a.1.2.2.2 = LP
+
 /-- **The class `a` is connected with good ends, and the lists `LN`, `LP` contain its negative and positive ends.** -/
 structure BClass.HasGoodLists (par : orbits H → ZMod 2) (a : BClass H) (LN LP : List (OrbitsStar H)) : Prop where
   conn : a.IsConn
@@ -57,6 +64,8 @@ structure BClass.HasGoodLists (par : orbits H → ZMod 2) (a : BClass H) (LN LP 
   eqN : a.1.2.2.1 = LN
   eqP : a.1.2.2.2 = LP
 
+theorem BClass.HasGoodLists.endLists {par : orbits H → ZMod 2} {a : BClass H} {LN LP : List (OrbitsStar H)} (h : a.HasGoodLists par LN LP) : a.HasEndLists par LN LP := ⟨h.goodN, h.goodP, h.eqN, h.eqP⟩
+
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0}
 
 variable (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0))
@@ -64,7 +73,7 @@ variable (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = d
 variable {a : BClass H} {LN LP LN' LP' : List (OrbitsStar H)} {k : ℤ}
 
 /-- Over the objects of the class there are decorations over the lists. -/
-theorem exists_numDeco_lists (hl : a.HasGoodLists 𝔉.orbPar LN LP) {x : R.S.A.Obj} (hx : x ∈ indexClassPart R 𝒰 a k) (T : ChartTriv R x) : ∃ e : NumDeco 𝔉.basePoint (T.bld x), e.HasLists LN LP := by
+theorem exists_numDeco_lists (hl : a.HasEndLists 𝔉.orbPar LN LP) {x : R.S.A.Obj} (hx : x ∈ indexClassPart R 𝒰 a k) (T : ChartTriv R x) : ∃ e : NumDeco 𝔉.basePoint (T.bld x), e.HasLists LN LP := by
   have h1 := hx.1.2
   rw [← buildingClass_bld T T.mem] at h1
   have h2 := mem_classSet_iff.1 h1
@@ -77,7 +86,7 @@ variable {hn hR 𝔉} in
 theorem IsListOrientation.eq_of {o o' : PtOrientation R hn hR} (hl : a.HasGoodLists 𝔉.orbPar LN LP) (ho : IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 a k) LN LP o) (ho' : IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 a k) LN LP o') :
     ∀ y ∈ indexClassPart R 𝒰 a k, ∀ hy, o' y hy = o y hy := fun y hy hys => by
   obtain ⟨T⟩ := ChartTriv.nonempty R y
-  obtain ⟨e, he⟩ := exists_numDeco_lists 𝔉 hl hy T
+  obtain ⟨e, he⟩ := exists_numDeco_lists 𝔉 hl.endLists hy T
   exact (ho' T T.mem hy hys e he).symm.trans (ho T T.mem hy hys e he)
 
 theorem nodup_ends {bp : orbits H → Q} {α : Building H 3 (δ.δ 0).δ} (d : Deco bp α) : (d.P ++ d.N).Nodup :=
@@ -88,18 +97,18 @@ namespace ConsistentPerturbation
 open Classical in
 /-- **The value of a form `η` of degree `m` on the solutions of index `m` in the class `a` with the lists `LN`, `LP` of ends**: `partValue` for the orientation which belongs to the lists. It is `0` if the class is not connected, if an end is bad, or if an odd orbit occurs twice at the ends of one sign. -/
 def classValue (a : BClass H) (LN LP : List (OrbitsStar H)) {m : ℕ} (η : EpForm R m) : ℝ :=
-  if hl : a.HasGoodLists 𝔉.orbPar LN LP then h.partValue (hn := hn) (hR := hR) (h.exists_orientation_lists hn hR 𝔉 a m hl.goodN hl.goodP LN LP).choose_spec.1 η else 0
+  if hl : a.HasGoodLists 𝔉.orbPar LN LP then h.over.partValue (hn := hn) (hR := hR) (h.over.exists_orientation_lists hn hR 𝔉 a m hl.goodN hl.goodP LN LP).choose_spec.1 η else 0
 
 /-- **The value does not depend on the chosen orientation.** -/
 theorem classValue_eq (hl : a.HasGoodLists 𝔉.orbPar LN LP) {m : ℕ} {o : PtOrientation R hn hR} (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (ho' : IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 a m) LN LP o) (η : EpForm R m) :
-    h.classValue hn hR 𝔉 a LN LP η = h.partValue ho η := by
+    h.classValue hn hR 𝔉 a LN LP η = h.over.partValue ho η := by
   rw [classValue, dif_pos hl]
-  exact h.partValue_congr ho _ (ho'.eq_of hl (h.exists_orientation_lists hn hR 𝔉 a m hl.goodN hl.goodP LN LP).choose_spec.2) η
+  exact h.over.partValue_congr ho _ (ho'.eq_of hl (h.over.exists_orientation_lists hn hR 𝔉 a m hl.goodN hl.goodP LN LP).choose_spec.2) η
 
 theorem classValue_smul {m : ℕ} (c : ℝ) (η : EpForm R m) : h.classValue hn hR 𝔉 a LN LP (c • η) = c * h.classValue hn hR 𝔉 a LN LP η := by
   unfold classValue
   split_ifs
-  · exact h.partValue_smul _ c η
+  · exact h.over.partValue_smul _ c η
   · exact (mul_zero c).symm
 
 /-- Two pairs of lists whose decorations differ by an order of sign `χ c`. -/
@@ -107,21 +116,21 @@ theorem classValue_order (hl : a.HasGoodLists 𝔉.orbPar LN LP) (hl' : a.HasGoo
     (hc : ∀ (α : Building H 3 (δ.δ 0).δ) (e : NumDeco 𝔉.basePoint α), e.HasLists LN LP → ∃ e' : NumDeco 𝔉.basePoint α, e'.HasLists LN' LP' ∧ e'.ray = e.ray ∧ open Classical in Weyl.koszulExp (Building.ptPar 𝔉.orbPar α) e.toDeco.ends e'.toDeco.ends = c)
     {m : ℕ} (η : EpForm R m) : h.classValue hn hR 𝔉 a LN' LP' η = (Weyl.χ c : ℝ) * h.classValue hn hR 𝔉 a LN LP η := by
   classical
-  obtain ⟨o, h1, h2⟩ := h.exists_orientation_lists hn hR 𝔉 a m hl.goodN hl.goodP LN LP
-  obtain ⟨o', h1', h2'⟩ := h.exists_orientation_lists hn hR 𝔉 a m hl'.goodN hl'.goodP LN' LP'
+  obtain ⟨o, h1, h2⟩ := h.over.exists_orientation_lists hn hR 𝔉 a m hl.goodN hl.goodP LN LP
+  obtain ⟨o', h1', h2'⟩ := h.over.exists_orientation_lists hn hR 𝔉 a m hl'.goodN hl'.goodP LN' LP'
   rw [h.classValue_eq hn hR 𝔉 hl h1 h2, h.classValue_eq hn hR 𝔉 hl' h1' h2']
   have key : ∀ y ∈ indexClassPart R 𝒰 a m, ∀ hy, o' y hy = o y hy ↔ c = 0 := fun y hy hys => by
     obtain ⟨T⟩ := ChartTriv.nonempty R y
-    obtain ⟨e, he⟩ := exists_numDeco_lists 𝔉 hl hy T
+    obtain ⟨e, he⟩ := exists_numDeco_lists 𝔉 hl.endLists hy T
     obtain ⟨e', he', hr, hk⟩ := hc _ e he
     have h3 := decoOrx_turn (centreContinuous_all hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint) T.mem hys (j := fun _ => 0) (hr.symm ▸ rayTurn_zero _ e.ray : RayTurn (T.bld y) (fun _ => 0) e.ray e'.ray)
     rw [h2 T T.mem hy hys e he, h2' T T.mem hy hys e' he', decoSign_zero, hk] at h3
     exact h3
   rcases (by decide : ∀ a : ZMod 2, a = 0 ∨ a = 1) c with rfl | rfl
   · rw [Weyl.χ_zero, Rat.cast_one, one_mul]
-    exact h.partValue_congr h1 h1' (fun y hy hys => (key y hy hys).2 rfl) η
+    exact h.over.partValue_congr h1 h1' (fun y hy hys => (key y hy hys).2 rfl) η
   · rw [Weyl.χ_one, Rat.cast_neg, Rat.cast_one, neg_one_mul]
-    exact h.partValue_neg h1 h1' (fun y hy hys he => one_ne_zero ((key y hy hys).1 he)) η
+    exact h.over.partValue_neg h1 h1' (fun y hy hys he => one_ne_zero ((key y hy hys).1 he)) η
 
 /-- **The exchange of two neighbours in the list of the negative ends** has the sign `(-1)^{|p| |q|}`. -/
 theorem classValue_swapN (s t : List (OrbitsStar H)) (p q : OrbitsStar H) {m : ℕ} (η : EpForm R m) :
@@ -172,7 +181,7 @@ theorem exists_solution_of_classValue {m : ℕ} {η : EpForm R m} (hv : h.classV
   · exact absurd rfl hv
   refine ⟨hl, ?_⟩
   by_contra hno
-  refine hv (h.partValue_eq_zero _ η fun x hx hpos => by_contra fun h0 => hno ?_)
+  refine hv (h.over.partValue_eq_zero _ η fun x hx hpos => by_contra fun h0 => hno ?_)
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
   obtain ⟨T⟩ := ChartTriv.nonempty R (R.S.A.X.PObj.levelVal 1 x)
   have h1 := class_bld T
@@ -204,7 +213,7 @@ theorem exists_solution_of_coefficient {w : List τ} (hv : h.coefficient hn hR �
   obtain ⟨h1, x, α, h2, h3, h4, h5, h6⟩ := h.exists_solution_of_classValue hn hR 𝔉 hv
   exact ⟨h1, α, h3, h4, h5, by_contra fun h7 => h6 (evalForm_eq_zero_of_card R Θ w x h2 h7)⟩
 
-theorem partValue_zero {o : PtOrientation R hn hR} (ho : IsOrOver (indexClassPart R 𝒰 a ((0 : ℕ) : ℤ)) o) (η : EpForm R 0) : h.partValue ho η = zeroSum 𝒰 Λ a o η := dif_neg (lt_irrefl 0)
+theorem partValue_zero {o : PtOrientation R hn hR} (ho : IsOrOver (indexClassPart R 𝒰 a ((0 : ℕ) : ℤ)) o) (η : EpForm R 0) : h.over.partValue ho η = zeroSum 𝒰 Λ a o η := dif_neg (lt_irrefl 0)
 
 /-- For the empty word the form is the constant `1` at the buildings without marked points. -/
 theorem evalForm_nil {x : R.S.A.X.PObj.Level 1} {α : Building H 3 (δ.δ 0).δ} (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α) (hm : α.data.mark = ∅) (v) : evalForm R Θ [] x v = 1 := by
@@ -222,21 +231,21 @@ include hS
 theorem bldValue_eq_count {α : Building H 3 (δ.δ 0).δ} (h1 : IsOrOver (indexClassPart R 𝒰 α.cls ((0 : ℕ) : ℤ)) o) (h2 : IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 α.cls ((0 : ℕ) : ℤ)) LN LP o) (hr : IsRigid R 𝒰 Λ α)
     (hη : ∀ x : R.S.A.X.PObj.Level 1, R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α → (η.1 x fun _ => 0) = 1) (d : Deco 𝔉.basePoint α) (hN' : d.N.map α.data.orbit = LN) (hP' : d.P.map α.data.orbit = LP) :
     bldValue Λ o η α = ((S.rigidCount h hn hR (isTameFredholm_rep hn hR).1 (moduliCompact hn δ) hN (indOdd_czParity hn hR)).σ α d : ℝ) := by
-  obtain ⟨x, hx⟩ := h.exists_level_obj hn hR hr.1.1
+  obtain ⟨x, hx⟩ := h.over.exists_level_obj hn hR hr.1.1
   obtain ⟨T⟩ := ChartTriv.nonempty R (R.S.A.X.PObj.levelVal 1 x)
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (class_bld T))
   have hys := smooth_of_solution h hR (isTameFredholm_rep hn hR).1 hr.1.1 hx
   have hd := Deco.Along.map f d
-  have h3 : repOr hn hR 𝔉 x T (d.map f) hys = o _ hys := h2 T T.mem (h.mem_zeroPart hn hR hr.1.1 hr.1.2 hx) hys (d.map f).num ⟨hd.orbits.1.trans hN', hd.orbits.2.trans hP'⟩
+  have h3 : repOr hn hR 𝔉 x T (d.map f) hys = o _ hys := h2 T T.mem (h.over.mem_zeroPart hn hR hr.1.1 hr.1.2 hx) hys (d.map f).num ⟨hd.orbits.1.trans hN', hd.orbits.2.trans hP'⟩
   have h4 : branchSum R Λ (signOf (repOr hn hR 𝔉) x T (d.map f)) = branchSum R Λ (ptSign o x) := Finset.sum_congr rfl fun L hL => congrArg (_ * ·) <| by
     rw [(signOf_rigid h hR (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) _ (hr.iso f) hys hL).1, h3, ptSign, dif_pos hys]
-  rw [CountSigns.rigidCount_eq_branchSum h hn hR hN hS hr d T f, h4, h.bldValue_eq h1 η hr.1.1 hr.1.2 hx, ptValue, hη x hx, mul_one]
+  rw [CountSigns.rigidCount_eq_branchSum h hn hR hN hS hr d T f, h4, h.over.bldValue_eq h1 η hr.1.1 hr.1.2 hx, ptValue, hη x hx, mul_one]
 
 theorem zeroSum_eq_count (h1 : IsOrOver (indexClassPart R 𝒰 a ((0 : ℕ) : ℤ)) o) (h2 : IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 a ((0 : ℕ) : ℤ)) LN LP o) (hc : a.IsConn) (ha : a.1.2.1 = 0)
     (hη : ∀ (x : R.S.A.X.PObj.Level 1) (α : Building H 3 (δ.δ 0).δ), R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ α → α.data.mark = ∅ → (η.1 x fun _ => 0) = 1)
     (D : ∀ z : Cl H 3 (δ.δ 0).δ, Deco 𝔉.basePoint z.out) (hD : ∀ z, z.out.cls = a → (D z).N.map z.out.data.orbit = LN ∧ (D z).P.map z.out.data.orbit = LP) :
     zeroSum 𝒰 Λ a o η = ((∑ᶠ z ∈ {z : Cl H 3 (δ.δ 0).δ | z.out.cls = a}, wt z.out * (S.rigidCount h hn hR (isTameFredholm_rep hn hR).1 (moduliCompact hn δ) hN (indOdd_czParity hn hR)).σ z.out (D z) : ℚ) : ℝ) := by
-  have hfin := h.finite_oneSolutions hn hR a
+  have hfin := h.over.finite_oneSolutions hn hR a
   refine (finsum_mem_eq_finite_toFinset_sum _ hfin).trans ?_
   rw [finsum_mem_eq_sum_of_inter_support_eq (t := hfin.toFinset) _ ?_, Rat.cast_sum]
   · refine Finset.sum_congr rfl fun z hz => ?_
@@ -253,7 +262,7 @@ theorem zeroSum_eq_count (h1 : IsOrOver (indexClassPart R 𝒰 a ((0 : ℕ) : �
 theorem coefficient_nil (hl : a.HasGoodLists 𝔉.orbPar LN LP) (ha : a.1.2.1 = 0)
     (D : ∀ z : Cl H 3 (δ.δ 0).δ, Deco 𝔉.basePoint z.out) (hD : ∀ z, z.out.cls = a → (D z).N.map z.out.data.orbit = LN ∧ (D z).P.map z.out.data.orbit = LP) :
     h.coefficient hn hR 𝔉 Θ hΘ a LN LP [] = ((∑ᶠ z ∈ {z : Cl H 3 (δ.δ 0).δ | z.out.cls = a}, wt z.out * (S.rigidCount h hn hR (isTameFredholm_rep hn hR).1 (moduliCompact hn δ) hN (indOdd_czParity hn hR)).σ z.out (D z) : ℚ) : ℝ) := by
-  obtain ⟨o, h1, h2⟩ := h.exists_orientation_lists hn hR 𝔉 a ((0 : ℕ) : ℤ) hl.goodN hl.goodP LN LP
+  obtain ⟨o, h1, h2⟩ := h.over.exists_orientation_lists hn hR 𝔉 a ((0 : ℕ) : ℤ) hl.goodN hl.goodP LN LP
   exact ((h.classValue_eq hn hR 𝔉 hl (m := 0) h1 h2 _).trans (h.partValue_zero hn hR h1 _)).trans
     (h.zeroSum_eq_count hn hR 𝔉 hN hS h1 h2 hl.conn ha (fun _ _ hx hm => evalForm_nil Θ hx hm _) D hD)
 
@@ -320,7 +329,7 @@ theorem ConsistentPerturbation.classIntegrals_c (hN : H.IsNondegenerate) {τ : T
     (ho : GoodEnds 𝔉.orbPar a.1.2.2.1 → GoodEnds 𝔉.orbPar a.1.2.2.2 → IsOrOver (indexClassPart R 𝒰 a (wordDeg d w)) o)
     (ho' : GoodEnds 𝔉.orbPar a.1.2.2.1 → GoodEnds 𝔉.orbPar a.1.2.2.2 → IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 a (wordDeg d w)) ((L a.1.2.2.1).map fun g => some g.1) ((L a.1.2.2.2).map fun g => some g.1) o) :
     (h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c a w =
-      if ha : a.IsConn ∧ a.1.2.1 = w.length ∧ GoodEnds 𝔉.orbPar a.1.2.2.1 ∧ GoodEnds 𝔉.orbPar a.1.2.2.2 then h.partValue (ho ha.2.2.1 ha.2.2.2) ⟨evalForm R Θ w, evalForm_mem_epForms R Θ hΘ w⟩ else 0 := by
+      if ha : a.IsConn ∧ a.1.2.1 = w.length ∧ GoodEnds 𝔉.orbPar a.1.2.2.1 ∧ GoodEnds 𝔉.orbPar a.1.2.2.2 then h.over.partValue (ho ha.2.2.1 ha.2.2.2) ⟨evalForm R Θ w, evalForm_mem_epForms R Θ hΘ w⟩ else 0 := by
   split_ifs with ha
   · exact h.classValue_eq hn hR 𝔉 ⟨ha.1, ha.2.2.1, ha.2.2.2, (hL _ ha.2.2.1.1).symm, (hL _ ha.2.2.2.1).symm⟩ _ (ho' ha.2.2.1 ha.2.2.2) _
   · by_contra hv

@@ -109,15 +109,15 @@ variable {hn hR 𝔉} in
 theorem bldValue_zero {α : Building H 3 (δ.δ 0).δ} {LN LP : List (OrbitsStar H)} {o : PtOrientation R hn hR} (h1 : IsOrOver (indexClassPart R 𝒰 α.cls ((0 : ℕ) : ℤ)) o) (h2 : IsListOrientation R hn hR 𝔉 (indexClassPart R 𝒰 α.cls ((0 : ℕ) : ℤ)) LN LP o) (hr : IsPoint R 𝒰 Λ α)
     {w : List τ} (hw : wordDeg d w = 0) (e : Deco 𝔉.basePoint α) (hN' : e.N.map α.data.orbit = LN) (hP' : e.P.map α.data.orbit = LP) :
     bldValue Λ o ⟨evalForm R Θ w, evalForm_mem_epForms R Θ hΘ w⟩ α = (h.markedCount hn hR 𝔉 α e : ℝ) * wordValue Θ w α := by
-  obtain ⟨x, hx⟩ := h.exists_level_obj hn hR hr.1
+  obtain ⟨x, hx⟩ := h.over.exists_level_obj hn hR hr.1
   obtain ⟨T⟩ := ChartTriv.nonempty R (R.S.A.X.PObj.levelVal 1 x)
   obtain ⟨f⟩ := buildingClass_eq.1 (hx.symm.trans (class_bld T))
   have hys := smooth_of_solution h hR (isTameFredholm_rep hn hR).1 hr.1 hx
   have hd := Deco.Along.map f e
-  have h3 : repOr hn hR 𝔉 x T (e.map f) hys = o _ hys := h2 T T.mem (h.mem_zeroPart hn hR hr.1 hr.2 hx) hys (e.map f).num ⟨hd.orbits.1.trans hN', hd.orbits.2.trans hP'⟩
+  have h3 : repOr hn hR 𝔉 x T (e.map f) hys = o _ hys := h2 T T.mem (h.over.mem_zeroPart hn hR hr.1 hr.2 hx) hys (e.map f).num ⟨hd.orbits.1.trans hN', hd.orbits.2.trans hP'⟩
   have h4 : branchSum R Λ (signOf (repOr hn hR 𝔉) x T (e.map f)) = branchSum R Λ (ptSign o x) := Finset.sum_congr rfl fun L hL => congrArg (_ * ·) <| by
     rw [(h.signOf_point (hr.iso f) hys (e.map f) hL).1, h3, ptSign, dif_pos hys]
-  rw [h.markedCount_eq hn hR 𝔉 (Or.inl hr) hd, h4, h.bldValue_eq h1 _ hr.1 hr.2 hx, ptValue]
+  rw [h.markedCount_eq hn hR 𝔉 (Or.inl hr) hd, h4, h.over.bldValue_eq h1 _ hr.1 hr.2 hx, ptValue]
   exact congrArg _ (evalForm_zero Θ R hw hx)
 
 variable (L : Multiset (OrbitsStar H) → List (Good H)) (hL : ∀ s, AllGood s → (((L s).map fun g => some g.1 : List (OrbitsStar H)) : Multiset (OrbitsStar H)) = s) (hN : H.IsNondegenerate)
@@ -144,14 +144,14 @@ theorem IsAdapted.orbits {L} {bp : orbits H → Q} {D : ∀ z : Cl H 3 (δ.δ 0)
 
 /-- **The integral over a class for a word of degree `0`** is the sum over the solutions with `ind D = 1` in the class of `1/#Aut` times the signed count times the value of `Ω_w`. -/
 theorem classIntegrals_c_zero {a : BClass H} (ha : a.IsConn) (gN : GoodEnds 𝔉.orbPar a.1.2.2.1) (gP : GoodEnds 𝔉.orbPar a.1.2.2.2) {w : List τ} (hw : wordDeg d w = 0) {D : ∀ z : Cl H 3 (δ.δ 0).δ, Deco 𝔉.basePoint z.out} (hD : IsAdapted L D) :
-    (h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c a w = ∑ z ∈ (h.finite_oneSolutions hn hR a).toFinset, (wt z.out : ℝ) * ((h.markedCount hn hR 𝔉 z.out (D z) : ℝ) * wordValue Θ w z.out) := by
-  obtain ⟨o, h1, h2⟩ := h.exists_orientation_lists hn hR 𝔉 a (wordDeg d w : ℤ) gN gP ((L a.1.2.2.1).map fun g => some g.1) ((L a.1.2.2.2).map fun g => some g.1)
+    (h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c a w = ∑ z ∈ (h.over.finite_oneSolutions hn hR a).toFinset, (wt z.out : ℝ) * ((h.markedCount hn hR 𝔉 z.out (D z) : ℝ) * wordValue Θ w z.out) := by
+  obtain ⟨o, h1, h2⟩ := h.over.exists_orientation_lists hn hR 𝔉 a (wordDeg d w : ℤ) gN gP ((L a.1.2.2.1).map fun g => some g.1) ((L a.1.2.2.2).map fun g => some g.1)
   have h1' := h1
   have h2' := @h2
   rw [hw] at h1' h2'
   refine (h.classValue_eq hn hR 𝔉 ⟨ha, gN, gP, (hL _ gN.1).symm, (hL _ gP.1).symm⟩ h1 h2 _).trans ?_
-  refine (dif_neg (by omega) : h.partValue h1 _ = zeroSum 𝒰 Λ a o _).trans ((finsum_mem_eq_finite_toFinset_sum _ (h.finite_oneSolutions hn hR a)).trans (Finset.sum_congr rfl fun z hz => ?_))
-  obtain ⟨rfl, hz'⟩ := (h.finite_oneSolutions hn hR _).mem_toFinset.1 hz
+  refine (dif_neg (by omega) : h.over.partValue h1 _ = zeroSum 𝒰 Λ a o _).trans ((finsum_mem_eq_finite_toFinset_sum _ (h.over.finite_oneSolutions hn hR a)).trans (Finset.sum_congr rfl fun z hz => ?_))
+  obtain ⟨rfl, hz'⟩ := (h.over.finite_oneSolutions hn hR _).mem_toFinset.1 hz
   obtain ⟨o1, o2⟩ := hD.orbits ((endsGood_iff (D z)).2 ⟨gN.1, gP.1⟩)
   rw [h.bldValue_zero Θ hΘ h1' h2' hz' hw (D z) o1 o2]
 
@@ -186,10 +186,10 @@ theorem sum_boundary_zero (hcl : ∀ i, ManifoldForm.extDeriv (Θ i) = 0) {b : B
     (hD : ∀ z : Cl H 3 (δ.δ 0).δ, z.out.cls = b → (D z).N.map z.out.data.orbit = LN ∧ (D z).P.map z.out.data.orbit = LP) :
     ∑ᶠ z ∈ boundaryClasses R 𝒰 Λ b, (wt z.out : ℝ) * ((h.markedCount hn hR 𝔉 z.out (D z) : ℝ) * wordValue Θ w z.out) = 0 := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
-  obtain ⟨o, h1, h2⟩ := h.exists_orientation_lists hn hR 𝔉 b 1 eN eP LN LP
+  obtain ⟨o, h1, h2⟩ := h.over.exists_orientation_lists hn hR 𝔉 b 1 eN eP LN LP
   obtain ⟨η, h3, h4⟩ := exists_closedForm Θ hΘ R hcl hw
   replace h4 := wordForm_values Θ R hw h4
-  choose X hX using fun z : boundaryClasses R 𝒰 Λ b => h.exists_level_obj hn hR z.2.2.1
+  choose X hX using fun z : boundaryClasses R 𝒰 Λ b => h.over.exists_level_obj hn hR z.2.2.1
   have hys := fun z : boundaryClasses R 𝒰 Λ b => smooth_of_solution h hR hF z.2.2.1 (hX z)
   rw [← finsum_set_coe_eq_finsum_mem (f := fun z => (wt z.out : ℝ) * ((h.markedCount hn hR 𝔉 z.out (D z) : ℝ) * wordValue Θ w z.out)), ← h.sum_outSign_form_eq_zero hR h1 η h3 X hX hys]
   refine finsum_congr fun z => ?_
@@ -341,10 +341,10 @@ theorem faceTerm_eq_pairs (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.b
     (∑ S : Finset (Fin w.length), ∑ M : Weyl.PMatch ((h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).LP a) ((h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).LN a') with M.dom.Nonempty ∧ (h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).joinCls a a' M = b,
       (-1 : ℝ) ^ (1 + wordDeg d (Weyl.restrictWord w Sᶜ)) * (-1 : ℝ) ^ shuffleExp d w (Weyl.placeColour S) * ((h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).faceWeight a a' M : ℝ) *
         ((h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c a (Weyl.restrictWord w S) * (h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c a' (Weyl.restrictWord w Sᶜ))) =
-      ∑ x ∈ (h.finite_oneSolutions hn hR a).toFinset ×ˢ (h.finite_oneSolutions hn hR a').toFinset, pairSum h hn hR 𝔉 Θ hN dec b w x.1.out x.2.out := by
+      ∑ x ∈ (h.over.finite_oneSolutions hn hR a).toFinset ×ˢ (h.over.finite_oneSolutions hn hR a').toFinset, pairSum h hn hR 𝔉 Θ hN dec b w x.1.out x.2.out := by
   obtain ⟨D, hD⟩ := exists_isAdapted L hL dec
-  have mem : ∀ x ∈ (h.finite_oneSolutions hn hR a).toFinset ×ˢ (h.finite_oneSolutions hn hR a').toFinset, (x.1.out.cls = a ∧ IsPoint R 𝒰 Λ x.1.out) ∧ x.2.out.cls = a' ∧ IsPoint R 𝒰 Λ x.2.out := fun x hx =>
-    ⟨(h.finite_oneSolutions hn hR a).mem_toFinset.1 (Finset.mem_product.1 hx).1, (h.finite_oneSolutions hn hR a').mem_toFinset.1 (Finset.mem_product.1 hx).2⟩
+  have mem : ∀ x ∈ (h.over.finite_oneSolutions hn hR a).toFinset ×ˢ (h.over.finite_oneSolutions hn hR a').toFinset, (x.1.out.cls = a ∧ IsPoint R 𝒰 Λ x.1.out) ∧ x.2.out.cls = a' ∧ IsPoint R 𝒰 Λ x.2.out := fun x hx =>
+    ⟨(h.over.finite_oneSolutions hn hR a).mem_toFinset.1 (Finset.mem_product.1 hx).1, (h.over.finite_oneSolutions hn hR a').mem_toFinset.1 (Finset.mem_product.1 hx).2⟩
   by_cases hg : (a.IsConn ∧ GoodEnds 𝔉.orbPar a.1.2.2.1 ∧ GoodEnds 𝔉.orbPar a.1.2.2.2) ∧ a'.IsConn ∧ GoodEnds 𝔉.orbPar a'.1.2.2.1 ∧ GoodEnds 𝔉.orbPar a'.1.2.2.2
   · obtain ⟨⟨ca, gN, gP⟩, ca', gN', gP'⟩ := hg
     rw [Finset.sum_congr rfl fun x hx => h.pairSum_cls hn hR 𝔉 Θ hΘ L hL hN dec g1 g2 w hD (mem x hx).1.2 (mem x hx).2.2 (mem x hx).1.1 (mem x hx).2.1 ca ca' gN.1 gP.1 gN'.1 gP'.1, ← Finset.mul_sum]
@@ -396,7 +396,7 @@ theorem faceIdentity_degree_zero (hcl : ∀ i, ManifoldForm.extDeriv (Θ i) = 0)
         ((h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c p.1 (Weyl.restrictWord w S) * (h.classIntegrals hn hR 𝔉 L hL hN Θ hΘ).c p.2 (Weyl.restrictWord w Sᶜ)) = 0 := by
   classical
   let dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α := fun α => (nonempty_numDeco (bp := 𝔉.basePoint) le_rfl (δ.δ 0).pos (δ.δ 0).lt 𝔉.isBase_basePoint α).some.toDeco
-  obtain ⟨o, ho, -⟩ := h.exists_orientation_lists hn hR 𝔉 b 1 eN eP [] []
+  obtain ⟨o, ho, -⟩ := h.over.exists_orientation_lists hn hR 𝔉 b 1 eN eP [] []
   have hfin := h.finite_boundaryClasses hR ho
   have hex : ∀ z : Cl H 3 (δ.δ 0).δ, ∃ x : Cl H 3 (δ.δ 0).δ × Cl H 3 (δ.δ 0).δ, z ∈ boundaryClasses R 𝒰 Λ b → IsPoint R 𝒰 Λ x.1.out ∧ IsPoint R 𝒰 Λ x.2.out ∧ IsJoin le_rfl (δ.δ 0).pos x.1.out x.2.out z.out := fun z => by
     by_cases hz : z ∈ boundaryClasses R 𝒰 Λ b
@@ -405,9 +405,9 @@ theorem faceIdentity_degree_zero (hcl : ∀ i, ManifoldForm.extDeriv (Θ i) = 0)
     · exact ⟨(z, z), fun h1 => absurd h1 hz⟩
   choose X hX using hex
   let f : Cl H 3 (δ.δ 0).δ → ℝ := fun z => (wt z.out : ℝ) * faceValue Θ hN (h.markedWeight hn hR 𝔉) dec b w z.out
-  have key : ∀ p : BClass H × BClass H, ∑ x ∈ (h.finite_oneSolutions hn hR p.1).toFinset ×ˢ (h.finite_oneSolutions hn hR p.2).toFinset, pairSum h hn hR 𝔉 Θ hN dec b w x.1.out x.2.out =
+  have key : ∀ p : BClass H × BClass H, ∑ x ∈ (h.over.finite_oneSolutions hn hR p.1).toFinset ×ˢ (h.over.finite_oneSolutions hn hR p.2).toFinset, pairSum h hn hR 𝔉 Θ hN dec b w x.1.out x.2.out =
       ∑ z ∈ hfin.toFinset, if ((X z).1.out.cls, (X z).2.out.cls) = p then f z else 0 := fun p => by
-    have e : ∀ x ∈ (h.finite_oneSolutions hn hR p.1).toFinset ×ˢ (h.finite_oneSolutions hn hR p.2).toFinset, _ := fun x hx => h.pairSum_eq_sum hn hR 𝔉 Θ hN dec hb w hfin X (fun z hz => (hX z hz).2.2) (v := x.1) (u := x.2) ((h.finite_oneSolutions hn hR p.1).mem_toFinset.1 (Finset.mem_product.1 hx).1).2 ((h.finite_oneSolutions hn hR p.2).mem_toFinset.1 (Finset.mem_product.1 hx).2).2
+    have e : ∀ x ∈ (h.over.finite_oneSolutions hn hR p.1).toFinset ×ˢ (h.over.finite_oneSolutions hn hR p.2).toFinset, _ := fun x hx => h.pairSum_eq_sum hn hR 𝔉 Θ hN dec hb w hfin X (fun z hz => (hX z hz).2.2) (v := x.1) (u := x.2) ((h.over.finite_oneSolutions hn hR p.1).mem_toFinset.1 (Finset.mem_product.1 hx).1).2 ((h.over.finite_oneSolutions hn hR p.2).mem_toFinset.1 (Finset.mem_product.1 hx).2).2
     rw [Finset.sum_congr rfl e, Finset.sum_comm]
     refine Finset.sum_congr rfl fun z hz => ?_
     obtain ⟨r1, r2, -⟩ := hX z (hfin.mem_toFinset.1 hz)

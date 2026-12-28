@@ -134,9 +134,9 @@ theorem sheetValue_eq_sheetSum {m : ℕ} (hm : 0 < m) {Θ : R.S.A.Obj → ℚ} {
     sheetValue C η K = OrientedTameStructure.sheetSum ((R.S.A.baseEP.epFormsInftyEval m).sheetIntegration hm) C (R.S.A.baseEP.epFormsInftyOf m 0 η) (R.g ⁻¹' K) :=
   Finset.sum_congr rfl fun i _ => congrArg (fun t : ℝ => (C.σ i : ℝ) * t) (FormEval.msInteg_eq_integ hm (hS i) (C.orient i) _ ((isMeas_preimage_g C hK i).inter (SheetNullSets.isMeasIn_self _)))
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V V' W : Set R.S.A.Obj}
+variable (h : PerturbationOver R 𝒰 Λ) {a : BClass H} {m : ℕ} {o o' : PtOrientation R hn hR} {V V' W : Set R.S.A.Obj}
 
 set_option maxHeartbeats 4000000 in
 include h in
@@ -255,6 +255,6 @@ theorem sum_sheets_hat {x x' : R.S.A.Obj} (hWa : W ⊆ classPart R 𝒰 a) {C : 
   obtain ⟨y', rfl⟩ : ∃ y', R.S.A.X.PObj.levelVal 1 y' = w' := ⟨R.S.A.X.PObj.levelMk 1 _ (mem_iInter.1 hs' 1), R.S.A.X.PObj.levelVal_levelMk 1 _ _⟩
   exact h.sum_sheets_mor hWa hC hC' _ h3.symm h4.symm hs hs' hi₀ hj₀ he (fun α hα => R.S.A.X.tangentMor_srcInv φ hw hα) F
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

@@ -35,9 +35,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} {hn : 2 ≤ n} {hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions}
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR}
+variable (h : PerturbationOver R 𝒰 Λ) {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR}
 
 /-- The signed measure of a form of degree `m > 0` on the solutions of index `m` in the class `a`. -/
 def partSigned (hm : 0 < m) (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η : EpForm R m) :=
@@ -58,7 +58,12 @@ theorem partMeasure_univ (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η : EpF
   · rfl
   · exact finsum_mem_congr (Set.ext fun z => ⟨fun h => h.1, fun h => ⟨h, mem_univ _⟩⟩) fun _ _ => rfl
 
-end ConsistentPerturbation
+end PerturbationOver
+
+/-- The measure `PerturbationOver.partMeasure` for a consistent perturbation. -/
+abbrev ConsistentPerturbation.partMeasure (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR} (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η : EpForm R m) (K : Set (BldSpace δ)) : ℝ := h.over.partMeasure ho η K
+
+theorem ConsistentPerturbation.partMeasure_univ (h : ConsistentPerturbation R 𝒰 Λ) {a : BClass H} {m : ℕ} {o : PtOrientation R hn hR} (ho : IsOrOver (indexClassPart R 𝒰 a m) o) (η : EpForm R m) : h.partMeasure ho η univ = h.partValue ho η := h.over.partMeasure_univ ho η
 
 /-- **The orientations for chosen lists of the ends**, over the parts of all classes with good ends. -/
 structure ClassOrientations (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (L : Multiset (OrbitsStar H) → List (Good H)) where
@@ -88,6 +93,15 @@ def joinSet (a a' : BClass H) (K K' : Set (BldSpace δ)) : Set (BldSpace δ) :=
 def faceMeasure (b : BClass H) (eN : GoodEnds 𝔉.orbPar b.1.2.2.1) (eP : GoodEnds 𝔉.orbPar b.1.2.2.2) (w : List τ) (hm : 0 < wordDeg d w) :
     @SignedMeasure (R.S.A.baseEP.bdOver (indexClassPart R 𝒰 b (wordDeg d w + 1 : ℕ)) (modelTheta R Λ)) (R.S.A.baseEP.bdSigma (wordDeg d w) (indexClassPart R 𝒰 b (wordDeg d w + 1 : ℕ)) (modelTheta R Λ)) :=
   h.boundaryMeasure hm subset_rfl (𝒪.isOr b _ eN eP) (h.isCompact_support_index hR (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 _) (evalClass R Θ hΘ w)
+
+/-- The boundary measure of `Ω_w` on the solutions of the class `b` of index `1 + deg w`, for a perturbation over an open set. -/
+def faceMeasureOver (h : PerturbationOver R 𝒰 Λ) (b : BClass H) (eN : GoodEnds 𝔉.orbPar b.1.2.2.1) (eP : GoodEnds 𝔉.orbPar b.1.2.2.2) (w : List τ) (hm : 0 < wordDeg d w) :
+    @SignedMeasure (R.S.A.baseEP.bdOver (indexClassPart R 𝒰 b (wordDeg d w + 1 : ℕ)) (modelTheta R Λ)) (R.S.A.baseEP.bdSigma (wordDeg d w) (indexClassPart R 𝒰 b (wordDeg d w + 1 : ℕ)) (modelTheta R Λ)) :=
+  h.boundaryMeasure hm subset_rfl (𝒪.isOr b _ eN eP) (h.isCompact_support_index hR (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 _) (evalClass R Θ hΘ w)
+
+/-- **The buildings with two floors `v`, `u` with `[v] ∈ K` and `[u] ∈ K'`**, `v` below `u`. The floors are taken without their trivial cylinders, and they need not be connected. -/
+def floorPairSet (K K' : Set (BldSpace δ)) : Set (BldSpace δ) :=
+  {z | ∃ α : Building H 3 (δ.δ 0).δ, z = buildingClass δ α ∧ StdCyl α ∧ α.data.top = 1 ∧ (∀ h0 : 0 ≤ α.data.top, buildingClass δ (α.floorBlock h0) ∈ K) ∧ ∀ h1 : 1 ≤ α.data.top, buildingClass δ (α.floorBlock h1) ∈ K'}
 
 /-- The part of the boundary over a set of buildings. -/
 def bdPart (R : CRRep δ) (𝒰 : Set (BldSpace δ)) (Λ : FormSpace δ → ℚ≥0) (b : BClass H) (m : ℕ) (Z : Set (BldSpace δ)) : Set (R.S.A.baseEP.bdOver (indexClassPart R 𝒰 b (m + 1 : ℕ)) (modelTheta R Λ)) := {q | R.S.γ q.1 ∈ Z}

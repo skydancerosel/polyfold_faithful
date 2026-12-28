@@ -12,7 +12,7 @@ Let `x` lie over a solution `join v u M` with two floors, let `cut_u`, `cut_v` b
 invariant under the morphisms. In the charts around `x_u = cut_u(x)`, `x_v = cut_v(x)` the decorations are continued, and `chartOr` is the orientation for the continued decorations. It is continuous.
 
 * `exists_mor_repOr_chartOr`: an isomorphism from the building over `z` to the one over `y'` belongs to a morphism `y' → z`, which carries the orientation for the image of a continued decoration to `chartOr`;
-* **`ConsistentPerturbation.eventually_isBranchProduct_deco`**: at all solutions `a` of the face near `x` the weighted oriented branches are the products of those at `cut_u(a)` and `cut_v(a)`, with the orientations `chartOr` and the sign `(-1)^{ind u} · faceSign`, which is the same at all `a`, through the derivatives of the cut maps followed by the derivatives of automorphisms of `cut_u(a)` and `cut_v(a)`. Through the derivatives of the cut maps alone this holds with this sign or the opposite one.
+* **`PerturbationOver.eventually_isBranchProduct_deco`**: at all solutions `a` of the face near `x` the weighted oriented branches are the products of those at `cut_u(a)` and `cut_v(a)`, with the orientations `chartOr` and the sign `(-1)^{ind u} · faceSign`, which is the same at all `a`, through the derivatives of the cut maps followed by the derivatives of automorphisms of `cut_u(a)` and `cut_v(a)`. Through the derivatives of the cut maps alone this holds with this sign or the opposite one.
 
 If the automorphisms of `cut_u(a)` and `cut_v(a)` act trivially on the images of `T^R_aX`, the first relation is the one for the cut maps: `IsBranchProduct.congr`.
 -/
@@ -41,7 +41,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0}
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
+variable (h : PerturbationOver R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
 
 /-! ## 1. Morphisms and continued decorations -/
 
@@ -70,7 +70,7 @@ theorem tangentMorCLE_comp_inv {y y₁ y₂ : R.S.A.X.PObj.Level 1} {ρ σ : R.S
 
 /-! ## 2. The solutions of the face near `x` -/
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {Φ : Q → ι → ℝ} {v u : Building H 3 (δ.δ 0).δ} {hv : v.data.top = 0} {hu : u.data.top = 0} {M : PMatching v u} {x : R.S.A.X.PObj.Level 1} {𝒥 : Type} {T : ChartTriv R (R.S.A.X.PObj.levelVal 1 x)}
   {xb : 𝒥 → R.S.A.X.PObj.Level 1} {Tb : ∀ b, ChartTriv R (R.S.A.X.PObj.levelVal 1 (xb b))} {𝔤 : VarGerm R.S.A x xb fun _ : CylPt (T.bld (R.S.A.X.PObj.levelVal 1 x)) => valSp ι} {S : ScOperator 𝔤.c.φ.model.E 𝔤.V} {e : 𝒥 ≃ Fin ((join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M).data.top + 1)}
@@ -83,7 +83,7 @@ a neighbourhood of `x` which belongs to the lists of the orbits at `N_u' N_v` an
 Then for all solutions `a` near `x` with `d(a) = 1`:
 (1) there are automorphisms `φ_u`, `φ_v` of `cut_u(a)`, `cut_v(a)`, such that the weighted oriented branches at `a` are the products of those at `cut_u(a)`, `cut_v(a)` through `Tφ_u ∘ T cut_u`, `Tφ_v ∘ T cut_v`, with the sign `(-1)^k · faceSign`, `k = ind u`; the sign is the same at all `a`;
 (2) through `T cut_u`, `T cut_v` they are the products with this sign or the opposite one. -/
-theorem eventually_isBranchProduct_deco (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (𝒜 : Ambient J Φ) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
+theorem eventually_isBranchProduct_deco (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (𝒜 : Ambient J Φ) (nu : ∀ z, ¬ u.data.IsTrivialCyl z) (hα : IsSolutionFor 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hsp : SplitsAtFloors 𝒰 Λ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M))
     (hx : R.g (R.S.A.X.PObj.levelVal 1 x) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M)) (hS : 𝔤.IsCut S) (hO : CutsOn 𝔤 S (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv hu M) e O) (hbv : (e bv).1 = 0) (hbu : (e bu).1 = 1)
     (hT : ∀ w ∈ 𝔤.U, 𝔤.pt w ∈ T.V) (hTb : ∀ b, ∀ w ∈ 𝔤.U, 𝔤.ptb b w ∈ (Tb b).V) {d : Deco 𝔉.basePoint v} {d' : Deco 𝔉.basePoint u} {fv : Building.Iso v ((Tb bv).bld (R.S.A.X.PObj.levelVal 1 (xb bv)))} {fu : Building.Iso u ((Tb bu).bld (R.S.A.X.PObj.levelVal 1 (xb bu)))}
     (hc : CarriesDeco M d d' T Tb 𝔤 bv bu fv fu) {V : Set R.S.A.Obj} (hV : IsOpen V) (hxV : R.S.A.X.PObj.levelVal 1 x ∈ V)
@@ -99,7 +99,7 @@ theorem eventually_isBranchProduct_deco (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (
           (tangentMapOnCLM (hS.isScSmoothOn_cut bv) hyS hyv : R.S.A.X.PObj.tangentFiber y →ₗ[ℝ] R.S.A.X.PObj.tangentFiber yv) (o _ hs) (chartOr hn hR 𝔉 (Tb bu) (Tb bu).mem (d'.map fu) _ hsu) (chartOr hn hR 𝔉 (Tb bv) (Tb bv).mem (d.map fv) _ hsv) s := by
   obtain ⟨hF, hft⟩ := isTameFredholm_rep hn hR
   have hs₀ : IsSection R.S.A.P R.F := hF.1.1.1
-  have hfl := h.isSolutionFor_iff_floors.1 hα
+  have hfl := hsp.self.solution_iff.1 hα
   have hdx : R.S.A.X.PObj.degIndex (R.S.A.X.PObj.levelVal 1 x) = 1 := degIndex_eq_top hx
   have hcut : ∀ {b : 𝒥} {N : Set R.S.A.Obj}, IsOpen N → R.S.A.X.PObj.levelVal 1 (xb b) ∈ N → ∀ᶠ a in 𝓝 (R.S.A.X.PObj.levelVal 1 x), 𝔤.cut S b a ∈ N := fun {b N} hN hb =>
     ((hS.isScSmoothOn_cut b).continuousOn.continuousAt ((𝔤.isOpen_cutDom S).mem_nhds (𝔤.mem_cutDom S))).eventually (by rw [VarGerm.cut_center]; exact hN.mem_nhds hb)
@@ -112,24 +112,27 @@ theorem eventually_isBranchProduct_deco (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (
     exact key _ _ hbu
   have hzi : R.S.A.X.PObj.levelVal 1 (xb bu) ∈ indexPart R.S.A R.F ((k : ℤ) - 1) := (mem_indexPart_iff (admitsBumpFunctions_rep R) hft (h.exists_level hR hF hus hzu).choose_spec.2.1).2 (h.isIndexAt_of_hasInd hR hF hus hk hzu)
   have hU : ∀ᶠ a in 𝓝 (R.S.A.X.PObj.levelVal 1 x), R.g a ∈ 𝒰 := (R.isOpen_over h.isOpen).mem_nhds (show R.g _ ∈ 𝒰 from hx ▸ hα.1)
-  filter_upwards [hS.eventually_pt, hO.isOpen.mem_nhds hO.mem, hV.mem_nhds hxV, hcut (isOpen_indexPart _) hzi, hU] with a h1 haO haV hai haU hda hpos y yu yv hy hyS hyu hyv hs hsu hsv
+  filter_upwards [hS.eventually_pt, hO.isOpen.mem_nhds hO.mem, hV.mem_nhds hxV, hcut (isOpen_indexPart _) hzi, hU, hsp.eventually_splits hx] with a h1 haO haV hai haU hsa hda hpos y yu yv hy hyS hyu hyv hs hsu hsv
   subst hy
   have hsol : ∀ γ : Building H 3 (δ.δ 0).δ, R.g (R.S.A.X.PObj.levelVal 1 y) = buildingClass δ γ → IsSolutionFor 𝒰 Λ γ := fun γ hγ => ⟨hγ ▸ haU, by rw [← pullΛ_section hR hs₀ Λ hγ]; exact hpos⟩
   have hw : 𝔤.coord S (R.S.A.X.PObj.levelVal 1 y) ∈ 𝔤.U := h1.1.2
   have hpt : 𝔤.pt (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y)) = R.S.A.X.PObj.levelVal 1 y := h1.2 (hda.trans hdx.symm)
-  have hcyl : (T.bld (𝔤.pt (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y)))).CylHolomorphic := (h.isSolutionFor_iff_floors.1 (hsol _ ((congrArg R.g hpt.symm).trans (buildingClass_bld T (hT _ hw)).symm))).1
+  have hcyl : (T.bld (𝔤.pt (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y)))).CylHolomorphic := by
+    have h3 := (congrArg R.g hpt.symm).trans (buildingClass_bld T (hT _ hw)).symm
+    exact ((hsa _ h3 ((degIndex_eq_top h3).symm.trans hda)).self.solution_iff.1 (hsol _ h3)).1
   -- the continued decorations at `a`
   obtain ⟨d₁, p₁⟩ := ChartTriv.exists_par (T := Tb bv) (𝔤.ptb bv (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y))) (d.map fv)
   obtain ⟨d₁', p₁'⟩ := ChartTriv.exists_par (T := Tb bu) (𝔤.ptb bu (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y))) (d'.map fu)
   obtain ⟨hv₁, hu₁, M₁, nv₁, nu₁, ⟨f₁⟩, hd₁, hsgn, l1, l2, l3, l4⟩ := hc _ hw hcyl d₁ d₁' p₁ p₁'
   have hγ : R.g (R.S.A.X.PObj.levelVal 1 y) = buildingClass δ (join le_rfl (δ.δ 0).pos (δ.δ 0).lt hv₁ hu₁ M₁) := ((congrArg R.g hpt.symm).trans (buildingClass_bld T (hT _ hw)).symm).trans (buildingClass_eq.2 ⟨f₁.symm⟩)
   have hα₁ := hsol _ hγ
-  have hfl₁ := h.isSolutionFor_iff_floors.1 hα₁
+  have hsp₁ := hsa _ hγ rfl
+  have hfl₁ := hsp₁.self.solution_iff.1 hα₁
   have hk₁ : HasInd R ((Tb bu).bld (𝔤.ptb bu (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y)))) k := by
     have hus₁ : IsSolutionFor 𝒰 Λ ((Tb bu).bld (𝔤.ptb bu (𝔤.coord S (R.S.A.X.PObj.levelVal 1 y)))) := (hfl₁.2 1 le_rfl).iso (floorBlock_join_upp hv₁ hu₁ M₁ nu₁)
     have h3 := (buildingClass_bld (Tb bu) (hTb bu _ hw)).symm
     exact ⟨_, h3, isIndexAt_of_mem_indexPart hai (h.exists_level hR hF hus₁ h3).choose_spec.2.1⟩
-  obtain ⟨𝒥', h𝒥', T', xb', Tb', 𝔤', e', S', hS', O', bv', bu', -, -, hO', -, hred, hdeg, hbv', hbu', -, h2⟩ := h.exists_isBranchProduct hn hR 𝔉 𝒜 hv₁ hu₁ M₁ nv₁ nu₁ hα₁ hγ
+  obtain ⟨𝒥', h𝒥', T', xb', Tb', 𝔤', e', S', hS', O', bv', bu', -, -, hO', -, hred, hdeg, hbv', hbu', -, h2⟩ := h.exists_isBranchProduct hn hR 𝔉 𝒜 hv₁ hu₁ M₁ nv₁ nu₁ hα₁ hsp₁ hγ
   obtain ⟨fv', fu', e₁, hN, hP, h3⟩ := h2 d₁ d₁' hd₁
   obtain ⟨σu, hσu, iu, ju, ku⟩ := hO.exists_mor_tangentMap_cut hO' hS hS' haO (hda.trans hdx.symm) hred hdeg (hbu.trans hbu'.symm) hyS hyu
   obtain ⟨σv, hσv, iv, jv, kv⟩ := hO.exists_mor_tangentMap_cut hO' hS hS' haO (hda.trans hdx.symm) hred hdeg (hbv.trans hbv'.symm) hyS hyv
@@ -164,6 +167,6 @@ theorem eventually_isBranchProduct_deco (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (
   · have h5 := h4.of_mor hF (hasScPlusSectionsThrough_rep R) isWFunctor_pullΛ hσu hσv iu ju iv jv (hx₀ := hsu) (hx₁ := hsv) (hlin bu') (hlin bv') ku kv
     exact h5.exists_sign _ _
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

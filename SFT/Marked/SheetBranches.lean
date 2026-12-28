@@ -11,7 +11,7 @@ local branching structure of `Λ ∘ f` which is described by kernels.
 
 * `OrientedTameStructure.sum_sheets_eq`, **`exists_branch_of_sheet`**: every `T_y(Mᵢ, oᵢ)` is `(ker L, o_L)` for a branch `L`, and the weights agree;
 * `OrientedTameStructure.sum_boundarySheets_eq`, **`exists_branch_of_boundarySheet`**: the same for the boundary sheets `∂₁Mᵢ` with the boundary orientation and `ker L ∩ T^R_yX`, where `L` has reduced codimension one;
-* **`ConsistentPerturbation.exists_branch_sheet`**, **`exists_branch_boundarySheet`**, `sum_sheet_weights`, `sum_boundarySheet_weights`: these for the solutions of a consistent perturbation, for all indices.
+* **`PerturbationOver.exists_branch_sheet`**, **`exists_branch_boundarySheet`**, `sum_sheet_weights`, `sum_boundarySheet_weights`: these for the solutions of a consistent perturbation, for all indices.
 -/
 
 set_option autoImplicit false
@@ -137,9 +137,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {H : StableHamiltonian E Q n} {J : H.CompatibleJ} [T2Space Q] [CompactSpace Q] [HasProperEmbedding E Q] {δ : WeightSequence J}
   {R : CRRep δ} {𝒰 : Set (BldSpace δ)} {Λ : FormSpace δ → ℚ≥0} {a : BClass H}
 
-namespace ConsistentPerturbation
+namespace PerturbationOver
 
-variable (h : ConsistentPerturbation R 𝒰 Λ) {hF : R.S.A.E.IsScFredholmSectionFunctor R.F} (hft : R.S.A.B.IsScFredholmSectionTame R.F) {hsec : R.S.A.B.HasScPlusSectionsThrough}
+variable (h : PerturbationOver R 𝒰 Λ) {hF : R.S.A.E.IsScFredholmSectionFunctor R.F} (hft : R.S.A.B.IsScFredholmSectionTame R.F) {hsec : R.S.A.B.HasScPlusSectionsThrough}
   {o : ∀ y (hy : y ∈ R.S.A.X.PObj.smoothSet), Orx R.F hF.2 y hy} {V : Set R.S.A.Obj} (hV : V ⊆ classPart R 𝒰 a) {x : R.S.A.X.PObj.Level 1} (hys : R.S.A.X.PObj.levelVal 1 x ∈ R.S.A.X.PObj.smoothSet)
 
 include h hft hV in
@@ -218,6 +218,6 @@ theorem sum_boundarySheet_weights {j : C.ι} (hy : R.S.A.X.PObj.levelVal 1 x ∈
 
 end Boundary
 
-end ConsistentPerturbation
+end PerturbationOver
 
 end SFT

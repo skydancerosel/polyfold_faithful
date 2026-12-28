@@ -1,6 +1,7 @@
 import SFT.Marked.SheetImage
 import SFT.Marked.FloorTangent
 import Polyfold.Chapter9.BoundarySheets
+import SFT.Marked.FloorSplits
 
 /-!
 # The sheets of a branched ep-subgroupoid as sheets in a chart, and their images under cut maps
@@ -296,7 +297,7 @@ theorem ConsistentPerturbation.exists_isSheetMap_cut (h : ConsistentPerturbation
             ∀ (ψ : Fin 2 → MChart R.S.A.Obj) (hψ : ∀ i, R.S.A.X.PObj.IsChart (ψ i)), (∀ i, cut i (R.S.A.X.PObj.levelVal 1 x) ∈ (ψ i).source) →
               ∃ V, IsOpen V ∧ R.S.A.X.PObj.levelVal 1 x ∈ V ∧ V ⊆ O ∧ ∃ c : R.S.A.X.PObj.GraphChart k (N ∩ V),
                 IsSheetMap c (fun a => (ψ 0 (cut 0 a), ψ 1 (cut 1 a))) fun v => (chartVec (hψ 0) (tangentMapOn (hc 0) v), chartVec (hψ 1) (tangentMapOn (hc 1) v)) := by
-  obtain ⟨O, hxO, cut, xb, hc, hxb, h1, h2⟩ := h.exists_ker_equiv hn hR hα ht hx
+  obtain ⟨O, hxO, cut, xb, hc, hxb, h1, h2⟩ := h.over.exists_ker_equiv hn hR hα (h.splitsAtFloors hR (isTameFredholm_rep hn hR).1 hα) ht hx
   let e : Fin 2 → Fin (α.data.top + 1) := Fin.cast (by rw [ht])
   have he : ∀ i, ∃ j, e j = i := fun i => ⟨Fin.cast (by rw [ht]) i, rfl⟩
   refine ⟨O, fun i => cut (e i), fun i => hc (e i), hxO, fun y hy hd γ hγ i hi => h1 y hy (hd.trans ht.symm) γ hγ (e i) hi, fun L hL k N hN hxN hT ψ hψ hψx => ?_⟩
