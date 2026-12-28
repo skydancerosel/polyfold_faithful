@@ -1428,6 +1428,8 @@ import SFT.Marked.NullVectors
 import SFT.Marked.OrientedProduct
 import SFT.Marked.ProductSheet
 import SFT.Marked.SheetCompare
+import SFT.Marked.SheetFamilyImage
+import SFT.Marked.SheetImage
 import SFT.Marked.StokesFaces
 import SFT.Marked.StokesOver
 import SFT.Marked.StokesOverExample
