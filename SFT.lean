@@ -687,6 +687,7 @@ import SFT.Compactness.AvoidingDiscs
 import SFT.Compactness.BuildingGradient
 import SFT.Compactness.CylinderPoints
 import SFT.Compactness.LargeDiscs
+import SFT.Compactness.LevelOrder
 import SFT.Compactness.LimitData
 import SFT.Compactness.LoopNear
 import SFT.Compactness.NeckSurgery
@@ -980,8 +981,10 @@ import SFT.Invariance.FibreSection
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
+import SFT.Invariance.FloorGermAssembly
 import SFT.Invariance.FloorGermCompare
 import SFT.Invariance.FloorGermCyl
+import SFT.Invariance.FloorGermRead
 import SFT.Invariance.FloorGermShift
 import SFT.Invariance.FloorGermStab
 import SFT.Invariance.FloorGermTransfer
@@ -1254,6 +1257,7 @@ import SFT.Orientation.CentreEmbedding
 import SFT.Orientation.CentreEmbeddingChange
 import SFT.Orientation.CentreFamily
 import SFT.Orientation.CentreFloor
+import SFT.Orientation.CentreFloorIso
 import SFT.Orientation.CentreForms
 import SFT.Orientation.CentreGlue
 import SFT.Orientation.CentreLaws
@@ -1267,6 +1271,7 @@ import SFT.Orientation.CentreParam
 import SFT.Orientation.CentreRead
 import SFT.Orientation.CentreRelated
 import SFT.Orientation.CentreSplit
+import SFT.Orientation.CentreStab
 import SFT.Orientation.CentreTrue
 import SFT.Orientation.CentreTwist
 import SFT.Orientation.CentreZ
@@ -1280,6 +1285,7 @@ import SFT.Orientation.ChartCylinders
 import SFT.Orientation.ChartFloorForm
 import SFT.Orientation.ChartFloors
 import SFT.Orientation.ChartIndep
+import SFT.Orientation.ChartLetters
 import SFT.Orientation.ChartLocal
 import SFT.Orientation.ChartRoot
 import SFT.Orientation.CoefLimit
@@ -1340,6 +1346,8 @@ import SFT.Orientation.FaceCentre
 import SFT.Orientation.FaceCentreRead
 import SFT.Orientation.FaceChartPar
 import SFT.Orientation.FaceCommonTransport
+import SFT.Orientation.FaceConditions
+import SFT.Orientation.FaceConditionsGluing
 import SFT.Orientation.FaceCoord
 import SFT.Orientation.FaceData
 import SFT.Orientation.FaceExample
@@ -1436,6 +1444,7 @@ import SFT.Orientation.JoinDeco
 import SFT.Orientation.JoinWords
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.KeptPoints
+import SFT.Orientation.LevelIndex
 import SFT.Orientation.LevelShear
 import SFT.Orientation.LimitDeco
 import SFT.Orientation.LimitOrientation
