@@ -1417,8 +1417,13 @@ import SFT.LoopConjugation
 import SFT.LoopDerivative
 import SFT.LoopOperator
 import SFT.Marked.AltWord
+import SFT.Marked.BranchCentre
+import SFT.Marked.BranchNearby
+import SFT.Marked.BranchProduct
+import SFT.Marked.BranchTransport
 import SFT.Marked.ClassPieces
 import SFT.Marked.Coefficients
+import SFT.Marked.CutCompare
 import SFT.Marked.CutInjective
 import SFT.Marked.CutMap
 import SFT.Marked.CutTangent
@@ -1437,6 +1442,7 @@ import SFT.Marked.InteriorFull
 import SFT.Marked.InteriorMeasure
 import SFT.Marked.LocalProduct
 import SFT.Marked.MarkedSigns
+import SFT.Marked.NearbyJoin
 import SFT.Marked.NullVectors
 import SFT.Marked.OrientedProduct
 import SFT.Marked.PartValue
