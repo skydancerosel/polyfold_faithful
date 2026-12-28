@@ -684,11 +684,16 @@ import SFT.Building.VaryGluingLifts
 import SFT.Building.VisiblePoints
 import SFT.Compactness.AddedPoints
 import SFT.Compactness.AreaCylinder
+import SFT.Compactness.AreaGap
 import SFT.Compactness.AreaMeasure
 import SFT.Compactness.AvoidingDiscs
 import SFT.Compactness.BuildingCylinders
 import SFT.Compactness.BuildingGradient
 import SFT.Compactness.BuildingSurface
+import SFT.Compactness.ClosedComponents
+import SFT.Compactness.Contraction
+import SFT.Compactness.ContractionBuildings
+import SFT.Compactness.ContractionExample
 import SFT.Compactness.CylinderClass
 import SFT.Compactness.CylinderPoints
 import SFT.Compactness.CylinderSphere
@@ -719,10 +724,12 @@ import SFT.Compactness.LoopNear
 import SFT.Compactness.MembersBound
 import SFT.Compactness.NeckCoord
 import SFT.Compactness.NeckForm
+import SFT.Compactness.NeckKind
 import SFT.Compactness.NeckLoss
 import SFT.Compactness.NeckSmallArea
 import SFT.Compactness.NeckSplit
 import SFT.Compactness.NeckSurgery
+import SFT.Compactness.NullLimit
 import SFT.Compactness.OffPoints
 import SFT.Compactness.OneClass
 import SFT.Compactness.OpenCurveLimit
@@ -1262,6 +1269,7 @@ import SFT.Orientation.BreakField
 import SFT.Orientation.BreakFormValues
 import SFT.Orientation.BreakFredholm
 import SFT.Orientation.BreakGerm
+import SFT.Orientation.BreakInputs
 import SFT.Orientation.BreakLevels
 import SFT.Orientation.BreakNeckVelocity
 import SFT.Orientation.BreakPoints
@@ -1430,6 +1438,7 @@ import SFT.Orientation.FloorFlow
 import SFT.Orientation.FloorForm
 import SFT.Orientation.FloorGluingLevels
 import SFT.Orientation.FloorIndep
+import SFT.Orientation.FloorInputs
 import SFT.Orientation.FloorIso
 import SFT.Orientation.FloorKodaira
 import SFT.Orientation.FloorMove
