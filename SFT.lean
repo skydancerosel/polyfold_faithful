@@ -1228,6 +1228,7 @@ import SFT.Invariance.SphereContinuous
 import SFT.Invariance.SphereDecomposition
 import SFT.Invariance.SphereDiscs
 import SFT.Invariance.SphereFamilies
+import SFT.Invariance.SphereFibres
 import SFT.Invariance.SphereFloorStratum
 import SFT.Invariance.SphereFormCut
 import SFT.Invariance.SphereFormPair
@@ -1238,8 +1239,11 @@ import SFT.Invariance.SphereLevel
 import SFT.Invariance.SphereMarkDerivative
 import SFT.Invariance.SphereNear
 import SFT.Invariance.SphereOnto
+import SFT.Invariance.SphereOver
+import SFT.Invariance.SphereOverMap
 import SFT.Invariance.SpherePair
 import SFT.Invariance.SpherePairAt
+import SFT.Invariance.SpherePairForm
 import SFT.Invariance.SpherePairMap
 import SFT.Invariance.SpherePairNear
 import SFT.Invariance.SpherePartition
@@ -1251,6 +1255,7 @@ import SFT.Invariance.SphereReplace
 import SFT.Invariance.SphereSign
 import SFT.Invariance.SphereSlide
 import SFT.Invariance.SphereSolutions
+import SFT.Invariance.SphereSpaces
 import SFT.Invariance.SphereStep
 import SFT.Invariance.SphereStepCollar
 import SFT.Invariance.SphereStepStatement
@@ -1983,6 +1988,7 @@ import SFT.Orientation.TransportRead
 import SFT.Orientation.TwistStructure
 import SFT.Orientation.TwoFloors
 import SFT.Orientation.TwoFloorsExample
+import SFT.Orientation.UnionCentres
 import SFT.Orientation.UnionConst
 import SFT.Orientation.UnionCoord
 import SFT.Orientation.UnionCoordGerm
