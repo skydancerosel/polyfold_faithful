@@ -122,7 +122,7 @@ theorem exists_block_glued (hn : 2 ≤ n) (I : StepStatements (Position × BClas
       ∃ N : Set (BldSpace δ), IsOpen N ∧ buildingClass δ p ∈ N ∧ ∀ (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) (ht : α.data.top = 0), buildingClass δ α ∈ N → PartsMem 𝒟 h ht → IsBlockProductFor 𝒟 Λ h ht)
     (hsol : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H) → ∀ Λ : FormSpace δ → ℚ≥0, IsCollar stdRho 𝒟 ((.block, b) : Position × BClass H) p Λ →
       ∃ N : Set (BldSpace δ), IsOpen N ∧ buildingClass δ p ∈ N ∧ ∀ (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) (ht : α.data.top = 0), buildingClass δ α ∈ N → ∀ s ∈ Icc (0 : ℝ) 1, (∃ e : α.Forms, 0 < Λ (formClass α e) ∧ α.cr = s • e) → IsBlockSol 𝒟 h ht s)
-    (hdisc : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H) → ∀ d : DiscFam δ, IsCoherent stdRho 𝒟 ((.block, b) : Position × BClass H) p d →
+    (hdisc : ∀ (p : Building H 3 (δ.δ 0).δ) (t : ℝ), (buildingClass δ p, t) ∈ prodSols 𝒟 ((.block, b) : Position × BClass H) → ∀ (V : Set (Building H 3 (δ.δ 0).δ)) (d : DiscFam δ), IsDiscField V d → p ∈ V → IsCoherent stdRho 𝒟 ((.block, b) : Position × BClass H) p d →
       ∃ N : Set (BldSpace δ), IsOpen N ∧ buildingClass δ p ∈ N ∧ ∀ (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) (ht : α.data.top = 0) (s : ℝ), buildingClass δ α ∈ N → IsBlockSol 𝒟 h ht s →
         ∃ N' : Set (BldSpace δ), IsOpen N' ∧ buildingClass δ α ∈ N' ∧ ∀ (γ : Building H 3 (δ.δ 0).δ) (h' : γ.IsMarked) (ht' : γ.data.top = 0), buildingClass δ γ ∈ N' → IsBlockDiscsFor 𝒟 d h' ht')
     (hfield : ∃ (V : Set (Building H 3 (δ.δ 0).δ)) (d : DiscFam δ), IsDiscField V d ∧ (∀ α : Building H 3 (δ.δ 0).δ, buildingClass δ α ∈ Prod.fst '' blockSols 𝒟 b → α ∈ V) ∧ ∀ (α : Building H 3 (δ.δ 0).δ) (h : α.IsMarked) (ht : α.data.top = 0), IsBlockDiscsFor 𝒟 d h ht) :
@@ -173,7 +173,7 @@ theorem exists_block_glued (hn : 2 ≤ n) (I : StepStatements (Position × BClas
     obtain ⟨p, rfl⟩ := exists_buildingClass z
     obtain ⟨N₁, a1, a2, a3⟩ := hcol p s hz Λc (c5 p s hz).1
     obtain ⟨N₂, b1, b2, b3⟩ := hsol p s hz Λc (c5 p s hz).1
-    obtain ⟨N₃, d1, d2, d3⟩ := hdisc p s hz d' (e3 p s hz)
+    obtain ⟨N₃, d1, d2, d3⟩ := hdisc p s hz V' d' e1 (e2 p (image_mono subset_union_right ⟨_, hz, rfl⟩)) (e3 p s hz)
     exact ⟨Vc ∩ (N₁ ∩ (N₂ ∩ N₃)), c1.inter (a1.inter (b1.inter d1)), ⟨c3 ⟨_, hz, rfl⟩, a2, b2, d2⟩, inter_subset_left, fun α h ht hα => a3 α h ht hα.2.1, fun α h ht hα => b3 α h ht hα.2.2.1, fun α h ht s hα => d3 α h ht s hα.2.2.2⟩
   choose! N n1 n2 n3 n4 n5 n6 using hN
   let M : Set (BldSpace δ) := ⋃ z ∈ Prod.fst '' prodSols 𝒟 a, N z
