@@ -1422,6 +1422,8 @@ import SFT.Marked.Coefficients
 import SFT.Marked.CutInjective
 import SFT.Marked.CutMap
 import SFT.Marked.CutTangent
+import SFT.Marked.DegreeZeroFaces
+import SFT.Marked.DegreeZeroForms
 import SFT.Marked.EvaluationForms
 import SFT.Marked.FaceCount
 import SFT.Marked.FaceIdentity
@@ -1434,11 +1436,13 @@ import SFT.Marked.FloorTangent
 import SFT.Marked.InteriorFull
 import SFT.Marked.InteriorMeasure
 import SFT.Marked.LocalProduct
+import SFT.Marked.MarkedSigns
 import SFT.Marked.NullVectors
 import SFT.Marked.OrientedProduct
 import SFT.Marked.PartValue
 import SFT.Marked.ProductSheet
 import SFT.Marked.RectangleSums
+import SFT.Marked.RepeatedOrbits
 import SFT.Marked.ReversedOrientation
 import SFT.Marked.SheetBranches
 import SFT.Marked.SheetCompare
@@ -1448,6 +1452,7 @@ import SFT.Marked.SplitWords
 import SFT.Marked.StokesFaces
 import SFT.Marked.StokesOver
 import SFT.Marked.StokesOverExample
+import SFT.Marked.StokesPoints
 import SFT.Marked.TangentNumbering
 import SFT.Marked.WordForms
 import SFT.Orbit.AverageDifference
