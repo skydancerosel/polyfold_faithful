@@ -1474,6 +1474,8 @@ import SFT.MarkedInvariance.FormCuts
 import SFT.MarkedInvariance.FormFloors
 import SFT.MarkedInvariance.FormHeights
 import SFT.MarkedInvariance.HasSphere
+import SFT.MarkedInvariance.UnionKernelAll
+import SFT.MarkedInvariance.UnionMeasure
 import SFT.Orbit.AverageDifference
 import SFT.Orbit.AverageEstimate
 import SFT.Orbit.AverageProducts
@@ -2214,6 +2216,8 @@ import SFT.OverField.NormalExp
 import SFT.OverField.NormalOrder
 import SFT.OverField.NormalProduct
 import SFT.OverField.Powers
+import SFT.OverField.UnionClasses
+import SFT.OverField.UnionClassesExample
 import SFT.PeriodMap
 import SFT.PeriodicOrbit
 import SFT.PeriodicOrbitExamples
