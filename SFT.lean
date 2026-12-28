@@ -1416,10 +1416,15 @@ import SFT.Lift.UnitSigns
 import SFT.LoopConjugation
 import SFT.LoopDerivative
 import SFT.LoopOperator
+import SFT.Marked.AltWord
 import SFT.Marked.CutMap
+import SFT.Marked.EvaluationForms
+import SFT.Marked.NullVectors
 import SFT.Marked.StokesFaces
 import SFT.Marked.StokesOver
 import SFT.Marked.StokesOverExample
+import SFT.Marked.TangentNumbering
+import SFT.Marked.WordForms
 import SFT.Orbit.AverageDifference
 import SFT.Orbit.AverageEstimate
 import SFT.Orbit.AverageProducts
