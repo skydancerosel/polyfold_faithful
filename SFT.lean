@@ -691,13 +691,19 @@ import SFT.Compactness.BuildingGradient
 import SFT.Compactness.BuildingSurface
 import SFT.Compactness.CylinderClass
 import SFT.Compactness.CylinderPoints
+import SFT.Compactness.CylinderSphere
 import SFT.Compactness.DiscStretch
 import SFT.Compactness.DomainSequence
 import SFT.Compactness.DomainSequenceExample
 import SFT.Compactness.DomainWindows
+import SFT.Compactness.FloorForms
+import SFT.Compactness.GluedPubExample
+import SFT.Compactness.GluedPubForms
 import SFT.Compactness.GluedPubLim
 import SFT.Compactness.GluedPubMap
 import SFT.Compactness.HeightBound
+import SFT.Compactness.InsertNeck
+import SFT.Compactness.InsertSphere
 import SFT.Compactness.LamEnergy
 import SFT.Compactness.LargeDiscs
 import SFT.Compactness.LevelOrder
@@ -705,6 +711,8 @@ import SFT.Compactness.LimitBuilding
 import SFT.Compactness.LimitBuildingExample
 import SFT.Compactness.LimitData
 import SFT.Compactness.LimitEnds
+import SFT.Compactness.LimitGlue
+import SFT.Compactness.LimitHolomorphic
 import SFT.Compactness.LimitOffExample
 import SFT.Compactness.LimitOffSequence
 import SFT.Compactness.LoopNear
@@ -713,6 +721,7 @@ import SFT.Compactness.NeckCoord
 import SFT.Compactness.NeckForm
 import SFT.Compactness.NeckLoss
 import SFT.Compactness.NeckSmallArea
+import SFT.Compactness.NeckSplit
 import SFT.Compactness.NeckSurgery
 import SFT.Compactness.OffPoints
 import SFT.Compactness.OneClass
