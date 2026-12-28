@@ -1422,8 +1422,10 @@ import SFT.Marked.CutTangent
 import SFT.Marked.EvaluationForms
 import SFT.Marked.FaceNull
 import SFT.Marked.FaceTangent
+import SFT.Marked.FloorOrientation
 import SFT.Marked.FloorTangent
 import SFT.Marked.NullVectors
+import SFT.Marked.OrientedProduct
 import SFT.Marked.ProductSheet
 import SFT.Marked.SheetCompare
 import SFT.Marked.StokesFaces
