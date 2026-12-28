@@ -18,7 +18,7 @@ Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, *Compactness results in Symp
 
 The theorem, for the symplectization of a closed manifold with a stable Hamiltonian structure whose periodic orbits are non-degenerate: a sequence of stable connected holomorphic buildings of genus `g` with `μ` marked points and bounded energy has a subsequence which converges to a stable holomorphic building of the same genus and the same number of marked points. Here the marked points and the free punctures are ordered, and the limit keeps the order (`OrderedCompactness J`).
 
-**What is assumed**: `LimitHasFloors J`, that is `FloorsExist` for the embeddings and rates which occur: after passing to a subsequence and after the insertion of trivial cylinders, the components of the limit surface lie on floors. It is not proved in this file. By **`limitHasFloors_of_insertsExist`** it follows from `InsertsExist`, the insertion of one trivial cylinder at a special point. All other parts of the proof are theorems.
+**The hypothesis of this file** is `LimitHasFloors J`, that is `FloorsExist` for the embeddings and rates which occur: after passing to a subsequence and after the insertion of trivial cylinders, the components of the limit surface lie on floors. By **`limitHasFloors_of_insertsExist`** it follows from `InsertsExist`, the insertion of one trivial cylinder at a special point, which is the theorem `insertsExist`. So nothing remains to be assumed: `limitHasFloors` and `orderedCompactness` in `SFT.Compactness.CompactnessTheorem` are without this hypothesis.
 
 **The dimension**: `H : StableHamiltonian E Q n` is on a manifold of dimension `2n - 1`, and `2 ≤ n` is assumed; the case of a circle is excluded.
 
@@ -290,12 +290,12 @@ theorem exists_limitFloors (hn : 2 ≤ N) {N' : ℕ} {Φ : Q → RN N'} (hΦ : I
   exists_limitBuilding (kind := kind) hn hΦ hrate (fun i => (A i).curve) (fun i => (A i).neg_eq) (fun i => (A i).mark_eq) (fun i => (A i).pos_eq) S.lim Z.node Z.mark Z.disc hF hU
 
 variable (J) in
-/-- **The components of the limit lie on floors**: `FloorsExist J Φ rate` for each proper embedding `Φ` of `Q` and all rates of decay which lie above admissible weights and are the same for both signs of an orbit. This is the hypothesis of this file. -/
+/-- **The components of the limit lie on floors**: `FloorsExist J Φ rate` for each proper embedding `Φ` of `Q` and all rates of decay which lie above admissible weights and are the same for both signs of an orbit. This is the hypothesis of this file; it holds by `limitHasFloors`. -/
 def _root_.SFT.Compactness.LimitHasFloors : Prop := ∀ {N' : ℕ} {Φ : Q → RN N'} {rate : EndKind H → ℝ}, IsProperEmbedding E Φ → RateAbove J rate → (∀ κ, rate κ.flip = rate κ) → FloorsExist J Φ rate
 
 /-- **The components of the limit lie on floors if a trivial cylinder can be inserted at a special point**: the levels of the components are given by `levelsExist`, the trivial cylinders are translated by `translatesExist`, and cylinders are inserted where a level is jumped over.
 
-Assumed, and not proved here: `InsertsExist J Φ rate`. -/
+The hypothesis `InsertsExist J Φ rate` is proved in `insertsExist`. -/
 theorem _root_.SFT.Compactness.limitHasFloors_of_insertsExist (h : ∀ {N' : ℕ} {Φ : Q → RN N'} {rate : EndKind H → ℝ}, IsProperEmbedding E Φ → RateAbove J rate → (∀ κ, rate κ.flip = rate κ) → InsertsExist J Φ rate) : LimitHasFloors J :=
   fun hΦ hr hf => floorsExist_of (levelsExist J _ _) (translatesExist (hr.pos none)) (h hΦ hr hf)
 
@@ -426,7 +426,7 @@ end PointedOf
 
 /-- **The compactness theorem for ordered buildings from the existence of floors**, BEHWZ, Theorem 10.1. The manifold has dimension `2n - 1` with `2 ≤ n`.
 
-Assumed, and not proved here: `LimitHasFloors J`. The bound for the height, which is a hypothesis in `OrderedCompactness J`, follows from the bound for the energy, `exists_top_bound`. -/
+The hypothesis `LimitHasFloors J` is proved in `limitHasFloors`, and `orderedCompactness` is the theorem without it. The bound for the height, which is a hypothesis in `OrderedCompactness J`, follows from the bound for the energy, `exists_top_bound`. -/
 theorem _root_.SFT.orderedCompactness_of_floorsExist (hn : 2 ≤ N) (hfl : LimitHasFloors J) : OrderedCompactness J := by
   intro hN g μ Λ F hF ⟨T₀, hT₀⟩
   obtain ⟨κ, hκ, M, p, q, T, hT, D, σ, a₀, u₀, fl, orb, l₁, l₂, l₃⟩ := exists_limitOff_noNeckLoss J hn hN g μ Λ F hF

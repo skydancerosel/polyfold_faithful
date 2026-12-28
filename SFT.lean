@@ -692,6 +692,7 @@ import SFT.Compactness.BuildingCylinders
 import SFT.Compactness.BuildingGradient
 import SFT.Compactness.BuildingSurface
 import SFT.Compactness.ClosedComponents
+import SFT.Compactness.CompactnessTheorem
 import SFT.Compactness.ContractedAdjusted
 import SFT.Compactness.Contraction
 import SFT.Compactness.ContractionBuildings
@@ -1009,6 +1010,7 @@ import SFT.Invariance.BlockSigns
 import SFT.Invariance.BlockStokes
 import SFT.Invariance.BoundaryDegree
 import SFT.Invariance.BoundaryIntegral
+import SFT.Invariance.CompactnessTheoremCorollaries
 import SFT.Invariance.CompletedHat
 import SFT.Invariance.Conjugation
 import SFT.Invariance.ConstSphereArea
