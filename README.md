@@ -33,6 +33,30 @@ Gromov–Witten Theory* is proved on top of the book for every closed symplectic
 input assumed. The invariant of ℙ¹ for the class of the identity with three marked points, computed from the general
 theorem, is 1. [The statements of the memoir beside the formal ones](https://skydancerosel.github.io/polyfold_faithful/GWMemoir/comparison/gw-beside-lean.html).
 
+**Symplectic field theory** ([`SFT/`](SFT.lean)). The Hamiltonian of
+[Eliashberg, Givental and Hofer](https://arxiv.org/abs/math/0010059) is constructed on top of the book, along the lines of
+[Fish and Hofer's *Lectures on Polyfolds and Symplectic Field Theory*](https://arxiv.org/abs/1808.07147), for every closed manifold of
+dimension at least 3 with a stable Hamiltonian structure whose periodic orbits are non-degenerate.
+
+* **H ∘ H = 0**, with signs, for a perturbation, which exists:
+  [`exists_hamiltonian_mul_self_eq_zero`](SFT/Invariance/HamiltonianTheorem.lean).
+* **The homology does not depend on the perturbation**, up to an isomorphism of rings. On the algebra of the 2000 paper this is proved for
+  contact forms and for dλ(v, Jv) ≥ 0 on ker λ
+  ([`exists_paperHomologyEquiv_contact`, `exists_paperHomologyEquiv_perturbation`](SFT/Invariance/PaperInvarianceTheorem.lean)); without
+  this condition, on a completion ([`exists_hbarHomologyEquiv_perturbation`](SFT/Invariance/HbarInvarianceTheorem.lean)).
+* **An example.** For a mapping torus of the 2-torus the Hamiltonian and its differential are not zero, and neither is the homology:
+  [`hamiltonian_ne_zero`](SFT/Examples/HamiltonianNonzero.lean),
+  [`exists_hamiltonian_homology`](SFT/Examples/MappingTorusDifferential.lean).
+* **Marked points.** For finitely many closed forms, H(t) ∘ H(t) = 0
+  ([`exists_markedHamiltonian_mul_self_eq_zero`](SFT/Marked/EndTheorem.lean)), and the homology does not depend, up to isomorphism, on the
+  perturbation, nor on the choice of the forms in their cohomology classes
+  ([`hbarHomologyEquiv_closedForms`, `paperHomologyEquiv_closedForms`, `paperHomologyEquiv_closedForms_contact`](SFT/MarkedInvariance/ClosedFormTheorem.lean)).
+
+What is not stated: the forms λ and ω, the complex structure J, the weights, the representative of ∂̄_J and the orientation data are the same for
+the two perturbations, so this is not yet an invariant of the contact structure; there are no cobordisms; the theorems give an isomorphism but do not
+name one; the variable T records the area of a curve, not its class in H₂(Q). The perturbations are those of the inductive construction.
+These statements, too, are waiting to be read by the symplectic geometry community. `lake build SFT` checks the proofs.
+
 **The classical case** of the worked example (same documents, last section): for a finite group G acting linearly on an
 oriented vector space, a proper equivariant map φ and a regular value c, the invariant of
 Theorem 16.6.6 is the classical count (1/|G|) · Σ_{x ∈ φ⁻¹(c)} sign Dφ(x), and the effective count is
@@ -103,6 +127,7 @@ Where `lake` cannot run `git`, put a working `git` first on `PATH` before any `l
 | `Exposition/WorkedExample-Mathematics.pdf`; `Exposition/WorkedExample.pdf` with the Lean references, summary in `Exposition/WorkedExample.md` | A worked example: the orbifold ℂ/ℤ₅ with the section z ↦ z², where multisections are needed and the invariant of Theorem 16.6.6 is 2/5, also with an infinite-dimensional sc-Hilbert factor; and the classical case, a finite group acting linearly on an oriented vector space, where the invariant is the signed count of solutions divided by the order of the group. |
 | `RoundTrip/README.md`, `RoundTrip/REPORT.md`, `RoundTrip/REPORT-III-IV.md` | The round-trip audit of the statements: the method, how to run it, and the results item by item. |
 | `GWMemoir/README.md` | The Gromov–Witten memoir (HWZ, Memoirs AMS 2017), a separate library on top of the book: its abstract statements in its own form, the concrete objects, and the readings; Theorem 1.12 for every closed symplectic manifold of positive dimension, with every input proved, and the invariant computed for constant spheres and for spheres of degree 1 in ℙ¹, with three marked points; the charts, bundles and orientation compared with the memoir's. Start with the paper, `GWMemoir/paper/gw-polyfolds-lean.pdf`, or the summary, `GWMemoir/SUMMARY.pdf`. |
+| `SFT/Invariance/PaperInvarianceTheorem.lean`, `SFT/MarkedInvariance/ClosedFormTheorem.lean` | Symplectic field theory, a separate library on top of the book: the statements on the homology, with what they do not say in the text at the head of each file and in the docstrings. |
 | `Exposition/Chapter1.md` … `Chapter11.md` | An expanded exposition of Parts I–II with complete proofs, for a first-year graduate student. |
 | `Exposition/BookConcordance.md` | The 2014, 2017 and 2021 numberings side by side. |
 
