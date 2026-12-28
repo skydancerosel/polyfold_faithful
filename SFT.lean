@@ -1484,6 +1484,7 @@ import SFT.Orientation.FloorCoord
 import SFT.Orientation.FloorCoordGerm
 import SFT.Orientation.FloorCoordSign
 import SFT.Orientation.FloorCoordUnique
+import SFT.Orientation.FloorCoordUniqueT
 import SFT.Orientation.FloorCoordVar
 import SFT.Orientation.FloorCurveOf
 import SFT.Orientation.FloorCurveOr
@@ -1539,14 +1540,19 @@ import SFT.Orientation.GermCoord
 import SFT.Orientation.GermCurveFactor
 import SFT.Orientation.GermData
 import SFT.Orientation.GermDataFamily
+import SFT.Orientation.GermDataInputs
 import SFT.Orientation.GermFamily
 import SFT.Orientation.GermFloors
 import SFT.Orientation.GermGeometry
+import SFT.Orientation.GermHasCoords
 import SFT.Orientation.GermInput
 import SFT.Orientation.GermInputs
 import SFT.Orientation.GermInputsExist
 import SFT.Orientation.GermInputsTransfer
 import SFT.Orientation.GermNeck
+import SFT.Orientation.GermNeckInput
+import SFT.Orientation.GermNeckSign
+import SFT.Orientation.GermNeckSignNear
 import SFT.Orientation.GermOwnInputs
 import SFT.Orientation.GermPath
 import SFT.Orientation.GermPieces
@@ -1585,6 +1591,7 @@ import SFT.Orientation.JoinFactors
 import SFT.Orientation.JoinWords
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.KeptPoints
+import SFT.Orientation.KernelFill
 import SFT.Orientation.KernelTerm
 import SFT.Orientation.LevelIndex
 import SFT.Orientation.LevelShear
@@ -1723,6 +1730,8 @@ import SFT.Orientation.OnePointCylinders
 import SFT.Orientation.OrbitFrames
 import SFT.Orientation.OrbitLoc
 import SFT.Orientation.OrbitUnique
+import SFT.Orientation.OwnNecks
+import SFT.Orientation.OwnStatements
 import SFT.Orientation.PairEnds
 import SFT.Orientation.PairExchange
 import SFT.Orientation.PathAt
