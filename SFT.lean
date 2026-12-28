@@ -963,6 +963,7 @@ import SFT.Hamiltonian.FaceBlockBuildings
 import SFT.Hamiltonian.FaceBlockChart
 import SFT.Hamiltonian.FaceBlockOrientation
 import SFT.Hamiltonian.FaceCoordinates
+import SFT.Hamiltonian.FaceCoordinatesRel
 import SFT.Hamiltonian.FaceGluing
 import SFT.Hamiltonian.Hamiltonian
 import SFT.Hamiltonian.HamiltonianExample
@@ -1394,6 +1395,7 @@ import SFT.Orientation.CrossChange
 import SFT.Orientation.CstValuesRestr
 import SFT.Orientation.CurveCentre
 import SFT.Orientation.CurveCentreOr
+import SFT.Orientation.CurveCentreVar
 import SFT.Orientation.CurveCylinderOr
 import SFT.Orientation.CurveCylinders
 import SFT.Orientation.CurveFactor
@@ -1463,6 +1465,10 @@ import SFT.Orientation.FloorConst
 import SFT.Orientation.FloorConstants
 import SFT.Orientation.FloorConstraints
 import SFT.Orientation.FloorCoord
+import SFT.Orientation.FloorCoordGerm
+import SFT.Orientation.FloorCoordUnique
+import SFT.Orientation.FloorCurveOf
+import SFT.Orientation.FloorCurveRel
 import SFT.Orientation.FloorCylinderOr
 import SFT.Orientation.FloorDense
 import SFT.Orientation.FloorElements
