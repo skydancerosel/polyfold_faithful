@@ -692,6 +692,9 @@ import SFT.Compactness.BuildingSurface
 import SFT.Compactness.CylinderClass
 import SFT.Compactness.CylinderPoints
 import SFT.Compactness.DiscStretch
+import SFT.Compactness.DomainSequence
+import SFT.Compactness.DomainSequenceExample
+import SFT.Compactness.DomainWindows
 import SFT.Compactness.GluedPubLim
 import SFT.Compactness.GluedPubMap
 import SFT.Compactness.HeightBound
@@ -702,8 +705,14 @@ import SFT.Compactness.LimitBuilding
 import SFT.Compactness.LimitBuildingExample
 import SFT.Compactness.LimitData
 import SFT.Compactness.LimitEnds
+import SFT.Compactness.LimitOffExample
+import SFT.Compactness.LimitOffSequence
 import SFT.Compactness.LoopNear
 import SFT.Compactness.MembersBound
+import SFT.Compactness.NeckCoord
+import SFT.Compactness.NeckForm
+import SFT.Compactness.NeckLoss
+import SFT.Compactness.NeckSmallArea
 import SFT.Compactness.NeckSurgery
 import SFT.Compactness.OffPoints
 import SFT.Compactness.OneClass
@@ -1272,6 +1281,7 @@ import SFT.Orientation.CapReverse
 import SFT.Orientation.CapShift
 import SFT.Orientation.CapSum
 import SFT.Orientation.CentreConst
+import SFT.Orientation.CentreCsts
 import SFT.Orientation.CentreDeco
 import SFT.Orientation.CentreDeriv
 import SFT.Orientation.CentreEmbedding
@@ -1529,9 +1539,11 @@ import SFT.Orientation.NeckFit
 import SFT.Orientation.NeckFitDeck
 import SFT.Orientation.NeckFloorExact
 import SFT.Orientation.NeckFloorsNear
+import SFT.Orientation.NeckFloorsRead
 import SFT.Orientation.NeckForms
 import SFT.Orientation.NeckFrameModel
 import SFT.Orientation.NeckFredholm
+import SFT.Orientation.NeckFreeFloors
 import SFT.Orientation.NeckFreeMarkers
 import SFT.Orientation.NeckFreeMarkersExample
 import SFT.Orientation.NeckGlueCplx
@@ -1708,7 +1720,10 @@ import SFT.Orientation.VariationsFaceCon
 import SFT.Orientation.VariationsFaceData
 import SFT.Orientation.VariationsFaceDelta
 import SFT.Orientation.VariationsFaceDir
+import SFT.Orientation.VariationsFaceFloors
 import SFT.Orientation.VariationsFaceGamma
+import SFT.Orientation.VariationsFaceInput
+import SFT.Orientation.VariationsFaceParts
 import SFT.Orientation.VariationsFaceReal
 import SFT.Orientation.VariationsFaceSigma
 import SFT.Orientation.VariationsFaceSort
