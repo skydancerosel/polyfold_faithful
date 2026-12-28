@@ -242,7 +242,7 @@ def blockFam : Weyl.MarkedFam (vars hN 𝔉.orbPar) K (fun i => Odd (d i)) ℝ 0
       rw [h2]
       exact congrArg (fun r => (((y.1.1, r, y.1.2.2), y.2) : BClass H)) h9.symm
 
-/-- **The family `F` of the connected blocks.** -/
+/-- **The family `F` of the connected blocks** `b`, for `b ⊔ c`. No connected component of `b` is a constant sphere with exactly three marked points, since the marked sphere `c` is the only part of this type (`HasSphere`). Constant spheres with four or more marked points do occur. -/
 def connFam : Weyl.MarkedFam (vars hN 𝔉.orbPar) K (fun i => Odd (d i)) ℝ 0 (BClass H) := (h.blockFam hn hR 𝔉 hρ Θ β hΘ hβ η hη L hL κ hk hN hK).layer BClass.partsOff 1
 
 /-! ## 4. The connected blocks -/
