@@ -767,12 +767,16 @@ import SFT.Compactness.ZeroArea
 import SFT.CoordinateChange
 import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
+import SFT.Examples.LiftPrimitive
 import SFT.Examples.MappingTorus
 import SFT.Examples.MappingTorusFlow
+import SFT.Examples.MappingTorusFrame
 import SFT.Examples.MappingTorusHomology
 import SFT.Examples.MappingTorusIndex
 import SFT.Examples.MappingTorusJ
+import SFT.Examples.MappingTorusKernel
 import SFT.Examples.MappingTorusOrbits
+import SFT.Examples.MappingTorusRegular
 import SFT.Examples.QuotientManifold
 import SFT.Filler.AntiGluing
 import SFT.Filler.AverageNorm
@@ -1071,6 +1075,7 @@ import SFT.Invariance.DecoWeights
 import SFT.Invariance.DecompositionPart
 import SFT.Invariance.DecompositionPartValue
 import SFT.Invariance.DegreeSign
+import SFT.Invariance.EndLimit
 import SFT.Invariance.FaceAllFloors
 import SFT.Invariance.FaceBlockExt
 import SFT.Invariance.FaceCoordinates
@@ -1103,6 +1108,7 @@ import SFT.Invariance.FibreColumns
 import SFT.Invariance.FibreColumnsAppend
 import SFT.Invariance.FibreSection
 import SFT.Invariance.FibreSectionVar
+import SFT.Invariance.FieldEnd
 import SFT.Invariance.FloorBranches
 import SFT.Invariance.FloorCoordChange
 import SFT.Invariance.FloorGerm
@@ -1156,6 +1162,7 @@ import SFT.Invariance.JoinGerm
 import SFT.Invariance.JoinSplitting
 import SFT.Invariance.JoinWitness
 import SFT.Invariance.KernelSplitting
+import SFT.Invariance.LinearizedChart
 import SFT.Invariance.MarkedBlock
 import SFT.Invariance.MarkedConstant
 import SFT.Invariance.MarkedData
@@ -1222,6 +1229,7 @@ import SFT.Invariance.PieceCharts
 import SFT.Invariance.PieceOver
 import SFT.Invariance.ProductCount
 import SFT.Invariance.PulledForm
+import SFT.Invariance.PuncturedHolomorphic
 import SFT.Invariance.ReadOrChart
 import SFT.Invariance.RegularValue
 import SFT.Invariance.ReplChart
@@ -1290,6 +1298,7 @@ import SFT.Invariance.SplitProduct
 import SFT.Invariance.SplitSolutions
 import SFT.Invariance.StabColumns
 import SFT.Invariance.StepDataSols
+import SFT.Invariance.ThreePointChart
 import SFT.Invariance.UnionAt
 import SFT.Invariance.UnionAtSetup
 import SFT.Invariance.UnionBlockRule
