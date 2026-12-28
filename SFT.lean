@@ -684,9 +684,19 @@ import SFT.Building.VaryGluingLifts
 import SFT.Building.VisiblePoints
 import SFT.Compactness.AreaMeasure
 import SFT.Compactness.AvoidingDiscs
+import SFT.Compactness.BuildingGradient
 import SFT.Compactness.CylinderPoints
 import SFT.Compactness.LargeDiscs
+import SFT.Compactness.LimitData
+import SFT.Compactness.LoopNear
+import SFT.Compactness.NeckSurgery
+import SFT.Compactness.OpenCurveLimit
+import SFT.Compactness.PlaneCurve
+import SFT.Compactness.PlaneLimit
+import SFT.Compactness.SmallArea
+import SFT.Compactness.SmallAreaLoops
 import SFT.Compactness.SurfaceDiscs
+import SFT.Compactness.ZeroArea
 import SFT.CoordinateChange
 import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
@@ -1216,6 +1226,7 @@ import SFT.Orientation.BreakPoints
 import SFT.Orientation.BreakRead
 import SFT.Orientation.BreakReal
 import SFT.Orientation.BreakRelated
+import SFT.Orientation.BreakSliceCommon
 import SFT.Orientation.BreakSliceExample
 import SFT.Orientation.BreakSliceOperator
 import SFT.Orientation.BreakSliceValues
@@ -1263,6 +1274,8 @@ import SFT.Orientation.CentredChart
 import SFT.Orientation.ChainExample
 import SFT.Orientation.ChangeDeriv
 import SFT.Orientation.ChangeLift
+import SFT.Orientation.ChartCurveCsts
+import SFT.Orientation.ChartCurveFactor
 import SFT.Orientation.ChartCylinders
 import SFT.Orientation.ChartFloorForm
 import SFT.Orientation.ChartFloors
@@ -1296,6 +1309,8 @@ import SFT.Orientation.CrossChange
 import SFT.Orientation.CstValuesRestr
 import SFT.Orientation.CurveCylinderOr
 import SFT.Orientation.CurveCylinders
+import SFT.Orientation.CurveFactor
+import SFT.Orientation.CurveRelation
 import SFT.Orientation.CutChange
 import SFT.Orientation.CylinderClause
 import SFT.Orientation.CylinderConstraint
@@ -1325,6 +1340,8 @@ import SFT.Orientation.FaceCentre
 import SFT.Orientation.FaceCentreRead
 import SFT.Orientation.FaceChartPar
 import SFT.Orientation.FaceCommonTransport
+import SFT.Orientation.FaceCoord
+import SFT.Orientation.FaceData
 import SFT.Orientation.FaceExample
 import SFT.Orientation.FacePoint
 import SFT.Orientation.FaceProduct
@@ -1428,6 +1445,8 @@ import SFT.Orientation.LineRotation
 import SFT.Orientation.Linearize
 import SFT.Orientation.LocalFrames
 import SFT.Orientation.LocalGlue
+import SFT.Orientation.LocalIsoCentre
+import SFT.Orientation.LocalIsoRead
 import SFT.Orientation.LocalMap
 import SFT.Orientation.LocalPoints
 import SFT.Orientation.LoopChart

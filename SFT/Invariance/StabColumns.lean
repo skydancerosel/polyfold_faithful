@@ -6,7 +6,7 @@ import SFT.Orientation.NeckMatchStab
 Hofer–Wysocki–Zehnder, *Polyfold and Fredholm Theory* (Springer 2021), Section 6.6: the determinant of a Fredholm operator from a stabilization `(c, π)`.
 
 * `Stab.mapC`: the columns `c ∘ U`, for an isomorphism `U`; **`Stab.read_mapC`**: the reading is carried over by `U`, so equal readings stay equal (`Stab.read_mapC_eq`).
-* `appendE`: `ℝ^a × ℝ^b = ℝ^{a+b}`.
+* `appendE`: `ℝ^a × ℝ^b = ℝ^{a+b}`; `sum_appendE`: the columns from two families of vectors.
 -/
 
 set_option autoImplicit false
@@ -63,5 +63,17 @@ theorem appendE_castAdd {a b : ℕ} (x : (Fin a → ℝ) × (Fin b → ℝ)) (i 
 theorem appendE_natAdd {a b : ℕ} (x : (Fin a → ℝ) × (Fin b → ℝ)) (i : Fin b) : appendE a b x (Fin.natAdd a i) = x.2 i := by
   change (Sum.elim x.1 x.2) (finSumFinEquiv.symm (Fin.natAdd a i)) = _
   rw [finSumFinEquiv_symm_apply_natAdd]; rfl
+
+/-- A sum over the columns, when each column is the image of a vector of `V₁` or `V₂`. -/
+theorem sum_appendE {V₁ V₂ V W : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂] [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] {a b : ℕ} (P : V →ₗ[ℝ] W) (i₁ : V₁ →ₗ[ℝ] V) (i₂ : V₂ →ₗ[ℝ] V) {c : Fin (a + b) → W} {e₁ : Fin a → V₁} {e₂ : Fin b → V₂}
+    (h₁ : ∀ i, c (Fin.castAdd b i) = P (i₁ (e₁ i))) (h₂ : ∀ i, c (Fin.natAdd a i) = P (i₂ (e₂ i))) (y : (Fin a → ℝ) × (Fin b → ℝ)) : ∑ l, appendE a b y l • c l = P (i₁ (∑ i, y.1 i • e₁ i) + i₂ (∑ i, y.2 i • e₂ i)) := by
+  rw [Fin.sum_univ_add, map_add, map_sum, map_sum, map_sum, map_sum]
+  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => ?_) (Finset.sum_congr rfl fun i _ => ?_)
+  · rw [appendE_castAdd, map_smul, map_smul, h₁ i]
+  · rw [appendE_natAdd, map_smul, map_smul, h₂ i]
+
+/-- The same for one family of columns. -/
+theorem sum_cols {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] {a : ℕ} (P : V →ₗ[ℝ] W) {c : Fin a → W} {e : Fin a → V} (h : ∀ i, c i = P (e i)) (y : Fin a → ℝ) : ∑ i, y i • c i = P (∑ i, y i • e i) := by
+  rw [map_sum]; exact Finset.sum_congr rfl fun i _ => by rw [map_smul, h i]
 
 end SFT.Orientation
