@@ -1338,6 +1338,7 @@ import SFT.Orientation.CentreFloor
 import SFT.Orientation.CentreFloorIso
 import SFT.Orientation.CentreForms
 import SFT.Orientation.CentreGlue
+import SFT.Orientation.CentreIsoOf
 import SFT.Orientation.CentreLaws
 import SFT.Orientation.CentreMarker
 import SFT.Orientation.CentreMor
@@ -1472,6 +1473,7 @@ import SFT.Orientation.FloorForm
 import SFT.Orientation.FloorGluingLevels
 import SFT.Orientation.FloorIndep
 import SFT.Orientation.FloorInputs
+import SFT.Orientation.FloorInputsAt
 import SFT.Orientation.FloorIso
 import SFT.Orientation.FloorKodaira
 import SFT.Orientation.FloorMove
@@ -1486,6 +1488,7 @@ import SFT.Orientation.FloorSurfOr
 import SFT.Orientation.FloorTransfer
 import SFT.Orientation.FloorTransit
 import SFT.Orientation.FloorTypes
+import SFT.Orientation.FloorsNearFace
 import SFT.Orientation.FloorsSplit
 import SFT.Orientation.FormFamily
 import SFT.Orientation.FrameAsy
@@ -1499,6 +1502,7 @@ import SFT.Orientation.FreePoints
 import SFT.Orientation.FullChart
 import SFT.Orientation.FullContinuity
 import SFT.Orientation.FullRead
+import SFT.Orientation.GermChart
 import SFT.Orientation.Glue
 import SFT.Orientation.GlueCollCpt
 import SFT.Orientation.GlueConditions
@@ -1524,6 +1528,7 @@ import SFT.Orientation.Homotopy
 import SFT.Orientation.InterfaceConstants
 import SFT.Orientation.JoinCylinders
 import SFT.Orientation.JoinDeco
+import SFT.Orientation.JoinFactors
 import SFT.Orientation.JoinWords
 import SFT.Orientation.JoinedFloors
 import SFT.Orientation.KeptPoints
@@ -1921,6 +1926,7 @@ import SFT.Perturbation.EndGluingCompare
 import SFT.Perturbation.EndGluingNested
 import SFT.Perturbation.ExtensionBuildings
 import SFT.Perturbation.ExtensionOpen
+import SFT.Perturbation.FaceSetupLoops
 import SFT.Perturbation.FamilyTransition
 import SFT.Perturbation.FloorsAlongFace
 import SFT.Perturbation.FormsLocalPull
