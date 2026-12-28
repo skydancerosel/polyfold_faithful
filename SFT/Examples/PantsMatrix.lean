@@ -63,9 +63,9 @@ theorem kap_mul (v : E3) (hv : t v = 0) : -(kap e.μ * (e.U v * e.S v)) = stdOm 
   ring
 
 /-- **The solution for `v`**: if `ω(v, B v) > 0`, there is, after a shift `θ` of `t`, a solution with the monodromy of `v`, and its area is `ω(v, B v)/(tr B + 2)`. -/
-theorem exists_pants (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi) (hd : ∀ m, d m < e.μ) {v : E3} (hv : t v = 0) (hpos : 0 < stdOm 1 ![v, mapL A v]) :
+theorem exists_pants (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi) (hd : ∀ m, ∀ x ∈ punct, d m x < e.μ * |limP x|) {v : E3} (hv : t v = 0) (hpos : 0 < stdOm 1 ![v, mapL A v]) :
     ∃ (θ : ℝ) (ξ : dom.S → ℂ), IsSol e.μ (Real.exp (-e.μ * θ) * e.U v) (Real.exp (e.μ * θ) * e.S v) ξ ∧
-      (∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m) fun p => ξ (dom.polar (chP x) p)) ∧
+      (∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m x) fun p => ξ (dom.polar (chP x) p)) ∧
       SurfIntegrable Xs (areaF e.μ (Real.exp (-e.μ * θ) * e.U v) (Real.exp (e.μ * θ) * e.S v) ξ) ∧
       Xs.surfaceIntegral (areaF e.μ (Real.exp (-e.μ * θ) * e.U v) (Real.exp (e.μ * θ) * e.S v) ξ) = stdOm 1 ![v, mapL A v] / ((A 0 0 + A 1 1 : ℤ) + 2) := by
   have hab : e.U v * e.S v < 0 := by
@@ -85,9 +85,9 @@ def mat1134 : SL(2, ℤ) := ⟨!![1, 1; 3, 4], by decide⟩
 theorem nonempty_eigenBasis_mat1134 : Nonempty (EigenBasis mat1134) := exists_eigenBasis (by decide)
 
 /-- **The solution for `(1 1; 3 4)` and `v = (1/3, 0)`**; its area is `1/21`. -/
-theorem exists_pants_mat1134 (e : EigenBasis mat1134) (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi) (hd : ∀ m, d m < e.μ) :
+theorem exists_pants_mat1134 (e : EigenBasis mat1134) (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi) (hd : ∀ m, ∀ x ∈ punct, d m x < e.μ * |limP x|) :
     ∃ (θ : ℝ) (ξ : dom.S → ℂ), IsSol e.μ (Real.exp (-e.μ * θ) * e.U (E3.mk 0 (1 / 3) 0)) (Real.exp (e.μ * θ) * e.S (E3.mk 0 (1 / 3) 0)) ξ ∧
-      (∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m) fun p => ξ (dom.polar (chP x) p)) ∧
+      (∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m x) fun p => ξ (dom.polar (chP x) p)) ∧
       SurfIntegrable Xs (areaF e.μ (Real.exp (-e.μ * θ) * e.U (E3.mk 0 (1 / 3) 0)) (Real.exp (e.μ * θ) * e.S (E3.mk 0 (1 / 3) 0)) ξ) ∧
       Xs.surfaceIntegral (areaF e.μ (Real.exp (-e.μ * θ) * e.U (E3.mk 0 (1 / 3) 0)) (Real.exp (e.μ * θ) * e.S (E3.mk 0 (1 / 3) 0)) ξ) = 1 / 21 := by
   have h3 : stdOm 1 ![E3.mk 0 (1 / 3) 0, mapL mat1134 (E3.mk 0 (1 / 3) 0)] = 1 / 3 := by
@@ -106,11 +106,12 @@ theorem exists_pants_mat1134 (e : EigenBasis mat1134) (d : ℕ → ℝ) (h0 : 0 
   norm_num
 
 /-- There are such weights: the hypotheses of `exists_pants_mat1134` can be satisfied. -/
-theorem exists_weights (e : EigenBasis mat1134) : ∃ d : ℕ → ℝ, 0 < d 0 ∧ StrictMono d ∧ (∀ m, d m < 2 * Real.pi) ∧ ∀ m, d m < e.μ := by
+theorem exists_weights (e : EigenBasis mat1134) : ∃ d : ℕ → dom.S → ℝ, (∀ x, 0 < d 0 x) ∧ (∀ x, StrictMono fun m => d m x) ∧ (∀ m x, d m x < 2 * Real.pi) ∧ ∀ m, ∀ x ∈ punct, d m x < e.μ * |limP x| := by
   have hc : 0 < min (2 * Real.pi) e.μ := lt_min (by positivity) e.pos
   have h1 : ∀ m : ℕ, min (2 * Real.pi) e.μ * (1 - 1 / ((m : ℝ) + 2)) < min (2 * Real.pi) e.μ := fun m =>
     mul_lt_of_lt_one_right hc (sub_lt_self _ (by positivity))
-  refine ⟨fun m => min (2 * Real.pi) e.μ * (1 - 1 / ((m : ℝ) + 2)), mul_pos hc (by norm_num), strictMono_nat_of_lt_succ fun m => ?_, fun m => (h1 m).trans_le (min_le_left _ _), fun m => (h1 m).trans_le (min_le_right _ _)⟩
+  refine ⟨fun m _ => min (2 * Real.pi) e.μ * (1 - 1 / ((m : ℝ) + 2)), fun _ => mul_pos hc (by norm_num), fun _ => strictMono_nat_of_lt_succ fun m => ?_, fun m _ => (h1 m).trans_le (min_le_left _ _),
+    fun m x _ => (h1 m).trans_le ((min_le_right _ _).trans (le_mul_of_one_le_right e.pos.le (abs_limP x)))⟩
   refine mul_lt_mul_of_pos_left (sub_lt_sub_left (one_div_lt_one_div_of_lt (by positivity) ?_) _) hc
   push_cast; linarith
 

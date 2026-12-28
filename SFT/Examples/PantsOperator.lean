@@ -9,7 +9,7 @@ On the sphere with the punctures `0, 1, ∞` let `dζ = (1/2π)(1/z + 1/(z - 1))
 is in the global frame `w = e^{-μt} U + i e^{μt} S` the equation `∂̄w + A w = 0` with `A(w)(v) = (μ/2) i \bar w \overline{dζ(v)}`; compare Fish–Hofer, *Lectures on Polyfolds and Symplectic Field
 Theory* (arXiv 1808.07147), §3.2, and the index formula of Eliashberg–Givental–Hofer, Proposition 1.7.1.
 
-* `Pants.dom`, `Pants.sys d`: the sphere with the three punctures and the weights `d m`; `Pants.pt z`: the point with the coordinate `z`.
+* `Pants.dom`, `Pants.sys d`: the sphere with the three punctures and the weights `d m x`; `Pants.pt z`: the point with the coordinate `z`.
 * `Pants.term μ`: the term `A`; **`isZeroOrder_term`**.
 * `Pants.ends`, `Pants.loops`, **`hasLoops_term`**, **`adm_loops`**: the asymptotic operators `-i∂_t - S`, `S w = c μ i \bar w`, `c = -1, -1, 2`; every weight below `μ` is admissible.
 * **`czE_loops`**: their Conley–Zehnder index is `0`.
@@ -108,7 +108,7 @@ lemma Zs_source (c : ℂ) : (Zs c).source = Zc.source := by
 
 /-! ## 2. The system -/
 
-variable (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi)
+variable (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi)
 
 /-- The three punctures. -/
 def punct : Set dom.S := {pt 0, pt 1, inft}
@@ -124,8 +124,17 @@ lemma not_punct {y : dom.S} : y ∉ punct ↔ ∃ z : ℂ, z ≠ 0 ∧ z ≠ 1 �
     simp only [punct, mem_insert_iff, mem_singleton_iff, not_or]
     exact ⟨fun h => h0 (pt_inj h), fun h => h1 (pt_inj h), pt_ne_inft z⟩
 
-/-- **The sphere with the three punctures** and the weights `d m`. -/
-def sys : EndSystem dom := punctured dom punct finite_punct (fun p hp => absurd hp (by rw [nodes_spheres]; exact notMem_empty p)) h0 hm h2
+/-- **The sphere with the three punctures** and the weights `d m x`. -/
+def sys : EndSystem dom  where
+  Γ := punct
+  D := dom.nodes
+  finite := finite_punct
+  sub := subset_rfl
+  disj p hp := absurd hp (by rw [nodes_spheres]; exact notMem_empty p)
+  w := d
+  pos := h0
+  mono := hm
+  lt := h2
 
 lemma sys_D : (sys d h0 hm h2).D = ∅ := nodes_spheres
 lemma sys_pts : (sys d h0 hm h2).pts = punct := by
@@ -402,15 +411,14 @@ theorem hasLoops_term (μ : ℝ) : (ends d h0 hm h2).HasLoops (term μ) (loops d
 
 lemma abs_limP (x : dom.S) : 1 ≤ |limP x| := by rw [limP]; split_ifs <;> norm_num
 
-theorem adm_loops {μ : ℝ} (hμ : ∀ m, d m < |μ|) : (ends d h0 hm h2).frames.Adm (loops d h0 hm h2 μ) := fun x m l hl h => by
+theorem adm_loops {μ : ℝ} (hμ : ∀ m, ∀ x ∈ punct, d m x < |μ| * |limP x|) : (ends d h0 hm h2).frames.Adm (loops d h0 hm h2 μ) := fun x m l hl h => by
   refine not_mem_spec ?_ hl
-  have h3 : -d m < l := h.1
+  have h3 : -d m x.1 < l := h.1
   rw [abs_mul, abs_of_neg h.2]
-  nlinarith [hμ m, abs_limP x.1, abs_nonneg μ]
+  linarith [hμ m x.1 x.2]
 
-theorem czE_loops {μ : ℝ} (hμ : ∀ m, d m < |μ|) (x : (sys d h0 hm h2).Γ) {ε : ℝ} (hε : 0 < ε) (hε' : ε < d 1) : czE ((ends d h0 hm h2).J x) (loops d h0 hm h2 μ x) ε = 0 := by
-  have h3 := abs_limP x.1
-  have h4 : ε < |μ * limP x.1| := by rw [abs_mul]; nlinarith [hμ 1, abs_nonneg μ]
+theorem czE_loops {μ : ℝ} (hμ : ∀ m, ∀ x ∈ punct, d m x < |μ| * |limP x|) (x : (sys d h0 hm h2).Γ) {ε : ℝ} (hε : 0 < ε) (hε' : ε < d 1 x.1) : czE ((ends d h0 hm h2).J x) (loops d h0 hm h2 μ x) ε = 0 := by
+  have h4 : ε < |μ * limP x.1| := by rw [abs_mul]; linarith [hμ 1 x.1 x.2]
   exact czE_hypLoop (abs_pos.1 (hε.trans h4)) hε h4
 
 end SFT.Pants

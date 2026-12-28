@@ -89,7 +89,7 @@ lemma bform_near (μ r s : ℝ) {x : dom.S} (hx : x ∈ punct) : ∀ᶠ y in �
       linarith [Complex.norm_le_abs_re_add_abs_im (Zc y), hc.1, hc.2]
     exact rho_zero (ff_eq_zero _ h2) (ff_eq_zero _ h2)
 
-variable (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi)
+variable (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi)
 
 theorem isSmoothF_bform (μ r s : ℝ) : IsSmoothF (sys d h0 hm h2) (bform μ r s) := by
   refine ⟨⟨fun y hy v => ?_, fun y hy => bform_on _ _ _ (by rwa [sys_pts] at hy)⟩, fun y => ?_⟩
@@ -154,10 +154,10 @@ theorem isSol_of_cr {μ r s : ℝ} {ξ : dom.S → ℂ} (h1 : ∀ y ∉ punct, C
 /-! ## 3. The index and the kernel -/
 
 /-- The smooth decaying sections over the sphere with the three punctures. -/
-abbrev Dom3 (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi) : ScBanach := sec (isMatched_triv (sys d h0 hm h2) ℂ) (2 + 1) (le_rfl.trans (Nat.le_succ 2))
+abbrev Dom3 (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi) : ScBanach := sec (isMatched_triv (sys d h0 hm h2) ℂ) (2 + 1) (le_rfl.trans (Nat.le_succ 2))
 
 /-- The forms. -/
-abbrev Cod3 (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi) : ScBanach := (triv (sys d h0 hm h2) ℂ).sp 2 le_rfl
+abbrev Cod3 (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi) : ScBanach := (triv (sys d h0 hm h2) ℂ).sp 2 le_rfl
 
 lemma ncard_punct : punct.ncard = 3 := by
   have h01 : pt 0 ≠ pt 1 := fun h => zero_ne_one (pt_inj h)
@@ -174,14 +174,14 @@ lemma halfEuler_dom : halfEuler (univ : Set dom.S) = 1 := by
   linarith
 
 /-- **An operator on a level at an element of all levels.** -/
-lemma mem_all {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, d m < μ) {D : ScOperator (Dom3 d h0 hm h2) (Cod3 d h0 hm h2)}
+lemma mem_all {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, ∀ x ∈ punct, d m x < μ * |limP x|) {D : ScOperator (Dom3 d h0 hm h2) (Cod3 d h0 hm h2)}
     (hD : ∀ m v y, (triv (sys d h0 hm h2) ℂ).ev le_rfl m y (D m v) = (triv (sys d h0 hm h2) ℂ).cr (term μ) (fun z => sev (isMatched_triv (sys d h0 hm h2) ℂ) (le_rfl.trans (Nat.le_succ 2)) m z v) y)
     {v : (Dom3 d h0 hm h2) 0} {r s : ℝ} (hv : ∀ y, (triv (sys d h0 hm h2) ℂ).ev le_rfl 0 y (D 0 v) = -bform μ r s y) :
     let ξ := fun z => sev (isMatched_triv (sys d h0 hm h2) ℂ) (le_rfl.trans (Nat.le_succ 2)) 0 z v
-    IsSol μ r s ξ ∧ ∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m) fun p => ξ (dom.polar (chP x) p) := by
+    IsSol μ r s ξ ∧ ∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m x) fun p => ξ (dom.polar (chP x) p) := by
   intro ξ
   have hA := isZeroOrder_term d h0 hm h2 μ
-  have hadm := adm_loops d h0 hm h2 (μ := μ) fun m => (hμ' m).trans_eq (abs_of_pos hμ).symm
+  have hadm := adm_loops d h0 hm h2 (μ := μ) fun m x hx => (hμ' m x hx).trans_eq (by rw [abs_of_pos hμ])
   have hF := (isScFredholm_of_ends (isMatched_triv (sys d h0 hm h2) ℂ) hA le_rfl ((hasLoops_term d h0 hm h2 μ).isAsymptotic hadm) hD).1
   have hall : ∀ m, ∃ x : (Dom3 d h0 hm h2) m, (Dom3 d h0 hm h2).toBase m x = v := fun m => by
     have h3 : (fun y => -bform μ r s y) ∈ (triv (sys d h0 hm h2) ℂ).forms 2 m := by
@@ -196,23 +196,23 @@ lemma mem_all {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, d m < μ) {D : ScOperator
   have hx : ∀ m, (Dom3 d h0 hm h2).toBase m (x₀ m) = x₀ 0 := fun m => (hx₀ m).trans hx0.symm
   have hev : ∀ m z, sev (isMatched_triv (sys d h0 hm h2) ℂ) (le_rfl.trans (Nat.le_succ 2)) m z (x₀ m) = ξ z := fun m z => by
     rw [← sev_base, hx₀]
-  have hend : ∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m) fun p => ξ (dom.polar (chP x) p) := fun x hx => by
+  have hend : ∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m x) fun p => ξ (dom.polar (chP x) p) := fun x hx => by
     have h3 : ξ x = 0 := (mem_maps.1 (sev_mem _ v).1).2.1 x hx
     refine ⟨h3, fun m => ?_⟩
     have h4 := end_of_mem (sev_mem (isMatched_triv (sys d h0 hm h2) ℂ) (x₀ m)).1 (x := x) (by rw [sys_pts]; exact hx) (exists_end hx).1
     simp only [hev] at h4
     rw [h3] at h4
     exact P1WiEnd.congr h4 (s₁ := 0) fun p _ => sub_zero _
-  refine ⟨isSol_of_cr (d := d) (h0 := h0) (hm := hm) (h2 := h2) (fun y hy => ?_) (fun x hx => ⟨d 0, h0, (hend x hx).2 0⟩) fun y hy => ?_, hend⟩
+  refine ⟨isSol_of_cr (d := d) (h0 := h0) (hm := hm) (h2 := h2) (fun y hy => ?_) (fun x hx => ⟨d 0 x, h0 x, (hend x hx).2 0⟩) fun y hy => ?_, hend⟩
   · have := contMDiffAt_sev_all hx 0 (y := y) (by rwa [sys_pts])
     simpa only [hev] using this
   · rw [← hD, hv]
 
 /-- **The operator `∂̄ + A` is injective, and its index is `-1`.** -/
-theorem ker_and_index {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, d m < μ) {D : ScOperator (Dom3 d h0 hm h2) (Cod3 d h0 hm h2)}
+theorem ker_and_index {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, ∀ x ∈ punct, d m x < μ * |limP x|) {D : ScOperator (Dom3 d h0 hm h2) (Cod3 d h0 hm h2)}
     (hD : ∀ m v y, (triv (sys d h0 hm h2) ℂ).ev le_rfl m y (D m v) = (triv (sys d h0 hm h2) ℂ).cr (term μ) (fun z => sev (isMatched_triv (sys d h0 hm h2) ℂ) (le_rfl.trans (Nat.le_succ 2)) m z v) y) :
     LinearMap.ker (D 0 : (Dom3 d h0 hm h2) 0 →ₗ[ℝ] (Cod3 d h0 hm h2) 0) = ⊥ ∧ (D 0).IsFredholm ∧ fredholmIndex (D 0) = -1 := by
-  have hμa : ∀ m, d m < |μ| := fun m => (hμ' m).trans_eq (abs_of_pos hμ).symm
+  have hμa : ∀ m, ∀ x ∈ punct, d m x < |μ| * |limP x| := fun m x hx => (hμ' m x hx).trans_eq (by rw [abs_of_pos hμ])
   refine ⟨(Submodule.eq_bot_iff _).2 fun v hv => sev_inj _ fun y => ?_, ?_⟩
   · have hv' : D 0 v = 0 := hv
     obtain ⟨h3, h4⟩ := mem_all hμ hμ' hD (v := v) (r := 0) (s := 0) fun y => by
@@ -224,19 +224,22 @@ theorem ker_and_index {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, d m < μ) {D : Sc
       · simp at h5
       · exact h5.2.2 y hy
   · have : Fintype (sys d h0 hm h2).Γ := finite_punct.fintype
-    have hd1 : 0 < d 1 := h0.trans (hm zero_lt_one)
-    have h3 := (ends d h0 hm h2).index_formula (isZeroOrder_term d h0 hm h2 μ) (adm_loops d h0 hm h2 hμa) (hasLoops_term d h0 hm h2 μ) 0 hD (ε := d 1 / 2) (by linarith) fun x _ => by
-      change d 1 / 2 < d 1
-      linarith
+    obtain ⟨ε, hε, hlt⟩ : ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ punct, ε < d 1 x := by
+      have hd1 : ∀ x, 0 < d 1 x := fun x => (h0 x).trans (hm x zero_lt_one)
+      obtain ⟨y, -, hy⟩ := finite_punct.exists_minimalFor (d 1) punct ⟨inft, by simp [punct]⟩
+      refine ⟨d 1 y / 2, half_pos (hd1 y), fun x hx => ?_⟩
+      have h3 : d 1 y ≤ d 1 x := (le_total (d 1 y) (d 1 x)).elim id fun h => hy hx h
+      linarith [hd1 y]
+    have h3 := (ends d h0 hm h2).index_formula (isZeroOrder_term d h0 hm h2 μ) (adm_loops d h0 hm h2 hμa) (hasLoops_term d h0 hm h2 μ) 0 hD (ε := ε) hε fun x hx => hlt x hx
     refine ⟨h3.1, h3.2.trans ?_⟩
-    rw [Finset.sum_congr rfl fun x _ => czE_loops d h0 hm h2 hμa x (ε := d 1 / 2) (by linarith) (by linarith), sys_D, halfEuler_conn, halfEuler_dom, show (sys d h0 hm h2).Γ.ncard = 3 from ncard_punct]
+    rw [Finset.sum_congr rfl fun x _ => czE_loops d h0 hm h2 hμa x (ε := ε) hε (by exact hlt x.1 x.2), sys_D, halfEuler_conn, halfEuler_dom, show (sys d h0 hm h2).Γ.ncard = 3 from ncard_punct]
     simp
 
 /-! ## 4. The solution -/
 
 /-- **Existence of a solution** for some `(r, s)` with `r s < 0`. -/
-theorem exists_isSol (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi) {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, d m < μ) :
-    ∃ (r s : ℝ) (ξ : dom.S → ℂ), r * s < 0 ∧ IsSol μ r s ξ ∧ ∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m) fun p => ξ (dom.polar (chP x) p) := by
+theorem exists_isSol (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi) {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, ∀ x ∈ punct, d m x < μ * |limP x|) :
+    ∃ (r s : ℝ) (ξ : dom.S → ℂ), r * s < 0 ∧ IsSol μ r s ξ ∧ ∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m x) fun p => ξ (dom.polar (chP x) p) := by
   obtain ⟨D, hD⟩ := exists_crOp (isMatched_triv (sys d h0 hm h2) ℂ) (isZeroOrder_term d h0 hm h2 μ) (ℓ := 2) le_rfl
   obtain ⟨k1, k2, k3⟩ := ker_and_index hμ hμ' hD
   have fc := (IsFredholm.hasFiniteIndex k2).finite_coker
@@ -287,8 +290,8 @@ theorem IsSol.smul {μ r s : ℝ} {ξ : dom.S → ℂ} (h : IsSol μ r s ξ) (c 
 
 /-- **Existence of the solution for given `(a, b)` with `a b < 0`**, after a shift `θ` of the coordinate `t`; it decays with all derivatives, and its area is
 `-(e^μ - 1)/(e^μ + 1) · a b`. -/
-theorem exists_solution (d : ℕ → ℝ) (h0 : 0 < d 0) (hm : StrictMono d) (h2 : ∀ m, d m < 2 * Real.pi) {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, d m < μ) {a b : ℝ} (hab : a * b < 0) :
-    ∃ (θ : ℝ) (ξ : dom.S → ℂ), IsSol μ (Real.exp (-μ * θ) * a) (Real.exp (μ * θ) * b) ξ ∧ (∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m) fun p => ξ (dom.polar (chP x) p)) ∧
+theorem exists_solution (d : ℕ → dom.S → ℝ) (h0 : ∀ x, 0 < d 0 x) (hm : ∀ x, StrictMono fun m => d m x) (h2 : ∀ m x, d m x < 2 * Real.pi) {μ : ℝ} (hμ : 0 < μ) (hμ' : ∀ m, ∀ x ∈ punct, d m x < μ * |limP x|) {a b : ℝ} (hab : a * b < 0) :
+    ∃ (θ : ℝ) (ξ : dom.S → ℂ), IsSol μ (Real.exp (-μ * θ) * a) (Real.exp (μ * θ) * b) ξ ∧ (∀ x ∈ punct, ξ x = 0 ∧ ∀ m, P1WiEnd (3 + m) (d m x) fun p => ξ (dom.polar (chP x) p)) ∧
       SurfIntegrable Xs (areaF μ (Real.exp (-μ * θ) * a) (Real.exp (μ * θ) * b) ξ) ∧ Xs.surfaceIntegral (areaF μ (Real.exp (-μ * θ) * a) (Real.exp (μ * θ) * b) ξ) = -(kap μ * (a * b)) := by
   obtain ⟨r, s, ξ, hrs, h3, h4⟩ := exists_isSol d h0 hm h2 hμ hμ'
   have hr : r ≠ 0 := fun h => by rw [h, zero_mul] at hrs; exact lt_irrefl _ hrs
