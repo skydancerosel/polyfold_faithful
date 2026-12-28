@@ -4,9 +4,10 @@ import SFT.Invariance.FrameBasePoints
 import SFT.Invariance.JoinGerm
 import SFT.Invariance.MarkedExists
 import SFT.Invariance.OrderedCompactnessCorollaries
+import SFT.Orientation.PointOrientation
 
 /-!
-# The homology does not depend on the perturbation: the hypotheses on orientations
+# The homology does not depend on the perturbation: the hypothesis on orientations
 
 Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv math/0010059), 1.8, 2.3 and 2.4; Fish–Hofer, *Lectures on Polyfolds and Symplectic Field Theory* (arXiv 1808.07147), Lectures 11.1, 14, 15 and 18.
 
@@ -21,7 +22,9 @@ Let `𝒟₀`, `𝒟₁` be two results of the induction over the classes (`Pert
 
 *What is assumed, and not proved here.*
 * compactness: `SFTCompactness δ`, or `OrderedCompactness J`;
-* orientations: `CentreContinuous`, the continuity of the orientations at the buildings with one floor and no nodes; `IsGluedFloors`, the relation of the orientations at two buildings with one floor and at the joined building. It is used at two rigid curves and at a rigid curve and a rigid block.
+* orientations: `IsGluedFloors`, the relation of the orientations at two buildings with one floor and at the joined building. It is used at two rigid curves and at a rigid curve and a rigid block.
+
+The continuity `CentreContinuous` of the orientations at the buildings with one floor and no nodes is not assumed: it holds by `centreContinuous_all`.
 
 The perturbation for the buildings with a marked sphere between `𝒟₀` and `𝒟₁` exists (`exists_markedPerturbation`), and so do the germs at a rigid curve and a rigid block (`MarkedPerturbation.hasFloorGerm_upp`, `MarkedPerturbation.hasFloorGerm_low`).
 
@@ -64,13 +67,14 @@ abbrev repOr (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSma
 
 /-- **The signs of `limDeco` have all properties**: `CountSigns` for `Λ₀` and for `Λ₁`, and `BlockSigns` for `Λ` over a regular value `q₀`. -/
 theorem exists_signs_of_floors (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
-    (hC : CentreContinuous hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint) (h₀ : ConsistentPerturbation R 𝒰₀ Λ₀) (h₁ : ConsistentPerturbation R 𝒰₁ Λ₁) (h : MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ)
+    (h₀ : ConsistentPerturbation R 𝒰₀ Λ₀) (h₁ : ConsistentPerturbation R 𝒰₁ Λ₁) (h : MarkedPerturbation R 𝒰₀ Λ₀ 𝒰₁ Λ₁ 𝒰 Λ)
     (hq : NoLowIndex R 𝒰 Λ q₀) (hreg : IsRegularValue R 𝒰 Λ q₀) (hg : IsGluedFloors 𝔉.orbPar (fun _ => True) (repOr hn hR 𝔉)) :
     ∃ (S₀ : CountSigns R 𝒰₀ Λ₀ (czParity J) 𝔉.basePoint) (S₁ : CountSigns R 𝒰₁ Λ₁ (czParity J) 𝔉.basePoint), S₀.sgn = signOf (repOr hn hR 𝔉) ∧ S₁.sgn = signOf (repOr hn hR 𝔉) ∧ Nonempty (BlockSigns S₀.toBranchSigns S₁.toBranchSigns 𝒰 Λ q₀) := by
   rw [← 𝔉.orbPar_eq]
   have hadd := indexAdditive hn hR (isTameFredholm_rep hn hR).1
-  obtain ⟨S₀, e₀⟩ := h₀.exists_countSigns hR hn hC hadd hg
-  obtain ⟨S₁, e₁⟩ := h₁.exists_countSigns hR hn hC hadd hg
+  have hC := centreContinuous_all hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint
+  obtain ⟨S₀, e₀⟩ := h₀.exists_countSigns hR hn hadd hg
+  obtain ⟨S₁, e₁⟩ := h₁.exists_countSigns hR hn hadd hg
   -- the orientation of `T_{q₀} Q`
   obtain ⟨Φ, hΦ, hΦq⟩ := exists_contMDiff_eq_extChartAt (E := E) q₀
   let ℓ : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)) := toEuclidean
@@ -86,11 +90,10 @@ theorem exists_signs_of_floors (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsDa
 
 /-- **The homology does not depend on the perturbation.** There is a constant `K` which depends only on `Q`, `λ`, `ω`, `J`, with the following property. Let `𝒟₀`, `𝒟₁` be two results of the induction over the classes for the same representative `R` of `∂̄_J̃`, and let `𝔉` be a choice of trivializations and orientations at the periodic orbits. Then, for the signs of the orientations `limDeco`, the homology rings of the two Hamiltonians in the second completion are isomorphic, by an isomorphism which is linear over the powers of `ħ` and of `T`. Only the existence of an isomorphism is stated, no uniqueness and no compatibility with a third perturbation.
 
-Assumed, and not proved here: `SFTCompactness δ`; for the orientations `limDeco` the relations `CentreContinuous` (continuity at the buildings with one floor and no nodes) and `IsGluedFloors` (the relation at a joined building). The data `R`, `𝒟₀`, `𝒟₁`, `𝔉`, `dec` exist by `exists_homologyData_of_ordered`, which assumes `OrderedCompactness J` and says nothing about `CentreContinuous` and `IsGluedFloors`. -/
+Assumed, and not proved here: `SFTCompactness δ`; for the orientations `limDeco` the relation `IsGluedFloors` at a joined building. The data `R`, `𝒟₀`, `𝒟₁`, `𝔉`, `dec` exist by `exists_homologyData_of_ordered`, which assumes `OrderedCompactness J` and says nothing about `IsGluedFloors`. -/
 theorem exists_homologyEquiv_of_perturbationData [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (δ : WeightSequence J) (hS : SFTCompactness δ) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
-      (_ : CentreContinuous hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint)
       (_ : IsGluedFloors 𝔉.orbPar (fun _ => True) (repOr hn hR 𝔉)),
       ∃ (S₀ : CountSigns R (unionU 𝒟₀) (unionΛ 𝒟₀) (czParity J) 𝔉.basePoint) (S₁ : CountSigns R (unionU 𝒟₁) (unionΛ 𝒟₁) (czParity J) 𝔉.basePoint), S₀.sgn = signOf (repOr hn hR 𝔉) ∧ S₁.sgn = signOf (repOr hn hR 𝔉) ∧
         ∃ (b₀ : BoundaryIdentity hN (S₀.rigidCount (h₀.consistent hn hR) hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_sftCompactness hn hS) hN (indOdd_czParity hn hR)))
@@ -100,19 +103,18 @@ theorem exists_homologyEquiv_of_perturbationData [Nonempty Q] (J : H.CompatibleJ
             ((S₁.rigidCount (h₁.consistent hn hR) hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_sftCompactness hn hS) hN (indOdd_czParity hn hR)).hamiltonianHat hN dec k₁ b₁) := by
   obtain ⟨K, hK⟩ := exists_homologyEquiv_of_marked J hn hN
   refine ⟨K, ?_⟩
-  intro δ hS R hR 𝒟₀ 𝒟₁ h₀ h₁ 𝔉 dec hC hg
+  intro δ hS R hR 𝒟₀ 𝒟₁ h₀ h₁ 𝔉 dec hg
   obtain ⟨𝒰, Λ, h⟩ := exists_markedPerturbation hn (moduliCompact_of_sftCompactness hn hS) R hR h₀ h₁
   obtain ⟨q₀, hreg, hq⟩ := (h.dense_regular hn hR (moduliCompact_of_sftCompactness hn hS) hN).nonempty
-  obtain ⟨S₀, S₁, e₀, e₁, ⟨S⟩⟩ := exists_signs_of_floors hn hR hC (h₀.consistent hn hR) (h₁.consistent hn hR) h hq hreg hg
+  obtain ⟨S₀, S₁, e₀, e₁, ⟨S⟩⟩ := exists_signs_of_floors hn hR (h₀.consistent hn hR) (h₁.consistent hn hR) h hq hreg hg
   exact ⟨S₀, S₁, e₀, e₁, hK 𝔉.basePoint δ hS R hR dec _ _ 𝒰 _ _ Λ (h₀.consistent hn hR) (h₁.consistent hn hR) h q₀ hq hreg S₀ S₁ S⟩
 
 /-- **The homology does not depend on the perturbation**, by the compactness theorem for ordered buildings: `exists_homologyEquiv_of_perturbationData` with `OrderedCompactness J` in place of `SFTCompactness δ`.
 
-Assumed, and not proved here: `OrderedCompactness J`; for the orientations `limDeco` the relations `CentreContinuous` and `IsGluedFloors`. The data exist by `exists_homologyData_of_ordered`, which also assumes `OrderedCompactness J` and says nothing about the other two. -/
+Assumed, and not proved here: `OrderedCompactness J`; for the orientations `limDeco` the relation `IsGluedFloors`. The data exist by `exists_homologyData_of_ordered`, which also assumes `OrderedCompactness J` and says nothing about `IsGluedFloors`. -/
 theorem exists_homologyEquiv_of_perturbationData_of_ordered [Nonempty Q] (J : H.CompatibleJ) (hn : 2 ≤ n) (hN : H.IsNondegenerate) :
     ∃ K : ℝ≥0, ∀ (hO : OrderedCompactness J) (δ : WeightSequence J) (R : CRRep δ) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)
       (𝒟₀ 𝒟₁ : BClass H → ClassData δ) (h₀ : PerturbationData R 𝒟₀) (h₁ : PerturbationData R 𝒟₁) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
-      (_ : CentreContinuous hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint)
       (_ : IsGluedFloors 𝔉.orbPar (fun _ => True) (repOr hn hR 𝔉)),
       ∃ (S₀ : CountSigns R (unionU 𝒟₀) (unionΛ 𝒟₀) (czParity J) 𝔉.basePoint) (S₁ : CountSigns R (unionU 𝒟₁) (unionΛ 𝒟₁) (czParity J) 𝔉.basePoint), S₀.sgn = signOf (repOr hn hR 𝔉) ∧ S₁.sgn = signOf (repOr hn hR 𝔉) ∧
         ∃ (b₀ : BoundaryIdentity hN (S₀.rigidCount (h₀.consistent hn hR) hn hR (isTameFredholm_rep hn hR).1 (moduliCompact_of_ordered hn hO δ) hN (indOdd_czParity hn hR)))
@@ -123,7 +125,7 @@ theorem exists_homologyEquiv_of_perturbationData_of_ordered [Nonempty Q] (J : H.
   obtain ⟨K, hK⟩ := exists_homologyEquiv_of_perturbationData J hn hN
   exact ⟨K, fun hO δ => hK δ (sftCompactness_of_ordered hn hO δ)⟩
 
-/-- **The data in `exists_homologyEquiv_of_perturbationData` exist**, if `OrderedCompactness J` holds: for each weight sequence `δ` there are a representative `R` of `∂̄_J̃`, a result `𝒟` of the induction over the classes for `R`, frames `𝔉` for the periodic orbits, and decorations of all buildings for the base points of `𝔉`. The statement assumes compactness and says nothing about `CentreContinuous` and `IsGluedFloors`: that these two hold for some `𝔉` is not proved here. -/
+/-- **The data in `exists_homologyEquiv_of_perturbationData` exist**, if `OrderedCompactness J` holds: for each weight sequence `δ` there are a representative `R` of `∂̄_J̃`, a result `𝒟` of the induction over the classes for `R`, frames `𝔉` for the periodic orbits, and decorations of all buildings for the base points of `𝔉`. The statement assumes compactness and says nothing about `IsGluedFloors`: that it holds for some `𝔉` is not proved here. -/
 theorem exists_homologyData_of_ordered (hn : 2 ≤ n) (hO : OrderedCompactness J) (δ : WeightSequence J) :
     ∃ (R : CRRep δ) (_ : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (𝒟 : BClass H → ClassData δ) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)), PerturbationData R 𝒟 ∧ Nonempty (∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α) := by
   obtain ⟨R, hR⟩ := Quotient.exists_rep (dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions)

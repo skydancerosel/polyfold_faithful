@@ -682,6 +682,9 @@ import SFT.Building.TransversalPoints
 import SFT.Building.TrivialCylinder
 import SFT.Building.VaryGluingLifts
 import SFT.Building.VisiblePoints
+import SFT.Compactness.AvoidingDiscs
+import SFT.Compactness.LargeDiscs
+import SFT.Compactness.SurfaceDiscs
 import SFT.CoordinateChange
 import SFT.Ellipsoid
 import SFT.EllipsoidOrbits
@@ -1473,6 +1476,8 @@ import SFT.Orientation.NeckFitDeck
 import SFT.Orientation.NeckForms
 import SFT.Orientation.NeckFrameModel
 import SFT.Orientation.NeckFredholm
+import SFT.Orientation.NeckFreeMarkers
+import SFT.Orientation.NeckFreeMarkersExample
 import SFT.Orientation.NeckGlueCplx
 import SFT.Orientation.NeckGlueDisks
 import SFT.Orientation.NeckGlueExample

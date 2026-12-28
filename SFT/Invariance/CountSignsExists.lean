@@ -3,6 +3,7 @@ import SFT.Invariance.CurveSignLaws
 import SFT.Invariance.FloorSigns
 import SFT.Invariance.FrameBasePoints
 import SFT.Invariance.JoinGerm
+import SFT.Orientation.PointOrientation
 
 /-!
 # The signs of the orientations at the curves, with the product rule for the signed counts
@@ -13,7 +14,7 @@ Eliashberg–Givental–Hofer, *Introduction to Symplectic Field Theory* (arXiv 
 * **`ConsistentPerturbation.exists_countSigns`**: the signs of the orientations `limDeco` are `CountSigns`;
 * **`ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self`**: `H H = 0` for these signs.
 
-*Hypotheses on the orientations, not proved here*: `CentreContinuous`, the continuity at the buildings with one floor and no nodes, and `IsGluedFloors` for all buildings with one floor.
+*Hypothesis on the orientations, not proved here*: `IsGluedFloors` for all buildings with one floor. The continuity `CentreContinuous` at the buildings with one floor and no nodes holds by `centreContinuous_all`.
 -/
 
 set_option autoImplicit false
@@ -58,14 +59,14 @@ theorem isProductCount_signOf (hadd : IndexAdditive R) {o : DecoOrientation hF b
     (fun f f' => (B.count_eq hP hF (Or.inl rv) (Deco.Along.map f d)).symm.trans (B.count_eq hP hF (Or.inl rv) (Deco.Along.map f' d)))
     (fun f f' => (B.count_eq hP hF (Or.inl ru) (Deco.Along.map f d')).symm.trans (B.count_eq hP hF (Or.inl ru) (Deco.Along.map f' d'))) fv fu h3.iso e eN eP key
 
-variable {hft} (hn : 2 ≤ n) {hb : 𝔉.IsBased bp} (hC : CentreContinuous hR hX hF hft hsec hn hb)
+variable {hft} (hn : 2 ≤ n) {hb : 𝔉.IsBased bp}
 
-include h hC in
-/-- **The orientations of the solutions give signs with all properties.** If the orientations `limDeco` are continuous at the buildings with one floor and no nodes, and satisfy the gluing relation of two floors, their signs at the rigid curves and at the boundary points are `CountSigns`. -/
+include h in
+/-- **The orientations of the solutions give signs with all properties.** If the orientations `limDeco` satisfy the gluing relation of two floors, their signs at the rigid curves and at the boundary points are `CountSigns`. -/
 theorem exists_countSigns (hadd : IndexAdditive R) (hg : IsGluedFloors 𝔉.orbPar (fun _ => True) (limDeco hR hX hF hft hsec hn hb)) : ∃ S : CountSigns R 𝒰 Λ 𝔉.orbPar bp, S.sgn = signOf (limDeco hR hX hF hft hsec hn hb) :=
-  ⟨{ toBranchSigns := h.curveBranchSigns hR hft (isLawful_limDeco hC)
-     product := fun hv hu M d d' rv ru hM hd => h.isProductCount_signOf hR hft hadd (isLawful_limDeco hC) hg hv hu M d d' rv ru hM hd
-     stokes := h.isBoundarySumZero_signOf hR hn hC }, rfl⟩
+  ⟨{ toBranchSigns := h.curveBranchSigns hR hft (isLawful_limDeco (centreContinuous_all hR hX hF hft hsec hn hb))
+     product := fun hv hu M d d' rv ru hM hd => h.isProductCount_signOf hR hft hadd (isLawful_limDeco (centreContinuous_all hR hX hF hft hsec hn hb)) hg hv hu M d d' rv ru hM hd
+     stokes := h.isBoundarySumZero_signOf hR hn (centreContinuous_all hR hX hF hft hsec hn hb) }, rfl⟩
 
 end ConsistentPerturbation
 
@@ -73,14 +74,13 @@ end ConsistentPerturbation
 
 The base points are those of the frames `𝔉`. For each `δ` there are frames `𝔉` and decorations `dec` (`exists_orbitFrames_deco`), and each choice of points on the orbits which is the same for all covers of a simple orbit is `𝔉.basePoint` for some `𝔉` (`exists_orbitFrames_basePoint_eq`).
 
-Assumed, and not proved here: the compactness of the spaces of holomorphic buildings `ModuliCompact δ`; `CentreContinuous` and `IsGluedFloors` for the orientations. The two existence statements do not contain these three hypotheses, and nothing is said about whether these hold. -/
+Assumed, and not proved here: the compactness of the spaces of holomorphic buildings `ModuliCompact δ`, and `IsGluedFloors` for the orientations. The two existence statements do not contain these two hypotheses, and nothing is said about whether these hold. -/
 theorem ConsistentPerturbation.exists_countSigns_hamiltonian_mul_self (h : ConsistentPerturbation R 𝒰 Λ) (hn : 2 ≤ n) (hR : ⟦R⟧ = dbarJ (buildingsData δ) holdsForSmall_true fibreTransitions) (hc : ModuliCompact δ) (hN : H.IsNondegenerate) (𝔉 : OrbitFrames (δ.δ 0) (2 + 0)) (dec : ∀ α : Building H 3 (δ.δ 0).δ, Deco 𝔉.basePoint α)
-    (hC : CentreContinuous hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint)
     (hg : IsGluedFloors 𝔉.orbPar (fun _ => True) (limDeco hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint)) :
     ∃ S : CountSigns R 𝒰 Λ (czParity J) 𝔉.basePoint, S.sgn = signOf (limDeco hR (isTame_rep R) (isTameFredholm_rep hn hR).1 (isTameFredholm_rep hn hR).2 (hasScPlusSectionsThrough_rep R) hn 𝔉.isBased_basePoint) ∧
       S.hamiltonian h hn hR hc hN dec * S.hamiltonian h hn hR hc hN dec = 0 := by
   have e : 𝔉.orbPar = czParity J := funext fun P => (czParity_eq (𝔉.isFor P) (OrbitFrames.nondeg_orbit (δ.δ 0) P)).symm
-  have key := h.exists_countSigns hR hn hC (indexAdditive hn hR (isTameFredholm_rep hn hR).1) hg
+  have key := h.exists_countSigns hR hn (indexAdditive hn hR (isTameFredholm_rep hn hR).1) hg
   rw [e] at key
   obtain ⟨S, hS⟩ := key
   exact ⟨S, hS, S.hamiltonian_mul_self h hn hR hN dec hc⟩
