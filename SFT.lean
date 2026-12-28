@@ -780,6 +780,9 @@ import SFT.Examples.MappingTorusJ
 import SFT.Examples.MappingTorusKernel
 import SFT.Examples.MappingTorusOrbits
 import SFT.Examples.MappingTorusRegular
+import SFT.Examples.MappingTorusSpheres
+import SFT.Examples.MappingTorusStrip
+import SFT.Examples.MappingTorusUnstable
 import SFT.Examples.PantsBuilding
 import SFT.Examples.PantsDescent
 import SFT.Examples.PantsEnds
@@ -790,7 +793,10 @@ import SFT.Examples.PantsMatrix
 import SFT.Examples.PantsOperator
 import SFT.Examples.PantsPlane
 import SFT.Examples.PantsSolution
+import SFT.Examples.PolarDerivatives
 import SFT.Examples.QuotientManifold
+import SFT.Examples.StripMax
+import SFT.Examples.UnitSquareCover
 import SFT.Filler.AntiGluing
 import SFT.Filler.AverageNorm
 import SFT.Filler.CurvesInQ
